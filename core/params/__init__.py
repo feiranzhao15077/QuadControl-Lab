@@ -1,34 +1,25 @@
-"""Parameter loading interface for QuadControl Lab v2.0.
+"""Parameter loading for QuadControl Lab v2.0.
 
-PHASE 1 SCOPE (frozen interface, deliberately inert implementation)
-------------------------------------------------------------------
-This package freezes the *interface* by which the platform obtains physical and
-simulation parameters. Per the Phase 1 instruction ("design only, do not
-implement complex functionality") this package:
+PHASE 2 STATUS: IMPLEMENTED
+---------------------------
+Phase 1 froze the interface; Phase 2 implements it.
 
-* **DOES** declare the frozen value objects, the error taxonomy, the loader
-  protocol and the public function signatures;
-* **DOES NOT** read or parse YAML;
-* **DOES NOT** implement any validation rule (V1-V11);
-* **DOES NOT** contain any physics, dynamics, control or simulation code.
+* :class:`~core.params.loader.ParamLoader` - the sanctioned loader (contract C1-C10)
+* :func:`load_params` - load ``configs/quad_params.yaml``
+* :func:`load_simulation_params` - load ``configs/simulation_params.yaml``
+* validation rules V1-V14 (see ``docs/parameter_management.md`` §5)
 
-Every public callable raises :class:`NotImplementedError` until Phase 2.
+This package still contains **no physics**: no derived quantities, no dynamics, no
+control (contract C10). Rotor positions, the mixing matrix and hover speeds are
+computed in :mod:`core.mixer` and :mod:`core.motor`.
 
-Contract summary (normative text in ``docs/parameter_management.md`` §7 and
-``core/params/README.md``):
-
-1. single entry point into ``configs/quad_params.yaml``;
-2. read-only result objects (frozen dataclasses);
-3. no module-level mutable global cache;
-4. explicit unit suffixes on every field name;
-5. validation happens at load time and reports *all* violations at once;
-6. provenance (source path, content hash, schema version) travels with the result;
-7. ``null`` is a hard error - never a fallback to a default;
-8. test injection is possible from an in-memory mapping through the same path.
+Two implementation clarifications are documented in
+:mod:`core.params.loader` (CL-1: scope of V1; CL-2: V11 made concrete).
 """
 
 from __future__ import annotations
 
+from core.params.loader import ParamLoader
 from core.params.schema import (
     BodyParams,
     ControlLimits,
@@ -45,12 +36,13 @@ from core.params.schema import (
     MotorParams,
     ParamConsistencyError,
     ParamError,
-    ParamLoader,
+    ParamLoaderProtocol,
     ParamMissingError,
     ParamProvenance,
     ParamRangeError,
     ParamStatus,
     ParamUnconfirmedError,
+    ParamValidationError,
     ParamValueError,
     QuadParams,
     RotorSpec,
@@ -78,11 +70,13 @@ __all__ = [
     "ParamConsistencyError",
     "ParamError",
     "ParamLoader",
+    "ParamLoaderProtocol",
     "ParamMissingError",
     "ParamProvenance",
     "ParamRangeError",
     "ParamStatus",
     "ParamUnconfirmedError",
+    "ParamValidationError",
     "ParamValueError",
     "QuadParams",
     "RotorSpec",

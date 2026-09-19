@@ -45,12 +45,13 @@ __all__ = [
     "MotorParams",
     "ParamConsistencyError",
     "ParamError",
-    "ParamLoader",
+    "ParamLoaderProtocol",
     "ParamMissingError",
     "ParamProvenance",
     "ParamRangeError",
     "ParamStatus",
     "ParamUnconfirmedError",
+    "ParamValidationError",
     "ParamValueError",
     "QuadParams",
     "RotorSpec",
@@ -108,9 +109,30 @@ class ParamRangeError(ParamError):
 
 
 class ParamConsistencyError(ParamError):
-    """V5/V6/V7/V11 - individually valid values that contradict each other."""
+    """V5/V6/V7/V11/V12/V13/V14 - individually valid values that contradict each other."""
 
-    rule_ids = ("V5", "V6", "V7", "V11")
+    rule_ids = ("V5", "V6", "V7", "V11", "V12", "V13", "V14")
+
+
+class ParamValidationError(ParamError):
+    """Aggregate raised once when a load attempt produced one or more violations.
+
+    Contract C5 requires a single failure that reports *every* violation rather
+    than stopping at the first one. ``violations`` holds the individual
+    :class:`ParamError` instances, each carrying its own ``key_path`` and
+    ``rule_ids``.
+    """
+
+    rule_ids = ("C5",)
+
+    def __init__(self, violations: list[ParamError] | tuple[ParamError, ...]) -> None:
+        self.violations: tuple[ParamError, ...] = tuple(violations)
+        summary = "; ".join(str(v) for v in self.violations)
+        super().__init__(f"{len(self.violations)} parameter violation(s): {summary}")
+
+    def key_paths(self) -> tuple[str, ...]:
+        """Every reported key path, in reporting order."""
+        return tuple(v.key_path for v in self.violations if v.key_path)
 
 
 # =============================================================================
@@ -401,12 +423,12 @@ class SimulationParams:
 # Loader interface - signatures frozen, implementation deferred
 # =============================================================================
 @runtime_checkable
-class ParamLoader(Protocol):
-    """The one sanctioned way to obtain parameters.
+class ParamLoaderProtocol(Protocol):
+    """The frozen shape of a parameter loader (Phase 1 contract, C1-C10).
 
-    Implementations must satisfy the eight contract points listed in
-    ``core/params/README.md``. In particular: no global mutable cache, no default
-    substitution for ``null``, and validation that reports every violation at once.
+    ``core.params.loader.ParamLoader`` is the sanctioned implementation.
+    The protocol is kept separate so an alternative loader (e.g. a fixture
+    loader) can be substituted in tests without weakening the contract.
     """
 
     def load(self, path: str | Path) -> QuadParams:
@@ -416,8 +438,8 @@ class ParamLoader(Protocol):
     def from_mapping(self, mapping: Mapping[str, Any]) -> QuadParams:
         """Build a parameter set from an in-memory mapping (test injection).
 
-        Must run exactly the same validation as :meth:`load`, so a test can never
-        bypass the contract.
+        MUST run exactly the same validation as :meth:`load`, so a test can never
+        bypass the contract (C8).
         """
         ...
 
@@ -425,21 +447,19 @@ class ParamLoader(Protocol):
 def load_params(path: str | Path) -> QuadParams:
     """Load and validate ``configs/quad_params.yaml``.
 
-    PHASE 1: interface only - always raises :class:`NotImplementedError`.
-    Phase 2 implements it. See ``core/params/README.md`` for the full contract.
+    Thin re-export of :meth:`core.params.loader.ParamLoader.load`, kept as a
+    module-level function because it is the frozen public entry point (C1).
     """
-    raise NotImplementedError(
-        "Phase 1 freezes the parameter interface only; the loader is implemented in Phase 2. "
-        "See core/params/README.md and docs/parameter_management.md §7."
-    )
+    from core.params.loader import ParamLoader
+
+    return ParamLoader().load(path)
 
 
 def load_simulation_params(path: str | Path) -> SimulationParams:
     """Load and validate ``configs/simulation_params.yaml``.
 
-    PHASE 1: interface only - always raises :class:`NotImplementedError`.
+    Thin re-export of :meth:`core.params.loader.ParamLoader.load_simulation_params`.
     """
-    raise NotImplementedError(
-        "Phase 1 freezes the parameter interface only; the loader is implemented in Phase 2. "
-        "See core/params/README.md."
-    )
+    from core.params.loader import ParamLoader
+
+    return ParamLoader().load_simulation_params(path)
