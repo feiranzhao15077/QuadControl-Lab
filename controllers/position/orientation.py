@@ -62,23 +62,32 @@ def thrust_direction_from_force(force_world_N: np.ndarray, *, epsilon_N: float) 
 def build_reference_rotation(thrust_direction_world: np.ndarray, yaw_ref_rad: float) -> np.ndarray:
     """``R_wb`` whose third column is the thrust direction and whose heading is ``yaw``.
 
-    ``P4-AT-3``/``P4-AT-4``. Columns are the body axes expressed in the world frame:
+    ``P4-AT-3``/``P4-AT-4``. The body ``x`` axis is the requested heading projected into
+    the plane perpendicular to the thrust, and the rest of the frame follows:
 
-        x_b = normalize( y_c x b )     where y_c = z_w x b   (b = thrust direction)
+        x_b = normalize(h - (h . b) b)      h = [cos yaw, sin yaw, 0]
         y_b = b x x_b
         z_b = b
 
-    so ``R @ z_b = b`` holds by construction (the thrust points where asked) and
-    ``x_b`` is orthogonal to ``b`` (tilt never leaks into heading).
+    so ``R @ z_b = b`` (the thrust points where asked), ``x_b . b = 0`` (tilt never leaks
+    into heading) and ``R`` is right-handed by construction.
 
-    DEGENERACY. ``z_w x b`` vanishes when the thrust is exactly vertical, which is the
-    *common* case (hover). Then the heading itself supplies the missing direction:
-    ``y_c = z_w x h_ref_w``. The result is an exactly level attitude with the heading
-    reproduced precisely - not an approximation. The anti-parallel case
-    (``b = -z_w``) is unreachable in this platform because ``F_z >= 0`` and the tilt
-    bound keeps ``b`` inside a cone about ``+z_w`` well short of 90 degrees
-    (``P4-CP-3``), so no inverted branch is implemented; the formula above simply
-    continues to hold if it ever were reached.
+    WHY THE HEADING IS PROJECTED RATHER THAN CROSSED
+    ------------------------------------------------
+    An earlier version derived ``x_b`` from ``(z_w x b) x b``. That frame was orthonormal
+    with ``det = +1`` and satisfied ``R @ z_b = b`` - so a test checking only those
+    properties passed - but for a tilt in the ``+x`` direction it produced
+    ``x_b = -h``, i.e. a **180 degree yaw** reference. The vehicle then had to rotate a
+    half turn to "track" it, which in closed loop showed up as lateral drift. Projecting
+    the heading is both simpler and correct at every tilt, including zero: at ``b = z_w``
+    it degenerates to ``x_b = h`` exactly, and at ``b = -z_w`` it is the 180 degree yaw
+    (the one place where that is the right answer).
+
+    DEGENERACY. The projected heading vanishes only when the thrust is parallel to the
+    heading, i.e. a horizontal thrust - unreachable here because ``F_z >= 0`` and the tilt
+    bound keeps ``b`` inside a cone about ``+z_w`` well short of 90 degrees (``P4-CP-3``).
+    The check below nevertheless refuses to invent a frame in that case rather than
+    silently returning an arbitrary axis.
     """
     b = np.asarray(thrust_direction_world, dtype=float).reshape(-1)
     if b.shape != (3,):
@@ -88,24 +97,18 @@ def build_reference_rotation(thrust_direction_world: np.ndarray, yaw_ref_rad: fl
         raise ValueError("thrust_direction_world must be non-zero")
     b = b / norm
 
-    z_world = np.array([0.0, 0.0, 1.0], dtype=float)
     heading = np.array([np.cos(yaw_ref_rad), np.sin(yaw_ref_rad), 0.0], dtype=float)
-
-    y_c = np.cross(z_world, b)
-    if float(np.linalg.norm(y_c)) <= _TILT_DEGENERACY_EPSILON:
-        # Vertical thrust: the heading picks the frame. `z_w x h` is perpendicular to
-        # both, so `x_b = normalize(y_c x b)` lands exactly on `h`.
-        y_c = np.cross(z_world, heading)
-        if float(np.linalg.norm(y_c)) <= _TILT_DEGENERACY_EPSILON:  # pragma: no cover
-            # Only reachable for a non-finite heading, which the reference types reject.
-            raise ValueError("cannot build a reference frame from this heading")
-
-    x_b = np.cross(y_c, b)
-    x_b = x_b / float(np.linalg.norm(x_b))
+    x_b = heading - float(heading @ b) * b
+    x_norm = float(np.linalg.norm(x_b))
+    if x_norm <= _TILT_DEGENERACY_EPSILON:
+        raise ValueError(
+            "the thrust direction is parallel to the heading, so no unique reference frame "
+            "exists; this is unreachable while the tilt bound keeps the thrust near +z_w"
+        )
+    x_b = x_b / x_norm
     y_b = np.cross(b, x_b)
 
-    rotation = np.column_stack((x_b, y_b, b))
-    return rotation
+    return np.column_stack((x_b, y_b, b))
 
 
 def quaternion_from_matrix(rotation: np.ndarray) -> np.ndarray:

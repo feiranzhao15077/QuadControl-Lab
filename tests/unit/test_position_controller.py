@@ -305,17 +305,79 @@ def test_tilt__at_the_bound__thrust_equals_vertical_force_over_cos(
 
 
 def test_tilt__reference_rotation__third_column_is_the_thrust_direction() -> None:
-    """`R @ z_b = b` by construction, and the frame is orthonormal with det = +1."""
+    """`R @ z_b = b` by construction, and the frame is orthonormal with det = +1.
+
+    These four properties are necessary but **not sufficient**: an earlier version of the
+    builder satisfied every one of them while producing a 180 degree yaw (its `x_b` was
+    `-h`, not `h`). The heading assertion below is what actually pins the convention, and
+    it is deliberately part of this test so the two can never drift apart again.
+    """
     direction = np.array([0.3, -0.4, 0.8660254037844386])
     direction = direction / np.linalg.norm(direction)
+    yaw = 0.7
 
-    rotation = build_reference_rotation(direction, 0.7)
+    rotation = build_reference_rotation(direction, yaw)
 
     assert rotation[:, 2] == pytest.approx(direction, abs=1e-12)
     assert rotation.T @ rotation == pytest.approx(np.eye(3), abs=1e-12)
     assert float(np.linalg.det(rotation)) == pytest.approx(1.0, rel=1e-12)
     # Tilt must not leak into heading: x_b is orthogonal to the thrust direction.
     assert float(rotation[:, 0] @ direction) == pytest.approx(0.0, abs=1e-12)
+    # ... and the heading must point the SAME WAY as the heading vector, not opposite.
+    heading = np.array([math.cos(yaw), math.sin(yaw), 0.0])
+    assert float(rotation[:, 0] @ heading) > 0.0
+
+
+@pytest.mark.parametrize("yaw", [0.0, 0.35, -0.8, 1.9, -2.9])
+def test_tilt__reference_rotation__pure_x_tilt_does_not_flip_the_heading(yaw: float) -> None:
+    """The regression guard for the 180 degree yaw defect.
+
+    A tilt purely in ``+x_w`` (the horizontal recovery direction) with a heading that is
+    NOT aligned with it is exactly the case the original construction got wrong: it
+    produced ``x_b = -h``, forcing the attitude loop into a half turn. Orthonormality,
+    ``det = +1`` and ``R @ z_b = b`` all held, so nothing else in this file noticed.
+
+    The assertion is the *defining* property rather than a closed-form value: ``x_b`` is
+    the heading projected into the plane perpendicular to the thrust and renormalised.
+    A sign flip fails it immediately; the projection's own cosine loss does not have to be
+    re-derived in the test.
+    """
+    tilt = 0.25
+    direction = np.array([math.sin(tilt), 0.0, math.cos(tilt)])
+    heading = np.array([math.cos(yaw), math.sin(yaw), 0.0])
+
+    rotation = build_reference_rotation(direction, yaw)
+
+    projected = heading - float(heading @ direction) * direction
+    expected_x_b = projected / np.linalg.norm(projected)
+    assert rotation[:, 0] == pytest.approx(expected_x_b, abs=1e-12)
+    assert rotation[:, 2] == pytest.approx(direction, abs=1e-12)
+    # The heading must point forward along x_b, never backwards.
+    assert float(rotation[:, 0] @ heading) > 0.0
+
+
+@pytest.mark.parametrize("tilt", [0.0, 0.05, 0.2, 0.5])
+def test_tilt__reference_rotation__heading_is_never_flipped_at_zero_yaw(tilt: float) -> None:
+    """At a commanded heading of zero the body `x` axis is exactly ``+x_w``-ward.
+
+    With the heading in the tilt plane the projection is exact, so ``x_b`` aligns with
+    ``h`` up to the ``cos(tilt)`` that the orthogonalisation must remove. A 180 degree
+    error would make this negative.
+    """
+    direction = np.array([math.sin(tilt), 0.0, math.cos(tilt)])
+    rotation = build_reference_rotation(direction, 0.0)
+
+    assert float(rotation[0, 0]) > 0.0
+    assert float(rotation[:, 0] @ np.array([1.0, 0.0, 0.0])) == pytest.approx(
+        math.cos(tilt), abs=1e-12
+    )
+
+
+def test_tilt__reference_rotation__unreachable_horizontal_thrust_is_refused() -> None:
+    """A thrust parallel to the heading leaves no unique frame; refuse rather than guess."""
+    with pytest.raises(ValueError, match="parallel to the heading"):
+        # Thrust along +x_w with the heading also +x_w.
+        build_reference_rotation(np.array([1.0, 0.0, 0.0]), 0.0)
 
 
 def test_tilt__quaternion_conversion__is_unit_and_scalar_non_negative() -> None:
