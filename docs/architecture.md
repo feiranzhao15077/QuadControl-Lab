@@ -454,6 +454,7 @@ def step(f, state, dt, **kwargs) -> next_state
 | D-052 | **控制器编排边界冻结（Phase 3B-3b-3）**：新增 `controllers/pipeline.py`，把 `attitude → rate → wrench → mixer` 的**调用边界**固化为**只做编排、不含控制律**的一层。冻结六项：① **顺序**——姿态环先、速率环后，每周期各调用**恰好一次**（反向不可表达：速率环的参考就是姿态环的输出，AT-38/D-033）；② **step 生命周期**——一次 `step` = 读状态 → 两次环调用 → 返回记录，**不调用 `allocate`**（`Wrench` 就是分配器输入，F2/F3）、不积分、不推进时间、不读时钟、不计算推力，且编排层**不持有需要复位的状态**（故无 `reset()`）；③ **`dt` 传递**——`dt` 的**唯一所有者是注入点**（速率环，D-035），编排层**不选择、不推导、不覆盖**，而是**要求调用方显式给出并校验**（>0、有限、与速率环周期相差 ≤1e-9 相对），不符即 `PipelineStepError` 且不推进计数器——使 `dt_physics_s` 被误传时**不可能悄悄通过**；④ **state 读取**——只读 `attitude_wb` 与 `angular_velocity_body_radps`，不写状态、不转发位置/速度（属外环 Phase 4/估计器 Phase 5）、不由 `ω_b` 反推四元数、不对参考差分；⑤ **`AttitudeCommand` → 速率环**——**对象同一性**直接传递，**禁止适配器**（适配器意味着契约漂移，字段拷贝会让单测全绿而接口已变）；⑥ **`AllocationFeedback` 回流**——**只到速率环**（D-034/AT-36：姿态环无累积可冻结），**原样透传不缓存**，因此 AC-22 的"上一步"语义既不减少也不增加延迟，并把 `step_index` 回显进记录使该延迟在日志中显式可见。**分层归属**：编排一条只向下调用的序列属 **L3**，放在 `controllers/` 而非 `simulation/`（后者会倒置调用方向，A1/A2） | FROZEN (Phase 3B-3b-3 交付) | `controllers/pipeline.py`、`tests/unit/test_controller_pipeline.py`（39 项）、`docs/control/phase3b3b3_decisions.md`（PB-1…PB-6 与端到端双延迟恒等式） |
 | D-053 | **最小闭环验证层冻结（Phase 3B-3c）**：新增 `experiments/closed_loop_verification.py`——把 `attitude → rate → wrench → allocate → motor → dynamics → state` 接成可运行的环，**只做编排、记录与验证**，不含控制律、不含新物理。归属 **L5**（规则 A5 允许 `experiments/` 依赖任何层；`simulation/` 在控制层之下，放那里会倒置调用方向 A1/A2）。**四条设计裁决**：① **时间推进**——验证层内**本地**实现定步长 RK4，只评估冻结的状态方程并实现冻结的再归一化策略（S-2），归一化**前**的模长偏差记入 `QuaternionHealth`（M-06 可观测量）；**它不是** `simulation/integrator`，Phase 6 必须独立实现（该边界后由 **D-054** 冻结为 *verification-only*）。② **推力取物理平衡** `T = m·g`，**不用**夹具合成 `kT` 推导（两者不是同一架飞机），否则验证层自身引入错误工作点。③ **矩臂由 `rotor_forces` 的逐旋翼力复合**（`τ_x = Σy_iT_i`、`τ_y = −Σx_iT_i`、`τ_z = Στ_z,i`，D-15/D-16），**不读回** `achieved_wrench`——从实际交付的旋翼力复合才可能暴露"分配器自述与实际不一致"；并有测试证明该复合与冻结混控矩阵第 2/3 行一致。④ **失败不修需求**：分配失败时按 AS-4 取零执行力矩（物理上确实没有转子指令），失败被**记录**且运行**继续**。**可执行证据**：20 项 `tests/physics/` 闭环断言——误差单调衰减、AT-19 符号链、混控↔电机往返（S-42 精神）、四元数健康（M-06/S-41）、**失败步积分逐分量位相等**（RC-AW4 / S-37 ①）、失败不改 `w`（FB-4 / NF-1）、逐位确定性、时间只来自步序号 | FROZEN (Phase 3B-3c 交付) | `experiments/closed_loop_verification.py`、`tests/physics/test_closed_loop_attitude.py`（20 项）、`docs/control/phase3b3c_decisions.md`（VC-1…VC-4 与实测结果表） |
 | D-054 | **Phase 3B-3c 裁决同步（关闭 2 项、延期 2 项，并冻结"进入 Phase 4 前不得改动"清单）**：① **`P3B3C-O-1` 关闭**——验证层的 RK4 **仅用于验证**（*verification-only*）：Phase 6 的 `simulation/integrator` **必须独立实现**为可复用纯步进函数并与 `simulation_params.yaml` 全契约对齐，**禁止**把 `experiments/closed_loop_verification.py` 的循环提升为正式积分器（把验证捷径带进产物）。② **`P3B3C-O-3` 关闭**——`ClosedLoopLog.to_rows()` **被接受为 Phase 6 日志基线**，**但不是冻结的最终 schema**：字段集仍可增删，正式 schema 属 Phase 6（O-7 未决），任何变更须走 ADR；已冻结的是它服务的**契约**（D-028 四字段，现含其中三项，`timestamp` 用仿真时间）。③ **`P3B1-O-1` 延期**——惯量**统一组合入口暂不决定**，**保持由验证层注入**（现状不变；验证层继续充当 D-038 所指的"调用方/夹具"），与 `P3B3B3-O-1` 同源。④ **`P3B3C-O-2` 延期至 Phase 6**——饱和 + 分配失败的**工况级**闭环测试（**契约级**已由 20 项物理验证覆盖：S-37 ① 失败步积分逐分量位相等、④ 不隐藏/不 clip/不自动终止）。⑤ **冻结禁止**：在进入 altitude/position（Phase 4）之前，**不得修改** controller、`core/mixer`、`AllocationFeedback` 契约——即 **D-033 / D-034 / D-038 / D-041 / D-052 / D-053 全部保持原样** | FROZEN (Phase 3B-3c 裁决同步) | 审核裁决；`docs/control/phase3b3c_decisions.md`（§6 状态表、VC-2）、`experiments/closed_loop_verification.py`（模块 docstring 与 `to_rows` 的裁决标注）、`docs/architecture.md` §10.8 |
+| D-055 | **控制基线发布（Phase 3B-3d）**：新增 `docs/control/control_baseline_release.md`，对已冻结的控制侧做**只读汇总**——**不新增控制算法、不修改任何代码、不进入 altitude/position**（本阶段只新增该文档与本节本行）。**五项交付**：① **组件汇总**——`AttitudeController`（外环，无积分 D-036／无 D 项 AT-21，仅 P + 方向保持倾斜限幅 + 逐分量偏航限幅 + 参考前馈，发布 `AttitudeCommand` 而非 `Wrench` D-041）· `RateController`（内环，唯一积分状态 ξ 与唯一 `AllocationFeedback` 消费者 D-034/AT-36，推力原样透传 RC-8，调用顺序 PID→FF→限幅→`I`→陀螺→限幅 RC-U15）· `ControllerPipeline`（L3 编排，先姿态后速率、`dt` 只校验不拥有、反馈只回速率环且不缓存以精确保留 AC-22 一步延迟）· `ClosedLoopVerification`（L5，局部 RK4 仅验证用、`T = m·g`、矩臂由转子力复合、失败记录不修复）。② **公式→代码映射**——按 `文件:行号` 逐条锚定姿态环 E-1…C-6、速率环 R-1…R-12、编排恒等式 P-1…P-5、验证层 V-1…V-6，并**再次显式登记 AT-10 更正**（矩阵形式 `[v]×v ≡ 0` 退化为 `2·q_e,w·q_e,vec`、模长 `sin θ`、180° 归零，**实现保留 `e_att = 2·vec(q_e)`**，CL-11）。③ **已验证/未验证清单**——把"已验证"重新定义为"**在冻结参数集与明确列举的工况下有可执行证据**"，并逐条写明**为什么不能声称**与**承接阶段**：全局渐近稳定性、大角机动、饱和+分配失败工况级、执行机构动力学、离散化稳定性边界、抗饱和恢复行为、惯量组合入口、正式积分器、日志 schema、`regression`（**已声明但 0 项**）、altitude/position、估计器、分配最优性。④ **Phase 4 入口条件**——G-1…G-6 硬性前置 + C-1…C-11 设计约束（外环只产 `total_thrust_N` 与 `AttitudeReference`；不得旁路 `AllocationFeedback`；不得读文件/依赖 `ParamLoader`/import `core.dynamics`；新增益必须注入并经 `core/params` 类型化；命名遵循单位后缀；`max_thrust_N` 离 `null` 须给可行性依据；新控制值默认 CH；不得提升验证层 RK4 为正式积分器 D-054①；不得把 `to_rows()` 当冻结 schema D-054②；不得顺带决定惯量入口 D-054③）。⑤ **ADR 只读一致性扫描**——`docs/architecture.md` §9 共 **54 行 / D-001…D-054**：**无缺号、无重复、严格升序、54/54 行均为 4 列、`决策` 与 `依据` 列无空值、全部以 `FROZEN` 开头**（无 `PROPOSED`/`SUPERSEDED`/`DEPRECATED` 残留）。**扫描排除一处疑似异常**：按字符统计时 D-034（7 个）与 D-045（6 个）看似多列，实为**正确转义的 `\|`**（`Wrench\|None`、`str\|None`、`Mapping[str, float] \| None`），剔除转义后均为标准 4 列，**非表格损坏**。**只报告不修改**：状态列的阶段标注粒度不统一（Phase 1 有四种写法、`审核完成` 与 `裁决同步` 混用），语义均为"已冻结"，留待下次触及 §9 时统一。**基线可执行状态**：`538 passed`（unit 432／physics 106／regression 0；控制相关 250 项）、`ruff` 干净、`mypy` 40 文件 0 问题 | FROZEN (Phase 3B-3d 基线发布) | `docs/control/control_baseline_release.md`（§1 组件、§2 映射、§3 清单、§4 入口条件、§5 扫描报告、§7 开放项 `P3B3D-O-1…O-5`）；汇总 D-033…D-054，未修改任何被汇总对象 |
 
 ---
 
@@ -586,6 +587,7 @@ Phase 3B-3a（控制参数体系迁移与 `ParamLoader` 支持）的裁决见 **
 | **3B-3b-2** | 姿态环实现 `controllers/attitude/` + 59 项测试；AT-10 更正 | CL-11…CL-15；`R3B-O-9` / `R3B-O-10` 已关闭 |
 | **3B-3b-3** | 编排边界 `controllers/pipeline.py` + 39 项测试 | **D-052**；开放项 `P3B3B3-O-1…O-5` |
 | **3B-3c** | 最小闭环验证层 `experiments/closed_loop_verification.py` + 20 项物理验证 | **D-053**；开放项 `P3B3C-O-1…O-5` |
+| **3B-3d** | **控制基线发布** `docs/control/control_baseline_release.md`（只读汇总，**未改动任何代码**） | **D-055**；开放项 `P3B3D-O-1…O-5` |
 
 **闭环实测（冻结基线，5° 滚转释放，2 s）**：`|e_att|` `8.72e-2 → 1.26e-4`（逐周期单调不增）、
 分配失败 0、四元数归一化前漂移 `2.2e-16`（阈值 `1e-10`）、速率残差 `≈1.2e-3 rad/s`
@@ -601,6 +603,21 @@ Phase 3B-3a（控制参数体系迁移与 `ParamLoader` 支持）的裁决见 **
 `R3B-O-6…O-8`、`P3B3C-O-4`（指标计算，Phase 6）、`P3B3C-O-5`（闭环测试时长 / CI），
 以及验证条目正式编号登记（`P3A-O-5` / `P3B1-O-8` / `P3B2-O-7`，**新增 20 项闭环断言
 同样需要一个编号空间**）。
+
+**Phase 3B-3d 基线发布登记**（D-055）：新增 `docs/control/control_baseline_release.md`——
+控制侧只读汇总（组件 / 公式→代码映射 / 已验证·未验证清单 / Phase 4 入口条件 /
+ADR 一致性扫描报告）。**本阶段只动文档**：未新增控制算法、未修改 controller 或
+`core/mixer`、未进入 altitude/position。**ADR 扫描结论**：§9 共 **55 行**
+（`D-001…D-055`）**无缺号、无重复、严格升序、全部 4 列、全部 `FROZEN`**；
+D-034/D-045 曾因**正确转义的 `\|`** 在字符计数中看似多列，剔除转义后均为标准 4 列
+——**非表格损坏**。**新开放项**：`P3B3D-O-1`（ADR 状态列阶段标注粒度不统一，
+**只报告不修**）、`P3B3D-O-2`（`README.md` 测试数过时 288→**538**，**未授权修改**）、
+`P3B3D-O-3`（`regression` 标记**已声明但 0 项**）、`P3B3D-O-4`（大角机动与饱和工况的
+闭环证据）、`P3B3D-O-5`（参考项目证据等级停留在【S】，无钉住提交）。
+
+**基线可执行状态（`HEAD = c975022` + 本阶段文档）**：`pytest` **538 passed**
+（`unit` 432 / `physics` 106 / `regression` 0；控制相关 250 项）、`ruff` 干净、
+`mypy` 40 文件 0 问题。
 
 > **进入 Phase 4 前的冻结禁止（D-054 ⑤）**：**不得修改** controller、`core/mixer`、
 > `AllocationFeedback` 契约。即 **D-033 / D-034 / D-038 / D-041 / D-052 / D-053 全部保持原样**。
