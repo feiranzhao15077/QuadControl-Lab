@@ -13,7 +13,7 @@
 > 若将来要对真实平台做物理辨识，那是**另一项工作**：需要实测数据、误差界与辨识方法说明，
 > 结果应作为**新的一份基准**（新的 `baseline_id` / 新哈希）引入，而不是修改本文件。
 
-**对应配置**：`configs/quad_params.yaml`（schema `2.3.0`）
+**对应配置**：`configs/quad_params.yaml`（schema `2.4.0`）
 **冻结阶段**：Phase 2.6 — Baseline Physical Configuration Freeze（物理量）；
 Phase 3B-3a — Control Parameter System（§2.6 控制增益）
 **裁决记录**：`configs/quad_params.yaml` 的 `meta.confirmed_items` → **CF-15**（物理量）；
@@ -430,7 +430,7 @@ TWR = T_max / (m·g) = (N·k_T·ω_max²) / (m·g)
 
 | 文件 | SHA-256 |
 |---|---|
-| `configs/quad_params.yaml` | `c82d0c38fe868e1ce5b7b1356631f60ff20f4b77f605cc980bca267b9ef40ad6` |
+| `configs/quad_params.yaml` | `c479b5efb961eb0669dd96bf542b37bf04cf40458797c828f7f244bd8b02ee28` |
 | `configs/simulation_params.yaml` | `496812f44f18863643916c0a5d11fff48d77de5d0f3eef2a7b6ce7dd254c71df` |
 
 > **哈希历史（可追溯，SEP-3）**
@@ -439,7 +439,8 @@ TWR = T_max / (m·g) = (N·k_T·ω_max²) / (m·g)
 > |---|---|---|
 > | Phase 2.6 | `8ea2ba68…4551d64` | 物理基准值填入（schema 2.2.0） |
 > | Phase 3B-3a（交付） | `c9ea75d6…64a2ccf` | `control` 组类型化 + 填充；`max_tilt_rad` 迁入 `control.attitude`（schema 2.3.0）。**物理量未变** |
-> | **Phase 3B-3a（裁决同步，当前）** | **`c82d0c38…f40ad6`** | **仅 `kp_att_*`：`4.0` → `2.0`**（裁决 **D-051**：baseline 不贴 `kp_rate/5` 边界，改为 `0.1·kp_rate`）。**物理量与其余控制值未变** |
+> | Phase 3B-3a（裁决同步） | `c82d0c38…f40ad6` | 仅 `kp_att_*`：`4.0` → `2.0`（裁决 **D-051**）。**物理量与其余控制值未变** |
+> | **Phase 4-4（当前）** | **`c479b5ef…b02ee28`** | **外环参数落盘**：`control.altitude` / `control.position` 类型化并填充，`limits.max_thrust_N` 由 `null` → `20.0`（schema **2.4.0**）。**物理量与内环控制值未变** |
 >
 > 只记录**当前**哈希是 SEP-3 的要求；历史值仅用于说明"为什么哈希变了"——
 > 引用实验结果时必须使用**当前**值。

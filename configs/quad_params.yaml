@@ -86,10 +86,17 @@
 # =============================================================================
 
 meta:
-  schema_version: "2.3.0"        # BUMPED (Phase 3B-3a): control groups became typed,
-                                 # populated and required; max_tilt_rad moved under
-                                 # control.attitude. Breaking KEY change, so a bump is
-                                 # mandatory (docs/parameter_management.md §4.2 / §8).
+  schema_version: "2.4.0"        # BUMPED (Phase 4-4 / D-060): the outer-loop groups
+                                 # control.altitude and control.position became typed
+                                 # and populated, and limits.max_thrust_N left null.
+                                 # ADDITIVE KEY change - no existing key changed meaning
+                                 # or was renamed, and both new groups stay OPTIONAL
+                                 # (CL-1), so a 2.3.0 file still loads. The bump is
+                                 # mandatory because the key set grew
+                                 # (docs/parameter_management.md §4.2 / §8).
+                                 # Previous: "2.3.0" (Phase 3B-3a) - control groups
+                                 # typed/required and max_tilt_rad moved under
+                                 # control.attitude; that one WAS breaking.
   status: "confirmed"            # Phase 2.6: baseline values frozen
   confirmed_by: "project lead - Phase 2.6 directive (physical) / Phase 3B-3a directive (control)"
   confirmed_at: "2026-09-19"
@@ -457,14 +464,84 @@ control:
                                        #  the platform discipline (gravity_mps2,
                                        #  arm_length_m, omega_max_radps) - no bare
                                        #  `max_yaw_rate` / `yaw_rate_limit` form is allowed
-  # ---------------- not designed yet (Phase 4) ----------------
-  altitude: null                       # Phase 4 (owned by controllers/position, CF-7)
-  position: null                       # Phase 4
+  # ---------------- outer loop (Phase 4-4 / D-059 / D-060) ----------------
+  # UNITS. An outer-loop gain maps a POSITION error to an ACCELERATION, so it is
+  # 1/s^2 - NOT the 1/s of kp_rate_*/kp_att_*. kd is 1/s and the integral state is
+  # in m*s. The three factor to m/s^2 as kp*e_p, kd*e_v and ki*xi respectively
+  # (P4-3-D1). Do not reuse an inner-loop integral limit here: different dimension.
+  #
+  # CLASSIFICATION (D-050): every value below is a
+  # `simulation baseline design choice` (CH). Bandwidths, damping ratios and
+  # margins are choices; nothing here is measured, and nothing is a DV except the
+  # LOWER BOUND of max_thrust_N (>= m*g/cos(theta_max)), which is derived from
+  # physical parameters.
+  #
+  # DERIVATION (D-059 §5). Gains come from a chosen bandwidth omega and damping
+  # zeta via kp = omega^2 and kd = 2*zeta*omega, so every number traces to a
+  # stated choice:
+  #   position: omega = 0.5 rad/s, zeta = 0.9  -> kp = 0.25, kd = 0.9
+  #   altitude: omega = 1.0 rad/s, zeta = 0.9  -> kp = 1.0,  kd = 1.8
+  # Bandwidth ordering (D-057 §11.4): omega_rate(20) >~ omega_att(2)
+  #   >> omega_alt(1.0) > omega_pos(0.5). The position loop sits below the
+  #   altitude loop because the horizontal channel passes through the tilt
+  #   (thrust-direction) path and so carries one more lag.
+  altitude:
+    kp_altitude: 1.0                   # CH-12 [1/s^2] = omega_alt^2 = 1.0^2
+    kd_altitude: 1.8                   # CH-13 [1/s]   = 2*zeta*omega = 2*0.9*1.0
+    ratio_ki_altitude: 0.5             # CH-14 [-]. `ki` is DERIVED as
+                                       #  ratio_ki * kp = 0.5 1/s^2, so the integral
+                                       #  pole sits roughly 2x below the bandwidth.
+                                       #  A ratio, not a gain: CL-4 requires every
+                                       #  `ki_*` to be strictly positive, so an
+                                       #  explicit key could not express a pure-PD
+                                       #  loop. 0 is legal here and means "no
+                                       #  integral" (D-059 §2.4).
+    a_max_up_mps2: 4.903325            # CH-15 [m/s^2] = 0.5*g: a COMMAND SHAPE, not a
+                                       #  capability gate. The vehicle could reach
+                                       #  max_thrust_N/m - g = 20.0 - 9.80665 =
+                                       #  10.19335 m/s^2 (V15 checks this), so the
+                                       #  bound is not the binding constraint.
+    ratio_max_down_altitude: 0.5       # CH-16 [-]. a_max_down = ratio * g = 4.903325.
+                                       #  Dimensionless on purpose: P4-FV9 gives a
+                                       #  PHYSICAL floor of g (thrust cannot be
+                                       #  negative), so an absolute key above g would
+                                       #  be a silently dead limit. The ratio form
+                                       #  makes ratio <= 1 structural.
+    integral_limit_altitude_m: 2.0     # CH-17 [m*s] numerical protection on xi_z,
+                                       #  NOT the anti-windup mechanism (that is the
+                                       #  conditional-integration gate g_sat). Should
+                                       #  never engage in normal flight; the projection
+                                       #  flag is therefore an anomaly signal. Note the
+                                       #  unit is m*s because xi integrates metres.
+  position:
+    kp_position: 0.25                  # CH-18 [1/s^2] = omega_pos^2 = 0.5^2
+    kd_position: 0.9                   # CH-19 [1/s]   = 2*zeta*omega = 2*0.9*0.5
+    ratio_ki_position: 0.4             # CH-20 [-]. ki = ratio_ki * kp = 0.1 1/s^2.
+                                       #  Horizontal-only: the vertical channel lives
+                                       #  in control.altitude, and a `_z` key here is
+                                       #  rejected as unknown (P4-PO-1). There is also
+                                       #  no a_max_horizontal key: the horizontal bound
+                                       #  is DERIVED per step from max_tilt_rad and the
+                                       #  current vertical force (P4-FV4).
+    integral_limit_position_m: 2.0     # CH-21 [m*s] magnitude bound on the vector xi_xy.
+                                       #  A MAGNITUDE, not a per-component clip: clipping
+                                       #  components would rotate the integral direction
+                                       #  (P4-IW4).
   # FINAL `limits` SHAPE (D-049): only the actuator-capability bound lives here.
   # `max_tilt_rad` is an ATTITUDE constraint and belongs to `control.attitude`
   # (D-043/D-049); `max_thrust_N` is an ACTUATOR-capability limit and stays here.
   # Neither may be migrated again.
   limits:
-    max_thrust_N: null                 # Phase 4: collective-thrust bound. max_tilt_rad
+    max_thrust_N: 20.0                 # CH-22 [N] collective-thrust bound, consumed by
+                                       #  the OUTER loop (D-049: it bounds the thrust
+                                       #  channel, which belongs to controllers/position).
+                                       #  Its LOWER BOUND is a DV: m*g/cos(theta_max) =
+                                       #  9.80665/0.8660254 = 11.32374 N, below which
+                                       #  the vehicle could not hover at maximum tilt.
+                                       #  Chosen at 20.0 N = 1.77x that bound and 51% of
+                                       #  the capability 4*kT*omega_max^2 = 39.2266 N.
+                                       #  Note this is NOT what limits horizontal
+                                       #  manoeuvring: that is max_tilt_rad (a_horiz,max =
+                                       #  g*tan(30 deg) = 5.66187 m/s^2). max_tilt_rad
                                        #  lives in control.attitude; a copy here is
                                        #  rejected by the loader

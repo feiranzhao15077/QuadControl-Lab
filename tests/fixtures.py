@@ -42,7 +42,7 @@ SYNTHETIC_ROTOR_COUNT = 4
 #: loader, so a schema bump must be reflected in both or the fixture stops
 #: representing a loadable file. Existing tests assert against this constant (or the
 #: repository config) rather than a literal, so a bump changes one line.
-SYNTHETIC_SCHEMA_VERSION = "2.3.0"
+SYNTHETIC_SCHEMA_VERSION = "2.4.0"
 
 # ---------------------------------------------------------------------------
 # Synthetic control parameters (Phase 3B-3a)

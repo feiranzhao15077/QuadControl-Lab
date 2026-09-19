@@ -86,7 +86,7 @@
 | 对象 | 角色 | 字段（**签名级**） | 新增? |
 |---|---|---|---|
 | **`PositionReference`** | 外环**输入** | `position_ref_world_m` · `velocity_ref_world_mps`(opt) · `acceleration_ref_world_mps2`(opt) · `yaw_ref_rad` · `yaw_rate_ref_radps`(opt) | **新** |
-| **`AltitudeReference`** | 高度通道**输入** | `altitude_ref_m` · `climb_rate_ref_mps`(opt) · `acceleration_ref_mps2`(opt) | **新** |
+| **`AltitudeReference`** | 高度通道**输入** | `altitude_ref_m` · `climb_rate_ref_mps`(opt) · `acceleration_ref_mps2`(opt) · **`yaw_ref_rad`（必填）** | **新** |
 | **`AttitudeReference`** | 姿态环**输入** | `q_ref_wb` · `omega_ref_ff_body_radps`(opt) · `alpha_ref_body_radps2`(opt) | 已冻结（D-041） |
 | **`OuterLoopCommand`** | 外环**输出**（两路合一） | `attitude_reference: AttitudeReference` · `total_thrust_N: float` | **新** |
 | **`Wrench`** | rate 环输出 / mixer 输入 | `total_thrust_N` · `torque_body_Nm` | 已冻结 |
@@ -115,6 +115,18 @@
    `PositionReference` 在竖直通道上的**特例视图**，不是独立子系统。
 4. `altitude_m` 可从 `QuadState.position_world_m[2]` 或既有属性 `QuadState.altitude_m` 取得
    （**只读**，不新增状态字段）。
+5. **`yaw_ref_rad`：标量，rad，必填**（**Phase 4-3 裁决 `P4-2-O-8`；Phase 4-4 同步**）。
+   * **为什么必填**：约束要求外环输出**保持 `OuterLoopCommand`**，而它**必须**含
+     `AttitudeReference`（`P4-I-3.2`），其 `q_ref_wb` 需要偏航取向（`P4-AT-2`/`P4-AT-3`）。
+     若本对象不携带偏航，外环**只能**假定 `ψ_ref = 0`，把一个**参考自由度静默钉死**，
+     且调用方**无法**表达"定高同时保持航向"这一最基本的定高需求。
+   * **不同步水平字段**：`AltitudeReference` **不**携带 `position_ref_world_m` 等水平量。
+     若携带，它与 `PositionReference` 就**等价**了，两个类型便失去意义；
+     保留两个类型的价值正是"**用类型表达限制**"——它在类型层面**无法**表达水平需求。
+     一致性（`P4-CP-2`）不依赖类型相同，而依赖"共享块唯一实现"。
+   * 校验：有限即可，**不设范围**（偏航是周期量，`±π` 之外亦合法）。
+   * **修订说明**：本条第 5 项为 **Phase 4-4 补齐**。原先（D-056 原文）本表**漏列**该字段，
+     与 Phase 4-3 的裁决不一致；该缺口曾登记为 `P4-3-O-2`，**现已关闭**。
 
 **P4-I-3（`OuterLoopCommand` 语义与不变量）**
 1. `total_thrust_N`：**标量 `float`**，**N**，**沿 `+z_b`**，**必须 `≥ 0` 且有限**。

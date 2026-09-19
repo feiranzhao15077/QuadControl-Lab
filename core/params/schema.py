@@ -450,22 +450,93 @@ class AttitudeControlParams:
 
 @dataclass(frozen=True, slots=True)
 class AltitudeControlParams:
-    """``control.altitude`` - outer-loop altitude channel (owned by ``controllers/position``).
+    """``control.altitude`` - outer-loop altitude channel (Phase 4-4, D-060).
 
-    NOT DESIGNED YET: no Phase 3 document freezes a structure for it, so this class
-    is an intentional empty placeholder and :attr:`ControlParams.altitude` may be
-    ``None``. An empty dataclass is used rather than ``Mapping[str, Any]`` so the type
-    stays explicit and no ``Any`` enters the parameter surface.
+    Owned by ``controllers/position`` (ruling **CF-7**: there is no separate
+    ``controllers/altitude`` package). Frozen by the Phase 4-1/4-2/4-3 designs
+    (D-057 / D-058 / D-059).
+
+    UNITS - the outer loop's gains are NOT frequencies
+    --------------------------------------------------
+    A rate or attitude gain is 1/s because its error is already a rate. An outer-loop
+    gain maps a *position* error to an *acceleration*, so it is **1/s^2**
+    (``docs/control/phase4_parameter_assembly_design.md`` §1, ``P4-3-D1``):
+
+    * ``kp_altitude``            : 1/s^2  (m       -> m/s^2)
+    * ``kd_altitude``            : 1/s    (m/s     -> m/s^2)
+    * ``ratio_ki_altitude``      : dimensionless, ``ki = ratio_ki * kp``
+    * ``a_max_up_mps2``          : m/s^2
+    * ``ratio_max_down_altitude``: dimensionless, ``a_max_down = ratio * g``
+    * ``integral_limit_altitude_m`` : m*s (NOT m: the integral is of a position error)
+
+    WHY ``ki`` IS DERIVED RATHER THAN STORED (D-059 §2.4)
+    ----------------------------------------------------
+    An explicit ``ki_altitude`` key would collide with **CL-4**, which requires every
+    ``ki_*`` to be *strictly positive*: a pure-PD outer loop (``ki = 0``) would then be
+    inexpressible in YAML without relaxing a Phase 3B ruling. Exposing only the
+    dimensionless ratio keeps ``ki`` a **derived** quantity, so CL-4's zero-gain check
+    does not apply and "integral switched off" is expressible with no Phase 3B change.
+    The physical basis is that the integral pole's *relative* position (``ki/kp``) is
+    what actually gets designed (the same idea as D-051 freezing ``kp_att`` by ratio).
+    The ratio is therefore a legitimate **0**; the assembly layer performs the
+    multiplication and this module never sees a ``ki``.
+
+    ``ratio_max_down_altitude`` AND THE PHYSICAL FLOOR
+    --------------------------------------------------
+    Formula ``P4-FV9`` fixes a physical floor on the descent side: thrust cannot be
+    negative, so the achievable downward acceleration cannot exceed free fall, i.e.
+    ``a_max_down <= g``. Storing an absolute ``a_max_down_mps2`` would let a value above
+    that floor be written down - a parameter that can **never take effect**, which is
+    exactly the "silently dead limit" that CL-5 exists to prevent. The ratio form makes
+    the constraint structural: any legal value in ``(0, 1]`` satisfies it.
+
+    The cross-group capability bound ``a_max_up_mps2 <= max_thrust_N / m - g`` is
+    checked by the loader (see ``docs/parameter_management.md`` rule V15) because it
+    needs ``body.mass_kg`` and ``control.limits.max_thrust_N``.
     """
+
+    kp_altitude: float
+    kd_altitude: float
+    ratio_ki_altitude: float
+    a_max_up_mps2: float
+    ratio_max_down_altitude: float
+    integral_limit_altitude_m: float
 
 
 @dataclass(frozen=True, slots=True)
 class PositionControlParams:
-    """``control.position`` - outer-loop 3D position channel (Phase 4).
+    """``control.position`` - outer-loop horizontal channels (Phase 4-4, D-060).
 
-    NOT DESIGNED YET: same status as :class:`AltitudeControlParams` - an explicit
-    empty placeholder, never ``Mapping[str, Any]``.
+    Same unit and derivation discipline as :class:`AltitudeControlParams`: ``kp`` is
+    1/s^2, ``kd`` is 1/s, and the integral is supplied as a dimensionless ratio so that
+    a pure-PD position loop remains expressible under CL-4.
+
+    THE VERTICAL CHANNEL IS NOT DUPLICATED HERE
+    -------------------------------------------
+    Only the two horizontal axes live in this group. The vertical channel belongs to
+    ``control.altitude`` (``P4-PO-1``), and ``docs/control/phase4_parameter_assembly_design.md``
+    §3.3 states explicitly that no ``_z`` key may appear here. A copy would be a second
+    source of truth for one loop.
+
+    NO HORIZONTAL ACCELERATION BOUND IS STORED
+    ------------------------------------------
+    ``a_xy,max`` is *derived* per step from ``theta_max`` and the current vertical force
+    (formula ``P4-FV4``), so there is deliberately no ``a_max_horizontal_mps2`` key: a
+    stored bound could contradict the tilt bound, and the tilt bound is the one the
+    attitude loop actually enforces.
+
+    ``x``/``y`` ARE STRUCTURALLY INDEPENDENT BUT NUMERICALLY ONE PAIR
+    ----------------------------------------------------------------
+    The X airframe is symmetric and ``Ixx == Iyy``, so the design retains a single pair
+    of gains. Should per-axis tuning ever be justified, this class grows explicit
+    ``_x``/``_y`` fields; it is not split now because nothing supports the distinction
+    (D-059 §3.3, tracked as ``P4-2-O-2``).
     """
+
+    kp_position: float
+    kd_position: float
+    ratio_ki_position: float
+    integral_limit_position_m: float
 
 
 @dataclass(frozen=True, slots=True)

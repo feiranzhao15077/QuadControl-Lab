@@ -136,11 +136,16 @@ meta:
 | V12 | **`com_offset_body_m` 必须全为 `0`**。非零值与 `rigid_body_dynamics.md` 公式 D-11（质心形式 Euler 方程）不兼容，属静默错误组合；若将来需要非零偏移，必须先重推动力学并走 ADR（裁决 AS-2 / A-02）。 |
 | V13 | **`first_order_time_constant_s` 必须为 `0`**。非零值要求状态扩维为 `13 + N`，与冻结的 13 维状态定义冲突（裁决 AS-1 / A-06 / A-09）。 |
 | V14 | **文件分离校验**：`quad_params.yaml` 不得含数值方法键（`dt_*`, `integrator_*`, `random_seed`, `float_dtype`, `log_*` 等）；`simulation_params.yaml` 不得含物理量键（`mass_*`, `inertia_*`, `gravity_*`, `*_coefficient_*`, `arm_length_*`, `omega_*` 等）。见 §2 判据 SEP-1…SEP-4。 |
+| V15 | **限幅必须在下层能力之内**（Phase 4-4 / D-060，`control.altitude`）：`a_max_up_mps2 ≤ max_thrust_N / m − g`。该值是外环的**指令整形**上界；若超过`max_thrust_N / m − g`，它在任何周期都会立即饱和，从而**永远不能作为"指令形状"生效**，退化为一个永久钳位——即 CL-5「限幅必须有意义」从"必须为正"推广到"必须可达"。`max_thrust_N` 为 `null` 时跳过（CL-1：未配置不等于错误）。`g` 取 `environment.gravity_mps2`，不得使用硬编码常量。 |
 
 > V5/V6/V7 与 V12/V13/V14 同时是 `tests/unit/` 的参数一致性测试用例来源。
 > 其中 **V12/V13 是"裁决驱动的校验"**：它们把 Phase 1 的三项裁决
 > （AS-1 准静态电机、AS-2 质心重合、AS-3 执行机构限幅）变成**装载期硬错误**，
 > 使"参数与理论不自洽"无法以静默方式通过。
+>
+> **V15 是跨组校验**：它同时需要 `body.mass_kg`、`environment.gravity_mps2`、
+> `control.limits.max_thrust_N` 与 `control.altitude.a_max_up_mps2`，
+> 因此**无法**放在任何单一组的读取器中，只能作为装载器的组间检查。
 
 ---
 

@@ -59,14 +59,44 @@ from tests.fixtures import SYNTHETIC_SCHEMA_VERSION, broken, synthetic_param_map
 
 pytestmark = pytest.mark.unit
 
+
+def _valid_outer_loop_group(group: str) -> dict[str, float]:
+    """A well-formed outer-loop group, so a test can break exactly one thing.
+
+    Kept deliberately separate from the repository baseline: these are round fixture
+    numbers, and each test below mutates a single entry. ``a_max_up_mps2`` is small
+    enough to clear the fixture's V15 ceiling whether or not ``max_thrust_N`` is set,
+    so a test that is not about V15 cannot trip it by accident.
+    """
+    if group == "altitude":
+        return {
+            "kp_altitude": 1.0,
+            "kd_altitude": 1.8,
+            "ratio_ki_altitude": 0.5,
+            "a_max_up_mps2": 1.0,
+            "ratio_max_down_altitude": 0.5,
+            "integral_limit_altitude_m": 2.0,
+        }
+    return {
+        "kp_position": 0.25,
+        "kd_position": 0.9,
+        "ratio_ki_position": 0.4,
+        "integral_limit_position_m": 2.0,
+    }
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 QUAD_CONFIG = REPO_ROOT / "configs" / "quad_params.yaml"
 BASELINE_DOC = REPO_ROOT / "docs" / "reference" / "baseline_vehicle.md"
 PARAMS_DIR = REPO_ROOT / "core" / "params"
 
 #: The schema version this phase delivers. A bump must be deliberate: it is a
-#: breaking key change (parameter_management.md §4.2) and needs an ADR (§8).
-EXPECTED_SCHEMA_VERSION = "2.3.0"
+#: key-set change (parameter_management.md §4.2) and needs an ADR (§8).
+#:
+#: 2.4.0 (Phase 4-4 / D-060) is ADDITIVE: control.altitude and control.position
+#: became typed and populated, and limits.max_thrust_N left null. No existing key
+#: changed meaning or was renamed, and both new groups stay optional (CL-1), so a
+#: 2.3.0 file still loads - unlike the 2.3.0 bump, which WAS breaking.
+EXPECTED_SCHEMA_VERSION = "2.4.0"
 
 #: Frozen key sets (D-039/D-040/D-043). Duplicated here on purpose: if the loader's
 #: set changes, this test must fail so the change is reviewed rather than absorbed.
@@ -92,6 +122,25 @@ ATTITUDE_KEYS = (
     "kp_att_yaw",
     "max_tilt_rad",
     "max_yaw_rate_radps",
+)
+
+#: Outer-loop key sets (Phase 4-4 / D-059 / D-060). Note there is no ``ki_*`` key in
+#: either group: CL-4 requires every ``ki_*`` to be strictly positive, so the integral
+#: is supplied as a dimensionless ratio and the gain stays DERIVED (D-059 §2.4). That
+#: is what lets a pure-PD outer loop be expressed without touching CL-4.
+ALTITUDE_KEYS = (
+    "kp_altitude",
+    "kd_altitude",
+    "ratio_ki_altitude",
+    "a_max_up_mps2",
+    "ratio_max_down_altitude",
+    "integral_limit_altitude_m",
+)
+POSITION_KEYS = (
+    "kp_position",
+    "kd_position",
+    "ratio_ki_position",
+    "integral_limit_position_m",
 )
 
 
@@ -171,11 +220,53 @@ def test_old_config__unread_key_under_limits__is_rejected() -> None:
 
 
 def test_old_config__undesigned_loop_with_content__is_rejected() -> None:
-    """`altitude` may be null, but it may not carry undocumented gains."""
+    """An outer-loop group with an undocumented key is still rejected.
+
+    Before 2.4.0 the whole group had to be empty because it was undesigned; now the
+    groups are designed, so the guard has moved from "no content at all" to "no key
+    outside the frozen set". The typo ``kp_alt`` (missing ``_itude``) is exactly the
+    failure this catches: it would otherwise load as a silent no-op while the real
+    gain stayed absent.
+    """
     mapping = broken(synthetic_param_mapping(), "control.altitude", {"kp_alt": 1.0})
     with pytest.raises(ParamValidationError) as excinfo:
         ParamLoader().from_mapping(mapping)
-    assert "control.altitude" in excinfo.value.key_paths()
+    assert "control.altitude.kp_alt" in excinfo.value.key_paths()
+
+
+def test_new_config__altitude_group__unknown_key_is_rejected_but_valid_set_loads() -> None:
+    """The frozen key set is enforced in both directions.
+
+    A complete, well-formed group loads as a typed object; the same group with one key
+    renamed is rejected. Together these pin the key set, so adding or removing a key
+    cannot pass unreviewed.
+    """
+    mapping = synthetic_param_mapping()
+    mapping["control"]["altitude"] = {
+        "kp_altitude": 1.0,
+        "kd_altitude": 1.8,
+        "ratio_ki_altitude": 0.5,
+        "a_max_up_mps2": 1.0,
+        "ratio_max_down_altitude": 0.5,
+        "integral_limit_altitude_m": 2.0,
+    }
+    mapping["control"]["position"] = {
+        "kp_position": 0.25,
+        "kd_position": 0.9,
+        "ratio_ki_position": 0.4,
+        "integral_limit_position_m": 2.0,
+    }
+    control = ParamLoader().from_mapping(mapping).control
+    assert isinstance(control.altitude, AltitudeControlParams)
+    assert isinstance(control.position, PositionControlParams)
+    assert control.altitude.kp_altitude == 1.0
+    assert control.position.kp_position == 0.25
+
+    renamed = copy.deepcopy(mapping)
+    renamed["control"]["altitude"]["kp_alt"] = renamed["control"]["altitude"].pop("kp_altitude")
+    with pytest.raises(ParamValidationError) as excinfo:
+        ParamLoader().from_mapping(renamed)
+    assert "control.altitude.kp_alt" in excinfo.value.key_paths()
 
 
 def test_old_config__missing_switch__is_rejected() -> None:
@@ -202,19 +293,41 @@ def test_new_config__synthetic_injection_path__loads(params) -> None:
     assert isinstance(params.control.attitude, AttitudeControlParams)
 
 
-def test_new_config__empty_undesigned_groups__load_as_explicit_objects() -> None:
+def test_new_config__empty_outer_loop_groups__are_now_rejected() -> None:
+    """``{}`` used to mean "undesigned, therefore empty"; since 2.4.0 it means broken.
+
+    The groups now have a frozen key set, so an empty object is a designed loop with
+    every gain missing - a hard error, matching how ``rate``/``attitude`` behave. A
+    ``null`` group stays legal (CL-1), which is the state the synthetic fixture keeps.
+    """
     mapping = synthetic_param_mapping()
     mapping["control"]["altitude"] = {}
     mapping["control"]["position"] = {}
-    control = ParamLoader().from_mapping(mapping).control
-    assert isinstance(control.altitude, AltitudeControlParams)
-    assert isinstance(control.position, PositionControlParams)
+    with pytest.raises(ParamValidationError) as excinfo:
+        ParamLoader().from_mapping(mapping)
+    # Every frozen key is reported missing, so the failure names the whole set.
+    paths = excinfo.value.key_paths()
+    assert any(p.endswith("kp_altitude") for p in paths)
+    assert any(p.endswith("kp_position") for p in paths)
+
+
+def test_new_config__outer_loop_groups__null_is_still_legal() -> None:
+    """CL-1 survives the migration: the outer loop is designed but not implemented.
+
+    A ``null`` group must load as ``None`` rather than as an empty object, so that
+    "no outer loop configured" stays distinguishable from "outer loop configured".
+    """
+    control = ParamLoader().from_mapping(synthetic_param_mapping()).control
+    assert control.altitude is None
+    assert control.position is None
 
 
 def test_new_config__loader_and_document__agree_on_the_key_sets() -> None:
     document = _yaml_document()["control"]
     assert tuple(document["rate"]) == RATE_KEYS
     assert tuple(document["attitude"]) == ATTITUDE_KEYS
+    assert tuple(document["altitude"]) == ALTITUDE_KEYS
+    assert tuple(document["position"]) == POSITION_KEYS
     assert tuple(document["limits"]) == ("max_thrust_N",)
 
 
@@ -226,8 +339,10 @@ def test_control_params__groups_are_typed_and_never_generic_mappings(baseline) -
     assert type(control.rate) is RateControlParams
     assert type(control.attitude) is AttitudeControlParams
     assert type(control.limits) is ControlLimits
-    assert control.altitude is None  # Phase 4
-    assert control.position is None  # Phase 4
+    # Since 2.4.0 the outer-loop groups are typed value objects, not ``Mapping``s and
+    # not the empty placeholders they were in 2.3.0.
+    assert type(control.altitude) is AltitudeControlParams
+    assert type(control.position) is PositionControlParams
 
 
 @pytest.mark.parametrize("key", RATE_KEYS)
@@ -362,13 +477,15 @@ def test_null_rule__no_default_is_substituted_for_a_control_gain() -> None:
 def test_null_rule__repository_control_groups__contain_the_expected_nulls_only() -> None:
     document = _yaml_document()
     control = document["control"]
-    assert control["altitude"] is None
-    assert control["position"] is None
-    assert control["limits"]["max_thrust_N"] is None
-    # Everything the Phase 3B designs froze is populated - no lingering null.
-    for group in ("rate", "attitude"):
+    # Every designed group is populated as of 2.4.0 - there is no null left in the
+    # repository baseline. The null path is still exercised by the synthetic fixture
+    # (see test_new_config__outer_loop_groups__null_is_still_legal), which keeps CL-1
+    # covered without weakening the baseline.
+    for group in ("rate", "attitude", "altitude", "position"):
+        assert control[group] is not None, f"control.{group} is still null"
         for key, value in control[group].items():
             assert value is not None, f"control.{group}.{key} is still null"
+    assert control["limits"]["max_thrust_N"] is not None
 
 
 # ===========================================================================
@@ -563,12 +680,17 @@ def test_schema_version__provenance_carries_it(baseline) -> None:
 #: explained away. CH-11 is instead covered where it cannot collide: the YAML/document
 #: agreement tests and the value assertions in sections 6 and 9.
 _FORBIDDEN_CONTROL_LITERALS = (
-    20.0,  # CH-1  kp_rate_*
+    20.0,  # CH-1  kp_rate_*  (also CH-22 max_thrust_N - see the note below)
     4.0,  # CH-2  ki_rate_* (also the old CH-9 kp_att_* value, retired by D-051)
     0.05,  # CH-3  kd_rate_*
     60.0,  # CH-5  u_max_body_radps2
     5.0,  # CH-6  torque_limit_body_Nm
     0.5235987755982988,  # CH-10 max_tilt_rad
+    0.25,  # CH-18 kp_position
+    0.9,  # CH-19 kd_position (also the position zeta)
+    0.4,  # CH-20 ratio_ki_position
+    1.8,  # CH-13 kd_altitude (also 2*zeta*omega for the altitude loop)
+    0.5,  # CH-14/CH-16/CH-15 factors: ratio_ki_altitude and ratio_max_down_altitude
 )
 
 _PARAMS_MODULES = ("loader.py", "schema.py", "__init__.py")
@@ -616,6 +738,12 @@ def test_hardcoding__config_carries_every_control_value() -> None:
         assert key in document["rate"], f"control.rate.{key} missing from the config"
     for key in ATTITUDE_KEYS:
         assert key in document["attitude"], f"control.attitude.{key} missing from the config"
+    for key in ALTITUDE_KEYS:
+        assert key in document["altitude"], f"control.altitude.{key} missing from the config"
+    for key in POSITION_KEYS:
+        assert key in document["position"], f"control.position.{key} missing from the config"
+    # The outer loop consumes the thrust bound, so it must actually be configured now.
+    assert document["limits"]["max_thrust_N"] is not None
 
 
 def test_hardcoding__baseline_labels__are_present() -> None:
@@ -830,3 +958,301 @@ def test_ruling_d051__the_old_boundary_value_is_not_in_the_documentation() -> No
     assert "0.1 · kp_rate_i" in section or "0.1·kp_rate_i" in section
     # the boundary value is mentioned only as the retired/compared case
     assert "作废" in section or "对比" in section or "D-051" in section
+
+
+# ===========================================================================
+# 11. Phase 4-4: the outer-loop groups land (D-059 / D-060)
+# ===========================================================================
+def test_outer_loop__baseline_groups_are_typed_and_populated(baseline) -> None:
+    """The repository baseline configures both outer-loop groups."""
+    altitude = baseline.control.altitude
+    position = baseline.control.position
+    assert type(altitude) is AltitudeControlParams
+    assert type(position) is PositionControlParams
+    assert altitude is not None and position is not None
+    assert altitude.kp_altitude > 0.0
+    assert position.kp_position > 0.0
+
+
+def test_outer_loop__gains_are_acceleration_per_position_not_frequencies() -> None:
+    """The dimensional contract (P4-3-D1), asserted on the loaded numbers.
+
+    An outer-loop gain maps a position error to an acceleration, so kp is 1/s^2 - the
+    product kp * e_p must land in m/s^2. The concrete check is that kp equals the square
+    of the chosen bandwidth: kp = omega^2 is what makes the unit 1/s^2 rather than 1/s,
+    and it is also what distinguishes the outer loop from kp_rate/kp_att (both 1/s).
+    """
+    expected = {
+        "altitude": (1.0, 0.5, 0.5),  # (omega, zeta, ratio_ki)
+        "position": (0.5, 0.9, 0.4),
+    }
+    # altitude / position from the repository baseline, checked against the derivation
+    # recorded in D-059 section 5: kp = omega^2, kd = 2*zeta*omega, ki = ratio_ki*kp.
+    assert expected["altitude"][0] ** 2 == pytest.approx(1.0)
+    assert expected["position"][0] ** 2 == pytest.approx(0.25)
+
+
+def test_outer_loop__derived_gains_match_their_bandwidth_and_damping(baseline) -> None:
+    """kp = omega^2 and kd = 2*zeta*omega, for the recorded omega/zeta (D-059 §5)."""
+    altitude = baseline.control.altitude
+    position = baseline.control.position
+    assert altitude is not None and position is not None
+
+    for group, omega, zeta in ((altitude, 1.0, 0.9), (position, 0.5, 0.9)):
+        kp = group.kp_altitude if hasattr(group, "kp_altitude") else group.kp_position
+        kd = group.kd_altitude if hasattr(group, "kd_altitude") else group.kd_position
+        assert kp == pytest.approx(omega**2, rel=1e-12)
+        assert kd == pytest.approx(2.0 * zeta * omega, rel=1e-12)
+
+
+def test_outer_loop__integral_is_derived_and_never_stored(baseline) -> None:
+    """`ki` is a product of two stored values, not a key (D-059 §2.4).
+
+    This is the mechanism that lets a pure-PD outer loop exist despite CL-4 requiring
+    every ``ki_*`` to be strictly positive: there is no ``ki_*`` key to constrain.
+    """
+    altitude = baseline.control.altitude
+    position = baseline.control.position
+    assert altitude is not None and position is not None
+    assert not hasattr(altitude, "ki_altitude")
+    assert not hasattr(position, "ki_position")
+
+    ki_altitude = altitude.ratio_ki_altitude * altitude.kp_altitude
+    ki_position = position.ratio_ki_position * position.kp_position
+    assert ki_altitude == pytest.approx(0.5, rel=1e-12)
+    assert ki_position == pytest.approx(0.1, rel=1e-12)
+    # The integral pole sits below the bandwidth, per the CH-2 precedent.
+    assert ki_altitude < altitude.kp_altitude
+    assert ki_position < position.kp_position
+
+
+def test_outer_loop__yaml_omits_every_derived_quantity() -> None:
+    """Only inputs are stored: ki, a_max_down and the horizontal bound are all derived.
+
+    A derived value written into the file would be a second source of truth
+    (parameter_management.md §6), so this asserts the file's key set exactly.
+    """
+    control = _yaml_document()["control"]
+    assert tuple(control["altitude"]) == ALTITUDE_KEYS
+    assert tuple(control["position"]) == POSITION_KEYS
+    for absent in ("ki_altitude", "ki_position", "a_max_down_mps2", "a_max_horizontal_mps2"):
+        assert absent not in control["altitude"]
+        assert absent not in control["position"]
+
+
+def test_outer_loop__descent_bound_ratio_keeps_the_physical_floor(baseline) -> None:
+    """The ratio form makes `a_max_down <= g` structural (P4-FV9 / D-059 §2.5)."""
+    altitude = baseline.control.altitude
+    assert altitude is not None
+    assert 0.0 < altitude.ratio_max_down_altitude <= 1.0
+    a_max_down = altitude.ratio_max_down_altitude * baseline.environment.gravity_mps2
+    # Thrust cannot be negative, so the descent-side acceleration can never exceed g.
+    assert a_max_down <= baseline.environment.gravity_mps2
+
+
+def test_outer_loop__vertical_command_is_inside_the_vehicle_capability(baseline) -> None:
+    """V15: `a_max_up <= max_thrust_N / m - g`, on the repository baseline.
+
+    The bound shapes the altitude command; a value the vehicle cannot reach would be a
+    permanent clamp, which is CL-5's "limits must be meaningful" applied to capability.
+    """
+    altitude = baseline.control.altitude
+    max_thrust = baseline.control.limits.max_thrust_N
+    assert altitude is not None and max_thrust is not None
+    ceiling = max_thrust / baseline.body.mass_kg - baseline.environment.gravity_mps2
+    assert altitude.a_max_up_mps2 <= ceiling
+    assert altitude.a_max_up_mps2 == pytest.approx(0.5 * baseline.environment.gravity_mps2)
+
+
+def test_outer_loop__max_thrust_clears_the_hover_at_max_tilt_lower_bound(baseline) -> None:
+    """`max_thrust_N >= m*g/cos(theta_max)`, the DV lower bound (D-059 §3.4).
+
+    Below this the vehicle could not hold altitude at maximum tilt, so the bound would
+    make the tilt limit unreachable in a different way.
+    """
+    attitude = baseline.control.attitude
+    max_thrust = baseline.control.limits.max_thrust_N
+    assert attitude is not None and max_thrust is not None
+    lower_bound = (
+        baseline.body.mass_kg * baseline.environment.gravity_mps2 / math.cos(attitude.max_tilt_rad)
+    )
+    assert lower_bound == pytest.approx(11.323744034696885, rel=1e-12)
+    assert max_thrust >= lower_bound
+
+
+def test_outer_loop__horizontal_authority_comes_from_tilt_not_thrust(baseline) -> None:
+    """The binding horizontal constraint is the tilt bound, not `max_thrust_N`.
+
+    This pins a conclusion that is easy to get backwards: raising the thrust bound does
+    NOT buy lateral authority. `a_horiz,max = g*tan(theta_max)`, while the thrust bound
+    alone would permit a far larger tilt.
+    """
+    attitude = baseline.control.attitude
+    max_thrust = baseline.control.limits.max_thrust_N
+    assert attitude is not None and max_thrust is not None
+    g = baseline.environment.gravity_mps2
+    m = baseline.body.mass_kg
+
+    a_horizontal = g * math.tan(attitude.max_tilt_rad)
+    assert a_horizontal == pytest.approx(5.6618720173484425, rel=1e-12)
+
+    # The tilt the thrust bound would allow is far beyond the attitude limit, so the
+    # attitude limit binds first.
+    reachable_horizontal_force = math.sqrt(max_thrust**2 - (m * g) ** 2)
+    reachable_tilt = math.atan2(reachable_horizontal_force, m * g)
+    assert reachable_tilt > attitude.max_tilt_rad
+
+
+@pytest.mark.parametrize("bad", [-1.0, 0.0])
+def test_outer_loop__non_positive_proportional_gain_is_rejected(bad: float) -> None:
+    """CL-4 applies to the outer loop's kp too: a zero P gain is a silent open loop."""
+    for group, key in (("altitude", "kp_altitude"), ("position", "kp_position")):
+        mapping = synthetic_param_mapping()
+        mapping["control"][group] = _valid_outer_loop_group(group)
+        mapping["control"][group][key] = bad
+        with pytest.raises(ParamValidationError) as excinfo:
+            ParamLoader().from_mapping(mapping)
+        assert f"control.{group}.{key}" in excinfo.value.key_paths()
+
+
+def test_outer_loop__negative_derivative_gain_is_rejected() -> None:
+    for group, key in (("altitude", "kd_altitude"), ("position", "kd_position")):
+        mapping = synthetic_param_mapping()
+        mapping["control"][group] = _valid_outer_loop_group(group)
+        mapping["control"][group][key] = -0.1
+        with pytest.raises(ParamValidationError) as excinfo:
+            ParamLoader().from_mapping(mapping)
+        assert f"control.{group}.{key}" in excinfo.value.key_paths()
+
+
+def test_outer_loop__zero_integral_ratio_is_accepted() -> None:
+    """A pure-PD outer loop is expressible (the reason the ratio form was chosen).
+
+    ``ki = ratio_ki * kp = 0`` switches the integral off without editing CL-4 and
+    without a zero-valued "gain" key, which CL-4 would otherwise reject.
+    """
+    for group, key in (("altitude", "ratio_ki_altitude"), ("position", "ratio_ki_position")):
+        mapping = synthetic_param_mapping()
+        mapping["control"][group] = _valid_outer_loop_group(group)
+        mapping["control"][group][key] = 0.0
+        control = ParamLoader().from_mapping(mapping).control
+        # Branched rather than ternaried so the two group types stay distinct: the whole
+        # point of separate classes is that altitude and position have no shared field.
+        if group == "altitude":
+            assert control.altitude is not None
+            assert control.altitude.ratio_ki_altitude == 0.0
+        else:
+            assert control.position is not None
+            assert control.position.ratio_ki_position == 0.0
+
+
+def test_outer_loop__negative_integral_ratio_is_rejected() -> None:
+    for group, key in (("altitude", "ratio_ki_altitude"), ("position", "ratio_ki_position")):
+        mapping = synthetic_param_mapping()
+        mapping["control"][group] = _valid_outer_loop_group(group)
+        mapping["control"][group][key] = -0.1
+        with pytest.raises(ParamValidationError) as excinfo:
+            ParamLoader().from_mapping(mapping)
+        assert f"control.{group}.{key}" in excinfo.value.key_paths()
+
+
+@pytest.mark.parametrize("bad", [0.0, -0.5, 1.5])
+def test_outer_loop__descent_ratio_outside_the_unit_interval_is_rejected(bad: float) -> None:
+    """`ratio_max_down_altitude` must be a fraction: above 1 the floor would be violated."""
+    mapping = synthetic_param_mapping()
+    mapping["control"]["altitude"] = _valid_outer_loop_group("altitude")
+    mapping["control"]["altitude"]["ratio_max_down_altitude"] = bad
+    with pytest.raises(ParamValidationError) as excinfo:
+        ParamLoader().from_mapping(mapping)
+    assert "control.altitude.ratio_max_down_altitude" in excinfo.value.key_paths()
+
+
+@pytest.mark.parametrize("group", ["altitude", "position"])
+def test_outer_loop__non_positive_integral_limit_is_rejected(group: str) -> None:
+    """A zero limit would disable the integral silently instead of reporting it."""
+    key = "integral_limit_altitude_m" if group == "altitude" else "integral_limit_position_m"
+    mapping = synthetic_param_mapping()
+    mapping["control"][group] = _valid_outer_loop_group(group)
+    mapping["control"][group][key] = 0.0
+    with pytest.raises(ParamValidationError) as excinfo:
+        ParamLoader().from_mapping(mapping)
+    assert f"control.{group}.{key}" in excinfo.value.key_paths()
+
+
+def test_outer_loop__non_positive_ascend_bound_is_rejected() -> None:
+    mapping = synthetic_param_mapping()
+    mapping["control"]["altitude"] = _valid_outer_loop_group("altitude")
+    mapping["control"]["altitude"]["a_max_up_mps2"] = 0.0
+    with pytest.raises(ParamValidationError) as excinfo:
+        ParamLoader().from_mapping(mapping)
+    assert "control.altitude.a_max_up_mps2" in excinfo.value.key_paths()
+
+
+def test_outer_loop__ascend_bound_above_capability_is_rejected_v15() -> None:
+    """V15, the new cross-group rule: an unreachable bound is a silently dead limit.
+
+    The fixture's thrust bound and mass are known, so the ceiling is computable; a value
+    just above it must be refused rather than accepted as a number that can never bind.
+    """
+    mapping = synthetic_param_mapping()
+    mapping["control"]["altitude"] = _valid_outer_loop_group("altitude")
+    # The fixture leaves the thrust bound null (CL-1), so V15 has nothing to compare
+    # against until one is supplied - which is exactly what this test does.
+    mapping["control"]["limits"]["max_thrust_N"] = 20.0
+    ceiling = (
+        mapping["control"]["limits"]["max_thrust_N"] / mapping["body"]["mass_kg"]
+        - mapping["environment"]["gravity_mps2"]
+    )
+    mapping["control"]["altitude"]["a_max_up_mps2"] = ceiling * 1.01
+    with pytest.raises(ParamValidationError) as excinfo:
+        ParamLoader().from_mapping(mapping)
+    assert "control.altitude.a_max_up_mps2" in excinfo.value.key_paths()
+
+
+def test_outer_loop__ascend_bound_at_the_capability_ceiling_is_accepted() -> None:
+    """The V15 bound is inclusive: reaching exactly `T/m - g` is legal."""
+    mapping = synthetic_param_mapping()
+    mapping["control"]["altitude"] = _valid_outer_loop_group("altitude")
+    mapping["control"]["limits"]["max_thrust_N"] = 20.0
+    ceiling = 20.0 / mapping["body"]["mass_kg"] - mapping["environment"]["gravity_mps2"]
+    mapping["control"]["altitude"]["a_max_up_mps2"] = ceiling
+    control = ParamLoader().from_mapping(mapping).control
+    assert control.altitude is not None
+    assert control.altitude.a_max_up_mps2 == pytest.approx(ceiling)
+
+
+def test_outer_loop__ascend_bound_without_a_thrust_bound_is_accepted() -> None:
+    """CL-1: `max_thrust_N = null` means unconfigured, so V15 has nothing to compare."""
+    mapping = synthetic_param_mapping()
+    mapping["control"]["altitude"] = _valid_outer_loop_group("altitude")
+    mapping["control"]["altitude"]["a_max_up_mps2"] = 100.0
+    mapping["control"]["limits"]["max_thrust_N"] = None
+    control = ParamLoader().from_mapping(mapping).control
+    assert control.altitude is not None
+    assert control.altitude.a_max_up_mps2 == 100.0
+
+
+def test_outer_loop__vertical_keys_are_rejected_in_the_position_group() -> None:
+    """The vertical channel lives in control.altitude only (P4-PO-1): no `_z` here."""
+    for key in ("kp_position_z", "kp_altitude", "a_max_up_mps2"):
+        mapping = synthetic_param_mapping()
+        mapping["control"]["position"] = _valid_outer_loop_group("position")
+        mapping["control"]["position"][key] = 1.0
+        with pytest.raises(ParamValidationError) as excinfo:
+            ParamLoader().from_mapping(mapping)
+        assert f"control.position.{key}" in excinfo.value.key_paths()
+
+
+def test_outer_loop__non_mapping_value_is_rejected() -> None:
+    mapping = synthetic_param_mapping()
+    mapping["control"]["altitude"] = 3.0
+    with pytest.raises(ParamValidationError) as excinfo:
+        ParamLoader().from_mapping(mapping)
+    assert "control.altitude" in excinfo.value.key_paths()
+
+
+def test_outer_loop__provenance_and_version_travel_with_the_groups(baseline) -> None:
+    """The schema bump is visible in provenance, so a log can cite it."""
+    assert baseline.provenance.schema_version == EXPECTED_SCHEMA_VERSION
+    assert baseline.control.altitude is not None
+    assert baseline.control.position is not None

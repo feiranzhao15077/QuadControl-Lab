@@ -64,9 +64,9 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
-from typing import Any, TypeVar
+from typing import Any
 
 import yaml
 
@@ -107,9 +107,6 @@ from core.params.schema import (
 __all__ = ["ParamLoader"]
 
 _MISSING = object()
-
-#: Group type of a not-yet-designed control loop (``altitude`` / ``position``).
-_GroupT = TypeVar("_GroupT")
 
 #: Frozen value of the derivation method (A is square and full rank).
 _FROZEN_ALLOCATION_METHOD = "analytic_inverse"
@@ -484,7 +481,14 @@ class ParamLoader:
             _GroupReader("control", mapping.get("control", _MISSING), violations)
         )
 
-        self._cross_checks(violations, body=body, frame=frame, motor=motor, environment=environment)
+        self._cross_checks(
+            violations,
+            body=body,
+            frame=frame,
+            motor=motor,
+            environment=environment,
+            control=control,
+        )
 
         if violations:
             raise ParamValidationError(violations)
@@ -1085,51 +1089,210 @@ class ParamLoader:
         )
 
     def _read_altitude_control(self, group: _GroupReader) -> AltitudeControlParams | None:
-        """Read ``control.altitude`` - optional until Phase 4 designs it (CL-1)."""
-        return self._read_undesigned_control(group, "altitude", AltitudeControlParams)
+        """Read ``control.altitude`` (6 frozen keys; Phase 4-4 / D-059 / D-060).
+
+        Optional, following CL-1: the Phase 4 *designs* are frozen but the outer loop is
+        not implemented, so "no outer loop configured" is still a legitimate state and a
+        ``null`` group stays legal. This is the same reasoning that kept
+        ``limits.max_thrust_N`` optional, and it is deliberately **not** generalised to
+        the rate/attitude groups, whose designs made ``null`` a hard error in 2.3.0:
+        those loops exist, these do not yet.
+
+        Note the absence of a ``ki_altitude`` key. That is intentional, not an
+        oversight: CL-4 requires every ``ki_*`` to be strictly positive, so an explicit
+        integral gain could not express a pure-PD outer loop. The dimensionless
+        ``ratio_ki_altitude`` keeps ``ki`` derived and is legitimately allowed to be 0.
+        """
+        keys = (
+            "kp_altitude",
+            "kd_altitude",
+            "ratio_ki_altitude",
+            "a_max_up_mps2",
+            "ratio_max_down_altitude",
+            "integral_limit_altitude_m",
+        )
+        read = self._read_outer_loop_numbers(
+            group, group_name="altitude", keys=keys, display="AltitudeControlParams"
+        )
+        if read is None:
+            return None
+        reader, values = read
+
+        kp = values["kp_altitude"]
+        if kp <= 0.0:
+            reader.violations.append(
+                ParamValueError(
+                    f"the altitude proportional gain maps a position error to an "
+                    f"acceleration and must be > 0 (it is 1/s^2), got {kp!r} (CL-4)",
+                    key_path="control.altitude.kp_altitude",
+                )
+            )
+        kd = values["kd_altitude"]
+        if kd < 0.0:
+            reader.violations.append(
+                ParamValueError(
+                    f"a negative derivative gain is negative damping, got {kd!r} (CL-4)",
+                    key_path="control.altitude.kd_altitude",
+                )
+            )
+        ratio_ki = values["ratio_ki_altitude"]
+        if ratio_ki < 0.0:
+            reader.violations.append(
+                ParamValueError(
+                    f"ratio_ki_altitude is dimensionless and must be >= 0; 0 selects a "
+                    f"pure-PD altitude loop, got {ratio_ki!r} (CL-5)",
+                    key_path="control.altitude.ratio_ki_altitude",
+                )
+            )
+        a_max_up = values["a_max_up_mps2"]
+        if a_max_up <= 0.0:
+            reader.violations.append(
+                ParamRangeError(
+                    f"a_max_up_mps2 must be > 0, got {a_max_up!r} (CL-5)",
+                    key_path="control.altitude.a_max_up_mps2",
+                )
+            )
+        # The ratio form makes a_max_down <= g structural, so this only has to catch a
+        # value that is not a fraction at all (0 would disable the descent bound, and it
+        # is expressed as a ratio precisely so that "no downward acceleration allowed"
+        # cannot masquerade as a limit).
+        ratio_down = values["ratio_max_down_altitude"]
+        if not 0.0 < ratio_down <= 1.0:
+            reader.violations.append(
+                ParamRangeError(
+                    f"ratio_max_down_altitude must lie in (0, 1]: the descent-side "
+                    f"acceleration is ratio * g, and free fall is the physical floor "
+                    f"because thrust cannot be negative (P4-FV9), got {ratio_down!r} (CL-5)",
+                    key_path="control.altitude.ratio_max_down_altitude",
+                )
+            )
+        integral_limit = values["integral_limit_altitude_m"]
+        if integral_limit <= 0.0:
+            reader.violations.append(
+                ParamRangeError(
+                    f"integral_limit_altitude_m must be > 0: a zero bound would disable "
+                    f"the integral without reporting it, got {integral_limit!r} (CL-5)",
+                    key_path="control.altitude.integral_limit_altitude_m",
+                )
+            )
+        return AltitudeControlParams(
+            kp_altitude=kp,
+            kd_altitude=kd,
+            ratio_ki_altitude=ratio_ki,
+            a_max_up_mps2=a_max_up,
+            ratio_max_down_altitude=ratio_down,
+            integral_limit_altitude_m=integral_limit,
+        )
 
     def _read_position_control(self, group: _GroupReader) -> PositionControlParams | None:
-        """Read ``control.position`` - optional until Phase 4 designs it (CL-1)."""
-        return self._read_undesigned_control(group, "position", PositionControlParams)
+        """Read ``control.position`` (4 frozen keys; Phase 4-4 / D-059 / D-060).
 
-    @staticmethod
-    def _read_undesigned_control(
-        group: _GroupReader, key: str, factory: Callable[[], _GroupT]
-    ) -> _GroupT | None:
-        """Read a not-yet-designed control group (``altitude`` / ``position``).
+        Holds the two **horizontal** channels only. The vertical channel lives in
+        ``control.altitude``, so a ``_z`` key here is rejected as unknown rather than
+        accepted: two keys steering one channel is the duplicate-source failure mode
+        ``parameter_management.md`` §6 forbids.
 
-        Optional by design (CL-1): no Phase 3 document freezes their structure, so
-        ``null`` means "not designed yet" and stays legal. An *empty* mapping is also
-        accepted and yields the explicit empty value object, but any **content** is
-        rejected: accepting arbitrary keys here would reintroduce exactly the
-        ``Mapping[str, Any]`` escape hatch that schema 2.3.0 removed, and would let an
-        undesigned loop load undocumented gains.
-
-        Generic in the group type so that ``QuadParams`` keeps precise field types (no
-        ``Any``, no union that would need a cast at the call site).
+        There is likewise no ``a_max_horizontal_mps2``: the horizontal bound is derived
+        per step from the tilt bound and the current vertical force, so no stored value
+        can disagree with the attitude loop's own limit.
         """
-        value = group.raw(key)
+        keys = (
+            "kp_position",
+            "kd_position",
+            "ratio_ki_position",
+            "integral_limit_position_m",
+        )
+        read = self._read_outer_loop_numbers(
+            group, group_name="position", keys=keys, display="PositionControlParams"
+        )
+        if read is None:
+            return None
+        reader, values = read
+
+        kp = values["kp_position"]
+        if kp <= 0.0:
+            reader.violations.append(
+                ParamValueError(
+                    f"the position proportional gain maps a position error to an "
+                    f"acceleration and must be > 0 (it is 1/s^2), got {kp!r} (CL-4)",
+                    key_path="control.position.kp_position",
+                )
+            )
+        kd = values["kd_position"]
+        if kd < 0.0:
+            reader.violations.append(
+                ParamValueError(
+                    f"a negative derivative gain is negative damping, got {kd!r} (CL-4)",
+                    key_path="control.position.kd_position",
+                )
+            )
+        ratio_ki = values["ratio_ki_position"]
+        if ratio_ki < 0.0:
+            reader.violations.append(
+                ParamValueError(
+                    f"ratio_ki_position is dimensionless and must be >= 0; 0 selects a "
+                    f"pure-PD position loop, got {ratio_ki!r} (CL-5)",
+                    key_path="control.position.ratio_ki_position",
+                )
+            )
+        integral_limit = values["integral_limit_position_m"]
+        if integral_limit <= 0.0:
+            reader.violations.append(
+                ParamRangeError(
+                    f"integral_limit_position_m must be > 0: a zero bound would disable "
+                    f"the integral without reporting it, got {integral_limit!r} (CL-5)",
+                    key_path="control.position.integral_limit_position_m",
+                )
+            )
+        return PositionControlParams(
+            kp_position=kp,
+            kd_position=kd,
+            ratio_ki_position=ratio_ki,
+            integral_limit_position_m=integral_limit,
+        )
+
+    def _read_outer_loop_numbers(
+        self, group: _GroupReader, *, group_name: str, keys: tuple[str, ...], display: str
+    ) -> tuple[_GroupReader, dict[str, float]] | None:
+        """Read the numeric keys of an outer-loop group, or ``None`` when it is absent.
+
+        Returns the reader alongside the values so the caller can attach its own
+        range violations to the same group without constructing a second reader (which
+        would re-report an absent group as a violation).
+
+        Shared by ``altitude`` and ``position`` so that the two groups cannot drift in
+        how they are read: both are optional (CL-1), both have a frozen key set, and both
+        reject unknown keys rather than masking a typo.
+
+        ``null`` (or an absent key) means **not configured** and is legal - the outer loop
+        is designed but not implemented, so "no outer loop" is still an honest state, the
+        same reasoning that keeps ``limits.max_thrust_N`` optional. An **explicit object**
+        must satisfy the full frozen key set, so ``{}`` is rejected: unlike the
+        pre-2.4.0 placeholder it is no longer an "empty, undesigned loop" but a designed
+        loop missing every gain.
+        """
+        value = group.raw(group_name)
         if value is _MISSING or value is None:
             return None
         if not isinstance(value, Mapping):
             group.violations.append(
                 ParamValueError(
                     f"expected a mapping or null, got {type(value).__name__}",
-                    key_path=f"control.{key}",
+                    key_path=f"control.{group_name}",
                 )
             )
             return None
-        if value:
-            group.violations.append(
-                ParamConsistencyError(
-                    f"control.{key} has no frozen design yet (Phase 4), so it must be null or "
-                    f"empty; got the keys {sorted(value)}. An undesigned loop must not load "
-                    f"undocumented gains",
-                    key_path=f"control.{key}",
-                )
-            )
+
+        reader = _GroupReader(f"control.{group_name}", value, group.violations)
+        values: dict[str, float] = {}
+        for key in keys:
+            number = reader.num(key, rule="V1")
+            if number is not None:
+                values[key] = number
+        self._reject_unknown_keys(reader, keys, rule=display)
+        if len(values) != len(keys):
             return None
-        return factory()
+        return reader, values
 
     @staticmethod
     def _reject_unknown_keys(reader: _GroupReader, allowed: tuple[str, ...], *, rule: str) -> None:
@@ -1160,7 +1323,16 @@ class ParamLoader:
         frame: FrameParams | None,
         motor: MotorParams | None,
         environment: EnvironmentParams | None,
+        control: ControlParams | None = None,
     ) -> None:
+        # V15 runs before the early return below: it needs only mass, gravity, the thrust
+        # bound and the altitude gains, so a broken kT/kQ or an incomplete frame must not
+        # suppress it (and must not be reported as the reason it did not run).
+        if body is not None and environment is not None:
+            self._check_outer_loop_capability(
+                violations, body=body, environment=environment, control=control
+            )
+
         if body is None or frame is None or motor is None or environment is None:
             return
         kt = motor.thrust_coefficient_kT_N_per_radps2
@@ -1210,6 +1382,49 @@ class ParamLoader:
                         key_path="motor.command_upper_bound",
                     )
                 )
+
+    def _check_outer_loop_capability(
+        self,
+        violations: list[ParamError],
+        *,
+        body: BodyParams,
+        environment: EnvironmentParams,
+        control: ControlParams | None,
+    ) -> None:
+        """V15: ``a_max_up_mps2 <= max_thrust_N / m - g`` (Phase 4-4, D-059 §9.1).
+
+        The vertical acceleration the outer loop may demand cannot exceed what the
+        collective-thrust bound can produce: ``T / m - g``. Above that the saturation
+        would engage on every cycle and the number would stop being a *command shape*
+        and become a permanent clamp - the failure mode ``P4-FV9`` and CL-5 both aim at.
+
+        ``g`` is taken from ``environment.gravity_mps2``, never a hard-coded constant:
+        the same ``g`` defines the descent-side floor in ``P4-FV9``, so using a different
+        value here would make the two bounds inconsistent.
+
+        Skipped when ``max_thrust_N`` is ``null`` (CL-1: unconfigured, not wrong) or when
+        the mass/gravity are unusable (already reported by V4/V9).
+        """
+        if control is None or control.altitude is None:
+            return
+        max_thrust = control.limits.max_thrust_N
+        if max_thrust is None or body.mass_kg <= 0.0 or environment.gravity_mps2 <= 0.0:
+            return
+        a_max_up = control.altitude.a_max_up_mps2
+        if a_max_up <= 0.0:
+            # Already reported as a range violation; don't stack a second message.
+            return
+        ceiling = max_thrust / body.mass_kg - environment.gravity_mps2
+        if a_max_up > ceiling:
+            violations.append(
+                ParamConsistencyError(
+                    f"a_max_up_mps2 = {a_max_up!r} exceeds the vehicle's vertical "
+                    f"capability max_thrust_N / m - g = {ceiling!r} m/s^2; the bound could "
+                    f"never be reached, so it would act as a permanent clamp rather than a "
+                    f"command limit (V15 / CL-5)",
+                    key_path="control.altitude.a_max_up_mps2",
+                )
+            )
 
     # ----------------------------------------------------- simulation params
     def _build_simulation_params(self, mapping: Mapping[str, Any]) -> SimulationParams:
