@@ -1,8 +1,8 @@
 # Phase 3B-3c 决策记录：最小闭环验证层
 
-> **状态: FROZEN (Phase 3B-3c 交付即验证层冻结)**
-> 文档版本: `0.1.0` ｜ 阶段: **Phase 3B-3c — Minimal closed-loop verification**
-> 基线: `HEAD = 9ae1d6b`（Phase 3B-3b-3）+ D-033…D-052
+> **状态: FROZEN (Phase 3B-3c 交付即验证层冻结；裁决同步完成)**
+> 文档版本: `0.2.0` ｜ 阶段: **Phase 3B-3c — Minimal closed-loop verification**
+> 基线: `HEAD = 926742e`（Phase 3B-3c）+ D-033…D-053
 > 上游依据: [`attitude_controller_design.md`](attitude_controller_design.md)（AT-*）·
 > [`rate_controller_design.md`](rate_controller_design.md)（RC-*）·
 > [`phase3b3b3_decisions.md`](phase3b3b3_decisions.md)（D-052 编排边界）·
@@ -13,7 +13,19 @@
 > `experiments/__init__.py` · `tests/physics/test_closed_loop_attitude.py`（20 项）。
 > **未修改** `core/**`、`configs/**`、`controllers/**`、`simulation/**`；
 > **未实现** altitude/position；**未修改**任何控制律。
-> 本阶段裁决登记为 `docs/architecture.md` 的 **D-053**。
+> 本阶段裁决登记为 `docs/architecture.md` 的 **D-053**（交付）与 **D-054**（裁决同步）。
+>
+> **📌 裁决同步（本轮，`R3B-O` 编号空间见各自文档）**
+>
+> | 开放项 | 裁决 |
+> |---|---|
+> | **P3B3C-O-1** | ✅ **关闭**：**RK4 仅用于验证**（verification-only）。Phase 6 的 `simulation/integrator` 必须**独立**实现，**不得**把本文件的循环提升为正式积分器 |
+> | **P3B3C-O-3** | ✅ **关闭**：`to_rows()` **被接受为 Phase 6 日志基线**，但**不是冻结的最终 schema**（字段可增删，须在 Phase 6 走 ADR） |
+> | **P3B1-O-1** | ⏳ **延期**：惯量**统一组合入口暂不决定**，保持"由验证层注入"（现状不变） |
+> | **P3B3C-O-2** | ⏳ **延期至 Phase 6**：饱和 + 分配失败的**工况级**测试（契约级已覆盖） |
+>
+> **冻结禁止（在进入 altitude/position 之前）**：**不得修改** controller、`mixer`、
+> `AllocationFeedback` 契约。即 D-033 / D-034 / D-038 / D-041 / D-052 / D-053 全部保持原样。
 
 ---
 
@@ -58,7 +70,10 @@
 * 它是**验证层本地**的、最小的（定步长、零阶保持、无自适应）；
 * **它不是** `simulation/integrator` 的实现，也不得被当作 Phase 6 的起点：
   Phase 6 需要的是可复用的纯步进函数 + 与 `simulation_params.yaml` 的全部契约对齐。
-  本文件在 docstring 中**明文标注**这一点，避免"顺手把它提升为正式积分器"。
+* **✅ 已裁决（同步任务，`P3B3C-O-1` 关闭）**：**RK4 仅用于验证**（verification-only）。
+  Phase 6 的 `simulation/integrator` 必须**独立实现**；**禁止**把本文件的循环
+  提升为正式积分器。该裁决使"顺手提升"从"不建议"变成**被明文禁止**，
+  并已在本文件与该模块的 docstring 中同时写明。
 
 ### VC-3 — 关于 `total_thrust_N`：验证层不发明推力
 
@@ -149,15 +164,15 @@
 
 ## 6. 开放项（本阶段新增）
 
-| ID | 事项 | 现状 / 建议 | 影响 |
+| ID | 事项 | 状态 / 建议 | 影响 |
 |---|---|---|---|
-| **P3B3C-O-1** | 验证层内 RK4 与未来 `simulation/integrator` 的关系 | **本阶段明确不实现** L4 积分器（VC-2）；Phase 6 必须**独立**实现并与 `simulation_params.yaml` 全契约对齐。**禁止**把本文件的循环直接提升为正式积分器 | Phase 6 的起点与复用边界 |
-| **P3B3C-O-2** | 闭环工况是否应覆盖**饱和 + 分配失败**（`u_max` 与不可实现请求） | 本阶段已覆盖失败**契约**（单元级）；**工况级**覆盖需要外环或极端初始条件，属 Phase 6 | 验证覆盖度 |
-| **P3B3C-O-3** | `to_rows()` 的字段集是否即为实验层日志 schema | 现状含 D-028 四字段中的三项；`timestamp` 用仿真时间（无墙钟）。正式 schema 属 Phase 6（O-7 仍未决） | 日志兼容性 |
-| **P3B3C-O-4** | 是否提供指标计算（上升时间/超调/RMSE 等） | **本阶段不做**（`validation_plan.md` §4.2 的指标属 Phase 6） | 性能评估 |
-| **P3B3C-O-5** | 闭环测试的运行时间（约 1.3 s / 3000 步）是否需缩减 | 现状：模块级夹具共享一次运行；全量 538 项约 24 s | CI 时长（O-10） |
-| **P3B1-O-1** | 惯量组合点的最终归属 | 本阶段**未决问题被显式落到一个位置**：验证层（"调用方/夹具"）。若负责人决定由入口统一组合，验证层应改为接收已组合的 `I` | 与 `P3B3B3-O-1` 同源 |
-| **R3B-O-11 / R3B-O-6…O-8 / P3B3B3-O-1…O-5** | 见各自决策文档 | 仍未裁决 | —— |
+| **P3B3C-O-1** | 验证层内 RK4 与未来 `simulation/integrator` 的关系 | ✅ **已裁决（同步任务）**：**RK4 仅用于验证**（verification-only）。Phase 6 必须**独立**实现正式积分器并与 `simulation_params.yaml` 全契约对齐；**禁止**把本文件的循环提升为正式积分器 | Phase 6 的起点与复用边界 |
+| **P3B3C-O-3** | `to_rows()` 的字段集是否即为实验层日志 schema | ✅ **已裁决（同步任务）**：**接受为 Phase 6 日志基线**，**但非冻结的最终 schema**——字段可增删，正式 schema 仍属 Phase 6（O-7 未决），变更须走 ADR | 日志兼容性 |
+| **P3B1-O-1** | 惯量组合点的最终归属 | ⏳ **延期（同步任务）**：**统一组合入口暂不决定**，**保持验证层注入**（现状不变）。验证层继续作为 D-038 所指的"调用方/夹具" | 与 `P3B3B3-O-1` 同源 |
+| **P3B3C-O-2** | 闭环工况是否应覆盖**饱和 + 分配失败**（`u_max` 与不可实现请求） | ⏳ **延期至 Phase 6**：契约级已覆盖（见 §4 的 S-37 ①②④），**工况级**覆盖需要外环或极端初始条件 | 验证覆盖度 |
+| **P3B3C-O-4** | 是否提供指标计算（上升时间/超调/RMSE 等） | ⏳ **本阶段不做**（`validation_plan.md` §4.2 的指标属 Phase 6） | 性能评估 |
+| **P3B3C-O-5** | 闭环测试的运行时间（约 1.3 s / 3000 步）是否需缩减 | ⏳ 现状：模块级夹具共享一次运行；全量 538 项约 24 s | CI 时长（O-10） |
+| **R3B-O-11 / R3B-O-6…O-8 / P3B3B3-O-1…O-5** | 见各自决策文档 | ⏳ 仍未裁决 | —— |
 
 ---
 

@@ -19,11 +19,16 @@ elsewhere and is called, not reimplemented:
 
 The **only** mathematics written here is the time advance: a fixed-step RK4 for the
 13-dimensional state with the frozen quaternion renormalisation policy
-(``simulation_params.yaml``: ``renormalise_quaternion: true``, S-2/M-06). It is
-deliberately local to the verification layer: a real integrator belongs to
-``simulation/integrator`` (L4, Phase 6), and this module must not pretend to be one.
-It makes no quadrotor assumption of its own - it evaluates whatever the frozen state
-equation returns.
+(``simulation_params.yaml``: ``renormalise_quaternion: true``, S-2/M-06).
+
+THE RK4 IS VERIFICATION-ONLY - RULED, NOT MERELY PREFERRED (D-054)
+-----------------------------------------------------------------
+This integrator **may not** be promoted into ``simulation/integrator``. Ruling
+``P3B3C-O-1`` is closed with: *RK4 remains verification-only*. Phase 6 must implement
+the real integrator independently, as a reusable pure step function aligned with every
+contract of ``simulation_params.yaml``; lifting this loop instead would carry a
+verification shortcut into the product. It makes no quadrotor assumption of its own -
+it evaluates whatever the frozen state equation returns.
 
 WHY ``experiments/`` (L5) AND NOT ``simulation/`` (L4)
 -----------------------------------------------------
@@ -158,10 +163,13 @@ class ClosedLoopLog:
     def to_rows(self) -> list[dict[str, object]]:
         """Flat rows for logging or CSV. Scalars only, so a row is cheap to write.
 
-        This is the "necessary logging" this phase calls for: the experiment layer
-        later needs ``timestamp`` / ``requested_wrench`` / ``raw allocation`` /
-        ``failure_reason`` (D-028), and three of those four are here. ``timestamp`` is
-        simulated time, by design - there is no wall clock anywhere in the platform.
+        **Accepted as the Phase 6 logging baseline, not as a frozen final schema**
+        (ruling ``P3B3C-O-3``): the field set may still grow or be renamed when the
+        experiment layer lands, and any such change goes through an ADR. What is
+        already fixed is the *contract* it serves - D-028 requires ``timestamp`` /
+        ``requested_wrench`` / ``raw allocation`` / ``failure_reason``, and three of
+        those four are here. ``timestamp`` is simulated time by design: there is no wall
+        clock anywhere in the platform.
         """
         rows: list[dict[str, object]] = []
         for step in self._steps:
