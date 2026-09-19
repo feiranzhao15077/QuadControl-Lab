@@ -1,8 +1,8 @@
 # Phase 3B-3b-2 决策记录：AttitudeController 实现
 
-> **状态: FROZEN (Phase 3B-3b-2 交付即实现澄清)**
-> 文档版本: `0.1.0` ｜ 阶段: **Phase 3B-3b-2 — Attitude controller implementation**
-> 基线: `HEAD = c288402`（Phase 3B-3b-1）+ D-033…D-051
+> **状态: FROZEN (Phase 3B-3b-2 交付即实现澄清；同步任务已完成)**
+> 文档版本: `0.2.0` ｜ 阶段: **Phase 3B-3b-2 — Attitude controller implementation**
+> 基线: `HEAD = ee52839`（Phase 3B-3b-2）+ D-033…D-051
 > 上游依据: [`attitude_controller_design.md`](attitude_controller_design.md)（Phase 3B-2，FROZEN，AT-*）·
 > [`rate_controller_design.md`](rate_controller_design.md)（Phase 3B-1）·
 > [`phase3b3b1_decisions.md`](phase3b3b1_decisions.md)（CL-6…CL-10，速率环实现）·
@@ -11,6 +11,16 @@
 > **交付物**：`controllers/attitude/`（2 个 `.py`）+ `controllers/reference.py` 新增
 > `AttitudeReference` + `tests/unit/test_attitude_controller.py`（59 项）。
 > **未实现**位置/高度环；`core/**`、`configs/**`、`mixer`、`simulation/**`、`experiments/**` 零改动。
+>
+> **📌 同步任务（本轮，`R3B-O-9` / `R3B-O-10` closed）**
+> 1. **AT-10 更正落地**：`attitude_controller_design.md` 升至 `1.2.0`，
+>    **删除**错误的"矩阵等价式"，加入 **CORRECTION NOTICE**，
+>    冻结定义 `e_att = 2·q_e,vec` **保持不变** ⇒ **`R3B-O-10` 关闭**。
+> 2. **CL-12 定案**：`omega_body_radps` **保留为接口输入**（签名不变）、
+>    当前 P-only 律**不消费**；**不修改接口、不走 ADR** ⇒ **`R3B-O-9` 关闭**（见 §2.1）。
+> 3. **占位文件清理**：删除 `controllers/rate/.gitkeep`、`controllers/attitude/.gitkeep`；
+>    保留 `controllers/position/.gitkeep`。
+> 4. **未改动**任何控制器实现逻辑、`core/**`、`configs/**`。
 
 ---
 
@@ -105,9 +115,17 @@ AT-10 中那句"矩阵形式等价"的括号说明是**设计文档的笔误**�
 4. **测试钉死**：`test_scope__the_loop_does_not_use_the_measured_rate_for_feedback`
    —— 固定姿态与参考、令 `ω_b` 取 `0 / 1 / 100 rad/s`，输出必须**逐分量相同**。
 
-> **为什么这样做而不是删掉参数**：删参数是**接口变更**，属 D-041/AT-I3 的修订范围，
-> 须负责人裁决。本阶段的选择是"遵守签名 + 如实记录它当前未被消费"，
-> 并登记为开放项 `R3B-O-9`（§5）。
+> **为什么这样做而不是删掉参数**：删参数是**接口变更**，属 D-041/AT-I3 的修订范围。
+> **同步任务定案（`R3B-O-9` closed）**：负责人裁决 **保留接口、不消费、不走 ADR**。
+> 因此本实现的选择被确认为**最终决定**而非临时状态：
+> `omega_body_radps` **保留并校验**，当前 P-only 律**不消费**它；
+> `attitude_controller_design.md` 的 AT-5 已加入 **CLARIFICATION CL-12**，
+> 把"签名要求"与"当前律不消费"这两件事分别写明，避免读者误以为实现漏了功能。
+>
+> **不得静默漂移的约束**：实现必须持续持有
+> `test_scope__the_loop_does_not_use_the_measured_rate_for_feedback`
+> （令 `ω_b` 取 `0 / 1 / 100 rad/s`，输出逐分量相同）；
+> 若将来因引入参考模型或 D 项而需要消费 `ω_b`，属**控制律变更**，须走 ADR 并同步修订 AT-21/AT-C1。
 
 ### CL-13 — 前馈在**限幅之后**加入（与速率环 CL-7 同构）
 
@@ -180,15 +198,15 @@ Phase 3B-2 的 `max_tilt_rad`（D-043/D-049）限的是**姿态误差的倾角�
 
 ## 5. 开放项（本阶段新增）
 
-| ID | 事项 | 现状 / 建议 | 影响 |
+| ID | 事项 | 状态 / 建议 | 影响 |
 |---|---|---|---|
-| **R3B-O-9** | `omega_body_radps` 是否应保留在 `AttitudeController.update` 签名中？ | 现状：**保留并校验、不消费**（CL-12）。建议：若要移除，属 D-041/AT-I3 的**接口修订**，须走 ADR | 接口形状 |
-| **R3B-O-10** | AT-10 的矩阵等价式是否要在**设计文档**中就地更正（标注笔误）？ | 建议更正（本次只在本文与代码注释中记录） | 文档准确性 |
-| **R3B-O-11** | `AttitudeReference` 的命名与字段是否需回写 Phase 3A §3.4 的草案？ | 建议回写（草案里叫 `omega_ref_ff_body_radps`，已按此实现） | 文档一致性 |
-| **R3B-O-6…O-8** | `epsilon_alpha` 归属、CL-9 字段表、CL-10 验证条目 | 仍未裁决（见 `phase3b3b1_decisions.md` §5） | —— |
-| **P3B2-O-3 / R3B-O-2** | 二阶参考模型 | 仍未引入（本环按纯 P + 前馈实现，AT-C1） | 阶跃整形 |
-| **P3B2-O-4** | 是否需"独立关闭姿态环"的开关 | 现状：用增益表达；`enable_rate_ff=false` 会连带关闭 P 通路（AT-25，已记录） | 键集合（须 ADR） |
-| **P3B1-O-8 / P3B2-O-7** | `R1-V-*` / `R2-V-*` 的正式编号 | 条目**已全部实现**（43 + 59 项），编号仍未登记 | 覆盖缺口追踪 |
+| **R3B-O-9** | `omega_body_radps` 是否应保留在 `AttitudeController.update` 签名中？ | ✅ **已裁决（同步任务）**：**保留为接口输入**（签名不变）、当前 P-only 律**不消费**、**不修改接口、不走 ADR**。设计文档 AT-5 已加入 CLARIFICATION CL-12。实现须持续持有"变化 `ω_b` 不改变输出"的断言 | — |
+| **R3B-O-10** | AT-10 的矩阵等价式是否要在**设计文档**中就地更正？ | ✅ **已裁决并落地（同步任务）**：`attitude_controller_design.md` `1.1.0 → 1.2.0`，**删除**错误等价式、加入 **CORRECTION NOTICE**；冻结定义 `e_att = 2·q_e,vec` **保持不变** | — |
+| **R3B-O-11** | `AttitudeReference` 的命名与字段是否需回写 Phase 3A §3.4 的草案？ | ⏳ 建议回写（草案里就叫 `omega_ref_ff_body_radps`，实现已按此命名） | 文档一致性 |
+| **R3B-O-6…O-8** | `epsilon_alpha` 归属、CL-9 字段表、CL-10 验证条目 | ⏳ 仍未裁决（见 `phase3b3b1_decisions.md` §5） | —— |
+| **P3B2-O-3 / R3B-O-2** | 二阶参考模型 | ⏳ 仍未引入（本环按纯 P + 前馈实现，AT-C1）。**注意**：引入它会要求消费 `ω_b`，从而触发 `R3B-O-9` 的"须走 ADR"条件 | 阶跃整形 |
+| **P3B2-O-4** | 是否需"独立关闭姿态环"的开关 | ⏳ 现状：用增益表达；`enable_rate_ff=false` 会连带关闭 P 通路（AT-25，已记录） | 键集合（须 ADR） |
+| **P3B1-O-8 / P3B2-O-7** | `R1-V-*` / `R2-V-*` 的正式编号 | ⏳ 条目**已全部实现**（43 + 59 项），编号仍未登记 | 覆盖缺口追踪 |
 
 ---
 
