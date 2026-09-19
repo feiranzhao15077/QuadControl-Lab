@@ -228,15 +228,19 @@ meta:
 | **O-2** | 数值方法配置的归属 | **`configs/simulation_params.yaml`**，与物理参数分离（D-011） |
 | **O-3** | 控制增益是否与物理参数同文件 | 保持同文件、独立 `control:` 分组（D-011） |
 | **O-4** | `frame.rotors` 的 `id`/`layout`/`spin` 编号规则 | **已冻结**：X 布局；`0=FR,1=FL,2=RL,3=RR`；`spin=[-1,+1,-1,+1]`（D-013 / CF-1…CF-3） |
+| **N-2** | `motor.first_order_time_constant_s` | ✅ 取 **`0.0`**（CF-9）；准静态裁决（AS-1 / D-018），校验 **V13** 强制 |
+| **N-5** | `body.com_offset_body_m` 是否非零 | ✅ 取 **`[0,0,0]`**（CF-8）；质心裁决（AS-2 / D-019），校验 **V12** 强制 |
+| **N-6** | `simulation_params.yaml` 的工程默认值定位 | ✅ **保留 baseline 标识**（N-6 / D-026）：`meta.status: baseline` + `meta.baseline_id`，改动即发布新 baseline |
+| **N-10** | 旋翼位置是否存储 | ✅ **确认为 `arm_length_m` 派生量，不存储**（N-10 / D-025）；`rotors[i]` 只保留 `id` 与 `spin` |
+| **O-2b** | 两文件分离是否冻结 | ✅ **FROZEN**（D-023）：判据 SEP-1…SEP-4，校验 **V14** 强制 |
 
 ### 10.2 仍需负责人裁决
 
 | ID | 问题 | 现状 |
 |---|---|---|
-| **N-1** | **全部物理参数数值仍为 `null`** | **阻塞 Phase 2 全部仿真**（清单见 `quad_params.yaml` 的 `meta.pending_items`） |
-| **N-2** | `motor.first_order_time_constant_s` | 必须为 `0` 才与 13 维状态自洽（`assumption.md` A-09 / 风险 R-1） |
-| **N-5** | `body.com_offset_body_m` 是否非零 | 非零则 Euler 方程需重推（R-2） |
-| **N-6** | `simulation_params.yaml` 的工程默认值（1 kHz / 100 Hz / RK4 …） | 已标 `provisional`，待确认 |
+| **N-1** | **物理参数数值仍为 `null`** | **已裁决延后**至 **Phase 2 前配置阶段**（D-027）；在此之前仍是硬错误（V1） |
+| **N-9** | `motor.omega_min_radps` / `omega_max_radps` | **已裁决延后**至同一配置阶段（D-027）。注意：SA-3 可行性盒 `[ω_min², ω_max²]` 依赖它们 |
 | **P-1** | `SimulationParams` 是否由同一 `ParamLoader` 提供 | 当前骨架暂定同一模块导出两个函数 |
 | **P-2** | 参数对象是否需要"派生量视图" | 当前按契约 C10 **不**提供 |
 | **P-3** | 控制增益的结构形式（PID 三分量） | 待 Phase 2 控制设计确认后定 |
+| **P-4** | `AllocationFailure` 是否需要参数层参与（例如策略枚举入库） | 当前**不参与**：饱和策略已作为 `mixer.saturation_strategy` 入库，失败对象属 `core/mixer` 的输出契约（D-024） |

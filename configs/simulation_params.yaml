@@ -9,12 +9,16 @@
 # it impossible to tell "the model changed" from "the solver changed", and it
 # would let a numerical tweak silently invalidate recorded physical baselines.
 #
-# STATUS: PROVISIONAL
-#   The values below are *engineering defaults* chosen by the implementation
-#   assistant, not measurements and not physics. They are reviewable and easily
-#   changed. They are NOT marked `null`, because unlike physical parameters a
-#   numerical method must be pinned for results to be reproducible at all.
-#   Confirmation by the project lead is requested (see pending_items).
+# STATUS: BASELINE  (N-6 裁决 / D-026)
+#   The values below are the *baseline* numerical configuration: engineering
+#   defaults chosen by the implementation assistant, not measurements and not
+#   physics. The project lead ruled that this file RETAINS the baseline
+#   designation rather than being treated as throwaway provisional values, so
+#   recorded experiments may cite it by `meta.baseline_id`.
+#   They are NOT marked `null`, because unlike physical parameters a numerical
+#   method must be pinned for results to be reproducible at all.
+#   Any change to a value below MUST bump `meta.baseline_id`
+#   (docs/parameter_management.md SEP-3).
 #
 # Keys are deliberately FLAT so that they map one-to-one onto the fields of
 # `core.params.schema.SimulationParams` (no second naming layer).
@@ -24,8 +28,11 @@
 
 meta:
   schema_version: "1.0.0"
-  status: provisional            # provisional | confirmed
-  confirmed_by: null             # TODO(lead)
+  status: baseline               # baseline | superseded   (N-6 裁决 / D-026)
+  baseline_id: "sim-baseline-1"  # FROZEN identifier. Recorded experiments reference this id
+                                 # together with the file hash (SEP-3). Any value change
+                                 # below MUST bump this id, so old results stay traceable.
+  confirmed_by: null             # TODO(lead): not required for baseline operation
   confirmed_at: null             # TODO(lead)
   policy_ref: docs/parameter_management.md
   theory_ref: docs/theory/assumption.md
@@ -38,10 +45,13 @@ meta:
                                  # key (dt_*, integrator_*, random_seed,
                                  # float_dtype, log_*) to quad_params.yaml.
 
-  pending_items:
-    - "dt_physics_s: 1 kHz chosen for RK4 stability margin; revisit after M-20/M-22 convergence study"
+  # Baseline values retained by ruling, but still open to later revision. Changing
+  # any of them means publishing a NEW baseline (bump baseline_id), not editing
+  # this one in place.
+  baseline_revision_notes:
+    - "dt_physics_s: 1 kHz chosen for RK4 stability margin; revisit after the M-20/M-22 convergence study"
     - "control_rate_hz: 100 Hz assumed; must match the controller implementation in Phase 2"
-    - "log_fields: logging schema is provisional and may change once the state container exists"
+    - "log_fields: logging schema may change once the state container exists"
     - "duration_s: default scenario length only, not a claim about physics"
 
 # -----------------------------------------------------------------------------

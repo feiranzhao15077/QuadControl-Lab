@@ -97,7 +97,7 @@
 
 **执行机构接口（Phase 1 裁决 D-022）**：控制器链路中
 `core/mixer` 的输出量是 **`n = ω²`**，`ω = √n` 延后到 `core/motor` 计算
-（见 `mixer_model.md` §6.3.1）。`u_i` 与 `ω_i` 的映射仍按 `motor_model.md` 公式 M-13。
+（见 `mixer_model.md` §6.3.4）。`u_i` 与 `ω_i` 的映射仍按 `motor_model.md` 公式 M-13。
 
 ---
 
@@ -172,6 +172,7 @@
 |---|---|---|
 | SD-2 | 控制器 ↔ 执行机构的主接口形式 | ✅ **已解决**（D-022）：控制器 → `core/mixer` 用 **wrench（公式 S-10）**；`core/mixer` → `core/motor` 用 **`n = ω²`**（公式 S-11）。公式 S-9 的"旋翼转速"不作为控制器侧接口 |
 | SD-3 | 是否保留 `motor.first_order_time_constant_s ≠ 0` 的能力 | ✅ **已解决**（AS-1 / D-018）：**不保留**。取 `0.0` 为硬约束（校验 V13），13 维定义**不变** |
+| SD-6 | 饱和越界信息是否进入状态/输出契约 | ✅ **已解决**（N-8 / D-024）：**不进入状态向量**，而是作为 `core/mixer` 的**输出契约**——成功时返回 `AllocationResult`（含 `alpha`、`achieved_wrench`），失败时返回 `AllocationFailure`（`requested_wrench` / `raw_allocation_n0` / `violation_index` / `failure_reason`）。13 维定义**不变** |
 
 ### 8.2 仍未冻结
 
@@ -180,7 +181,6 @@
 | SD-1 | 参考/指令向量的正式定义 | 例如位置环参考是否取 `[p_ref, ψ_ref]`、速率环是否取 `ω_ref`；维数与顺序需冻结 |
 | SD-4 | 初始条件 (initial condition) 的默认值，以及是否强制 `‖q₀‖=1` | 建议强制归一化并在非法时给出校验错误 |
 | SD-5 | 时间戳/采样索引是否进入状态 | 当前**不进入**（时间由步数与步长派生，见 `configs/simulation_params.yaml`） |
-| SD-6 | 饱和越界信息是否进入状态/输出契约 | SA-3 会降幅（`mixer_model.md` §6.3），越界标志需作为**输出**记录；是否纳入状态向量需裁决 |
 
 ---
 

@@ -277,9 +277,13 @@ class MixerParams:
     never authored by hand.
 
     ``saturation_strategy`` is frozen to ``"SA-3"`` (global scaling, formula X-22).
-    It is sign-preserving, so it can repair only upper-bound violations; a component
-    below ``omega_min**2`` must be *reported* as unrealisable rather than clamped
-    (``docs/theory/mixer_model.md`` §6.4).
+    Per the final feasibility ruling (N-8 / D-024) the allocator must:
+    scale globally when only the upper bound is exceeded; attempt positive
+    proportional scaling when a component falls below ``omega_min**2``; and when
+    that cannot repair the request, return an ``AllocationFailure`` recording
+    requested wrench, raw allocation ``n0``, violation indices and a failure reason
+    (``docs/theory/mixer_model.md`` §6.4). Clipping and silent modification are
+    forbidden, so the allocator's output is NOT a bare ``n`` vector.
 
     ``allocator_output`` is frozen to ``"n_omega_squared"``: the allocator emits
     ``n = omega**2`` and never ``omega``; the square root is taken in ``core.motor``
@@ -372,8 +376,13 @@ class SimulationParams:
     not physical facts, and they must never be mixed into the physical file.
     The separation itself is frozen (decision D-023, criteria SEP-1..SEP-4) and is
     enforced by check V14, which rejects overlapping key spaces in either direction.
+
+    ``baseline_id`` carries the retained baseline designation (ruling N-6 / D-026):
+    recorded experiments cite this id alongside the file hash (SEP-3), and any
+    value change must publish a new id rather than editing the old one in place.
     """
 
+    baseline_id: str
     dt_physics_s: float
     control_rate_hz: float
     duration_s: float

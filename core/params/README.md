@@ -93,7 +93,7 @@ Phase 0 已冻结两条硬约束：
 | **`FrameLayout` 只有 `X` 一个成员** | 把"已冻结"编码进类型系统：新增布局必然是一次显式破坏性变更 | `docs/theory/assumption.md` A-10 |
 | **`Vector3` 不含 frame 字段** | frame 由字段名后缀（`_body` / `_world`）唯一确定，重复存储会不一致 | `docs/theory/coordinate_convention.md` §0 |
 | **`MixerParams.saturation_strategy` 冻结为 `"SA-3"`** | 超限处理是**设计选择**而非派生量，必须显式可审计；SA-3 为整体缩放（公式 X-22） | `docs/theory/mixer_model.md` §6.3 / D-021 |
-| **`MixerParams.allocator_output` 冻结为 `"n_omega_squared"`** | 分配器输出 `n = ω²`、**不输出** `ω`；开方延后到 `core/motor`。该字段是 `mixer`↔`motor` 的**接口契约**，必须显式声明 | `mixer_model.md` §6.3.1 / D-022 |
+| **`MixerParams.allocator_output` 冻结为 `"n_omega_squared"`** | 分配器输出 `n = ω²`、**不输出** `ω`；开方延后到 `core/motor`。该字段是 `mixer`↔`motor` 的**接口契约**，必须显式声明 | `mixer_model.md` §6.3.4 / D-022 |
 
 ---
 
@@ -160,7 +160,7 @@ Phase 0 已冻结两条硬约束：
 | **P-1** | `SimulationParams` 是否由同一 `ParamLoader` 提供 | 本骨架**暂定**同一模块导出两个函数；若负责人要求分离，需移动 |
 | **P-2** | 参数对象是否需要"派生量视图"（如 `frame.rotor_positions`） | 当前按 C10 **不**提供，派生量在 `core/mixer/` |
 | **P-3** | 控制增益是否用 `Mapping[str, float]` 之外的结构（PID 三分量） | 影响 `ControlParams` 形态，待 Phase 2 控制设计确认 |
-| **P-4** | 越界信息（SA-3 缩放量、`n⁰_i < ω_min²` 标志）是否需要进入参数/输出契约 | 与 `state_definition.md` SD-6 耦合，未定 |
+| **P-4** | 越界信息（SA-3 缩放量、`n⁰_i < ω_min²` 标志）是否需要进入参数/输出契约 | ✅ **已裁决**（N-8 / D-024）：**不进入参数层**。饱和策略作为 `mixer.saturation_strategy` 入库；越界/失败信息属 `core/mixer` 的**输出契约**（`AllocationResult` / `AllocationFailure`，见 `mixer_model.md` §6.4） |
 
 ---
 

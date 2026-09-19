@@ -357,8 +357,12 @@ def step(f, state, dt, **kwargs) -> next_state
 | D-019 | **质心与机体系原点重合**（裁决 AS-2）：`com_offset_body_m = [0,0,0]`；Euler 方程按**质心形式**（公式 D-11）使用 | FROZEN (Phase 1 审核) | 审核裁决；`assumption.md` A-02；校验 **V12** |
 | D-020 | **执行机构限幅模型**（裁决 AS-3）：转速上下限 + 推力非负 + 不可反转；可行域 `n ∈ [ω_min², ω_max²]⁴` | FROZEN (Phase 1 审核) | 审核裁决；`assumption.md` A-08；公式 X-17 |
 | D-021 | 超限处理冻结为 **SA-3 整体缩放**：`α* = min(1, min_{n⁰_i>0} ω_max²/n⁰_i)`，输出 `n = α*·A⁻¹w`；越界必须被**记录** | FROZEN (Phase 1 审核) | 审核裁决；`mixer_model.md` §6.3 |
-| D-022 | `core/mixer` 输出 **`n = ω²`**（**不输出** `ω`）；`ω = √n` 延后到 `core/motor` | FROZEN (Phase 1 审核) | 审核裁决；`mixer_model.md` §6.3.1 |
+| D-022 | `core/mixer` 输出 **`n = ω²`**（**不输出** `ω`）；`ω = √n` 延后到 `core/motor` | FROZEN (Phase 1 审核) | 审核裁决；`mixer_model.md` §6.3.4 |
 | D-023 | **物理参数与数值参数分文件为冻结架构约束**：键空间不得重叠（SEP-1…SEP-4），由校验 **V14** 强制 | FROZEN (Phase 1 审核) | 审核裁决；`parameter_management.md` §2 |
+| D-024 | **执行机构可行性与失败策略（N-8 最终裁决）**：`n_i > ω_max²` 允许 SA-3 整体缩放；`n_i < ω_min²` 若正比例缩放无法修复，则**禁止 clip、禁止静默修改**，**必须返回 `AllocationFailure`** 并记录 `requested_wrench` / `raw_allocation_n0` / `violation_index` / `failure_reason` | FROZEN (Phase 1 审核完成) | 审核裁决；`mixer_model.md` §6.3（算法 + P-1/P-2）与 §6.4（契约） |
+| D-025 | **旋翼位置确认为 `frame.arm_length_m` 的派生量**（`r_i = a·[±1,±1,0]`，`a = L/√2`），参数文件不存储位置 | FROZEN (Phase 1 审核完成) | 审核裁决（N-10）；落实并确认 D-015 |
+| D-026 | `configs/simulation_params.yaml` 保留 **baseline 标识**（`meta.status: baseline` + `meta.baseline_id`）；baseline 值一经改动必须提升 `baseline_id` | FROZEN (Phase 1 审核完成) | 审核裁决（N-6）；支撑 SEP-3 的双文件哈希可复现要求 |
+| D-027 | 物理参数数值（N-1）与 `omega_min/max`（N-9）**不在 Phase 1 确定**，统一留到 **Phase 2 前配置阶段** | FROZEN (Phase 1 审核完成) | 审核裁决；参数文件 `meta.pending_items` 保持 `null` |
 
 ---
 
@@ -383,10 +387,13 @@ def step(f, state, dt, **kwargs) -> next_state
 | **AS-1** | 电机模型 | **准静态**（`τ_m = 0` 硬约束，状态维持 13 维） | D-018 |
 | **AS-2** | 质心位置 | **与机体系原点重合**（`com_offset = [0,0,0]`） | D-019 |
 | **AS-3** | 执行机构 | **采纳限幅模型**（转速上下限 / 推力非负 / 不可反转） | D-020 |
+| **AS-4** | 可行性与失败策略（N-8） | **SA-3 整体缩放 + P-2 不可实现检测**；不可修复时返回 `AllocationFailure`，禁止 clip / 静默修改 | D-024 |
 | **MI-1 / N-3** | 饱和策略 | **SA-3 整体缩放** | D-021 |
 | **MI-2 / N-4** | 分配器输出 | **`n = ω²`**（不开方） | D-022 |
 | **N-2** | `first_order_time_constant_s` | 取 **`0.0`**（CF-9） | D-018 |
 | **N-5** | `com_offset_body_m` | 取 **`[0,0,0]`**（CF-8） | D-019 |
+| **N-6** | `simulation_params.yaml` | 保留 **baseline 标识**（`status: baseline` + `baseline_id`） | D-026 |
+| **N-10** | 旋翼位置 | **确认为 `arm_length_m` 派生量**（不存储） | D-025 |
 | **O-2b** | 参数文件分离 | **冻结**，不可合并（SEP-1…SEP-4） | D-023 |
 
 ### 10.3 仍需负责人裁决
@@ -396,12 +403,10 @@ def step(f, state, dt, **kwargs) -> next_state
 | **O-7** | `results/` 产物格式/命名及是否入库 | 未定（`.gitignore` 已先屏蔽数据产物） | 展示与复现 |
 | **O-9** | 开源许可证 | **未定**，故仓库与 `pyproject.toml` 均无 LICENSE | GitHub 展示、导师材料 |
 | **O-10** | 是否引入 CI；"参数污染检查"是否作门禁 | 未定；建议 Phase 2 引入 | 验证体系 |
-| **N-1** | 物理参数数值（mass / inertia / arm length / k_T / k_Q / gravity / 增益 …） | **仍全部为 `null`** | **阻塞 Phase 2 全部仿真** |
-| **N-6** | `simulation_params.yaml` 的工程默认值（1 kHz / 100 Hz / RK4 …） | 已标 `provisional` | 数值精度与计算耗时 |
-| **N-7** | 参考/指令向量定义（SD-1）、`SimulationParams` 装载归属（P-1）、越界信息契约（SD-6 / P-4） | 未定 | 接口层 |
-| **N-8** | **SA-3 的下限越界分支**（`n⁰_i < ω_min²`）：(a) 仅标记不可实现并如实输出；(b) 强制减小 \|τ\| 直至可行；(c) 切换 QP 投影 | ⚠️ **需裁决**；SA-3 本身**数学上无法**修复该情形 | `core/mixer` 的降级行为（风险 **R-7**） |
-| **N-9** | `omega_min_radps` / `omega_max_radps` 数值 | `null`；**SA-3 的可行性判定完全依赖这两个值** | 阻塞饱和逻辑的验证（S-33） |
-| **N-10** | `frame.rotors[i]` 位置改为派生量（schema 2.1.0）是否最终确认 | ⚠️ 仍需确认（MI-5 / 风险 R-6） | 参数 schema |
+| **N-1** | 物理参数数值（mass / inertia / arm length / k_T / k_Q / gravity / 增益 …） | **已裁决延后**至 **Phase 2 前配置阶段**（D-027），当前仍为 `null` | **阻塞 Phase 2 全部仿真** |
+| **N-9** | `omega_min_radps` / `omega_max_radps` 数值 | **已裁决延后**至同一配置阶段（D-027）；SA-3 的可行性判定依赖它们 | 阻塞 S-33/S-34/S-35 的**数值**验证（契约本身已冻结） |
+| **N-7** | 参考/指令向量定义（SD-1）、`SimulationParams` 装载归属（P-1） | 未定 | 接口层 |
+| **N-11** | `AllocationFailure` 在上层的处置策略（控制器降级 / 场景终止 / 记录并继续） | 未定；分配器本身已冻结为"只负责如实报告" | `core/mixer` 之上的调用约定 |
 
 ---
 

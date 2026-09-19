@@ -88,8 +88,10 @@ Phase 6  验证与实验          场景库 · 鲁棒性/蒙特卡洛 · 回归�
 * **结构变更**：`quad_params.yaml` schema → `2.2.0`（冻结 X 布局；旋翼位置改为派生量；
   按裁决确认 `com_offset`、电机时间常数，并新增 `mixer.saturation_strategy` /
   `allocator_output`）；**高度控制归 `controllers/position`**，不新增 `altitude` 目录。
-* **Phase 1 审核裁决已同步**（AS-1 / AS-2 / AS-3 / SA-3 / `n = ω²` / 参数分文件冻结）
-  → ADR **D-018…D-023**，并新增装载期校验 **V12 / V13 / V14**。
+* **Phase 1 审核裁决已同步**（AS-1 准静态电机 / AS-2 质心重合 / AS-3 限幅 /
+  **AS-4 可行性与失败策略** / SA-3 缩放 / `n = ω²` / 参数分文件冻结 / 旋翼位置派生 /
+  baseline 标识 / 参数值延后配置）→ ADR **D-018…D-027**，
+  并新增装载期校验 **V12 / V13 / V14** 与验证条目 **S-35**。
 
 ### 本阶段**明确不做**（按任务书要求）
 
@@ -171,7 +173,7 @@ QuadControl-Lab-v2/
 | **机架** | **X 布局**，编号 `0=FR, 1=FL, 2=RL, 3=RR`，`spin = [-1,+1,-1,+1]` |
 | **分配矩阵** | `w = A·n`，`n = ω²`（对 `n` **线性**，对 `ω` 非线性） |
 | **分配器输出** | **`n = ω²`**（不输出 `ω`；开方在 `core/motor`） |
-| **饱和策略** | **SA-3 整体缩放**（`α* = min(1, min_{n⁰ᵢ>0} ω_max²/n⁰ᵢ)`） |
+| **饱和策略** | **SA-3 整体缩放** + **P-2 不可实现检测**：`α* = min(max(1,α_lo), α_hi)`；不可修复则返回 **`AllocationFailure`**（禁止 clip / 静默修改） |
 | **电机模型** | **准静态**（`first_order_time_constant_s = 0`，硬约束） |
 | **质心** | 与机体系原点**重合**（`com_offset_body_m = [0,0,0]`） |
 | 单位 | 全平台 SI，角度一律弧度，单位写入键名后缀 |
@@ -206,37 +208,33 @@ QuadControl-Lab-v2/
 | **AS-1** | **准静态电机模型** | D-018 | `assumption.md` A-06/A-09；校验 **V13**；`first_order_time_constant_s = 0.0` |
 | **AS-2** | **质心与机体系原点重合** | D-019 | `assumption.md` A-02；校验 **V12**；`com_offset_body_m = [0,0,0]` |
 | **AS-3** | **执行机构限幅模型**（转速上下限 / 推力非负 / 不可反转） | D-020 | `assumption.md` A-08 |
-| **SA-3** | **整体缩放**饱和策略，`α* = min(1, min_{n⁰ᵢ>0} ω_max²/n⁰ᵢ)` | D-021 | `mixer_model.md` §6.3 |
-| **n = ω²** | **分配器输出转速平方**，不开方 | D-022 | `mixer_model.md` §6.3.1；`motor_model.md` §5.4 |
+| **SA-3** | **整体缩放**饱和策略，`α* = min(max(1,α_lo), α_hi)` | D-021 | `mixer_model.md` §6.3 |
+| **AS-4** | **可行性与失败策略（N-8 最终裁决）**：上限越界允许 SA-3 缩放；下限越界若正比例缩放无法修复，**禁止 clip、禁止静默修改**，必须返回 **`AllocationFailure`** 并记录 `requested_wrench` / `raw_allocation_n0` / `violation_index` / `failure_reason` | D-024 | `mixer_model.md` §6.3.3（算法 + P-1/P-2）与 §6.4（契约） |
+| **n = ω²** | **分配器输出转速平方**，不开方 | D-022 | `mixer_model.md` §6.3.4；`motor_model.md` §5.4 |
 | **分文件** | **物理参数与数值参数分离冻结**，键空间不得重叠 | D-023 | `parameter_management.md` §2（SEP-1…SEP-4）；校验 **V14** |
+| **派生量** | 旋翼位置**确认为** `arm_length_m` 派生量，不存储（N-10） | D-025 | `mixer_model.md` §2.1（公式 X-3/X-4） |
+| **baseline** | `simulation_params.yaml` **保留 baseline 标识**（`status: baseline` + `baseline_id`）（N-6） | D-026 | `simulation_params.yaml` `meta` |
+| **延后配置** | 物理参数数值（N-1）与 `omega_min/max`（N-9）统一留到 **Phase 2 前配置阶段** | D-027 | `quad_params.yaml` `meta.pending_items` |
 
-> 这三条裁决顺带**消解**了原风险 R-1（状态维度冲突）、R-2（质心偏移）、R-3（饱和未定）。
-> 同时**新发现**一条可证明的边界：SA-3 是符号保持的，**对 `n⁰ᵢ < ω_min²` 数学上无法修复**，
-> 该分支需补充裁决（**N-8**，`mixer_model.md` §6.4）。
+> 这些裁决顺带**消解**了原风险 R-1（状态维度冲突）、R-2（质心偏移）、R-3（饱和未定）、
+> R-7（SA-3 下限边界）。其中 R-7 的边界**并未消失**，而是被明文规定为行为：
+> SA-3 是符号保持的，对 `n⁰ᵢ < ω_min²` 数学上无法修复 ⇒ **返回 `AllocationFailure`**。
 
 ---
 
 ## 待负责人确认事项
 
-**A. 阻塞 Phase 2 的物理参数（仍为 `null`）**
+**A. 已裁决延后（不再是待议项）**
 
-`configs/quad_params.yaml` 中 mass、inertia、`arm_length_m`、`k_T`、`k_Q`、
-**`omega_min_radps` / `omega_max_radps`（SA-3 的可行性判定完全依赖它们）**、
-**`gravity_mps2`**、控制增益与限幅均未确认。清单见该文件 `meta.pending_items`。
-**在确认之前，任何仿真都无法合法启动**（`null` 即硬错误）。
+物理参数数值（mass / inertia / `arm_length_m` / `k_T` / `k_Q` / **`gravity_mps2`** /
+增益 / 限幅）与 `omega_min_radps` / `omega_max_radps` 统一留到 **Phase 2 前配置阶段**
+（N-1 / N-9 / D-027）。在此之前 `null` 仍是**硬错误**（校验 V1），任何仿真都无法启动。
 
-**B. 需要裁决的一致性问题**
+**B. 仍未决定的工程事项**
 
-* **N-8**：**SA-3 的下限越界分支**（`n⁰ᵢ < ω_min²`，含负值）——
-  (a) 仅标记不可实现并如实输出；(b) 强制减小指令力矩直至可行；(c) 切换 QP 投影。
-  缩放只改变幅值、不改变符号，故该情形**不存在有效缩放解**（证明见 `mixer_model.md` §6.4）。
-* **N-9**：`omega_min_radps` / `omega_max_radps` 数值 → 阻塞 S-33/S-34 的实际验证。
-* **N-10**：旋翼位置改为**派生量**（schema 2.1.0）是否最终确认（风险 R-6）。
-* **N-6**：`simulation_params.yaml` 的工程默认值（1 kHz / 100 Hz / RK4 …）
-  目前标为 `provisional`，需确认。
-
-**C. 尚未决定的工程事项**
-
+* **N-11**：`AllocationFailure` 在上层的**处置策略**（控制器降级 / 场景终止 / 记录并继续）——
+  分配器本身已冻结为"只负责如实报告"；
+* **N-7**：参考/指令向量定义、`SimulationParams` 装载归属；
 * **O-7** `results/` 产物格式与命名；
 * **O-9** 开源许可证（**属法律决策，因此仓库与 `pyproject.toml` 均未添加 LICENSE**）；
 * **O-10** 是否引入 CI 及"参数污染检查"是否作为门禁。

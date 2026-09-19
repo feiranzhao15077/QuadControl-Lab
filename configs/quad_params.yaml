@@ -97,13 +97,26 @@ meta:
     - id: CF-11
       item: "Mixer output is n = omega^2 (never omega); sqrt() is deferred to core/motor"
       phase: 1
-      ref: docs/theory/mixer_model.md §6.3.1 / D-022
+      ref: docs/theory/mixer_model.md §6.3.4 / D-022
     - id: CF-12
       item: "Physical parameters and simulation parameters live in separate files; key spaces must not overlap"
       phase: 1
       ref: docs/parameter_management.md §2 (SEP-1..SEP-4) / D-023
+    - id: CF-13
+      item: "Rotor positions are DERIVED from frame.arm_length_m (r_i = a*[+-1,+-1,0], a = L/sqrt(2)); never stored"
+      phase: 1
+      ref: docs/theory/mixer_model.md §2.1 formula X-3/X-4 / N-10 / D-025
+    - id: CF-14
+      item: "Actuator feasibility policy FINAL: SA-3 global scaling for upper-bound violations; positive proportional scaling attempted for lower-bound violations; unrepairable cases return AllocationFailure (never clip, never silent modification)"
+      phase: 1
+      ref: docs/theory/mixer_model.md §6.3-§6.4 / N-8 / D-024
 
-  # Values still required before any simulation may run.
+  # DEFERRAL RULING (N-1 / N-9 / D-027): the values listed below are deliberately
+  # NOT decided in Phase 1. They will be configured in the dedicated pre-Phase-2
+  # configuration stage. Until then `null` remains a hard error (check V1), so a
+  # simulation cannot start by accident with placeholder physics.
+  # NOTE: motor.omega_min_radps / omega_max_radps are REQUIRED for the frozen SA-3
+  # policy, because the feasibility box is [omega_min^2, omega_max^2].
   pending_items:
     - "body.mass_kg"
     - "body.inertia_kgm2.{Ixx,Iyy,Izz}"
@@ -211,13 +224,18 @@ mixer:
   mixing_matrix: null                  # DERIVED - do not populate (formula X-7)
   allocation_method: "analytic_inverse" # A is square and full rank, so A^-1 is unique
                                         # (docs/theory/mixer_model.md §4). CONFIRMED (CF-10).
-  saturation_strategy: "SA-3"          # CONFIRMED (SA-3 / AS-3 / D-021): global scaling.
-                                        # alpha* = min(1, min_{n0_i>0} omega_max^2 / n0_i)
+  saturation_strategy: "SA-3"          # CONFIRMED (CF-10 / AS-3 / D-021) and FINAL per N-8 / D-024.
+                                        # Upper-bound violation (n0_i > omega_max^2): allow SA-3
+                                        # global scaling, alpha* = min(max(1, alpha_lo), alpha_hi)
                                         # (formula X-22); output n = alpha* * A^-1 * w (X-23).
-                                        # LIMIT: SA-3 is sign-preserving, so it CANNOT repair
-                                        # n0_i < omega_min^2 (e.g. n0_i < 0). That case must be
-                                        # REPORTED as unrealisable, never silently clamped.
-                                        # See mixer_model.md §6.4 and open item N-8 / MI-6.
+                                        # Lower-bound violation (n0_i < omega_min^2): attempt
+                                        # positive proportional scaling; if unrepairable
+                                        # (e.g. n0_i < 0, or n0_i == 0 with omega_min > 0, or
+                                        # alpha_lo > alpha_hi) then RETURN AllocationFailure with
+                                        # requested_wrench / raw_allocation_n0 / violation_index /
+                                        # failure_reason. CLIPPING AND SILENT MODIFICATION ARE
+                                        # FORBIDDEN, so the allocator does not return a bare n.
+                                        # See mixer_model.md §6.3.3 (P-1/P-2) and §6.4.
   allocator_output: "n_omega_squared"  # CONFIRMED (CF-11 / D-022): the allocator emits
                                         # n = omega^2 and NEVER omega. The square root happens
                                         # in core/motor (docs/theory/motor_model.md §5.4).
