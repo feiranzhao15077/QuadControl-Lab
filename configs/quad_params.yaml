@@ -5,17 +5,26 @@
 # the platform. No module may hardcode mass, inertia, arm length, motor
 # coefficients or gravity. See docs/parameter_management.md for the full policy.
 #
-# PHASE 1 STATUS: SCHEMA v2.1.0 FROZEN / PHYSICAL VALUES STILL UNCONFIRMED
-#   * Phase 1 froze the *mathematical foundation* (docs/theory/). The X airframe
-#     configuration, rotor numbering and spin convention are now CONFIRMED by the
-#     project lead and are encoded below and in docs/theory/mixer_model.md §2.1.
+# PHASE 1 审核裁决状态: SCHEMA v2.2.0 FROZEN / PHYSICAL VALUES STILL UNCONFIRMED
+#   * Phase 1 review froze three modelling decisions (AS-1/AS-2/AS-3) and two mixer
+#     interface decisions. Their parameter consequences are CONFIRMED and encoded
+#     below: com_offset == 0, first_order_time_constant == 0, SA-3 saturation,
+#     allocator emits n = omega^2. See meta.confirmed_items CF-8..CF-11.
 #   * Every remaining numeric physical value is deliberately `null`. A `null`
 #     value is a hard error at load time, so an unconfirmed parameter can never be
 #     silently replaced by a default.
-#   * Confirming these values is a Phase 2 entry task owned by the lead.
+#   * Confirming the remaining values is a Phase 2 entry task owned by the lead.
+#
+# CHANGES IN v2.2.0 (Phase 1 review):
+#   * body.com_offset_body_m   -> 0.0    (AS-2 / D-019). Enforced by check V12:
+#     a non-zero offset is incompatible with the CoM-form Euler equation (D-11).
+#   * motor.first_order_time_constant_s -> 0.0 (AS-1 / D-018). Enforced by V13:
+#     a non-zero value would require augmenting the frozen 13-dim state to 13+N.
+#   * mixer.saturation_strategy ADDED ("SA-3"), allocator_output ADDED
+#     ("n_omega_squared")  (D-021 / D-022). Keys already in v2.1.0 unchanged.
 #
 # CHANGES IN v2.1.0 (breaking, Phase 1):
-#   * frame.layout / frame.rotor_count / frame.rotors[i].spin are now FROZEN (X).
+#   * frame.layout / frame.rotor_count / frame.rotors[i].spin are FROZEN (X).
 #   * frame.rotors[i].position_body_m was REMOVED. With the layout frozen, rotor
 #     positions are fully determined by frame.arm_length_m, so storing them too
 #     would create a second source of truth. Derivation: docs/theory/mixer_model.md
@@ -33,7 +42,7 @@
 # =============================================================================
 
 meta:
-  schema_version: "2.1.0"        # bump on any breaking key/unit change
+  schema_version: "2.2.0"        # bump on any breaking key/unit change
   status: unconfirmed            # unconfirmed | confirmed
   confirmed_by: null             # TODO(lead): name/handle of the approver
   confirmed_at: null             # TODO(lead): ISO-8601 date of approval
@@ -73,20 +82,39 @@ meta:
       item: "controllers/position owns altitude (z_w) control; no controllers/altitude package"
       phase: 1
       ref: docs/architecture.md §3
+    - id: CF-8
+      item: "Center of mass coincides with the body-frame origin => com_offset_body_m = [0,0,0]"
+      phase: 1
+      ref: docs/theory/assumption.md A-02 / AS-2 / D-019
+    - id: CF-9
+      item: "Quasi-static motor model adopted => first_order_time_constant_s = 0.0 (hard constraint)"
+      phase: 1
+      ref: docs/theory/assumption.md A-06 / A-09 / AS-1 / D-018
+    - id: CF-10
+      item: "Actuator limitation model with SA-3 global-scaling saturation strategy"
+      phase: 1
+      ref: docs/theory/assumption.md A-08 / AS-3 -> docs/theory/mixer_model.md §6.3 / D-021
+    - id: CF-11
+      item: "Mixer output is n = omega^2 (never omega); sqrt() is deferred to core/motor"
+      phase: 1
+      ref: docs/theory/mixer_model.md §6.3.1 / D-022
+    - id: CF-12
+      item: "Physical parameters and simulation parameters live in separate files; key spaces must not overlap"
+      phase: 1
+      ref: docs/parameter_management.md §2 (SEP-1..SEP-4) / D-023
 
   # Values still required before any simulation may run.
   pending_items:
     - "body.mass_kg"
     - "body.inertia_kgm2.{Ixx,Iyy,Izz}"
     - "body.inertia_products_kgm2.{Ixy,Ixz,Iyz}"
-    - "body.com_offset_body_m.{x,y,z}"
     - "body.drag_coefficient_linear_body / drag_coefficient_angular_body (0 or null: see A-05)"
     - "frame.arm_length_m  (definition: rotor axis to body origin, |r_i| = L)"
-    - "frame.rotor_plane_offset_body_m"
+    - "frame.rotor_plane_offset_body_m  (0.0 if the rotor plane contains the CoM)"
     - "motor.thrust_coefficient_kT_N_per_radps2"
     - "motor.torque_coefficient_kQ_Nm_per_radps2"
-    - "motor.first_order_time_constant_s  (MUST be 0 for the frozen 13-dim state; see A-09)"
-    - "motor.omega_min_radps / omega_max_radps / command bounds"
+    - "motor.omega_min_radps / omega_max_radps  (REQUIRED for SA-3: n bounds are [omega_min^2, omega_max^2])"
+    - "motor.command_lower_bound / command_upper_bound"
     - "environment.gravity_mps2"
     - "control.* gains and limits"
 
@@ -111,9 +139,11 @@ body:
     Ixz: null                          # TODO(lead):
     Iyz: null                          # TODO(lead):
   com_offset_body_m:                   # CoM position relative to body origin
-    x: null                            # TODO(lead): 0.0 if CoM == body origin
-    y: null                            # TODO(lead):
-    z: null                            # TODO(lead):
+    x: 0.0                             # CONFIRMED (CF-8 / AS-2): CoM == body origin
+    y: 0.0                             # CONFIRMED (CF-8 / AS-2)
+    z: 0.0                             # CONFIRMED (CF-8 / AS-2). Non-zero values are
+                                       # rejected by check V12: they would invalidate the
+                                       # CoM-form Euler equation (rigid_body_dynamics D-11).
   drag_coefficient_linear_body:        # optional linear body drag (per axis)
     x: null                            # TODO(lead): 0.0 if drag is neglected in v1 (A-05)
     y: null                            # TODO(lead):
@@ -162,10 +192,10 @@ motor:
   torque_coefficient_kQ_Nm_per_radps2: null   # TODO(lead)
   thrust_curve_order: null                    # TODO(lead): 2 for the quadratic baseline
   thrust_curve_coefficients: null             # TODO(lead): ascending order if order != 2
-  first_order_time_constant_s: null           # TODO(lead): MUST be 0 for the frozen 13-dim
-                                              # state (docs/theory/assumption.md A-09).
-                                              # A non-zero value forces state augmentation
-                                              # to 13+N and contradicts CF-5.
+  first_order_time_constant_s: 0.0            # CONFIRMED (CF-9 / AS-1 / D-018): quasi-static
+                                              # motor. HARD CONSTRAINT enforced by check V13 -
+                                              # a non-zero value would require augmenting the
+                                              # frozen 13-dim state to 13+N (assumption A-09).
   omega_min_radps: null                       # TODO(lead): lower saturation limit
   omega_max_radps: null                       # TODO(lead): upper saturation limit
   command_lower_bound: null                   # TODO(lead): normalised command floor, e.g. 0.0
@@ -180,9 +210,17 @@ motor:
 mixer:
   mixing_matrix: null                  # DERIVED - do not populate (formula X-7)
   allocation_method: "analytic_inverse" # A is square and full rank, so A^-1 is unique
-                                        # (docs/theory/mixer_model.md §4). NOTE: whether the
-                                        # allocator emits n = omega^2 or omega = sqrt(n) is
-                                        # still open (open item MI-2).
+                                        # (docs/theory/mixer_model.md §4). CONFIRMED (CF-10).
+  saturation_strategy: "SA-3"          # CONFIRMED (SA-3 / AS-3 / D-021): global scaling.
+                                        # alpha* = min(1, min_{n0_i>0} omega_max^2 / n0_i)
+                                        # (formula X-22); output n = alpha* * A^-1 * w (X-23).
+                                        # LIMIT: SA-3 is sign-preserving, so it CANNOT repair
+                                        # n0_i < omega_min^2 (e.g. n0_i < 0). That case must be
+                                        # REPORTED as unrealisable, never silently clamped.
+                                        # See mixer_model.md §6.4 and open item N-8 / MI-6.
+  allocator_output: "n_omega_squared"  # CONFIRMED (CF-11 / D-022): the allocator emits
+                                        # n = omega^2 and NEVER omega. The square root happens
+                                        # in core/motor (docs/theory/motor_model.md §5.4).
   torque_sign_convention_ref: docs/theory/coordinate_convention.md
 
 # -----------------------------------------------------------------------------

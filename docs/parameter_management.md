@@ -19,18 +19,29 @@
 
 ## 2. 单一来源原则 (Single Source of Truth)
 
-**两个权威来源，按性质分文件（Phase 1 决策 D-011）：**
+**两个权威来源，按性质分文件 —— FROZEN（Phase 1 审核裁决 D-023）**
+
+> 本裁决把"物理参数与仿真参数分离"从工程约定升格为**冻结的架构约束**：
+> 两文件**不得合并**，其键空间**不得重叠**（`meta` 分组除外，两侧各有一份元信息），
+> 且分离必须在装载器中被强制校验（规则 V14）。
 
 | 文件 | 内容 | 状态 |
 |---|---|---|
-| `configs/quad_params.yaml` | **物理参数**（质量、惯量、几何、电机系数、重力、增益） | schema `2.1.0` |
+| `configs/quad_params.yaml` | **物理参数**（质量、惯量、几何、电机系数、重力、增益） | schema `2.1.0`，`unconfirmed`（数值待确认） |
 | `configs/simulation_params.yaml` | **数值方法参数**（步长、积分器、种子、日志） | schema `1.0.0`，`provisional` |
 
 **为什么必须分开**：步长不是飞行器的属性。混在一个文件里会导致无法区分"模型变了"
 与"求解器变了"，并且一次数值调整就可能悄悄使已录制的物理基线失效。
 
-* 物理量**只**允许出现在 `quad_params.yaml`；数值方法量**只**允许出现在
-  `simulation_params.yaml`。**交叉出现即为违规。**
+**冻结的四条判据（违反任意一条即为架构违规）：**
+
+| 编号 | 判据 |
+|---|---|
+| **SEP-1** | 物理量**只**允许出现在 `quad_params.yaml`；数值方法量**只**允许出现在 `simulation_params.yaml`。**交叉出现即为违规**（V14）。 |
+| **SEP-2** | 两文件的 `meta.schema_version` 各自独立演进；修改其一**不得**要求修改另一个。 |
+| **SEP-3** | 实验记录必须同时记录**两个文件的哈希**（只记一个视为不可复现）。 |
+| **SEP-4** | 任何"把步长/积分器/种子写进 `quad_params.yaml`"或"把质量/惯量/k_T 写进 `simulation_params.yaml`"的改动，必须先走 ADR 并提升相应 `schema_version`。 |
+
 * 任何模块需要物理量时，只能通过**统一的参数装载接口**获取。
 * 不允许存在"代码内置默认值 + YAML 覆盖"的双来源模式：`null` 即**错误**，
   不得回退到默认值（见 §5 规则 V1）。
@@ -122,8 +133,14 @@ meta:
 | V9 | `gravity_mps2 > 0`；世界系重力矢量按 `[0, 0, -g]` 构造。 |
 | V10 | `command_lower_bound < command_upper_bound`。 |
 | V11 | 单位一致性：键后缀与数值量级一致（如 `_kg` 值不应为 `1e6` 量级）。 |
+| V12 | **`com_offset_body_m` 必须全为 `0`**。非零值与 `rigid_body_dynamics.md` 公式 D-11（质心形式 Euler 方程）不兼容，属静默错误组合；若将来需要非零偏移，必须先重推动力学并走 ADR（裁决 AS-2 / A-02）。 |
+| V13 | **`first_order_time_constant_s` 必须为 `0`**。非零值要求状态扩维为 `13 + N`，与冻结的 13 维状态定义冲突（裁决 AS-1 / A-06 / A-09）。 |
+| V14 | **文件分离校验**：`quad_params.yaml` 不得含数值方法键（`dt_*`, `integrator_*`, `random_seed`, `float_dtype`, `log_*` 等）；`simulation_params.yaml` 不得含物理量键（`mass_*`, `inertia_*`, `gravity_*`, `*_coefficient_*`, `arm_length_*`, `omega_*` 等）。见 §2 判据 SEP-1…SEP-4。 |
 
-> V5/V6/V7 同时是 `tests/unit/` 的参数一致性测试用例来源。
+> V5/V6/V7 与 V12/V13/V14 同时是 `tests/unit/` 的参数一致性测试用例来源。
+> 其中 **V12/V13 是"裁决驱动的校验"**：它们把 Phase 1 的三项裁决
+> （AS-1 准静态电机、AS-2 质心重合、AS-3 执行机构限幅）变成**装载期硬错误**，
+> 使"参数与理论不自洽"无法以静默方式通过。
 
 ---
 

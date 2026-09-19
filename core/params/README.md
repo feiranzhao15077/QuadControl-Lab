@@ -92,6 +92,8 @@ Phase 0 已冻结两条硬约束：
 | **`SpinDirection` 用 `+1/-1` 整数枚举** | 符号即语义；避免字符串 `"CW"` 与 `+1` 之间产生映射错误 | `docs/theory/motor_model.md` §2.3 |
 | **`FrameLayout` 只有 `X` 一个成员** | 把"已冻结"编码进类型系统：新增布局必然是一次显式破坏性变更 | `docs/theory/assumption.md` A-10 |
 | **`Vector3` 不含 frame 字段** | frame 由字段名后缀（`_body` / `_world`）唯一确定，重复存储会不一致 | `docs/theory/coordinate_convention.md` §0 |
+| **`MixerParams.saturation_strategy` 冻结为 `"SA-3"`** | 超限处理是**设计选择**而非派生量，必须显式可审计；SA-3 为整体缩放（公式 X-22） | `docs/theory/mixer_model.md` §6.3 / D-021 |
+| **`MixerParams.allocator_output` 冻结为 `"n_omega_squared"`** | 分配器输出 `n = ω²`、**不输出** `ω`；开方延后到 `core/motor`。该字段是 `mixer`↔`motor` 的**接口契约**，必须显式声明 | `mixer_model.md` §6.3.1 / D-022 |
 
 ---
 
@@ -106,7 +108,20 @@ Phase 0 已冻结两条硬约束：
 | `ParamUnconfirmedError` | V2 | `meta.status != confirmed` |
 | `ParamValueError` | V3 | `NaN` / `Inf` / 类型错误 |
 | `ParamRangeError` | V4, V8, V9, V10 | `mass_kg > 0`、`k_T > 0`、`omega_max > omega_min ≥ 0`、`gravity_mps2 > 0`、指令上下界有序 |
-| `ParamConsistencyError` | V5, V6, V7, V11 | 惯性矩阵对称正定、`rotor_count == len(rotors)`、转向符号满足相邻相反/对角相同、单位量级自洽 |
+| `ParamConsistencyError` | V5, V6, V7, V11, **V12, V13, V14** | 惯性矩阵对称正定、`rotor_count == len(rotors)`、转向符号满足相邻相反/对角相同、单位量级自洽、`com_offset_body_m` 必须为 0、`first_order_time_constant_s` 必须为 0、物理/数值键空间不得重叠 |
+
+### 5.1 裁决驱动的三条新规则（Phase 1 审核）
+
+这三条把 Phase 1 的裁决变成**装载期硬错误**，使"参数与冻结理论不自洽"无法静默通过：
+
+| 规则 | 内容 | 触发条件 | 决策 |
+|---|---|---|---|
+| **V12** | `com_offset_body_m` 必须全为 `0` | 任一非零 ⇒ `ParamConsistencyError` | AS-2 / D-019 |
+| **V13** | `first_order_time_constant_s` 必须为 `0` | 非零 ⇒ `ParamConsistencyError`（否则状态须扩维到 `13+N`） | AS-1 / D-018 |
+| **V14** | 物理/数值键空间不得重叠 | `quad_params.yaml` 含 `dt_*`/`integrator_*`/`random_seed`/… 或 `simulation_params.yaml` 含 `mass_*`/`inertia_*`/`gravity_*`/… ⇒ `ParamConsistencyError` | D-023（SEP-1…SEP-4） |
+
+> **设计意图**：`null` 允许"尚未确认"，但**不允许"确认了却与理论矛盾"**。
+> V12/V13 正是这条界线：数值可以待定，模型结构不能自相矛盾。
 
 ---
 
@@ -115,14 +130,22 @@ Phase 0 已冻结两条硬约束：
 `docs/theory/state_definition.md` 冻结了 **13 维状态**，其中**不含**旋翼转速。
 由此产生一条对参数层的硬约束：
 
-> **`motor.first_order_time_constant_s` 在 v1 中必须为 `0`。**
+> **`motor.first_order_time_constant_s` 必须为 `0`。**
 
-否则状态须扩维为 `13 + N`，与冻结定义冲突。Phase 2 实现时应加入一致性检查：
+否则状态须扩维为 `13 + N`，与冻结定义冲突。
 
-* 若 `first_order_time_constant_s != 0` **且** 13 维状态仍被使用 ⇒ 加载报错。
-* 该检查属 `ParamConsistencyError`，对应风险 **R-1**（`docs/theory/assumption.md` §4）。
+**Phase 1 审核已裁决（AS-1 / D-018）：采用准静态电机模型**，
+`configs/quad_params.yaml` 中该值**已确认取 `0.0`**（CF-9），不再是 `null`。
+对应校验 **V13** 属 `ParamConsistencyError`：
 
-⚠️ **该参数目前为 `null`，需负责人裁决**（开放问题 SD-3）。
+* `first_order_time_constant_s != 0` ⇒ 加载**直接报错**，不得告警后继续。
+
+**同理（AS-2 / D-019）**：`body.com_offset_body_m` **已确认取 `[0,0,0]`**（CF-8），
+由校验 **V12** 强制；非零值会使 `rigid_body_dynamics.md` 公式 D-11（质心形式）失效。
+
+**执行机构接口（D-022）**：本层只负责把冻结的设计选择读成
+`MixerParams.saturation_strategy == "SA-3"` 与 `MixerParams.allocator_output ==
+"n_omega_squared"`；**不**在本层实现缩放或开方逻辑（属 `core/mixer` / `core/motor`）。
 
 ---
 
@@ -133,9 +156,11 @@ Phase 0 已冻结两条硬约束：
 | **O-1（已解决）** | 装载器落盘位置 | ✅ Phase 1 定为 `core/params/` |
 | **O-2（已解决）** | 数值方法配置的归属 | ✅ Phase 1 定为 `configs/simulation_params.yaml` |
 | **O-3（已解决）** | 控制增益是否与物理参数同文件 | ✅ 保持同文件、独立 `control:` 分组 |
-| **P-1** | `SimulationParams` 是否由同一 `ParamLoader` 提供 | 本 Phase 1 骨架**暂定**同一模块导出两个函数；若负责人要求分离，需移动 |
+| **O-2b（已解决）** | 两文件的分离是否冻结 | ✅ **FROZEN**（D-023，判据 SEP-1…SEP-4，校验 V14） |
+| **P-1** | `SimulationParams` 是否由同一 `ParamLoader` 提供 | 本骨架**暂定**同一模块导出两个函数；若负责人要求分离，需移动 |
 | **P-2** | 参数对象是否需要"派生量视图"（如 `frame.rotor_positions`） | 当前按 C10 **不**提供，派生量在 `core/mixer/` |
-| **P-3** | 是否引入 `Mapping[str, float]` 之外的增益结构（PID 三分量） | 影响 `ControlParams` 形态，需在 Phase 2 控制设计确认后定 |
+| **P-3** | 控制增益是否用 `Mapping[str, float]` 之外的结构（PID 三分量） | 影响 `ControlParams` 形态，待 Phase 2 控制设计确认 |
+| **P-4** | 越界信息（SA-3 缩放量、`n⁰_i < ω_min²` 标志）是否需要进入参数/输出契约 | 与 `state_definition.md` SD-6 耦合，未定 |
 
 ---
 

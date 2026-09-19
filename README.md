@@ -85,8 +85,11 @@ Phase 6  验证与实验          场景库 · 鲁棒性/蒙特卡洛 · 回归�
   装载协议与函数签名**已冻结**；实现刻意留空（Phase 2）。
 * **数值参数与物理参数分离** —— 新增 `configs/simulation_params.yaml`。
 * **工程管理** —— 新增 `pyproject.toml`（元数据、依赖、pytest/ruff/mypy 配置）。
-* **结构变更**：`quad_params.yaml` schema → `2.1.0`（冻结 X 布局；旋翼位置改为派生量）；
-  **高度控制归 `controllers/position`**，不新增 `altitude` 目录。
+* **结构变更**：`quad_params.yaml` schema → `2.2.0`（冻结 X 布局；旋翼位置改为派生量；
+  按裁决确认 `com_offset`、电机时间常数，并新增 `mixer.saturation_strategy` /
+  `allocator_output`）；**高度控制归 `controllers/position`**，不新增 `altitude` 目录。
+* **Phase 1 审核裁决已同步**（AS-1 / AS-2 / AS-3 / SA-3 / `n = ω²` / 参数分文件冻结）
+  → ADR **D-018…D-023**，并新增装载期校验 **V12 / V13 / V14**。
 
 ### 本阶段**明确不做**（按任务书要求）
 
@@ -167,8 +170,12 @@ QuadControl-Lab-v2/
 | **状态** | **13 维 `[p, v, q_wb, ω_b]`**，位于流形 `ℝ³×ℝ³×S³×ℝ³`（`dim=12` 嵌入 `ℝ¹³`） |
 | **机架** | **X 布局**，编号 `0=FR, 1=FL, 2=RL, 3=RR`，`spin = [-1,+1,-1,+1]` |
 | **分配矩阵** | `w = A·n`，`n = ω²`（对 `n` **线性**，对 `ω` 非线性） |
+| **分配器输出** | **`n = ω²`**（不输出 `ω`；开方在 `core/motor`） |
+| **饱和策略** | **SA-3 整体缩放**（`α* = min(1, min_{n⁰ᵢ>0} ω_max²/n⁰ᵢ)`） |
+| **电机模型** | **准静态**（`first_order_time_constant_s = 0`，硬约束） |
+| **质心** | 与机体系原点**重合**（`com_offset_body_m = [0,0,0]`） |
 | 单位 | 全平台 SI，角度一律弧度，单位写入键名后缀 |
-| 参数 | 物理与数值**分文件**；禁止硬编码；`null` 即报错 |
+| 参数 | 物理与数值**分文件**（冻结）；禁止硬编码；`null` 即报错 |
 | 浮点 / 随机 | `float64`；种子必须显式传入 |
 
 详见 [`docs/theory/coordinate_convention.md`](docs/theory/coordinate_convention.md)。
@@ -192,21 +199,39 @@ QuadControl-Lab-v2/
 
 ---
 
+## Phase 1 审核裁决（已同步进文档）
+
+| 裁决 | 内容 | 决策 | 落点 |
+|---|---|---|---|
+| **AS-1** | **准静态电机模型** | D-018 | `assumption.md` A-06/A-09；校验 **V13**；`first_order_time_constant_s = 0.0` |
+| **AS-2** | **质心与机体系原点重合** | D-019 | `assumption.md` A-02；校验 **V12**；`com_offset_body_m = [0,0,0]` |
+| **AS-3** | **执行机构限幅模型**（转速上下限 / 推力非负 / 不可反转） | D-020 | `assumption.md` A-08 |
+| **SA-3** | **整体缩放**饱和策略，`α* = min(1, min_{n⁰ᵢ>0} ω_max²/n⁰ᵢ)` | D-021 | `mixer_model.md` §6.3 |
+| **n = ω²** | **分配器输出转速平方**，不开方 | D-022 | `mixer_model.md` §6.3.1；`motor_model.md` §5.4 |
+| **分文件** | **物理参数与数值参数分离冻结**，键空间不得重叠 | D-023 | `parameter_management.md` §2（SEP-1…SEP-4）；校验 **V14** |
+
+> 这三条裁决顺带**消解**了原风险 R-1（状态维度冲突）、R-2（质心偏移）、R-3（饱和未定）。
+> 同时**新发现**一条可证明的边界：SA-3 是符号保持的，**对 `n⁰ᵢ < ω_min²` 数学上无法修复**，
+> 该分支需补充裁决（**N-8**，`mixer_model.md` §6.4）。
+
+---
+
 ## 待负责人确认事项
 
-**A. 阻塞 Phase 2 的物理参数（全部为 `null`）**
+**A. 阻塞 Phase 2 的物理参数（仍为 `null`）**
 
 `configs/quad_params.yaml` 中 mass、inertia、`arm_length_m`、`k_T`、`k_Q`、
-`omega_min/max`、**`gravity_mps2`**、控制增益与限幅均未确认。清单见该文件
-`meta.pending_items`。**在确认之前，任何仿真都无法合法启动**（`null` 即硬错误）。
+**`omega_min_radps` / `omega_max_radps`（SA-3 的可行性判定完全依赖它们）**、
+**`gravity_mps2`**、控制增益与限幅均未确认。清单见该文件 `meta.pending_items`。
+**在确认之前，任何仿真都无法合法启动**（`null` 即硬错误）。
 
 **B. 需要裁决的一致性问题**
 
-* **N-2**：`motor.first_order_time_constant_s` **必须为 0**，才与 13 维状态自洽；
-  若要求非零，则状态须扩维为 `13 + N`，与已冻结定义冲突（`assumption.md` A-09 / R-1）。
-* **N-3**：混控**饱和策略**未选定（`mixer_model.md` MI-1，四种候选 SA-1…SA-4）。
-* **N-4**：分配器输出 `n = ω²` 还是 `ω = √n`（MI-2）。
-* **N-5**：`body.com_offset_body_m` 是否非零；非零则 Euler 方程需重推（R-2）。
+* **N-8**：**SA-3 的下限越界分支**（`n⁰ᵢ < ω_min²`，含负值）——
+  (a) 仅标记不可实现并如实输出；(b) 强制减小指令力矩直至可行；(c) 切换 QP 投影。
+  缩放只改变幅值、不改变符号，故该情形**不存在有效缩放解**（证明见 `mixer_model.md` §6.4）。
+* **N-9**：`omega_min_radps` / `omega_max_radps` 数值 → 阻塞 S-33/S-34 的实际验证。
+* **N-10**：旋翼位置改为**派生量**（schema 2.1.0）是否最终确认（风险 R-6）。
 * **N-6**：`simulation_params.yaml` 的工程默认值（1 kHz / 100 Hz / RK4 …）
   目前标为 `provisional`，需确认。
 

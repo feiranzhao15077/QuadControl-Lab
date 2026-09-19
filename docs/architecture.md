@@ -353,6 +353,12 @@ def step(f, state, dt, **kwargs) -> next_state
 | D-015 | 旋翼位置改为**派生量**，从 `quad_params.yaml` 移除 `position_body_m`（schema → 2.1.0） | FROZEN (Phase 1) | 布局冻结后位置完全可推导，同时存储会造成双数据源 |
 | D-016 | 引入 `pyproject.toml`（元数据 + 依赖 + pytest/ruff/mypy 配置） | FROZEN (Phase 1) | 负责人指令；不含运行期行为，不含 LICENSE（O-9 未定） |
 | D-017 | 数学公式的权威来源迁移至 `docs/theory/`；`docs/coordinate_system.md` 降为工程速查摘要 | FROZEN (Phase 1) | 消除"两处都定义坐标"的双来源风险 |
+| D-018 | **准静态电机模型**（裁决 AS-1）：`motor.first_order_time_constant_s = 0` 为**硬约束**；核心状态**维持 13 维**，不扩维 | FROZEN (Phase 1 审核) | 审核裁决；`assumption.md` A-06/A-09；校验 **V13** |
+| D-019 | **质心与机体系原点重合**（裁决 AS-2）：`com_offset_body_m = [0,0,0]`；Euler 方程按**质心形式**（公式 D-11）使用 | FROZEN (Phase 1 审核) | 审核裁决；`assumption.md` A-02；校验 **V12** |
+| D-020 | **执行机构限幅模型**（裁决 AS-3）：转速上下限 + 推力非负 + 不可反转；可行域 `n ∈ [ω_min², ω_max²]⁴` | FROZEN (Phase 1 审核) | 审核裁决；`assumption.md` A-08；公式 X-17 |
+| D-021 | 超限处理冻结为 **SA-3 整体缩放**：`α* = min(1, min_{n⁰_i>0} ω_max²/n⁰_i)`，输出 `n = α*·A⁻¹w`；越界必须被**记录** | FROZEN (Phase 1 审核) | 审核裁决；`mixer_model.md` §6.3 |
+| D-022 | `core/mixer` 输出 **`n = ω²`**（**不输出** `ω`）；`ω = √n` 延后到 `core/motor` | FROZEN (Phase 1 审核) | 审核裁决；`mixer_model.md` §6.3.1 |
+| D-023 | **物理参数与数值参数分文件为冻结架构约束**：键空间不得重叠（SEP-1…SEP-4），由校验 **V14** 强制 | FROZEN (Phase 1 审核) | 审核裁决；`parameter_management.md` §2 |
 
 ---
 
@@ -370,20 +376,32 @@ def step(f, state, dt, **kwargs) -> next_state
 | O-6 | 状态向量的正式布局 | **13 维冻结定义** | D-014 |
 | O-8 | 包管理 / 测试框架 | **`pyproject.toml` + pytest**（ruff/mypy 已配置） | D-016 |
 
-### 10.2 仍需负责人裁决
+### 10.2 Phase 1 审核已裁决（本次同步）
+
+| 编号 | 事项 | 裁决 | 决策 |
+|---|---|---|---|
+| **AS-1** | 电机模型 | **准静态**（`τ_m = 0` 硬约束，状态维持 13 维） | D-018 |
+| **AS-2** | 质心位置 | **与机体系原点重合**（`com_offset = [0,0,0]`） | D-019 |
+| **AS-3** | 执行机构 | **采纳限幅模型**（转速上下限 / 推力非负 / 不可反转） | D-020 |
+| **MI-1 / N-3** | 饱和策略 | **SA-3 整体缩放** | D-021 |
+| **MI-2 / N-4** | 分配器输出 | **`n = ω²`**（不开方） | D-022 |
+| **N-2** | `first_order_time_constant_s` | 取 **`0.0`**（CF-9） | D-018 |
+| **N-5** | `com_offset_body_m` | 取 **`[0,0,0]`**（CF-8） | D-019 |
+| **O-2b** | 参数文件分离 | **冻结**，不可合并（SEP-1…SEP-4） | D-023 |
+
+### 10.3 仍需负责人裁决
 
 | ID | 问题 | 现状 | 影响 |
 |---|---|---|---|
 | **O-7** | `results/` 产物格式/命名及是否入库 | 未定（`.gitignore` 已先屏蔽数据产物） | 展示与复现 |
 | **O-9** | 开源许可证 | **未定**，故仓库与 `pyproject.toml` 均无 LICENSE | GitHub 展示、导师材料 |
 | **O-10** | 是否引入 CI；"参数污染检查"是否作门禁 | 未定；建议 Phase 2 引入 | 验证体系 |
-| **N-1** | 物理参数数值（mass / inertia / arm length / k_T / k_Q / gravity …） | **全部为 `null`** | **阻塞 Phase 2 全部仿真** |
-| **N-2** | `motor.first_order_time_constant_s` 的取值 | `null`；**必须为 0** 才与 13 维状态自洽（A-09 / R-1） | 决定状态维度 |
-| **N-3** | 混控饱和策略（SA-1…SA-4） | 未选定（`mixer_model.md` MI-1） | `core/mixer/` 无法完整实现 |
-| **N-4** | 分配输出 `n = ω²` 还是 `ω = √n` | 未定（MI-2） | `mixer` ↔ `motor` 接口 |
-| **N-5** | `body.com_offset_body_m` 是否非零 | `null`；若非零则 Euler 方程需重推（R-2） | 动力学方程形式 |
+| **N-1** | 物理参数数值（mass / inertia / arm length / k_T / k_Q / gravity / 增益 …） | **仍全部为 `null`** | **阻塞 Phase 2 全部仿真** |
 | **N-6** | `simulation_params.yaml` 的工程默认值（1 kHz / 100 Hz / RK4 …） | 已标 `provisional` | 数值精度与计算耗时 |
-| **N-7** | 参考/指令向量定义（`state_definition.md` SD-1）与 `SimulationParams` 装载归属（`core/params/README.md` P-1） | 未定 | 接口层 |
+| **N-7** | 参考/指令向量定义（SD-1）、`SimulationParams` 装载归属（P-1）、越界信息契约（SD-6 / P-4） | 未定 | 接口层 |
+| **N-8** | **SA-3 的下限越界分支**（`n⁰_i < ω_min²`）：(a) 仅标记不可实现并如实输出；(b) 强制减小 \|τ\| 直至可行；(c) 切换 QP 投影 | ⚠️ **需裁决**；SA-3 本身**数学上无法**修复该情形 | `core/mixer` 的降级行为（风险 **R-7**） |
+| **N-9** | `omega_min_radps` / `omega_max_radps` 数值 | `null`；**SA-3 的可行性判定完全依赖这两个值** | 阻塞饱和逻辑的验证（S-33） |
+| **N-10** | `frame.rotors[i]` 位置改为派生量（schema 2.1.0）是否最终确认 | ⚠️ 仍需确认（MI-5 / 风险 R-6） | 参数 schema |
 
 ---
 

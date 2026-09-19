@@ -29,6 +29,14 @@ meta:
   confirmed_at: null             # TODO(lead)
   policy_ref: docs/parameter_management.md
   theory_ref: docs/theory/assumption.md
+  separation_decision: D-023     # FROZEN: this file and quad_params.yaml must stay
+                                 # separate, with non-overlapping key spaces.
+                                 # Enforced by check V14 (SEP-1..SEP-4).
+                                 # NEVER add a physical quantity (mass, inertia,
+                                 # gravity, coefficients, arm length, omega limits)
+                                 # to this file, and never add a numerical method
+                                 # key (dt_*, integrator_*, random_seed,
+                                 # float_dtype, log_*) to quad_params.yaml.
 
   pending_items:
     - "dt_physics_s: 1 kHz chosen for RK4 stability margin; revisit after M-20/M-22 convergence study"

@@ -208,7 +208,12 @@ class Meta:
 
 @dataclass(frozen=True, slots=True)
 class BodyParams:
-    """``body`` - rigid body properties. See ``docs/theory/rigid_body_dynamics.md``."""
+    """``body`` - rigid body properties. See ``docs/theory/rigid_body_dynamics.md``.
+
+    ``com_offset_body_m`` is frozen to ``[0, 0, 0]`` by the centre-of-mass ruling
+    (AS-2 / D-019). Check V12 must reject a non-zero offset: it would invalidate the
+    CoM-form Euler equation (formula D-11).
+    """
 
     mass_kg: float
     inertia_kgm2: Inertia
@@ -244,7 +249,12 @@ class FrameParams:
 
 @dataclass(frozen=True, slots=True)
 class MotorParams:
-    """``motor`` - motor and propeller model. See ``docs/theory/motor_model.md``."""
+    """``motor`` - motor and propeller model. See ``docs/theory/motor_model.md``.
+
+    ``first_order_time_constant_s`` is frozen to ``0.0`` by the quasi-static ruling
+    (AS-1 / D-018). Check V13 must reject any non-zero value, because motor dynamics
+    would require augmenting the frozen 13-dimensional state to ``13 + N``.
+    """
 
     thrust_coefficient_kT_N_per_radps2: float
     torque_coefficient_kQ_Nm_per_radps2: float
@@ -260,15 +270,26 @@ class MotorParams:
 
 @dataclass(frozen=True, slots=True)
 class MixerParams:
-    """``mixer`` - control allocation settings.
+    """``mixer`` - control allocation settings (Phase 1 review: frozen).
 
     ``mixing_matrix`` is always ``None`` in the file: the matrix is *derived* from
     geometry and motor coefficients (``docs/theory/mixer_model.md`` formula X-7),
     never authored by hand.
+
+    ``saturation_strategy`` is frozen to ``"SA-3"`` (global scaling, formula X-22).
+    It is sign-preserving, so it can repair only upper-bound violations; a component
+    below ``omega_min**2`` must be *reported* as unrealisable rather than clamped
+    (``docs/theory/mixer_model.md`` §6.4).
+
+    ``allocator_output`` is frozen to ``"n_omega_squared"``: the allocator emits
+    ``n = omega**2`` and never ``omega``; the square root is taken in ``core.motor``
+    (formula X-23 / decision D-022).
     """
 
     mixing_matrix: None
     allocation_method: str | None
+    saturation_strategy: str | None
+    allocator_output: str | None
     torque_sign_convention_ref: str
 
 
@@ -349,6 +370,8 @@ class SimulationParams:
 
     Deliberately separate from :class:`QuadParams`: these are *method* choices,
     not physical facts, and they must never be mixed into the physical file.
+    The separation itself is frozen (decision D-023, criteria SEP-1..SEP-4) and is
+    enforced by check V14, which rejects overlapping key spaces in either direction.
     """
 
     dt_physics_s: float
