@@ -1,7 +1,9 @@
 # Phase 3B-3d 控制基线发布（Control Baseline Release）
 
 > **状态: RELEASED（只读汇总；不引入任何新控制设计，不修改任何代码）**
-> 文档版本: `1.0.0` ｜ 阶段: **Phase 3B-3d — Control baseline release**
+> **审核: ✅ 通过 —— Phase 3B 控制基线冻结（Phase 3B 完成）**
+> 文档版本: `1.1.0`（`1.0.0` = 交付；`1.1.0` = 审核裁决同步：延期 `P3B3D-O-1`，见 §8）
+> 阶段: **Phase 3B-3d — Control baseline release**
 > 基线: `HEAD = c975022`（Phase 3B-3c 裁决同步）+ **D-001…D-054**
 > 上游依据: [`attitude_controller_design.md`](attitude_controller_design.md)（AT-*，v1.2.0）·
 > [`rate_controller_design.md`](rate_controller_design.md)（RC-*，v1.1.0）·
@@ -444,8 +446,28 @@ python -m mypy                         # Success: no issues found in 40 source f
 
 | ID | 事项 | 裁决 |
 |---|---|---|
-| `P3B3D-O-1` | ADR 状态列**阶段标注粒度不统一**（§5.2） | ⏳ **只报告不修**：留待下次触及 §9 时统一 |
+| `P3B3D-O-1` | ADR 状态列**阶段标注粒度不统一**（§5.2） | ⏳ **已延期（审核裁决）**：转**后续文档维护**处理，**不阻塞 Phase 4** |
 | `P3B3D-O-2` | `README.md` 测试数过时（288 → 538） | ⏳ **未授权修改**：需显式指令 |
 | `P3B3D-O-3` | `regression` 标记**已声明但 0 项** | ⏳ Phase 6 建立回归基线 |
 | `P3B3D-O-4` | §3.2 中"大角机动"与"饱和工况"的闭环证据 | ⏳ Phase 6 工况表 |
 | `P3B3D-O-5` | 参考项目证据等级停留在【S】（无钉住提交） | ⏳ 受网络限制，暂不可提升 |
+
+---
+
+## 8. 审核结果（本轮）
+
+| 项 | 结论 |
+|---|---|
+| 本文件 | ✅ **接受**（`control_baseline_release.md`） |
+| **D-055** 登记 | ✅ **有效** |
+| ADR `D-001…D-054` 审计结果 | ✅ **接受**（含"D-034/D-045 的 `\|` 为正确转义、非表格损坏"这一排除结论） |
+| Phase 3B 控制基线 | ✅ **冻结 —— Phase 3B 完成** |
+
+**关闭**：无（0 项）。
+
+**延期**：`P3B3D-O-1`（ADR 状态列阶段标注统一）→ **后续文档维护处理**，**不阻塞 Phase 4**。
+
+**保持**：controller 不改 · mixer 不改 · `AllocationFeedback` 不改 · 不进入 altitude/position。
+
+> **下一阶段路径**：进入 Phase 4 **前**，先执行 **Phase 4 接口设计**；
+> **不得直接编码** altitude/position。
