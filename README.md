@@ -2,7 +2,7 @@
 
 > 一个基于**物理建模 → 动力学仿真 → 闭环控制验证**的四旋翼飞行控制研究平台。
 >
-> **当前阶段：Phase 1 — Mathematical Foundation Freeze（数学基础冻结，无仿真/控制代码）**
+> **当前阶段：Phase 2 — Core Dynamics Implementation（物理内核已实现，245 项测试通过）**
 
 ---
 
@@ -48,72 +48,70 @@ QuadControl Lab v2.0 从零重构一个面向**科研与验证**的四旋翼飞�
 ```
 Phase 0  架构初始化         ✅ 目录 / 坐标冻结 / 参数规范 / 架构与验证文档   (1b78665)
    │
-Phase 1  数学基础冻结        ✅ 当前：docs/theory/ 六份公式文档 + 参数接口设计
+Phase 1  数学基础冻结        ✅ docs/theory/ 六份公式文档 + 参数接口设计
    │                          + 数值参数分离 + pyproject.toml
    │
-Phase 2  参数装载 + 物理内核  core/params 实现 + V1–V11 校验；core/state；core/dynamics
-   │                          门禁：悬停平衡、自由落体、矩阵/四元数恒等式
+Phase 2  物理内核            ✅ 当前：core/params · core/state · core/dynamics
+   │                          · core/motor · core/mixer  + 245 项测试
+   │                          门禁：悬停平衡、自由落体、四元数恒等式、分配↔电机互逆
    │
-Phase 3  执行机构 + 内环      core/motor · core/mixer · controllers/rate · controllers/attitude
-   │                          门禁：分配↔电机互逆 (S-42)、速率/姿态阶跃
+Phase 3  内环控制            controllers/rate · controllers/attitude（含 anti-windup 接口）
+   │                          门禁：速率/姿态阶跃
    │
 Phase 4  高度 + 三维位置环    controllers/position（含高度环）
    │
 Phase 5  状态估计接口        估计器协议 + 理想直通实现
    │
-Phase 6  验证与实验          场景库 · 鲁棒性/蒙特卡洛 · 回归基线 · 图表与材料
+Phase 6  验证与实验          积分器 · 场景库 · 鲁棒性/蒙特卡洛 · 回归基线 · 图表与材料
 ```
 
-> Phase 2 及以后为**建议排期**，待项目负责人确认（Phase 1 重新定义了阶段划分）。
+> Phase 3 及以后为**建议排期**，待项目负责人确认。
 > **方法学约束**（贯穿全阶段）：先数学 → 再测试 → 后实现。
 
 ---
 
-## 当前阶段说明（Phase 1 — Mathematical Foundation Freeze）
+## 当前阶段说明（Phase 2 — Core Dynamics Implementation）
 
 ### 本阶段**已完成**
 
-* **数学基础冻结** —— `docs/theory/`：
-  * `coordinate_convention.md`：ENU / FLU / Hamilton 四元数 / 旋转矩阵方向，
-    含公式 C-1…C-24，每条公式标注**变量意义 / 单位 / 坐标系**；
-  * `state_definition.md`：**13 维状态 `[p, v, q_wb, ω_b]`** 冻结；
-  * `rigid_body_dynamics.md`：Newton-Euler 方程完整推导（公式 D-1…D-22）；
-  * `motor_model.md`：推力 `T = k_T ω²` 与反扭矩 `Q = k_Q ω²` 冻结（公式 M-1…M-17）；
-  * `mixer_model.md`：**X 布局 + 分配矩阵 A 及其解析逆**（公式 X-1…X-19）；
-  * `assumption.md`：模型假设 A-01…A-12、未来扩展 E-01…E-09、一致性风险 R-1…R-6。
-* **参数加载接口设计** —— `core/params/`：值对象、异常分类（映射 V1–V11）、
-  装载协议与函数签名**已冻结**；实现刻意留空（Phase 2）。
-* **数值参数与物理参数分离** —— 新增 `configs/simulation_params.yaml`。
-* **工程管理** —— 新增 `pyproject.toml`（元数据、依赖、pytest/ruff/mypy 配置）。
-* **结构变更**：`quad_params.yaml` schema → `2.2.0`（冻结 X 布局；旋翼位置改为派生量；
-  按裁决确认 `com_offset`、电机时间常数，并新增 `mixer.saturation_strategy` /
-  `allocator_output`）；**高度控制归 `controllers/position`**，不新增 `altitude` 目录。
-* **Phase 1 审核裁决已同步**（AS-1 准静态电机 / AS-2 质心重合 / AS-3 限幅 /
-  **AS-4 可行性与失败策略** / SA-3 缩放 / `n = ω²` / 参数分文件冻结 / 旋翼位置派生 /
-  baseline 标识 / 参数值延后配置）→ ADR **D-018…D-027**，
-  并新增装载期校验 **V12 / V13 / V14** 与验证条目 **S-35**。
+| 模块 | 内容 | 对应公式 |
+|---|---|---|
+| `core/params/` | 参数装载与校验 **V1–V14**、契约 C1–C10、内容哈希溯源 | `parameter_management.md` §5 |
+| `core/state/` | **13 维状态**、姿态代数（旋转矩阵/四元数/欧拉角）、流形归一化与漂移监控 | S-1…S-7'、C-9…C-24 |
+| `core/dynamics/` | **Newton-Euler 刚体状态方程**（含陀螺耦合项） | D-1…D-20 |
+| `core/motor/` | 推力/反扭矩、反作用扭矩符号、显式限幅、悬停解 | M-2…M-19 |
+| `core/mixer/` | **X 布局几何派生**、分配矩阵及解析逆、**SA-3 可行性策略 + `AllocationFailure`** | X-3…X-24 |
+
+* **测试体系**：`pytest` **245 项**全部通过；`ruff check` 与 `mypy` 均无问题。
+  验证条目覆盖 M-01…M-13、S-01…S-04、S-21、S-22、S-30、S-32、S-33、S-34、S-35、
+  S-40、S-41、S-42。
+* **N-11 裁决已同步**：分配器只返回 `AllocationResult` / `AllocationFailure`；
+  控制层禁积分累积 + anti-windup 接口；实验层记录四字段；三层禁止
+  自动隐藏失败 / 自动 clip / 自动终止实验（`mixer_model.md` §6.5 / D-028）。
 
 ### 本阶段**明确不做**（按任务书要求）
 
-* ❌ 控制器代码 / PID
-* ❌ 动力学代码
-* ❌ 仿真代码
-* ❌ YAML 解析与参数校验实现
-* ❌ 任何未经负责人确认的物理参数数值
+* ❌ PID
+* ❌ 姿态控制 / 速率控制
+* ❌ 位置控制 / 高度控制
+* ❌ `simulation/integrator`（积分器）
+* ❌ `experiments/` 实验编排
 
 ### 运行说明
 
-**当前仓库仍无任何可运行功能**：
+```bash
+python -m pytest -q          # 245 passed
+python -m ruff check .       # All checks passed!
+python -m mypy               # Success: no issues found
+```
 
-* `core/params/load_params()` 与 `load_simulation_params()` **一律抛
-  `NotImplementedError`**（Phase 1 只冻结接口）；
-* `core/state`、`core/dynamics`、`core/motor`、`core/mixer`、`controllers/*`、
-  `simulation/*`、`experiments/` 仍仅由 `.gitkeep` 占位，尚无 `__init__.py`；
-* `configs/quad_params.yaml` 中**所有物理数值仍为 `null`**（刻意的：schema 已冻结，
-  数值待负责人确认）。
-
-> 唯一可验证的事实：`import core.params` 可成功，且调用其函数会得到
-> `NotImplementedError`。
+> ⚠️ **`configs/quad_params.yaml` 中所有物理数值仍为 `null`**（裁决 N-1 / N-9 / D-027
+> 将其推迟到配置阶段）。`null` 是**硬错误**（校验 V1），因此**真实配置文件无法加载**——
+> 这本身是一项测试（`test_load_params__real_repository_config__is_rejected`）。
+>
+> 物理与对称性测试因此运行在 `tests/fixtures.py` 的**合成夹具参数**上（1 kg / 0.125 m，
+> 明确标注**非本机参数**）。这不削弱结论：M/S 系列断言是**解析恒等式**，与具体数值无关；
+> 但**真实车辆的数值验证仍待配置阶段**。
 
 ---
 
@@ -141,19 +139,23 @@ QuadControl-Lab-v2/
 │   └── validation_plan.md        # 数学/对称性/单元/闭环验证计划
 ├── core/
 │   ├── params/                   # ★ Phase 1：参数加载接口（README + schema.py 骨架）
-│   ├── state/                    # Phase 2
-│   ├── dynamics/                 # Phase 2
-│   ├── motor/                    # Phase 3
-│   └── mixer/                    # Phase 3
+│   ├── state/                    # ✅ Phase 2：13 维状态 + 姿态代数
+│   ├── dynamics/                 # ✅ Phase 2：刚体状态方程
+│   ├── motor/                    # ✅ Phase 2：电机与桨模型
+│   └── mixer/                    # ✅ Phase 2：几何派生 + SA-3 控制分配
 ├── controllers/
 │   ├── attitude/                 # Phase 3
 │   ├── rate/                     # Phase 3
 │   └── position/                 # Phase 4（含高度环）
 ├── simulation/
-│   ├── integrator/               # Phase 2
-│   └── environment/              # Phase 2
+│   ├── integrator/               # Phase 6（Phase 2 明确不做）
+│   └── environment/              # Phase 6
 ├── experiments/                  # Phase 6
-├── tests/{unit,physics,regression}/
+├── tests/
+│   ├── fixtures.py               # ★ 合成夹具参数（明确标注非本机参数）
+│   ├── unit/                     # ✅ 245 项中的大部分
+│   ├── physics/                  # ✅ 不变量与对称性
+│   └── regression/               # Phase 6（需真实参数）
 └── results/
 ```
 
@@ -203,18 +205,11 @@ QuadControl-Lab-v2/
 
 ## Phase 1 审核裁决（已同步进文档）
 
-| 裁决 | 内容 | 决策 | 落点 |
-|---|---|---|---|
-| **AS-1** | **准静态电机模型** | D-018 | `assumption.md` A-06/A-09；校验 **V13**；`first_order_time_constant_s = 0.0` |
-| **AS-2** | **质心与机体系原点重合** | D-019 | `assumption.md` A-02；校验 **V12**；`com_offset_body_m = [0,0,0]` |
-| **AS-3** | **执行机构限幅模型**（转速上下限 / 推力非负 / 不可反转） | D-020 | `assumption.md` A-08 |
-| **SA-3** | **整体缩放**饱和策略，`α* = min(max(1,α_lo), α_hi)` | D-021 | `mixer_model.md` §6.3 |
-| **AS-4** | **可行性与失败策略（N-8 最终裁决）**：上限越界允许 SA-3 缩放；下限越界若正比例缩放无法修复，**禁止 clip、禁止静默修改**，必须返回 **`AllocationFailure`** 并记录 `requested_wrench` / `raw_allocation_n0` / `violation_index` / `failure_reason` | D-024 | `mixer_model.md` §6.3.3（算法 + P-1/P-2）与 §6.4（契约） |
-| **n = ω²** | **分配器输出转速平方**，不开方 | D-022 | `mixer_model.md` §6.3.4；`motor_model.md` §5.4 |
-| **分文件** | **物理参数与数值参数分离冻结**，键空间不得重叠 | D-023 | `parameter_management.md` §2（SEP-1…SEP-4）；校验 **V14** |
-| **派生量** | 旋翼位置**确认为** `arm_length_m` 派生量，不存储（N-10） | D-025 | `mixer_model.md` §2.1（公式 X-3/X-4） |
-| **baseline** | `simulation_params.yaml` **保留 baseline 标识**（`status: baseline` + `baseline_id`）（N-6） | D-026 | `simulation_params.yaml` `meta` |
-| **延后配置** | 物理参数数值（N-1）与 `omega_min/max`（N-9）统一留到 **Phase 2 前配置阶段** | D-027 | `quad_params.yaml` `meta.pending_items` |
+> 完整裁决表见 `docs/architecture.md` §10.2 与 ADR **D-018…D-029**。
+> 摘要：**AS-1** 准静态电机（V13）· **AS-2** 质心重合（V12）· **AS-3** 执行机构限幅 ·
+> **AS-4** 可行性与失败策略（`AllocationFailure`，禁止 clip / 静默修改）·
+> **SA-3** 整体缩放 · **n = ω²** 输出 · 参数分文件（V14）· 旋翼位置派生 ·
+> baseline 标识 · 参数值延后配置 · **N-11 上层处置契约**（`mixer_model.md` §6.5 / D-028）。
 
 > 这些裁决顺带**消解**了原风险 R-1（状态维度冲突）、R-2（质心偏移）、R-3（饱和未定）、
 > R-7（SA-3 下限边界）。其中 R-7 的边界**并未消失**，而是被明文规定为行为：
@@ -224,20 +219,31 @@ QuadControl-Lab-v2/
 
 ## 待负责人确认事项
 
-**A. 已裁决延后（不再是待议项）**
+**A. 阻塞"真实数值验证"的配置阶段（N-1 / N-9 / D-027）**
 
 物理参数数值（mass / inertia / `arm_length_m` / `k_T` / `k_Q` / **`gravity_mps2`** /
-增益 / 限幅）与 `omega_min_radps` / `omega_max_radps` 统一留到 **Phase 2 前配置阶段**
-（N-1 / N-9 / D-027）。在此之前 `null` 仍是**硬错误**（校验 V1），任何仿真都无法启动。
+增益 / 限幅）与 `omega_min_radps` / `omega_max_radps` 仍**全部为 `null`**。
+在此之前 `null` 是**硬错误**（校验 V1）。
 
-**B. 仍未决定的工程事项**
+> **对 Phase 2 的实际影响**：物理内核**已实现并通过 245 项测试**，但这些测试跑在
+> `tests/fixtures.py` 的**合成夹具参数**上。M/S 系列断言是**解析恒等式**，
+> 与具体数值无关，因此实现正确性已被验证；**未被验证的是"真实车辆"的数值行为**
+> （例如真实推重比下的 SA-3 缩放边界）。
 
-* **N-11**：`AllocationFailure` 在上层的**处置策略**（控制器降级 / 场景终止 / 记录并继续）——
-  分配器本身已冻结为"只负责如实报告"；
+**B. Phase 2 实现澄清（需复核，`docs/architecture.md` §12）**
+
+* **CL-1**：V1 只对 schema 中声明为**必需**的字段强制（可选字段允许 `None`）。
+* **CL-2**：V11 具体化为 `kQ/kT` 量纲检查 + **悬停可达性**检查。
+* **CL-3**：分配器比较使用显式容差 `ALLOCATION_TOLERANCE_RADPS2`，
+  且**成功路径**把落在容差内的分量吸附到边界，使输出**严格**满足 `n ∈ 𝒩`。
+  （这是跨模块契约缺陷修复：否则缩放输出残留 `-7.8e-11`，`core.motor` 会直接拒绝。）
+
+**C. 仍未决定的工程事项**
+
 * **N-7**：参考/指令向量定义、`SimulationParams` 装载归属；
-* **O-7** `results/` 产物格式与命名；
-* **O-9** 开源许可证（**属法律决策，因此仓库与 `pyproject.toml` 均未添加 LICENSE**）；
-* **O-10** 是否引入 CI 及"参数污染检查"是否作为门禁。
+* **N-12**：anti-windup 接口的正式签名（语义已冻结为 `allocation_ok: bool`，属 Phase 3）；
+* **O-7 / O-9 / O-10**：`results/` 产物格式；**许可证**（仍未创建 LICENSE）；CI 门禁
+  ——三者**已裁决不阻塞 Phase 2**（D-029）。
 
 完整清单见 [`docs/architecture.md`](docs/architecture.md) §10。
 

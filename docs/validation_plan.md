@@ -274,21 +274,25 @@
 
 ---
 
-## 6. 当前状态 (Phase 1)
+## 6. 当前状态 (Phase 2)
 
-* 本文件为**计划**，`tests/` 下目前只有 `.gitkeep` 占位，**没有任何测试代码**。
-* 所有验证条目（M-xx / S-xx / E-x）均为**待实现**状态。
-* Phase 1 只做了"验证的锚定"：把每条验证条目映射到 `docs/theory/` 的冻结公式
-  （§0.1），并用**未纳入仓库**的独立脚本预验证了坐标/四元数/混控三组核心恒等式。
-* 需要负责人裁决的验证相关问题：
-  * **物理参数数值延后（N-1 / N-9 / D-027）** ⇒ Phase 2 的物理验证与
-    S-33/S-34/S-35 的**数值**验证都无法运行；但三条契约本身**已冻结**，
-    可用**参数化夹具**在数值确认前先写测试骨架；
-  * **`omega_min_radps` / `omega_max_radps` 延后（N-9）** ⇒ SA-3 的可行性盒
-    `[ω_min², ω_max²]` 无法用真实数值验证（可先用合成参数验证算法正确性）；
-  * **`AllocationFailure` 的上层处置策略未定（N-11）** ⇒ S-35 只能验证分配器
-    自身的报告行为，尚不能验证上层的降级路径；
-  * 容差基准值（§3.3）在首次实现后标定，需负责人确认后方可写入；
-  * 测试框架与运行方式已确定（`pyproject.toml` + pytest，D-016），但 `tests/` 尚无内容；
-  * 是否将"参数污染检查"与验证条目录入 CI 门禁（`docs/architecture.md` O-10）；
-  * 轨迹/指标的存储格式（O-7）。
+* **测试体系已建立并全部通过**：`pytest` 共 **245 项**（`tests/unit/` + `tests/physics/`），
+  `ruff check` 与 `mypy` 均无问题。已覆盖：
+  * `tests/unit/test_params_loader.py` — V1–V14 与契约 C1–C10（含"真实配置文件必须被拒绝"）
+  * `tests/unit/test_quaternion.py` / `tests/physics/test_attitude_invariants.py` — M-01…M-13、S-41
+  * `tests/unit/test_state.py` — S-1…S-7'（13 维布局、归一化、派生量）
+  * `tests/physics/test_rigid_body_dynamics.py` — D-1…D-20、S-01…S-04、S-30、S-32、S-40
+  * `tests/unit/test_motor.py` — M-2…M-19（含 M-10 饱和与 AS-1 准静态）
+  * `tests/physics/test_mixer_allocation.py` — X-3…X-24、S-21、S-22、S-33、S-34、S-35、S-42
+* `tests/regression/` **仍为空**：黄金基线需要**真实车辆参数**，属 Phase 6。
+* **S-37（上层失败处置契约）仍待实现**：控制层与实验层尚未实现，契约已冻结
+  （`mixer_model.md` §6.5 / D-028）。
+* 仍未闭合的前置条件：
+  * **物理参数数值仍为 `null`（N-1 / N-9 / D-027）** ⇒ 全部物理/对称性验证目前跑在
+    **合成夹具参数**上（`tests/fixtures.py`，明确标注非本机参数）。
+    这**不削弱**验证结论：M/S 系列断言是解析恒等式，与具体数值无关；
+    但**真实车辆的数值验证仍待配置阶段**。
+  * 容差基准值（§3.3）已在实现中落地为显式常量（如 `ALLOCATION_TOLERANCE_RADPS2`），
+    需负责人复核确认。
+  * 是否将"参数污染检查"与验证条目录入 CI 门禁（`docs/architecture.md` O-10，已裁决不阻塞）。
+  * 轨迹/指标的存储格式（O-7，已裁决不阻塞）。

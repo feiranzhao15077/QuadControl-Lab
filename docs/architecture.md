@@ -320,15 +320,20 @@ def step(f, state, dt, **kwargs) -> next_state
 |---|---|---|---|
 | **0** | Architecture Initialization | 目录结构、坐标冻结、参数规范、架构与验证计划、README、首次 commit | ✅ 完成（`1b78665`） |
 | **1** | **Mathematical Foundation Freeze（当前）** | `docs/theory/` 六份冻结文档；`core/params/` 接口设计；`configs/simulation_params.yaml`；`pyproject.toml` | ✅ 本阶段交付 |
-| 2 | Parameter Loader & Physics Core | `core/params/` 实现 + V1–V11 校验；`core/state`；`core/dynamics`；数学与对称性验证 | 建议 |
-| 3 | Actuation & Inner Loops | `core/motor`、`core/mixer`、`controllers/rate`、`controllers/attitude` | 建议 |
+| **2** | **Core Dynamics Implementation（当前）** | `core/params` 实现（V1–V14）、`core/state`（13 维状态 + 姿态代数）、`core/dynamics`（刚体状态方程）、`core/motor`（电机/桨模型）、`core/mixer`（SA-3 分配）+ 测试体系 | ✅ 本阶段交付 |
+| 3 | Inner Loops | `controllers/rate`、`controllers/attitude`（含 **anti-windup 接口**，D-028） | 建议 |
 | 4 | Altitude & Position Control | `controllers/position`（含高度环，CF-7） | 建议 |
 | 5 | State Estimation Interface | 估计器协议 + 理想/滤波实现 | 建议 |
-| 6 | Verification & Experiments | `experiments/` 场景、`tests/regression/` 基线、指标与图表 | 建议 |
+| 6 | Verification & Experiments | `simulation/integrator`、`experiments/` 场景、`tests/regression/` 基线、指标与图表 | 建议 |
 
 > **Phase 1 明确不做：** 动力学代码、控制器代码、PID、仿真代码、YAML 解析与参数校验
 > 实现。本阶段唯一新增的 Python 代码是 `core/params/` 的**接口骨架**，
 > 其全部公开调用均抛出 `NotImplementedError`。
+
+> **Phase 2 明确不做（范围边界）：** PID、姿态控制、位置控制、高度控制、
+> `simulation/integrator`、`experiments/`。本阶段交付**物理内核**：参数 → 状态 →
+> 动力学 → 电机 → 分配。控制层与仿真运行层在该链路两端的接口已冻结
+> （`allocate` 的联合返回类型、`rotor_forces` 以 `n` 为输入），但实现留待 Phase 3+。
 
 ---
 
@@ -365,6 +370,7 @@ def step(f, state, dt, **kwargs) -> next_state
 | D-027 | 物理参数数值（N-1）与 `omega_min/max`（N-9）**不在 Phase 1 确定**，统一留到 **Phase 2 前配置阶段** | FROZEN (Phase 1 审核完成) | 审核裁决；参数文件 `meta.pending_items` 保持 `null` |
 | D-028 | **`AllocationFailure` 的上层处置契约（N-11 最终裁决）**：分配器只检测并返回两类结果；控制层**禁止继续积分累积**、**必须保留 anti-windup 接口**、**不允许静默修改控制需求**；实验层必须记录 `timestamp` / `requested_wrench` / `raw allocation` / `failure_reason`；三层共同**禁止自动隐藏失败、自动 clip、自动终止实验** | FROZEN (Phase 1 最终审核) | 审核裁决；`mixer_model.md` §6.5 |
 | D-029 | **O-7（产物格式）/ O-9（许可证）/ O-10（CI）不阻塞 Phase 2** | FROZEN (Phase 1 最终审核) | 审核裁决；三者仍在 §10.3 跟踪 |
+| D-030 | **Phase 2 实现澄清 CL-1…CL-3 生效**（见 §12） | FROZEN (Phase 2) | 实现中发现的规范歧义，均已显式记录，无静默偏离 |
 
 ---
 
@@ -419,3 +425,20 @@ def step(f, state, dt, **kwargs) -> next_state
 * 旧版仅作为**经验参考**（哪些方向曾遇阻、哪些验证曾缺失），不作为实现来源。
 * 约束：**不修改旧项目、不引用旧代码**。如需借鉴某个公式，必须在本项目内重新推导
   并补上对应的对称性/单元验证。
+
+---
+
+## 12. Phase 2 实现澄清 (Implementation Clarifications)
+
+Phase 2 实现过程中遇到三处**规范歧义**。三处都没有被静默绕过：每一处都在实现模块的
+文档字符串中显式记录，并在此汇总，供负责人复核。
+
+| 编号 | 问题 | 处理 | 位置 |
+|---|---|---|---|
+| **CL-1** | **V1 的作用域**：V1 说"`null` 即硬错误"，但 Phase 1 冻结的 schema 把控制增益、IMU 噪声等字段类型声明为**可选**（`X \| None`）。两者字面冲突 | V1 只对 **schema 中声明为必需**的字段强制；类型为可选的字段允许为 `None`。理由：可选性在 Phase 1 的 dataclass 中**已经冻结**，故这不是重新解释 V1，而是按既有冻结执行；且"尚无控制器"用 `None` 表示比填入占位增益更诚实 | `core/params/loader.py` |
+| **CL-2** | **V11 不可机械检验**：原文"键后缀与数值量级一致"无法直接编码 | V11 具体化为两个**真实的量纲/物理自洽检验**：(a) `kQ/kT` 量纲为长度，须落在 `[1e-4, 10] m`（否则几乎必然是单位错误：rad/s vs RPM、N vs kgf）；(b) 参数集必须描述**能悬停**的飞行器——公式 M-15 的悬停指令须落在指令界内、`omega_hover` 须落在 `[omega_min, omega_max]` 内。两者报 `ParamConsistencyError` | `core/params/loader.py` |
+| **CL-3** | **分配器的浮点比较**：`w → n0 → w` 往返的舍入（相对 ~1e-9）会让"应当恰为 0"的分量变成 `-1e-11`，从而被判为 `NEGATIVE_COMPONENT`；且缩放后的输出会残留 `-7.8e-11`，**违反分配器自己的契约**（`n ∈ 𝒩`）并使 `core.motor` 直接报错 | ① 与可行盒的比较使用显式常量 `ALLOCATION_TOLERANCE_RADPS2`；② **成功路径**把落在容差内的分量吸附到边界上，使每个 `AllocationResult` **严格**满足 `n ∈ [omega_min², ω_max²]`。**这不是 FB-1 禁止的 clip**：被禁止的是"用逐分量截断去修复不可修复的请求"；此处请求已由 SA-3 缩放修复，仅去除舍入残差，改动量 ≤ 1e-9 (rad/s)²（真实转速下约 5e-13 rad/s），且**永远不会**把不可实现的请求变成成功 | `core/mixer/allocation.py` |
+
+> **CL-3 的重要性**：它是**跨模块契约缺陷**，只在"分配器输出 → 电机模型"的集成点才
+> 会暴露。已补 `test_allocate__success_output__is_accepted_by_the_motor_model` 作为
+> 回归保护。
