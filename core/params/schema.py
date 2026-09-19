@@ -30,6 +30,8 @@ from pathlib import Path
 from typing import Any, Protocol, runtime_checkable
 
 __all__ = [
+    "AltitudeControlParams",
+    "AttitudeControlParams",
     "BodyParams",
     "ControlLimits",
     "ControlParams",
@@ -53,7 +55,9 @@ __all__ = [
     "ParamUnconfirmedError",
     "ParamValidationError",
     "ParamValueError",
+    "PositionControlParams",
     "QuadParams",
+    "RateControlParams",
     "RotorSpec",
     "SimulationParams",
     "SpinDirection",
@@ -341,20 +345,161 @@ class EstimationParams:
 
 @dataclass(frozen=True, slots=True)
 class ControlLimits:
-    """``control.limits`` - saturation limits applied by the control layer."""
+    """``control.limits`` - limits that do **not** belong to a specific control loop.
 
-    max_tilt_rad: float | None
+    SCOPE CHANGE (Phase 3B-3a / schema 2.3.0, decision D-043): ``max_tilt_rad`` used
+    to live here and has **moved** to :class:`AttitudeControlParams`, because it is a
+    command-shaping limit *applied by the attitude loop*. Keeping a copy here would
+    create a second source of truth for one physical limit, which
+    ``docs/parameter_management.md`` §6 forbids.
+
+    ``max_thrust_N`` is typed optional: it bounds the *collective thrust* channel,
+    which belongs to the outer loop (``controllers/position``, Phase 4) and the
+    allocator's feasible set. No design document freezes it yet, so ``null`` remains
+    the honest representation (CL-1) rather than an invented number.
+    """
+
     max_thrust_N: float | None
 
 
 @dataclass(frozen=True, slots=True)
-class ControlParams:
-    """``control`` - control gains (tuning results, not vehicle properties)."""
+class RateControlParams:
+    """``control.rate`` - the inner-loop rate controller (Phase 3B-1, D-040/D-039).
 
-    rate: Mapping[str, float] | None
-    attitude: Mapping[str, float] | None
-    altitude: Mapping[str, float] | None
-    position: Mapping[str, float] | None
+    IMPLEMENTED AS A TYPED GROUP, NOT A GENERIC MAPPING (schema 2.3.0)
+    ------------------------------------------------------------------
+    Until schema 2.2.0 this group was ``Mapping[str, float] | None``. That shape
+    could not carry the two feedforward switches of ruling **D-039**
+    (``enable_rate_ff`` / ``enable_gyro_ff`` are booleans) without coercing them to
+    ``0.0``/``1.0``, which would have made "switch off" indistinguishable from a
+    legitimate zero gain. Both switches are therefore typed ``bool`` here and are
+    **never** mixed into the numeric gains.
+
+    UNITS (all dimensionless or SI; angles are radians - ``parameter_management.md``
+    §4.1). The gains are expressed in the **reference-angular-acceleration** form
+    frozen by ``docs/control/rate_controller_design.md`` (formula RC-U4'):
+    the controller computes ``u = Kp*e_w + Ki*xi - Kd*wdot`` in rad/s^2, so
+
+    * ``kp_rate_*`` : 1/s      (rate error [rad/s] -> angular acceleration [rad/s^2])
+    * ``ki_rate_*`` : 1/s^2    (integral of the rate error [rad] -> rad/s^2)
+    * ``kd_rate_*`` : dimensionless
+
+    AXIS ORDER is frozen to ``x`` -> roll, ``y`` -> pitch, ``z`` -> yaw
+    (``docs/theory/coordinate_convention.md``). The axes are configured
+    **independently** (ruling D-040): roll and pitch are expected to share a value by
+    the X-frame symmetry (CF-1/CF-13), but that is a *verifiable property of the
+    numbers* (validation item R1-V-04), not something the data structure enforces.
+
+    ``integral_limit_body_rad`` bounds the integral state ``xi`` as a numerical
+    protection. It is **not** the anti-windup mechanism: that is the saturation-aware
+    gate driven by ``AllocationFeedback`` (rulings D-034/D-028,
+    ``rate_controller_design.md`` RC-AW1 and RC-I7).
+    """
+
+    kp_rate_roll: float
+    kp_rate_pitch: float
+    kp_rate_yaw: float
+    ki_rate_roll: float
+    ki_rate_pitch: float
+    ki_rate_yaw: float
+    kd_rate_roll: float
+    kd_rate_pitch: float
+    kd_rate_yaw: float
+    integral_limit_body_rad: float
+    u_max_body_radps2: float
+    torque_limit_body_Nm: float
+    enable_rate_ff: bool
+    enable_gyro_ff: bool
+
+
+@dataclass(frozen=True, slots=True)
+class AttitudeControlParams:
+    """``control.attitude`` - the attitude loop (Phase 3B-2, D-040/D-041/D-043).
+
+    The loop is frozen as **proportional + feedforward, with no integral and no
+    derivative term** (ruling D-036 and ``attitude_controller_design.md`` AT-21):
+    damping is produced by the rate loop, so a second rate-feedback path here would
+    double-damp the cascade and make the tuning unattributable. A ``ki_att_*`` or
+    ``kd_att_*`` key therefore deliberately does **not** exist.
+
+    UNITS. ``e_att`` from formula AC-7b is ``e_att = 2*vec(q_e)``, which is
+    dimensionless but numerically equal to radians for small errors, so
+
+    * ``kp_att_*`` : 1/s  (attitude error [rad] -> reference rate [rad/s])
+
+    LIMITS (ruling D-043):
+
+    * ``max_tilt_rad`` - upper bound on the **tilt** component of the attitude error
+      (the ``x_b``/``y_b`` part of ``e_att``), expressed as an angle and converted by
+      the controller to ``2*sin(theta_max/2)`` at configuration-injection time
+      (AT-C4a). The converted value is a **derived quantity and is not stored**.
+    * ``max_yaw_rate_radps`` - upper bound on the commanded yaw rate (the ``z_b``
+      channel), which is shaped separately from tilt because a tilt error changes the
+      thrust-vector direction while a yaw error does not (AT-C4b).
+
+    The unit suffix on ``max_yaw_rate_radps`` follows the "unit suffix in the key
+    name" discipline of ``parameter_management.md`` §4.1.
+    """
+
+    kp_att_roll: float
+    kp_att_pitch: float
+    kp_att_yaw: float
+    max_tilt_rad: float
+    max_yaw_rate_radps: float
+
+
+@dataclass(frozen=True, slots=True)
+class AltitudeControlParams:
+    """``control.altitude`` - outer-loop altitude channel (owned by ``controllers/position``).
+
+    NOT DESIGNED YET: no Phase 3 document freezes a structure for it, so this class
+    is an intentional empty placeholder and :attr:`ControlParams.altitude` may be
+    ``None``. An empty dataclass is used rather than ``Mapping[str, Any]`` so the type
+    stays explicit and no ``Any`` enters the parameter surface.
+    """
+
+
+@dataclass(frozen=True, slots=True)
+class PositionControlParams:
+    """``control.position`` - outer-loop 3D position channel (Phase 4).
+
+    NOT DESIGNED YET: same status as :class:`AltitudeControlParams` - an explicit
+    empty placeholder, never ``Mapping[str, Any]``.
+    """
+
+
+@dataclass(frozen=True, slots=True)
+class ControlParams:
+    """``control`` - control-design parameters (tuning results, not vehicle properties).
+
+    WHY THEY LIVE IN ``quad_params.yaml`` AND NOT IN ``simulation_params.yaml``
+    -------------------------------------------------------------------------
+    Rulings D-011/D-023 separate the two files by *nature*, not by whether a quantity
+    happens to carry a time dimension:
+
+    * ``simulation_params.yaml`` holds **numerical-method** choices - step size,
+      integrator, seed, float dtype, logging, quaternion renormalisation;
+    * ``control.*`` holds **control-design** choices - gains, limits, feedforward
+      switches.
+
+    A bandwidth or a gain is not a property of the solver, so moving it into the
+    simulation file would make "the model changed" and "the tuning changed"
+    indistinguishable. Ruling D-032 Q-2 states this explicitly for the reference
+    model, and AC-37 generalises it. Check V14 enforces the split mechanically.
+
+    OPTIONALITY. The four numeric groups became **required** when the schema moved to
+    2.3.0 - the Phase 3B-1/3B-2 designs are frozen, so "no rate/attitude controller
+    configured" is no longer a legitimate state and a ``null`` rate or attitude group
+    is a hard error (V1). ``altitude`` / ``position`` stay optional because those
+    loops are simply not designed yet (Phase 4); ``limits.max_thrust_N`` stays
+    optional for the same reason. Leaving them ``None`` is the honest representation;
+    inventing placeholder gains would be worse than leaving them absent (CL-1).
+    """
+
+    rate: RateControlParams | None
+    attitude: AttitudeControlParams | None
+    altitude: AltitudeControlParams | None
+    position: PositionControlParams | None
     limits: ControlLimits
 
 

@@ -21,6 +21,8 @@ from __future__ import annotations
 
 from core.params.loader import ParamLoader
 from core.params.schema import (
+    AltitudeControlParams,
+    AttitudeControlParams,
     BodyParams,
     ControlLimits,
     ControlParams,
@@ -44,7 +46,9 @@ from core.params.schema import (
     ParamUnconfirmedError,
     ParamValidationError,
     ParamValueError,
+    PositionControlParams,
     QuadParams,
+    RateControlParams,
     RotorSpec,
     SimulationParams,
     SpinDirection,
@@ -54,6 +58,8 @@ from core.params.schema import (
 )
 
 __all__ = [
+    "AltitudeControlParams",
+    "AttitudeControlParams",
     "BodyParams",
     "ControlLimits",
     "ControlParams",
@@ -78,7 +84,9 @@ __all__ = [
     "ParamUnconfirmedError",
     "ParamValidationError",
     "ParamValueError",
+    "PositionControlParams",
     "QuadParams",
+    "RateControlParams",
     "RotorSpec",
     "SimulationParams",
     "SpinDirection",

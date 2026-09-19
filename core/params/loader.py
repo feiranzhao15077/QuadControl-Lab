@@ -30,12 +30,33 @@ CL-2  **V11 is made concrete.** The Phase 1 wording ("unit suffix and magnitude
             for a self-consistent parameter set" required by ``motor_model.md`` §5.2.
       Both are reported as :class:`ParamConsistencyError`.
 
+CL-4  **Control gains are frequencies (schema 2.3.0).** The Phase 3B designs express the
+      rate loop in the reference-angular-acceleration form (RC-U4'), so ``kp_rate_*``
+      is 1/s and ``ki_rate_*`` is 1/s^2, and the attitude gain ``kp_att_*`` is 1/s
+      (AC-7b plus AT-C1). A **zero** proportional or integral gain silently disables a
+      loop, which cannot be distinguished from "configured but ineffective", so it is
+      rejected; a non-positive value is reported as :class:`ParamValueError`. ``kd_*``
+      is dimensionless and only has to be non-negative (a negative value would mean
+      negative damping).
+
+CL-5  **Control limits must be meaningful.** ``control.attitude.max_tilt_rad`` has to
+      lie in ``(0, pi/2]`` - a tilt bound beyond 90 degrees cannot bound a tilt error -
+      and ``max_yaw_rate_radps`` / the integral bound / ``u_max`` must be positive or
+      non-negative as appropriate. These bounds catch a unit error (degrees written
+      into a ``_rad`` key, or a reciprocal) rather than expressing a tuning opinion.
+
 RULE-VS-FIELD NOTE
 ------------------
 ``mixer.saturation_strategy`` / ``mixer.allocator_output`` / ``mixer.allocation_method``
 are typed optional in the Phase 1 schema but their values were FROZEN by rulings
 D-021/D-022. A ``null`` here would mean "no policy", which contradicts those
 rulings, so the loader requires them to be present and to equal the frozen values.
+
+The same reasoning now applies to ``control.rate`` and ``control.attitude``: their
+*frozen key sets* come from rulings D-039/D-040/D-043, so an unknown key is rejected
+rather than ignored, and the group itself is required (V1) because the Phase 3B
+designs exist. ``control.altitude`` / ``control.position`` / ``limits.max_thrust_N``
+stay optional until Phase 4 designs them (CL-1).
 """
 
 from __future__ import annotations
@@ -43,13 +64,15 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVar
 
 import yaml
 
 from core.params.schema import (
+    AltitudeControlParams,
+    AttitudeControlParams,
     BodyParams,
     ControlLimits,
     ControlParams,
@@ -72,7 +95,9 @@ from core.params.schema import (
     ParamUnconfirmedError,
     ParamValidationError,
     ParamValueError,
+    PositionControlParams,
     QuadParams,
+    RateControlParams,
     RotorSpec,
     SimulationParams,
     SpinDirection,
@@ -82,6 +107,9 @@ from core.params.schema import (
 __all__ = ["ParamLoader"]
 
 _MISSING = object()
+
+#: Group type of a not-yet-designed control loop (``altitude`` / ``position``).
+_GroupT = TypeVar("_GroupT")
 
 #: Frozen value of the derivation method (A is square and full rank).
 _FROZEN_ALLOCATION_METHOD = "analytic_inverse"
@@ -260,6 +288,15 @@ class _GroupReader:
     def present(self, key: str) -> bool:
         value = self.raw(key)
         return value is not _MISSING and value is not None
+
+    @property
+    def mapping(self) -> Mapping[str, Any] | None:
+        """The group content when it is a mapping, otherwise ``None``.
+
+        Public so a reader helper can tell "absent / not a mapping" (an error already
+        recorded by ``__init__``) from "present and empty" without touching privates.
+        """
+        return self._data
 
     # -- rule helpers -------------------------------------------------------
     def positive(self, key: str, *, rule: str, optional: bool = False) -> float | None:
@@ -810,45 +847,292 @@ class ParamLoader:
         )
 
     def _read_control(self, group: _GroupReader) -> ControlParams:
-        """Control gains are optional until Phase 3 (CL-1); null means "no controller"."""
+        """Read the control-design groups (schema 2.3.0; rulings D-037/D-039/D-040/D-043).
+
+        This replaced the Phase 2 behaviour, where every control group was an opaque
+        ``Mapping[str, float] | None``. The typed groups exist for two reasons:
+
+        1. **booleans.** ``enable_rate_ff`` / ``enable_gyro_ff`` (D-039) cannot be
+           represented in a ``float`` mapping without coercing them to ``0.0``/``1.0``,
+           which would make "feedforward switched off" indistinguishable from "gain is
+           zero". They are read with :meth:`_GroupReader.flag`, so a YAML ``0``/``1``
+           is **rejected** rather than silently accepted.
+        2. **A frozen key set.** Each group now has a fixed, documented key list, so a
+           typo such as the pre-D-040 ``kp_rate`` no longer loads as an unread extra
+           entry: it is reported as an unknown key. This is what makes the "old
+           configuration cannot load" guarantee in ``docs/control/phase3b3a_decisions.md``
+           verifiable rather than aspirational.
+
+        Rate and attitude groups are **required** (V1): the Phase 3B designs are frozen,
+        so a ``null`` group is a hard error. Altitude/position and ``limits.max_thrust_N``
+        remain optional until Phase 4 designs them (CL-1).
+        """
+        rate = self._read_rate_control(group)
+        attitude = self._read_attitude_control(group)
+        altitude = self._read_altitude_control(group)
+        position = self._read_position_control(group)
+
         raw_limits = group.raw("limits")
         limits_reader = _GroupReader("control.limits", raw_limits, group.violations)
-        limits = ControlLimits(
-            max_tilt_rad=limits_reader.num("max_tilt_rad", optional=True),
-            max_thrust_N=limits_reader.num("max_thrust_N", optional=True),
-        )
+        max_thrust = limits_reader.num("max_thrust_N", optional=True)
+        if max_thrust is not None and max_thrust <= 0.0:
+            group.violations.append(
+                ParamRangeError(
+                    f"must be > 0, got {max_thrust!r} (V10)",
+                    key_path="control.limits.max_thrust_N",
+                )
+            )
+        # D-043: max_tilt_rad moved to control.attitude. A copy left behind here would
+        # be a second source of truth for one physical limit (parameter_management.md
+        # §6), so it is rejected with a pointer to the migration instead of being
+        # silently ignored.
+        if limits_reader.present("max_tilt_rad"):
+            group.violations.append(
+                ParamConsistencyError(
+                    "control.limits.max_tilt_rad was MOVED to control.attitude.max_tilt_rad "
+                    "in schema 2.3.0: it is an attitude-loop command limit, and keeping a "
+                    "copy here would create a second source of truth (D-043)",
+                    key_path="control.limits.max_tilt_rad",
+                )
+            )
+        self._reject_unknown_keys(limits_reader, ("max_thrust_N", "max_tilt_rad"), rule="D-043")
         return ControlParams(
-            rate=self._optional_gain_map(group, "rate"),
-            attitude=self._optional_gain_map(group, "attitude"),
-            altitude=self._optional_gain_map(group, "altitude"),
-            position=self._optional_gain_map(group, "position"),
-            limits=limits,
+            rate=rate,
+            attitude=attitude,
+            altitude=altitude,
+            position=position,
+            limits=ControlLimits(max_thrust_N=max_thrust),
+        )
+
+    def _read_rate_control(self, group: _GroupReader) -> RateControlParams | None:
+        """Read ``control.rate`` (14 frozen keys, D-039/D-040)."""
+        reader = _GroupReader("control.rate", group.raw("rate"), group.violations)
+        if reader.mapping is None:
+            reader.violations.append(
+                ParamMissingError(
+                    "the rate-control group is required since schema 2.3.0: the Phase 3B-1 "
+                    "design is frozen, so 'no rate controller configured' is no longer a "
+                    "valid state (V1 / D-040)",
+                    key_path="control.rate",
+                )
+            )
+            return None
+
+        numeric_keys = (
+            "kp_rate_roll",
+            "kp_rate_pitch",
+            "kp_rate_yaw",
+            "ki_rate_roll",
+            "ki_rate_pitch",
+            "ki_rate_yaw",
+            "kd_rate_roll",
+            "kd_rate_pitch",
+            "kd_rate_yaw",
+            "integral_limit_body_rad",
+            "u_max_body_radps2",
+            "torque_limit_body_Nm",
+        )
+        switch_keys = ("enable_rate_ff", "enable_gyro_ff")
+        gains: dict[str, float] = {}
+        for key in numeric_keys:
+            value = reader.num(key, rule="V1")
+            if value is not None:
+                gains[key] = value
+        enable_rate_ff = reader.flag("enable_rate_ff", rule="V1")
+        enable_gyro_ff = reader.flag("enable_gyro_ff", rule="V1")
+
+        self._reject_unknown_keys(reader, (*numeric_keys, *switch_keys), rule="D-039/D-040")
+        self._check_rate_gain_values(reader, gains)
+
+        if len(gains) != len(numeric_keys) or enable_rate_ff is None or enable_gyro_ff is None:
+            return None
+        return RateControlParams(
+            kp_rate_roll=gains["kp_rate_roll"],
+            kp_rate_pitch=gains["kp_rate_pitch"],
+            kp_rate_yaw=gains["kp_rate_yaw"],
+            ki_rate_roll=gains["ki_rate_roll"],
+            ki_rate_pitch=gains["ki_rate_pitch"],
+            ki_rate_yaw=gains["ki_rate_yaw"],
+            kd_rate_roll=gains["kd_rate_roll"],
+            kd_rate_pitch=gains["kd_rate_pitch"],
+            kd_rate_yaw=gains["kd_rate_yaw"],
+            integral_limit_body_rad=gains["integral_limit_body_rad"],
+            u_max_body_radps2=gains["u_max_body_radps2"],
+            torque_limit_body_Nm=gains["torque_limit_body_Nm"],
+            enable_rate_ff=enable_rate_ff,
+            enable_gyro_ff=enable_gyro_ff,
         )
 
     @staticmethod
-    def _optional_gain_map(group: _GroupReader, key: str) -> Mapping[str, float] | None:
+    def _check_rate_gain_values(reader: _GroupReader, gains: Mapping[str, float]) -> None:
+        """Bounds for the rate gains (implementation clarity items CL-4/CL-5).
+
+        ``kp``/``ki`` are frequencies (1/s, 1/s^2) and must be **strictly** positive: a
+        zero gain silently disables a loop, which must be an explicit configuration
+        decision rather than a value that happens to read as "configured". ``kd`` is a
+        dimensionless damping ratio and only has to be non-negative; the integral bound
+        is a magnitude and only has to be non-negative.
+        """
+        for name, value in gains.items():
+            path = f"control.rate.{name}"
+            if name.startswith("integral_limit"):
+                if value < 0.0:
+                    reader.violations.append(
+                        ParamRangeError(
+                            f"must be >= 0, got {value!r} (integral bound, CL-5)", key_path=path
+                        )
+                    )
+                continue
+            if name.startswith("kd_rate"):
+                if value < 0.0:
+                    reader.violations.append(
+                        ParamRangeError(
+                            f"a derivative gain must be >= 0, got {value!r}; a negative value "
+                            f"would mean negative damping (CL-4)",
+                            key_path=path,
+                        )
+                    )
+                continue
+            if value <= 0.0:
+                reader.violations.append(
+                    ParamValueError(
+                        f"a proportional/integral gain is a frequency and must be > 0, got "
+                        f"{value!r}; a zero gain would switch the loop off silently instead "
+                        f"of by an explicit decision (CL-4)",
+                        key_path=path,
+                    )
+                )
+
+    def _read_attitude_control(self, group: _GroupReader) -> AttitudeControlParams | None:
+        """Read ``control.attitude`` (5 frozen keys, D-040/D-043).
+
+        There is deliberately no ``ki_att_*`` key: the attitude loop carries no integral
+        term (ruling D-036 / AT-21), and an unknown key is rejected by
+        :meth:`_reject_unknown_keys`, so a legacy or speculative integral gain cannot
+        slip in unread.
+        """
+        reader = _GroupReader("control.attitude", group.raw("attitude"), group.violations)
+        if reader.mapping is None:
+            reader.violations.append(
+                ParamMissingError(
+                    "the attitude-control group is required since schema 2.3.0: the Phase 3B-2 "
+                    "design is frozen, so 'no attitude controller configured' is no longer a "
+                    "valid state (V1 / D-040)",
+                    key_path="control.attitude",
+                )
+            )
+            return None
+
+        keys = ("kp_att_roll", "kp_att_pitch", "kp_att_yaw", "max_tilt_rad", "max_yaw_rate_radps")
+        values: dict[str, float] = {}
+        for key in keys:
+            value = reader.num(key, rule="V1")
+            if value is not None:
+                values[key] = value
+        self._reject_unknown_keys(reader, keys, rule="D-043")
+
+        for key in ("kp_att_roll", "kp_att_pitch", "kp_att_yaw"):
+            value = values.get(key)
+            if value is not None and value <= 0.0:
+                reader.violations.append(
+                    ParamValueError(
+                        f"an attitude gain is a frequency and must be > 0, got {value!r} (CL-4)",
+                        key_path=f"control.attitude.{key}",
+                    )
+                )
+        max_tilt = values.get("max_tilt_rad")
+        if max_tilt is not None and not 0.0 < max_tilt <= math.pi / 2.0:
+            reader.violations.append(
+                ParamRangeError(
+                    f"max_tilt_rad must lie in (0, pi/2]; a tilt bound beyond 90 deg is not a "
+                    f"meaningful attitude-error limit, got {max_tilt!r} (CL-5)",
+                    key_path="control.attitude.max_tilt_rad",
+                )
+            )
+        max_yaw = values.get("max_yaw_rate_radps")
+        if max_yaw is not None and max_yaw <= 0.0:
+            reader.violations.append(
+                ParamRangeError(
+                    f"max_yaw_rate_radps must be > 0, got {max_yaw!r} (CL-5)",
+                    key_path="control.attitude.max_yaw_rate_radps",
+                )
+            )
+        if len(values) != len(keys):
+            return None
+        return AttitudeControlParams(
+            kp_att_roll=values["kp_att_roll"],
+            kp_att_pitch=values["kp_att_pitch"],
+            kp_att_yaw=values["kp_att_yaw"],
+            max_tilt_rad=values["max_tilt_rad"],
+            max_yaw_rate_radps=values["max_yaw_rate_radps"],
+        )
+
+    def _read_altitude_control(self, group: _GroupReader) -> AltitudeControlParams | None:
+        """Read ``control.altitude`` - optional until Phase 4 designs it (CL-1)."""
+        return self._read_undesigned_control(group, "altitude", AltitudeControlParams)
+
+    def _read_position_control(self, group: _GroupReader) -> PositionControlParams | None:
+        """Read ``control.position`` - optional until Phase 4 designs it (CL-1)."""
+        return self._read_undesigned_control(group, "position", PositionControlParams)
+
+    @staticmethod
+    def _read_undesigned_control(
+        group: _GroupReader, key: str, factory: Callable[[], _GroupT]
+    ) -> _GroupT | None:
+        """Read a not-yet-designed control group (``altitude`` / ``position``).
+
+        Optional by design (CL-1): no Phase 3 document freezes their structure, so
+        ``null`` means "not designed yet" and stays legal. An *empty* mapping is also
+        accepted and yields the explicit empty value object, but any **content** is
+        rejected: accepting arbitrary keys here would reintroduce exactly the
+        ``Mapping[str, Any]`` escape hatch that schema 2.3.0 removed, and would let an
+        undesigned loop load undocumented gains.
+
+        Generic in the group type so that ``QuadParams`` keeps precise field types (no
+        ``Any``, no union that would need a cast at the call site).
+        """
         value = group.raw(key)
         if value is _MISSING or value is None:
             return None
         if not isinstance(value, Mapping):
             group.violations.append(
                 ParamValueError(
-                    f"expected a mapping of gains or null, got {type(value).__name__}",
+                    f"expected a mapping or null, got {type(value).__name__}",
                     key_path=f"control.{key}",
                 )
             )
             return None
-        cleaned: dict[str, float] = {}
-        for gain_name, gain_value in value.items():
-            if not _is_number(gain_value) or not math.isfinite(float(gain_value)):
-                group.violations.append(
-                    ParamValueError(
-                        f"gain {gain_name!r} must be a finite number", key_path=f"control.{key}"
-                    )
+        if value:
+            group.violations.append(
+                ParamConsistencyError(
+                    f"control.{key} has no frozen design yet (Phase 4), so it must be null or "
+                    f"empty; got the keys {sorted(value)}. An undesigned loop must not load "
+                    f"undocumented gains",
+                    key_path=f"control.{key}",
                 )
-                continue
-            cleaned[str(gain_name)] = float(gain_value)
-        return dict(cleaned)
+            )
+            return None
+        return factory()
+
+    @staticmethod
+    def _reject_unknown_keys(reader: _GroupReader, allowed: tuple[str, ...], *, rule: str) -> None:
+        """Report any key that is not part of the frozen group (typo / legacy guard).
+
+        A key the loader does not read is a silent no-op: the file would look
+        configured while the value had no effect. Rejecting it is what turns
+        "the old configuration cannot load" into a tested guarantee.
+        """
+        data = reader.mapping
+        if data is None:
+            return
+        for key in sorted(set(data) - set(allowed)):
+            reader.violations.append(
+                ParamValueError(
+                    f"unknown key {key!r}; the frozen key set is {sorted(allowed)} ({rule}). "
+                    f"An unread key is a silent no-op, so it is rejected instead",
+                    key_path=f"{reader.name}.{key}",
+                )
+            )
 
     # --------------------------------------------------------- cross-group V11
     def _cross_checks(

@@ -322,8 +322,12 @@ def step(f, state, dt, **kwargs) -> next_state
 | **1** | **Mathematical Foundation Freeze（当前）** | `docs/theory/` 六份冻结文档；`core/params/` 接口设计；`configs/simulation_params.yaml`；`pyproject.toml` | ✅ 本阶段交付 |
 | **2** | Core Dynamics Implementation | `core/params` 实现（V1–V14）、`core/state`（13 维状态 + 姿态代数）、`core/dynamics`（刚体状态方程）、`core/motor`（电机/桨模型）、`core/mixer`（SA-3 分配）+ 测试体系 | ✅ 已交付 |
 | **2.5** | Open-source Architecture Study | `docs/reference_projects/` 四份对比分析（PX4 / Crazyflie / gym-pybullet-drones + 综合参考），钉住各项目 commit；四项裁决 D-032 | ✅ 已交付 |
-| **2.6** | **Baseline Physical Configuration Freeze（当前）** | `docs/reference/baseline_vehicle.md` 基准参数表 + 全推导 + 复现哈希；`quad_params.yaml` 基准值冻结（CF-15 / D-031）；`tests/unit/test_baseline_config.py` 把推导与标注变为可执行约束 | ✅ 本阶段交付 |
-| 3 | Inner Loops | `controllers/rate`、`controllers/attitude`（含 **anti-windup 接口**，D-028） | 建议 |
+| **2.6** | Baseline Physical Configuration Freeze | `docs/reference/baseline_vehicle.md` 基准参数表 + 全推导 + 复现哈希；`quad_params.yaml` 基准值冻结（CF-15 / D-031）；`tests/unit/test_baseline_config.py` 把推导与标注变为可执行约束 | ✅ 已交付 |
+| **3A** | **Attitude Control Interface Design** | `docs/control/attitude_control_interface.md`（仅接口：输入/输出/分配接口/anti-windup/参数归属）；`docs/control/phase3_decisions.md`；五项裁决 D-033…D-037 | ✅ 已交付（审核通过） |
+| **3B-1** | **Rate Controller Mathematical Design** | `docs/control/rate_controller_design.md`（仅数学：误差/控制律/前馈/anti-windup/参数结构/饱和积分处理/单位坐标）；`docs/control/phase3b1_decisions.md`；三项裁决 D-038…D-040 | ✅ 已交付（审核通过） |
+| **3B-2** | **Attitude Controller Mathematical Design** | `docs/control/attitude_controller_design.md`（仅数学：误差四元数/最短路径/符号约定/控制律/attitude→rate 接口/与速率环关系/参数结构；**无积分**，D-036）；`docs/control/phase3b2_decisions.md`；四项裁决 D-041…D-044；Phase 3A 接口文档修订至 `1.1.0`（删除 `w_ff`，D-042） | ✅ 已交付（审核通过） |
+| **3B-3a** | **Control Parameter System Migration** | `control` 组类型化（`RateControlParams`/`AttitudeControlParams`/`ControlLimits`）· `quad_params.yaml` schema **2.3.0** + 基准控制值（19 键，CH/DV 可复算）· `ParamLoader` 新校验 CL-4/CL-5 + 未知键拒绝 · `tests/unit/test_control_params.py` · `docs/control/phase3b3a_decisions.md`；裁决 D-045…D-047 | ✅ 已交付（待审核） |
+| 3B-3b/3c | Inner Loops Implementation | `controllers/rate`（积分 + anti-windup）、`controllers/attitude`；`R1-V-*` / `R2-V-*` 验证 | 计划（未开始） |
 | 4 | Altitude & Position Control | `controllers/position`（含高度环，CF-7） | 建议 |
 | 5 | State Estimation Interface | 估计器协议 + 理想/滤波实现 | 建议 |
 | 6 | Verification & Experiments | `simulation/integrator`、`experiments/` 场景、`tests/regression/` 基线、指标与图表 | 建议 |
@@ -341,6 +345,32 @@ def step(f, state, dt, **kwargs) -> next_state
 > 源码、未改 `core/`）；Phase 2.6 只做**配置冻结与文档**（未实现任何控制器、未改动
 > `core/` 任何代码、未修改 `schema_version`）。
 > 两者都**不**触碰 `controllers/`、`simulation/`、`experiments/`。
+>
+> **Phase 3A 明确不做：** 只做**接口设计**。交付物是两份文档
+> （`docs/control/attitude_control_interface.md`、`docs/control/phase3_decisions.md`）。
+> **未实现任何控制算法**（无 PID、无控制律、无 anti-windup 实现）、**未做任何仿真实验**、
+> `controllers/**/*.py` 文件数保持 **0**、`core/` 与 `configs/*.yaml` **零改动**
+> （`control.*` 结构冻结但**保持 `null`**，填值属 Phase 3B，见 D-037）。
+>
+> **Phase 3B-1 明确不做：** 只做**数学设计**。交付物是
+> `docs/control/rate_controller_design.md`（冻结 7 项：误差定义 / 控制律 / 前馈接口 /
+> `AllocationFeedback` 与 anti-windup 关系 / 参数结构 / 饱和下积分处理 / 单位与坐标系）
+> 与 `docs/control/phase3b1_decisions.md`（D-038…D-040）。
+> **未实现 PID、未写 Python、未做仿真实验**；`core/`、`configs/*.yaml` **零改动**，
+> 本次改动仅为新增该设计文档与本文档（§8 路线图）的状态同步。
+>
+> **Phase 3B-2 明确不做：** 只做**数学设计**。交付物是
+> `docs/control/attitude_controller_design.md`（冻结 7 项：误差四元数 / shortest path /
+> 四元数符号约定 / 姿态控制律 / attitude→rate reference 接口 / 与速率环接口关系 / 参数结构）。
+> **未写 Python、未实现 PID、未做仿真实验**；`controllers/**/*.py` 仍为 **0**。
+>
+> **Phase 3B-3a 明确不做：** 只做**参数体系**。交付物是类型化的 `control` 组、
+> `quad_params.yaml` schema **2.3.0** 与基准控制值、`ParamLoader` 的新校验（CL-4/CL-5）
+> 与未知键拒绝、`tests/unit/test_control_params.py`，以及
+> `docs/control/phase3b3a_decisions.md`（D-045…D-047）。
+> **仍未写控制器**（`controllers/**/*.py` = 0，`simulation/**`、`experiments/**` 同为 0）、
+> 未改 `core/{state,dynamics,motor,mixer}`、未改 `configs/simulation_params.yaml`、
+> 未改 `docs/theory/**` 的任何冻结数学公式、未引入任何新依赖。
 
 ---
 
@@ -380,6 +410,21 @@ def step(f, state, dt, **kwargs) -> next_state
 | D-030 | **Phase 2 实现澄清 CL-1…CL-3 生效**（见 §12） | FROZEN (Phase 2) | 实现中发现的规范歧义，均已显式记录，无静默偏离 |
 | D-031 | **基准物理配置冻结（Phase 2.6）**：`quad_params.yaml` 八个必需物理量填入，`meta.status → confirmed`，新增 CF-15。基准标注为 **`simulation baseline`**、**`not physical identification`**——每个值为**设计选择**或**公式推导**，无一为测量值。设计目标精确命中：`omega_hover = 500 rad/s`、`TWR = 4.0`、`rho_TQ = 0.02 m`、`u_hover = 0.5`。**schema_version 不变（2.2.0）**——仅改数值，未改键/单位/语义 | FROZEN (Phase 2.6) | 审核指令；`docs/reference/baseline_vehicle.md` |
 | D-032 | Phase 2.5 调研的四项裁决：**Q-1** PX4 airmode 仅登记为未来候选（不进入当前实现）；**Q-2** 二阶参考模型参数属 `control` 参数，**不进** `simulation_params.yaml`；**Q-3** 速率环接口接受 `angular_velocity_body_radps` 且**不绑定传感器来源**；**Q-4** `min`/`max`/`unit` 参数元数据**暂不修改冻结 schema** | FROZEN (Phase 2.5 审核) | 审核裁决；`docs/reference_projects/controller_design_reference.md` §7/§10 |
+| D-033 | **前馈项归属与位置冻结（Phase 3A 裁决 ①）**：一切控制补偿/前馈项（含陀螺力矩补偿 `−ω_b×(Iω_b)`、参考模型加速度前馈等）**属于 controller 侧**，其位置固定在 **`controller → wrench → mixer`** 链路上——即在控制器内计算并**显式叠加进 `Wrench`**、**在分配之前**。`core/mixer` **禁止**实现任何控制补偿（分配器只做 `w → n` 的逆映射，§6.4 FB-1…FB-4 不变）。前馈必须**可关闭、可观测** | FROZEN (Phase 3A 审核完成) | 审核裁决；`docs/control/attitude_control_interface.md` AC-11、`phase3_decisions.md` P3A-1；收敛 `mixer_model.md` §7 MI-3 |
+| D-034 | **anti-windup 接口正式签名冻结（Phase 3A 裁决 ②）**：以 **`AllocationFeedback`** 作为分配器 → 控制器的抗积分饱和接口，**六个字段为最小不可裁剪集合**：`allocation_ok`(bool) / `alpha`(float) / `requested_wrench`(Wrench) / `achieved_wrench`(Wrench\|None) / `failure_reason`(str\|None) / `step_index`(int)。载体为连续量而非仅布尔（采纳 A-01）。语义：`allocation_ok=False` ⇒ **冻结**积分累积（不清零）；`feedback is None` ⇒ 视为**未确认**并冻结累积；`α<1`（`status="scaled"`）⇒ 条件积分；**禁止**墙钟时间；**禁止**用固定积分限幅代替饱和感知机制。本裁决**闭合** `mixer_model.md` MI-8 与 §10.3 的 **N-12** | FROZEN (Phase 3A 审核完成) | 审核裁决；`docs/control/attitude_control_interface.md` §6（AC-17…AC-22）、`phase3_decisions.md` P3A-2；落实 D-028 / AS-5（公式 X-25 语义超集） |
+| D-035 | **控制周期由 `control_rate_hz` 派生（Phase 3A 裁决 ③ / 关闭 P3A-O-2）**：**不**在 `simulation_params.yaml` 新增任何 `control` 子步参数；`dt_control_s = 1 / control_rate_hz` 为**派生量**，**不存储**（§6 派生量纪律）。控制器**不**自行读取该文件，只接收显式 `dt_control_s` 入参（规则 A7）；控制量在一个控制周期内零阶保持，由驱动层在 `dt_physics_s` 子步上重复下发。**该裁决为纯澄清，不改动 `simulation_params.yaml` 的任何值 ⇒ `schema_version 1.0.0` 与 `baseline_id "sim-baseline-1"` 均不变**（N-6 / D-026 的 bump 条件未被触发） | FROZEN (Phase 3A 审核完成) | 审核裁决；`docs/control/attitude_control_interface.md` §7（AC-23/AC-24）、`phase3_decisions.md` P3A-3 |
+| D-036 | **姿态环无积分（Phase 3A 裁决 ④ / 关闭 P3A-O-6）**：`controllers/attitude` **不使用积分项**——采用**无积分姿态环**（PD + 参考模型，结构选型属 Phase 3B）。**积分相关补偿仅允许在 `controllers/rate` 设计**。直接后果：**anti-windup（D-034）只需在速率环实现**，`AllocationFeedback` **无需**路由到姿态环，S-37 的验证面最小（姿态环仍须持有并暴露自身内部状态以供 A-03/S-37 观测）。该裁决**取代** `attitude_control_interface.md` AC-16 中"姿态环可持有累积状态"的备选分支 | FROZEN (Phase 3A 审核完成) | 审核裁决；`docs/control/attitude_control_interface.md` AC-16/AC-19、`phase3_decisions.md` P3A-4；与 D-028 兼容（禁积分累积的约束现仅落在速率环） |
+| D-037 | **`control` 参数结构冻结、数值保持 `null`（Phase 3A 裁决 ⑤ / 关闭 P3A-O-4）**：`quad_params.yaml` 的 `control` 分组**结构冻结**为 `rate` / `attitude` / `altitude` / `position` / `limits{max_tilt_rad, max_thrust_N}`（= `core/params/schema.py` 的 `ControlParams` 现行形状，**不新增键、不改名**），归属判据见 `attitude_control_interface.md` §9（AC-35…AC-39，含"带频率量纲的 `ω_n` 仍属 control"，落实 D-032 Q-2）。**数值保持 `null`**：按 V1（`null` 为硬错误）装载器会**正确拒绝**闭环运行，这是**有意的阻塞**；填值与 schema 提升属 **Phase 3B**（控制器设计之后）。**本裁决不改动任何 YAML** | FROZEN (Phase 3A 审核完成) | 审核裁决；`docs/control/attitude_control_interface.md` §9/§13、`phase3_decisions.md` P3A-5；`configs/quad_params.yaml` `meta.pending_items` 保持现状 |
+| D-038 | **惯量矩阵依赖注入（Phase 3B-1 裁决 ① / 关闭 P3B1-O-1）**：速率环所需的**惯量矩阵 `I`（Body FLU, kg·m²）由调用方/入口/测试夹具注入**。**控制层不读取配置文件**（`controllers/**` 不得有任何文件 I/O 或 YAML 解析）；**控制层不依赖 `ParamLoader`**（不得 `import core.params` 的装载入口，也不得持有 `QuadParams` 以"需要时再取参数"）。公式 RC-U2 的组合（含惯性积负号）**不得**在 `controllers/**` 内二次实现 ⇒ 单一组合点。控制器**不 import `core/dynamics`**（架构图依赖为 `STATE → 控制层`）；惯量以**数据**注入而非以**模块**依赖流入 | FROZEN (Phase 3B-1 审核完成) | 审核裁决；`docs/control/rate_controller_design.md` §4.1（RC-U3）/§7.2（RC-P1/RC-P2）、`phase3b1_decisions.md` P3B1-1；强化 `architecture.md` 规则 A4/A6/A7 |
+| D-039 | **前馈开关归属 `control.rate`（Phase 3B-1 裁决 ② / 关闭 P3B1-O-5）**：前馈开关属 **`control.rate`** 分组；**两个相互独立的开关**，键名冻结为 **`control.rate.enable_rate_ff`**（速率前馈：`omega_ref_body_radps` 参与误差构造）与 **`control.rate.enable_gyro_ff`**（陀螺前馈：`ω_b × (I ω_b)` 加性进入 `τ_cmd`）。任一为 `false` 时另一开关行为不受影响；关闭某通道后输出必须与"从未实现该通道"的版本**逐分量相等**（R1-V-09）。**注意**：`enable_rate_ff` 关的是**速率**前馈，**不是**角加速度前馈（`alpha_ref_body_radps2` 本次**未设开关**，缺失时按 RC-FF3 取显式零；如需 `enable_alpha_ff` 属新增键，见 `P3B1-O-9`） | FROZEN (Phase 3B-1 审核完成) | 审核裁决；`docs/control/rate_controller_design.md` §5（RC-FF1/RC-FF2）、`phase3b1_decisions.md` P3B1-2；落实 D-033"前馈可关闭、可观测" |
+| D-040 | **速率环三轴独立控制参数（Phase 3B-1 裁决 ③ / 关闭 P3B1-O-6）**：`Kp` / `Ki` / `Kd` **全部三轴独立配置**，键名冻结为 `control.rate.kp_{roll,pitch,yaw}`（1/s）、`ki_{roll,pitch,yaw}`（1/s²）、`kd_{roll,pitch,yaw}`（无量纲）；**取消**原提议的 `kp_body_radps`（共用）+ `kp_yaw_scale`（偏航缩放）**两键方案，不采用共享缩放**。轴序冻结 `x`→roll、`y`→pitch、`z`→yaw。X 布局对称性（`Ixx = Iyy`，CF-1/CF-13）**不再由参数结构强制**，改由验证条目 `R1-V-04` 断言滚转/俯仰通道数值相同——**参数值不相等即为配置错误**。`integral_limit_body_rad` / `u_max_body_radps2` / `torque_limit_body_Nm` 保持逐向量共用（它们按分量逐项施加，不属"增益共享缩放"）。**仍禁止满 3×3 增益矩阵**（RC-U14）。`control.rate` 冻结键集合共 **14 键**（见 `phase3b1_decisions.md` §4.2） | FROZEN (Phase 3B-1 审核完成) | 审核裁决；`docs/control/rate_controller_design.md` §4.5（RC-U12'）/§7.1、`phase3b1_decisions.md` P3B1-3；细化 D-037 的**组内键**，未改动分组结构 |
+| D-041 | **`AttitudeCommand` 正式定义（Phase 3B-2 裁决 ① / 关闭 P3B2-O-1）**：姿态环输出对象正式冻结为 **`AttitudeCommand{ omega_ref_body_radps : ℝ³ (rad/s, Body FLU, 必需), alpha_ref_body_radps2 : ℝ³ (rad/s², Body FLU, 可选, 缺失为显式零) }`**——即**角速度参考 + 角加速度前馈**，**不含任何 `Wrench` 字段**。`omega_ref` 为速率环 FF-1 通道的载体（`enable_rate_ff`），`alpha_ref` 为 FF-2 通道的载体；陀螺前馈仍只在速率环产生（D-039）。与 D-033（前馈在 controller 侧）、D-036（姿态环无积分）、D-038（配置注入）、D-040（三轴独立口径）**均一致，未触动任何前序裁决** | FROZEN (Phase 3B-2 审核完成) | 审核裁决；`docs/control/attitude_controller_design.md` §7（AT-I1/AT-32）、`phase3b2_decisions.md` P3B2-1 |
+| D-042 | **Phase 3A 文档修订：删除 `w_ff: Wrench`（Phase 3B-2 裁决 ②）**：修订 `docs/control/attitude_control_interface.md`（FROZEN `1.0.0` → **`1.1.0`**）：① **新增 AC-9b**（`AttitudeCommand` 两字段定义，D-041）；② **删除**旧表述"姿态环可以直接产出前馈 `w_ff`（`Wrench`，例如悬停推力前馈 `m·g`）"，改为"`Wrench` 的产生链固定为 `controller → wrench → mixer`；姿态环只输出角速度参考与角加速度前馈"（AC-10 第 3 条）；③ AC-11 增加"两层前馈分工"说明（速率环陀螺前馈 / 姿态环角加速度前馈）。**`controller → wrench → mixer` 架构约束原样保留**；AC-7（误差四元数定义）逐字不变；AC-12…AC-22、AC-35…AC-39 判据不变。**这是本项目首次修订既有冻结文档**，修订纪律见 `phase3b2_decisions.md` §3.3（须负责人明文指令、须留痕、须同步 ADR、不得夹带未获指令的改动） | FROZEN (Phase 3B-2 审核完成) | 审核裁决；`docs/control/attitude_control_interface.md`（标题块修订记录 / AC-9b / AC-10 / AC-11）、`phase3b2_decisions.md` P3B2-2 |
+| D-043 | **限幅参数归属 `control.attitude`（Phase 3B-2 裁决 ③ / 关闭 P3B2-O-2）**：`max_tilt_rad` **自 `control.limits` 迁入 `control.attitude`**；`max_yaw_rate` 为 **`control.attitude` 新增键**，键名带单位后缀 **`max_yaw_rate_radps`**（`parameter_management.md` §4.1 纪律）。`control.limits` 迁移后仅保留 `max_thrust_N`（属外环/分配器域）。**`e_sin_max_xy` 不落盘**：它是 `max_tilt_rad` 的**派生量** `2·sin(max_tilt_rad/2)`，由控制器在**注入配置时**换算（"派生量不存储"纪律）。冻结后 `control.attitude` 共 **5 键**：`kp_att_{roll,pitch,yaw}`（1/s）+ `max_tilt_rad`（rad）+ `max_yaw_rate_radps`（rad/s）。属**组内键迁移/新增**，`ControlParams` 分组形状不变（D-037 口径未破） | FROZEN (Phase 3B-2 审核完成) | 审核裁决；`docs/control/attitude_controller_design.md` §9（AT-39）、`phase3b2_decisions.md` P3B2-3 |
+| D-044 | **`control` 暂不填数值、schema 暂不升级（Phase 3B-2 裁决 ④）**：`control.*` 全部键（`rate`/`attitude`/`altitude`/`position`/`limits`）**继续为 `null`**；`quad_params.yaml` 的 `meta.schema_version` **保持 `"2.2.0"`**、`meta.status` 保持 `"confirmed"`、`meta.pending_items` 保持现状。**本次不改动任何 YAML**；D-043 的键迁移/新增**只在文档中冻结**。V1（`null` 为硬错误）继续**正确地拒绝**闭环运行——有意的阻塞。**D-044 要求键迁移 + 新增 + 填值 + 版本提升 + ADR 在 Phase 3B-3 一次性完成**（避免两次 `schema_version` 提升；与 `P3B1-O-4` 为同一件事）。Phase 3B-3 的 9 项变更清单见 `phase3b2_decisions.md` §5.3 | FROZEN (Phase 3B-2 审核完成) | 审核裁决；`phase3b2_decisions.md` P3B2-4；维持 D-037（结构）与 N-13 的现状 |
+| D-045 | **控制参数体系类型化（Phase 3B-3a 裁决 ①）**：`control` 组由 `Mapping[str, float] \| None` 改为**类型化数据类**——`RateControlParams`（14 键）/ `AttitudeControlParams`（5 键）/ `ControlLimits`（`max_thrust_N`），外加**显式空占位类** `AltitudeControlParams` / `PositionControlParams`（Phase 4 才有字段）。**不允许 `Any`**。两个前馈开关 `enable_rate_ff` / `enable_gyro_ff`（D-039）为**真 `bool`**：YAML 写 `0`/`1`/`"true"` 一律**拒绝**（`ParamValueError`），以保持"前馈关闭"与"增益为零"可区分。各组拥有**冻结键集**：未知键报 `ParamValueError`（不再作为"静默 no-op"加载）。**`control.rate` / `control.attitude` 变为必填**（V1：`null` 即硬错误），因为 Phase 3B-1/3B-2 设计已冻结；`altitude`/`position`/`limits.max_thrust_N` 仍可选（CL-1，Phase 4 才设计）。**V1 未被放宽**——只按"设计是否已冻结"重划必填范围。新增实现澄清 **CL-4**（`kp`/`ki` 为频率须严格为正；零增益静默关环 ⇒ 拒绝；`kd` 非负）与 **CL-5**（`max_tilt_rad ∈ (0, π/2]`、`max_yaw_rate_radps > 0` 等，用于捕捉单位错误） | FROZEN (Phase 3B-3a 审核完成) | 审核裁决；`core/params/schema.py`、`core/params/loader.py`、`docs/control/phase3b3a_decisions.md` P3B3A-1；细化 D-037 的组内类型，未改动分组形状 |
+| D-046 | **`max_tilt_rad` 迁入 `control.attitude`（Phase 3B-3a 裁决 ②；落地 D-043）**：`control.attitude` 现含 `max_tilt_rad`（rad，**自 `control.limits` 迁入**）与新增 `max_yaw_rate_radps`（rad/s，键名带单位后缀，遵守 `parameter_management.md` §4.1）；`control.limits` 仅保留 `max_thrust_N`（Phase 4 填值）。**`control.limits.max_tilt_rad` 被删除而非保留副本**：残留副本触发 `ParamConsistencyError` 并给出迁移指引——一个物理限幅只能有一个家（§6 禁双数据源）。派生量 `e_sin_max_xy = 2·sin(max_tilt_rad/2)`（AT-C4a）**不落盘**，由控制器在注入配置时换算 | FROZEN (Phase 3B-3a 审核完成) | 审核裁决；`tests/unit/test_control_params.py`（残留副本 / 未知键 / 派生量不落盘三类断言）、`phase3b3a_decisions.md` P3B3A-2 |
+| D-047 | **`quad_params.yaml` schema `2.2.0` → `2.3.0`（Phase 3B-3a 裁决 ③）**：本次改动含**删除键**（`control.limits.max_tilt_rad`）、**新增 19 个控制键**、**可选性收紧**（`rate`/`attitude` 变必填）、**类型化**（映射→数据类），四项均为**破坏性**变更 ⇒ 按 `parameter_management.md` §4.2/§8 **必须提升版本并新增 ADR**。选 `minor` 位（`2.3.0`）而非 `major`：顶层分组集合未变，与既有的 `2.1.0`（删键）/`2.2.0`（增键）先例同类。**`simulation_params.yaml` 零改动** ⇒ 按 N-6/D-026 **不 bump** `baseline_id`、不升其版本、且不得为其新增键（D-035）。**物理量一个数值都未改动**，故 `tests/physics/` 结论不受影响；但文件哈希变化，已同步 `docs/reference/baseline_vehicle.md` §4（并保留哈希历史）：`quad_params.yaml` → `c9ea75d6…64a2ccf` | FROZEN (Phase 3B-3a 审核完成) | 审核裁决；`phase3b3a_decisions.md` §4（含版本判定逐项核对与哈希历史）、`docs/reference/baseline_vehicle.md` §1.6/§2.6/§4 |
 
 ---
 
@@ -423,9 +468,82 @@ def step(f, state, dt, **kwargs) -> next_state
 | **O-10** | 是否引入 CI；"参数污染检查"是否作门禁 | **已裁决：不阻塞 Phase 2**（D-029），建议 Phase 6 前引入 | 验证体系 |
 | **N-1** | 物理参数数值（mass / inertia / arm length / k_T / k_Q / gravity…） | ✅ **已解决**（Phase 2.6 / CF-15 / D-031）：基准值已填入并冻结，标注为 `simulation baseline` / `not physical identification` | **真实车辆**数值仍未知——需实测辨识，属独立工作 |
 | **N-9** | `omega_min_radps` / `omega_max_radps` | ✅ **已解决**（Phase 2.6）：`0.0` / `1000.0`，与悬停转速一起给出精确的 `TWR = 4.0` | 电调怠速下限（`omega_min > 0`）作为独立派生基准，未纳入本基准 |
-| **N-13** | 增益与限幅（`control.*`） | **仍为 `null`**（Phase 3）；它们是调参结果而非飞行器属性 | Phase 3 |
-| **N-7** | 参考/指令向量定义（SD-1）、`SimulationParams` 装载归属（P-1） | 未定；SD-1 属 Phase 3 控制层 | 接口层 |
-| **N-12** | anti-windup 接口的正式签名（`mixer_model.md` MI-8） | 语义已冻结（`allocation_ok: bool`），签名待 Phase 3 | 控制器 ↔ 分配器接口 |
+| **N-13** | 增益与限幅（`control.*`） | ✅ **结构已冻结**（D-037，组内键由 D-040/D-043 细化）· **基准数值已填入**（Phase 3B-3a / D-045…D-047，schema `2.3.0`，`simulation baseline`）；`altitude`/`position`/`limits.max_thrust_N` 仍 `null` 待 Phase 4 | Phase 4（剩余三项） |
+| **N-7** | 参考/指令向量定义（SD-1）、`SimulationParams` 装载归属（P-1） | **SD-1 语义已定**（`attitude_control_interface.md` AC-6 / `phase3_decisions.md` P3A-O-1）：姿态参考取 `(q_ref_wb, ω_ref_ff)`，`state_definition.md` 内的形式化登记待办；`SimulationParams` 装载归属（P-1）**仍未定** | 接口层 |
+| **N-12** | anti-windup 接口的正式签名（`mixer_model.md` MI-8） | ✅ **已解决**（Phase 3A / D-034）：签名冻结为 `AllocationFeedback`（六字段最小集） | 控制器 ↔ 分配器接口 |
+
+### 10.4 Phase 3A 已裁决（本次同步）
+
+Phase 3A（姿态控制接口设计）的评审裁决见 **D-033…D-037**，完整文本与判据见
+[`docs/control/phase3_decisions.md`](control/phase3_decisions.md) 与
+[`docs/control/attitude_control_interface.md`](control/attitude_control_interface.md)。
+
+| 编号 | 事项 | 裁决 | 决策 |
+|---|---|---|---|
+| **AC-11 / ①** | 前馈项归属与位置 | **controller 侧**；`controller → wrench → mixer`；**禁止在 mixer 中实现控制补偿** | D-033 |
+| **AC-17 / ②** | anti-windup 接口 | **`AllocationFeedback`** 正式冻结：`allocation_ok` / `alpha` / `requested_wrench` / `achieved_wrench` / `failure_reason` / `step_index` | D-034 |
+| **P3A-O-2 / ③** | 控制周期参数归属 | **不新增** `simulation_params.yaml` 控制子步键；`dt_control_s = 1 / control_rate_hz` 派生；`baseline_id` 不变 | D-035 |
+| **P3A-O-6 / ④** | 姿态环是否带积分 | **无积分姿态环**；积分相关补偿**仅允许**在 `controllers/rate` 设计 | D-036 |
+| **P3A-O-4 / ⑤** | `control` 参数结构 | **结构冻结、数值保持 `null`**；Phase 3B 设计控制器后再填 | D-037 |
+| **P3A-O-1 / O-3 / O-5 / O-7** | 姿态参考向量正式化、MI-3 前馈位置的形式化登记、新增验证条目编号、条件积分判据 | **未纳入本次裁决**；其中 MI-3 的实际语义已由 D-033 冻结，仅"形式化登记"待办 | 见 `phase3_decisions.md` §5 |
+
+> **编号消歧**：`P3A-O-*` 为 `docs/control/attitude_control_interface.md` §13 的开放项编号。
+> 它与本文件 §10.1 的历史 `O-2`（数值方法配置归属）与 `O-6`（状态向量布局）**编号相同但内容不同**，
+> 引用时必须带 `P3A-` 前缀。
+
+### 10.5 Phase 3B-1 已裁决（本次同步）
+
+Phase 3B-1（角速率环数学设计）的评审裁决见 **D-038…D-040**，完整文本与判据见
+[`docs/control/phase3b1_decisions.md`](control/phase3b1_decisions.md) 与
+[`docs/control/rate_controller_design.md`](control/rate_controller_design.md)。
+
+| 编号 | 事项 | 裁决 | 决策 |
+|---|---|---|---|
+| **P3B1-O-1 / ①** | 惯量矩阵 `I` 的获取 | **依赖注入**；控制器**不读配置文件**、**不依赖 `ParamLoader`** | D-038 |
+| **P3B1-O-5 / ②** | 前馈开关归属与命名 | 归属 **`control.rate`**；两个独立开关 **`enable_rate_ff`** / **`enable_gyro_ff`** | D-039 |
+| **P3B1-O-6 / ③** | 增益结构 | **三轴独立**（Roll/Pitch/Yaw 分别配置）；**不采用共享缩放** | D-040 |
+
+**仍在跟踪的 Phase 3B-1 开放项**（见 `phase3b1_decisions.md` §5）：
+`P3B1-O-2`（逐轴条件积分，v1 不启用）· `P3B1-O-3`（D 项输入形式）·
+`P3B1-O-4`（`control` 填值 + schema 提升 + `bool` 键承载，Phase 3B-3）·
+`P3B1-O-7`（`ε_α` 归属）· `P3B1-O-8`（验证条目编号）·
+`P3B1-O-9`（**新增**：角加速度前馈是否也需独立开关）。
+
+### 10.6 Phase 3B-2 已裁决（本次同步）
+
+Phase 3B-2（姿态环数学设计）的评审裁决见 **D-041…D-044**，完整文本与判据见
+[`docs/control/phase3b2_decisions.md`](control/phase3b2_decisions.md) 与
+[`docs/control/attitude_controller_design.md`](control/attitude_controller_design.md)。
+
+| 编号 | 事项 | 裁决 | 决策 |
+|---|---|---|---|
+| **① / P3B2-O-1** | `AttitudeCommand` 正式定义 | **`{omega_ref_body_radps, alpha_ref_body_radps2}`**；姿态环输出角速度参考 + 角加速度前馈，**无 `Wrench` 字段** | D-041 |
+| **②** | 更新 Phase 3A 文档 | **删除**旧 `w_ff: Wrench` 表述（新增 AC-9b）；**`controller → wrench → mixer` 架构保持** | D-042 |
+| **③ / P3B2-O-2** | `max_tilt_rad` / `max_yaw_rate` 归属 | 归 **`control.attitude`**；`e_sin_max_xy` 为**派生量不落盘** | D-043 |
+| **④** | 数值与 schema | **暂不填数值、暂不升级 schema**（Phase 3B-3 一次性完成） | D-044 |
+
+**仍在跟踪的 Phase 3B-2 开放项**（见 `phase3b2_decisions.md` §7）：
+`P3B2-O-3`（参考模型）· `P3B2-O-4`（姿态环独立开关）· `P3B2-O-5`（倾斜限幅分轴）·
+`P3B2-O-6`（`ε_e`/`ε_α` 统一口径）· `P3B2-O-7`（验证编号）· `P3B2-O-8`（分离条件强制方式）·
+`P3B2-O-9`（**新增**：`max_yaw_rate_radps` 键名确认）。
+
+### 10.7 Phase 3B-3a 已裁决（本次同步）
+
+Phase 3B-3a（控制参数体系迁移与 `ParamLoader` 支持）的裁决见 **D-045…D-047**，完整文本与
+逐项版本判定见 [`docs/control/phase3b3a_decisions.md`](control/phase3b3a_decisions.md)。
+
+| 编号 | 事项 | 裁决 | 决策 |
+|---|---|---|---|
+| **P3B3A-1** | 控制参数的数据结构 | **类型化数据类**；bool 开关为真 `bool`；`rate`/`attitude` **必填**；冻结键集 + CL-4/CL-5 | D-045 |
+| **P3B3A-2** | 限幅落盘位置 | `max_tilt_rad` **迁入** `control.attitude`；残留副本被**拒绝** | D-046 |
+| **P3B3A-3** | `schema_version` | `2.2.0` → **`2.3.0`**（破坏性键变更） | D-047 |
+| **P3B3A-4** | 基准控制数值 | 允许填入（CH/DV 逐键标注，§2.6 可复算）；`kd_rate_*` 明确标注为**声明选择** | D-045 落地 |
+| **P3B3A-5** | 本阶段边界 | **不实现控制器**；`controllers/**/*.py` 仍为 0；不改 `core/{state,dynamics,motor,mixer}` 与冻结公式 | — |
+
+**仍在跟踪的 Phase 3B-3a 开放项**（见 `phase3b3a_decisions.md` §7）：
+`P3B3A-O-1`（`max_yaw_rate_radps` 键名确认）· `P3B3A-O-2`（基准增益数值接受性）·
+`P3B3A-O-3`（`control.limits` 的最终形态）· `P3B3A-O-4`（Phase 4 空占位类替换）·
+`P3B3A-O-5`（`kp_att = kp_rate/5` 取等号）。
 
 ---
 

@@ -82,13 +82,16 @@ def baseline():
 # ---------------------------------------------------------------------------
 def test_baseline__loads__and_is_confirmed(baseline) -> None:
     assert baseline.meta.status is ParamStatus.CONFIRMED
-    assert baseline.meta.schema_version == "2.2.0"
+    # Schema 2.3.0 (Phase 3B-3a) typed and populated the control groups. The physical
+    # values did not move; the exact version is asserted in test_control_params.py.
+    assert baseline.meta.schema_version == "2.3.0"
 
 
-def test_baseline__schema_version__unchanged_by_value_population(baseline) -> None:
-    # Phase 2.6 changed VALUES only; the schema version must not move
-    # (parameter_management.md §4.2).
-    assert baseline.meta.schema_version == "2.2.0"
+def test_baseline__schema_version__reflects_the_control_migration(baseline) -> None:
+    # Phase 2.6 changed VALUES only, which left the version at 2.2.0. Phase 3B-3a moved
+    # max_tilt_rad and typed the control groups - a breaking KEY change - so 2.3.0 is
+    # required (parameter_management.md §4.2 / §8).
+    assert baseline.meta.schema_version == "2.3.0"
 
 
 @pytest.mark.parametrize(

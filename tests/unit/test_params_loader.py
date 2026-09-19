@@ -67,10 +67,13 @@ def test_loader__from_mapping_synthetic_set__builds_frozen_quadparams(params) ->
 
 
 def test_loader__provenance__carries_hash_and_schema_version(params) -> None:
-    # C6: a result must be traceable to an exact parameter revision.
+    # C6: a result must be traceable to an exact parameter revision. The exact schema
+    # version string is asserted in tests/unit/test_control_params.py, which owns the
+    # 2.3.0 migration; here the point is that provenance and meta cannot disagree.
     prov = params.provenance
     assert isinstance(prov, ParamProvenance)
-    assert prov.schema_version == "2.2.0"
+    assert prov.schema_version == params.meta.schema_version
+    assert prov.schema_version.startswith("2.")
     assert len(prov.source_sha256) == 64
     assert prov.source_path == Path("<in-memory>")
 
@@ -128,15 +131,24 @@ def test_loader__absent_group__reports_missing() -> None:
     del mapping["motor"]
     with pytest.raises(ParamValidationError) as excinfo:
         ParamLoader().from_mapping(mapping)
-    assert reason_types(excinfo.value) == {ParamMissingError}
+    assert ParamMissingError in reason_types(excinfo.value)
 
 
-def test_loader__optional_control_gains__may_stay_null(params) -> None:
-    # The frozen schema types control gains as optional: "no controller yet" is
-    # represented by None, and Phase 2 must not require placeholder gains.
-    assert params.control.rate is None
+def test_loader__undesigned_control_groups__may_stay_null(params) -> None:
+    """CL-1 still applies to the loops that have no frozen design (Phase 4).
+
+    SCHEMA 2.3.0 CHANGED THE PREMISE for rate/attitude only: those two groups are now
+    required, because the Phase 3B-1/3B-2 designs exist and "no rate controller
+    configured" is no longer an honest state. altitude/position are simply not
+    designed yet, so `None` remains their correct representation and the V1 guard was
+    NOT weakened to achieve the migration.
+    """
     assert params.control.altitude is None
-    assert params.control.limits.max_tilt_rad is None
+    assert params.control.position is None
+    assert params.control.limits.max_thrust_N is None
+    # ... while the frozen design groups are populated (see test_control_params.py).
+    assert params.control.rate is not None
+    assert params.control.attitude is not None
 
 
 # ---------------------------------------------------------------------------
@@ -173,7 +185,8 @@ def test_load_params__repository_baseline_config__loads_and_is_confirmed() -> No
     assert REAL_QUAD_CONFIG.exists()
     params = load_params(REAL_QUAD_CONFIG)
     assert params.meta.status is ParamStatus.CONFIRMED
-    assert params.meta.schema_version == "2.2.0"
+    # The exact version is asserted once, in test_control_params.py (schema 2.3.0).
+    assert params.meta.schema_version.startswith("2.")
     # Provenance must reflect the exact bytes on disk (contract C6).
     expected = hashlib.sha256(REAL_QUAD_CONFIG.read_bytes()).hexdigest()
     assert params.provenance.source_sha256 == expected

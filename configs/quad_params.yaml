@@ -5,7 +5,8 @@
 # the platform. No module may hardcode mass, inertia, arm length, motor
 # coefficients or gravity. See docs/parameter_management.md for the full policy.
 #
-# PHASE 2.6 审核裁决状态: SCHEMA v2.2.0 (unchanged) / BASELINE VALUES CONFIRMED
+# PHASE 3B-3a 审核裁决状态: SCHEMA v2.3.0 (control groups typed + populated) /
+#                                 PHYSICAL VALUES UNCHANGED
 #
 #   *** REQUIRED LABELS (Phase 2.6 directive) ***
 #   * THIS IS A **SIMULATION BASELINE** ("simulation baseline").
@@ -16,17 +17,36 @@
 #     identified property of a real aircraft, nor as a datasheet value.
 #   * Units, physical meaning, derivation and rationale for every single value:
 #     docs/reference/baseline_vehicle.md   <-- read this before using the numbers.
+#     The control gains are derived in docs/reference/baseline_vehicle.md §2.6.
 #
 #   * Phase 1 review froze three modelling decisions (AS-1/AS-2/AS-3) and two mixer
 #     interface decisions. Their parameter consequences are CONFIRMED and encoded
 #     below: com_offset == 0, first_order_time_constant == 0, SA-3 saturation,
 #     allocator emits n = omega^2. See meta.confirmed_items CF-8..CF-11.
-#   * Phase 2.6 populated the baseline values (CF-15). A `null` value is STILL a
-#     hard error at load time (check V1); the guard is unchanged, it simply has
-#     nothing left to reject in the physical groups.
+#   * Phase 2.6 populated the baseline physical values (CF-15). A `null` value is
+#     STILL a hard error at load time (check V1); the guard is unchanged.
+#
+# CHANGES IN 2.3.0 (Phase 3B-3a - CONTROL PARAMETER SYSTEM; no physical value moved)
+# --------------------------------------------------------------------------------
+#   * `control` groups are now TYPED (core/params/schema.py):
+#     RateControlParams / AttitudeControlParams / ControlLimits, plus the explicit
+#     empty placeholders AltitudeControlParams / PositionControlParams. The old
+#     `Mapping[str, float] | None` shape could not carry booleans (D-039) and let a
+#     misspelled key load as a silent no-op.
+#   * `control.rate` (14 keys) and `control.attitude` (5 keys) are POPULATED and are
+#     now REQUIRED: the Phase 3B-1/3B-2 designs are frozen, so a `null` group is a
+#     hard error (V1). `control.altitude` / `control.position` and
+#     `control.limits.max_thrust_N` STAY `null`: those loops are not designed yet
+#     (Phase 4), and inventing placeholder gains would be worse than leaving them
+#     absent (CL-1).
+#   * `control.limits.max_tilt_rad` MOVED to `control.attitude.max_tilt_rad` (D-043).
+#     A copy left in `limits` is REJECTED: one physical limit must have one home.
+#   * No value under body/frame/motor/mixer/environment/estimation changed, so no
+#     physical baseline is invalidated; the config SHA-256 recorded in
+#     docs/reference/baseline_vehicle.md §4 IS updated (the file text changed).
 #
 # CHANGES IN PHASE 2.6 (VALUES ONLY - no key/unit/meaning change, so the schema
-# version deliberately stays at 2.2.0 per docs/parameter_management.md §4.2):
+# version deliberately stayed at 2.2.0 per docs/parameter_management.md §4.2):
 #   * populated: body.mass_kg, body.inertia_kgm2.*, body.inertia_products_kgm2.*,
 #     body.drag_coefficient_*_body.*, frame.arm_length_m,
 #     frame.rotor_plane_offset_body_m, motor.thrust_coefficient_kT_N_per_radps2,
@@ -66,9 +86,12 @@
 # =============================================================================
 
 meta:
-  schema_version: "2.2.0"        # UNCHANGED: Phase 2.6 set values, not keys/units
+  schema_version: "2.3.0"        # BUMPED (Phase 3B-3a): control groups became typed,
+                                 # populated and required; max_tilt_rad moved under
+                                 # control.attitude. Breaking KEY change, so a bump is
+                                 # mandatory (docs/parameter_management.md §4.2 / §8).
   status: "confirmed"            # Phase 2.6: baseline values frozen
-  confirmed_by: "project lead - Phase 2.6 directive"
+  confirmed_by: "project lead - Phase 2.6 directive (physical) / Phase 3B-3a directive (control)"
   confirmed_at: "2026-09-19"
   units_policy: SI
   frames_ref: docs/theory/coordinate_convention.md
@@ -139,12 +162,13 @@ meta:
       phase: "2.6"
       ref: docs/reference/baseline_vehicle.md
 
-  # Phase 2.6 cleared the physical groups. What remains unset is the Phase 3
-  # control layer, which is intentionally NOT a vehicle property (see §6 of
-  # docs/parameter_management.md: gains are tuning results, not physical facts).
+  # Phase 2.6 cleared the physical groups and Phase 3B-3a has now populated the two
+  # control groups whose designs are frozen (rate, attitude). What remains unset are
+  # the loops that have no frozen design yet (altitude/position, Phase 4) and the
+  # collective-thrust limit, which belongs to the outer loop.
   pending_items:
-    - "control.rate / control.attitude / control.altitude / control.position (Phase 3)"
-    - "control.limits.max_tilt_rad / control.limits.max_thrust_N (Phase 3)"
+    - "control.altitude / control.position (Phase 4 - no frozen design yet)"
+    - "control.limits.max_thrust_N (Phase 4 - collective-thrust bound)"
 
   note: >
     SIMULATION BASELINE - NOT PHYSICAL IDENTIFICATION. Every value in this file is
@@ -338,15 +362,86 @@ estimation:
                                        # (docs/theory/assumption.md §5, reporting integrity)
 
 # -----------------------------------------------------------------------------
-# Control gains. Intentionally empty: gains are tuning results, not vehicle
-# parameters. `altitude` belongs here because controllers/position owns altitude
-# control (CF-7) - there is no separate controllers/altitude package.
+# Control-design parameters (Phase 3B-3a). These live HERE, not in
+# configs/simulation_params.yaml, because they are CONTROL-DESIGN choices, not
+# numerical-method choices (D-011/D-023 separation by nature; D-032 Q-2 and AC-37
+# state it explicitly). A gain or a bandwidth is not a property of the solver.
+#
+# LABEL (same discipline as the physical groups):
+#   ** SIMULATION BASELINE ** / ** NOT PHYSICAL IDENTIFICATION **
+#   Every gain below is a STATED DESIGN CHOICE (CH-x), derived from the frozen loop
+#   bandwidths of docs/control/rate_controller_design.md and
+#   docs/control/attitude_controller_design.md. NONE of it was measured or tuned
+#   against flight data, and none of it may be cited as a real flight-controller
+#   value. Full derivation: docs/reference/baseline_vehicle.md §2.6.
+#
+# `altitude` and `position` belong here because controllers/position owns altitude
+# control (CF-7) - there is no separate controllers/altitude package. They stay null
+# until Phase 4 designs them; the loader tolerates null there (CL-1) but REQUIRES
+# rate/attitude, whose designs are frozen.
+#
+# Unit convention for the gain suffix:
+#   kp_* : 1/s      (error -> reference rate / reference angular acceleration)
+#   ki_* : 1/s^2    (integral of the error)
+#   kd_* : dimensionless
 # -----------------------------------------------------------------------------
 control:
-  rate: null                           # TODO(lead): Phase 2
-  attitude: null                       # TODO(lead): Phase 2
-  altitude: null                       # TODO(lead): Phase 3/4 (owned by controllers/position)
-  position: null                       # TODO(lead): Phase 4
+  # ---------------- rate loop (inner, Phase 3B-1) ----------------
+  # u = Kp*e_w + Ki*xi - Kd*wdot, in rad/s^2 (formula RC-U4'). Axes are configured
+  # INDEPENDENTLY (D-040). Roll and pitch share a value because the X frame is
+  # symmetric (CF-1/CF-13) - that is a property of the numbers, asserted by test
+  # R1-V-04, not something the schema forces.
+  rate:
+    kp_rate_roll: 20.0                 # CH-1  [1/s] loop bandwidth target w_rate ~ 20 rad/s
+    kp_rate_pitch: 20.0                # CH-1  [1/s] equal to roll by X-frame symmetry
+    kp_rate_yaw: 20.0                  # CH-1  [1/s] same target; the larger yaw inertia
+                                       #              (Izz ~ 2 Ixx) is cancelled exactly by
+                                       #              the I-multiplication in RC-U7
+    ki_rate_roll: 4.0                  # CH-2  [1/s^2] = kp_rate^2/100 (integral pole a
+    ki_rate_pitch: 4.0                 #              decade below the bandwidth, so the
+    ki_rate_yaw: 4.0                   #              integral removes offset without
+                                       #              shaping the bandwidth)
+    kd_rate_roll: 0.05                 # CH-3  dimensionless DECLARED damping choice.
+    kd_rate_pitch: 0.05                #  No frozen document gives a closed-form zeta(Kd)
+    kd_rate_yaw: 0.05                  #  for the rate loop (Phase 3B-1 froze the ATTITUDE
+                                       #  loop's zeta only), so this is a choice, not a
+                                       #  derivation: moderate damping without amplifying the
+                                       #  differenced angular acceleration (RC-U9)
+    integral_limit_body_rad: 4.0       # CH-4  [rad] = kp_rate/5, bound on the integral state
+                                       #  xi (which integrates rad/s, so its unit is rad).
+                                       #  NOT the anti-windup mechanism: that is the
+                                       #  AllocationFeedback gate (D-034, RC-AW1/RC-I7)
+    u_max_body_radps2: 60.0            # CH-5  [rad/s^2] = 3*kp_rate. Max roll authority is
+                                       #  2*kT*w_max^2*a/Ixx = 3.467/7.3367e-3 = 472 rad/s^2,
+                                       #  so 60 is ~13% of it: the limit is not the binding
+                                       #  constraint in normal operation
+    torque_limit_body_Nm: 5.0          # CH-6  [N*m] per-axis controller-side bound, above the
+                                       #  reachable roll moment (3.467 N*m) so it only binds
+                                       #  in extreme commands. NOT a mixer clip (FB-1).
+                                       #  Self-consistency: u_max*Ixx = 0.44 N*m < 5 N*m
+    enable_rate_ff: true               # CH-7  rate feedforward switch (D-039). NOTE this
+                                       #  gates the reference RATE (FF-1), not the angular
+                                       #  acceleration feedforward
+    enable_gyro_ff: true               # CH-8  gyroscopic feedforward w x (I w) switch (D-039).
+                                       #  Compensates the known D-12 term in the controller
+  # ---------------- attitude loop (outer, Phase 3B-2) ----------------
+  # Proportional + feedforward ONLY: no integral (D-036) and no derivative term
+  # (damping is produced by the rate loop, AT-21). w_ref = Kp_att*e_att + w_ref_ff.
+  attitude:
+    kp_att_roll: 4.0                   # CH-9  [1/s] = w_att target 4 rad/s
+    kp_att_pitch: 4.0                  # CH-9  [1/s] equal to roll by symmetry
+    kp_att_yaw: 4.0                    # CH-9  [1/s]
+    max_tilt_rad: 0.5235987755982988   # CH-10 [rad] = 30 deg. MOVED here from
+                                       #  control.limits (D-043). The controller converts
+                                       #  it to 2*sin(theta/2) at injection time; the
+                                       #  converted value is derived and NOT stored (AT-C4a)
+    max_yaw_rate_radps: 2.0            # CH-11 [rad/s] yaw-rate command bound, shaped
+                                       #  separately from tilt because a yaw error does not
+                                       #  change the thrust-vector direction (AT-C4b)
+  # ---------------- not designed yet (Phase 4) ----------------
+  altitude: null                       # Phase 4 (owned by controllers/position, CF-7)
+  position: null                       # Phase 4
   limits:
-    max_tilt_rad: null                 # TODO(lead): saturation on commanded attitude
-    max_thrust_N: null                 # TODO(lead): saturation on collective thrust
+    max_thrust_N: null                 # Phase 4: collective-thrust bound (outer loop).
+                                       #  max_tilt_rad has MOVED to control.attitude (D-043);
+                                       #  a copy here is rejected by the loader
