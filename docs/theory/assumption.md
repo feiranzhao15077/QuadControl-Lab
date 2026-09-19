@@ -22,6 +22,7 @@
 | **AS-2** | **机体系原点与质心 (CoM) 重合**（`com_offset_body_m = [0,0,0]`） | A-02 | D-019 |
 | **AS-3** | **采用执行机构限幅（actuator limitation）模型**：转速上下限约束 + 推力非负 + 不可反转 | A-08 | D-020 |
 | **AS-4** | **可行性与失败策略（N-8 最终裁决）**：`n_i > ω_max²` 允许 **SA-3 整体缩放**；`n_i < ω_min²` 若无法由正比例缩放修复，则**禁止 clip、禁止静默修改**，**必须返回 `AllocationFailure`** 并记录 `requested_wrench` / `raw_allocation_n0` / `violation_index` / `failure_reason` | A-08（失效处理） | D-024 |
+| **AS-5** | **失败后的上层处置（N-11 最终裁决）**：分配器**只负责检测并返回**两类结果；**控制层**收到失败时禁止继续积分累积、必须保留 **anti-windup 接口**、不允许静默修改控制需求；**实验层**必须记录 `timestamp` / `requested_wrench` / `raw allocation` / `failure_reason`；三层共同**禁止自动隐藏失败、自动 clip、自动终止实验** | A-08（失效处置） | D-028 |
 
 **连带效果（已同步进参数与理论文档）：**
 
@@ -34,6 +35,9 @@
 * AS-4 ⇒ `core/mixer` 的输出**不是一个 `n` 向量**，而是两类显式可区分的结果：
   **`AllocationResult`（`exact` / `scaled`）** 或 **`AllocationFailure`**（`mixer_model.md` §6.4）。
   失败时**不得** `clip`、不得静默改值、不得返回"部分修正"。
+* AS-5 ⇒ 失败**不是**隐式中止条件：控制层必须能感知"本步分配失败"并冻结积分累积
+  （anti-windup），实验层必须把失败当作**事件留痕并继续运行**。
+  因此在后续阶段的控制层与实验层实现中，**"失败路径"与"成功路径"必须同等对待**。
 
 ---
 
@@ -267,7 +271,7 @@
 | **R-6** | 旋翼位置由 `layout` + `arm_length_m` 派生 ⇒ 参数 schema 已移除显式位置字段 | `mixer_model.md` §7 MI-5 | ⚠️ **仍需确认** |
 | **R-7** | SA-3 整体缩放**保持符号** ⇒ 对 `n_i < ω_min²`（尤其 `n_i < 0`）**数学上无法修复** | `mixer_model.md` §6.3.3 / §6.4, AS-4 | ✅ **已裁决**（AS-4 / D-024）：返回 `AllocationFailure`；**禁止 clip、禁止静默修改** |
 | **R-8** | 准静态电机（AS-1）⇒ 速率环**可用带宽高于真实飞行器**（无执行机构滞后） | A-06 | ✅ 已知，汇报时须声明 |
-| **R-9** | **分配器输出为两类结果**（`AllocationResult` / `AllocationFailure`），消费方若只处理成功路径会静默丢失失败信息 | `mixer_model.md` §6.4, AS-4 | ⚠️ **实现约束**：上层必须显式处理 `AllocationFailure` |
+| **R-9** | **分配器输出为两类结果**（`AllocationResult` / `AllocationFailure`），消费方若只处理成功路径会静默丢失失败信息 | `mixer_model.md` §6.4/§6.5, AS-4/AS-5 | ✅ **已裁决**（AS-5 / D-028）：控制层与实验层职责已明文冻结，且三层禁止 NF-1…NF-3；**实现约束**仍要求消费方显式处理失败分支 |
 
 > **R-7 说明**：AS-4 的裁决已经消除了该项的开放性——SA-3 的适用范围边界成立，
 > 且边界之外的行为已被明文规定为"**返回 `AllocationFailure`，禁止 clip、禁止静默修改**"。

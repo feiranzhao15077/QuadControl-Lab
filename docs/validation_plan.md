@@ -46,6 +46,7 @@
 | S-34 | X-20…X-23（SA-3 整体缩放：上限越界必被修复、方向比例保持、`α*` 闭式正确） |
 | S-35 | X-24 与 `mixer_model.md` §6.4（`AllocationFailure`：判据、四个必录字段、`failure_reason` 枚举、FB-1…FB-4） |
 | S-36 | 参数校验 V4/V5（零质量 / 零惯量必须被拒绝） |
+| S-37 | **上层失败处置契约**（裁决 AS-5 / D-028，`mixer_model.md` §6.5）：① 控制层在 `allocation_ok=False` 时**不得**继续积分累积；② anti-windup 接口存在且语义正确；③ 实验层记录 `timestamp` / `requested_wrench` / `raw allocation` / `failure_reason` 四字段；④ **NF-1…NF-3**：不得自动隐藏失败、不得自动 clip、不得自动终止实验。**注：控制层与实验层尚未实现，本条目标记为"契约冻结、测试待 Phase 3/6"** |
 | S-40 | D-11（无外力时角动量守恒） |
 | S-41 | C-13, S-2（长时间积分模长有界） |
 | S-42 | X-12, X-14, M-5, M-6（`mixer ∘ motor` 互逆） |

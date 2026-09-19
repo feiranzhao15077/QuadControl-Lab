@@ -363,6 +363,8 @@ def step(f, state, dt, **kwargs) -> next_state
 | D-025 | **旋翼位置确认为 `frame.arm_length_m` 的派生量**（`r_i = a·[±1,±1,0]`，`a = L/√2`），参数文件不存储位置 | FROZEN (Phase 1 审核完成) | 审核裁决（N-10）；落实并确认 D-015 |
 | D-026 | `configs/simulation_params.yaml` 保留 **baseline 标识**（`meta.status: baseline` + `meta.baseline_id`）；baseline 值一经改动必须提升 `baseline_id` | FROZEN (Phase 1 审核完成) | 审核裁决（N-6）；支撑 SEP-3 的双文件哈希可复现要求 |
 | D-027 | 物理参数数值（N-1）与 `omega_min/max`（N-9）**不在 Phase 1 确定**，统一留到 **Phase 2 前配置阶段** | FROZEN (Phase 1 审核完成) | 审核裁决；参数文件 `meta.pending_items` 保持 `null` |
+| D-028 | **`AllocationFailure` 的上层处置契约（N-11 最终裁决）**：分配器只检测并返回两类结果；控制层**禁止继续积分累积**、**必须保留 anti-windup 接口**、**不允许静默修改控制需求**；实验层必须记录 `timestamp` / `requested_wrench` / `raw allocation` / `failure_reason`；三层共同**禁止自动隐藏失败、自动 clip、自动终止实验** | FROZEN (Phase 1 最终审核) | 审核裁决；`mixer_model.md` §6.5 |
+| D-029 | **O-7（产物格式）/ O-9（许可证）/ O-10（CI）不阻塞 Phase 2** | FROZEN (Phase 1 最终审核) | 审核裁决；三者仍在 §10.3 跟踪 |
 
 ---
 
@@ -394,19 +396,20 @@ def step(f, state, dt, **kwargs) -> next_state
 | **N-5** | `com_offset_body_m` | 取 **`[0,0,0]`**（CF-8） | D-019 |
 | **N-6** | `simulation_params.yaml` | 保留 **baseline 标识**（`status: baseline` + `baseline_id`） | D-026 |
 | **N-10** | 旋翼位置 | **确认为 `arm_length_m` 派生量**（不存储） | D-025 |
+| **N-11** | `AllocationFailure` 的上层处置策略 | 分配器只返回结果；控制层禁积分累积 + anti-windup 接口；实验层记录四字段；禁止隐藏失败 / 自动 clip / 自动终止 | D-028 |
 | **O-2b** | 参数文件分离 | **冻结**，不可合并（SEP-1…SEP-4） | D-023 |
 
 ### 10.3 仍需负责人裁决
 
 | ID | 问题 | 现状 | 影响 |
 |---|---|---|---|
-| **O-7** | `results/` 产物格式/命名及是否入库 | 未定（`.gitignore` 已先屏蔽数据产物） | 展示与复现 |
-| **O-9** | 开源许可证 | **未定**，故仓库与 `pyproject.toml` 均无 LICENSE | GitHub 展示、导师材料 |
-| **O-10** | 是否引入 CI；"参数污染检查"是否作门禁 | 未定；建议 Phase 2 引入 | 验证体系 |
-| **N-1** | 物理参数数值（mass / inertia / arm length / k_T / k_Q / gravity / 增益 …） | **已裁决延后**至 **Phase 2 前配置阶段**（D-027），当前仍为 `null` | **阻塞 Phase 2 全部仿真** |
-| **N-9** | `omega_min_radps` / `omega_max_radps` 数值 | **已裁决延后**至同一配置阶段（D-027）；SA-3 的可行性判定依赖它们 | 阻塞 S-33/S-34/S-35 的**数值**验证（契约本身已冻结） |
-| **N-7** | 参考/指令向量定义（SD-1）、`SimulationParams` 装载归属（P-1） | 未定 | 接口层 |
-| **N-11** | `AllocationFailure` 在上层的处置策略（控制器降级 / 场景终止 / 记录并继续） | 未定；分配器本身已冻结为"只负责如实报告" | `core/mixer` 之上的调用约定 |
+| **O-7** | `results/` 产物格式/命名及是否入库 | **已裁决：不阻塞 Phase 2**（D-029），仍在跟踪 | 展示与复现 |
+| **O-9** | 开源许可证 | **未定**，故仓库与 `pyproject.toml` 均无 LICENSE；**不阻塞 Phase 2**（D-029） | GitHub 展示、导师材料 |
+| **O-10** | 是否引入 CI；"参数污染检查"是否作门禁 | **已裁决：不阻塞 Phase 2**（D-029），建议 Phase 6 前引入 | 验证体系 |
+| **N-1** | 物理参数数值（mass / inertia / arm length / k_T / k_Q / gravity / 增益 …） | **已裁决延后**至配置阶段（D-027），当前仍为 `null`；**Phase 2 物理验证改用合成夹具参数** | 真实车辆数值验证仍待配置 |
+| **N-9** | `omega_min_radps` / `omega_max_radps` 数值 | **已裁决延后**至同一配置阶段（D-027） | 真实可行性盒待配置（算法已可测） |
+| **N-7** | 参考/指令向量定义（SD-1）、`SimulationParams` 装载归属（P-1） | 未定；SD-1 属 Phase 3 控制层 | 接口层 |
+| **N-12** | anti-windup 接口的正式签名（`mixer_model.md` MI-8） | 语义已冻结（`allocation_ok: bool`），签名待 Phase 3 | 控制器 ↔ 分配器接口 |
 
 ---
 
