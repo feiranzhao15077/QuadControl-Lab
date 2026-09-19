@@ -1,0 +1,160 @@
+# =============================================================================
+# QuadControl Lab v2.0 - Vehicle Parameter Set
+# -----------------------------------------------------------------------------
+# This file is the SINGLE SOURCE OF TRUTH for every physical quantity used by
+# the platform. No module may hardcode mass, inertia, arm length, motor
+# coefficients or gravity. See docs/parameter_management.md for the full policy.
+#
+# PHASE 0 STATUS: SCHEMA FROZEN / VALUES UNCONFIRMED
+#   * Key names, units, frame assignment and sign conventions below are frozen
+#     as of Phase 0 (see docs/coordinate_system.md).
+#   * Every numeric physical value is deliberately `null`. Phase 0 is an
+#     architecture phase: no physical value may be asserted before the project
+#     lead confirms it. A `null` value is a hard error at load time, so an
+#     unconfirmed parameter can never be silently substituted by a default.
+#   * Filling these values is an explicit Phase 1 entry task owned by the lead.
+#
+# UNIT POLICY: SI only, units encoded in the key suffix.
+#   _kg  kilogram        _m   metre          _s    second
+#   _rad radian          _radps rad/s        _radps2 rad/s^2
+#   _N   newton          _Nm  newton-metre    _kgm2 kg*m^2
+#   _kgpm3 kg/m^3        _mps m/s            _mps2 m/s^2
+# =============================================================================
+
+meta:
+  schema_version: "2.0.0"        # bump on any breaking key/unit change
+  status: unconfirmed            # unconfirmed | confirmed  (Phase 0 => unconfirmed)
+  confirmed_by: null             # TODO(lead): name/handle of the approver
+  confirmed_at: null             # TODO(lead): ISO-8601 date of approval
+  units_policy: SI
+  frames_ref: docs/coordinate_system.md
+  policy_ref: docs/parameter_management.md
+  note: >
+    Numeric values are intentionally unset. Do not populate them from a datasheet,
+    a previous project or an assumption without the project lead's confirmation.
+
+# -----------------------------------------------------------------------------
+# Rigid body properties. Origin of the body frame is assumed to coincide with
+# the centre of mass; any offset must be declared explicitly below so that the
+# dynamics module never has to guess.
+# -----------------------------------------------------------------------------
+body:
+  mass_kg: null                        # TODO(lead): total take-off mass
+  inertia_kgm2:                        # inertia about body principal axes
+    Ixx: null                          # TODO(lead): roll axis  (x_b, forward)
+    Iyy: null                          # TODO(lead): pitch axis (y_b, left)
+    Izz: null                          # TODO(lead): yaw axis   (z_b, up)
+  inertia_products_kgm2:               # set 0.0 only if the frame is symmetric
+    Ixy: null                          # TODO(lead): non-zero => off-diagonal coupling
+    Ixz: null                          # TODO(lead):
+    Iyz: null                          # TODO(lead):
+  com_offset_body_m:                   # CoM position relative to body origin
+    x: null                            # TODO(lead): 0.0 if CoM == body origin
+    y: null                            # TODO(lead):
+    z: null                            # TODO(lead):
+  drag_coefficient_linear_body:        # optional linear body drag (per axis)
+    x: null                            # TODO(lead): 0.0 if drag is neglected in v1
+    y: null                            # TODO(lead):
+    z: null                            # TODO(lead):
+  drag_coefficient_angular_body:       # optional rotational damping (per axis)
+    x: null                            # TODO(lead):
+    y: null                            # TODO(lead):
+    z: null                            # TODO(lead):
+
+# -----------------------------------------------------------------------------
+# Frame geometry and rotor layout.
+# `layout` and `spin` are design decisions, not derived quantities, and are
+# therefore left null until the lead freezes them. The four-entry template below
+# exists only to fix the SCHEMA (one record per rotor with a stable id, a
+# position and a spin sign); it asserts nothing about the real vehicle.
+# Sign convention: position is expressed in the body frame (FLU), spin is +1 for
+# rotation about +z_b by the right-hand rule and -1 for the opposite direction.
+# -----------------------------------------------------------------------------
+frame:
+  layout: null                         # TODO(lead): "X" | "+" | "custom"
+  arm_length_m: null                   # TODO(lead): motor axis to body origin
+  rotor_count: null                    # TODO(lead): 4 expected for a quadrotor
+  rotor_plane_offset_body_m: null      # TODO(lead): z-offset of rotor plane from origin
+  rotors:                              # schema template; values pending confirmation
+    - id: 0
+      position_body_m: [null, null, null]   # TODO(lead): [forward, left, up]
+      spin: null                            # TODO(lead): +1 | -1
+    - id: 1
+      position_body_m: [null, null, null]   # TODO(lead):
+      spin: null                            # TODO(lead):
+    - id: 2
+      position_body_m: [null, null, null]   # TODO(lead):
+      spin: null                            # TODO(lead):
+    - id: 3
+      position_body_m: [null, null, null]   # TODO(lead):
+      spin: null                            # TODO(lead):
+
+# -----------------------------------------------------------------------------
+# Motor / propeller model parameters.
+# Thrust  T_i = k_T * omega_i^2      [N]      omega_i in rad/s
+# Torque  Q_i = k_Q * omega_i^2      [N*m]    sign follows the rotor spin sign
+# The quadratic form is the v1 baseline. If a higher-order curve is confirmed,
+# `thrust_curve_order` must be raised together with the extra coefficients.
+# -----------------------------------------------------------------------------
+motor:
+  thrust_coefficient_kT_N_per_radps2: null    # TODO(lead)
+  torque_coefficient_kQ_Nm_per_radps2: null   # TODO(lead)
+  thrust_curve_order: null                    # TODO(lead): 2 for the quadratic baseline
+  thrust_curve_coefficients: null             # TODO(lead): ascending order if order != 2
+  first_order_time_constant_s: null           # TODO(lead): 0.0 for an ideal instantaneous motor
+  omega_min_radps: null                       # TODO(lead): lower saturation limit
+  omega_max_radps: null                       # TODO(lead): upper saturation limit
+  command_lower_bound: null                   # TODO(lead): normalised command floor, e.g. 0.0
+  command_upper_bound: null                   # TODO(lead): normalised command ceiling, e.g. 1.0
+  rotor_direction_unbalance: null             # TODO(lead): CW/CCW efficiency asymmetry, if any
+
+# -----------------------------------------------------------------------------
+# Control allocation.
+# The mixing matrix maps a desired wrench (collective thrust + body torques) to
+# per-rotor squared speeds. It is DERIVED from frame geometry and motor
+# coefficients; it is never authored by hand. Left null so that no allocation
+# convention is frozen before the geometry is confirmed.
+# -----------------------------------------------------------------------------
+mixer:
+  mixing_matrix: null                  # TODO(lead): derived, not hand-authored
+  allocation_method: null              # TODO(lead): "pseudo_inverse" | "explicit"
+  torque_sign_convention_ref: docs/coordinate_system.md
+
+# -----------------------------------------------------------------------------
+# Environment. Gravity lives here precisely because no code is allowed to
+# hardcode it. The standard value is 9.80665 m/s^2; it is NOT written here
+# because even a physical constant is a parameter decision in this project.
+# -----------------------------------------------------------------------------
+environment:
+  gravity_mps2: null                   # TODO(lead): standard value 9.80665 (ENU: acts along -z_w)
+  air_density_kgpm3: null              # TODO(lead): 0.0 / null if aero drag is out of scope
+  wind_velocity_world_mps:             # deterministic disturbance input, world ENU frame
+    x: null                            # TODO(lead): 0.0 for no wind
+    y: null                            # TODO(lead):
+    z: null                            # TODO(lead):
+  ground_effect_enabled: null          # TODO(lead): true | false
+
+# -----------------------------------------------------------------------------
+# Sensor / state-estimation interface placeholders.
+# Phase 0 freezes only the intent to expose these; noise models are Phase 5 work.
+# -----------------------------------------------------------------------------
+estimation:
+  imu_accel_noise_std_mps2: null       # TODO(lead): Phase 5
+  imu_gyro_noise_std_radps: null       # TODO(lead): Phase 5
+  imu_bias_random_walk: null           # TODO(lead): Phase 5
+  estimator: null                      # TODO(lead): e.g. "complementary" | "ekf" | "none"
+
+# -----------------------------------------------------------------------------
+# Control gains. Intentionally empty: gains are tuning results, not vehicle
+# parameters, and Phase 0 must not pre-empt the control design. When gains are
+# introduced they still belong to this single-source file (or a sibling file
+# declared in docs/parameter_management.md) rather than to code.
+# -----------------------------------------------------------------------------
+control:
+  rate: null                           # TODO(lead): Phase 2
+  attitude: null                       # TODO(lead): Phase 2
+  altitude: null                       # TODO(lead): Phase 3
+  position: null                       # TODO(lead): Phase 4
+  limits:
+    max_tilt_rad: null                 # TODO(lead): saturation on commanded attitude
+    max_thrust_N: null                 # TODO(lead): saturation on collective thrust
