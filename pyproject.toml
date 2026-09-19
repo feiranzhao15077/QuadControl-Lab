@@ -125,7 +125,10 @@ no_implicit_optional = true
 strict_equality = true
 # `core/params/schema.py` raises NotImplementedError in Phase 1, so every
 # annotation there is load-bearing: it IS the deliverable.
-files = ["core", "tests"]
+# `controllers` is included from Phase 3B-3b on: the control layer is now real code
+# whose interfaces are frozen by ruling, so a type error there is a contract breach
+# rather than untidiness.
+files = ["core", "controllers", "tests"]
 
 # PyYAML ships no type stubs. The loader is the only consumer, and its use of
 # `yaml.safe_load` is confined to a single validated call site.

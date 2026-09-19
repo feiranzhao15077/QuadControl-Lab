@@ -326,8 +326,10 @@ def step(f, state, dt, **kwargs) -> next_state
 | **3A** | **Attitude Control Interface Design** | `docs/control/attitude_control_interface.md`（仅接口：输入/输出/分配接口/anti-windup/参数归属）；`docs/control/phase3_decisions.md`；五项裁决 D-033…D-037 | ✅ 已交付（审核通过） |
 | **3B-1** | **Rate Controller Mathematical Design** | `docs/control/rate_controller_design.md`（仅数学：误差/控制律/前馈/anti-windup/参数结构/饱和积分处理/单位坐标）；`docs/control/phase3b1_decisions.md`；三项裁决 D-038…D-040 | ✅ 已交付（审核通过） |
 | **3B-2** | **Attitude Controller Mathematical Design** | `docs/control/attitude_controller_design.md`（仅数学：误差四元数/最短路径/符号约定/控制律/attitude→rate 接口/与速率环关系/参数结构；**无积分**，D-036）；`docs/control/phase3b2_decisions.md`；四项裁决 D-041…D-044；Phase 3A 接口文档修订至 `1.1.0`（删除 `w_ff`，D-042） | ✅ 已交付（审核通过） |
-| **3B-3a** | **Control Parameter System Migration** | `control` 组类型化（`RateControlParams`/`AttitudeControlParams`/`ControlLimits`）· `quad_params.yaml` schema **2.3.0** + 基准控制值（19 键，CH/DV 可复算）· `ParamLoader` 新校验 CL-4/CL-5 + 未知键拒绝 · `tests/unit/test_control_params.py` · `docs/control/phase3b3a_decisions.md`；裁决 D-045…D-047 | ✅ 已交付（待审核） |
-| 3B-3b/3c | Inner Loops Implementation | `controllers/rate`（积分 + anti-windup）、`controllers/attitude`；`R1-V-*` / `R2-V-*` 验证 | 计划（未开始） |
+| **3B-3a** | **Control Parameter System Migration** | `control` 组类型化（`RateControlParams`/`AttitudeControlParams`/`ControlLimits`）· `quad_params.yaml` schema **2.3.0** + 基准控制值（19 键，CH/DV 可复算）· `ParamLoader` 新校验 CL-4/CL-5 + 未知键拒绝 · `tests/unit/test_control_params.py` · `docs/control/phase3b3a_decisions.md`；裁决 D-045…D-051 | ✅ 已交付（审核通过） |
+| **3B-3b-0** | **Controller Implementation Study** | `docs/reference_projects/controller_implementation_reference.md`（PX4/Crazyflie/Betaflight/ArduPilot 的实现层对照，证据分【P】/【S】/【G】三级） | ✅ 已交付 |
+| **3B-3b-1** | **Rate Controller Implementation** | `controllers/`（`reference.py` + `rate/`：`RateController`、`RateControlStatus`、开关/饱和枚举）· `tests/unit/test_rate_controller.py`（43 项，R1-V-01…13）· `docs/control/phase3b3b1_decisions.md`（CL-6…CL-10） | ✅ 已交付（待审核） |
+| 3B-3b-2 | Attitude Controller Implementation | `controllers/attitude/`；`R2-V-*` 验证（含跨环恒等 R2-V-11） | 计划（未开始） |
 | 4 | Altitude & Position Control | `controllers/position`（含高度环，CF-7） | 建议 |
 | 5 | State Estimation Interface | 估计器协议 + 理想/滤波实现 | 建议 |
 | 6 | Verification & Experiments | `simulation/integrator`、`experiments/` 场景、`tests/regression/` 基线、指标与图表 | 建议 |
@@ -371,6 +373,15 @@ def step(f, state, dt, **kwargs) -> next_state
 > **仍未写控制器**（`controllers/**/*.py` = 0，`simulation/**`、`experiments/**` 同为 0）、
 > 未改 `core/{state,dynamics,motor,mixer}`、未改 `configs/simulation_params.yaml`、
 > 未改 `docs/theory/**` 的任何冻结数学公式、未引入任何新依赖。
+>
+> **Phase 3B-3b-0 明确不做：** 只做**调研**。交付物是一份对照分析文档，
+> **不含任何代码**，且如实标注了证据等级与本次环境的采集限制。
+>
+> **Phase 3B-3b-1 明确不做：** 只实现**速率环**。交付物是 `controllers/` 包
+> （输入契约 + `RateController`）与 `tests/unit/test_rate_controller.py`。
+> **未实现姿态环**（属 3B-3b-2）、**未改** `core/**`、`configs/**`、`simulation/**`、
+> `experiments/**`、**未新增依赖**。实现过程中发现的两处真实缺陷（积分时序、
+> 状态查询残留）已在 `docs/control/phase3b3b1_decisions.md` §4 记录并修复。
 
 ---
 

@@ -1,9 +1,11 @@
 # 角速率环数学设计 (Rate Controller Mathematical Design)
 
-> **状态: FROZEN (Phase 3B-1 审核通过)**
-> 文档版本: `1.0.0` ｜ 阶段: **Phase 3B-1 — Rate Controller Mathematical Design**
+> **状态: FROZEN (Phase 3B-1 审核通过；Phase 3B-3b-1 已实现)**
+> 文档版本: `1.1.0` ｜ 阶段: **Phase 3B-1 — Rate Controller Mathematical Design**
 > 审核裁决: **D-038…D-040**（见 [`phase3b1_decisions.md`](phase3b1_decisions.md) 与
 > [`../architecture.md`](../architecture.md) §9/§10.5）
+> 实现: **Phase 3B-3b-1**（`controllers/rate/`、`tests/unit/test_rate_controller.py`）；
+> 实现澄清 **CL-6…CL-10** 见 [`phase3b3b1_decisions.md`](phase3b3b1_decisions.md)
 > 基线: `HEAD = 67abea4`（Phase 2.6）+ Phase 3A 裁决 D-033…D-037
 > 上游依据: [`attitude_control_interface.md`](attitude_control_interface.md)（Phase 3A，FROZEN）·
 > [`phase3_decisions.md`](phase3_decisions.md)（D-033…D-037）·
@@ -703,39 +705,43 @@ S-37 的验证将无法穷举。**唯一的控制分支**是 `allocation_ok` 与
 
 ---
 
-## 12. 开放项（裁决后状态）
+## 12. 开放项（实现后状态）
 
-> **已关闭**：`P3B1-O-1`（**D-038**）· `P3B1-O-5`（**D-039**）· `P3B1-O-6`（**D-040**）。
-> 完整裁决文本见 [`phase3b1_decisions.md`](phase3b1_decisions.md)。
+> **已关闭**：`P3B1-O-1`（**D-038**）· `P3B1-O-4`（**Phase 3B-3a**）·
+> `P3B1-O-5`（**D-039**）· `P3B1-O-6`（**D-040**）·
+> `P3B1-O-2` / `P3B1-O-3` / `P3B1-O-7`（**Phase 3B-3b-1 按 v1 冻结选择实现**）。
+> 完整裁决文本见 [`phase3b1_decisions.md`](phase3b1_decisions.md)；
+> 实现澄清（CL-6…CL-10）见 [`phase3b3b1_decisions.md`](phase3b3b1_decisions.md)。
 
 | ID | 问题 | 状态 | 影响 |
 |---|---|---|---|
 | **P3B1-O-1** | `I` 如何进入控制器？ | ✅ **已裁决（D-038）**：**依赖注入**；控制器不读配置文件、不依赖 `ParamLoader`、不 import `core/dynamics` | — |
-| **P3B1-O-2** | 逐轴条件积分（依据 `achieved_wrench` / `requested_wrench` 逐轴差） | ⏳ **v1 不启用**（整向量门控，RC-AW5 / RC-I6） | 影响部分兑现（`0<α<1`）下的恢复速度 |
-| **P3B1-O-3** | D 项输入用 `ω̇^(meas)` 还是 `α_ref − ω̇^(meas)`？ | ⏳ **v1 用 `ω̇^(meas)`**（RC-U9 / RC-U11，未变） | 改变 D 项对扰动的响应语义 |
-| **P3B1-O-4** | `control` 参数**填值** + `meta.schema_version` 提升（当前 `2.2.0`）+ `bool` 键承载 | ⏳ 未执行（Phase 3B-3 编码阶段） | 不填值 ⇒ V1 正确拒绝闭环运行（有意的阻塞）；`Mapping[str, float]` 放不下两个 `bool` |
+| **P3B1-O-2** | 逐轴条件积分（依据 `achieved_wrench` / `requested_wrench` 逐轴差） | ✅ **已按 v1 冻结选择实现**（Phase 3B-3b-1）：**整向量门控**（RC-I6）；逐轴精细化仍开放 | 部分兑现（`0<α<1`）下的恢复速度 |
+| **P3B1-O-3** | D 项输入用 `ω̇^(meas)` 还是 `α_ref − ω̇^(meas)`？ | ✅ **已按 v1 冻结选择实现**（Phase 3B-3b-1）：`ω̇^(meas)`（RC-U9 / RC-U11）；替代形式仍未评估 | 若将来切换须走 ADR |
+| **P3B1-O-4** | `control` 参数**填值** + `meta.schema_version` 提升 + `bool` 键承载 | ✅ **已完成**（Phase 3B-3a / D-045…D-047、D-049）；schema 现为 `2.3.0` | — |
 | **P3B1-O-5** | 前馈开关的归属与命名 | ✅ **已裁决（D-039）**：归属 `control.rate`，两键 `enable_rate_ff` / `enable_gyro_ff` | — |
 | **P3B1-O-6** | 增益结构 | ✅ **已裁决（D-040）**：三轴独立；**不采用共享缩放** | — |
-| **P3B1-O-7** | `ε_α` 的归属（参数 vs 实现层常量） | ⏳ 倾向**实现层常量**（CL-3 先例） | 影响 §7.4 与参数审核口径 |
-| **P3B1-O-8** | `R1-V-01…R1-V-13` 的正式验证编号 | ⏳ 待登记（与 `P3A-O-5` 合并） | 覆盖缺口暂无正式编号可追踪 |
-| **P3B1-O-9**（**新增**） | 角加速度前馈 `alpha_ref_body_radps2` 是否也需独立开关 `enable_alpha_ff`？ | ⏳ 本次只裁决两个开关（D-039）；当前"可选提供、缺失取零"（RC-FF3） | 若需要，属 `control.rate` **新增键**（变为 15 键） |
+| **P3B1-O-7** | `ε_α` 的归属（参数 vs 实现层常量） | ✅ **已按设计文档倾向实现**（Phase 3B-3b-1 / CL-8）：实现层常量 `controllers/rate/config.py::epsilon_alpha`；**最终确认见 `R3B-O-6`** | 若改为参数键须走 ADR |
+| **P3B1-O-8** | `R1-V-01…R1-V-13` 的正式验证编号 | ⏳ 仍未登记；**条目已全部实现**为 `tests/unit/test_rate_controller.py` 的 43 项测试 | 覆盖缺口暂无正式编号 |
+| **P3B1-O-9** | 角加速度前馈是否也需独立开关 `enable_alpha_ff`？ | ⏳ 未设；当前"可选提供、缺失取零"（RC-FF3），**实现照此** | 需要则属新增键（15 键） |
 
 ---
 
-## 13. 下一步（**不属本次交付**）
+## 13. 下一步（**不属本文范围**）
 
-**Phase 3B-2（Attitude Controller Mathematical Design）** 入口条件：
+**已完成**：Phase 3B-2（姿态环数学设计，D-041…D-044）、Phase 3B-3a（参数体系，D-045…D-051）、
+Phase 3B-3b-0（实现调研）、**Phase 3B-3b-1（本环实现，`controllers/rate/`）**。
 
-1. 遵守 **D-038** 的依赖方向：整个控制层**不读配置文件、不依赖 `ParamLoader`**，
-   所需量一律注入（`I`、`dt_control_s`、增益配置）；
-2. 遵守 **D-036**（姿态环**无积分**）与 **D-033**（前馈在 controller 侧、分配前叠加）；
-3. 遵守 **D-039 / D-040** 已冻结的键名与结构口径（姿态环若要新增键，须走 ADR）；
-4. 向速率环提供 `omega_ref_body_radps`，并按需提供 `alpha_ref_body_radps2`
-   （其开关问题见 `P3B1-O-9`）。
+**下一步 Phase 3B-3b-2（AttitudeController 实现）** 的入口条件已由
+[`phase3b3b1_decisions.md`](phase3b3b1_decisions.md) §6 登记，要点：
 
-> **Phase 3B-2 之后**才是编码阶段（Phase 3B-3）：届时才创建
-> `controllers/rate/*.py`、`controllers/attitude/*.py`，并填 `control.*` 数值
-> （含 `bool` 键承载方式的裁决，`P3B1-O-4`）。
->
-> **Phase 3B-1 在此停止**：本文状态已由「设计冻结稿 — 待评审」转为 **FROZEN**。
+1. 注入 `AttitudeControlParams`；在**注入时**把 `max_tilt_rad` 换算为 `2·sin(θ/2)`
+   （派生量不落盘，D-043 / AT-C4a）；
+2. 只输出 `AttitudeCommand`（D-041/D-042）；**不接收** `AllocationFeedback`（D-036 / AT-36）；
+3. **无内部状态**、**无 D 项**（AT-6 / AT-21），`ω_b` 仅用于 AT-5 注的代数依赖；
+4. 本环的 `RateController.update(command=…)` 已可作为跨环测试的对端，
+   `R2-V-11`（`ω_ref` 语义恒等）因此可写成真正的跨环恒等测试。
+
+> **本环（Phase 3B-1）已实现并冻结**：本文的公式与 §CL-6…CL-10 的实现澄清共同构成
+> `controllers/rate/` 的验收依据；若实现与本文不一致，以本文为准并走 ADR。
 > 未实现任何控制代码（`controllers/**/*.py` = 0），无仿真实验，未进入 Phase 3B-2。
