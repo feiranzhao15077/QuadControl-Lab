@@ -320,7 +320,9 @@ def step(f, state, dt, **kwargs) -> next_state
 |---|---|---|---|
 | **0** | Architecture Initialization | 目录结构、坐标冻结、参数规范、架构与验证计划、README、首次 commit | ✅ 完成（`1b78665`） |
 | **1** | **Mathematical Foundation Freeze（当前）** | `docs/theory/` 六份冻结文档；`core/params/` 接口设计；`configs/simulation_params.yaml`；`pyproject.toml` | ✅ 本阶段交付 |
-| **2** | **Core Dynamics Implementation（当前）** | `core/params` 实现（V1–V14）、`core/state`（13 维状态 + 姿态代数）、`core/dynamics`（刚体状态方程）、`core/motor`（电机/桨模型）、`core/mixer`（SA-3 分配）+ 测试体系 | ✅ 本阶段交付 |
+| **2** | Core Dynamics Implementation | `core/params` 实现（V1–V14）、`core/state`（13 维状态 + 姿态代数）、`core/dynamics`（刚体状态方程）、`core/motor`（电机/桨模型）、`core/mixer`（SA-3 分配）+ 测试体系 | ✅ 已交付 |
+| **2.5** | Open-source Architecture Study | `docs/reference_projects/` 四份对比分析（PX4 / Crazyflie / gym-pybullet-drones + 综合参考），钉住各项目 commit；四项裁决 D-032 | ✅ 已交付 |
+| **2.6** | **Baseline Physical Configuration Freeze（当前）** | `docs/reference/baseline_vehicle.md` 基准参数表 + 全推导 + 复现哈希；`quad_params.yaml` 基准值冻结（CF-15 / D-031）；`tests/unit/test_baseline_config.py` 把推导与标注变为可执行约束 | ✅ 本阶段交付 |
 | 3 | Inner Loops | `controllers/rate`、`controllers/attitude`（含 **anti-windup 接口**，D-028） | 建议 |
 | 4 | Altitude & Position Control | `controllers/position`（含高度环，CF-7） | 建议 |
 | 5 | State Estimation Interface | 估计器协议 + 理想/滤波实现 | 建议 |
@@ -334,6 +336,11 @@ def step(f, state, dt, **kwargs) -> next_state
 > `simulation/integrator`、`experiments/`。本阶段交付**物理内核**：参数 → 状态 →
 > 动力学 → 电机 → 分配。控制层与仿真运行层在该链路两端的接口已冻结
 > （`allocate` 的联合返回类型、`rotor_forces` 以 `n` 为输入），但实现留待 Phase 3+。
+>
+> **Phase 2.5 / 2.6 明确不做：** Phase 2.5 只做**架构阅读与对比**（未引入依赖、未 vendor
+> 源码、未改 `core/`）；Phase 2.6 只做**配置冻结与文档**（未实现任何控制器、未改动
+> `core/` 任何代码、未修改 `schema_version`）。
+> 两者都**不**触碰 `controllers/`、`simulation/`、`experiments/`。
 
 ---
 
@@ -371,6 +378,8 @@ def step(f, state, dt, **kwargs) -> next_state
 | D-028 | **`AllocationFailure` 的上层处置契约（N-11 最终裁决）**：分配器只检测并返回两类结果；控制层**禁止继续积分累积**、**必须保留 anti-windup 接口**、**不允许静默修改控制需求**；实验层必须记录 `timestamp` / `requested_wrench` / `raw allocation` / `failure_reason`；三层共同**禁止自动隐藏失败、自动 clip、自动终止实验** | FROZEN (Phase 1 最终审核) | 审核裁决；`mixer_model.md` §6.5 |
 | D-029 | **O-7（产物格式）/ O-9（许可证）/ O-10（CI）不阻塞 Phase 2** | FROZEN (Phase 1 最终审核) | 审核裁决；三者仍在 §10.3 跟踪 |
 | D-030 | **Phase 2 实现澄清 CL-1…CL-3 生效**（见 §12） | FROZEN (Phase 2) | 实现中发现的规范歧义，均已显式记录，无静默偏离 |
+| D-031 | **基准物理配置冻结（Phase 2.6）**：`quad_params.yaml` 八个必需物理量填入，`meta.status → confirmed`，新增 CF-15。基准标注为 **`simulation baseline`**、**`not physical identification`**——每个值为**设计选择**或**公式推导**，无一为测量值。设计目标精确命中：`omega_hover = 500 rad/s`、`TWR = 4.0`、`rho_TQ = 0.02 m`、`u_hover = 0.5`。**schema_version 不变（2.2.0）**——仅改数值，未改键/单位/语义 | FROZEN (Phase 2.6) | 审核指令；`docs/reference/baseline_vehicle.md` |
+| D-032 | Phase 2.5 调研的四项裁决：**Q-1** PX4 airmode 仅登记为未来候选（不进入当前实现）；**Q-2** 二阶参考模型参数属 `control` 参数，**不进** `simulation_params.yaml`；**Q-3** 速率环接口接受 `angular_velocity_body_radps` 且**不绑定传感器来源**；**Q-4** `min`/`max`/`unit` 参数元数据**暂不修改冻结 schema** | FROZEN (Phase 2.5 审核) | 审核裁决；`docs/reference_projects/controller_design_reference.md` §7/§10 |
 
 ---
 
@@ -412,8 +421,9 @@ def step(f, state, dt, **kwargs) -> next_state
 | **O-7** | `results/` 产物格式/命名及是否入库 | **已裁决：不阻塞 Phase 2**（D-029），仍在跟踪 | 展示与复现 |
 | **O-9** | 开源许可证 | **未定**，故仓库与 `pyproject.toml` 均无 LICENSE；**不阻塞 Phase 2**（D-029） | GitHub 展示、导师材料 |
 | **O-10** | 是否引入 CI；"参数污染检查"是否作门禁 | **已裁决：不阻塞 Phase 2**（D-029），建议 Phase 6 前引入 | 验证体系 |
-| **N-1** | 物理参数数值（mass / inertia / arm length / k_T / k_Q / gravity / 增益 …） | **已裁决延后**至配置阶段（D-027），当前仍为 `null`；**Phase 2 物理验证改用合成夹具参数** | 真实车辆数值验证仍待配置 |
-| **N-9** | `omega_min_radps` / `omega_max_radps` 数值 | **已裁决延后**至同一配置阶段（D-027） | 真实可行性盒待配置（算法已可测） |
+| **N-1** | 物理参数数值（mass / inertia / arm length / k_T / k_Q / gravity…） | ✅ **已解决**（Phase 2.6 / CF-15 / D-031）：基准值已填入并冻结，标注为 `simulation baseline` / `not physical identification` | **真实车辆**数值仍未知——需实测辨识，属独立工作 |
+| **N-9** | `omega_min_radps` / `omega_max_radps` | ✅ **已解决**（Phase 2.6）：`0.0` / `1000.0`，与悬停转速一起给出精确的 `TWR = 4.0` | 电调怠速下限（`omega_min > 0`）作为独立派生基准，未纳入本基准 |
+| **N-13** | 增益与限幅（`control.*`） | **仍为 `null`**（Phase 3）；它们是调参结果而非飞行器属性 | Phase 3 |
 | **N-7** | 参考/指令向量定义（SD-1）、`SimulationParams` 装载归属（P-1） | 未定；SD-1 属 Phase 3 控制层 | 接口层 |
 | **N-12** | anti-windup 接口的正式签名（`mixer_model.md` MI-8） | 语义已冻结（`allocation_ok: bool`），签名待 Phase 3 | 控制器 ↔ 分配器接口 |
 

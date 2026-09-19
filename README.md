@@ -2,7 +2,7 @@
 
 > 一个基于**物理建模 → 动力学仿真 → 闭环控制验证**的四旋翼飞行控制研究平台。
 >
-> **当前阶段：Phase 2 — Core Dynamics Implementation（物理内核已实现，245 项测试通过）**
+> **当前阶段：Phase 2.6 — Baseline Physical Configuration Freeze（仿真基准已冻结，288 项测试通过）**
 
 ---
 
@@ -51,9 +51,14 @@ Phase 0  架构初始化         ✅ 目录 / 坐标冻结 / 参数规范 / 架�
 Phase 1  数学基础冻结        ✅ docs/theory/ 六份公式文档 + 参数接口设计
    │                          + 数值参数分离 + pyproject.toml
    │
-Phase 2  物理内核            ✅ 当前：core/params · core/state · core/dynamics
-   │                          · core/motor · core/mixer  + 245 项测试
+Phase 2  物理内核            ✅ core/params · core/state · core/dynamics
+   │                          · core/motor · core/mixer
    │                          门禁：悬停平衡、自由落体、四元数恒等式、分配↔电机互逆
+   │
+Phase 2.5 开源飞控架构调研     ✅ docs/reference_projects/ 四份对比分析
+   │
+Phase 2.6 基准物理配置冻结     ✅ 当前：docs/reference/baseline_vehicle.md
+   │                          + configs/quad_params.yaml 基准值  + 288 项测试
    │
 Phase 3  内环控制            controllers/rate · controllers/attitude（含 anti-windup 接口）
    │                          门禁：速率/姿态阶跃
@@ -70,9 +75,26 @@ Phase 6  验证与实验          积分器 · 场景库 · 鲁棒性/蒙特卡�
 
 ---
 
-## 当前阶段说明（Phase 2 — Core Dynamics Implementation）
+## 当前阶段说明（Phase 2.6 — Baseline Physical Configuration Freeze）
 
-### 本阶段**已完成**
+### Phase 2.6 本阶段交付
+
+| 交付 | 内容 |
+|---|---|
+| `docs/reference/baseline_vehicle.md` | ★ **基准仿真四旋翼**：参数表（值/单位/物理意义/来源类别）+ **全部推导**（惯量、`kT`、`kQ`、`omega_max`）+ 自洽性检查 + 两份配置的 **SHA-256**（复现规范 SEP-3） |
+| `configs/quad_params.yaml` | 八个必需物理量填入；每个值带单位与来源注释；**标注 `simulation baseline` / `not physical identification`**；`meta.status` → `confirmed`（CF-15） |
+| `tests/unit/test_baseline_config.py` | 把文档里的**推导用代码重算**，并把"标注"与"哈希记录"变成**可执行约束** |
+
+**基准的四个设计目标（已精确命中，且由测试锁定）**：
+
+| 目标 | 设计值 | 实际 |
+|---|---|---|
+| 悬停转速 `ω_hover` | `500` rad/s | `500.000000` ✅ |
+| 推重比 `TWR` | `4.0` | `4.000000000` ✅ |
+| 扭矩-推力比 `ρ_TQ` | `0.02` m | `0.020000000` m ✅ |
+| 悬停归一化指令 `u_hover` | `0.5` | `0.500000000` ✅ |
+
+### Phase 2 已完成（物理内核）
 
 | 模块 | 内容 | 对应公式 |
 |---|---|---|
@@ -82,9 +104,9 @@ Phase 6  验证与实验          积分器 · 场景库 · 鲁棒性/蒙特卡�
 | `core/motor/` | 推力/反扭矩、反作用扭矩符号、显式限幅、悬停解 | M-2…M-19 |
 | `core/mixer/` | **X 布局几何派生**、分配矩阵及解析逆、**SA-3 可行性策略 + `AllocationFailure`** | X-3…X-24 |
 
-* **测试体系**：`pytest` **245 项**全部通过；`ruff check` 与 `mypy` 均无问题。
+* **测试体系**：`pytest` **288 项**全部通过；`ruff check` 与 `mypy` 均无问题。
   验证条目覆盖 M-01…M-13、S-01…S-04、S-21、S-22、S-30、S-32、S-33、S-34、S-35、
-  S-40、S-41、S-42。
+  S-40、S-41、S-42，以及基准自洽性检查。
 * **N-11 裁决已同步**：分配器只返回 `AllocationResult` / `AllocationFailure`；
   控制层禁积分累积 + anti-windup 接口；实验层记录四字段；三层禁止
   自动隐藏失败 / 自动 clip / 自动终止实验（`mixer_model.md` §6.5 / D-028）。
@@ -100,18 +122,26 @@ Phase 6  验证与实验          积分器 · 场景库 · 鲁棒性/蒙特卡�
 ### 运行说明
 
 ```bash
-python -m pytest -q          # 245 passed
+python -m pytest -q          # 288 passed
 python -m ruff check .       # All checks passed!
 python -m mypy               # Success: no issues found
 ```
 
-> ⚠️ **`configs/quad_params.yaml` 中所有物理数值仍为 `null`**（裁决 N-1 / N-9 / D-027
-> 将其推迟到配置阶段）。`null` 是**硬错误**（校验 V1），因此**真实配置文件无法加载**——
-> 这本身是一项测试（`test_load_params__real_repository_config__is_rejected`）。
+> ✅ **`configs/quad_params.yaml` 已是一份冻结的仿真基准**（Phase 2.6）。
+> 八个必需物理量（mass / inertia / arm_length / gravity / kT / kQ / omega_min / omega_max）
+> 均已填入，每个值都标注了**单位**与**来源性质**（设计选择 / 公式推导 / 标准常量）。
 >
-> 物理与对称性测试因此运行在 `tests/fixtures.py` 的**合成夹具参数**上（1 kg / 0.125 m，
-> 明确标注**非本机参数**）。这不削弱结论：M/S 系列断言是**解析恒等式**，与具体数值无关；
-> 但**真实车辆的数值验证仍待配置阶段**。
+> ⚠️ **它是 `simulation baseline`，不是 `not physical identification` 的替代**——
+> 准确地说：**这是仿真基准，不是对真实飞行器的物理辨识**。没有任何数值经过测量，
+> 因此**不得**被引用为某型实机的实测特性或 datasheet 值。
+> 全部推导、单位、物理意义与选择依据见
+> [`docs/reference/baseline_vehicle.md`](docs/reference/baseline_vehicle.md)。
+>
+> `null` 即硬错误的守卫**未被削弱**——它只是在这份文件上已无物可拒。
+> 该守卫仍由 in-memory 测试覆盖（`test_loader__null_required_field__reports_missing` 等）。
+>
+> `tests/fixtures.py` 的合成夹具参数**仍然保留**：它用于以与基准**不同**的数值
+> 验证物理恒等式，从而避免测试与基准互相"证明"。
 
 ---
 
@@ -196,8 +226,10 @@ QuadControl-Lab-v2/
 | [`docs/theory/motor_model.md`](docs/theory/motor_model.md) | ★ 推力/反扭矩模型与饱和 |
 | [`docs/theory/mixer_model.md`](docs/theory/mixer_model.md) | ★ X 布局与分配矩阵（含解析逆） |
 | [`docs/theory/assumption.md`](docs/theory/assumption.md) | ★ 模型假设、扩展路线、一致性风险 |
+| [`docs/reference/baseline_vehicle.md`](docs/reference/baseline_vehicle.md) | ★ **基准仿真四旋翼**：参数表、推导、自洽性检查、复现哈希 |
+| [`docs/reference_projects/controller_design_reference.md`](docs/reference_projects/controller_design_reference.md) | ★ 开源飞控架构横向对比（PX4 / Crazyflie / gym-pybullet-drones） |
 | [`docs/architecture.md`](docs/architecture.md) | 分层架构、模块职责、依赖规则、数据流、ADR、开放问题 |
-| [`docs/parameter_management.md`](docs/parameter_management.md) | 单一数据源、禁止硬编码清单、校验规则 V1–V11 |
+| [`docs/parameter_management.md`](docs/parameter_management.md) | 单一数据源、禁止硬编码清单、校验规则 V1–V14 |
 | [`docs/validation_plan.md`](docs/validation_plan.md) | 验证条目与冻结公式的映射、阶段门禁 |
 | [`core/params/README.md`](core/params/README.md) | 参数装载接口契约 C1–C10 |
 
@@ -219,16 +251,17 @@ QuadControl-Lab-v2/
 
 ## 待负责人确认事项
 
-**A. 阻塞"真实数值验证"的配置阶段（N-1 / N-9 / D-027）**
+**A. 已解决：基准物理配置（N-1 / N-9 / D-027）**
 
-物理参数数值（mass / inertia / `arm_length_m` / `k_T` / `k_Q` / **`gravity_mps2`** /
-增益 / 限幅）与 `omega_min_radps` / `omega_max_radps` 仍**全部为 `null`**。
-在此之前 `null` 是**硬错误**（校验 V1）。
+Phase 2.6 已冻结仿真基准，八个必需物理量全部填入（见
+[`docs/reference/baseline_vehicle.md`](docs/reference/baseline_vehicle.md)）。
+四个设计目标被**精确命中**并已由测试锁定：悬停转速 `500 rad/s`、
+推重比 `4.0`、扭矩-推力比 `0.02 m`、悬停指令 `0.5`。
+两份配置的 SHA-256 已记录在该文档 §4（复现规范 SEP-3）。
 
-> **对 Phase 2 的实际影响**：物理内核**已实现并通过 245 项测试**，但这些测试跑在
-> `tests/fixtures.py` 的**合成夹具参数**上。M/S 系列断言是**解析恒等式**，
-> 与具体数值无关，因此实现正确性已被验证；**未被验证的是"真实车辆"的数值行为**
-> （例如真实推重比下的 SA-3 缩放边界）。
+> **仍未被验证的是"真实车辆"的数值行为**——因为本基准**不是**物理辨识。
+> 若要支持关于真实平台的结论，需要**实测数据 + 辨识方法 + 误差界**，
+> 并作为**新的独立基准**引入（新 `baseline_id` / 新哈希），而不是修改本文件。
 
 **B. Phase 2 实现澄清（需复核，`docs/architecture.md` §12）**
 

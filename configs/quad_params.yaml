@@ -5,15 +5,39 @@
 # the platform. No module may hardcode mass, inertia, arm length, motor
 # coefficients or gravity. See docs/parameter_management.md for the full policy.
 #
-# PHASE 1 审核裁决状态: SCHEMA v2.2.0 FROZEN / PHYSICAL VALUES STILL UNCONFIRMED
+# PHASE 2.6 审核裁决状态: SCHEMA v2.2.0 (unchanged) / BASELINE VALUES CONFIRMED
+#
+#   *** REQUIRED LABELS (Phase 2.6 directive) ***
+#   * THIS IS A **SIMULATION BASELINE** ("simulation baseline").
+#     Every value below is EITHER a stated design choice OR a value DERIVED from
+#     other values by a documented formula. There is no fitted or tuned quantity.
+#   * THIS IS **NOT A PHYSICAL IDENTIFICATION** ("not physical identification").
+#     No value here was measured, and NONE of it may be cited as a measured or
+#     identified property of a real aircraft, nor as a datasheet value.
+#   * Units, physical meaning, derivation and rationale for every single value:
+#     docs/reference/baseline_vehicle.md   <-- read this before using the numbers.
+#
 #   * Phase 1 review froze three modelling decisions (AS-1/AS-2/AS-3) and two mixer
 #     interface decisions. Their parameter consequences are CONFIRMED and encoded
 #     below: com_offset == 0, first_order_time_constant == 0, SA-3 saturation,
 #     allocator emits n = omega^2. See meta.confirmed_items CF-8..CF-11.
-#   * Every remaining numeric physical value is deliberately `null`. A `null`
-#     value is a hard error at load time, so an unconfirmed parameter can never be
-#     silently replaced by a default.
-#   * Confirming the remaining values is a Phase 2 entry task owned by the lead.
+#   * Phase 2.6 populated the baseline values (CF-15). A `null` value is STILL a
+#     hard error at load time (check V1); the guard is unchanged, it simply has
+#     nothing left to reject in the physical groups.
+#
+# CHANGES IN PHASE 2.6 (VALUES ONLY - no key/unit/meaning change, so the schema
+# version deliberately stays at 2.2.0 per docs/parameter_management.md §4.2):
+#   * populated: body.mass_kg, body.inertia_kgm2.*, body.inertia_products_kgm2.*,
+#     body.drag_coefficient_*_body.*, frame.arm_length_m,
+#     frame.rotor_plane_offset_body_m, motor.thrust_coefficient_kT_N_per_radps2,
+#     motor.torque_coefficient_kQ_Nm_per_radps2, motor.thrust_curve_order,
+#     motor.omega_min_radps, motor.omega_max_radps, motor.command_lower_bound,
+#     motor.command_upper_bound, motor.rotor_direction_unbalance,
+#     environment.gravity_mps2, environment.air_density_kgpm3,
+#     environment.wind_velocity_world_mps.*, environment.ground_effect_enabled,
+#     estimation.*            (all were null)
+#   * meta.status: unconfirmed -> confirmed
+#   * meta.pending_items: reduced to the Phase 3 control gains
 #
 # CHANGES IN v2.2.0 (Phase 1 review):
 #   * body.com_offset_body_m   -> 0.0    (AS-2 / D-019). Enforced by check V12:
@@ -42,10 +66,10 @@
 # =============================================================================
 
 meta:
-  schema_version: "2.2.0"        # bump on any breaking key/unit change
-  status: unconfirmed            # unconfirmed | confirmed
-  confirmed_by: null             # TODO(lead): name/handle of the approver
-  confirmed_at: null             # TODO(lead): ISO-8601 date of approval
+  schema_version: "2.2.0"        # UNCHANGED: Phase 2.6 set values, not keys/units
+  status: "confirmed"            # Phase 2.6: baseline values frozen
+  confirmed_by: "project lead - Phase 2.6 directive"
+  confirmed_at: "2026-09-19"
   units_policy: SI
   frames_ref: docs/theory/coordinate_convention.md
   policy_ref: docs/parameter_management.md
@@ -110,30 +134,27 @@ meta:
       item: "Actuator feasibility policy FINAL: SA-3 global scaling for upper-bound violations; positive proportional scaling attempted for lower-bound violations; unrepairable cases return AllocationFailure (never clip, never silent modification)"
       phase: 1
       ref: docs/theory/mixer_model.md §6.3-§6.4 / N-8 / D-024
+    - id: CF-15
+      item: "SIMULATION BASELINE values populated. Label: simulation baseline, NOT physical identification - every value is a stated design choice or is derived by a documented formula; nothing was measured. Gravity 9.80665 m/s^2 is the standard value (ISO 80000-3). Derived values: inertia from a documented mass distribution; kT from the design hover speed via the hover equilibrium equation; kQ from the design torque-to-thrust ratio rho_TQ = 0.02 m; omega_max set so that TWR = 4.0 exactly"
+      phase: "2.6"
+      ref: docs/reference/baseline_vehicle.md
 
-  # DEFERRAL RULING (N-1 / N-9 / D-027): the values listed below are deliberately
-  # NOT decided in Phase 1. They will be configured in the dedicated pre-Phase-2
-  # configuration stage. Until then `null` remains a hard error (check V1), so a
-  # simulation cannot start by accident with placeholder physics.
-  # NOTE: motor.omega_min_radps / omega_max_radps are REQUIRED for the frozen SA-3
-  # policy, because the feasibility box is [omega_min^2, omega_max^2].
+  # Phase 2.6 cleared the physical groups. What remains unset is the Phase 3
+  # control layer, which is intentionally NOT a vehicle property (see §6 of
+  # docs/parameter_management.md: gains are tuning results, not physical facts).
   pending_items:
-    - "body.mass_kg"
-    - "body.inertia_kgm2.{Ixx,Iyy,Izz}"
-    - "body.inertia_products_kgm2.{Ixy,Ixz,Iyz}"
-    - "body.drag_coefficient_linear_body / drag_coefficient_angular_body (0 or null: see A-05)"
-    - "frame.arm_length_m  (definition: rotor axis to body origin, |r_i| = L)"
-    - "frame.rotor_plane_offset_body_m  (0.0 if the rotor plane contains the CoM)"
-    - "motor.thrust_coefficient_kT_N_per_radps2"
-    - "motor.torque_coefficient_kQ_Nm_per_radps2"
-    - "motor.omega_min_radps / omega_max_radps  (REQUIRED for SA-3: n bounds are [omega_min^2, omega_max^2])"
-    - "motor.command_lower_bound / command_upper_bound"
-    - "environment.gravity_mps2"
-    - "control.* gains and limits"
+    - "control.rate / control.attitude / control.altitude / control.position (Phase 3)"
+    - "control.limits.max_tilt_rad / control.limits.max_thrust_N (Phase 3)"
 
   note: >
-    Numeric values are intentionally unset. Do not populate them from a datasheet,
-    a previous project or an assumption without the project lead's confirmation.
+    SIMULATION BASELINE - NOT PHYSICAL IDENTIFICATION. Every value in this file is
+    either a stated design choice or a value derived from other values by a
+    documented formula; none of it was measured, and none of it may be cited as a
+    measured property of a real aircraft. Units, physical meaning and the
+    derivation/selection basis for each value are in
+    docs/reference/baseline_vehicle.md. Changing a value here changes the frozen
+    baseline: record the new configs/quad_params.yaml hash (see
+    docs/parameter_management.md SEP-3).
 
 # -----------------------------------------------------------------------------
 # Rigid body properties. Origin of the body frame is assumed to coincide with
@@ -142,29 +163,38 @@ meta:
 # Euler equation as written (docs/theory/assumption.md A-02 / risk R-2).
 # -----------------------------------------------------------------------------
 body:
-  mass_kg: null                        # TODO(lead): total take-off mass
-  inertia_kgm2:                        # inertia about body principal axes
-    Ixx: null                          # TODO(lead): roll axis  (x_b, forward)
-    Iyy: null                          # TODO(lead): pitch axis (y_b, left)
-    Izz: null                          # TODO(lead): yaw axis   (z_b, up)
-  inertia_products_kgm2:               # products of inertia; set 0.0 only once the
-    Ixy: null                          # TODO(lead): frame is confirmed symmetric
-    Ixz: null                          # TODO(lead):
-    Iyz: null                          # TODO(lead):
+  mass_kg: 1.0                         # [kg] DESIGN CHOICE - round value for a small
+                                       # research quadrotor. See baseline_vehicle.md §2.1
+  inertia_kgm2:                        # [kg*m^2] DERIVED (point-mass + cylinder model)
+    Ixx: 7.3367e-3                     # roll axis  (x_b, forward)
+                                       #   = 4*m_r*a^2 + (1/12)*m_b*(3*r_b^2 + h_b^2)
+    Iyy: 7.3367e-3                     # pitch axis (y_b, left). Equals Ixx by the X symmetry
+                                       #   of the model (4 rotors at |x_i| = |y_i| = a)
+    Izz: 1.4460e-2                     # yaw axis   (z_b, up)
+                                       #   = 8*m_r*a^2 + (1/2)*m_b*r_b^2
+                                       # Derivation inputs (see baseline_vehicle.md §2.2):
+                                       #   a = L/sqrt(2) = 0.1767767 m, m_r = 0.05 kg,
+                                       #   m_b = 0.80 kg, r_b = 0.07 m, h_b = 0.04 m
+                                       # Cross-check: Izz/Ixx = 1.971 (a planar X frame
+                                       # is expected to have Izz roughly 2x Ixx)
+  inertia_products_kgm2:               # ZERO BY CONSTRUCTION of the symmetric point-mass
+    Ixy: 0.0                           # model - this is NOT an assumption about a real
+    Ixz: 0.0                           # airframe, whose products would be non-zero
+    Iyz: 0.0
   com_offset_body_m:                   # CoM position relative to body origin
     x: 0.0                             # CONFIRMED (CF-8 / AS-2): CoM == body origin
     y: 0.0                             # CONFIRMED (CF-8 / AS-2)
     z: 0.0                             # CONFIRMED (CF-8 / AS-2). Non-zero values are
                                        # rejected by check V12: they would invalidate the
                                        # CoM-form Euler equation (rigid_body_dynamics D-11).
-  drag_coefficient_linear_body:        # optional linear body drag (per axis)
-    x: null                            # TODO(lead): 0.0 if drag is neglected in v1 (A-05)
-    y: null                            # TODO(lead):
-    z: null                            # TODO(lead):
-  drag_coefficient_angular_body:       # optional rotational damping (per axis)
-    x: null                            # TODO(lead):
-    y: null                            # TODO(lead):
-    z: null                            # TODO(lead):
+  drag_coefficient_linear_body:        # [N/(m/s)] v1 has NO aerodynamics (A-05),
+    x: 0.0                             # so 0.0 here means "drag disabled", not "unknown"
+    y: 0.0
+    z: 0.0
+  drag_coefficient_angular_body:       # [N*m/(rad/s)] same: v1 has no rotational damping
+    x: 0.0
+    y: 0.0
+    z: 0.0
 
 # -----------------------------------------------------------------------------
 # Frame geometry and rotor layout.
@@ -178,11 +208,14 @@ body:
 frame:
   layout: "X"                          # CONFIRMED (CF-1). Only "X" is a valid value.
   rotor_count: 4                       # CONFIRMED (CF-1)
-  arm_length_m: null                   # TODO(lead): rotor AXIS to body ORIGIN distance.
-                                       # WARNING: not the diagonal motor spacing and not
-                                       # the same-side spacing. A different convention
-                                       # introduces a sqrt(2) or 2x systematic error.
-  rotor_plane_offset_body_m: null      # TODO(lead): z-offset of rotor plane from origin (0.0 if coplanar)
+  arm_length_m: 0.25                   # [m] DESIGN CHOICE. Rotor AXIS to body ORIGIN
+                                       # distance, i.e. |r_i| = L. NOTE this definition:
+                                       # the DIAGONAL motor-to-motor spacing is 2*L = 0.5 m
+                                       # (= a "500-class" frame). Claiming this is the
+                                       # diagonal spacing instead would introduce a 2x error.
+  rotor_plane_offset_body_m: 0.0       # [m] DESIGN CHOICE: the rotor plane contains the CoM,
+                                       # consistent with z_i = 0 in the inertia derivation.
+                                       # (Does not affect moment arms - formula D-15.)
   rotors:                              # spin values are CONFIRMED (CF-3)
     - id: 0                            # FR (front-right), position (+a, -a, 0)
       spin: -1                         # CW
@@ -201,19 +234,47 @@ frame:
 # confirmed, thrust_curve_order must be raised together with the coefficients.
 # -----------------------------------------------------------------------------
 motor:
-  thrust_coefficient_kT_N_per_radps2: null    # TODO(lead)
-  torque_coefficient_kQ_Nm_per_radps2: null   # TODO(lead)
-  thrust_curve_order: null                    # TODO(lead): 2 for the quadratic baseline
-  thrust_curve_coefficients: null             # TODO(lead): ascending order if order != 2
-  first_order_time_constant_s: 0.0            # CONFIRMED (CF-9 / AS-1 / D-018): quasi-static
-                                              # motor. HARD CONSTRAINT enforced by check V13 -
-                                              # a non-zero value would require augmenting the
-                                              # frozen 13-dim state to 13+N (assumption A-09).
-  omega_min_radps: null                       # TODO(lead): lower saturation limit
-  omega_max_radps: null                       # TODO(lead): upper saturation limit
-  command_lower_bound: null                   # TODO(lead): normalised command floor, e.g. 0.0
-  command_upper_bound: null                   # TODO(lead): normalised command ceiling, e.g. 1.0
-  rotor_direction_unbalance: null             # TODO(lead): CW/CCW efficiency asymmetry (0.0 if none)
+  thrust_coefficient_kT_N_per_radps2: 9.80665e-6
+                                       # [N/(rad/s)^2] DERIVED from the design hover speed
+                                       # via the hover equilibrium (inverts formula X-16):
+                                       #   kT = m*g / (N * omega_hover^2)
+                                       #   = 1.0*9.80665 / (4 * 500^2) = 9.80665e-6
+                                       # Design hover speed (choice): omega_hover = 500 rad/s
+                                       # (~4775 RPM, plausible for a small quadrotor).
+                                       # Plausibility (order of magnitude only, NOT the
+                                       # source of this number): momentum theory
+                                       # kT = rho*A*R^2*C_T with rho = 1.225 kg/m^3 and
+                                       # C_T ~ 0.1 implies a rotor radius ~0.071 m
+                                       # (5-6 inch propeller). See baseline_vehicle.md §2.4
+  torque_coefficient_kQ_Nm_per_radps2: 1.96133e-7
+                                       # [N*m/(rad/s)^2] DERIVED from a design choice of the
+                                       # torque-to-thrust ratio rho_TQ = kQ/kT = 0.02 m
+                                       # (formula M-7; its unit is a length, ~ propeller
+                                       # radius x C_Q/C_T):
+                                       #   kQ = 0.02 * kT = 0.02 * 9.80665e-6 = 1.96133e-7
+                                       # Check V11(a) validates kQ/kT is in [1e-4, 10] m
+  thrust_curve_order: 2                # DESIGN CHOICE / A-07: v1 implements ONLY the
+                                       # quadratic baseline T = kT*n. Any other order is
+                                       # rejected by check V8 rather than silently ignored
+  thrust_curve_coefficients: null      # MUST stay null for order 2 (kT already carries it)
+  first_order_time_constant_s: 0.0     # CONFIRMED (CF-9 / AS-1 / D-018): quasi-static
+                                       # motor. HARD CONSTRAINT enforced by check V13 -
+                                       # a non-zero value would require augmenting the
+                                       # frozen 13-dim state to 13+N (assumption A-09).
+  omega_min_radps: 0.0                 # [rad/s] DESIGN CHOICE: physical minimum = stopped.
+                                       # NOT an ESC idle floor. An idle floor (omega_min > 0)
+                                       # is a separate configuration option and would make
+                                       # the SA-3 lower-bound branch (mixer_model.md P-2)
+                                       # reachable in normal operation - deliberately not
+                                       # part of this baseline
+  omega_max_radps: 1000.0              # [rad/s] DESIGN CHOICE, set so the thrust-to-weight
+                                       # ratio is exactly 4.0: TWR = (omega_max/omega_hover)^2
+                                       # = (1000/500)^2 = 4.0  -> T_max = 39.2266 N for m = 1 kg
+  command_lower_bound: 0.0             # DESIGN CHOICE: normalised command floor
+  command_upper_bound: 1.0             # DESIGN CHOICE: normalised command ceiling.
+                                       # Check V11(b) verifies u_hover = 0.5 lies inside
+  rotor_direction_unbalance: 0.0       # DESIGN CHOICE: CW/CCW efficiency asymmetry assumed
+                                       # absent (A-07); 0.0 = disabled
 
 # -----------------------------------------------------------------------------
 # Control allocation (docs/theory/mixer_model.md).
@@ -243,17 +304,23 @@ mixer:
 
 # -----------------------------------------------------------------------------
 # Environment. Gravity lives here precisely because no code is allowed to
-# hardcode it. The standard value is 9.80665 m/s^2; it is NOT written here
-# because even a physical constant is a parameter decision in this project.
+# hardcode it (docs/parameter_management.md §3).
 # -----------------------------------------------------------------------------
 environment:
-  gravity_mps2: null                   # TODO(lead): standard value 9.80665 (ENU: acts along -z_w)
-  air_density_kgpm3: null              # TODO(lead): null/0.0 while aero drag is out of scope (A-05)
+  gravity_mps2: 9.80665                # [m/s^2] STANDARD VALUE - not a measurement and not
+                                       # fitted: g_n = 9.80665 m/s^2 is the conventional
+                                       # standard gravity (CGPM 1901 / ISO 80000-3).
+                                       # ENU convention: acts along -z_w (formula C-2)
+  air_density_kgpm3: 0.0               # [kg/m^3] 0.0 = DISABLED. v1 has no aerodynamics
+                                       # (A-05), so the dynamics never consume this key.
+                                       # The standard sea-level value 1.225 kg/m^3 is used
+                                       # ONLY as an order-of-magnitude cross-check in
+                                       # docs/reference/baseline_vehicle.md §2.4
   wind_velocity_world_mps:             # deterministic disturbance input, world ENU frame
-    x: null                            # TODO(lead): 0.0 for no wind
-    y: null                            # TODO(lead):
-    z: null                            # TODO(lead):
-  ground_effect_enabled: null          # TODO(lead): true | false
+    x: 0.0                             # DESIGN CHOICE: no wind (A-05 disturbance-free baseline)
+    y: 0.0
+    z: 0.0
+  ground_effect_enabled: false         # DESIGN CHOICE / A-05: ground effect out of scope in v1
 
 # -----------------------------------------------------------------------------
 # Sensor / state-estimation interface placeholders (Phase 5).
@@ -261,10 +328,14 @@ environment:
 # A-12). Results obtained under that assumption must be reported as such.
 # -----------------------------------------------------------------------------
 estimation:
-  imu_accel_noise_std_mps2: null       # TODO(lead): Phase 5
-  imu_gyro_noise_std_radps: null       # TODO(lead): Phase 5
-  imu_bias_random_walk: null           # TODO(lead): Phase 5
-  estimator: null                      # TODO(lead): e.g. "complementary" | "ekf" | "ideal"
+  imu_accel_noise_std_mps2: 0.0        # [m/s^2] DESIGN CHOICE: ideal measurement, A-12.
+  imu_gyro_noise_std_radps: 0.0        # [rad/s] same.
+  imu_bias_random_walk: 0.0            # DESIGN CHOICE: no bias drift.
+  estimator: "ideal"                   # DESIGN CHOICE: pass-through TRUE state (A-12).
+                                       # THE CONTROLLER THEREFORE SEES GROUND TRUTH.
+                                       # Every closed-loop result obtained with this
+                                       # baseline MUST be reported as ideal-state-feedback
+                                       # (docs/theory/assumption.md §5, reporting integrity)
 
 # -----------------------------------------------------------------------------
 # Control gains. Intentionally empty: gains are tuning results, not vehicle

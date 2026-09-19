@@ -91,7 +91,15 @@ markers = [
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-extend-exclude = ["results"]
+# `results` holds generated artifacts.
+# `docs/reference_projects` QUOTES third-party source (PX4 / Crazyflie /
+# gym-pybullet-drones) inside Markdown code fences. Ruff formats Python code blocks
+# embedded in Markdown, which rewrites those quotations into this project's style -
+# collapsing the deliberately row-per-motor mixing matrices onto one line and
+# stripping the alignment that mirrors upstream. The quotations must keep the
+# upstream layout to stay verifiable against the pinned commits, so this one
+# directory is excluded. All other documentation stays covered.
+extend-exclude = ["results", "docs/reference_projects"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RUF"]

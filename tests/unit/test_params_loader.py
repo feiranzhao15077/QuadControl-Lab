@@ -32,6 +32,7 @@ from core.params import (
     ParamMissingError,
     ParamProvenance,
     ParamRangeError,
+    ParamStatus,
     ParamUnconfirmedError,
     ParamValidationError,
     ParamValueError,
@@ -155,13 +156,28 @@ def test_loader__unknown_status_string__reports_value_error() -> None:
     assert ParamValueError in reason_types(excinfo.value)
 
 
-def test_load_params__real_repository_config__is_rejected() -> None:
-    # The repository file keeps every physical value null on purpose (N-1/D-027).
-    # Loading it MUST fail; this is the guard that prevents placeholder physics.
+def test_load_params__repository_baseline_config__loads_and_is_confirmed() -> None:
+    """The repository config is now a real, confirmed SIMULATION BASELINE.
+
+    PREMISE CHANGE (Phase 2.6, deliberate): until Phase 2.6 this test asserted the
+    opposite - that the repository config is REJECTED, because every physical value
+    was `null` (ruling N-1 / D-027 deferred them). Phase 2.6 populated the baseline
+    and set `meta.status: confirmed`, so the file is now loadable by design.
+
+    The `null`-is-a-hard-error guard itself is UNCHANGED and still covered by
+    `test_loader__null_required_field__reports_missing`,
+    `test_loader__absent_group__reports_missing` and
+    `test_loader__unconfirmed_status__reports_unconfirmed` (all in-memory). The
+    guard was not weakened - only its premise on this one file changed.
+    """
     assert REAL_QUAD_CONFIG.exists()
-    with pytest.raises(ParamValidationError) as excinfo:
-        load_params(REAL_QUAD_CONFIG)
-    assert ParamMissingError in reason_types(excinfo.value)
+    params = load_params(REAL_QUAD_CONFIG)
+    assert params.meta.status is ParamStatus.CONFIRMED
+    assert params.meta.schema_version == "2.2.0"
+    # Provenance must reflect the exact bytes on disk (contract C6).
+    expected = hashlib.sha256(REAL_QUAD_CONFIG.read_bytes()).hexdigest()
+    assert params.provenance.source_sha256 == expected
+    assert params.provenance.source_path == REAL_QUAD_CONFIG
 
 
 # ---------------------------------------------------------------------------
