@@ -28,7 +28,8 @@ consumer cannot mutate the mixer's report or another loop's command.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from enum import StrEnum
 from typing import TYPE_CHECKING
 
 import numpy as np
@@ -36,7 +37,16 @@ import numpy as np
 if TYPE_CHECKING:  # pragma: no cover - typing only, no runtime dependency
     from core.mixer import AllocationFailure, AllocationResult
 
-__all__ = ["AllocationFeedback", "AttitudeCommand", "AttitudeReference"]
+__all__ = [
+    "AllocationFeedback",
+    "AltitudeReference",
+    "AttitudeCommand",
+    "AttitudeReference",
+    "ControlSaturationFlag",
+    "OuterLoopCommand",
+    "OuterLoopStatus",
+    "PositionReference",
+]
 
 #: Number of body axes; every vector here is Body FLU ``[x, y, z]``.
 VECTOR_SIZE = 3
@@ -215,5 +225,195 @@ class AttitudeReference:
             if not np.all(np.isfinite(vector)):
                 raise ValueError(f"{name} contains a non-finite component")
             frozen = np.array(vector, dtype=float, copy=True)
+            frozen.setflags(write=False)
+            object.__setattr__(self, name, frozen)
+
+
+def _freeze_reference_vector(value: object, name: str) -> np.ndarray:
+    """Validate and freeze a finite ``(3,)`` World-frame vector (shared by P4-I-*)."""
+    array = np.asarray(value, dtype=float).reshape(-1)
+    if array.shape != (VECTOR_SIZE,):
+        raise ValueError(f"{name} must have shape ({VECTOR_SIZE},) in World ENU, got {array.shape}")
+    if not np.all(np.isfinite(array)):
+        raise ValueError(f"{name} contains a non-finite component")
+    frozen = np.array(array, dtype=float, copy=True)
+    frozen.setflags(write=False)
+    return frozen
+
+
+def _freeze_optional_reference_vector(value: object, name: str) -> np.ndarray | None:
+    """Freeze an optional vector; ``None`` stays ``None`` and means **explicit zero**."""
+    if value is None:
+        return None
+    return _freeze_reference_vector(value, name)
+
+
+@dataclass(frozen=True, slots=True)
+class PositionReference:
+    """What the position loop is asked to track (D-056 ``P4-I-1``).
+
+    ``(position_ref_world_m, yaw_ref_rad)`` **is** the ``[p_ref, psi_ref]`` form that
+    ``state_definition.md`` SD-1 records, which is why yaw sits here rather than inside
+    the position error: heading is an **independent degree of freedom**, not something
+    the horizontal channels can correct.
+
+    ``p_ref`` is required - a reference without a position is not a reference - while
+    the velocity and acceleration feeds are optional and, when absent, mean **explicit
+    zero**, never "reuse the previous value" (``P4-I-1.2``).
+    """
+
+    position_ref_world_m: np.ndarray
+    yaw_ref_rad: float
+    velocity_ref_world_mps: np.ndarray | None = None
+    acceleration_ref_world_mps2: np.ndarray | None = None
+
+    def __post_init__(self) -> None:
+        object.__setattr__(
+            self,
+            "position_ref_world_m",
+            _freeze_reference_vector(self.position_ref_world_m, "position_ref_world_m"),
+        )
+        object.__setattr__(
+            self,
+            "velocity_ref_world_mps",
+            _freeze_optional_reference_vector(
+                self.velocity_ref_world_mps, "velocity_ref_world_mps"
+            ),
+        )
+        object.__setattr__(
+            self,
+            "acceleration_ref_world_mps2",
+            _freeze_optional_reference_vector(
+                self.acceleration_ref_world_mps2, "acceleration_ref_world_mps2"
+            ),
+        )
+        yaw = float(self.yaw_ref_rad)
+        if not np.isfinite(yaw):
+            raise ValueError("yaw_ref_rad must be finite")
+        # Deliberately NO range bound: yaw is periodic, so +/-pi are equally valid and
+        # wrapping is the caller's business.
+        object.__setattr__(self, "yaw_ref_rad", yaw)
+
+
+@dataclass(frozen=True, slots=True)
+class AltitudeReference:
+    """What the altitude loop is asked to track (D-056 ``P4-I-2``).
+
+    ``yaw_ref_rad`` is **required** (Phase 4-3 ruling ``P4-2-O-8``): the outer loop must
+    return an :class:`OuterLoopCommand` carrying an :class:`AttitudeReference`, and that
+    quaternion needs a heading. Without it the only option would be assuming
+    ``psi_ref = 0``, silently pinning a reference degree of freedom.
+
+    Horizontal fields are deliberately **absent**. If this type carried them it would be
+    interchangeable with :class:`PositionReference` and ``AltitudeController`` would be
+    redundant; the value of keeping two types is that this one **cannot** express a
+    horizontal demand.
+    """
+
+    altitude_ref_m: float
+    yaw_ref_rad: float
+    climb_rate_ref_mps: float | None = None
+    acceleration_ref_mps2: float | None = None
+
+    def __post_init__(self) -> None:
+        for name in ("altitude_ref_m", "yaw_ref_rad"):
+            value = float(getattr(self, name))
+            if not np.isfinite(value):
+                raise ValueError(f"{name} must be finite")
+            object.__setattr__(self, name, value)
+        for name in ("climb_rate_ref_mps", "acceleration_ref_mps2"):
+            value = getattr(self, name)
+            if value is None:
+                continue
+            number = float(value)
+            if not np.isfinite(number):
+                raise ValueError(f"{name} must be finite")
+            object.__setattr__(self, name, number)
+
+
+class ControlSaturationFlag(StrEnum):
+    """What the **outer loop** limited or degraded on one cycle (D-060 §5.5).
+
+    Deliberately separate from ``AttitudeSaturationFlag`` / ``SaturationFlag``: those
+    report the inner loops. An outer-loop saturation and an allocation failure are two
+    independent events and a log must be able to tell them apart (``P4-T-3.4``).
+    """
+
+    #: ``a_max_up_mps2`` or ``ratio_max_down_altitude * g`` clipped the vertical command.
+    VERTICAL_ACCEL_LIMIT = "VERTICAL_ACCEL_LIMIT"
+    #: The tilt bound scaled the horizontal command (direction preserved).
+    HORIZONTAL_ACCEL_LIMIT = "HORIZONTAL_ACCEL_LIMIT"
+    #: ``max_thrust_N`` clipped the commanded thrust magnitude.
+    THRUST_LIMIT = "THRUST_LIMIT"
+    #: ``max_thrust_N`` is ``null``, so amplitude saturation is unavailable (CL-1).
+    THRUST_BOUND_UNCONFIGURED = "THRUST_BOUND_UNCONFIGURED"
+    #: ``F_z <= eps_F``: the thrust direction is undefined (``P4-ZT``).
+    THRUST_DIRECTION_DEGENERATE = "THRUST_DIRECTION_DEGENERATE"
+    #: The integral-state magnitude projection engaged (numerical guard, not anti-windup).
+    INTEGRAL_PROJECTED = "INTEGRAL_PROJECTED"
+    #: Conditional integration froze the vertical integral this cycle.
+    INTEGRAL_FROZEN_VERTICAL = "INTEGRAL_FROZEN_VERTICAL"
+    #: Conditional integration froze the horizontal integral this cycle.
+    INTEGRAL_FROZEN_HORIZONTAL = "INTEGRAL_FROZEN_HORIZONTAL"
+
+
+@dataclass(frozen=True, slots=True)
+class OuterLoopCommand:
+    """The outer loop's **only** output, as one atomic decision (D-056 ``P4-I-3``).
+
+    ``total_thrust_N`` and ``attitude_reference`` are delivered together because they
+    jointly form the commanded force vector ``F_w = T * R_wb(q_ref) * z_b``. Splitting
+    them would let a caller pair "last cycle's direction" with "this cycle's magnitude".
+
+    ``total_thrust_N`` is a **magnitude**, hence non-negative by construction, and acts
+    along ``+z_b`` - the same convention as ``core.mixer.Wrench``. It deliberately
+    carries no torque: torque belongs to the rate loop (D-041).
+    """
+
+    attitude_reference: AttitudeReference
+    total_thrust_N: float
+
+    def __post_init__(self) -> None:
+        thrust = float(self.total_thrust_N)
+        if not np.isfinite(thrust):
+            raise ValueError("total_thrust_N must be finite")
+        if thrust < 0.0:
+            # A negative value would mean a pulling actuator, which this platform does
+            # not have. Clipping it silently would hide a sign error, so it is refused
+            # (D-056 ``P4-F-2``).
+            raise ValueError(
+                f"total_thrust_N must be >= 0 (it is a force magnitude along +z_b), got {thrust!r}"
+            )
+        object.__setattr__(self, "total_thrust_N", thrust)
+
+
+@dataclass(frozen=True, slots=True)
+class OuterLoopStatus:
+    """Read-only snapshot of one outer-loop cycle (D-060 §5.5).
+
+    Exists so a log can distinguish the four failures that look similar on a plot:
+    vertical saturation, tilt saturation, thrust saturation, and the zero-thrust
+    degeneracy. ``saturated`` is the union view; the individual flags carry the reason.
+    """
+
+    step_count: int
+    acceleration_cmd_world_mps2: np.ndarray
+    required_force_world_N: np.ndarray
+    thrust_direction_world: np.ndarray
+    total_thrust_N: float
+    accumulation_gate_vertical: float
+    accumulation_gate_horizontal: float
+    integral_vertical: float
+    integral_horizontal: np.ndarray
+    saturated: tuple[ControlSaturationFlag, ...] = field(default_factory=tuple)
+
+    def __post_init__(self) -> None:
+        for name in (
+            "acceleration_cmd_world_mps2",
+            "required_force_world_N",
+            "thrust_direction_world",
+            "integral_horizontal",
+        ):
+            frozen = np.array(np.asarray(getattr(self, name), dtype=float), dtype=float, copy=True)
             frozen.setflags(write=False)
             object.__setattr__(self, name, frozen)
