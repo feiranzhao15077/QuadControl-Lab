@@ -119,8 +119,25 @@ _FROZEN_SATURATION_STRATEGY = "SA-3"
 _FROZEN_ALLOCATOR_OUTPUT = "n_omega_squared"
 
 #: V14 / SEP-1: physical groups that must never appear in the simulation file.
+#: The four ``control.*`` groups are included (Phase 3B-3a): control-design parameters
+#: are as much a property of this platform's configuration as mass or inertia, and
+#: putting a gain into ``simulation_params.yaml`` is exactly the SEP-1 violation that
+#: makes "the model changed" and "the tuning changed" indistinguishable.
 _PHYSICAL_GROUPS = frozenset(
-    {"body", "frame", "motor", "mixer", "environment", "estimation", "control"}
+    {
+        "body",
+        "frame",
+        "motor",
+        "mixer",
+        "environment",
+        "estimation",
+        "control",
+        "control.rate",
+        "control.attitude",
+        "control.altitude",
+        "control.position",
+        "control.limits",
+    }
 )
 #: V14 / SEP-1: numerical-method keys that must never appear in the physical file.
 _NUMERICAL_METHOD_KEYS = frozenset(

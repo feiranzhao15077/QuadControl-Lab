@@ -425,6 +425,10 @@ def step(f, state, dt, **kwargs) -> next_state
 | D-045 | **控制参数体系类型化（Phase 3B-3a 裁决 ①）**：`control` 组由 `Mapping[str, float] \| None` 改为**类型化数据类**——`RateControlParams`（14 键）/ `AttitudeControlParams`（5 键）/ `ControlLimits`（`max_thrust_N`），外加**显式空占位类** `AltitudeControlParams` / `PositionControlParams`（Phase 4 才有字段）。**不允许 `Any`**。两个前馈开关 `enable_rate_ff` / `enable_gyro_ff`（D-039）为**真 `bool`**：YAML 写 `0`/`1`/`"true"` 一律**拒绝**（`ParamValueError`），以保持"前馈关闭"与"增益为零"可区分。各组拥有**冻结键集**：未知键报 `ParamValueError`（不再作为"静默 no-op"加载）。**`control.rate` / `control.attitude` 变为必填**（V1：`null` 即硬错误），因为 Phase 3B-1/3B-2 设计已冻结；`altitude`/`position`/`limits.max_thrust_N` 仍可选（CL-1，Phase 4 才设计）。**V1 未被放宽**——只按"设计是否已冻结"重划必填范围。新增实现澄清 **CL-4**（`kp`/`ki` 为频率须严格为正；零增益静默关环 ⇒ 拒绝；`kd` 非负）与 **CL-5**（`max_tilt_rad ∈ (0, π/2]`、`max_yaw_rate_radps > 0` 等，用于捕捉单位错误） | FROZEN (Phase 3B-3a 审核完成) | 审核裁决；`core/params/schema.py`、`core/params/loader.py`、`docs/control/phase3b3a_decisions.md` P3B3A-1；细化 D-037 的组内类型，未改动分组形状 |
 | D-046 | **`max_tilt_rad` 迁入 `control.attitude`（Phase 3B-3a 裁决 ②；落地 D-043）**：`control.attitude` 现含 `max_tilt_rad`（rad，**自 `control.limits` 迁入**）与新增 `max_yaw_rate_radps`（rad/s，键名带单位后缀，遵守 `parameter_management.md` §4.1）；`control.limits` 仅保留 `max_thrust_N`（Phase 4 填值）。**`control.limits.max_tilt_rad` 被删除而非保留副本**：残留副本触发 `ParamConsistencyError` 并给出迁移指引——一个物理限幅只能有一个家（§6 禁双数据源）。派生量 `e_sin_max_xy = 2·sin(max_tilt_rad/2)`（AT-C4a）**不落盘**，由控制器在注入配置时换算 | FROZEN (Phase 3B-3a 审核完成) | 审核裁决；`tests/unit/test_control_params.py`（残留副本 / 未知键 / 派生量不落盘三类断言）、`phase3b3a_decisions.md` P3B3A-2 |
 | D-047 | **`quad_params.yaml` schema `2.2.0` → `2.3.0`（Phase 3B-3a 裁决 ③）**：本次改动含**删除键**（`control.limits.max_tilt_rad`）、**新增 19 个控制键**、**可选性收紧**（`rate`/`attitude` 变必填）、**类型化**（映射→数据类），四项均为**破坏性**变更 ⇒ 按 `parameter_management.md` §4.2/§8 **必须提升版本并新增 ADR**。选 `minor` 位（`2.3.0`）而非 `major`：顶层分组集合未变，与既有的 `2.1.0`（删键）/`2.2.0`（增键）先例同类。**`simulation_params.yaml` 零改动** ⇒ 按 N-6/D-026 **不 bump** `baseline_id`、不升其版本、且不得为其新增键（D-035）。**物理量一个数值都未改动**，故 `tests/physics/` 结论不受影响；但文件哈希变化，已同步 `docs/reference/baseline_vehicle.md` §4（并保留哈希历史）：`quad_params.yaml` → `c9ea75d6…64a2ccf` | FROZEN (Phase 3B-3a 审核完成) | 审核裁决；`phase3b3a_decisions.md` §4（含版本判定逐项核对与哈希历史）、`docs/reference/baseline_vehicle.md` §1.6/§2.6/§4 |
+| D-048 | **`max_yaw_rate_radps` 键名冻结（Phase 3B-3a 裁决 ④ / 关闭 P3B3A-O-1）**：键名确认为 **`control.attitude.max_yaw_rate_radps`**（**带单位后缀**）。理由：与平台既有的单位后缀纪律一致（`gravity_mps2`、`arm_length_m`、`omega_max_radps`、`command_upper_bound`…，`parameter_management.md` §4.1）。**禁止**改为无单位后缀形式：`max_yaw_rate`、`yaw_rate_limit` 等一律**不允许**。该键名同时受**冻结键集**保护（D-045）：`control.attitude` 的未知键会被装载器拒绝，因此无后缀写法会直接加载失败而非静默生效 | FROZEN (Phase 3B-3a 裁决同步) | 审核裁决；`configs/quad_params.yaml` `control.attitude`、`core/params/schema.py` `AttitudeControlParams`、`phase3b3a_decisions.md` P3B3A-1 |
+| D-049 | **`control.limits` 结构冻结（Phase 3B-3a 裁决 ⑤ / 关闭 P3B3A-O-3）**：`control` 分组最终结构为 **`attitude`**（`kp_att_roll` / `kp_att_pitch` / `kp_att_yaw` / `max_tilt_rad` / `max_yaw_rate_radps`）、**`rate`**（`kp_rate_{roll,pitch,yaw}` / `ki_rate_{roll,pitch,yaw}` / `kd_rate_{roll,pitch,yaw}` / `enable_rate_ff` / `enable_gyro_ff`）、**`limits`**（仅 `max_thrust_N`）。**归属判据**：`max_tilt_rad` 是**姿态约束**（由姿态环施加）⇒ 归 `control.attitude`；`max_thrust_N` 是**执行机构能力限制**（总推力通道 + 分配器可行域）⇒ 归 `control.limits`。**不得再次迁移**——两个键各有唯一归属，重复或再迁移属破坏性变更（须走 ADR）。`control.limits` 不再有其他键 | FROZEN (Phase 3B-3a 裁决同步) | 审核裁决；`configs/quad_params.yaml`、`tests/unit/test_control_params.py`（键集与残留副本断言）、`phase3b3a_decisions.md` P3B3A-2 |
+| D-050 | **控制增益性质分类冻结（Phase 3B-3a 裁决 ⑥）**：**全部**控制参数——`kp_att_*`、`kp_rate_*`、`ki_rate_*`、`kd_rate_*`、`max_tilt_rad`、`max_yaw_rate_radps`、`integral_limit_body_rad`、`u_max_body_radps2`——一律归类为 **`simulation baseline design choice`（CH）**。**不是 DV**（不是由物理参数推导）。**不是 ST**（不是标准常量）。**明确边界**：某个 CH 可以由**其他 CH**按文档化公式**算出**（例如 `ki_rate = kp_rate²/100`、`integral_limit = kp_rate/5`），但"由选择推出"仍是**选择**，不因此成为 DV——DV 在本项目的定义是"由**物理参数**推导"。**禁止**：编造论文来源、声称是真实飞控的最佳参数、声称是实测辨识结果。文档与配置必须同时带 **`simulation baseline`** 与 **`not physical identification`** 两个标注 | FROZEN (Phase 3B-3a 裁决同步) | 审核裁决；`configs/quad_params.yaml` 控制组表头、`docs/reference/baseline_vehicle.md` §1.6/§2.6、`phase3b3a_decisions.md` §5 |
+| D-051 | **级联比例：约束不变，baseline 内移（Phase 3B-3a 裁决 ⑦ / 关闭 P3B3A-O-5）**：**数学约束保持原样**——`kp_att_i ≤ kp_rate_i / 5`（AT-N7，逐轴）**不变**。**但 baseline 数值禁止贴边界**：原 `kp_att_i = kp_rate_i / 5 = 4.0` **作废**，改为 **`kp_att_i = 0.1 · kp_rate_i = 2.0`**（`kp_rate_i = 20.0`）。**理由**：① 保留级联稳定裕量（AT-N7 的边界值不留给"把速率环当一阶环节"这一近似任何余量）；② Phase 4 位置环需要姿态响应余量；③ 避免 baseline 贴理论边界。**性质声明**：这是 **baseline 参数选择**（仍属 CH，D-050），**不是新的数学约束**——约束的边界值仍是 `kp_rate/5`，只是 baseline 取在其内部（比值为 0.2）。**后果**：`ω_att = 2.0 rad/s`，AT-N6 给出 `ζ = ½√(kp_rate/kp_att) = ½√10 ≈ 1.58`（比原 4.0 对应的 1.118 更过阻尼、无超调），姿态环响应变慢、裕量增大 | FROZEN (Phase 3B-3a 裁决同步) | 审核裁决；`configs/quad_params.yaml` `control.attitude`、`tests/unit/test_control_params.py`（比值断言）、`docs/reference/baseline_vehicle.md` §2.6、`phase3b3a_decisions.md` P3B3A-4 |
 
 ---
 
@@ -529,7 +533,7 @@ Phase 3B-2（姿态环数学设计）的评审裁决见 **D-041…D-044**，完�
 
 ### 10.7 Phase 3B-3a 已裁决（本次同步）
 
-Phase 3B-3a（控制参数体系迁移与 `ParamLoader` 支持）的裁决见 **D-045…D-047**，完整文本与
+Phase 3B-3a（控制参数体系迁移与 `ParamLoader` 支持）的裁决见 **D-045…D-051**，完整文本与
 逐项版本判定见 [`docs/control/phase3b3a_decisions.md`](control/phase3b3a_decisions.md)。
 
 | 编号 | 事项 | 裁决 | 决策 |
@@ -537,13 +541,16 @@ Phase 3B-3a（控制参数体系迁移与 `ParamLoader` 支持）的裁决见 **
 | **P3B3A-1** | 控制参数的数据结构 | **类型化数据类**；bool 开关为真 `bool`；`rate`/`attitude` **必填**；冻结键集 + CL-4/CL-5 | D-045 |
 | **P3B3A-2** | 限幅落盘位置 | `max_tilt_rad` **迁入** `control.attitude`；残留副本被**拒绝** | D-046 |
 | **P3B3A-3** | `schema_version` | `2.2.0` → **`2.3.0`**（破坏性键变更） | D-047 |
-| **P3B3A-4** | 基准控制数值 | 允许填入（CH/DV 逐键标注，§2.6 可复算）；`kd_rate_*` 明确标注为**声明选择** | D-045 落地 |
+| **P3B3A-4** | 基准控制数值 | 允许填入（CH 逐键标注，§2.6 可复算）；`kd_rate_*` 明确标注为**声明选择** | D-045 落地 |
 | **P3B3A-5** | 本阶段边界 | **不实现控制器**；`controllers/**/*.py` 仍为 0；不改 `core/{state,dynamics,motor,mixer}` 与冻结公式 | — |
+| **P3B3A-O-1** | `max_yaw_rate_radps` 键名 | ✅ **已裁决（D-048）**：带单位后缀；禁止 `max_yaw_rate` / `yaw_rate_limit` | D-048 |
+| **P3B3A-O-3** | `control.limits` 最终结构 | ✅ **已裁决（D-049）**：仅 `max_thrust_N`；`max_tilt_rad` 归 `control.attitude`；**不得再迁移** | D-049 |
+| **P3B3A-O-2** | 基准控制数值的性质分类 | ✅ **已裁决（D-050）**：全部为 **CH**（simulation baseline design choice），**不是 DV / ST** | D-050 |
+| **P3B3A-O-5** | `kp_att = kp_rate/5` 取等号 | ✅ **已裁决（D-051）**：**约束不变**，baseline **内移**到 `0.1·kp_rate`（`kp_att = 2.0`） | D-051 |
 
-**仍在跟踪的 Phase 3B-3a 开放项**（见 `phase3b3a_decisions.md` §7）：
-`P3B3A-O-1`（`max_yaw_rate_radps` 键名确认）· `P3B3A-O-2`（基准增益数值接受性）·
-`P3B3A-O-3`（`control.limits` 的最终形态）· `P3B3A-O-4`（Phase 4 空占位类替换）·
-`P3B3A-O-5`（`kp_att = kp_rate/5` 取等号）。
+**仍在跟踪的 Phase 3B-3a 开放项**：
+`P3B3A-O-4`（Phase 4 用真实字段替换 `AltitudeControlParams` / `PositionControlParams` 空占位类——
+属破坏性 schema 变更，须再走 ADR）。**`P3B3A-O-1 / O-2 / O-3 / O-5` 已全部关闭。**
 
 ---
 

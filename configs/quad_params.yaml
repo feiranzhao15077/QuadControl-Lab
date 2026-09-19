@@ -391,16 +391,23 @@ control:
   # INDEPENDENTLY (D-040). Roll and pitch share a value because the X frame is
   # symmetric (CF-1/CF-13) - that is a property of the numbers, asserted by test
   # R1-V-04, not something the schema forces.
+  #
+  # CLASSIFICATION (D-050): every control value below is a
+  # `simulation baseline design choice` (CH). Some of them are COMPUTED from other
+  # choices by a documented formula (e.g. ki_rate = kp_rate^2/100), but a value
+  # computed from a choice is still a choice - it is NOT a DV (derived from physical
+  # parameters) and NOT an ST (standard constant). Nothing here is measured, and
+  # nothing here is a "best" value from any real flight controller.
   rate:
     kp_rate_roll: 20.0                 # CH-1  [1/s] loop bandwidth target w_rate ~ 20 rad/s
     kp_rate_pitch: 20.0                # CH-1  [1/s] equal to roll by X-frame symmetry
     kp_rate_yaw: 20.0                  # CH-1  [1/s] same target; the larger yaw inertia
                                        #              (Izz ~ 2 Ixx) is cancelled exactly by
                                        #              the I-multiplication in RC-U7
-    ki_rate_roll: 4.0                  # CH-2  [1/s^2] = kp_rate^2/100 (integral pole a
-    ki_rate_pitch: 4.0                 #              decade below the bandwidth, so the
-    ki_rate_yaw: 4.0                   #              integral removes offset without
-                                       #              shaping the bandwidth)
+    ki_rate_roll: 4.0                  # CH-2  [1/s^2] = kp_rate^2/100 (choice-derived:
+    ki_rate_pitch: 4.0                 #              the integral pole sits a decade below
+    ki_rate_yaw: 4.0                   #              the bandwidth, so it removes offset
+                                       #              without shaping the bandwidth)
     kd_rate_roll: 0.05                 # CH-3  dimensionless DECLARED damping choice.
     kd_rate_pitch: 0.05                #  No frozen document gives a closed-form zeta(Kd)
     kd_rate_yaw: 0.05                  #  for the rate loop (Phase 3B-1 froze the ATTITUDE
@@ -425,23 +432,39 @@ control:
     enable_gyro_ff: true               # CH-8  gyroscopic feedforward w x (I w) switch (D-039).
                                        #  Compensates the known D-12 term in the controller
   # ---------------- attitude loop (outer, Phase 3B-2) ----------------
-  # Proportional + feedforward ONLY: no integral (D-036) and no derivative term
+  # Proportional + feedforward: no integral (D-036) and no derivative term
   # (damping is produced by the rate loop, AT-21). w_ref = Kp_att*e_att + w_ref_ff.
+  #
+  # CASCADE RATIO (D-051): the frozen constraint AT-N7 is kp_att_i <= kp_rate_i / 5.
+  # The baseline deliberately sits INSIDE that boundary at 0.1*kp_rate_i (= 2.0),
+  # NOT on it: the boundary value leaves no margin for the cascade approximation the
+  # stability argument rests on, and Phase 4's position loop needs attitude response
+  # headroom. This is a BASELINE CHOICE, not a new mathematical constraint - the
+  # constraint itself is unchanged.
   attitude:
-    kp_att_roll: 4.0                   # CH-9  [1/s] = w_att target 4 rad/s
-    kp_att_pitch: 4.0                  # CH-9  [1/s] equal to roll by symmetry
-    kp_att_yaw: 4.0                    # CH-9  [1/s]
+    kp_att_roll: 2.0                   # CH-9  [1/s] = 0.1 * kp_rate_roll (D-051)
+    kp_att_pitch: 2.0                  # CH-9  [1/s] = 0.1 * kp_rate_pitch
+    kp_att_yaw: 2.0                    # CH-9  [1/s] = 0.1 * kp_rate_yaw
     max_tilt_rad: 0.5235987755982988   # CH-10 [rad] = 30 deg. MOVED here from
-                                       #  control.limits (D-043). The controller converts
-                                       #  it to 2*sin(theta/2) at injection time; the
-                                       #  converted value is derived and NOT stored (AT-C4a)
+                                       #  control.limits (D-043 / D-049). The controller
+                                       #  converts it to 2*sin(theta/2) at injection time;
+                                       #  the converted value is derived and NOT stored
+                                       #  (AT-C4a)
     max_yaw_rate_radps: 2.0            # CH-11 [rad/s] yaw-rate command bound, shaped
                                        #  separately from tilt because a yaw error does not
-                                       #  change the thrust-vector direction (AT-C4b)
+                                       #  change the thrust-vector direction (AT-C4b).
+                                       #  Key name frozen by D-048: the unit suffix follows
+                                       #  the platform discipline (gravity_mps2,
+                                       #  arm_length_m, omega_max_radps) - no bare
+                                       #  `max_yaw_rate` / `yaw_rate_limit` form is allowed
   # ---------------- not designed yet (Phase 4) ----------------
   altitude: null                       # Phase 4 (owned by controllers/position, CF-7)
   position: null                       # Phase 4
+  # FINAL `limits` SHAPE (D-049): only the actuator-capability bound lives here.
+  # `max_tilt_rad` is an ATTITUDE constraint and belongs to `control.attitude`
+  # (D-043/D-049); `max_thrust_N` is an ACTUATOR-capability limit and stays here.
+  # Neither may be migrated again.
   limits:
-    max_thrust_N: null                 # Phase 4: collective-thrust bound (outer loop).
-                                       #  max_tilt_rad has MOVED to control.attitude (D-043);
-                                       #  a copy here is rejected by the loader
+    max_thrust_N: null                 # Phase 4: collective-thrust bound. max_tilt_rad
+                                       #  lives in control.attitude; a copy here is
+                                       #  rejected by the loader

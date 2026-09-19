@@ -464,14 +464,39 @@ def test_units__control_authority__is_consistent_with_the_actuator_limits(baseli
 
 
 def test_units__cascade_separation_condition__holds_in_the_baseline(baseline) -> None:
-    """AT-N7: `kp_att <= kp_rate / 5` per axis - the cross-loop stability condition."""
+    """AT-N7 / AT-N7b / D-051: `kp_att <= kp_rate / 5` per axis, with margin.
+
+    The FROZEN constraint is `<= kp_rate/5` (boundary ratio 0.2). D-051 additionally
+    requires the baseline to sit **strictly inside** it at `0.1 * kp_rate`, because a
+    baseline pinned to the boundary leaves the cascade approximation no margin. The
+    test asserts BOTH: the constraint, and the stricter baseline placement.
+    """
     rate = baseline.control.rate
     attitude = baseline.control.attitude
     assert rate is not None and attitude is not None
     for axis in ("roll", "pitch", "yaw"):
         kp_rate = getattr(rate, f"kp_rate_{axis}")
         kp_att = getattr(attitude, f"kp_att_{axis}")
+        # the frozen mathematical constraint
         assert kp_att <= kp_rate / 5.0, f"cascade separation violated on {axis}"
+        # D-051: the baseline must NOT sit on the boundary
+        assert kp_att < kp_rate / 5.0, f"baseline is pinned to the AT-N7 boundary on {axis}"
+        assert kp_att == pytest.approx(0.1 * kp_rate), f"{axis} is not at the 0.1 ratio"
+
+
+def test_units__baseline_cascade_ratio__is_the_documented_0_1(baseline) -> None:
+    """D-051 pins the baseline ratio at 0.1, and the AT-N6 damping that follows."""
+    rate = baseline.control.rate
+    attitude = baseline.control.attitude
+    assert rate is not None and attitude is not None
+    ratio = attitude.kp_att_roll / rate.kp_rate_roll
+    assert ratio == pytest.approx(0.1, rel=1e-12)
+    # AT-N5/N6 with kp_rate = 20, kp_att = 2
+    omega_n = math.sqrt(rate.kp_rate_roll * attitude.kp_att_roll)
+    zeta = 0.5 * math.sqrt(rate.kp_rate_roll / attitude.kp_att_roll)
+    assert omega_n == pytest.approx(math.sqrt(40.0), rel=1e-12)
+    assert zeta == pytest.approx(math.sqrt(10.0) / 2.0, rel=1e-12)
+    assert zeta > 1.0  # overdamped: no overshoot
 
 
 def test_units__x_frame_symmetry__is_a_property_of_the_numbers(baseline) -> None:
@@ -492,8 +517,8 @@ def test_units__documented_bandwidths__appear_in_the_configuration(baseline) -> 
     assert rate is not None and attitude is not None
     assert rate.kp_rate_roll == pytest.approx(20.0)  # CH-1
     assert rate.ki_rate_roll == pytest.approx(rate.kp_rate_roll**2 / 100.0, rel=1e-12)  # CH-2
-    assert attitude.kp_att_roll == pytest.approx(4.0)  # CH-9
-    assert attitude.kp_att_roll == pytest.approx(rate.kp_rate_roll / 5.0, rel=1e-12)
+    assert attitude.kp_att_roll == pytest.approx(2.0)  # CH-9 / D-051
+    assert attitude.kp_att_roll == pytest.approx(0.1 * rate.kp_rate_roll, rel=1e-12)  # D-051
 
 
 # ===========================================================================
@@ -539,7 +564,7 @@ def test_schema_version__provenance_carries_it(baseline) -> None:
 #: agreement tests and the value assertions in sections 6 and 9.
 _FORBIDDEN_CONTROL_LITERALS = (
     20.0,  # CH-1  kp_rate_*
-    4.0,  # CH-2  ki_rate_* (also CH-9 kp_att_*)
+    4.0,  # CH-2  ki_rate_* (also the old CH-9 kp_att_* value, retired by D-051)
     0.05,  # CH-3  kd_rate_*
     60.0,  # CH-5  u_max_body_radps2
     5.0,  # CH-6  torque_limit_body_Nm
@@ -683,3 +708,125 @@ def test_interface__copying_the_mapping_does_not_alias_the_result(params) -> Non
     before = control.rate.kp_rate_roll
     mapping["control"]["rate"]["kp_rate_roll"] = 999.0
     assert control.rate.kp_rate_roll == before
+
+
+# ===========================================================================
+# 10. The Phase 3B-3a rulings D-048..D-051, made executable
+# ===========================================================================
+#: The final `control` structure frozen by D-049. Duplicated here on purpose: an
+#: accidental key addition or re-migration must fail this test rather than pass review.
+FROZEN_LIMITS_KEYS = ("max_thrust_N",)
+
+
+def test_ruling_d048__yaw_rate_key_keeps_its_unit_suffix(baseline) -> None:
+    """D-048: `max_yaw_rate_radps`, matching gravity_mps2 / omega_max_radps discipline."""
+    attitude = baseline.control.attitude
+    assert attitude is not None
+    assert hasattr(attitude, "max_yaw_rate_radps")
+    document = _yaml_document()["control"]["attitude"]
+    assert "max_yaw_rate_radps" in document
+    # the bare forms the ruling forbids
+    for forbidden in ("max_yaw_rate", "yaw_rate_limit", "max_yaw_rate_rad"):
+        assert forbidden not in document, f"non-conforming yaw-rate key {forbidden!r} present"
+    # and the rejected spellings must not be silently accepted either
+    mapping = synthetic_param_mapping()
+    mapping["control"]["attitude"]["max_yaw_rate"] = 2.0
+    with pytest.raises(ParamValidationError) as excinfo:
+        ParamLoader().from_mapping(mapping)
+    assert "control.attitude.max_yaw_rate" in excinfo.value.key_paths()
+
+
+def test_ruling_d048__unit_suffix_discipline_is_uniform_in_the_config() -> None:
+    """The platform rule D-048 invokes: physical keys carry their unit suffix."""
+    document = _yaml_document()
+    assert "gravity_mps2" in document["environment"]
+    assert "arm_length_m" in document["frame"]
+    assert "omega_max_radps" in document["motor"]
+    assert "max_yaw_rate_radps" in document["control"]["attitude"]
+
+
+def test_ruling_d049__final_control_structure__is_exactly_the_frozen_one() -> None:
+    """D-049: three groups, this key set, nothing else; no key may migrate again."""
+    control = _yaml_document()["control"]
+    assert tuple(control) == ("rate", "attitude", "altitude", "position", "limits")
+    assert tuple(control["rate"]) == RATE_KEYS
+    assert tuple(control["attitude"]) == ATTITUDE_KEYS
+    assert tuple(control["limits"]) == FROZEN_LIMITS_KEYS
+    # the two ownership rules stated by D-049
+    assert control["attitude"]["max_tilt_rad"] == pytest.approx(0.5235987755982988)
+    assert "max_tilt_rad" not in control["limits"]
+
+
+def test_ruling_d049__limits_holds_only_the_actuator_bound(baseline) -> None:
+    limits = baseline.control.limits
+    assert type(limits) is ControlLimits
+    assert hasattr(limits, "max_thrust_N")
+    for migrated_away in ("max_tilt_rad", "max_yaw_rate_radps"):
+        assert not hasattr(limits, migrated_away), f"{migrated_away} must not live in limits"
+
+
+def test_ruling_d049__re_migration_is_rejected(tmp_path: Path) -> None:
+    """Moving a key back must fail, not silently take effect."""
+    document = _yaml_document()
+    document["control"]["limits"]["max_tilt_rad"] = 0.5
+    path = tmp_path / "quad_params.yaml"
+    path.write_text(yaml.safe_dump(document), encoding="utf-8")
+    with pytest.raises(ParamValidationError):
+        load_params(path)
+
+
+def test_ruling_d050__control_values_are_labelled_as_design_choices() -> None:
+    """D-050: every control value is CH (simulation baseline design choice).
+
+    The source-category column in ``baseline_vehicle.md`` §1.6 must not claim DV (derived
+    from physical parameters) or ST (standard constant) for anything in the control block,
+    and the two mandatory labels must be present.
+    """
+    text = BASELINE_DOC.read_text(encoding="utf-8")
+    control_section = text.split("### 1.6")[1].split("### 1.7")[0]
+    assert "CH-1" in control_section and "CH-11" in control_section
+    for forbidden in ("**DV**", "**ST**"):
+        assert forbidden not in control_section, (
+            f"{forbidden} label found in the control parameter table: control values are CH "
+            f"(D-050), never derived-from-physics (DV) or standard (ST)"
+        )
+    lowered = text.lower()
+    assert "simulation baseline" in lowered
+    assert "not physical identification" in lowered
+
+
+def test_ruling_d050__no_control_value_claims_a_source() -> None:
+    """No fabricated provenance: no paper, no datasheet, no measurement claim."""
+    document = _yaml_document()
+    control_text = yaml.safe_dump(document["control"])
+    # The values themselves are numbers/bools; nothing carries a source string.
+    assert "doi" not in control_text.lower()
+    assert "datasheet" not in control_text.lower()
+    config_text = QUAD_CONFIG.read_text(encoding="utf-8")
+    control_block = config_text.split("# Control-design parameters")[1]
+    for forbidden in ("论文", "文献", "实测", "辨识", "datasheet", "best practice"):
+        assert forbidden not in control_block, (
+            f"forbidden provenance claim {forbidden!r} in the control block"
+        )
+
+
+def test_ruling_d051__baseline_is_inside_the_cascade_boundary(baseline) -> None:
+    """D-051: the mathematical constraint is unchanged; only the baseline moved inward."""
+    rate = baseline.control.rate
+    attitude = baseline.control.attitude
+    assert rate is not None and attitude is not None
+    boundary = rate.kp_rate_roll / 5.0
+    assert attitude.kp_att_roll == pytest.approx(2.0)
+    assert attitude.kp_att_roll == pytest.approx(0.1 * rate.kp_rate_roll, rel=1e-12)
+    assert attitude.kp_att_roll < boundary
+    # the retired boundary value must not reappear
+    assert attitude.kp_att_roll != pytest.approx(boundary)
+
+
+def test_ruling_d051__the_old_boundary_value_is_not_in_the_documentation() -> None:
+    """The retired `kp_att = 4.0` must not survive as a live baseline claim."""
+    text = BASELINE_DOC.read_text(encoding="utf-8")
+    section = text.split("(7) 姿态环带宽")[1].split("(8) 倾角上限")[0]
+    assert "0.1 · kp_rate_i" in section or "0.1·kp_rate_i" in section
+    # the boundary value is mentioned only as the retired/compared case
+    assert "作废" in section or "对比" in section or "D-051" in section

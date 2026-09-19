@@ -91,22 +91,32 @@ Phase 3B-3a — Control Parameter System（§2.6 控制增益）
 控制增益**不是飞行器属性**，但同样必须可复算、可质疑，因此进入本表（`parameter_management.md` §2 / §6：
 它们属于 `control` 分组，不属于 `simulation_params.yaml`——判据见 §2.6）。
 
+**性质分类（裁决 D-050）**：下表的控制参数**全部**标注为 **CH**——
+**`simulation baseline design choice`**。它们**不是 DV**（不是由物理参数推导），
+**也不是 ST**（不是标准常量）。其中若干值由**其他 CH** 按文档化公式算出
+（如 `ki_rate = kp_rate²/100`），但"由选择推出"仍是**选择**：DV 在本文件的定义是
+"由**物理参数**推导"（§2 开头）。**没有任何控制数值经过测量**，
+也**不是**任何真实飞控的最佳参数。
+
 单位约定：`kp_*` → **1/s**，`ki_*` → **1/s²**，`kd_*` → **无量纲**（推导见 §2.6）。
 轴序冻结为 `x`→roll、`y`→pitch、`z`→yaw；**三轴独立配置**（D-040）。
 
 | 键 | 值 | 单位 | 物理意义 | 来源类别 | 依据 |
 |---|---|---|---|---|---|
 | `rate.kp_rate_roll/pitch/yaw` | `20.0` | 1/s | 速率环带宽目标 `ω_rate` | **CH-1** | §2.6；与 `control_rate_hz = 100 Hz` 相距 5× |
-| `rate.ki_rate_roll/pitch/yaw` | `4.0` | 1/s² | 速率积分的速度（静差消除） | **DV** | §2.6：`ω_rate²/100` |
-| `rate.kd_rate_roll/pitch/yaw` | `0.05` | — | 速率阻尼 | **CH-3** | §2.6：给出 `ζ = 0.5`；取 0.1 可近临界阻尼，但会放大差分噪声 |
-| `rate.integral_limit_body_rad` | `4.0` | rad | 积分状态上限（**数值保护**，非 anti-windup） | **DV** | §2.6：`ω_rate/5`；anti-windup 是 `AllocationFeedback` 门控（D-034） |
+| `rate.ki_rate_roll/pitch/yaw` | `4.0` | 1/s² | 速率积分的速度（静差消除） | **CH-2** | §2.6：`kp_rate²/100`（由 CH-1 算出的 CH） |
+| `rate.kd_rate_roll/pitch/yaw` | `0.05` | — | 速率阻尼 | **CH-3** | §2.6：**声明选择**——无冻结文档给出速率环 `ζ(Kd)` 闭式 |
+| `rate.integral_limit_body_rad` | `4.0` | rad | 积分状态上限（**数值保护**，非 anti-windup） | **CH-4** | §2.6：`kp_rate/5`；anti-windup 是 `AllocationFeedback` 门控（D-034） |
 | `rate.u_max_body_radps2` | `60.0` | rad/s² | 命令角加速度限幅 | **CH-5** | §2.6：`3·ω_rate`，刻意远低于执行机构能力 |
-| `rate.torque_limit_body_Nm` | `5.0` | N·m | 逐轴力矩限幅（控制器侧，**非** mixer clip） | **CH-6** | §2.6：悬停力矩权限约 `9.81 N·m`，取一半留裕度 |
+| `rate.torque_limit_body_Nm` | `5.0` | N·m | 逐轴力矩限幅（控制器侧，**非** mixer clip） | **CH-6** | §2.6：高于可达滚转力矩 `3.467 N·m`，仅极端指令下生效 |
 | `rate.enable_rate_ff` | `true` | — | 速率前馈开关（FF-1） | **CH-7** | 裁决 D-039；开关的是**速率**前馈，不是角加速度前馈 |
 | `rate.enable_gyro_ff` | `true` | — | 陀螺前馈 `ω×(Iω)` 开关（FF-3） | **CH-8** | 裁决 D-039；补偿 D-12 的已知模型项 |
-| `attitude.kp_att_roll/pitch/yaw` | `4.0` | 1/s | 姿态环带宽目标 `ω_att` | **CH-9** | §2.6：`ω_rate/5`，即级联分离条件 AT-N7 |
-| `attitude.max_tilt_rad` | `0.5235987755982988` | rad | 倾角误差上限（= 30°） | **CH-10** | 裁决 D-043（**自 `control.limits` 迁入**）；控制器在注入时换算为 `2·sin(θ/2)` |
-| `attitude.max_yaw_rate_radps` | `2.0` | rad/s | 偏航角速度命令上限 | **CH-11** | 裁决 D-043；偏航与倾角**分开限幅**（偏航误差不改变推力方向） |
+| `attitude.kp_att_roll/pitch/yaw` | `2.0` | 1/s | 姿态环带宽目标 `ω_att` | **CH-9** | §2.6：**`0.1·kp_rate`**（裁决 **D-051**：约束为 `≤ kp_rate/5`，baseline **不贴边界**） |
+| `attitude.max_tilt_rad` | `0.5235987755982988` | rad | 倾角误差上限（= 30°） | **CH-10** | 裁决 D-043/D-049（**归 `control.attitude`**）；控制器在注入时换算为 `2·sin(θ/2)` |
+| `attitude.max_yaw_rate_radps` | `2.0` | rad/s | 偏航角速度命令上限 | **CH-11** | 裁决 D-043/**D-048**（键名带单位后缀，禁止无后缀形式）；偏航与倾角**分开限幅** |
+
+**分组归属（裁决 D-049，不得再迁移）**：`max_tilt_rad` 是**姿态约束** ⇒ `control.attitude`；
+`max_thrust_N` 是**执行机构能力限制** ⇒ `control.limits`。
 
 **未包含（`null`）**：`control.altitude` / `control.position`（Phase 4 才设计）、
 `control.limits.max_thrust_N`（属外环/分配器可行域）。装载器对这三处**容忍 `null`**（CL-1），
@@ -205,7 +215,6 @@ k_T = m·g / (N · ω_hover²)
 与"1 kg 级四旋翼"相符。**`C_T ≈ 0.1` 只是量级参考，未被用作 `kT` 的输入。**
 
 ### 2.5 `kQ` 推导（由设计扭矩-推力比推出）
-
 公式 **M-7**：`ρ_TQ = k_Q / k_T`，其量纲为**长度**（≈ 桨半径 × `C_Q/C_T`）。
 
 ```
@@ -227,7 +236,7 @@ k_T = m·g / (N · ω_hover²)
 | 符号 | 值 | 含义 |
 |---|---|---|
 | `ω_rate` | `20.0 rad/s` | 速率环带宽目标（CH-1） |
-| `ω_att` | `4.0 rad/s` | 姿态环带宽目标（CH-9） |
+| `ω_att` | `2.0 rad/s` | 姿态环带宽目标（CH-9，= `0.1·ω_rate`，D-051） |
 | `dt_control_s` | `0.01 s` | 控制周期，由 `simulation_params.yaml` 的 `control_rate_hz = 100 Hz` **派生**（D-035，不存储） |
 
 **为什么它们放在 `quad_params.yaml`（判据）**
@@ -239,6 +248,10 @@ k_T = m·g / (N · ω_hover²)
 
 **推导**
 
+> **分类提醒（D-050）**：下面每一项都**仍是 CH**。当标注写"由 CH-1 算出"时，
+> 指的是"由**另一个设计选择**按文档化公式算出"——它**不**因此变成 DV。
+> DV 在本文件的定义是"由**物理参数**推导"（§2 开头），而控制链路里没有物理参数参与这些取值。
+
 ```
 (1) 速率环带宽 → 比例增益（RC-U4' 的参考角加速度形式）
     u = Kp·e_ω + Ki·ξ − Kd·ω̇        [rad/s²]
@@ -248,10 +261,11 @@ k_T = m·g / (N · ω_hover²)
     合理性：控制周期 dt_control_s = 0.01 s ⇒ 每控制步 0.2 rad 的相位推进；
     带宽距采样率 5×（20 vs 100 Hz 的角频率 628 rad/s），离散化可忽略。
 
-(2) 积分增益（CH-2 / DV）
+(2) 积分增益（CH-2，由 CH-1 算出）
     ki_rate_* = ω_rate² / 100 = 400/100 = 4.0  [1/s²]
     理由：积分零点位于带宽的 1/10 处，只负责消除静差而不参与带宽塑形。
-    说明：`ω_rate²/100` 是**声明选择**（CH-2）给出的**推导式**，其中 100 是无量纲设计因子。
+    说明：`ω_rate²/100` 是**声明选择**（CH-2）给出的**推导式**，其中 100 是无量纲设计因子；
+    `ω_rate` 本身是 CH-1，所以结果仍是一个**选择**（不是由物理参数推导的 DV）。
 
 (3) 阻尼（CH-3 声明选择，非推导）
     kd_rate_* = 0.05   [无量纲]
@@ -263,7 +277,7 @@ k_T = m·g / (N · ω_hover²)
     同时不过分放大 §4.4（RC-U9）中由相邻步差分的 `ω̇^(meas)` 噪声。
     参考量级：`ω_rate·Kd = 1.0` 已在差分噪声上放大 20 倍，故取更保守的 0.05。
 
-(4) 积分状态上限（DV）
+(4) 积分状态上限（CH-4，由 CH-1 算出）
     integral_limit_body_rad = ω_rate / 5 = 20/5 = 4.0  [rad]
     物理读法：允许积分项累计到"持续 0.2 s 的 20 rad/s 误差"的等效量
     （ξ 的量纲是 rad，因为积分的是 rad/s 的误差）。
@@ -293,15 +307,29 @@ k_T = m·g / (N · ω_hover²)
 (7) 姿态环带宽 → 比例增益（CH-9）
     ω_ref = Kp_att·e_att + ω_ref_ff        [rad/s]      （AT-C1）
     Kp_att 的量纲 = [rad/s] / [rad] = 1/s
-    级联分离条件（AT-N7）：  kp_att ≤ kp_rate / 5
-    取等号（最激进的合法选择）： kp_att_* = 20/5 = 4.0  [1/s]
+    级联分离**约束**（AT-N7，**不变**）：  kp_att_i ≤ kp_rate_i / 5   （即比值上限 0.2）
+
+    baseline 选择（裁决 **D-051**）：**不取边界**，内移到
+        kp_att_i = 0.1 · kp_rate_i = 0.1 · 20.0 = 2.0  [1/s]
+
+    为什么不贴边界（D-051 的三条理由）：
+      ① 保留级联稳定裕量 —— AT-N7 的边界值不给"把速率环当一阶环节"这一近似留余量；
+      ② Phase 4 的位置环需要姿态响应余量（姿态环太慢会限制位置环带宽）；
+      ③ baseline 不应贴任何理论边界，否则一次微调就可能越界而无人察觉。
+    **性质声明**：这是 **baseline 参数选择**（仍属 CH，D-050），
+    **不是**新的数学约束——约束边界仍是 `kp_rate/5`。
 
     检查 ζ（AT-N6，姿态环二阶解析式，已冻结）：
-      ζ = ½·√(ω_rate/ω_att) = ½·√5 = 1.118  ⇒ 过阻尼、无超调 ✔
+      ω_n = √(ω_rate·ω_att) = √(20·2) = 6.325 rad/s
+      ζ   = ½·√(ω_rate/ω_att) = ½·√10 = 1.581  ⇒ 过阻尼、无超调 ✔
+      （对比原边界取值 kp_att = 4.0：ζ = 1.118，更接近临界阻尼但裕量更小）
     检查 AT-C4 的倾角限幅不预先介入：
       饱和姿态误差 = 2·sin(θ_max/2) = 2·sin(15°) = 0.5176
-      线性输出的限值     = kp_att·2·sin(θ_max/2) = 4.0·0.5176 = 2.07 rad/s
-      而偏航上限为 2.0 rad/s ⇒ 两者同量级，倾角限幅只在接近 30° 时生效 ✔
+      线性输出的限值 = kp_att·2·sin(θ_max/2) = 2.0·0.5176 = 1.035 rad/s
+      偏航上限为 2.0 rad/s —— 偏航通道上限高于倾角通道的线性输出，
+      即两个通道的权限**不再等量级**：倾角受限先于偏航受限生效。
+      这是 D-051 的**有意后果**（姿态环更保守），不是缺陷；
+      Phase 4 若需要更大的姿态权限，提高 kp_att（仍须 ≤ kp_rate/5）。
 
 (8) 倾角上限（CH-10）
     max_tilt_rad = π/6 = 0.5235987755982988  [rad]  （= 30°）
@@ -309,23 +337,28 @@ k_T = m·g / (N · ω_hover²)
     θ = 30° ⇒ a_h ≈ 5.66 m/s²，足以覆盖悬停保持与低速机动；
     同时远离 90° 的推力方向奇异。控制器在**注入时**换算
     e_sin_max = 2·sin(θ/2) = 0.5176380902050415 —— 派生量，**不落盘**（AT-C4a）。
+    归属：**姿态约束** ⇒ `control.attitude`（D-043 / **D-049**，不得再迁移）。
 
 (9) 偏航速率上限（CH-11）
     max_yaw_rate_radps = 2.0  [rad/s]
-    等于姿态环在倾角上限处的线性输出量级（见 (7)），使两个通道的权限相当；
-    小于 kp_rate_yaw = 20，保证该上限而非速率环的 P 项成为限制环节（AT-C4b）。
+    小于 kp_rate_yaw = 20，保证该上限而非速率环的 P 项成为限制环节（AT-C4b）；
+    它同时是**偏航通道**的权限声明（见 (7)：倾角通道更保守）。
+    键名由 **D-048** 冻结为带单位后缀的 `max_yaw_rate_radps`
+    （与 `gravity_mps2`、`arm_length_m`、`omega_max_radps` 同一纪律）；
+    `max_yaw_rate` / `yaw_rate_limit` 等无后缀形式**禁止**。
 ```
 
 **一致性自检（可执行，见 `tests/unit/test_control_params.py`）**
 
 | 检查 | 关系 |
 |---|---|
-| 级联分离 | `kp_att_* ≤ kp_rate_*/5`（逐轴，AT-N7） |
-| 只取等号 | `kp_att_* = ω_rate/5 = 4.0` |
+| 级联分离约束 | `kp_att_* ≤ kp_rate_*/5`（逐轴，AT-N7，**不变**） |
+| **baseline 不贴边界** | `kp_att_* = 0.1·kp_rate_* = 2.0`，且 `2.0 < 20/5`（**严格**小于，D-051） |
 | 积分上限 | `integral_limit = kp_rate/5` |
 | 角度单位 | `max_tilt_rad = radians(30°)`，且 ∈ (0, π/2]（CL-5） |
-| 权限自洽 | `u_max < torque_limit/Ixx` 与 `max_yaw_rate < kp_rate_yaw` |
+| 权限自洽 | `u_max·Ixx ≤ torque_limit` 与 `max_yaw_rate < kp_rate_yaw` |
 | 对称性 | roll 与 pitch 数值相等（D-040：由测试断言，非结构强制） |
+| 性质分类 | 控制参数全部为 CH（D-050）；不出现 DV / ST 标注 |
 
 ### 2.7 `omega_max` 推导（由推重比目标推出）
 
@@ -397,7 +430,7 @@ TWR = T_max / (m·g) = (N·k_T·ω_max²) / (m·g)
 
 | 文件 | SHA-256 |
 |---|---|
-| `configs/quad_params.yaml` | `c9ea75d6e126e9e4b2f88d4a10063c7083fa000a652757c201c6215e664a2ccf` |
+| `configs/quad_params.yaml` | `c82d0c38fe868e1ce5b7b1356631f60ff20f4b77f605cc980bca267b9ef40ad6` |
 | `configs/simulation_params.yaml` | `496812f44f18863643916c0a5d11fff48d77de5d0f3eef2a7b6ce7dd254c71df` |
 
 > **哈希历史（可追溯，SEP-3）**
@@ -405,7 +438,8 @@ TWR = T_max / (m·g) = (N·k_T·ω_max²) / (m·g)
 > | 阶段 | `quad_params.yaml` SHA-256 | 变更 |
 > |---|---|---|
 > | Phase 2.6 | `8ea2ba68…4551d64` | 物理基准值填入（schema 2.2.0） |
-> | **Phase 3B-3a（当前）** | **`c9ea75d6…64a2ccf`** | `control` 组类型化 + 填充；`max_tilt_rad` 迁入 `control.attitude`（schema 2.3.0）。**物理量未变** |
+> | Phase 3B-3a（交付） | `c9ea75d6…64a2ccf` | `control` 组类型化 + 填充；`max_tilt_rad` 迁入 `control.attitude`（schema 2.3.0）。**物理量未变** |
+> | **Phase 3B-3a（裁决同步，当前）** | **`c82d0c38…f40ad6`** | **仅 `kp_att_*`：`4.0` → `2.0`**（裁决 **D-051**：baseline 不贴 `kp_rate/5` 边界，改为 `0.1·kp_rate`）。**物理量与其余控制值未变** |
 >
 > 只记录**当前**哈希是 SEP-3 的要求；历史值仅用于说明"为什么哈希变了"——
 > 引用实验结果时必须使用**当前**值。
