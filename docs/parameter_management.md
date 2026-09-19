@@ -1,6 +1,9 @@
 # 参数管理规范 (Parameter Management)
 
-> **状态: FROZEN (Phase 0 冻结)** — 规范本身已冻结；装载器的**实现**属于 Phase 1。
+> **状态: FROZEN (Phase 0 冻结规范 / Phase 1 更新)**
+> 规范本身已冻结。装载器的**实现**属于 Phase 2；Phase 1 只交付**接口设计**
+> （`core/params/README.md`）与**接口骨架**（`core/params/schema.py`，实现留空）。
+> **规范性契约文本以 `core/params/README.md` 为准**，本文为规范总纲。
 
 ## 1. 目的
 
@@ -16,9 +19,18 @@
 
 ## 2. 单一来源原则 (Single Source of Truth)
 
-**唯一权威来源: `configs/quad_params.yaml`**
+**两个权威来源，按性质分文件（Phase 1 决策 D-011）：**
 
-* 该文件是**唯一**允许出现物理常量数值的地方。
+| 文件 | 内容 | 状态 |
+|---|---|---|
+| `configs/quad_params.yaml` | **物理参数**（质量、惯量、几何、电机系数、重力、增益） | schema `2.1.0` |
+| `configs/simulation_params.yaml` | **数值方法参数**（步长、积分器、种子、日志） | schema `1.0.0`，`provisional` |
+
+**为什么必须分开**：步长不是飞行器的属性。混在一个文件里会导致无法区分"模型变了"
+与"求解器变了"，并且一次数值调整就可能悄悄使已录制的物理基线失效。
+
+* 物理量**只**允许出现在 `quad_params.yaml`；数值方法量**只**允许出现在
+  `simulation_params.yaml`。**交叉出现即为违规。**
 * 任何模块需要物理量时，只能通过**统一的参数装载接口**获取。
 * 不允许存在"代码内置默认值 + YAML 覆盖"的双来源模式：`null` 即**错误**，
   不得回退到默认值（见 §5 规则 V1）。
@@ -49,7 +61,7 @@
 | 惯性积 | `body.inertia_products_kgm2.*` |
 | 质心偏移 | `body.com_offset_body_m.*` |
 | 轴距 / 力臂 | `frame.arm_length_m` |
-| 旋翼位置 | `frame.rotors[i].position_body_m` |
+| 旋翼位置 | `frame.rotors[i].position_body_m` —— **Phase 1 起改为派生量**，键已移除（D-015） |
 | 旋翼自转方向 | `frame.rotors[i].spin` |
 | 电机推力系数 | `motor.thrust_coefficient_kT_N_per_radps2` |
 | 电机反扭矩系数 | `motor.torque_coefficient_kQ_Nm_per_radps2` |
@@ -59,12 +71,12 @@
 | 混控矩阵 | `mixer.mixing_matrix`（**派生量**，见 §6） |
 | 控制增益与限幅 | `control.*` |
 
-### 违规检测（Phase 1 落地）
+### 违规检测（Phase 2 落地）
 
 * `tests/unit/` 中建立"参数污染"静态检查：扫描源码中的浮点字面量，与 YAML 中
   已确认数值比对，命中即失败。
 * Code review 检查项：新增物理常量必须同时给出 YAML 路径。
-* CI（Phase 1 引入）在每次提交运行该检查。
+* CI（Phase 2 引入，见 `docs/architecture.md` O-10）在每次提交运行该检查。
 
 ---
 
@@ -81,7 +93,7 @@
 ### 4.2 版本与溯源
 ```yaml
 meta:
-  schema_version: "2.0.0"   # 破坏性键/单位变更必须提升
+  schema_version: "2.1.0"   # 破坏性键/单位变更必须提升；Phase 1 冻结了 frame 组
   status: unconfirmed       # unconfirmed | confirmed
   confirmed_by: null        # 批准人
   confirmed_at: null        # ISO-8601 日期
@@ -104,8 +116,8 @@ meta:
 | V3 | 所有标量必须为有限实数（禁止 `NaN` / `Inf`）。 |
 | V4 | `mass_kg > 0`。 |
 | V5 | 惯性矩阵对称正定：`Ixx, Iyy, Izz > 0`，且满足三角不等式 `Ixx + Iyy ≥ Izz`（及其轮换）——仅对主惯量成立时校验。 |
-| V6 | `arm_length_m > 0`；每个 `rotors[i].position_body_m` 模长与 `arm_length_m` 一致（容差内）。 |
-| V7 | `spin ∈ {+1, -1}`；四个 `spin` 之和为 0（力矩配平的必要条件）。 |
+| V6 | `arm_length_m > 0`；`rotor_count == len(rotors)`；`rotor_count == 4`（X 布局，`docs/theory/mixer_model.md` §2）；旋翼位置由 `arm_length_m` 与布局派生，**不参与校验**（D-015）。 |
+| V7 | `spin ∈ {+1, -1}`；相邻旋翼转向相反（`s_i·s_{i+1} = -1`）；对角旋翼转向相同（`docs/theory/mixer_model.md` §2.2）。此规则**取代** Phase 0 的"四个 `spin` 之和为 0"（后者仅对特定编号顺序成立，不是通用判据）。 |
 | V8 | `kT > 0`, `kQ > 0`, `omega_max > omega_min ≥ 0`。 |
 | V9 | `gravity_mps2 > 0`；世界系重力矢量按 `[0, 0, -g]` 构造。 |
 | V10 | `command_lower_bound < command_upper_bound`。 |
@@ -122,20 +134,25 @@ meta:
 | 类别 | 例子 | 处理方式 |
 |---|---|---|
 | 独立参数（存储） | `mass_kg`, `inertia_kgm2.*`, `kT`, `kQ`, `arm_length_m`, `gravity_mps2` | 写在 YAML |
-| 派生量（**不存储**，计算得到） | 混控矩阵、悬停转速、悬停油门、总推力上限、几何中心 | 由 `mixer` / `motor` 模块从独立参数导出 |
-| 设计选择（存储，需确认） | `frame.layout`, `rotors[i].spin`, `allocation_method` | 写在 YAML，且 `status` 未确认前不得使用 |
+| 派生量（**不存储**，计算得到） | **旋翼位置 `r_i`**、混控矩阵 `A`、`A⁻¹`、悬停转速、悬停油门、总推力上限、推重比 | 由 `core/mixer` / `core/motor` 从独立参数导出 |
+| 设计选择（存储，已确认） | `frame.layout`, `frame.rotors[i].spin`, `mixer.allocation_method` | 写在 YAML；Phase 1 已确认（CF-1…CF-4） |
 
+* 旋翼位置在 YAML 中的键**已移除**（D-015）：布局冻结为 X 后
+  `r_i = a·[±1,±1,0]`、`a = L/√2` 完全由 `arm_length_m` 决定
+  （`docs/theory/mixer_model.md` 公式 X-3/X-4），同时存储即构成双数据源。
 * `mixer.mixing_matrix` 在 YAML 中**保留键位但必须为 `null`**，用途只是声明
   "不允许手工填写混控矩阵"。
 * 派生量的计算必须有独立单元测试（例如：悬停转速代入电机模型后总推力恰好等于
-  `m·g`）。
+  `m·g`；`mixer ∘ motor` 在 wrench 空间互逆，验证条目 S-42）。
 
 ---
 
-## 7. 装载契约 (Load Contract) — 接口定义，Phase 1 实现
+## 7. 装载契约 (Load Contract) — 接口已冻结，实现属 Phase 2
 
-> 以下为**接口契约草案**，实现位置与命名待负责人确认（见 `docs/architecture.md`
-> 开放问题 O-1）。任何代码在 Phase 1 之前不得实现它。
+> **接口设计的规范性文本位于 [`core/params/README.md`](../core/params/README.md)**，
+> 接口骨架位于 `core/params/schema.py`（`core/params/`，决策 D-010）。
+> Phase 1 **只冻结接口**：所有公开调用抛 `NotImplementedError`，
+> **不含** YAML 解析与校验实现。本节为语义要求的规范总纲（契约编号 C1–C10 见该文件）。
 
 **语义要求：**
 
@@ -184,11 +201,25 @@ meta:
 
 ---
 
-## 10. 待确认事项（Phase 0 遗留）
+## 10. 待确认事项
 
-* **O-1** 参数装载器的落盘位置与包名（`core/params/` 尚未在目录结构中定义）。
-* **O-2** 仿真/数值方法配置（积分器类型、步长、容差）是否另建
-  `configs/sim_params.yaml`，还是继续放在 `quad_params.yaml`。当前 YAML **不含**
-  数值方法参数，以免与物理参数混淆。
-* **O-3** 控制增益是否与物理参数同文件（当前同文件、独立 `control:` 分组）。
-* **O-4** `frame.rotors` 的 `id` 编号规则与 `layout` 取值需要在 Phase 1 由负责人冻结。
+### 10.1 Phase 1 已解决
+
+| ID | 问题 | 结论 |
+|---|---|---|
+| **O-1** | 参数装载器的落盘位置与包名 | **`core/params/`**（决策 D-010），接口骨架已交付 |
+| **O-2** | 数值方法配置的归属 | **`configs/simulation_params.yaml`**，与物理参数分离（D-011） |
+| **O-3** | 控制增益是否与物理参数同文件 | 保持同文件、独立 `control:` 分组（D-011） |
+| **O-4** | `frame.rotors` 的 `id`/`layout`/`spin` 编号规则 | **已冻结**：X 布局；`0=FR,1=FL,2=RL,3=RR`；`spin=[-1,+1,-1,+1]`（D-013 / CF-1…CF-3） |
+
+### 10.2 仍需负责人裁决
+
+| ID | 问题 | 现状 |
+|---|---|---|
+| **N-1** | **全部物理参数数值仍为 `null`** | **阻塞 Phase 2 全部仿真**（清单见 `quad_params.yaml` 的 `meta.pending_items`） |
+| **N-2** | `motor.first_order_time_constant_s` | 必须为 `0` 才与 13 维状态自洽（`assumption.md` A-09 / 风险 R-1） |
+| **N-5** | `body.com_offset_body_m` 是否非零 | 非零则 Euler 方程需重推（R-2） |
+| **N-6** | `simulation_params.yaml` 的工程默认值（1 kHz / 100 Hz / RK4 …） | 已标 `provisional`，待确认 |
+| **P-1** | `SimulationParams` 是否由同一 `ParamLoader` 提供 | 当前骨架暂定同一模块导出两个函数 |
+| **P-2** | 参数对象是否需要"派生量视图" | 当前按契约 C10 **不**提供 |
+| **P-3** | 控制增益的结构形式（PID 三分量） | 待 Phase 2 控制设计确认后定 |

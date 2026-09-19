@@ -5,14 +5,25 @@
 # the platform. No module may hardcode mass, inertia, arm length, motor
 # coefficients or gravity. See docs/parameter_management.md for the full policy.
 #
-# PHASE 0 STATUS: SCHEMA FROZEN / VALUES UNCONFIRMED
-#   * Key names, units, frame assignment and sign conventions below are frozen
-#     as of Phase 0 (see docs/coordinate_system.md).
-#   * Every numeric physical value is deliberately `null`. Phase 0 is an
-#     architecture phase: no physical value may be asserted before the project
-#     lead confirms it. A `null` value is a hard error at load time, so an
-#     unconfirmed parameter can never be silently substituted by a default.
-#   * Filling these values is an explicit Phase 1 entry task owned by the lead.
+# PHASE 1 STATUS: SCHEMA v2.1.0 FROZEN / PHYSICAL VALUES STILL UNCONFIRMED
+#   * Phase 1 froze the *mathematical foundation* (docs/theory/). The X airframe
+#     configuration, rotor numbering and spin convention are now CONFIRMED by the
+#     project lead and are encoded below and in docs/theory/mixer_model.md §2.1.
+#   * Every remaining numeric physical value is deliberately `null`. A `null`
+#     value is a hard error at load time, so an unconfirmed parameter can never be
+#     silently replaced by a default.
+#   * Confirming these values is a Phase 2 entry task owned by the lead.
+#
+# CHANGES IN v2.1.0 (breaking, Phase 1):
+#   * frame.layout / frame.rotor_count / frame.rotors[i].spin are now FROZEN (X).
+#   * frame.rotors[i].position_body_m was REMOVED. With the layout frozen, rotor
+#     positions are fully determined by frame.arm_length_m, so storing them too
+#     would create a second source of truth. Derivation: docs/theory/mixer_model.md
+#     formula X-3 / X-4.
+#   * mixer.allocation_method set to the analytic inverse of the frozen matrix.
+#
+# NUMERICAL / SIMULATION SETTINGS ARE NOT HERE. They live in
+# configs/simulation_params.yaml (Phase 1 separation of concerns).
 #
 # UNIT POLICY: SI only, units encoded in the key suffix.
 #   _kg  kilogram        _m   metre          _s    second
@@ -22,13 +33,63 @@
 # =============================================================================
 
 meta:
-  schema_version: "2.0.0"        # bump on any breaking key/unit change
-  status: unconfirmed            # unconfirmed | confirmed  (Phase 0 => unconfirmed)
+  schema_version: "2.1.0"        # bump on any breaking key/unit change
+  status: unconfirmed            # unconfirmed | confirmed
   confirmed_by: null             # TODO(lead): name/handle of the approver
   confirmed_at: null             # TODO(lead): ISO-8601 date of approval
   units_policy: SI
-  frames_ref: docs/coordinate_system.md
+  frames_ref: docs/theory/coordinate_convention.md
   policy_ref: docs/parameter_management.md
+
+  # Items the project lead confirmed in Phase 1. These are DESIGN decisions, not
+  # measurements; they are recorded here so the provenance of every frozen
+  # convention is auditable.
+  confirmed_items:
+    - id: CF-1
+      item: "Airframe layout = X configuration, 4 rotors"
+      phase: 1
+      ref: docs/theory/mixer_model.md §2.1
+    - id: CF-2
+      item: "Rotor numbering 0=FR,1=FL,2=RL,3=RR, numbered CCW in the x_b -> y_b sense"
+      phase: 1
+      ref: docs/theory/mixer_model.md §2.1
+    - id: CF-3
+      item: "Spin signs s = [-1,+1,-1,+1]; adjacent opposite, diagonal equal"
+      phase: 1
+      ref: docs/theory/mixer_model.md §2.2
+    - id: CF-4
+      item: "Allocation matrix A is linear in omega^2 and equals the frozen X-config form"
+      phase: 1
+      ref: docs/theory/mixer_model.md §3.2
+    - id: CF-5
+      item: "Core state is 13-dimensional [p, v, q_wb, omega_b]; rotor speeds are NOT state"
+      phase: 1
+      ref: docs/theory/state_definition.md
+    - id: CF-6
+      item: "World ENU / Body FLU / Hamilton scalar-first quaternion, R_wb: body -> world"
+      phase: 1
+      ref: docs/theory/coordinate_convention.md
+    - id: CF-7
+      item: "controllers/position owns altitude (z_w) control; no controllers/altitude package"
+      phase: 1
+      ref: docs/architecture.md §3
+
+  # Values still required before any simulation may run.
+  pending_items:
+    - "body.mass_kg"
+    - "body.inertia_kgm2.{Ixx,Iyy,Izz}"
+    - "body.inertia_products_kgm2.{Ixy,Ixz,Iyz}"
+    - "body.com_offset_body_m.{x,y,z}"
+    - "body.drag_coefficient_linear_body / drag_coefficient_angular_body (0 or null: see A-05)"
+    - "frame.arm_length_m  (definition: rotor axis to body origin, |r_i| = L)"
+    - "frame.rotor_plane_offset_body_m"
+    - "motor.thrust_coefficient_kT_N_per_radps2"
+    - "motor.torque_coefficient_kQ_Nm_per_radps2"
+    - "motor.first_order_time_constant_s  (MUST be 0 for the frozen 13-dim state; see A-09)"
+    - "motor.omega_min_radps / omega_max_radps / command bounds"
+    - "environment.gravity_mps2"
+    - "control.* gains and limits"
+
   note: >
     Numeric values are intentionally unset. Do not populate them from a datasheet,
     a previous project or an assumption without the project lead's confirmation.
@@ -36,7 +97,8 @@ meta:
 # -----------------------------------------------------------------------------
 # Rigid body properties. Origin of the body frame is assumed to coincide with
 # the centre of mass; any offset must be declared explicitly below so that the
-# dynamics module never has to guess.
+# dynamics module never has to guess. NOTE: a non-zero com_offset invalidates the
+# Euler equation as written (docs/theory/assumption.md A-02 / risk R-2).
 # -----------------------------------------------------------------------------
 body:
   mass_kg: null                        # TODO(lead): total take-off mass
@@ -44,8 +106,8 @@ body:
     Ixx: null                          # TODO(lead): roll axis  (x_b, forward)
     Iyy: null                          # TODO(lead): pitch axis (y_b, left)
     Izz: null                          # TODO(lead): yaw axis   (z_b, up)
-  inertia_products_kgm2:               # set 0.0 only if the frame is symmetric
-    Ixy: null                          # TODO(lead): non-zero => off-diagonal coupling
+  inertia_products_kgm2:               # products of inertia; set 0.0 only once the
+    Ixy: null                          # TODO(lead): frame is confirmed symmetric
     Ixz: null                          # TODO(lead):
     Iyz: null                          # TODO(lead):
   com_offset_body_m:                   # CoM position relative to body origin
@@ -53,7 +115,7 @@ body:
     y: null                            # TODO(lead):
     z: null                            # TODO(lead):
   drag_coefficient_linear_body:        # optional linear body drag (per axis)
-    x: null                            # TODO(lead): 0.0 if drag is neglected in v1
+    x: null                            # TODO(lead): 0.0 if drag is neglected in v1 (A-05)
     y: null                            # TODO(lead):
     z: null                            # TODO(lead):
   drag_coefficient_angular_body:       # optional rotational damping (per axis)
@@ -63,62 +125,65 @@ body:
 
 # -----------------------------------------------------------------------------
 # Frame geometry and rotor layout.
-# `layout` and `spin` are design decisions, not derived quantities, and are
-# therefore left null until the lead freezes them. The four-entry template below
-# exists only to fix the SCHEMA (one record per rotor with a stable id, a
-# position and a spin sign); it asserts nothing about the real vehicle.
-# Sign convention: position is expressed in the body frame (FLU), spin is +1 for
-# rotation about +z_b by the right-hand rule and -1 for the opposite direction.
+# FROZEN IN PHASE 1 (see docs/theory/mixer_model.md §2):
+#   * layout = X, 4 rotors;
+#   * numbering 0=FR, 1=FL, 2=RL, 3=RR (CCW in the x_b -> y_b sense);
+#   * spin s_i: +1 = CCW about +z_b, -1 = CW. Adjacent rotors must differ.
+# Rotor POSITIONS are derived, not stored: r_i = a*[+-1,+-1,0], a = L/sqrt(2),
+# with |r_i| = L = frame.arm_length_m  (docs/theory/mixer_model.md formula X-3/X-4).
 # -----------------------------------------------------------------------------
 frame:
-  layout: null                         # TODO(lead): "X" | "+" | "custom"
-  arm_length_m: null                   # TODO(lead): motor axis to body origin
-  rotor_count: null                    # TODO(lead): 4 expected for a quadrotor
-  rotor_plane_offset_body_m: null      # TODO(lead): z-offset of rotor plane from origin
-  rotors:                              # schema template; values pending confirmation
-    - id: 0
-      position_body_m: [null, null, null]   # TODO(lead): [forward, left, up]
-      spin: null                            # TODO(lead): +1 | -1
-    - id: 1
-      position_body_m: [null, null, null]   # TODO(lead):
-      spin: null                            # TODO(lead):
-    - id: 2
-      position_body_m: [null, null, null]   # TODO(lead):
-      spin: null                            # TODO(lead):
-    - id: 3
-      position_body_m: [null, null, null]   # TODO(lead):
-      spin: null                            # TODO(lead):
+  layout: "X"                          # CONFIRMED (CF-1). Only "X" is a valid value.
+  rotor_count: 4                       # CONFIRMED (CF-1)
+  arm_length_m: null                   # TODO(lead): rotor AXIS to body ORIGIN distance.
+                                       # WARNING: not the diagonal motor spacing and not
+                                       # the same-side spacing. A different convention
+                                       # introduces a sqrt(2) or 2x systematic error.
+  rotor_plane_offset_body_m: null      # TODO(lead): z-offset of rotor plane from origin (0.0 if coplanar)
+  rotors:                              # spin values are CONFIRMED (CF-3)
+    - id: 0                            # FR (front-right), position (+a, -a, 0)
+      spin: -1                         # CW
+    - id: 1                            # FL (front-left),  position (+a, +a, 0)
+      spin: +1                         # CCW
+    - id: 2                            # RL (rear-left),   position (-a, +a, 0)
+      spin: -1                         # CW
+    - id: 3                            # RR (rear-right),  position (-a, -a, 0)
+      spin: +1                         # CCW
 
 # -----------------------------------------------------------------------------
-# Motor / propeller model parameters.
+# Motor / propeller model (docs/theory/motor_model.md).
 # Thrust  T_i = k_T * omega_i^2      [N]      omega_i in rad/s
-# Torque  Q_i = k_Q * omega_i^2      [N*m]    sign follows the rotor spin sign
-# The quadratic form is the v1 baseline. If a higher-order curve is confirmed,
-# `thrust_curve_order` must be raised together with the extra coefficients.
+# Torque  Q_i = k_Q * omega_i^2      [N*m]    reaction on the body: -s_i*Q_i about +z_b
+# The quadratic form is the v1 baseline (A-07). If a higher-order curve is
+# confirmed, thrust_curve_order must be raised together with the coefficients.
 # -----------------------------------------------------------------------------
 motor:
   thrust_coefficient_kT_N_per_radps2: null    # TODO(lead)
   torque_coefficient_kQ_Nm_per_radps2: null   # TODO(lead)
   thrust_curve_order: null                    # TODO(lead): 2 for the quadratic baseline
   thrust_curve_coefficients: null             # TODO(lead): ascending order if order != 2
-  first_order_time_constant_s: null           # TODO(lead): 0.0 for an ideal instantaneous motor
+  first_order_time_constant_s: null           # TODO(lead): MUST be 0 for the frozen 13-dim
+                                              # state (docs/theory/assumption.md A-09).
+                                              # A non-zero value forces state augmentation
+                                              # to 13+N and contradicts CF-5.
   omega_min_radps: null                       # TODO(lead): lower saturation limit
   omega_max_radps: null                       # TODO(lead): upper saturation limit
   command_lower_bound: null                   # TODO(lead): normalised command floor, e.g. 0.0
   command_upper_bound: null                   # TODO(lead): normalised command ceiling, e.g. 1.0
-  rotor_direction_unbalance: null             # TODO(lead): CW/CCW efficiency asymmetry, if any
+  rotor_direction_unbalance: null             # TODO(lead): CW/CCW efficiency asymmetry (0.0 if none)
 
 # -----------------------------------------------------------------------------
-# Control allocation.
-# The mixing matrix maps a desired wrench (collective thrust + body torques) to
-# per-rotor squared speeds. It is DERIVED from frame geometry and motor
-# coefficients; it is never authored by hand. Left null so that no allocation
-# convention is frozen before the geometry is confirmed.
+# Control allocation (docs/theory/mixer_model.md).
+# The mixing matrix is DERIVED from geometry and motor coefficients and is never
+# authored by hand. The key is kept, always null, purely to state that rule.
 # -----------------------------------------------------------------------------
 mixer:
-  mixing_matrix: null                  # TODO(lead): derived, not hand-authored
-  allocation_method: null              # TODO(lead): "pseudo_inverse" | "explicit"
-  torque_sign_convention_ref: docs/coordinate_system.md
+  mixing_matrix: null                  # DERIVED - do not populate (formula X-7)
+  allocation_method: "analytic_inverse" # A is square and full rank, so A^-1 is unique
+                                        # (docs/theory/mixer_model.md §4). NOTE: whether the
+                                        # allocator emits n = omega^2 or omega = sqrt(n) is
+                                        # still open (open item MI-2).
+  torque_sign_convention_ref: docs/theory/coordinate_convention.md
 
 # -----------------------------------------------------------------------------
 # Environment. Gravity lives here precisely because no code is allowed to
@@ -127,7 +192,7 @@ mixer:
 # -----------------------------------------------------------------------------
 environment:
   gravity_mps2: null                   # TODO(lead): standard value 9.80665 (ENU: acts along -z_w)
-  air_density_kgpm3: null              # TODO(lead): 0.0 / null if aero drag is out of scope
+  air_density_kgpm3: null              # TODO(lead): null/0.0 while aero drag is out of scope (A-05)
   wind_velocity_world_mps:             # deterministic disturbance input, world ENU frame
     x: null                            # TODO(lead): 0.0 for no wind
     y: null                            # TODO(lead):
@@ -135,25 +200,25 @@ environment:
   ground_effect_enabled: null          # TODO(lead): true | false
 
 # -----------------------------------------------------------------------------
-# Sensor / state-estimation interface placeholders.
-# Phase 0 freezes only the intent to expose these; noise models are Phase 5 work.
+# Sensor / state-estimation interface placeholders (Phase 5).
+# While these are null the controller receives IDEAL state feedback (assumption
+# A-12). Results obtained under that assumption must be reported as such.
 # -----------------------------------------------------------------------------
 estimation:
   imu_accel_noise_std_mps2: null       # TODO(lead): Phase 5
   imu_gyro_noise_std_radps: null       # TODO(lead): Phase 5
   imu_bias_random_walk: null           # TODO(lead): Phase 5
-  estimator: null                      # TODO(lead): e.g. "complementary" | "ekf" | "none"
+  estimator: null                      # TODO(lead): e.g. "complementary" | "ekf" | "ideal"
 
 # -----------------------------------------------------------------------------
 # Control gains. Intentionally empty: gains are tuning results, not vehicle
-# parameters, and Phase 0 must not pre-empt the control design. When gains are
-# introduced they still belong to this single-source file (or a sibling file
-# declared in docs/parameter_management.md) rather than to code.
+# parameters. `altitude` belongs here because controllers/position owns altitude
+# control (CF-7) - there is no separate controllers/altitude package.
 # -----------------------------------------------------------------------------
 control:
   rate: null                           # TODO(lead): Phase 2
   attitude: null                       # TODO(lead): Phase 2
-  altitude: null                       # TODO(lead): Phase 3
+  altitude: null                       # TODO(lead): Phase 3/4 (owned by controllers/position)
   position: null                       # TODO(lead): Phase 4
   limits:
     max_tilt_rad: null                 # TODO(lead): saturation on commanded attitude

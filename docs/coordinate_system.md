@@ -1,8 +1,14 @@
 # 坐标系统与姿态表示约定 (Coordinate System & Attitude Convention)
 
-> **状态: FROZEN (Phase 0 冻结)**
+> **状态: FROZEN (Phase 0 冻结，Phase 1 迁移权威性)**
 > 文档版本: `2.0.0`
-> 冻结日期: Phase 0
+>
+> ⚠️ **权威性变更（Phase 1）**：数学定义的权威来源已迁移至
+> **[`docs/theory/coordinate_convention.md`](theory/coordinate_convention.md)**
+> （含完整推导与公式编号 C-1…C-24）。**本文降为面向工程实现的速查摘要**，
+> 内容与理论文档冲突时**以理论文档为准**。
+> 本文保留的价值是符号表、变换速查表与"禁止事项"清单——即写代码时最常查阅的部分。
+>
 > 变更流程: 任何修改必须走 `docs/architecture.md` 中的决策记录流程，并同步提升
 > `configs/quad_params.yaml` 的 `meta.schema_version`。
 

@@ -1,0 +1,120 @@
+# =============================================================================
+# QuadControl Lab v2.0 - project management
+# -----------------------------------------------------------------------------
+# PHASE 1 SCOPE NOTE
+#   This file was added in Phase 1 at the project lead's instruction
+#   ("pyproject.toml 加入工程管理"). It declares metadata, dependencies and tool
+#   configuration ONLY. It adds no runtime behaviour.
+#
+#   `core/params/` is the single Python package that currently exists (Phase 1
+#   interface skeleton). The remaining package directories
+#   (core/state, core/dynamics, core/motor, core/mixer, controllers/*,
+#   simulation/*, experiments/) hold no modules yet, so they are not installable
+#   packages. An editable install therefore becomes meaningful only once those
+#   packages gain `__init__.py` in a later phase.
+#
+#   `version` is the Python DISTRIBUTION version, deliberately independent of the
+#   repository label "v2.0" (which denotes the platform generation). The software
+#   has not been released.
+#
+# LICENSE: intentionally absent - the license choice is a legal decision owned by
+# the project lead (open item O-9 in docs/architecture.md).
+# =============================================================================
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quadcontrol-lab"
+version = "0.1.0"
+description = "QuadControl Lab v2.0 - a quadrotor flight control research platform built on physical modelling, dynamics simulation and closed-loop verification."
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["quadrotor", "flight-control", "dynamics", "simulation", "control-systems"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering",
+]
+
+# Runtime dependencies. Kept minimal on purpose: the physics core needs an array
+# library, and the parameter layer needs a YAML parser. Nothing else is assumed
+# until a phase actually requires it (scipy/matplotlib arrive with experiments).
+dependencies = [
+  "numpy>=1.26",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+  "mypy>=1.10",
+]
+
+# -----------------------------------------------------------------------------
+# Packaging
+# -----------------------------------------------------------------------------
+[tool.setuptools.packages.find]
+include = [
+  "core*",
+  "controllers*",
+  "simulation*",
+  "experiments*",
+]
+# Namespace-style discovery is disabled: a package must carry an explicit
+# `__init__.py`, so an empty placeholder directory can never be imported by
+# accident and silently look like implemented code.
+namespaces = false
+
+# -----------------------------------------------------------------------------
+# Tests
+# -----------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# `--strict-markers` and `--strict-config` keep a typo in the test tree loud
+# instead of silently skipping a whole verification category.
+addopts = ["--strict-markers", "--strict-config", "-ra"]
+markers = [
+  "unit: mathematical primitives and module-level correctness (tests/unit)",
+  "physics: physical invariants and symmetry checks (tests/physics)",
+  "regression: golden-baseline comparison (tests/regression)",
+]
+
+# -----------------------------------------------------------------------------
+# Linting (ruff) - no plugin beyond the default rule set is assumed
+# -----------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["results"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RUF"]
+# N815 (mixedCase in class scope) is deliberately NOT enabled: parameter field
+# names must mirror YAML keys verbatim, e.g. Inertia.Ixx / MotorParams.kT-style
+# unit-suffixed names (docs/parameter_management.md §7.4).
+
+[tool.ruff.lint.per-file-ignores]
+# A verification test may legitimately need a long, explicit literal that mirrors
+# a documented formula; keep such exceptions visible and file-scoped.
+"tests/**" = []
+
+# -----------------------------------------------------------------------------
+# Types (mypy)
+# -----------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.11"
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+strict_equality = true
+# `core/params/schema.py` raises NotImplementedError in Phase 1, so every
+# annotation there is load-bearing: it IS the deliverable.
+files = ["core"]

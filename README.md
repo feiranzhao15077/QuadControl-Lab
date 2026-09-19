@@ -2,7 +2,7 @@
 
 > 一个基于**物理建模 → 动力学仿真 → 闭环控制验证**的四旋翼飞行控制研究平台。
 >
-> **当前阶段：Phase 0 — Architecture Initialization（架构初始化，无任何可执行代码）**
+> **当前阶段：Phase 1 — Mathematical Foundation Freeze（数学基础冻结，无仿真/控制代码）**
 
 ---
 
@@ -27,10 +27,10 @@ QuadControl Lab v2.0 从零重构一个面向**科研与验证**的四旋翼飞�
 
 | 编号 | 目标 | 计划阶段 |
 |---|---|---|
-| ① | 四旋翼刚体动力学模型 | Phase 1 |
-| ② | 电机与混控模型 | Phase 2 |
-| ③ | 姿态控制 | Phase 2 |
-| ④ | 高度控制 | Phase 3 |
+| ① | 四旋翼刚体动力学模型 | Phase 2 |
+| ② | 电机与混控模型 | Phase 3 |
+| ③ | 姿态控制 | Phase 3 |
+| ④ | 高度控制 | Phase 4（归 `controllers/position`） |
 | ⑤ | 三维位置控制 | Phase 4 |
 | ⑥ | 状态估计接口 | Phase 5 |
 | ⑦ | 自动化验证体系 | 贯穿各阶段，Phase 6 收口 |
@@ -46,59 +46,69 @@ QuadControl Lab v2.0 从零重构一个面向**科研与验证**的四旋翼飞�
 ## 技术路线
 
 ```
-Phase 0  架构初始化        ✅ 当前：目录 / 坐标冻结 / 参数规范 / 架构与验证文档
+Phase 0  架构初始化         ✅ 目录 / 坐标冻结 / 参数规范 / 架构与验证文档   (1b78665)
    │
-Phase 1  物理内核          core/state · core/dynamics + 数学与对称性验证
-   │                      门禁：悬停平衡、自由落体、矩阵/四元数恒等式
+Phase 1  数学基础冻结        ✅ 当前：docs/theory/ 六份公式文档 + 参数接口设计
+   │                          + 数值参数分离 + pyproject.toml
    │
-Phase 2  执行机构 + 内环    core/motor · core/mixer · controllers/rate · controllers/attitude
-   │                      门禁：分配↔电机互逆、速率/姿态阶跃
+Phase 2  参数装载 + 物理内核  core/params 实现 + V1–V11 校验；core/state；core/dynamics
+   │                          门禁：悬停平衡、自由落体、矩阵/四元数恒等式
    │
-Phase 3  高度环            controllers/altitude（归属待确认，见开放问题 O-5）
+Phase 3  执行机构 + 内环      core/motor · core/mixer · controllers/rate · controllers/attitude
+   │                          门禁：分配↔电机互逆 (S-42)、速率/姿态阶跃
    │
-Phase 4  三维位置环        controllers/position 级联
+Phase 4  高度 + 三维位置环    controllers/position（含高度环）
    │
-Phase 5  状态估计接口      估计器协议 + 理想直通实现
+Phase 5  状态估计接口        估计器协议 + 理想直通实现
    │
-Phase 6  验证与实验        场景库 · 鲁棒性/蒙特卡洛 · 回归基线 · 图表与材料
+Phase 6  验证与实验          场景库 · 鲁棒性/蒙特卡洛 · 回归基线 · 图表与材料
 ```
 
-**方法学约束（贯穿全阶段）**：先数学 → 再测试 → 后实现。详见
-`docs/validation_plan.md`。
+> Phase 2 及以后为**建议排期**，待项目负责人确认（Phase 1 重新定义了阶段划分）。
+> **方法学约束**（贯穿全阶段）：先数学 → 再测试 → 后实现。
 
 ---
 
-## 当前阶段说明（Phase 0）
+## 当前阶段说明（Phase 1 — Mathematical Foundation Freeze）
 
 ### 本阶段**已完成**
 
-* 冻结的目录结构（含空目录占位）；
-* **坐标系统冻结**：World = ENU，Body = FLU，右手系，Hamilton 四元数
-  `[w,x,y,z]`（body→world），`R_wb` 方向显式化 → `docs/coordinate_system.md`；
-* **参数管理规范**：唯一来源 `configs/quad_params.yaml`，禁止硬编码，`null` 即报错
-  → `docs/parameter_management.md`；
-* **系统架构**：分层、模块职责、依赖规则、数据流、ADR 决策记录
-  → `docs/architecture.md`；
-* **验证计划**：数学验证 / 物理对称性 / 单元测试 / 闭环实验四支柱
-  → `docs/validation_plan.md`；
-* 首次 Git commit。
+* **数学基础冻结** —— `docs/theory/`：
+  * `coordinate_convention.md`：ENU / FLU / Hamilton 四元数 / 旋转矩阵方向，
+    含公式 C-1…C-24，每条公式标注**变量意义 / 单位 / 坐标系**；
+  * `state_definition.md`：**13 维状态 `[p, v, q_wb, ω_b]`** 冻结；
+  * `rigid_body_dynamics.md`：Newton-Euler 方程完整推导（公式 D-1…D-22）；
+  * `motor_model.md`：推力 `T = k_T ω²` 与反扭矩 `Q = k_Q ω²` 冻结（公式 M-1…M-17）；
+  * `mixer_model.md`：**X 布局 + 分配矩阵 A 及其解析逆**（公式 X-1…X-19）；
+  * `assumption.md`：模型假设 A-01…A-12、未来扩展 E-01…E-09、一致性风险 R-1…R-6。
+* **参数加载接口设计** —— `core/params/`：值对象、异常分类（映射 V1–V11）、
+  装载协议与函数签名**已冻结**；实现刻意留空（Phase 2）。
+* **数值参数与物理参数分离** —— 新增 `configs/simulation_params.yaml`。
+* **工程管理** —— 新增 `pyproject.toml`（元数据、依赖、pytest/ruff/mypy 配置）。
+* **结构变更**：`quad_params.yaml` schema → `2.1.0`（冻结 X 布局；旋翼位置改为派生量）；
+  **高度控制归 `controllers/position`**，不新增 `altitude` 目录。
 
 ### 本阶段**明确不做**（按任务书要求）
 
+* ❌ 控制器代码 / PID
 * ❌ 动力学代码
-* ❌ 控制算法 / PID
-* ❌ 实验程序
-* ❌ 任何 `__init__.py` 或可执行模块
+* ❌ 仿真代码
+* ❌ YAML 解析与参数校验实现
 * ❌ 任何未经负责人确认的物理参数数值
-
-> 因此 `configs/quad_params.yaml` 中**所有物理数值均为 `null`**。这是刻意的：
-> schema、键名、单位、坐标系已冻结，具体数值由项目负责人确认后填写。
 
 ### 运行说明
 
-**当前仓库没有任何可运行代码**，无法执行仿真或测试。请勿尝试运行；
-`tests/`、`core/`、`controllers/`、`simulation/`、`experiments/` 下的目录
-目前仅由 `.gitkeep` 占位。可运行入口将在 Phase 1 引入。
+**当前仓库仍无任何可运行功能**：
+
+* `core/params/load_params()` 与 `load_simulation_params()` **一律抛
+  `NotImplementedError`**（Phase 1 只冻结接口）；
+* `core/state`、`core/dynamics`、`core/motor`、`core/mixer`、`controllers/*`、
+  `simulation/*`、`experiments/` 仍仅由 `.gitkeep` 占位，尚无 `__init__.py`；
+* `configs/quad_params.yaml` 中**所有物理数值仍为 `null`**（刻意的：schema 已冻结，
+  数值待负责人确认）。
+
+> 唯一可验证的事实：`import core.params` 可成功，且调用其函数会得到
+> `NotImplementedError`。
 
 ---
 
@@ -107,32 +117,39 @@ Phase 6  验证与实验        场景库 · 鲁棒性/蒙特卡洛 · 回归基
 ```
 QuadControl-Lab-v2/
 ├── README.md
+├── pyproject.toml                # 工程管理：元数据 / 依赖 / pytest / ruff / mypy
 ├── .gitignore
 ├── configs/
-│   └── quad_params.yaml          # 唯一物理参数来源（数值待负责人确认）
+│   ├── quad_params.yaml          # 唯一【物理】参数来源（schema 2.1.0，数值待确认）
+│   └── simulation_params.yaml    # 唯一【数值方法】参数来源（provisional）
 ├── docs/
-│   ├── architecture.md           # 系统架构 / 模块关系 / 数据流 / ADR
-│   ├── coordinate_system.md      # ENU+FLU、四元数、旋转矩阵方向（冻结）
+│   ├── theory/                   # ★ Phase 1：数学基础冻结（公式权威来源）
+│   │   ├── coordinate_convention.md
+│   │   ├── state_definition.md
+│   │   ├── rigid_body_dynamics.md
+│   │   ├── motor_model.md
+│   │   ├── mixer_model.md
+│   │   └── assumption.md
+│   ├── architecture.md           # 分层架构 / 模块关系 / 数据流 / ADR / 开放问题
+│   ├── coordinate_system.md      # 工程速查摘要（权威性已让渡给 docs/theory/）
 │   ├── parameter_management.md   # 单源管理与禁止硬编码规范
 │   └── validation_plan.md        # 数学/对称性/单元/闭环验证计划
-├── core/                         # 物理内核（Phase 1–2）
-│   ├── state/                    # 状态容器、坐标系变换、估计接口
-│   ├── dynamics/                 # 刚体动力学
-│   ├── motor/                    # 电机 + 桨模型
-│   └── mixer/                    # 控制分配
-├── controllers/                  # 控制律（Phase 2–4）
-│   ├── attitude/                 # 姿态环
-│   ├── rate/                     # 角速率环
-│   └── position/                 # 三维位置环
-├── simulation/                   # 仿真运行层（Phase 1）
-│   ├── integrator/               # 积分器
-│   └── environment/              # 重力、风、扰动、噪声
-├── experiments/                  # 实验编排与指标（Phase 6）
-├── tests/
-│   ├── unit/                     # 单元与数学原语
-│   ├── physics/                  # 物理不变量与对称性
-│   └── regression/               # 黄金基线回归
-└── results/                      # 实验产物（图表 / 指标）
+├── core/
+│   ├── params/                   # ★ Phase 1：参数加载接口（README + schema.py 骨架）
+│   ├── state/                    # Phase 2
+│   ├── dynamics/                 # Phase 2
+│   ├── motor/                    # Phase 3
+│   └── mixer/                    # Phase 3
+├── controllers/
+│   ├── attitude/                 # Phase 3
+│   ├── rate/                     # Phase 3
+│   └── position/                 # Phase 4（含高度环）
+├── simulation/
+│   ├── integrator/               # Phase 2
+│   └── environment/              # Phase 2
+├── experiments/                  # Phase 6
+├── tests/{unit,physics,regression}/
+└── results/
 ```
 
 ---
@@ -147,12 +164,14 @@ QuadControl-Lab-v2/
 | 旋转矩阵 | `R_wb` = body → world，`v_w = R_wb·v_b`，禁止隐式转置 |
 | 姿态运动学 | `q̇_wb = ½·q_wb ⊗ [0, ω_b]`，`ω_b` 在机体系 |
 | 欧拉角 | ZYX 内旋，**仅作派生输出**，不进入核心状态 |
+| **状态** | **13 维 `[p, v, q_wb, ω_b]`**，位于流形 `ℝ³×ℝ³×S³×ℝ³`（`dim=12` 嵌入 `ℝ¹³`） |
+| **机架** | **X 布局**，编号 `0=FR, 1=FL, 2=RL, 3=RR`，`spin = [-1,+1,-1,+1]` |
+| **分配矩阵** | `w = A·n`，`n = ω²`（对 `n` **线性**，对 `ω` 非线性） |
 | 单位 | 全平台 SI，角度一律弧度，单位写入键名后缀 |
-| 参数 | 唯一来源 `configs/quad_params.yaml`，禁止硬编码，`null` 即报错 |
-| 浮点 | `float64` |
-| 随机性 | 种子必须显式传入，禁止全局随机状态 |
+| 参数 | 物理与数值**分文件**；禁止硬编码；`null` 即报错 |
+| 浮点 / 随机 | `float64`；种子必须显式传入 |
 
-详见 `docs/coordinate_system.md`。
+详见 [`docs/theory/coordinate_convention.md`](docs/theory/coordinate_convention.md)。
 
 ---
 
@@ -160,23 +179,52 @@ QuadControl-Lab-v2/
 
 | 文档 | 内容 |
 |---|---|
-| [`docs/architecture.md`](docs/architecture.md) | 分层架构、模块职责、依赖规则、数据流、ADR、**开放问题清单** |
-| [`docs/coordinate_system.md`](docs/coordinate_system.md) | 坐标系与姿态约定（冻结），符号表与变换速查 |
-| [`docs/parameter_management.md`](docs/parameter_management.md) | 单一数据源、禁止硬编码清单、参数校验规则、变更流程 |
-| [`docs/validation_plan.md`](docs/validation_plan.md) | 数学验证、物理对称性、单元测试、闭环实验与阶段门禁 |
+| [`docs/theory/coordinate_convention.md`](docs/theory/coordinate_convention.md) | ★ 坐标与姿态数学定义（权威，含推导） |
+| [`docs/theory/state_definition.md`](docs/theory/state_definition.md) | ★ 13 维状态冻结定义与派生量 |
+| [`docs/theory/rigid_body_dynamics.md`](docs/theory/rigid_body_dynamics.md) | ★ Newton-Euler 推导与状态方程 |
+| [`docs/theory/motor_model.md`](docs/theory/motor_model.md) | ★ 推力/反扭矩模型与饱和 |
+| [`docs/theory/mixer_model.md`](docs/theory/mixer_model.md) | ★ X 布局与分配矩阵（含解析逆） |
+| [`docs/theory/assumption.md`](docs/theory/assumption.md) | ★ 模型假设、扩展路线、一致性风险 |
+| [`docs/architecture.md`](docs/architecture.md) | 分层架构、模块职责、依赖规则、数据流、ADR、开放问题 |
+| [`docs/parameter_management.md`](docs/parameter_management.md) | 单一数据源、禁止硬编码清单、校验规则 V1–V11 |
+| [`docs/validation_plan.md`](docs/validation_plan.md) | 验证条目与冻结公式的映射、阶段门禁 |
+| [`core/params/README.md`](core/params/README.md) | 参数装载接口契约 C1–C10 |
 
 ---
 
 ## 待负责人确认事项
 
-Phase 0 在执行中发现的结构性空缺已记录为开放问题（详见
-`docs/architecture.md` §10），其中影响最大的两项：
+**A. 阻塞 Phase 2 的物理参数（全部为 `null`）**
 
-* **O-5**：长期目标包含"高度控制"，但目录结构中 `controllers/` 下没有对应目录
-  （仅有 `attitude` / `rate` / `position`）——需裁决是新增 `controllers/altitude/`
-  还是并入 `position/`。**本助手未自行增删目录。**
-* **O-1 / O-2 / O-9**：参数装载器落盘位置、数值方法配置文件归属、开源许可证
-  （许可证属法律决策，未自行创建 `LICENSE` 文件）。
+`configs/quad_params.yaml` 中 mass、inertia、`arm_length_m`、`k_T`、`k_Q`、
+`omega_min/max`、**`gravity_mps2`**、控制增益与限幅均未确认。清单见该文件
+`meta.pending_items`。**在确认之前，任何仿真都无法合法启动**（`null` 即硬错误）。
+
+**B. 需要裁决的一致性问题**
+
+* **N-2**：`motor.first_order_time_constant_s` **必须为 0**，才与 13 维状态自洽；
+  若要求非零，则状态须扩维为 `13 + N`，与已冻结定义冲突（`assumption.md` A-09 / R-1）。
+* **N-3**：混控**饱和策略**未选定（`mixer_model.md` MI-1，四种候选 SA-1…SA-4）。
+* **N-4**：分配器输出 `n = ω²` 还是 `ω = √n`（MI-2）。
+* **N-5**：`body.com_offset_body_m` 是否非零；非零则 Euler 方程需重推（R-2）。
+* **N-6**：`simulation_params.yaml` 的工程默认值（1 kHz / 100 Hz / RK4 …）
+  目前标为 `provisional`，需确认。
+
+**C. 尚未决定的工程事项**
+
+* **O-7** `results/` 产物格式与命名；
+* **O-9** 开源许可证（**属法律决策，因此仓库与 `pyproject.toml` 均未添加 LICENSE**）；
+* **O-10** 是否引入 CI 及"参数污染检查"是否作为门禁。
+
+完整清单见 [`docs/architecture.md`](docs/architecture.md) §10。
+
+---
+
+## 汇报诚信要求
+
+引用本项目仿真结果时**必须**同时说明：这是**仿真**而非实物数据；所依据的假设编号
+（`assumption.md` A-01…A-12）；**Phase 5 之前状态反馈是理想的**（A-12）；
+参数文件 `schema_version` 与内容哈希；对应 git commit；以及**未通过**的验证条目。
 
 ---
 
