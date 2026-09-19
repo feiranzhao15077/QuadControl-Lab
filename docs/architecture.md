@@ -329,8 +329,8 @@ def step(f, state, dt, **kwargs) -> next_state
 | **3B-3a** | **Control Parameter System Migration** | `control` 组类型化（`RateControlParams`/`AttitudeControlParams`/`ControlLimits`）· `quad_params.yaml` schema **2.3.0** + 基准控制值（19 键，CH/DV 可复算）· `ParamLoader` 新校验 CL-4/CL-5 + 未知键拒绝 · `tests/unit/test_control_params.py` · `docs/control/phase3b3a_decisions.md`；裁决 D-045…D-051 | ✅ 已交付（审核通过） |
 | **3B-3b-0** | **Controller Implementation Study** | `docs/reference_projects/controller_implementation_reference.md`（PX4/Crazyflie/Betaflight/ArduPilot 的实现层对照，证据分【P】/【S】/【G】三级） | ✅ 已交付 |
 | **3B-3b-1** | **Rate Controller Implementation** | `controllers/`（`reference.py` + `rate/`：`RateController`、`RateControlStatus`、开关/饱和枚举）· `tests/unit/test_rate_controller.py`（43 项，R1-V-01…13）· `docs/control/phase3b3b1_decisions.md`（CL-6…CL-10） | ✅ 已交付（待审核） |
-| 3B-3b-2 | Attitude Controller Implementation | `controllers/attitude/`；`R2-V-*` 验证（含跨环恒等 R2-V-11） | 计划（未开始） |
-| 4 | Altitude & Position Control | `controllers/position`（含高度环，CF-7） | 建议 |
+| **3B-3b-2** | **Attitude Controller Implementation** | `controllers/attitude/`（`AttitudeController` · `AttitudeControlStatus` · 四元数原语）· `controllers/reference.py` 新增 **`AttitudeReference`**（输入对象，AT-I4）· `tests/unit/test_attitude_controller.py`（59 项，R2-V-01…13）· `docs/control/phase3b3b2_decisions.md`（CL-11…CL-15） | ✅ 已交付（待审核） |
+| 4 | Altitude & Position Control | `controllers/position`（含高度环，CF-7） | 计划（未开始） |
 | 5 | State Estimation Interface | 估计器协议 + 理想/滤波实现 | 建议 |
 | 6 | Verification & Experiments | `simulation/integrator`、`experiments/` 场景、`tests/regression/` 基线、指标与图表 | 建议 |
 
@@ -382,6 +382,15 @@ def step(f, state, dt, **kwargs) -> next_state
 > **未实现姿态环**（属 3B-3b-2）、**未改** `core/**`、`configs/**`、`simulation/**`、
 > `experiments/**`、**未新增依赖**。实现过程中发现的两处真实缺陷（积分时序、
 > 状态查询残留）已在 `docs/control/phase3b3b1_decisions.md` §4 记录并修复。
+>
+> **Phase 3B-3b-2 明确不做：** 只实现**姿态环**。交付物是 `controllers/attitude/` 与
+> `AttitudeReference`（输入对象）以及 `tests/unit/test_attitude_controller.py`。
+> **未实现位置/高度环**（Phase 4）、**未做闭环仿真**（Phase 6）、**未改** `core/**`、
+> `configs/**`、`mixer`、`simulation/**`、`experiments/**`、**未新增依赖**。
+> 实现澄清 CL-11…CL-15 见 `docs/control/phase3b3b2_decisions.md`，
+> 其中 **CL-11 记录了设计文档 AT-10 一句"矩阵等价形式"的笔误**
+> （该式退化为 `2·w·v`，在 180° 姿态误差处归零）——实现坚持 AT-E3 的
+> `2·vec(q_e)` 约定，并用 90°/180° 两点把它钉死。
 
 ---
 

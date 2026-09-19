@@ -1,9 +1,18 @@
 # 姿态环数学设计 (Attitude Controller Mathematical Design)
 
-> **状态: FROZEN (Phase 3B-2 审核通过)**
-> 文档版本: `1.0.0` ｜ 阶段: **Phase 3B-2 — Attitude Controller Mathematical Design**
+> **状态: FROZEN (Phase 3B-2 审核通过；Phase 3B-3b-2 已实现)**
+> 文档版本: `1.1.0` ｜ 阶段: **Phase 3B-2 — Attitude Controller Mathematical Design**
 > 审核裁决: **D-041…D-044**（见 [`phase3b2_decisions.md`](phase3b2_decisions.md) 与
 > [`../architecture.md`](../architecture.md) §9/§10.6）
+> 实现: **Phase 3B-3b-2**（`controllers/attitude/`、`tests/unit/test_attitude_controller.py`）；
+> 实现澄清 **CL-11…CL-15** 见 [`phase3b3b2_decisions.md`](phase3b3b2_decisions.md)
+>
+> **⚠️ 已知文档笔误（CL-11）**：AT-10 把"矩阵等价形式"写作
+> `2·(q_e,w·I₃ + [q_e,vec]×)·q_e,vec`。该式**不等价**：因 `[q_e,vec]×·q_e,vec ≡ 0`，
+> 它退化为 `2·q_e,w·vec(q_e)`，范数为 `sin θ`，在 **180° 姿态误差处归零**；
+> 而 AT-E3/AT-E4 冻结的 `2·vec(q_e)` 范数为 `2·sin(θ/2)`，在 180° 处取**最大值 2**。
+> **实现以 AT-E3 为准**，AT-C4a 的倾角比较也只在该空间成立。
+> 该笔误的更正在 [`phase3b3b2_decisions.md`](phase3b3b2_decisions.md) §5 登记（`R3B-O-10`）。
 > 基线: `HEAD = 67abea4`（Phase 2.6）+ Phase 3A 裁决 D-033…D-037 + Phase 3B-1 裁决 D-038…D-040
 > 上游依据: [`attitude_control_interface.md`](attitude_control_interface.md)（Phase 3A，FROZEN，AC-7 为误差定义）·
 > [`rate_controller_design.md`](rate_controller_design.md)（Phase 3B-1，FROZEN）·

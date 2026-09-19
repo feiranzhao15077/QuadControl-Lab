@@ -13,6 +13,9 @@ here describe *what a controller is told*, which is a control-layer concern:
   ``docs/theory/mixer_model.md`` §6.5.2).
 * :class:`AttitudeCommand` - the output of ``controllers/attitude`` and the
   reference input of ``controllers/rate`` (ruling D-041 / AT-I1).
+* :class:`AttitudeReference` - the attitude loop's *input*: the desired trajectory,
+  carrying the reference quaternion the command deliberately does not have
+  (Phase 3A §3.2 / AT-I4).
 
 DEPENDENCY RULE (D-038 / architecture rule A4)
 ---------------------------------------------
@@ -23,6 +26,6 @@ carry no configuration at all.
 
 from __future__ import annotations
 
-from controllers.reference import AllocationFeedback, AttitudeCommand
+from controllers.reference import AllocationFeedback, AttitudeCommand, AttitudeReference
 
-__all__ = ["AllocationFeedback", "AttitudeCommand"]
+__all__ = ["AllocationFeedback", "AttitudeCommand", "AttitudeReference"]

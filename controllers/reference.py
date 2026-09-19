@@ -36,11 +36,11 @@ import numpy as np
 if TYPE_CHECKING:  # pragma: no cover - typing only, no runtime dependency
     from core.mixer import AllocationFailure, AllocationResult
 
-__all__ = ["AllocationFeedback", "AttitudeCommand"]
+__all__ = ["AllocationFeedback", "AttitudeCommand", "AttitudeReference"]
 
 #: Number of body axes; every vector here is Body FLU ``[x, y, z]``.
 VECTOR_SIZE = 3
-#: Quaternion storage length (not used here, but keeps the convention visible).
+#: Quaternion storage length, scalar-first ``[w, x, y, z]`` (C-12).
 QUATERNION_SIZE = 4
 
 
@@ -162,3 +162,58 @@ class AttitudeCommand:
     def has_alpha_ff(self) -> bool:
         """Whether an acceleration feedforward was supplied (AT-24)."""
         return self.alpha_ref_body_radps2 is not None
+
+
+@dataclass(frozen=True, slots=True)
+class AttitudeReference:
+    """What the attitude loop is asked to track (Phase 3A §3.2 / AT-I4).
+
+    This is the **input** counterpart of :class:`AttitudeCommand`, and the two are
+    separate types on purpose. They carry the same rate/acceleration pair, but the
+    quaternion belongs only to the reference: emitting it from the attitude loop
+    would suggest the loop returns an attitude, which it does not - it returns a
+    rate reference for the rate loop (AT-C3).
+
+    ``q_ref_wb``
+        Desired attitude, ``body_ref -> world``, scalar-first unit quaternion
+        (AC-6). Required: a reference without an attitude is not a reference.
+    ``omega_ref_ff_body_radps``
+        Optional angular velocity feedforward, rad/s, Body FLU - the reference
+        trajectory's own body rate (AT-23). Absent means explicit zero.
+    ``alpha_ref_body_radps2``
+        Optional angular acceleration feedforward, rad/s^2, Body FLU. Absent means
+        explicit zero and the loop still returns an explicit zero vector (AT-24).
+    """
+
+    q_ref_wb: np.ndarray
+    omega_ref_ff_body_radps: np.ndarray | None = None
+    alpha_ref_body_radps2: np.ndarray | None = None
+
+    def __post_init__(self) -> None:
+        array = np.asarray(self.q_ref_wb, dtype=float).reshape(-1)
+        if array.shape != (QUATERNION_SIZE,):
+            raise ValueError(
+                f"q_ref_wb must have {QUATERNION_SIZE} components, scalar-first (C-12)"
+            )
+        if not np.all(np.isfinite(array)):
+            raise ValueError("q_ref_wb contains a non-finite component")
+        if float(np.linalg.norm(array)) <= 0.0:
+            raise ValueError("q_ref_wb has zero norm: no attitude can be recovered (C-13)")
+        frozen_q = np.array(array, dtype=float, copy=True)
+        frozen_q.setflags(write=False)
+        object.__setattr__(self, "q_ref_wb", frozen_q)
+
+        for name, value in (
+            ("omega_ref_ff_body_radps", self.omega_ref_ff_body_radps),
+            ("alpha_ref_body_radps2", self.alpha_ref_body_radps2),
+        ):
+            if value is None:
+                continue
+            vector = np.asarray(value, dtype=float)
+            if vector.shape != (VECTOR_SIZE,):
+                raise ValueError(f"{name} must have shape ({VECTOR_SIZE},) in Body FLU")
+            if not np.all(np.isfinite(vector)):
+                raise ValueError(f"{name} contains a non-finite component")
+            frozen = np.array(vector, dtype=float, copy=True)
+            frozen.setflags(write=False)
+            object.__setattr__(self, name, frozen)
