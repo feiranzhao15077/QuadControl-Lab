@@ -162,6 +162,7 @@ def test_dependency__simulation_imports_only_allowed_layers() -> None:
         "core.params",
         "core.motor",
         "core.dynamics",
+        "core.contracts",
         "controllers",
     )
     offenders: list[str] = []

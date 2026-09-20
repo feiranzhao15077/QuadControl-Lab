@@ -19,9 +19,11 @@ from core.state import QuadState
 
 __all__ = [
     "ControllerObservation",
+    "FieldValidity",
     "ObservationProviderProtocol",
     "ObservationProviderStatus",
     "ObservationSource",
+    "ObservationValidity",
 ]
 
 MeasurementT = TypeVar("MeasurementT", contravariant=True)
@@ -33,6 +35,68 @@ class ObservationSource(StrEnum):
     ESTIMATED = "ESTIMATED"
     IDEAL_BENCHMARK = "IDEAL_BENCHMARK"
     TEST_FAKE = "TEST_FAKE"
+
+
+class FieldValidity(StrEnum):
+    """Validity of one state field in a controller observation."""
+
+    INVALID = "INVALID"
+    VALID = "VALID"
+
+
+@dataclass(frozen=True, slots=True)
+class ObservationValidity:
+    """Field-level validity carried alongside the unified :class:`QuadState`.
+
+    The state container remains a complete ``QuadState`` for structural compatibility,
+    but a provider may mark only the fields it actually estimates as valid.  Values of
+    fields marked ``INVALID`` are not estimates and must never be exposed to a
+    controller by the observation adapter.
+    """
+
+    position: FieldValidity
+    velocity: FieldValidity
+    attitude: FieldValidity
+    angular_velocity: FieldValidity
+
+    def __post_init__(self) -> None:
+        for name in ("position", "velocity", "attitude", "angular_velocity"):
+            value = getattr(self, name)
+            if not isinstance(value, FieldValidity):
+                raise TypeError(f"{name} must be a FieldValidity")
+
+    @classmethod
+    def all_valid(cls) -> ObservationValidity:
+        """Return the full-state validity used by the V1 benchmark path."""
+        return cls(
+            position=FieldValidity.VALID,
+            velocity=FieldValidity.VALID,
+            attitude=FieldValidity.VALID,
+            angular_velocity=FieldValidity.VALID,
+        )
+
+    @classmethod
+    def all_invalid(cls) -> ObservationValidity:
+        """Return the default field status for a legacy invalid observation."""
+        return cls(
+            position=FieldValidity.INVALID,
+            velocity=FieldValidity.INVALID,
+            attitude=FieldValidity.INVALID,
+            angular_velocity=FieldValidity.INVALID,
+        )
+
+    @property
+    def is_complete(self) -> bool:
+        """Whether every state field is explicitly valid."""
+        return all(
+            value is FieldValidity.VALID
+            for value in (
+                self.position,
+                self.velocity,
+                self.attitude,
+                self.angular_velocity,
+            )
+        )
 
 
 class ObservationProviderStatus(StrEnum):
@@ -65,10 +129,11 @@ class ObservationProviderProtocol(Protocol[MeasurementT]):
     """Measurement-to-observation boundary frozen by D-066.
 
     A provider owns only the transformation from an explicit measurement to a committed
-    controller observation. Implementations may hold estimator state, but they must not
-    read plant truth, call a controller, advance simulation time, or silently fall back to
-    ``IDEAL_BENCHMARK``. ``None`` represents the initialization case where no complete
-    observation exists yet.
+    controller observation. Implementations may return a partial observation whose
+    ``field_validity`` identifies exactly which state fields are estimated. They may hold
+    estimator state, but they must not read plant truth, call a controller, advance
+    simulation time, or silently fall back to ``IDEAL_BENCHMARK``. ``None`` represents
+    the initialization case where no observation payload exists yet.
     """
 
     @property
@@ -130,18 +195,22 @@ _ALLOWED_PROVIDER_TRANSITIONS: dict[
 
 @dataclass(frozen=True, slots=True)
 class ControllerObservation:
-    """Immutable complete-state observation accepted at the controller boundary.
+    """Immutable controller observation with aggregate and field-level validity.
 
-    ``validity`` is whole-observation validity: ``True`` means every state component the
-    current controller requires is available for use.  The object stores its simulation
-    timestamp only.  Observation age, stale thresholds, and stale decisions belong to a
-    future scheduler/control boundary and are deliberately absent.
+    ``state`` remains the unified ``QuadState`` numerical carrier. ``validity`` is kept as
+    the aggregate boolean used by the existing V1 runner: it is ``True`` only when every
+    field is valid. ``field_validity`` records which fields the provider actually
+    estimates, allowing an attitude-only provider to mark position and velocity invalid
+    without pretending that their carrier values are estimates. The object stores its
+    simulation timestamp only. Observation age, stale thresholds, and stale decisions
+    belong to a scheduler/control boundary and are deliberately absent.
     """
 
     state: QuadState
     timestamp: float
     validity: bool
     source: ObservationSource
+    field_validity: ObservationValidity | None = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.state, QuadState):
@@ -152,7 +221,25 @@ class ControllerObservation:
         if not isfinite(timestamp) or timestamp < 0.0:
             raise ValueError("timestamp must be finite and non-negative")
         if type(self.validity) is not bool:
-            raise TypeError("validity must be a bool representing the whole observation")
+            raise TypeError(
+                "validity must be a bool representing whole observation aggregate validity"
+            )
         if not isinstance(self.source, ObservationSource):
             raise TypeError("source must be an explicit ObservationSource")
+        if self.field_validity is None:
+            field_validity = (
+                ObservationValidity.all_valid()
+                if self.validity
+                else ObservationValidity.all_invalid()
+            )
+        elif not isinstance(self.field_validity, ObservationValidity):
+            raise TypeError("field_validity must be an ObservationValidity")
+        else:
+            field_validity = self.field_validity
+        if self.validity != field_validity.is_complete:
+            raise ValueError(
+                "validity must equal field_validity.is_complete; partial observations "
+                "must use validity=False"
+            )
         object.__setattr__(self, "timestamp", timestamp)
+        object.__setattr__(self, "field_validity", field_validity)

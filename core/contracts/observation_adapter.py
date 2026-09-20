@@ -14,7 +14,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from math import isfinite
 
-from core.contracts.observation import ControllerObservation, ObservationSource
+from core.contracts.observation import (
+    ControllerObservation,
+    ObservationSource,
+    ObservationValidity,
+)
 from core.state import QuadState
 
 __all__ = ["ObservationAdapter", "ObservationAdapterResult"]
@@ -24,17 +28,18 @@ __all__ = ["ObservationAdapter", "ObservationAdapterResult"]
 class ObservationAdapterResult:
     """Explicit result of adapting one controller observation.
 
-    ``controller_state`` is the exact state input expected by ``ControllerPipeline`` when
-    ``validity`` is true.  It is ``None`` when validity is false, which prevents invalid
-    data from crossing the controller boundary while leaving subsequent policy undecided.
-    Source, timestamp, and validity are retained unchanged for logging and future boundary
-    decisions.
+    ``controller_state`` is the exact state input expected by ``ControllerPipeline`` only
+    when aggregate and field-level validity are both complete. It is ``None`` for a
+    partial or invalid observation, which prevents an incomplete state from crossing the
+    controller boundary. Source, timestamp, aggregate validity, and field validity are
+    retained for logging and future boundary decisions; no field is filled by this class.
     """
 
     controller_state: QuadState | None
     timestamp: float
     validity: bool
     source: ObservationSource
+    field_validity: ObservationValidity | None = None
 
     def __post_init__(self) -> None:
         if isinstance(self.timestamp, bool) or not isinstance(self.timestamp, (int, float)):
@@ -43,21 +48,41 @@ class ObservationAdapterResult:
         if not isfinite(timestamp) or timestamp < 0.0:
             raise ValueError("timestamp must be finite and non-negative")
         if type(self.validity) is not bool:
-            raise TypeError("validity must be a bool")
+            raise TypeError(
+                "validity must be a bool representing whole observation aggregate validity"
+            )
         if not isinstance(self.source, ObservationSource):
             raise TypeError("source must be an ObservationSource")
+        if self.field_validity is None:
+            field_validity = (
+                ObservationValidity.all_valid()
+                if self.validity
+                else ObservationValidity.all_invalid()
+            )
+        elif not isinstance(self.field_validity, ObservationValidity):
+            raise TypeError("field_validity must be an ObservationValidity")
+        else:
+            field_validity = self.field_validity
+        if self.validity != field_validity.is_complete:
+            raise ValueError(
+                "validity must equal field_validity.is_complete; partial results "
+                "must use validity=False"
+            )
         if self.validity and self.controller_state is None:
             raise ValueError("a valid adapter result requires controller_state")
         if not self.validity and self.controller_state is not None:
-            raise ValueError("an invalid adapter result cannot expose controller_state")
+            raise ValueError(
+                "an invalid or incomplete adapter result cannot expose controller_state"
+            )
         if self.controller_state is not None and not isinstance(self.controller_state, QuadState):
             raise TypeError("controller_state must be a QuadState or None")
         object.__setattr__(self, "timestamp", timestamp)
+        object.__setattr__(self, "field_validity", field_validity)
 
     @property
     def ready(self) -> bool:
         """Whether the result contains a state that may be passed to the pipeline."""
-        return self.validity
+        return self.validity and self.field_validity is not None and self.field_validity.is_complete
 
 
 class ObservationAdapter:
@@ -73,4 +98,5 @@ class ObservationAdapter:
             timestamp=observation.timestamp,
             validity=observation.validity,
             source=observation.source,
+            field_validity=observation.field_validity,
         )
