@@ -52,6 +52,13 @@ __all__ = ["IdealImu", "ImuMeasurement", "SensorModelProtocol"]
 _VECTOR_SIZE = 3
 
 
+def _validate_time_s(time_s: float) -> float:
+    """Return a valid simulation timestamp without consulting a host clock."""
+    if not np.isfinite(time_s) or time_s < 0.0:
+        raise ValueError(f"time_s must be finite and >= 0, got {time_s!r}")
+    return float(time_s)
+
+
 @dataclass(frozen=True, slots=True)
 class ImuMeasurement:
     """One IMU sample, in the frames an IMU actually reports.
@@ -76,8 +83,7 @@ class ImuMeasurement:
             frozen = np.array(array, dtype=float, copy=True)
             frozen.setflags(write=False)
             object.__setattr__(self, name, frozen)
-        if not np.isfinite(self.time_s):
-            raise ValueError("time_s must be finite")
+        object.__setattr__(self, "time_s", _validate_time_s(self.time_s))
 
 
 @runtime_checkable
@@ -135,8 +141,8 @@ class IdealImu:
         ):
             if not np.isfinite(value) or value < 0.0:
                 raise ValueError(f"{name} must be finite and >= 0, got {value!r}")
-        if not np.isfinite(gravity_mps2):
-            raise ValueError("gravity_mps2 must be finite")
+        if not np.isfinite(gravity_mps2) or gravity_mps2 <= 0.0:
+            raise ValueError(f"gravity_mps2 must be finite and > 0, got {gravity_mps2!r}")
 
         self._gyro_std = float(gyro_noise_std_radps)
         self._accel_std = float(accel_noise_std_mps2)
@@ -172,15 +178,18 @@ class IdealImu:
         caller obtains from the state derivative; see :class:`SensorModelProtocol` for why
         it is not read from the state. When omitted it is taken as zero.
         """
+        sample_time_s = _validate_time_s(time_s)
         if acceleration_world_mps2 is None:
             true_acceleration = np.zeros(_VECTOR_SIZE, dtype=float)
         else:
-            true_acceleration = np.asarray(acceleration_world_mps2, dtype=float).reshape(-1)
+            true_acceleration = np.asarray(acceleration_world_mps2, dtype=float)
             if true_acceleration.shape != (_VECTOR_SIZE,):
                 raise ValueError(
                     f"acceleration_world_mps2 must have {_VECTOR_SIZE} components, "
                     f"got shape {true_acceleration.shape}"
                 )
+            if not np.all(np.isfinite(true_acceleration)):
+                raise ValueError("acceleration_world_mps2 contains a non-finite component")
 
         # The accelerometer reads specific force, so gravity is removed in the world frame
         # and the result rotated into the body frame. Doing this in the wrong order (or not
@@ -200,13 +209,20 @@ class IdealImu:
             accel = accel + self._generator.normal(0.0, self._accel_std, size=_VECTOR_SIZE)
 
         return ImuMeasurement(
-            time_s=float(time_s),
+            time_s=sample_time_s,
             angular_velocity_body_radps=gyro,
             specific_force_body_mps2=accel,
         )
 
     def advance_bias(self, *, dt_s: float) -> None:
-        """Advance the bias random walk over ``dt_s``. A no-op when the walk is disabled."""
+        """Advance bias over explicit simulation time; do not advance it while sampling.
+
+        A disabled random walk is a deterministic no-op and consumes no random numbers.
+        ``dt_s`` is still validated so an invalid simulation step cannot be hidden by a
+        zero baseline parameter.
+        """
+        if not np.isfinite(dt_s) or dt_s <= 0.0:
+            raise ValueError(f"dt_s must be finite and > 0, got {dt_s!r}")
         if self._bias_walk > 0.0:
             step = self._bias_walk * np.sqrt(dt_s)
             self._gyro_bias = self._gyro_bias + self._generator.normal(
@@ -214,5 +230,9 @@ class IdealImu:
             )
 
     def reset(self) -> None:
-        """Clear the bias. Explicit only - re-calibration is an event, not a side effect."""
+        """Clear bias without rewinding RNG state.
+
+        This represents an explicit re-calibration event. Replaying an entire simulation
+        means constructing a new model with the same seed, not calling ``reset``.
+        """
         self._gyro_bias = np.zeros(_VECTOR_SIZE, dtype=float)

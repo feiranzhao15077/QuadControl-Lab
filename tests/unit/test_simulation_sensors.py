@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import numpy as np
 import pytest
 
@@ -148,3 +150,78 @@ def test_sampling_does_not_modify_truth_or_acceleration_input() -> None:
 
     np.testing.assert_array_equal(state.as_vector(), state_before)
     np.testing.assert_array_equal(acceleration, acceleration_before)
+
+
+@pytest.mark.parametrize("time_s", [-1.0, np.nan, np.inf, -np.inf])
+def test_measurement_rejects_invalid_simulation_time(time_s: float) -> None:
+    with pytest.raises(ValueError, match="time_s must be finite and >= 0"):
+        ImuMeasurement(
+            time_s=time_s,
+            angular_velocity_body_radps=np.zeros(3),
+            specific_force_body_mps2=np.zeros(3),
+        )
+
+
+def test_invalid_sample_time_fails_before_consuming_noise() -> None:
+    state = stationary_state()
+    attempted = IdealImu(gyro_noise_std_radps=0.1, random_seed=43)
+    fresh = IdealImu(gyro_noise_std_radps=0.1, random_seed=43)
+
+    with pytest.raises(ValueError, match="time_s"):
+        attempted.sample(state=state, time_s=-0.01)
+
+    attempted_sample = attempted.sample(state=state, time_s=0.0)
+    fresh_sample = fresh.sample(state=state, time_s=0.0)
+    np.testing.assert_array_equal(
+        attempted_sample.angular_velocity_body_radps,
+        fresh_sample.angular_velocity_body_radps,
+    )
+
+
+@pytest.mark.parametrize(
+    "acceleration",
+    [
+        np.zeros(2),
+        np.zeros((1, 3)),
+        np.array([np.nan, 0.0, 0.0]),
+        np.array([np.inf, 0.0, 0.0]),
+    ],
+)
+def test_sample_rejects_malformed_world_acceleration(acceleration: np.ndarray) -> None:
+    with pytest.raises(ValueError, match="acceleration_world_mps2"):
+        IdealImu().sample(
+            state=stationary_state(),
+            time_s=0.0,
+            acceleration_world_mps2=acceleration,
+        )
+
+
+@pytest.mark.parametrize("gravity_mps2", [0.0, -1.0, np.nan, np.inf, -np.inf])
+def test_model_rejects_invalid_gravity(gravity_mps2: float) -> None:
+    with pytest.raises(ValueError, match="gravity_mps2 must be finite and > 0"):
+        IdealImu(gravity_mps2=gravity_mps2)
+
+
+@pytest.mark.parametrize("dt_s", [0.0, -0.01, np.nan, np.inf, -np.inf])
+def test_bias_advance_rejects_invalid_dt_even_when_walk_is_disabled(dt_s: float) -> None:
+    with pytest.raises(ValueError, match="dt_s must be finite and > 0"):
+        IdealImu(bias_random_walk=0.0).advance_bias(dt_s=dt_s)
+
+
+@pytest.mark.parametrize(
+    ("name", "factory"),
+    [
+        ("gyro_noise_std_radps", lambda: IdealImu(gyro_noise_std_radps=np.nan)),
+        ("gyro_noise_std_radps", lambda: IdealImu(gyro_noise_std_radps=np.inf)),
+        ("accel_noise_std_mps2", lambda: IdealImu(accel_noise_std_mps2=-1.0)),
+        ("accel_noise_std_mps2", lambda: IdealImu(accel_noise_std_mps2=np.nan)),
+        ("bias_random_walk", lambda: IdealImu(bias_random_walk=-1.0)),
+        ("bias_random_walk", lambda: IdealImu(bias_random_walk=np.inf)),
+    ],
+)
+def test_model_rejects_invalid_error_parameters(
+    name: str,
+    factory: Callable[[], IdealImu],
+) -> None:
+    with pytest.raises(ValueError, match=f"{name} must be finite and >= 0"):
+        factory()
