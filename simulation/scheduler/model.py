@@ -25,8 +25,9 @@ For each physics step the scheduler performs:
 
     1. sensor callback   - sample the state that is already available
     2. controller callback - decide using the most recent sample
-    3. dynamics callback - evaluate the derivative under that decision
-    4. integrator        - advance the state
+    3. plant-input callback - advance discrete plant state exactly once
+    4. dynamics callback - evaluate each stage under the held plant input
+    5. integrator        - advance the state
 
 Two properties follow, and both are load-bearing:
 
@@ -57,6 +58,7 @@ from simulation.integrator.model import IntegratorProtocol
 __all__ = [
     "ControlCallback",
     "DynamicsCallback",
+    "PlantInputCallback",
     "SchedulerHooks",
     "SensorCallback",
     "SimulationScheduler",
@@ -69,6 +71,11 @@ ControlCallback = Callable[[SimulationStep, object | None], object]
 #: Called once on sensor boundaries. The state is the committed ``x_k`` at the start of
 #: the physics step, never an RK4 stage state or the future ``x_{k+1}``.
 SensorCallback = Callable[[SimulationStep, np.ndarray], object]
+
+#: Called exactly once per physics step after any scheduled control update. This is the
+#: boundary for discrete actuator state advance. Its returned plant input is frozen by
+#: convention for all integrator stages in that physics step.
+PlantInputCallback = Callable[[SimulationStep, np.ndarray, object | None], object]
 
 #: Called by the integrator for each stage. It must be a side-effect-free evaluation of
 #: ``f(state_under_test, held_command)``: discrete motor, sensor, controller, clock and
@@ -89,6 +96,7 @@ class SchedulerHooks:
     on_dynamics: DynamicsCallback
     on_sensor: SensorCallback | None = None
     on_control: ControlCallback | None = None
+    on_plant_input: PlantInputCallback | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -184,25 +192,37 @@ class SimulationScheduler:
                 )
                 controlled = True
 
-            # 3. dynamics: the derivative under the current command, then
-            # 4. integrate: advance the state.
+            # 3. Advance discrete plant state exactly once and freeze its output for the
+            # complete numerical integration step. With no callback, the held command is
+            # the plant input, preserving the Phase 6-5-b generic callback behaviour.
+            plant_input = command
+            if hooks.on_plant_input is not None:
+                plant_state = np.array(state, dtype=float, copy=True)
+                plant_state.setflags(write=False)
+                plant_input = hooks.on_plant_input(step, plant_state, command)
+                self._require_clock_unchanged(
+                    expected_clock_index, callback_name="plant-input callback"
+                )
+
+            # 4. dynamics: evaluate every stage under the frozen plant input, then
+            # 5. integrate and commit the next state.
             #
             # The derivative closure freezes only the discrete step and held command. It
             # deliberately forwards ``state_under_test``: RK4 k1/k2/k3/k4 must evaluate
             # the dynamics at their own stage states rather than at x_k four times.
             current_step = step
-            current_command = command
+            current_plant_input = plant_input
             current_hooks = hooks
 
             def derivative(
                 state_under_test: np.ndarray,
                 *,
                 _step: SimulationStep = current_step,
-                _command: object | None = current_command,
+                _plant_input: object | None = current_plant_input,
                 _hooks: SchedulerHooks = current_hooks,
                 _expected_clock_index: int = expected_clock_index,
             ) -> np.ndarray:
-                evaluated = _hooks.on_dynamics(_step, state_under_test, _command)
+                evaluated = _hooks.on_dynamics(_step, state_under_test, _plant_input)
                 self._require_clock_unchanged(
                     _expected_clock_index, callback_name="dynamics callback"
                 )

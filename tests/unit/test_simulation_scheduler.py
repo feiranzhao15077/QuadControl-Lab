@@ -73,6 +73,11 @@ class _Command:
     sequence: int
 
 
+@dataclass(frozen=True, slots=True)
+class _PlantInput:
+    physics_step: int
+
+
 def test_held_command_is_identical_across_stages_and_until_next_control_boundary() -> None:
     commands_seen: list[object | None] = []
     produced: list[_Command] = []
@@ -104,6 +109,94 @@ def test_held_command_is_identical_across_stages_and_until_next_control_boundary
     assert produced == [_Command(sequence=0), _Command(sequence=2)]
     assert all(command is produced[0] for command in commands_seen[:8])
     assert all(command is produced[1] for command in commands_seen[8:12])
+
+
+def test_plant_input_updates_once_per_physics_step_and_is_held_across_rk4_stages() -> None:
+    commands: list[_Command] = []
+    command_at_plant_update: list[_Command] = []
+    plant_inputs_seen: list[object | None] = []
+    produced_plant_inputs: list[_PlantInput] = []
+
+    def control(step: SimulationStep, payload: object | None) -> _Command:
+        del payload
+        command = _Command(sequence=step.step_index)
+        commands.append(command)
+        return command
+
+    def plant_input(
+        step: SimulationStep, state: np.ndarray, held_command: object | None
+    ) -> _PlantInput:
+        del state
+        assert isinstance(held_command, _Command)
+        command_at_plant_update.append(held_command)
+        value = _PlantInput(physics_step=step.step_index)
+        produced_plant_inputs.append(value)
+        return value
+
+    def dynamics(
+        step: SimulationStep, state: np.ndarray, held_plant_input: object | None
+    ) -> np.ndarray:
+        del step, state
+        plant_inputs_seen.append(held_plant_input)
+        return np.zeros(STATE_DIMENSION)
+
+    clock = _clock(
+        dt_physics_s=0.1,
+        dt_control_s=0.2,
+        dt_sensor_s=0.1,
+        duration_s=0.3,
+    )
+    SimulationScheduler(clock=clock, integrator=RungeKutta4Integrator()).run(
+        initial_state=_initial_state(),
+        hooks=SchedulerHooks(
+            on_control=control,
+            on_plant_input=plant_input,
+            on_dynamics=dynamics,
+        ),
+    )
+
+    assert commands == [_Command(sequence=0), _Command(sequence=2)]
+    assert command_at_plant_update[0] is commands[0]
+    assert command_at_plant_update[1] is commands[0]
+    assert command_at_plant_update[2] is commands[1]
+    assert len(produced_plant_inputs) == 3
+    for physics_step, plant_value in enumerate(produced_plant_inputs):
+        stage_group = plant_inputs_seen[physics_step * 4 : (physics_step + 1) * 4]
+        assert all(value is plant_value for value in stage_group)
+
+
+def test_plant_input_callback_receives_only_the_committed_state() -> None:
+    committed_states: list[np.ndarray] = []
+
+    def plant_input(
+        step: SimulationStep, state: np.ndarray, command: object | None
+    ) -> None:
+        del step, command
+        assert not state.flags.writeable
+        committed_states.append(state.copy())
+
+    def dynamics(
+        step: SimulationStep, state: np.ndarray, plant_input_value: object | None
+    ) -> np.ndarray:
+        del step, state, plant_input_value
+        derivative = np.zeros(STATE_DIMENSION)
+        derivative[0] = 1.0
+        return derivative
+
+    clock = _clock(
+        dt_physics_s=0.1,
+        dt_control_s=0.1,
+        dt_sensor_s=0.1,
+        duration_s=0.2,
+    )
+    SimulationScheduler(clock=clock, integrator=RungeKutta4Integrator()).run(
+        initial_state=_initial_state(),
+        hooks=SchedulerHooks(on_plant_input=plant_input, on_dynamics=dynamics),
+    )
+
+    np.testing.assert_allclose(
+        [state[0] for state in committed_states], [0.0, 0.1], rtol=0.0, atol=1e-15
+    )
 
 
 def test_sensor_receives_only_committed_current_states() -> None:
@@ -182,7 +275,9 @@ def test_discrete_callbacks_and_clock_advance_once_per_physics_step() -> None:
     assert clock.step_index == 1
 
 
-@pytest.mark.parametrize("callback_kind", ["sensor", "control", "dynamics"])
+@pytest.mark.parametrize(
+    "callback_kind", ["sensor", "control", "plant_input", "dynamics"]
+)
 def test_callback_cannot_advance_simulation_clock(callback_kind: str) -> None:
     clock = _clock()
 
@@ -192,6 +287,12 @@ def test_callback_cannot_advance_simulation_clock(callback_kind: str) -> None:
 
     def control(step: SimulationStep, payload: object | None) -> None:
         del step, payload
+        clock.advance()
+
+    def plant_input(
+        step: SimulationStep, state: np.ndarray, command: object | None
+    ) -> None:
+        del step, state, command
         clock.advance()
 
     def dynamics(
@@ -205,6 +306,7 @@ def test_callback_cannot_advance_simulation_clock(callback_kind: str) -> None:
     hooks = SchedulerHooks(
         on_sensor=sensor if callback_kind == "sensor" else None,
         on_control=control if callback_kind == "control" else None,
+        on_plant_input=plant_input if callback_kind == "plant_input" else None,
         on_dynamics=dynamics,
     )
     with pytest.raises(ValueError, match="callbacks may not own simulation time"):

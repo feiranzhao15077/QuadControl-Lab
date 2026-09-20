@@ -10,6 +10,7 @@ from __future__ import annotations
 from simulation.scheduler.model import (
     ControlCallback,
     DynamicsCallback,
+    PlantInputCallback,
     SchedulerHooks,
     SensorCallback,
     SimulationScheduler,
@@ -19,6 +20,7 @@ from simulation.scheduler.model import (
 __all__ = [
     "ControlCallback",
     "DynamicsCallback",
+    "PlantInputCallback",
     "SchedulerHooks",
     "SensorCallback",
     "SimulationScheduler",
