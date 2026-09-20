@@ -1,0 +1,95 @@
+{
+  "artifacts": {
+    "events_json": "events.json",
+    "plot_data_csv": "plot_data.csv",
+    "timeseries_csv": "timeseries.csv"
+  },
+  "controller_config_identity": {
+    "pipeline": "ControllerPipeline(AttitudeController,RateController)",
+    "quad_params_schema_version": "2.4.0",
+    "quad_params_sha256": "c479b5efb961eb0669dd96bf542b37bf04cf40458797c828f7f244bd8b02ee28",
+    "simulation_baseline_id": "sim-baseline-1"
+  },
+  "experiment_id": "H-AP",
+  "experiment_schema_version": "1.0.0",
+  "fixed_parameters": {
+    "actuator_policy": "HOLD_LAST_VALID_COMMAND",
+    "control_rate_hz": 100.0,
+    "dt_control_s": 0.01,
+    "dt_observation_s": 0.01,
+    "dt_physics_s": 0.001,
+    "duration_s": 10.0,
+    "external_disturbance": "none",
+    "integrator": "rk4",
+    "integrator_fixed_step": true,
+    "observation_rate_hz": 100.0,
+    "observation_source": "IDEAL_BENCHMARK",
+    "physics_rate_hz": 1000.0,
+    "random_seed": 0,
+    "renormalise_quaternion": true,
+    "rotor_time_constant_s": 0.0
+  },
+  "input": {
+    "attitude_reference": {
+      "quaternion_wb": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roll_deg": 0.0
+    },
+    "collective_thrust_N": 9.80665,
+    "initial_condition_perturbation": {
+      "body_rate_x_radps": 0.0,
+      "body_rate_y_radps": 0.0,
+      "pitch_deg": 2.0,
+      "roll_deg": 0.0
+    },
+    "initial_state": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.9998476951563913,
+      0.0,
+      0.01745240643728351,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "interpretation_limit": "Finite-scenario simulation observation only; not proof of stability, robustness, guaranteed convergence, or real-flight applicability.",
+  "metric_summary": {
+    "allocation_failure_count": 0,
+    "final_attitude_geodesic_error_deg": 0.0009499458675221465,
+    "final_attitude_geodesic_error_rad": 1.6579683103975324e-05,
+    "final_body_rate_norm_radps": 3.3153988401861106e-06,
+    "full_rate_sample_count": 10000,
+    "max_altitude_deviation_m": 0.01576977401038504,
+    "max_attitude_geodesic_error_deg": 1.99996000203025,
+    "max_attitude_geodesic_error_rad": 0.03490588694362034,
+    "max_body_rate_norm_radps": 0.05935684724791706,
+    "max_horizontal_displacement_m": 1.6291101440355777,
+    "max_pre_normalization_quaternion_norm_error": 2.220446049250313e-16,
+    "motor_state_limiting_count": 0,
+    "non_finite_values_observed": false,
+    "not_settled_within_window": false,
+    "settling_time_s": 0.665,
+    "settling_tolerance_deg": 0.5
+  },
+  "phase": "6-6-2a",
+  "provenance": {
+    "git_commit": "1cbcf867dbb320da07c8559d0720d00545e022a0",
+    "parameter_hash": "c479b5efb961eb0669dd96bf542b37bf04cf40458797c828f7f244bd8b02ee28",
+    "quad_params_path": "configs/quad_params.yaml",
+    "quad_params_sha256": "c479b5efb961eb0669dd96bf542b37bf04cf40458797c828f7f244bd8b02ee28",
+    "simulation_baseline_id": "sim-baseline-1",
+    "simulation_params_path": "configs/simulation_params.yaml",
+    "simulation_params_sha256": "496812f44f18863643916c0a5d11fff48d77de5d0f3eef2a7b6ce7dd254c71df"
+  },
+  "scenario": "hover_initial_pitch_plus_2_deg"
+}
