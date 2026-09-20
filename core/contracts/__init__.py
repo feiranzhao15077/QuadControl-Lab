@@ -2,6 +2,13 @@
 
 from __future__ import annotations
 
+from core.contracts.actuator import (
+    ActuatorDecision,
+    ActuatorDecisionContext,
+    ActuatorDecisionStatus,
+    ActuatorFailureReason,
+    ActuatorPolicyProtocol,
+)
 from core.contracts.observation import (
     ControllerObservation,
     ObservationProviderStatus,
@@ -9,6 +16,11 @@ from core.contracts.observation import (
 )
 
 __all__ = [
+    "ActuatorDecision",
+    "ActuatorDecisionContext",
+    "ActuatorDecisionStatus",
+    "ActuatorFailureReason",
+    "ActuatorPolicyProtocol",
     "ControllerObservation",
     "ObservationProviderStatus",
     "ObservationSource",
