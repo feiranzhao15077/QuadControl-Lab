@@ -27,7 +27,7 @@ from core.params import QuadParams
 from core.state import QuadState
 from simulation.clock import SimulationStep
 from simulation.motors import RotorCommand
-from simulation.runner.assembly import SimulationPlant
+from simulation.runner.assembly import PlantInput, SimulationPlant
 from simulation.runner.model import SimulationLog, SimulationRunner, SimulationSpec
 from simulation.scheduler import SchedulerHooks
 
@@ -35,7 +35,9 @@ __all__ = [
     "ActuatorTrace",
     "ClosedLoopAssemblyError",
     "ClosedLoopSimulationLog",
+    "ControlTrace",
     "ObservationTrace",
+    "PlantTrace",
     "V1ClosedLoopRunner",
 ]
 
@@ -91,12 +93,34 @@ class ActuatorTrace:
 
 
 @dataclass(frozen=True, slots=True)
+class ControlTrace:
+    """One controller update with its fixed reference and returned command record."""
+
+    step_index: int
+    timestamp: float
+    reference: AttitudeReference
+    control_step: ControlStep
+
+
+@dataclass(frozen=True, slots=True)
+class PlantTrace:
+    """Actuator command and resulting rotor state at one physics boundary."""
+
+    step_index: int
+    timestamp: float
+    command: RotorCommand
+    plant_input: PlantInput
+
+
+@dataclass(frozen=True, slots=True)
 class ClosedLoopSimulationLog:
     """Formal simulation log plus closed-loop boundary provenance."""
 
     simulation: SimulationLog
     observations: tuple[ObservationTrace, ...]
+    controls: tuple[ControlTrace, ...]
     actuators: tuple[ActuatorTrace, ...]
+    plant_steps: tuple[PlantTrace, ...]
     random_seed: int
 
 
@@ -180,7 +204,9 @@ class V1ClosedLoopRunner:
         self._has_run = True
 
         observations: list[ObservationTrace] = []
+        controls: list[ControlTrace] = []
         actuators: list[ActuatorTrace] = []
+        plant_steps: list[PlantTrace] = []
         feedback: AllocationFeedback | None = None
 
         def observe(step: SimulationStep, committed_state: np.ndarray) -> object:
@@ -239,6 +265,14 @@ class V1ClosedLoopRunner:
                 dt_control_s=spec.dt_control_s,
                 feedback=feedback,
             )
+            controls.append(
+                ControlTrace(
+                    step_index=step.step_index,
+                    timestamp=step.time_s,
+                    reference=self._reference,
+                    control_step=control_step,
+                )
+            )
             outcome = self._allocator(
                 requested_wrench=control_step.wrench,
                 params=self._params,
@@ -277,10 +311,30 @@ class V1ClosedLoopRunner:
                 )
             return command
 
+        def advance_plant(
+            step: SimulationStep,
+            committed_state: np.ndarray,
+            command: object | None,
+        ) -> PlantInput:
+            if not isinstance(command, RotorCommand):
+                raise ClosedLoopAssemblyError(
+                    "plant boundary requires the RotorCommand selected by actuator policy"
+                )
+            plant_input = self._plant.advance_input(step, committed_state, command)
+            plant_steps.append(
+                PlantTrace(
+                    step_index=step.step_index,
+                    timestamp=step.time_s,
+                    command=command,
+                    plant_input=plant_input,
+                )
+            )
+            return plant_input
+
         hooks = SchedulerHooks(
             on_sensor=observe,
             on_control=control,
-            on_plant_input=self._plant.advance_input,
+            on_plant_input=advance_plant,
             on_dynamics=self._plant.state_derivative,
         )
         simulation = self._runner.run(
@@ -298,6 +352,8 @@ class V1ClosedLoopRunner:
         return ClosedLoopSimulationLog(
             simulation=simulation,
             observations=tuple(observations),
+            controls=tuple(controls),
             actuators=tuple(actuators),
+            plant_steps=tuple(plant_steps),
             random_seed=random_seed,
         )

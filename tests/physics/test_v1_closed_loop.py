@@ -138,7 +138,9 @@ def test_single_step_closes_formal_attitude_control_chain(params: QuadParams) ->
 
     assert log.simulation.steps == 1
     assert len(log.observations) == 1
+    assert len(log.controls) == 1
     assert len(log.actuators) == 1
+    assert len(log.plant_steps) == 1
     assert log.actuators[0].decision.status is ActuatorDecisionStatus.ACCEPTED
     assert np.all(np.isfinite(log.simulation.final_state))
 

@@ -11,7 +11,9 @@ from simulation.runner.closed_loop import (
     ActuatorTrace,
     ClosedLoopAssemblyError,
     ClosedLoopSimulationLog,
+    ControlTrace,
     ObservationTrace,
+    PlantTrace,
     V1ClosedLoopRunner,
 )
 from simulation.runner.model import SimulationLog, SimulationRunner, SimulationSpec
@@ -20,8 +22,10 @@ __all__ = [
     "ActuatorTrace",
     "ClosedLoopAssemblyError",
     "ClosedLoopSimulationLog",
+    "ControlTrace",
     "ObservationTrace",
     "PlantInput",
+    "PlantTrace",
     "SimulationLog",
     "SimulationPlant",
     "SimulationRunner",
