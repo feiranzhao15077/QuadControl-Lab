@@ -64,15 +64,31 @@ def executable_source(path: str | Path) -> str:
     return ast.unparse(executable_tree(path))
 
 
-def imported_modules(path: str | Path) -> set[str]:
+def imported_modules(path: str | Path, *, runtime_only: bool = False) -> set[str]:
     """Every module name ``path`` imports, at any nesting depth.
 
     Both ``import a.b`` and ``from a.b import c`` are recorded as ``"a.b"``. Nested
     imports inside functions are included on purpose: a deferred import is still a
     dependency, and a scan that missed it would be trivially evaded.
+
+    ``runtime_only=True`` excludes imports guarded by ``if TYPE_CHECKING:``. That
+    distinction matters for layer rules: a type-only import still creates a static
+    dependency that mypy will enforce, but it does **not** put the module on the runtime
+    import graph, and the project's layering rules are about the latter (see ``P5-O-1``,
+    where a controller importing the parameter loader at run time was the actual defect).
     """
+    tree = ast.parse(Path(path).read_text(encoding="utf-8"))
+
+    guarded: set[int] = set()
+    if runtime_only:
+        for node in ast.walk(tree):
+            if isinstance(node, ast.If) and getattr(node.test, "id", None) == "TYPE_CHECKING":
+                guarded.update(id(inner) for inner in ast.walk(node))
+
     names: set[str] = set()
-    for node in ast.walk(ast.parse(Path(path).read_text(encoding="utf-8"))):
+    for node in ast.walk(tree):
+        if runtime_only and id(node) in guarded:
+            continue
         if isinstance(node, ast.Import):
             names.update(alias.name for alias in node.names)
         elif isinstance(node, ast.ImportFrom) and node.module:
