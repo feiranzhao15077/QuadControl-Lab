@@ -39,10 +39,11 @@ random walk is implemented here because it is pure bookkeeping with no physics c
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
 import numpy as np
+
+from core.contracts.measurement import ImuMeasurement
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
     from core.state import QuadState
@@ -57,33 +58,6 @@ def _validate_time_s(time_s: float) -> float:
     if not np.isfinite(time_s) or time_s < 0.0:
         raise ValueError(f"time_s must be finite and >= 0, got {time_s!r}")
     return float(time_s)
-
-
-@dataclass(frozen=True, slots=True)
-class ImuMeasurement:
-    """One IMU sample, in the frames an IMU actually reports.
-
-    ``angular_velocity_body_radps`` is Body FLU. ``specific_force_body_mps2`` is Body FLU
-    and is a **specific force** (what an accelerometer measures), not an acceleration.
-    ``time_s`` is simulated time, so a consumer can detect a stale sample without resorting
-    to a host clock.
-    """
-
-    time_s: float
-    angular_velocity_body_radps: np.ndarray
-    specific_force_body_mps2: np.ndarray
-
-    def __post_init__(self) -> None:
-        for name in ("angular_velocity_body_radps", "specific_force_body_mps2"):
-            array = np.asarray(getattr(self, name), dtype=float).reshape(-1)
-            if array.shape != (_VECTOR_SIZE,):
-                raise ValueError(f"{name} must have {_VECTOR_SIZE} components, got {array.shape}")
-            if not np.all(np.isfinite(array)):
-                raise ValueError(f"{name} contains a non-finite component")
-            frozen = np.array(array, dtype=float, copy=True)
-            frozen.setflags(write=False)
-            object.__setattr__(self, name, frozen)
-        object.__setattr__(self, "time_s", _validate_time_s(self.time_s))
 
 
 @runtime_checkable

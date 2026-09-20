@@ -10,8 +10,10 @@ from core.contracts.actuator import (
     ActuatorPolicyProtocol,
 )
 from core.contracts.actuator_policy import V1ActuatorPolicy
+from core.contracts.measurement import ImuMeasurement
 from core.contracts.observation import (
     ControllerObservation,
+    ObservationProviderProtocol,
     ObservationProviderStatus,
     ObservationSource,
 )
@@ -23,6 +25,8 @@ __all__ = [
     "ActuatorFailureReason",
     "ActuatorPolicyProtocol",
     "ControllerObservation",
+    "ImuMeasurement",
+    "ObservationProviderProtocol",
     "ObservationProviderStatus",
     "ObservationSource",
     "V1ActuatorPolicy",

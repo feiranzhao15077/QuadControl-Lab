@@ -13,14 +13,18 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import StrEnum
 from math import isfinite
+from typing import Protocol, TypeVar, runtime_checkable
 
 from core.state import QuadState
 
 __all__ = [
     "ControllerObservation",
+    "ObservationProviderProtocol",
     "ObservationProviderStatus",
     "ObservationSource",
 ]
+
+MeasurementT = TypeVar("MeasurementT", contravariant=True)
 
 
 class ObservationSource(StrEnum):
@@ -54,6 +58,32 @@ class ObservationProviderStatus(StrEnum):
         if not isinstance(next_status, ObservationProviderStatus):
             raise TypeError("next_status must be an ObservationProviderStatus")
         return next_status in _ALLOWED_PROVIDER_TRANSITIONS[self]
+
+
+@runtime_checkable
+class ObservationProviderProtocol(Protocol[MeasurementT]):
+    """Measurement-to-observation boundary frozen by D-066.
+
+    A provider owns only the transformation from an explicit measurement to a committed
+    controller observation. Implementations may hold estimator state, but they must not
+    read plant truth, call a controller, advance simulation time, or silently fall back to
+    ``IDEAL_BENCHMARK``. ``None`` represents the initialization case where no complete
+    observation exists yet.
+    """
+
+    @property
+    def status(self) -> ObservationProviderStatus:
+        """Return the provider lifecycle status."""
+
+    def update(
+        self,
+        measurement: MeasurementT,
+        time_s: float,
+    ) -> ControllerObservation | None:
+        """Consume one measurement at explicit simulation time."""
+
+    def reset(self) -> None:
+        """Clear provider-owned state and return to the uninitialized lifecycle."""
 
 
 _ALLOWED_PROVIDER_TRANSITIONS: dict[
