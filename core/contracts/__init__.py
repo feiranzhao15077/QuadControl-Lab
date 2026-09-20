@@ -9,6 +9,7 @@ from core.contracts.actuator import (
     ActuatorFailureReason,
     ActuatorPolicyProtocol,
 )
+from core.contracts.actuator_policy import V1ActuatorPolicy
 from core.contracts.observation import (
     ControllerObservation,
     ObservationProviderStatus,
@@ -24,4 +25,5 @@ __all__ = [
     "ControllerObservation",
     "ObservationProviderStatus",
     "ObservationSource",
+    "V1ActuatorPolicy",
 ]
