@@ -75,9 +75,10 @@ RotorCommand | explicit no-command outcome
 PlantInput
 ```
 
-D-065 does not choose a failure action. It freezes the ownership, information flow,
-lifecycle, and audit requirements that must govern any later selection. The V1 failure
-action remains deferred.
+D-065 first froze the ownership, information flow, lifecycle, and audit requirements.
+The later Phase 6-5-d3-b decision selected `HOLD_LAST_VALID_COMMAND` as the V1 failure
+action. Section 9 records that amendment and aligns this ADR with the implementation
+introduced by commit `2f523ac`.
 
 ## 📚 2. Existing frozen constraints
 
@@ -200,7 +201,8 @@ The names and concrete log schema remain outside this proposal.
 
 ## 📊 5. Candidate policy analysis
 
-No option in this section is selected as the V1 default by D-065.
+The options below are retained as the original design comparison. The later amendment in
+Section 9 selects Option A for V1; the other options remain unselected.
 
 ### 5.1 Option A — Hold previous actuator command
 
@@ -405,8 +407,9 @@ Frozen contract invariants:
 - `simulation_step` supplies all time information;
 - `decide` runs once per allocation boundary, not once per RK stage.
 
-Concrete Python types, `decision_status` enum values, package location, policy-state
-representation, and exception semantics remain deferred until the V1 action is selected.
+The shared contract and V1 implementation now define the concrete status vocabulary and
+policy-owned command history. Alternative policies and their exception semantics remain
+deferred.
 
 ## ⚠️ 8. Consequences and unresolved decisions
 
@@ -429,24 +432,18 @@ representation, and exception semantics remain deferred until the V1 action is s
   actuator command.
 - A future logging schema must represent several independent event classes.
 
-### 8.3 Items requiring human decision
+### 8.3 Remaining items requiring human decision
 
-1. Which candidate policy, if any, becomes the default formal-simulation behavior?
-2. What happens on the first failure when no prior valid command exists?
-3. Is policy state stateless, hold-last, timeout-based, or latched?
-4. What releases a fallback after allocation recovery?
-5. May an experiment explicitly authorize termination, and at what point is the failure
+1. May an experiment explicitly authorize termination, and at what point is the failure
    step committed?
-6. Which package owns `ActuatorPolicy`, `ActuatorDecision`, and policy state?
-7. Which component constructs a valid fallback command without adding hidden config?
-8. What is the concrete logging schema for allocation outcome and actuator decision?
-9. How are `tau_m_s = 0` and `tau_m_s > 0` tested under each approved action?
-10. Does a no-command decision pause, fail loudly, or require an upstream experiment policy?
+2. What is the final logging schema for allocation outcome and actuator decision?
+3. How are `tau_m_s = 0` and `tau_m_s > 0` tested under each future alternative action?
+4. Does a no-command decision outside V1 pause, fail loudly, or require an upstream
+   experiment policy?
 
 ## 📍 9. Approved decision set
 
-The following architecture decisions are approved and frozen. They do not approve a
-concrete V1 failure action:
+The following architecture decisions are approved and frozen:
 
 1. Introduce `ActuatorPolicy` as an independent strategy boundary between allocation
    outcome and actuator command.
@@ -462,10 +459,20 @@ concrete V1 failure action:
    limitation as separate event classes.
 8. Assign first failure, repeated failure, recovery, reset, and logging lifecycle management
    to `ActuatorPolicy`.
-9. Do not select hold-last, zero-command, reject-step, terminate-simulation, or
-   injected-fallback behavior as the V1 default. V1 failure action is deferred.
-10. Keep Phase 6-5-d blocked until a concrete failure action and D-064 observation wiring
-    are separately authorized.
+9. Select `HOLD_LAST_VALID_COMMAND` as the V1 allocation-failure action with these exact
+   semantics:
+   - allocation success stores the new valid `RotorCommand` and returns `ACCEPTED`;
+   - allocation failure with command history returns the last valid `RotorCommand` and
+     returns `HOLD`;
+   - allocation failure without command history returns `FAILED` with no fabricated
+     `RotorCommand`;
+   - a subsequent allocation success replaces the stored command and returns `ACCEPTED`.
+10. Preserve the original `AllocationFailure` event and failure reason on every failure.
+    A held command is not mixer clipping, allocation success, or controller saturation.
+11. Keep zero-command, reject-step, terminate-simulation, and injected-fallback behavior
+    unselected for V1.
+12. Record implementation of the approved V1 policy in
+    `core/contracts/actuator_policy.py` at commit `2f523ac`.
 
 ## 🚫 10. Status and stop condition
 
@@ -477,7 +484,7 @@ ADR index registration:
 Performed
 
 ActuatorPolicy implementation:
-Not authorized
+V1 HOLD_LAST_VALID_COMMAND implemented by commit 2f523ac
 
 Controller / mixer / motor / runner changes:
 Not authorized
@@ -485,9 +492,10 @@ Not authorized
 Config / schema changes:
 Not authorized
 
-Phase 6-5-d:
-Blocked
+Phase 6-5-d observation/actuator contracts and minimal benchmark assembly:
+Completed in subsequent approved stages
 ```
 
-This document stops at architecture contract approval. It does not select a default
-actuator failure action or authorize closed-loop implementation.
+This document records the architecture contract and the later V1 policy selection. It
+does not authorize another fallback strategy or reinterpret a held command as successful
+allocation.

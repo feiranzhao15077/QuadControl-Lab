@@ -320,14 +320,16 @@ The associated constraints are:
 Provider initialization belongs to provider lifecycle state, not to
 `ControllerObservation`.
 
-The frozen status values are:
+The frozen status values are synchronized with the implemented shared contract in
+`core/contracts/observation.py`:
 
 | Status | Meaning |
 |---|---|
 | `UNINITIALIZED` | Required initialization data have not yet been accepted |
-| `INITIALIZING` | Initialization is in progress and no usable observation is available yet |
 | `READY` | The provider may produce a complete valid observation |
-| `FAILED` | The provider cannot currently produce a valid observation because of an explicit failure |
+| `STALE` | The last committed observation exists but is no longer fresh enough for normal use |
+| `INVALID` | The provider cannot currently produce a complete usable observation |
+| `RESET` | Reset has been requested or completed; the provider must return to `UNINITIALIZED` before becoming `READY` |
 
 Provider status describes lifecycle; observation validity describes one committed data
 item. The two must not be conflated.
@@ -372,6 +374,39 @@ rate. The scheduler must eventually define:
 
 Those rate relationships remain a scheduling decision. D-064 freezes only that updates
 and reads are separate and use explicit simulation time.
+
+### 10.1 Approved IDEAL_BENCHMARK wiring
+
+The benchmark-only path implemented after this ADR is explicitly frozen as:
+
+```text
+committed true QuadState
+    ↓
+ControllerObservation(source=IDEAL_BENCHMARK)
+    ↓
+ObservationAdapter
+    ↓
+numerically identical QuadState
+    ↓
+ControllerPipeline
+```
+
+This is an intentionally labelled truth-state-feedback benchmark. It is permitted only
+when the experiment explicitly selects and records `IDEAL_BENCHMARK`. It is not the
+default production observation path.
+
+The following distinctions are mandatory:
+
+```text
+IDEAL_BENCHMARK
+≠ ImuMeasurement feedback
+≠ estimator output
+≠ sensor fusion
+≠ deployable observation architecture
+```
+
+The existence of this benchmark path does not establish IMU-based state feedback. No
+measurement-to-observation estimator or sensor-fusion bridge is implied.
 
 ---
 
@@ -461,7 +496,9 @@ Advantage: preserves the existing controller API.
 
 Cost: the adapter and architecture tests must prevent direct truth bypass.
 
-D-064 does not select either option.
+D-064 originally left both options open. The later Phase 6-5-d3-a approval selected this
+adapter path without changing `ControllerPipeline`; `core/contracts/observation_adapter.py`
+implements the validated boundary.
 
 ---
 
@@ -493,8 +530,8 @@ The following items are approved and frozen:
 5. Restrict source use to logging, provenance, experiment classification, and tests.
 6. Adopt `ObservationProvider` as the measurement-to-observation boundary.
 7. Separate provider update from controller read.
-8. Adopt `ObservationProviderStatus` with `UNINITIALIZED`, `INITIALIZING`, `READY`, and
-   `FAILED`.
+8. Adopt `ObservationProviderStatus` with `UNINITIALIZED`, `READY`, `STALE`, `INVALID`,
+   and `RESET`, including the transition constraints frozen by the shared contract.
 9. Keep initialization state outside `ControllerObservation`.
 10. Store observation timestamp and derive age from `SimulationClock`.
 11. Assign stale-threshold ownership to the scheduler/control boundary.
@@ -503,8 +540,11 @@ The following items are approved and frozen:
 13. Use `core/contracts/observation.py` as the shared contract location.
 14. Keep the current `ControllerPipeline` API unchanged in D-064.
 15. Defer observation update-rate ratios to later scheduler design.
-16. Keep Phase 6-5-d blocked until an authorized provider/adaptation path exists and the
-    remaining Phase 6-5 architecture decisions are approved.
+16. Record that the later Phase 6-5-d3-a approval selected a validating adapter while
+    keeping `ControllerPipeline` unchanged.
+17. Permit the implemented `IDEAL_BENCHMARK` wiring only as an explicit, provenance-rich
+    truth-state-feedback benchmark; it is not IMU feedback, estimator output, sensor
+    fusion, or a deployable observation architecture.
 
 ---
 
@@ -512,14 +552,12 @@ The following items are approved and frozen:
 
 The following matters are intentionally not decided by D-064:
 
-1. The concrete provider status transition table.
-2. The source and value of the stale threshold.
-3. The policy for invalid or stale observations.
-4. Ownership of provider initialization inputs.
-5. The observation update schedule and rate relationships.
-6. Whether a later stage changes `ControllerPipeline` to consume
-   `ControllerObservation` directly or introduces a validating adapter.
-7. If an adapter is selected, its package ownership.
+1. The source and value of the stale threshold.
+2. The policy for invalid or stale observations.
+3. Ownership of provider initialization inputs.
+4. The observation update schedule and rate relationships.
+5. Whether a future stage changes `ControllerPipeline` to consume
+   `ControllerObservation` directly instead of the approved validating adapter.
 
 ---
 
@@ -541,6 +579,6 @@ Out of scope
 ControllerPipeline modification:
 Not authorized
 
-Phase 6-5-d:
-Blocked
+Phase 6-5-d observation contract, adapter, and benchmark wiring:
+Completed in subsequent approved stages
 ```
