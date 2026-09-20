@@ -37,14 +37,18 @@ lag acts on ``omega``, not on ``omega^2``, so a rotor-dynamics layer must recove
 The two never overlap: one concerns what was asked for, the other what the hardware gives.
 Registered as ``P6-0-O-3`` for confirmation.
 
-WHAT PHASE 6 MUST FILL IN
--------------------------
-:meth:`RotorModel.step` - the integration of the lag, the ``dt / tau_m < 1`` stability
-check, and the delegation to ``core.motor.rotor_forces``.
+PHASE 6-3-A SCOPE
+-----------------
+This module currently defines only the command, state, timing specification, step result
+and protocol. It intentionally does **not** implement ``RotorModel`` or advance the
+first-order equation. The timing specification exposes the validation that a future
+dynamic step must call, while keeping construction independent of an as-yet-unknown
+physics period.
 """
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
@@ -54,13 +58,69 @@ if TYPE_CHECKING:  # pragma: no cover - typing only
     from core.motor import RotorForces
     from core.params import QuadParams
 
-__all__ = ["RotorCommand", "RotorModelProtocol", "RotorState", "RotorStepResult"]
-
-_ROTOR_COUNT_V1 = 4
+__all__ = [
+    "MotorCommandError",
+    "RotorCommand",
+    "RotorDynamicsSpec",
+    "RotorModelProtocol",
+    "RotorState",
+    "RotorStateError",
+    "RotorStepResult",
+    "RotorTimingError",
+]
 
 
 class MotorCommandError(ValueError):
     """A rotor command that cannot be interpreted (a contract violation)."""
+
+
+class RotorStateError(ValueError):
+    """A rotor state that cannot represent physical non-negative rotor speeds."""
+
+
+class RotorTimingError(ValueError):
+    """A rotor time constant or step that violates the dynamic interface contract."""
+
+
+@dataclass(frozen=True, slots=True)
+class RotorDynamicsSpec:
+    """Injected timing semantics for a future rotor-dynamics implementation.
+
+    ``tau_m_s == 0.0`` is the exact quasi-static branch frozen by CF-9. No epsilon is
+    used and no division by ``tau_m_s`` occurs on that branch. A positive value selects
+    the future first-order dynamic path. Construction validates only the time constant;
+    :meth:`validate_step` validates ``dt_s`` when a consumer actually advances a step.
+    """
+
+    tau_m_s: float = 0.0
+
+    def __post_init__(self) -> None:
+        tau = float(self.tau_m_s)
+        if not math.isfinite(tau) or tau < 0.0:
+            raise RotorTimingError(f"tau_m_s must be finite and >= 0, got {self.tau_m_s!r}")
+        object.__setattr__(self, "tau_m_s", tau)
+
+    @property
+    def quasi_static(self) -> bool:
+        """Whether the exact ``tau_m_s == 0.0`` branch is selected."""
+        return self.tau_m_s == 0.0
+
+    def validate_step(self, *, dt_s: float) -> None:
+        """Validate timing at the future dynamic-step call site.
+
+        The explicit equality branch is deliberate: the quasi-static mode must never be
+        approximated with an epsilon or implemented through a division-by-zero guard.
+        """
+        dt = float(dt_s)
+        if not math.isfinite(dt) or dt <= 0.0:
+            raise RotorTimingError(f"dt_s must be positive and finite, got {dt_s!r}")
+        if self.tau_m_s == 0.0:
+            return
+        ratio = dt / self.tau_m_s
+        if ratio >= 1.0:
+            raise RotorTimingError(
+                f"dynamic rotor stepping requires dt_s / tau_m_s < 1, got {ratio!r}"
+            )
 
 
 @dataclass(frozen=True, slots=True)
@@ -77,10 +137,11 @@ class RotorCommand:
     rotor_speed_squared_radps2: np.ndarray
 
     def __post_init__(self) -> None:
-        array = np.asarray(self.rotor_speed_squared_radps2, dtype=float).reshape(-1)
-        if array.shape != (_ROTOR_COUNT_V1,):
+        array = np.asarray(self.rotor_speed_squared_radps2, dtype=float)
+        if array.ndim != 1 or array.size == 0:
             raise MotorCommandError(
-                f"expected {_ROTOR_COUNT_V1} rotor commands (V1 X frame), got shape {array.shape}"
+                "rotor commands must be a non-empty one-dimensional array, "
+                f"got shape {array.shape}"
             )
         if not np.all(np.isfinite(array)):
             raise MotorCommandError("rotor commands contain a non-finite component")
@@ -98,6 +159,10 @@ class RotorCommand:
         """``omega_cmd`` recovered from ``n``; a command conversion, not the physical mapping."""
         return np.sqrt(self.rotor_speed_squared_radps2)
 
+    @property
+    def rotor_count(self) -> int:
+        return int(self.rotor_speed_squared_radps2.size)
+
 
 @dataclass(frozen=True, slots=True)
 class RotorState:
@@ -111,13 +176,16 @@ class RotorState:
     rotor_speed_radps: np.ndarray
 
     def __post_init__(self) -> None:
-        array = np.asarray(self.rotor_speed_radps, dtype=float).reshape(-1)
-        if array.shape != (_ROTOR_COUNT_V1,):
-            raise MotorCommandError(
-                f"expected {_ROTOR_COUNT_V1} rotor speeds, got shape {array.shape}"
+        array = np.asarray(self.rotor_speed_radps, dtype=float)
+        if array.ndim != 1 or array.size == 0:
+            raise RotorStateError(
+                "rotor speeds must be a non-empty one-dimensional array, "
+                f"got shape {array.shape}"
             )
         if not np.all(np.isfinite(array)):
-            raise MotorCommandError("rotor speeds contain a non-finite component")
+            raise RotorStateError("rotor speeds contain a non-finite component")
+        if np.any(array < 0.0):
+            raise RotorStateError("rotor speeds must be non-negative")
         frozen = np.array(array, dtype=float, copy=True)
         frozen.setflags(write=False)
         object.__setattr__(self, "rotor_speed_radps", frozen)
@@ -127,14 +195,30 @@ class RotorState:
         """``omega^2``, the form ``core.motor`` and the mixer both speak."""
         return self.rotor_speed_radps**2
 
+    @property
+    def rotor_count(self) -> int:
+        return int(self.rotor_speed_radps.size)
+
     @classmethod
-    def at_rest(cls) -> RotorState:
+    def from_command(cls, command: RotorCommand) -> RotorState:
+        """Construct the exact quasi-static state ``omega = omega_cmd``.
+
+        This expresses the ``tau_m_s == 0.0`` interface semantics without implementing
+        a dynamic model or involving a time step.
+        """
+        return cls(rotor_speed_radps=command.rotor_speed_radps)
+
+    @classmethod
+    def at_rest(cls, *, rotor_count: int = 4) -> RotorState:
         """The only state a scenario may start from without stating an initial condition.
 
         Zero is honest: ``omega_min`` is 0 in the baseline, so "at rest" is reachable and
-        does not smuggle in a hover guess.
+        does not smuggle in a hover guess. Four rotors remain the scenario default, while
+        the state type and constructor support any positive rotor count.
         """
-        return cls(rotor_speed_radps=np.zeros(_ROTOR_COUNT_V1, dtype=float))
+        if isinstance(rotor_count, bool) or not isinstance(rotor_count, int) or rotor_count < 1:
+            raise RotorStateError(f"rotor_count must be a positive integer, got {rotor_count!r}")
+        return cls(rotor_speed_radps=np.zeros(rotor_count, dtype=float))
 
 
 @dataclass(frozen=True, slots=True)

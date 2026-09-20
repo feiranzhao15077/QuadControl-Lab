@@ -11,15 +11,21 @@ from __future__ import annotations
 from simulation.motors.model import (
     MotorCommandError,
     RotorCommand,
+    RotorDynamicsSpec,
     RotorModelProtocol,
     RotorState,
+    RotorStateError,
     RotorStepResult,
+    RotorTimingError,
 )
 
 __all__ = [
     "MotorCommandError",
     "RotorCommand",
+    "RotorDynamicsSpec",
     "RotorModelProtocol",
     "RotorState",
+    "RotorStateError",
     "RotorStepResult",
+    "RotorTimingError",
 ]

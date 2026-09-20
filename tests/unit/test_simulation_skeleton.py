@@ -459,8 +459,8 @@ def test_motors__command_is_squared_speed_and_may_not_be_negative() -> None:
     assert command.rotor_speed_radps == pytest.approx(np.array([1.0, 2.0, 3.0, 4.0]))
     with pytest.raises(MotorCommandError, match="cannot be negative"):
         RotorCommand(rotor_speed_squared_radps2=np.array([1.0, -1.0, 1.0, 1.0]))
-    with pytest.raises(MotorCommandError, match="4 rotor"):
-        RotorCommand(rotor_speed_squared_radps2=np.array([1.0, 1.0]))
+    two_rotors = RotorCommand(rotor_speed_squared_radps2=np.array([1.0, 1.0]))
+    assert two_rotors.rotor_count == 2
 
 
 def test_motors__state_round_trips_between_speed_and_squared_speed() -> None:
