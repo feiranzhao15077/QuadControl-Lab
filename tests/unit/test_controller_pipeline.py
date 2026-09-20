@@ -46,6 +46,7 @@ from controllers.reference import AllocationFeedback, AttitudeCommand, AttitudeR
 from core.dynamics import inertia_tensor_body_kgm2
 from core.mixer import AllocationFailure, AllocationResult, Wrench, allocate
 from core.state import QuadState
+from tests.source_scan import executable_source
 
 pytestmark = pytest.mark.unit
 
@@ -63,20 +64,7 @@ def pipeline_code() -> str:
     call ``allocate``, does not read a clock and does not touch the outer loop, and a
     substring scan over the raw file would flag every one of those explanations.
     """
-    import ast
-
-    tree = ast.parse((CONTROLLERS_DIR / "pipeline.py").read_text("utf-8"))
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
-            statements = node.body
-            if (
-                statements
-                and isinstance(statements[0], ast.Expr)
-                and isinstance(statements[0].value, ast.Constant)
-                and isinstance(statements[0].value.value, str)
-            ):
-                statements.pop(0)
-    return ast.unparse(tree)
+    return executable_source(CONTROLLERS_DIR / "pipeline.py")
 
 
 # ---------------------------------------------------------------------------

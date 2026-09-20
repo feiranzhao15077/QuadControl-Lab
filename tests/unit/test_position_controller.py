@@ -41,6 +41,7 @@ from controllers.reference import (
 )
 from core.params import load_params
 from core.state import QuadState
+from tests.source_scan import executable_source, executable_tree, has_stub_body, imported_modules
 
 pytestmark = pytest.mark.unit
 
@@ -1030,20 +1031,7 @@ def _executable_source(path) -> str:
     documentation of a rule would fail the rule's own check. Parsing and dropping
     docstrings leaves only what actually runs.
     """
-    import ast
-
-    tree = ast.parse(path.read_text(encoding="utf-8"))
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
-            body = node.body
-            if (
-                body
-                and isinstance(body[0], ast.Expr)
-                and isinstance(body[0].value, ast.Constant)
-                and isinstance(body[0].value.value, str)
-            ):
-                node.body = body[1:]
-    return ast.unparse(tree)
+    return executable_source(path)
 
 
 def test_contract__no_euler_angles_in_the_source() -> None:
@@ -1063,18 +1051,11 @@ def test_contract__controllers_do_not_read_files_or_import_downstream() -> None:
     Imports are checked as imports, not as text, so a docstring that names
     ``ParamLoader`` to explain why it is absent does not count as importing it.
     """
-    import ast
     import pathlib
 
     directory = pathlib.Path(__file__).resolve().parents[2] / "controllers" / "position"
     for path in sorted(directory.glob("*.py")):
-        tree = ast.parse(path.read_text(encoding="utf-8"))
-        imported: set[str] = set()
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Import):
-                imported.update(alias.name for alias in node.names)
-            elif isinstance(node, ast.ImportFrom) and node.module:
-                imported.add(node.module)
+        imported = imported_modules(path)
         for module in imported:
             assert not module.startswith("core.params"), f"{path.name} imports {module}"
             assert not module.startswith("core.dynamics"), f"{path.name} imports {module}"
@@ -1088,24 +1069,12 @@ def test_contract__controllers_do_not_read_files_or_import_downstream() -> None:
         assert "open(" not in source, f"{path.name} opens a file"
 
 
-def _is_stub(node: ast.FunctionDef) -> bool:
-    """True when the function body is a bare ``...`` placeholder."""
-    if not node.body:
-        return False
-    first = node.body[0]
-    if not (isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant)):
-        return False
-    return first.value.value is Ellipsis
-
-
 def test_contract__no_ellipsis_or_placeholder_left_in_the_implementation() -> None:
     """No stubbed-out bodies: every public method must have a real implementation."""
-    import ast
     import pathlib
 
     directory = pathlib.Path(__file__).resolve().parents[2] / "controllers" / "position"
     for path in sorted(directory.glob("*.py")):
-        tree = ast.parse(path.read_text(encoding="utf-8"))
-        for node in ast.walk(tree):
-            if isinstance(node, ast.FunctionDef) and _is_stub(node):
+        for node in ast.walk(executable_tree(path)):
+            if isinstance(node, ast.FunctionDef) and has_stub_body(node):
                 raise AssertionError(f"{path.name}:{node.name} is a stub")

@@ -47,6 +47,7 @@ from controllers.reference import AllocationFeedback, AttitudeCommand
 from core.dynamics import inertia_tensor_body_kgm2, state_derivative
 from core.mixer import AllocationFailureReason, AllocationResult, Wrench, allocate
 from core.state import QuadState
+from tests.source_scan import executable_source as _executable_source
 
 pytestmark = pytest.mark.unit
 
@@ -187,27 +188,13 @@ def test_construction__rejects_a_non_finite_inertia(params) -> None:
 
 
 def executable_source(path: Path) -> str:
-    """Source text with comments *and docstrings* removed.
+    """Executable statements of ``path``, docstrings removed (see ``tests.source_scan``).
 
     Textual scans must not match prose: the module docstring legitimately explains
-    *why* ``core.dynamics`` is not imported, and a naive substring check would flag
-    that explanation as a violation. Parsing with ``ast`` and dropping every
-    docstring leaves only statements that actually run.
+    *why* ``core.dynamics`` is not imported, and a naive substring check would flag that
+    explanation as a violation.
     """
-    import ast
-
-    tree = ast.parse(path.read_text("utf-8"))
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
-            body = node.body
-            if (
-                body
-                and isinstance(body[0], ast.Expr)
-                and isinstance(body[0].value, ast.Constant)
-                and isinstance(body[0].value.value, str)
-            ):
-                body.pop(0)
-    return ast.unparse(tree)
+    return _executable_source(path)
 
 
 def test_source__does_not_read_files_or_import_the_loader() -> None:

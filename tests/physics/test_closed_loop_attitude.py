@@ -56,6 +56,7 @@ from core.params import ParamLoader
 from core.state import QuadState
 from experiments import ClosedLoopVerification
 from tests.fixtures import synthetic_param_mapping
+from tests.source_scan import executable_source
 
 pytestmark = pytest.mark.physics
 
@@ -430,21 +431,7 @@ def test_determinism__simulated_time_comes_from_the_step_index(params) -> None:
 # ===========================================================================
 def test_source__harness_does_not_reimplement_the_frozen_layers() -> None:
     """It must call the mixer, the motor model and the state equation - not restate them."""
-    import ast
-
-    path = REPO_ROOT / "experiments" / "closed_loop_verification.py"
-    tree = ast.parse(path.read_text("utf-8"))
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef)):
-            statements = node.body
-            if (
-                statements
-                and isinstance(statements[0], ast.Expr)
-                and isinstance(statements[0].value, ast.Constant)
-                and isinstance(statements[0].value.value, str)
-            ):
-                statements.pop(0)
-    code = ast.unparse(tree)
+    code = executable_source(REPO_ROOT / "experiments" / "closed_loop_verification.py")
     # it must import the frozen entry points it composes
     for required in ("allocate", "state_derivative", "rotor_forces"):
         assert required in code, f"the harness must call {required!r}"
@@ -455,21 +442,7 @@ def test_source__harness_does_not_reimplement_the_frozen_layers() -> None:
 
 def test_source__no_position_or_altitude_loop(params) -> None:
     """The out-of-scope layers must not appear in the verification code either."""
-    import ast
-
-    path = REPO_ROOT / "experiments" / "closed_loop_verification.py"
-    tree = ast.parse(path.read_text("utf-8"))
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef)):
-            statements = node.body
-            if (
-                statements
-                and isinstance(statements[0], ast.Expr)
-                and isinstance(statements[0].value, ast.Constant)
-                and isinstance(statements[0].value.value, str)
-            ):
-                statements.pop(0)
-    code = ast.unparse(tree)
+    code = executable_source(REPO_ROOT / "experiments" / "closed_loop_verification.py")
     for forbidden in ("position_controller", "altitude", "PositionController"):
         assert forbidden not in code, f"{forbidden!r}: the outer loop is Phase 4"
     assert inertia_tensor_body_kgm2(params) is not None

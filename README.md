@@ -2,7 +2,11 @@
 
 > 一个基于**物理建模 → 动力学仿真 → 闭环控制验证**的四旋翼飞行控制研究平台。
 >
-> **当前阶段：Phase 2.6 — Baseline Physical Configuration Freeze（仿真基准已冻结，288 项测试通过）**
+> **当前阶段：Phase 5 — 系统级验证准备与架构收敛（652 项测试通过）**
+>
+> 控制链**已完整**：`Position/Altitude → OuterLoopCommand → Attitude → AttitudeCommand →
+> Rate → Wrench → Allocation → Motor → Dynamics → State`，并且**全链路闭环验证已通过**
+> （Phase 4-6）。本阶段**不新增控制算法**，只做**架构审计 / 验证体系整理 / 开放项收敛**。
 
 ---
 
@@ -25,15 +29,15 @@ QuadControl Lab v2.0 从零重构一个面向**科研与验证**的四旋翼飞�
 
 ## 长期目标
 
-| 编号 | 目标 | 计划阶段 |
-|---|---|---|
-| ① | 四旋翼刚体动力学模型 | Phase 2 |
-| ② | 电机与混控模型 | Phase 3 |
-| ③ | 姿态控制 | Phase 3 |
-| ④ | 高度控制 | Phase 4（归 `controllers/position`） |
-| ⑤ | 三维位置控制 | Phase 4 |
-| ⑥ | 状态估计接口 | Phase 5 |
-| ⑦ | 自动化验证体系 | 贯穿各阶段，Phase 6 收口 |
+| 编号 | 目标 | 计划阶段 | 状态 |
+|---|---|---|---|
+| ① | 四旋翼刚体动力学模型 | Phase 2 | ✅ 完成 |
+| ② | 电机与混控模型 | Phase 3 | ✅ 完成（Phase 2 内） |
+| ③ | 姿态控制 | Phase 3 | ✅ 完成 |
+| ④ | 高度控制 | Phase 4（归 `controllers/position`） | ✅ 完成 |
+| ⑤ | 三维位置控制 | Phase 4 | ✅ 完成 |
+| ⑥ | 状态估计接口 | Phase 5（**原路线图**） | ⏳ **未开始**——当前 Phase 5 做的是审计与收敛，不是估计器 |
+| ⑦ | 自动化验证体系 | 贯穿各阶段，Phase 6 收口 | 🔄 进行中（652 项测试；回归基线待 Phase 6） |
 
 ### 最终用途
 
@@ -57,32 +61,96 @@ Phase 2  物理内核            ✅ core/params · core/state · core/dynamics
    │
 Phase 2.5 开源飞控架构调研     ✅ docs/reference_projects/ 四份对比分析
    │
-Phase 2.6 基准物理配置冻结     ✅ 当前：docs/reference/baseline_vehicle.md
-   │                          + configs/quad_params.yaml 基准值  + 288 项测试
+Phase 2.6 基准物理配置冻结     ✅ docs/reference/baseline_vehicle.md
+   │                          + configs/quad_params.yaml 基准值
    │
-Phase 3  内环控制            controllers/rate · controllers/attitude（含 anti-windup 接口）
-   │                          门禁：速率/姿态阶跃
+Phase 3A  姿态控制接口设计       ✅ AC-1…AC-40 冻结（D-033…D-037）
    │
-Phase 4  高度 + 三维位置环    controllers/position（含高度环）
+Phase 3B  内环控制              ✅ controllers/rate · controllers/attitude · controllers/pipeline
+   │                          含 anti-windup 接口（AllocationFeedback, D-034）
+   │                          冻结设计 D-038…D-052（含 D-051 基线 kp_att = 0.1·kp_rate）
    │
-Phase 5  状态估计接口        估计器协议 + 理想直通实现
+Phase 3C  内环闭环验证           ✅ experiments/closed_loop_verification.py + 20 项物理验证（D-053）
    │
-Phase 6  验证与实验          积分器 · 场景库 · 鲁棒性/蒙特卡洛 · 回归基线 · 图表与材料
+Phase 4   高度 + 三维位置环      ✅ controllers/position（含高度环，CF-7）
+   │                          接口 D-056 · 数学 D-057 · 控制器 D-058 · 参数 D-059 · 落盘 D-060
+   │
+Phase 4-6 外环闭环验证           ✅ experiments/outer_loop_verification.py + 28 项物理验证（D-061）
+   │
+Phase 5   系统级验证准备与收敛     ← 当前：架构审计 · 验证矩阵 · 开放项收敛（不新增算法）
+   │
+Phase 6  验证与实验             ⏳ 积分器 · 场景库 · 扰动/噪声 · 蒙特卡洛 · 回归基线 · 图表与材料
 ```
 
-> Phase 3 及以后为**建议排期**，待项目负责人确认。
 > **方法学约束**（贯穿全阶段）：先数学 → 再测试 → 后实现。
+>
+> ⚠️ **路线图编号已两次变义，引用时注意**：原路线图的 Phase 5 是"状态估计接口"，
+> 而**当前 Phase 5 是审计与收敛**；原 Phase 3"内环控制"实际拆成了 3A/3B/3C，
+> Phase 4 拆成了接口/数学/参数/实现/验证多轮。**估计器仍未开始。**
 
 ---
 
-## 当前阶段说明（Phase 2.6 — Baseline Physical Configuration Freeze）
+## 当前阶段说明（Phase 5 — 系统级验证准备与架构收敛）
 
-### Phase 2.6 本阶段交付
+### Phase 5 本阶段交付（**不新增任何控制算法**）
+
+| 交付 | 内容 |
+|---|---|
+| [`docs/control/phase5_architecture_audit.md`](docs/control/phase5_architecture_audit.md) | **架构一致性审计**：控制链完整图 + 逐层（输入/输出/状态/参数来源/禁止依赖）表 + **用 AST 对真实源码做的可复现检查** |
+| [`docs/control/verification_matrix.md`](docs/control/verification_matrix.md) | **验证体系矩阵**：按"验证对象 \| 测试 \| 覆盖 \| 未覆盖"分类；并**分表**列出**已证明**与**未证明**（禁止扩大结论） |
+| [`docs/control/phase5_open_items.md`](docs/control/phase5_open_items.md) | **开放项清理**：D-001…D-061 全量归并为 Closed / Deferred / Rejected（另列 Frozen，以免禁令被误读为待办） |
+| `tests/source_scan.py` | **测试结构整理**：把散落在 6 处的"AST 去 docstring 后扫描源码"合并为**单一实现**（行为/断言/测试数均未变） |
+
+### Phase 5 审计结论（一句话）
+
+> **已证明**：接口**一致**、符号**正确**、时序**正确**、链路**闭合**，且在**列举工况**上符合冻结设计。
+> **未证明**：**Lyapunov 稳定**、**全局吸引域**、**抗扰性能**、**噪声鲁棒性**、**真实飞行性能**。
+>
+> 详见 [`verification_matrix.md`](docs/control/verification_matrix.md) §3 / §4。
+
+### Phase 5 发现的问题（按任务书"发现问题即停止并报告"规则）
+
+* **`P5-O-1`（架构违反冻结，类别 B，已报告未修改）**：
+  `controllers/attitude/controller.py` 与 `controllers/rate/controller.py` 各有**模块级**
+  `from core.params import ...`，而冻结裁决（**D-038 / AT-3 / AT-41**）明确要求
+  `controllers/**` **不得** `import core.params`。因 `core/params/__init__.py` **急切**导入
+  `ParamLoader`，任何对该包的导入都会**传递性加载装载器**。
+  **严重度已实测界定**：import 期**无文件 I/O**，且 `ParamLoader` **不可**从控制器取到——
+  属**结构性契约违反**，非功能泄漏。**修法与裁决见审计文档 §6.1。**
+* `P5-O-5`（**流程缺口**）：Phase 4-1…4-6 的六轮裁决**未正式登记进 ADR**——
+  建议并入已延期的 `P3B3D-O-1` 由负责人统一处理。
+
+### Phase 4 已完成（外环）
+
+| 交付 | 内容 | ADR |
+|---|---|---|
+| 接口设计 | `PositionReference` / `AltitudeReference` / `OuterLoopCommand`；**首次显式定义推力输出契约**（消解 RC-8 空档） | D-056 |
+| 外环数学 | 误差、增益、力向量、倾角约束、Gram–Schmidt 姿态参考、平行退化 | D-057 |
+| 控制器数学 | 状态、时序、条件积分（冻结不清零）、零推力退化、**一致性证明** | D-058 |
+| 参数与装配 | 键集、量纲、CH/DV/ST、装配边界、`yaw_ref` 裁决 | D-059 |
+| 参数落盘 | 两组类型化；`max_thrust_N` 填充；**schema 2.4.0**；新增校验 **V15** | D-060 |
+| 闭环验证 | 全链路闭环 + 28 项物理验证；**发现并修复**姿态参考 180° 偏航缺陷 | D-061 |
+
+> ⚠️ **基线边界（沿用 Phase 4-6 的诚实标注）**：基线的**偏航权限**
+> （悬停时可行纯偏航力矩 `≈0.196 N·m`）**远低于** `torque_limit_body_Nm = 5.0 N·m`，
+> 故悬停附近**偏航实际不可执行**（分配失败被记录、不修复）。
+> 高度/位置任务不受影响。**属冻结基线特性，未修改**（`P4-6-O-1`）。
+
+### Phase 3 已完成（内环）
+
+| 交付 | 内容 | ADR |
+|---|---|---|
+| 速率环 | `controllers/rate/`（PID + FF + 限幅 + 陀螺项；**唯一积分器**） | D-038…D-040 |
+| 姿态环 | `controllers/attitude/`（P + 限幅；**无积分**、无 D 项） | D-041…D-044 |
+| 编排边界 | `controllers/pipeline.py`（只编排、无状态、无控制律） | D-052 |
+| 闭环验证 | `experiments/closed_loop_verification.py` + 20 项物理验证 | D-053 |
+
+### Phase 2.6 已完成（基准物理配置冻结）
 
 | 交付 | 内容 |
 |---|---|
 | `docs/reference/baseline_vehicle.md` | ★ **基准仿真四旋翼**：参数表（值/单位/物理意义/来源类别）+ **全部推导**（惯量、`kT`、`kQ`、`omega_max`）+ 自洽性检查 + 两份配置的 **SHA-256**（复现规范 SEP-3） |
-| `configs/quad_params.yaml` | 八个必需物理量填入；每个值带单位与来源注释；**标注 `simulation baseline` / `not physical identification`**；`meta.status` → `confirmed`（CF-15） |
+| `configs/quad_params.yaml` | 物理量 + 控制组均已填入；每个值带单位与来源注释；**标注 `simulation baseline` / `not physical identification`**；`meta.status = confirmed`（CF-15） |
 | `tests/unit/test_baseline_config.py` | 把文档里的**推导用代码重算**，并把"标注"与"哈希记录"变成**可执行约束** |
 
 **基准的四个设计目标（已精确命中，且由测试锁定）**：
@@ -104,7 +172,9 @@ Phase 6  验证与实验          积分器 · 场景库 · 鲁棒性/蒙特卡�
 | `core/motor/` | 推力/反扭矩、反作用扭矩符号、显式限幅、悬停解 | M-2…M-19 |
 | `core/mixer/` | **X 布局几何派生**、分配矩阵及解析逆、**SA-3 可行性策略 + `AllocationFailure`** | X-3…X-24 |
 
-* **测试体系**：`pytest` **288 项**全部通过；`ruff check` 与 `mypy` 均无问题。
+* **测试体系**：`pytest` **652 项**全部通过；`ruff check` 与 `mypy` 均无问题。
+  分布：`tests/unit/` **518**（10 文件）· `tests/physics/` **134**（5 文件）·
+  `tests/regression/` **0**（**空**，Phase 6 建立）。
   验证条目覆盖 M-01…M-13、S-01…S-04、S-21、S-22、S-30、S-32、S-33、S-34、S-35、
   S-40、S-41、S-42，以及基准自洽性检查。
 * **N-11 裁决已同步**：分配器只返回 `AllocationResult` / `AllocationFailure`；
@@ -113,18 +183,20 @@ Phase 6  验证与实验          积分器 · 场景库 · 鲁棒性/蒙特卡�
 
 ### 本阶段**明确不做**（按任务书要求）
 
-* ❌ PID
-* ❌ 姿态控制 / 速率控制
-* ❌ 位置控制 / 高度控制
-* ❌ `simulation/integrator`（积分器）
-* ❌ `experiments/` 实验编排
+* ❌ 新控制算法（MPC / LQR）
+* ❌ PID 调参优化
+* ❌ 状态估计器（EKF 等）——**仍未开始**
+* ❌ trajectory planner
+* ❌ 电机动力学 / 气动模型
+* ❌ `simulation/integrator`（积分器）——Phase 6
+* ❌ 为改善曲线而修改参数
 
 ### 运行说明
 
 ```bash
-python -m pytest -q          # 288 passed
+python -m pytest -q          # 652 passed
 python -m ruff check .       # All checks passed!
-python -m mypy               # Success: no issues found
+python -m mypy               # Success: no issues found in 48 source files
 ```
 
 > ✅ **`configs/quad_params.yaml` 已是一份冻结的仿真基准**（Phase 2.6）。
@@ -153,7 +225,7 @@ QuadControl-Lab-v2/
 ├── pyproject.toml                # 工程管理：元数据 / 依赖 / pytest / ruff / mypy
 ├── .gitignore
 ├── configs/
-│   ├── quad_params.yaml          # 唯一【物理】参数来源（schema 2.1.0，数值待确认）
+│   ├── quad_params.yaml          # 唯一【物理】参数来源（schema 2.4.0，物理量 + 控制组均已确认）
 │   └── simulation_params.yaml    # 唯一【数值方法】参数来源（provisional）
 ├── docs/
 │   ├── theory/                   # ★ Phase 1：数学基础冻结（公式权威来源）
@@ -163,29 +235,37 @@ QuadControl-Lab-v2/
 │   │   ├── motor_model.md
 │   │   ├── mixer_model.md
 │   │   └── assumption.md
-│   ├── architecture.md           # 分层架构 / 模块关系 / 数据流 / ADR / 开放问题
+│   ├── control/                  # ★ Phase 3–5：控制设计与验证（17 份文档）
+│   │   ├── phase5_architecture_audit.md     # ← Phase 5 架构审计
+│   │   ├── verification_matrix.md           # ← Phase 5 验证矩阵
+│   │   ├── phase5_open_items.md             # ← Phase 5 开放项
+│   │   └── …（接口 / 设计 / 决策记录 / 验证）
+│   ├── architecture.md           # 分层架构 / 模块关系 / 数据流 / ADR（D-001…D-061）/ 开放问题
 │   ├── coordinate_system.md      # 工程速查摘要（权威性已让渡给 docs/theory/）
-│   ├── parameter_management.md   # 单源管理与禁止硬编码规范
+│   ├── parameter_management.md   # 单源管理与禁止硬编码规范（V1–V15）
 │   └── validation_plan.md        # 数学/对称性/单元/闭环验证计划
 ├── core/
-│   ├── params/                   # ★ Phase 1：参数加载接口（README + schema.py 骨架）
+│   ├── params/                   # ✅ 参数加载接口 + 校验 V1–V15 + 契约 C1–C10
 │   ├── state/                    # ✅ Phase 2：13 维状态 + 姿态代数
 │   ├── dynamics/                 # ✅ Phase 2：刚体状态方程
 │   ├── motor/                    # ✅ Phase 2：电机与桨模型
 │   └── mixer/                    # ✅ Phase 2：几何派生 + SA-3 控制分配
 ├── controllers/
-│   ├── attitude/                 # Phase 3
-│   ├── rate/                     # Phase 3
-│   └── position/                 # Phase 4（含高度环）
+│   ├── reference.py              # ✅ 环间契约对象（AllocationFeedback / AttitudeCommand / OuterLoopCommand …）
+│   ├── pipeline.py               # ✅ Phase 3B：编排边界（只编排，无控制律）
+│   ├── rate/                     # ✅ Phase 3B：速率环（唯一积分器）
+│   ├── attitude/                 # ✅ Phase 3B：姿态环（无积分）
+│   └── position/                 # ✅ Phase 4：高度环 + 三维位置环（CF-7）
 ├── simulation/
-│   ├── integrator/               # Phase 6（Phase 2 明确不做）
-│   └── environment/              # Phase 6
-├── experiments/                  # Phase 6
+│   ├── integrator/               # ⏳ Phase 6（仍为 .gitkeep）
+│   └── environment/              # ⏳ Phase 6（仍为 .gitkeep）
+├── experiments/                  # ✅ Phase 3C / 4-6：最小内环闭环 + 全链路闭环验证
 ├── tests/
 │   ├── fixtures.py               # ★ 合成夹具参数（明确标注非本机参数）
-│   ├── unit/                     # ✅ 245 项中的大部分
-│   ├── physics/                  # ✅ 不变量与对称性
-│   └── regression/               # Phase 6（需真实参数）
+│   ├── source_scan.py            # ★ Phase 5：AST 源码扫描的单一实现
+│   ├── unit/                     # ✅ 518 项
+│   ├── physics/                  # ✅ 134 项（含内环与全链路闭环）
+│   └── regression/               # ⏳ Phase 6（空，仅 .gitkeep）
 └── results/
 ```
 
@@ -285,8 +365,20 @@ Phase 2.6 已冻结仿真基准，八个必需物理量全部填入（见
 ## 汇报诚信要求
 
 引用本项目仿真结果时**必须**同时说明：这是**仿真**而非实物数据；所依据的假设编号
-（`assumption.md` A-01…A-12）；**Phase 5 之前状态反馈是理想的**（A-12）；
-参数文件 `schema_version` 与内容哈希；对应 git commit；以及**未通过**的验证条目。
+（`assumption.md` A-01…A-12）；**状态反馈是理想的**（A-12 —— **估计器至今未实现**，
+故这是一个仍然有效的限制，不是历史陈述）；参数文件 `schema_version` 与内容哈希；
+对应 git commit；以及**未通过**的验证条目。
+
+**并且必须区分**（详见 [`docs/control/verification_matrix.md`](docs/control/verification_matrix.md) §3/§4）：
+
+* **已证明**：接口一致 · 符号正确 · 时序正确 · 链路闭合（在**列举工况**上）；
+* **未证明**：**Lyapunov 稳定** · **全局吸引域** · **抗扰性能** · **噪声鲁棒性** ·
+  **真实飞行性能**。
+
+> **禁止扩大结论**：轨迹收敛是**证据**，不是**稳定性证明**。本项目**未构造任何
+> Lyapunov 函数**，**未声明任何吸引域**，被控对象是**仿真基线**（准静态电机、
+> 无气动阻力、无传感器噪声），且闭环使用的是**验收用 RK4**——按 **D-054** 该积分器
+> **禁止**被提升为 `simulation/integrator`。
 
 ---
 

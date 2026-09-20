@@ -50,6 +50,7 @@ from controllers.reference import AllocationFeedback, AttitudeCommand
 from core.dynamics import inertia_tensor_body_kgm2
 from core.mixer import AllocationResult, allocate
 from core.params import AttitudeControlParams
+from tests.source_scan import executable_source as _executable_source
 
 pytestmark = pytest.mark.unit
 
@@ -85,28 +86,13 @@ def make_controller(params) -> AttitudeController:
 
 
 def executable_source(path: Path) -> str:
-    """Source text with comments **and docstrings** removed.
+    """Executable statements of ``path``, docstrings removed (see ``tests.source_scan``).
 
     Textual scans must not match prose: the module docstring legitimately explains
     *why* ``AllocationFeedback`` is not accepted and why ``core.dynamics`` is not
-    imported, and a naive substring check would flag those explanations as
-    violations. Parsing with ``ast`` and dropping every docstring leaves only the
-    statements that actually run.
+    imported, and a naive substring check would flag those explanations as violations.
     """
-    import ast
-
-    tree = ast.parse(path.read_text("utf-8"))
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
-            statements = node.body
-            if (
-                statements
-                and isinstance(statements[0], ast.Expr)
-                and isinstance(statements[0].value, ast.Constant)
-                and isinstance(statements[0].value.value, str)
-            ):
-                statements.pop(0)
-    return ast.unparse(tree)
+    return _executable_source(path)
 
 
 def level_reference(**kwargs) -> AttitudeReference:
