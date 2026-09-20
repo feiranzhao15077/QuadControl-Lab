@@ -2,8 +2,8 @@
 
 | Field | Value |
 | --- | --- |
-| **Phase** | Phase 6-6-6-b estimated observation path validation |
-| **Status** | Standalone sensor-to-estimated-observation path validated; benchmark remains active |
+| **Phase** | Phase 6-6-6-d consumer validity contract implementation |
+| **Status** | Consumer requirements and pure satisfaction check implemented; adapter and benchmark remain unchanged |
 | **Current observation source** | `IDEAL_BENCHMARK` in the formal V1 runner |
 | **Estimator source** | `ESTIMATED`, partial observation only |
 | **Controller connection** | Not implemented |
@@ -66,6 +66,9 @@ adapter from reaching a controller.
 - Provider composition design: assembly-time path selection, ownership, provenance, and reset boundaries
 - Provider composition skeleton with explicit source binding and lifecycle delegation
 - Observation production path validation: `IdealImu → ImuMeasurement → MinimalAttitudeEstimator → EstimatedObservationProvider`
+- Consumer validity contract: provider `FieldValidity` is evaluated against explicit consumer requirements
+- `ATTITUDE_INNER_LOOP` and `FULL_STATE_OUTER_LOOP` requirement profiles
+- Pure `observation_satisfies()` decision without source fallback or field filling
 
 Relevant implementation commits:
 
@@ -92,6 +95,8 @@ fb36f3a  feat(contracts): add field-level observation validity
 - Estimated closed-loop execution
 - ControllerPipeline integration
 - Estimated closed-loop control
+- Consumer-aware `ObservationAdapter` acceptance
+- Estimated inner-loop controller integration
 - Controller retuning or gain changes
 
 ## 🔒 Audit conclusions
@@ -118,8 +123,9 @@ Passing these audits proves provenance and contract separation only. It does not
 full-state observability, estimator accuracy, controller performance, convergence, or
 flight readiness.
 
-Phase 6-6-6-b remains pending human approval. No estimator replacement or closed-loop
-connection is authorized by this status document.
+The consumer validity contract is implemented, but the current `ObservationAdapter`
+still rejects partial observations. No estimator replacement or closed-loop connection
+is authorized by this status document.
 
 ## 🔗 Integration status
 
@@ -131,6 +137,23 @@ connection is authorized by this status document.
 - `ESTIMATED` provenance and partial field-validity propagation
 - Deterministic replay and timestamp-boundary checks
 - Explicit separation from the existing benchmark provider
+
+## 🧩 Consumer validity design
+
+The current controller audit found that the frozen attitude/rate ControllerPipeline
+requires only attitude and angular_velocity from QuadState. Position and velocity are
+not read by that inner loop, but they remain required by the position/altitude outer
+loop.
+
+The D-068 boundary now has an implemented pure contract separating provider field
+validity from consumer requirements. A partial ESTIMATED observation satisfies the
+ATTITUDE_INNER_LOOP requirement when attitude and angular velocity are valid, but its
+aggregate observation validity remains False. The current adapter still rejects partial
+observations under D-067; no controller-facing runtime semantics have been changed.
+
+The proposed design is documented in
+[phase6_6_6_consumer_validity_design.md](phase6_6_6_consumer_validity_design.md) and
+[D-068-proposal.md](../architecture/D-068-proposal.md). Both remain pending review.
 
 ### ⏳ Not done
 
