@@ -15,6 +15,7 @@ from core.contracts import (
     ConsumerObservationAdapter,
     ConsumerObservationProfile,
     ImuMeasurement,
+    ObservationProviderStatus,
     ObservationSource,
 )
 from core.dynamics import inertia_tensor_body_kgm2
@@ -78,12 +79,16 @@ def test_estimated_path_accepts_attitude_only_observation_without_truth_identity
 
 
 def test_benchmark_path_remains_full_and_explicit(params) -> None:
+    path = _path(params, ObservationSource.IDEAL_BENCHMARK)
+    assert path.provider_status.value == ObservationProviderStatus.UNINITIALIZED.value
     truth = stationary_state(altitude_m=1.0)
-    result = _path(params, ObservationSource.IDEAL_BENCHMARK).step(
+    result = path.step(
         state=truth,
         time_s=0.0,
     )
 
+    status_after_step = path.provider_status
+    assert status_after_step is ObservationProviderStatus.READY
     assert result.adapted.accepted
     assert result.observation.source is ObservationSource.IDEAL_BENCHMARK
     assert result.observation.validity is True

@@ -156,7 +156,7 @@ class AttitudeInnerLoopObservationPath:
         """Expose provider lifecycle for integration logs and tests."""
         if self._source is ObservationSource.IDEAL_BENCHMARK:
             assert self._benchmark_provider is not None
-            return ObservationProviderStatus.READY
+            return self._benchmark_provider.status
         assert self._estimated_provider is not None
         return self._estimated_provider.status
 
