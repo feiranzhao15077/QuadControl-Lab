@@ -9,6 +9,7 @@ import numpy as np
 import pytest
 
 from simulation.motors import (
+    FirstOrderRotorModel,
     MotorCommandError,
     RotorCommand,
     RotorDynamicsSpec,
@@ -17,7 +18,7 @@ from simulation.motors import (
     RotorStateError,
     RotorTimingError,
 )
-from tests.source_scan import imported_modules
+from tests.source_scan import executable_source, imported_modules
 
 pytestmark = pytest.mark.unit
 
@@ -134,11 +135,147 @@ def test_model_protocol_remains_structural_without_a_concrete_model() -> None:
     assert isinstance(InterfaceStub(), RotorModelProtocol)
 
 
+def test_first_order_model_satisfies_the_protocol() -> None:
+    assert isinstance(
+        FirstOrderRotorModel(spec=RotorDynamicsSpec()),
+        RotorModelProtocol,
+    )
+
+
+def test_quasi_static_step_is_exact_and_independent_of_old_speed(params) -> None:
+    model = FirstOrderRotorModel(spec=RotorDynamicsSpec(tau_m_s=0.0))
+    command = RotorCommand(
+        rotor_speed_squared_radps2=np.array([100.0, 400.0, 900.0, 1600.0])
+    )
+    first = model.step(
+        command=command,
+        state=RotorState.at_rest(),
+        params=params,
+        dt_s=0.001,
+    )
+    second = model.step(
+        command=command,
+        state=RotorState(rotor_speed_radps=np.array([300.0, 400.0, 500.0, 600.0])),
+        params=params,
+        dt_s=0.001,
+    )
+
+    assert first.quasi_static
+    assert second.quasi_static
+    assert np.array_equal(first.state.rotor_speed_radps, command.rotor_speed_radps)
+    assert np.array_equal(second.state.rotor_speed_radps, command.rotor_speed_radps)
+    assert not first.saturation.was_limited
+
+
+def test_dynamic_step_uses_the_explicit_euler_recurrence(params) -> None:
+    tau_m_s = 0.02
+    dt_s = 0.005
+    model = FirstOrderRotorModel(spec=RotorDynamicsSpec(tau_m_s=tau_m_s))
+    state = RotorState(rotor_speed_radps=np.array([20.0, 40.0, 60.0, 80.0]))
+    command = RotorCommand(
+        rotor_speed_squared_radps2=np.array([100.0, 200.0, 300.0, 400.0]) ** 2
+    )
+
+    result = model.step(command=command, state=state, params=params, dt_s=dt_s)
+    expected = state.rotor_speed_radps + (dt_s / tau_m_s) * (
+        command.rotor_speed_radps - state.rotor_speed_radps
+    )
+
+    assert not result.quasi_static
+    assert result.state.rotor_speed_radps == pytest.approx(expected, rel=1e-15)
+
+
+def test_model_rejects_rotor_count_mismatch_without_adapting_inputs(params) -> None:
+    model = FirstOrderRotorModel(spec=RotorDynamicsSpec())
+    command = RotorCommand(rotor_speed_squared_radps2=np.ones(3))
+
+    with pytest.raises(RotorStateError, match="rotor count mismatch"):
+        model.step(
+            command=command,
+            state=RotorState.at_rest(rotor_count=4),
+            params=params,
+            dt_s=0.001,
+        )
+
+
+def test_model_does_not_modify_command_state_or_their_source_arrays(params) -> None:
+    command_source = np.array([100.0, 400.0, 900.0, 1600.0])
+    state_source = np.array([2.0, 4.0, 6.0, 8.0])
+    command = RotorCommand(rotor_speed_squared_radps2=command_source)
+    state = RotorState(rotor_speed_radps=state_source)
+    command_before = command.rotor_speed_squared_radps2.copy()
+    state_before = state.rotor_speed_radps.copy()
+
+    FirstOrderRotorModel(spec=RotorDynamicsSpec(tau_m_s=0.02)).step(
+        command=command,
+        state=state,
+        params=params,
+        dt_s=0.001,
+    )
+
+    assert np.array_equal(command.rotor_speed_squared_radps2, command_before)
+    assert np.array_equal(state.rotor_speed_radps, state_before)
+    command_source[:] = 0.0
+    state_source[:] = 0.0
+    assert np.array_equal(command.rotor_speed_squared_radps2, command_before)
+    assert np.array_equal(state.rotor_speed_radps, state_before)
+
+
+def test_model_is_bit_deterministic_for_identical_inputs(params) -> None:
+    model = FirstOrderRotorModel(spec=RotorDynamicsSpec(tau_m_s=0.02))
+    command = RotorCommand(
+        rotor_speed_squared_radps2=np.array([100.0, 200.0, 300.0, 400.0]) ** 2
+    )
+    state = RotorState(rotor_speed_radps=np.array([20.0, 40.0, 60.0, 80.0]))
+
+    first = model.step(command=command, state=state, params=params, dt_s=0.001)
+    second = model.step(command=command, state=state, params=params, dt_s=0.001)
+
+    assert np.array_equal(first.state.rotor_speed_radps, second.state.rotor_speed_radps)
+    assert np.array_equal(first.saturation.clamped_radps2, second.saturation.clamped_radps2)
+
+
+def test_model_requests_core_motor_saturation_and_preserves_the_record(params) -> None:
+    model = FirstOrderRotorModel(spec=RotorDynamicsSpec())
+    omega_max = float(params.motor.omega_max_radps)
+    command = RotorCommand(rotor_speed_squared_radps2=np.full(4, (2.0 * omega_max) ** 2))
+
+    result = model.step(
+        command=command,
+        state=RotorState.at_rest(),
+        params=params,
+        dt_s=0.001,
+    )
+
+    assert result.saturation.was_limited
+    assert np.all(result.saturation.clamped_high)
+    assert result.state.rotor_speed_radps == pytest.approx(np.full(4, omega_max))
+
+
+def test_step_result_contains_no_force_or_torque_output(params) -> None:
+    result = FirstOrderRotorModel(spec=RotorDynamicsSpec()).step(
+        command=RotorCommand(rotor_speed_squared_radps2=np.ones(4)),
+        state=RotorState.at_rest(),
+        params=params,
+        dt_s=0.001,
+    )
+    assert not hasattr(result, "forces")
+    assert not hasattr(result, "torque")
+
+
 def test_motor_interface_has_no_runtime_dependency_on_frozen_or_upper_layers() -> None:
     runtime_imports = imported_modules(MOTOR_MODEL_PATH, runtime_only=True)
-    forbidden = ("core", "controllers", "experiments", "configs")
+    forbidden = (
+        "core.mixer",
+        "controllers",
+        "experiments",
+        "configs",
+        "simulation.scheduler",
+        "simulation.runner",
+    )
     assert not any(
         module == root or module.startswith(f"{root}.")
         for root in forbidden
         for module in runtime_imports
     )
+    assert "ParamLoader" not in executable_source(MOTOR_MODEL_PATH)

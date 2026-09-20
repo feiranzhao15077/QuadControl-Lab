@@ -55,10 +55,13 @@ from typing import TYPE_CHECKING, Protocol, runtime_checkable
 import numpy as np
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
-    from core.motor import RotorForces
+    from core.motor import SaturationResult
     from core.params import QuadParams
 
+from core.motor import saturate_rotor_speed_squared
+
 __all__ = [
+    "FirstOrderRotorModel",
     "MotorCommandError",
     "RotorCommand",
     "RotorDynamicsSpec",
@@ -105,7 +108,7 @@ class RotorDynamicsSpec:
         """Whether the exact ``tau_m_s == 0.0`` branch is selected."""
         return self.tau_m_s == 0.0
 
-    def validate_step(self, *, dt_s: float) -> None:
+    def validate_step(self, dt_s: float) -> None:
         """Validate timing at the future dynamic-step call site.
 
         The explicit equality branch is deliberate: the quasi-static mode must never be
@@ -223,13 +226,18 @@ class RotorState:
 
 @dataclass(frozen=True, slots=True)
 class RotorStepResult:
-    """One rotor-dynamics step: the new speed, the delivered forces, and the saturation facts."""
+    """One rotor-dynamics step: the new speed, selected path and saturation facts.
+
+    Forces and torques deliberately do not appear here. ``simulation/motors`` owns only
+    rotor-state evolution; a later dynamics layer may pass the resulting squared speeds
+    to the frozen ``core.motor`` physical mapping.
+    """
 
     state: RotorState
-    forces: RotorForces
     #: True when the quasi-static path was taken (``tau_m_s == 0``), so a log can show
     #: whether rotor dynamics were active at all.
     quasi_static: bool
+    saturation: SaturationResult
 
 
 @runtime_checkable
@@ -243,4 +251,61 @@ class RotorModelProtocol(Protocol):
     def step(
         self, *, command: RotorCommand, state: RotorState, params: QuadParams, dt_s: float
     ) -> RotorStepResult:
-        """Advance the rotor speeds by ``dt_s`` and report the forces they produce."""
+        """Advance rotor speed state by ``dt_s`` without calculating forces or torques."""
+
+
+class FirstOrderRotorModel:
+    """Advance rotor speeds with an optional first-order lag.
+
+    For ``tau_m_s > 0`` this uses the explicit Euler discretisation
+
+    ``omega_next = omega + (dt / tau_m) * (omega_cmd - omega)``.
+
+    It is not the continuous system's exact exponential response. ``tau_m_s == 0.0`` is
+    an exact, separate quasi-static branch: it neither reads the old speed values nor
+    divides by the time constant. Physical speed limits are requested from the frozen
+    :func:`core.motor.saturate_rotor_speed_squared` interface; no bounds are restated here.
+    """
+
+    def __init__(self, *, spec: RotorDynamicsSpec) -> None:
+        self._spec = spec
+
+    @property
+    def tau_m_s(self) -> float:
+        return self._spec.tau_m_s
+
+    def step(
+        self, *, command: RotorCommand, state: RotorState, params: QuadParams, dt_s: float
+    ) -> RotorStepResult:
+        self._spec.validate_step(dt_s)
+        expected_count = int(params.frame.rotor_count)
+        if command.rotor_count != expected_count or state.rotor_count != expected_count:
+            raise RotorStateError(
+                "rotor count mismatch: "
+                f"command={command.rotor_count}, state={state.rotor_count}, "
+                f"params={expected_count}"
+            )
+
+        omega_cmd = command.rotor_speed_radps
+        if self._spec.tau_m_s == 0.0:
+            raw_next = omega_cmd
+            quasi_static = True
+        else:
+            alpha = float(dt_s) / self._spec.tau_m_s
+            raw_next = state.rotor_speed_radps + alpha * (
+                omega_cmd - state.rotor_speed_radps
+            )
+            quasi_static = False
+
+        saturation = saturate_rotor_speed_squared(raw_next**2, params)
+        if saturation.was_limited:
+            next_state = RotorState(rotor_speed_radps=np.sqrt(saturation.clamped_radps2))
+        else:
+            # Preserve the exact quasi-static command bits when no physical limit acts.
+            next_state = RotorState(rotor_speed_radps=raw_next)
+
+        return RotorStepResult(
+            state=next_state,
+            quasi_static=quasi_static,
+            saturation=saturation,
+        )

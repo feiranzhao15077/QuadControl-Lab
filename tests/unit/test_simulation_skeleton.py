@@ -125,22 +125,21 @@ def test_dependency__simulation_does_not_import_the_verification_layer() -> None
     assert offenders == []
 
 
-def test_dependency__simulation_never_imports_core_dynamics_or_motor_to_restate_them() -> None:
-    """No **runtime** import of the frozen layers yet - Phase 6-1 wires nothing.
+def test_dependency__simulation_does_not_restate_frozen_physics() -> None:
+    """Runtime imports of frozen layers appear only at their approved call sites.
 
     ``TYPE_CHECKING``-guarded imports are excluded and are legitimate: the aggregator names
-    ``StateDerivative`` and the rotor layer names ``RotorForces`` in annotations, which is a
-    static dependency mypy checks but not an import on the runtime graph. When the
-    implementation phase adds the actual calls, this test is expected to be updated
-    deliberately - which is the point. An accidental import would mean the skeleton had
-    started implementing physics.
+    ``StateDerivative`` in annotations. Phase 6-3-b deliberately permits exactly one runtime
+    dependency here: ``simulation/motors`` requests the existing ``core.motor`` saturation
+    interface rather than restating physical limits.
     """
-    forbidden = ("core.dynamics", "core.motor", "core.mixer")
     offenders: list[str] = []
     for path in simulation_files():
         for module in imported_modules(path, runtime_only=True):
-            if module in forbidden:
+            if module in ("core.dynamics", "core.mixer"):
                 offenders.append(f"{path.name} imports {module}")
+            if module == "core.motor" and path != SIMULATION_DIR / "motors" / "model.py":
+                offenders.append(f"{path.name} imports {module} outside simulation/motors")
     assert offenders == []
 
 
@@ -150,7 +149,13 @@ def test_dependency__simulation_imports_only_allowed_layers() -> None:
     Allowed layers are ``core.state`` and ``core.params`` (types the scheduler needs) and
     the ``simulation`` package itself.
     """
-    allowed_prefixes = ("simulation", "core.state", "core.params", "controllers")
+    allowed_prefixes = (
+        "simulation",
+        "core.state",
+        "core.params",
+        "core.motor",
+        "controllers",
+    )
     offenders: list[str] = []
     for path in simulation_files():
         for module in imported_modules(path, runtime_only=True):

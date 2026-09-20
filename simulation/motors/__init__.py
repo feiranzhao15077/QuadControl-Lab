@@ -9,6 +9,7 @@ division of labour over the square root.
 from __future__ import annotations
 
 from simulation.motors.model import (
+    FirstOrderRotorModel,
     MotorCommandError,
     RotorCommand,
     RotorDynamicsSpec,
@@ -20,6 +21,7 @@ from simulation.motors.model import (
 )
 
 __all__ = [
+    "FirstOrderRotorModel",
     "MotorCommandError",
     "RotorCommand",
     "RotorDynamicsSpec",
