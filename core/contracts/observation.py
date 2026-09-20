@@ -129,23 +129,42 @@ class ObservationProviderProtocol(Protocol[MeasurementT]):
     """Measurement-to-observation boundary frozen by D-066.
 
     A provider owns only the transformation from an explicit measurement to a committed
-    controller observation. Implementations may return a partial observation whose
+    controller observation. Initialization is an explicit lifecycle operation; calling
+    ``update`` before successful initialization must fail or return ``None`` and must not
+    initialize implicitly. Implementations may return a partial observation whose
     ``field_validity`` identifies exactly which state fields are estimated. They may hold
     estimator state, but they must not read plant truth, call a controller, advance
     simulation time, or silently fall back to ``IDEAL_BENCHMARK``. ``None`` represents
     the initialization case where no observation payload exists yet.
+
+    ``measurement.time_s`` is the only authoritative observation timestamp. The optional
+    ``time_s`` argument is retained as a compatibility check for callers that already
+    pass scheduler time; implementations must reject a mismatch and must never generate
+    an alternative timestamp.
+
+    A provider may report ``UNINITIALIZED`` with ``None`` before initialization, or
+    ``READY`` with either a valid or an invalid observation for a processed measurement.
+    A provider-level ``INVALID`` lifecycle status remains distinct from an invalid
+    observation payload and never authorizes a source fallback.
     """
 
     @property
     def status(self) -> ObservationProviderStatus:
         """Return the provider lifecycle status."""
 
+    def initialize(
+        self,
+        measurement: MeasurementT,
+        time_s: float | None = None,
+    ) -> ControllerObservation | None:
+        """Explicitly initialize from a measurement without reading another time source."""
+
     def update(
         self,
         measurement: MeasurementT,
-        time_s: float,
+        time_s: float | None = None,
     ) -> ControllerObservation | None:
-        """Consume one measurement at explicit simulation time."""
+        """Consume one measurement after explicit initialization."""
 
     def reset(self) -> None:
         """Clear provider-owned state and return to the uninitialized lifecycle."""

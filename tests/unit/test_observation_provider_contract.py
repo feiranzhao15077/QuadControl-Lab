@@ -29,11 +29,33 @@ class _FakeProvider:
     def status(self) -> ObservationProviderStatus:
         return self._status
 
-    def update(self, measurement: str, time_s: float) -> ControllerObservation | None:
+    def initialize(
+        self,
+        measurement: str,
+        time_s: float | None = None,
+    ) -> ControllerObservation | None:
+        if self._status is not ObservationProviderStatus.UNINITIALIZED:
+            raise RuntimeError("initialize requires UNINITIALIZED status")
+        if measurement == "not_ready":
+            return None
+        if time_s is None:
+            raise ValueError("test provider requires an explicit timestamp")
+        self._status = ObservationProviderStatus.READY
+        return ControllerObservation(
+            state=stationary_state(),
+            timestamp=time_s,
+            validity=True,
+            source=ObservationSource.TEST_FAKE,
+        )
+
+    def update(self, measurement: str, time_s: float | None = None) -> ControllerObservation | None:
+        if self._status is not ObservationProviderStatus.READY:
+            return None
+        if time_s is None:
+            raise ValueError("test provider requires an explicit timestamp")
         if measurement == "not_ready":
             return None
         if measurement == "invalid":
-            self._status = ObservationProviderStatus.INVALID
             return ControllerObservation(
                 state=stationary_state(),
                 timestamp=time_s,
@@ -63,14 +85,15 @@ def test_provider_starts_uninitialized_and_does_not_fabricate_initial_observatio
     provider = _FakeProvider()
 
     assert provider.status is ObservationProviderStatus.UNINITIALIZED
-    assert provider.update("not_ready", 0.0) is None
+    assert provider.initialize("not_ready", 0.0) is None
+    assert provider.update("sample", 0.0) is None
     assert provider.status is ObservationProviderStatus.UNINITIALIZED
 
 
 def test_provider_ready_update_propagates_timestamp_validity_and_source() -> None:
     provider = _FakeProvider()
 
-    observation = provider.update("sample", 1.25)
+    observation = provider.initialize("sample", 1.25)
 
     assert observation is not None
     assert observation.timestamp == 1.25
@@ -81,7 +104,7 @@ def test_provider_ready_update_propagates_timestamp_validity_and_source() -> Non
 
 def test_provider_invalid_update_is_explicit_and_never_falls_back_to_benchmark() -> None:
     provider = _FakeProvider()
-    provider.update("sample", 1.0)
+    provider.initialize("sample", 1.0)
 
     observation = provider.update("invalid", 1.5)
 
@@ -89,12 +112,12 @@ def test_provider_invalid_update_is_explicit_and_never_falls_back_to_benchmark()
     assert observation.validity is False
     assert observation.source is ObservationSource.TEST_FAKE
     assert observation.source.value != ObservationSource.IDEAL_BENCHMARK.value
-    assert provider.status is ObservationProviderStatus.INVALID
+    assert provider.status is ObservationProviderStatus.READY
 
 
 def test_reset_returns_provider_to_uninitialized_without_clock_or_truth_access() -> None:
     provider = _FakeProvider()
-    provider.update("sample", 1.0)
+    provider.initialize("sample", 1.0)
 
     provider.reset()
 
