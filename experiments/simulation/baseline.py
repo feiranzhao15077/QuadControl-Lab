@@ -36,7 +36,7 @@ from core.motor import hover_rotor_speed_squared_radps2
 from core.params import QuadParams, SimulationParams, load_params, load_simulation_params
 from core.state import QuadState, quaternion_from_euler_zyx, stationary_state
 from simulation.dynamics import RigidBodyDynamics
-from simulation.environment import NoDisturbance
+from simulation.environment import EnvironmentModelProtocol, NoDisturbance
 from simulation.integrator import RungeKutta4Integrator
 from simulation.motors import (
     FirstOrderRotorModel,
@@ -84,6 +84,7 @@ def _build_closed_loop(
     params: QuadParams,
     simulation_params: SimulationParams,
     reference: AttitudeReference,
+    environment: EnvironmentModelProtocol | None = None,
 ) -> V1ClosedLoopRunner:
     if params.control.attitude is None or params.control.rate is None:
         raise ValueError("baseline experiment requires attitude and rate controller parameters")
@@ -109,7 +110,7 @@ def _build_closed_loop(
         initial_rotor_state=initial_rotors,
         rotor_positions_body_m=rotor_positions_body_m(params),
         dynamics=RigidBodyDynamics(),
-        environment=NoDisturbance(),
+        environment=NoDisturbance() if environment is None else environment,
     )
     return V1ClosedLoopRunner(
         runner=SimulationRunner(

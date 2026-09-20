@@ -1,4 +1,12 @@
-"""Frozen Phase 6-6-2a metrics computed from full-rate experiment artifacts."""
+"""Frozen Phase 6-6 deterministic metrics from full-rate experiment artifacts.
+
+The exported ``timeseries.csv`` does not contain ``x0`` at ``t = 0``. Its first row is
+the first committed physics state, ``x1`` at ``t = dt_physics_s``; the separate
+``step_start_time_s`` column records the start of the interval that produced that state.
+Consequently, an already-in-band run can have an attitude-error settling time of one
+physics step rather than zero. Historical Phase 6-6-2a artifacts intentionally retain
+that value.
+"""
 
 from __future__ import annotations
 
@@ -12,6 +20,7 @@ import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
 SETTLING_TOLERANCE_RAD = float(np.deg2rad(0.5))
+DISTURBANCE_BODY_RATE_TOLERANCE_RADPS = 0.02
 
 _NUMERIC_COLUMNS = (
     "state_time_s",
@@ -83,6 +92,64 @@ def continuous_settling_time_s(
     if candidate >= times.size:
         return None, True
     return float(times[candidate]), False
+
+
+def disturbance_recovery_time_s(
+    times_s: ArrayLike,
+    attitude_errors_rad: ArrayLike,
+    body_rate_norms_radps: ArrayLike,
+    *,
+    disturbance_end_s: float,
+    attitude_tolerance_rad: float = SETTLING_TOLERANCE_RAD,
+    body_rate_tolerance_radps: float = DISTURBANCE_BODY_RATE_TOLERANCE_RADPS,
+) -> tuple[float | None, bool]:
+    """Return elapsed recovery time after pulse end, requiring both bands thereafter.
+
+    Recovery is the first full-rate sample at or after ``disturbance_end_s`` for which
+    attitude error and body-rate norm satisfy their respective thresholds continuously
+    through experiment end. ``(None, True)`` is returned when the condition is not met;
+    the experiment duration is never substituted for a missing recovery time.
+    """
+    times = np.asarray(times_s, dtype=float)
+    attitude_errors = np.asarray(attitude_errors_rad, dtype=float)
+    body_rates = np.asarray(body_rate_norms_radps, dtype=float)
+    if (
+        times.ndim != 1
+        or attitude_errors.ndim != 1
+        or body_rates.ndim != 1
+        or times.shape != attitude_errors.shape
+        or times.shape != body_rates.shape
+    ):
+        raise ValueError("recovery inputs must be equal-length one-dimensional data")
+    if times.size == 0:
+        raise ValueError("recovery metric requires at least one full-rate sample")
+    if not (
+        np.all(np.isfinite(times))
+        and np.all(np.isfinite(attitude_errors))
+        and np.all(np.isfinite(body_rates))
+    ):
+        raise ValueError("recovery metric inputs must be finite")
+    if np.any(np.diff(times) <= 0.0):
+        raise ValueError("times_s must be strictly increasing")
+    if not isfinite(disturbance_end_s) or disturbance_end_s < 0.0:
+        raise ValueError("disturbance_end_s must be finite and non-negative")
+    if not isfinite(attitude_tolerance_rad) or attitude_tolerance_rad <= 0.0:
+        raise ValueError("attitude_tolerance_rad must be finite and positive")
+    if not isfinite(body_rate_tolerance_radps) or body_rate_tolerance_radps <= 0.0:
+        raise ValueError("body_rate_tolerance_radps must be finite and positive")
+
+    eligible = np.flatnonzero(times >= disturbance_end_s)
+    if eligible.size == 0:
+        raise ValueError("timeseries does not reach disturbance_end_s")
+    first = int(eligible[0])
+    outside = (attitude_errors > attitude_tolerance_rad) | (
+        body_rates > body_rate_tolerance_radps
+    )
+    violations = np.flatnonzero(outside[first:])
+    candidate = first if violations.size == 0 else first + int(violations[-1]) + 1
+    if candidate >= times.size:
+        return None, True
+    return max(0.0, float(times[candidate]) - disturbance_end_s), False
 
 
 def _vector(row: dict[str, str], names: tuple[str, ...]) -> NDArray[np.float64]:
@@ -192,8 +259,8 @@ def compute_attitude_metrics(
             float(row["quaternion_norm_error_before"]) for row in rows
         ),
         "settling_tolerance_deg": degrees(SETTLING_TOLERANCE_RAD),
-        "settling_time_s": settling_time,
-        "not_settled_within_window": not_settled,
+        "attitude_error_settling_time_s": settling_time,
+        "attitude_error_not_settled_within_window": not_settled,
         "non_finite_values_observed": non_finite,
     }
     if mode == "hover":
@@ -223,4 +290,76 @@ def compute_attitude_metrics(
         )
     else:  # pragma: no cover - Literal guard for untyped callers
         raise ValueError(f"unsupported metric mode: {mode!r}")
+    return summary
+
+
+def compute_disturbance_metrics(
+    *,
+    timeseries_csv: Path,
+    events_json: Path,
+    initial_position_world_m: ArrayLike,
+    disturbance_end_s: float,
+) -> dict[str, Any]:
+    """Compute the hover metrics plus the two-condition disturbance recovery metric."""
+    summary = compute_attitude_metrics(
+        timeseries_csv=timeseries_csv,
+        events_json=events_json,
+        mode="hover",
+        initial_position_world_m=initial_position_world_m,
+    )
+    rows = _read_timeseries(timeseries_csv)
+    times = np.asarray([float(row["state_time_s"]) for row in rows], dtype=float)
+    attitude_errors = np.asarray(
+        [
+            quaternion_geodesic_error_rad(
+                _vector(
+                    row,
+                    (
+                        "reference_quaternion_w",
+                        "reference_quaternion_x",
+                        "reference_quaternion_y",
+                        "reference_quaternion_z",
+                    ),
+                ),
+                _vector(
+                    row,
+                    ("quaternion_w", "quaternion_x", "quaternion_y", "quaternion_z"),
+                ),
+            )
+            for row in rows
+        ],
+        dtype=float,
+    )
+    body_rates = np.asarray(
+        [
+            np.linalg.norm(
+                _vector(
+                    row,
+                    (
+                        "angular_velocity_x_body_radps",
+                        "angular_velocity_y_body_radps",
+                        "angular_velocity_z_body_radps",
+                    ),
+                )
+            )
+            for row in rows
+        ],
+        dtype=float,
+    )
+    recovery_time, not_recovered = disturbance_recovery_time_s(
+        times,
+        attitude_errors,
+        body_rates,
+        disturbance_end_s=disturbance_end_s,
+    )
+    summary.update(
+        {
+            "disturbance_recovery_time_s": recovery_time,
+            "not_recovered_within_window": not_recovered,
+            "recovery_attitude_tolerance_deg": degrees(SETTLING_TOLERANCE_RAD),
+            "recovery_body_rate_tolerance_radps": (
+                DISTURBANCE_BODY_RATE_TOLERANCE_RADPS
+            ),
+        }
+    )
     return summary
