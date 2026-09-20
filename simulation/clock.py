@@ -95,14 +95,10 @@ class SimulationClock:
             self._dt_sensor, self._dt_physics, "dt_sensor_s", "dt_physics_s"
         )
 
-        self._total_steps = round(self._duration / self._dt_physics)
-        if self._total_steps < 1:
-            raise ClockError(
-                f"duration_s={duration_s!r} is shorter than one physics step "
-                f"({self._dt_physics!r})"
-            )
+        self._total_steps = self._require_integer_multiple(
+            self._duration, self._dt_physics, "duration_s", "dt_physics_s"
+        )
         self._step_index = 0
-        self._time_s = 0.0
 
     # ------------------------------------------------------------------ access
     @property
@@ -129,7 +125,7 @@ class SimulationClock:
     @property
     def time_s(self) -> float:
         """Simulated time at the start of the current step. **Never** a wall clock."""
-        return self._time_s
+        return self._step_index * self._dt_physics
 
     @property
     def total_steps(self) -> int:
@@ -153,17 +149,16 @@ class SimulationClock:
     def current_step(self) -> SimulationStep:
         """The step about to be executed."""
         return SimulationStep(
-            step_index=self._step_index, time_s=self._time_s, dt_physics_s=self._dt_physics
+            step_index=self._step_index, time_s=self.time_s, dt_physics_s=self._dt_physics
         )
 
     # ----------------------------------------------------------------- advance
     def advance(self) -> SimulationStep:
         """Move to the next physics step and return the step that was just completed.
 
-        Time advances by ``dt_physics_s`` from the previous value rather than being
-        recomputed as ``index * dt``: the two differ by accumulated rounding once the
-        index is large, and adding one period each time keeps the step size exactly
-        constant, which is what a fixed-step integrator assumes.
+        The clock advances only its integer index. :attr:`time_s` is always derived as
+        ``step_index * dt_physics_s`` so there is no second time state that can drift
+        away from the index (P6-T1 / ``forbid_wall_clock``).
         """
         if self.finished:
             raise ClockError(
@@ -171,7 +166,6 @@ class SimulationClock:
             )
         completed = self.current_step()
         self._step_index += 1
-        self._time_s += self._dt_physics
         return completed
 
     def is_control_step(self) -> bool:
@@ -191,7 +185,6 @@ class SimulationClock:
         this exists for the one legitimate case - a scenario that explicitly restarts.
         """
         self._step_index = 0
-        self._time_s = 0.0
 
     # --------------------------------------------------------------- internals
     @staticmethod
