@@ -2,8 +2,8 @@
 
 | Field | Value |
 | --- | --- |
-| **Phase** | Phase 6-6-4-e boundary audit |
-| **Status** | Standalone estimator pipeline validated; benchmark remains active |
+| **Phase** | Phase 6-6-5-d provider composition design |
+| **Status** | Provider composition boundary designed; benchmark remains active |
 | **Current observation source** | `IDEAL_BENCHMARK` in the formal V1 runner |
 | **Estimator source** | `ESTIMATED`, partial observation only |
 | **Controller connection** | Not implemented |
@@ -57,11 +57,13 @@ adapter from reaching a controller.
 - Shared `ImuMeasurement` contract
 - `EstimatorProtocol`
 - Explicit estimator lifecycle: `initialize`, `update`, `reset`
+- Explicit provider lifecycle: `initialize`, `update`, `reset`
 - Minimal attitude estimator with quaternion propagation
 - Gravity-direction attitude correction
 - `ESTIMATED` provenance
 - Partial validity propagation and adapter blocking
 - Truth-isolation and benchmark-separation tests
+- Provider composition design: assembly-time path selection, ownership, provenance, and reset boundaries
 
 Relevant implementation commits:
 
@@ -81,6 +83,8 @@ fb36f3a  feat(contracts): add field-level observation validity
 - Estimator-to-controller connection
 - Replacing `IDEAL_BENCHMARK` in the formal runner
 - Estimator closed-loop experiments
+- Formal provider composition in the runner
+- Runtime switching between observation paths
 - Controller retuning or gain changes
 
 ## 🔒 Audit conclusions
@@ -93,13 +97,17 @@ The current estimator satisfies the intended boundary:
 - it does not fall back to `IDEAL_BENCHMARK`;
 - it does not import `simulation`, `experiments`, or `controllers`;
 - `ObservationAdapter` does not supplement invalid fields;
-- the existing V1 benchmark remains unchanged.
+- the existing V1 benchmark remains unchanged;
+- the composition root, not a provider or estimator, owns construction and injection of
+  the sensor, provider/estimator, and adapter graph;
+- `IDEAL_BENCHMARK` and `ESTIMATED` are mutually exclusive assembly-time paths, and
+  estimated failure never falls back to the benchmark path.
 
 Passing these audits proves provenance and contract separation only. It does not prove
 full-state observability, estimator accuracy, controller performance, convergence, or
 flight readiness.
 
-Phase 6-6-5 remains pending human approval. No estimator replacement or closed-loop
+Phase 6-6-5-d remains pending human approval. No estimator replacement or closed-loop
 connection is authorized by this status document.
 
 ## 🔗 Integration status
@@ -119,6 +127,8 @@ connection is authorized by this status document.
 - Flight closed loop
 - Full-state estimation
 - Replacing `IDEAL_BENCHMARK` in the formal runner
+- Provider composition and runner integration
+- Estimated closed-loop control
 
 The standalone pipeline is an independent contract verification chain. It does not call
 `ControllerPipeline`, advance a simulation, modify a `QuadState` input, or authorize
