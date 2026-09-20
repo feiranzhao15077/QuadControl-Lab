@@ -10,6 +10,11 @@ from core.contracts.actuator import (
     ActuatorPolicyProtocol,
 )
 from core.contracts.actuator_policy import V1ActuatorPolicy
+from core.contracts.consumer_observation_adapter import (
+    ConsumerObservationAdapter,
+    ConsumerObservationAdapterResult,
+    ConsumerStateView,
+)
 from core.contracts.measurement import ImuMeasurement
 from core.contracts.observation import (
     ATTITUDE_INNER_LOOP,
@@ -34,8 +39,11 @@ __all__ = [
     "ActuatorDecisionStatus",
     "ActuatorFailureReason",
     "ActuatorPolicyProtocol",
+    "ConsumerObservationAdapter",
+    "ConsumerObservationAdapterResult",
     "ConsumerObservationProfile",
     "ConsumerObservationRequirements",
+    "ConsumerStateView",
     "ControllerObservation",
     "FieldValidity",
     "ImuMeasurement",
