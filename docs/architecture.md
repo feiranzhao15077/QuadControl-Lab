@@ -461,6 +461,7 @@ def step(f, state, dt, **kwargs) -> next_state
 | D-059 | **Phase 4-3 外环参数体系与装配设计**：新增 `docs/control/phase4_parameter_assembly_design.md`——**设计文档**，**不写 controller 代码、不改 YAML、不进入外环实现**；保持 `OuterLoopCommand`、**不修改 `ControllerPipeline`**、`AllocationFeedback` **不进入外环**、**不修改 Phase 3B 冻结内容**。**定位澄清（重要）**：本阶段产出**参数体系设计**（键 / 单位 / 量纲 / 分类 / 装配 / 校验规则），**不是参数落盘**——落盘须同时改 `core/params/schema.py`（空占位类→类型化类）并提升 `schema_version`，且按 `CL-1`/D-045 先例会让 `control.altitude`/`position` **由可选变必填**（`null` 成硬错误），那是**会立即改变装载器行为**的决定，故**明确指派给 Phase 4-4**；本文给建议值但**全部标注"未落盘"**。**量纲总表（`P4-3-D1`）**：`kp` = **1/s²**（与速率环/姿态环的 1/s **量纲不同**）、`kd` = 1/s、`ki` = 1/s²、`ξ` = **m·s** ⇒ 三者与对应误差相乘**均得 m/s²**，量纲闭合；重申**不可**跨环复用 `integral_limit_*` 数值、**不可**照抄 D-051 的"系数×内环"惯例。**参数结构**：`control.altitude` = `kp_altitude`/`kd_altitude`/(`ki_altitude` 或 `ratio_ki_altitude`)/`a_max_up_mps2`/`ratio_max_down_altitude`/`integral_limit_altitude_m`；`control.position` = `kp_position`/`kd_position`/(`ki_position` 或 `ratio_ki_position`)/`integral_limit_position_m`。**三处"刻意不设键"**：① `max_thrust_N` **不**复制进 `control.altitude`（D-049 已冻结其归属在 `control.limits`，外环只**消费**）；② **无**"最大倾角"键（D-043/D-049 已冻结在 `control.attitude.max_tilt_rad`，外环**注入**）；③ **无**"水平加速度上界"键（由 `θ_max` 与当步 `F_z` **导出**）——三者均为避免双数据源。**`ki` 的两方案（关键裁决项）**：**方案 ①** 显式 `ki_*` 键——直观但与 **`CL-4`**（"`ki_*` **必须严格为正**"）**冲突**，使"纯 PD 外环"（`ki=0`）在 YAML 层**无法表达**，须放宽 `CL-4` ⇒ **触及 Phase 3B 冻结内容**；**方案 ②（推荐）** 只给无量纲 `ratio_ki_*`、由装配层派生 `ki = ratio·kp`——`ki` 成为**派生量而非用户键**，故 `CL-4` 的零增益校验**不适用**，**无需修改任何 Phase 3B 冻结内容**（满足约束 ⑦）即可表达纯 PD；物理依据是"积分极点的**相对**位置（`ki/kp`）才是要设计的东西"，与 D-051 用比值冻结 `kp_att` **同一思路**。**下降侧上界改用比值**：`a_max_down = ratio_max_down_altitude · g`，`ratio ∈ (0, 1]`——由 **`P4-FV9`** 的物理地板 `a ≥ −g` 决定；若用绝对键，用户可填超过物理地板的无效值，该配置**永远不能生效**而成**静默失效参数**（正是 `CL-5` 想防的事）；比值形式使其**结构性不可违反**。**CH/DV/ST 分类**：外环增益与限幅**全部为 CH**（带宽/阻尼/极点位置/裕度都是**选择**），**无 ST**；**一处收窄（显式标注）**：**`max_thrust_N` 的下界是 DV**（≥ `m·g/cos θ_max`，由 `m`、`g`、`θ_max` 物理量推出），其上界才是 CH——D-057/D-058 把该键笼统标 CH，本文**补上**这一未定分类，**非静默改写**。**可行性与"不绑定"结论**：`a_max_up` 的能力上限为 `T_max/m − g = 29.42 m/s²`（`T_max = 4·kT·ω_max² = 39.2266 N`，TWR = 4.0，**DV**），故建议值 `0.5·g` 有 6× 余量、**竖直限幅是"指令整形"而非"能力门槛"**；**水平真正的约束是倾角而非推力**——`a_horiz,max = g·tan θ_max = 5.66187 m/s²`，而 `T_max` 允许的倾角达 **75.52°**（远未绑定）⇒ **加大 `max_thrust_N` 不能提高水平机动能力**；`max_thrust_N` 下界 `m·g/cos θ_max = 11.3237 N`，能力上限余量 `3.464×`。**内环核对**：最坏滚转力矩 `2·kT·ω_max²·a = 3.46717 N·m`（限幅 5.0，69%）；`torque_limit/Ixx = 681.5 rad/s²` ≫ `u_max = 60` ⇒ **内环绑定限幅是 `u_max` 而非 `torque_limit`**。**建议值（未落盘）**：位置环 `ω = 0.5` rad/s ⇒ `kp = 0.25 1/s²`、`kd = 0.9 1/s`（`ζ=0.9`）、`ki = 0.1 1/s²`；高度环 `ω = 1.0` rad/s ⇒ `kp = 1.0 1/s²`、`kd = 1.8 1/s`、`ki = 0.5 1/s²`；带宽排序 `ω_rate(20) ≳ ω_att(2) ≫ ω_alt(1.0) > ω_pos(0.5)`（**给数值**，承 D-057 §11.4）；`integral_limit` 明确为**数值保护、正常不生效**，并**诚实标注其时间尺度依赖**（`ξ = ∫e dt` 的有效界限随工况时间尺度变化）——重定义 `ξ̃ = ξ/dt` 的备选**登记为 `P4-3-O-1`**，本文**不改** D-058 §2.2 已冻结的状态定义。**装配边界**：**唯一组合根**负责"配置→对象"（计算派生量、抽取 `θ_max`、校验嵌套与可行性），三条硬性规则——控制器**只接受已注入配置对象**（**永不**接受 `QuadParams`/`ParamLoader`/读文件，A7/D-038）、组合根**单向只读不回写**、组合根**不做控制计算**；**`θ_max` 单一来源**：从**同一个** `AttitudeControlParams.max_tilt_rad` 一次读取、两处注入，使嵌套条件 `θ_max,outer ≤ θ_max,attitude` **结构性成立**（并有**无需物理知识**的接口级测试）；**采样保持适配器**（`P4-O-5` 的落地形态，**不改管道**）：外环较慢输出按 `(AttitudeReference, total_thrust_N)` **原子**更新并保持，管道仍按 `dt_control_s` 调用，六条规则含"**必须同时**替换两者"（否则短暂出现"新方向+旧推力"，破坏 D-056 的一致性不变量）、"传外环周期时管道**响亮失败**"（D-052 的有意保护）、"`AllocationFeedback` 只进管道、不外泄给外环"；适配器**无积分、无增益、无饱和逻辑**。**`yaw_ref` 裁决（`P4-2-O-8`）**：**`AltitudeReference` 必须携带必填 `yaw_ref_rad`**——否则外环只能假定 `ψ_ref = 0`，把一个**参考自由度静默钉死**，且调用方**无法**表达"定高同时保持航向"这一最基本需求；**不同步水平字段**（否则两类型等价、`AltitudeController` 沦为冗余；保留两类型的价值正是"**用类型表达限制**"——`AltitudeReference` 在类型层面**无法**表达水平需求）。**诚实标注**：D-057 §2.1 的 `AltitudeReference` 行**漏列**该字段，与本文裁决不一致，**不修改** D-057（约束 ⑦），**登记待同步 `P4-3-O-2`**。**关闭 `P4-O-1`**：外环常量**全部**来自**既有**配置组（`body.mass_kg`、`environment.gravity_mps2`、`control.attitude.max_tilt_rad`、`control.limits.max_thrust_N`、`control.altitude`/`position`），**无需**新增"外环常量组"（惯量外环**不需要**）。**校验规则**：`kp>0`、`kd≥0`、`(ratio_)ki≥0`（**允许 0**）、`ratio_max_down ∈ (0,1]`、`integral_limit>0`，并**新增** `a_max_up ≤ T_max/m − g`（`CL-5`"限幅必须有意义"在**外环**的推广——不仅须为正，还须**在下层能力之内**）。**阶段划分**：Phase 4-4 = **参数落盘 + schema 落地**（写 YAML、空占位类→类型化类、`schema_version` 2.3.0→2.4.0、新增 `CL-*`、更新基线哈希，**仍不写 controller**）；Phase 4-5 = 外环实现；Phase 4-6 = 外环验证。**新开放项 `P4-3-O-1…O-3`**：`integral_limit` 时间尺度依赖、D-057 的 `yaw_ref_rad` 行待同步、`integral_limit` 是否分轴。**未关闭任何非 4-x 既有开放项** | PROPOSED (Phase 4-3 参数体系与装配设计，待审核) | `docs/control/phase4_parameter_assembly_design.md`（§1 量纲、§2 `control.altitude`、§3 `control.position`、§4 CH/DV/ST、§5 建议值与推导、§6 可行性交叉校验、§7 装配边界、§8 `yaw_ref` 裁决、§9 校验规则、§13 开放项）；依据 `parameter_management.md`（SEP/V/§4.1/§6）、`baseline_vehicle.md`（CF-15）、CL-1、CL-4、CL-5、CF-7、D-040、D-043、D-045、D-049、D-050、D-051、D-052、D-056、D-057、D-058 |
 | D-060 | **Phase 4-4 外环参数落盘与类型化支持（schema 2.3.0 → 2.4.0）**：把 Phase 4-1/4-2/4-3 的外环设计**落盘**——`core/params/schema.py` 的 `AltitudeControlParams`（6 键）与 `PositionControlParams`（4 键）由**显式空占位类**改为**类型化数据类**；`core/params/loader.py` 增加两个组的专用读取器与校验；`configs/quad_params.yaml` 填充两组参数并把 `control.limits.max_thrust_N` 由 `null` → **`20.0`**；`schema_version` 提升为 **2.4.0**。**本阶段只做参数体系，不实现 controller**（`controllers/position/*.py` 仍为 **0**）、**不改 Phase 3B 控制律**（`control.rate`/`control.attitude`/`core/mixer`/`controllers/**` 全部未动）、**不修改 `ControllerPipeline`**、**保持 `OuterLoopCommand`**、**`AllocationFeedback` 不进入外环**。**版本升级分析（本次核心）**：2.4.0 是 **ADDITIVE**（**非破坏性**）——无任何既有键被重命名或改变语义，且两个新组**保持可选**（`null` 合法，承 CL-1：外环已设计但**未实现**，『未配置』仍是诚实状态），⇒ **2.3.0 的文件仍可装载**；与 2.3.0 那一次（**破坏性**：`max_tilt_rad` 迁组 + `control` 组类型化并把 `rate`/`attitude` 变必填）性质不同。提升版本的理由是**键集增长**（`parameter_management.md` §4.2）；**没有**沿用『仅改数值则版本不变』（同条另一款），因为本次**新增了键**而非只改数值。**`ki` 采用比值派生（裁决 D-059 方案 ②）**：两组均**不设** `ki_*` 键，只设无量纲 `ratio_ki_altitude` / `ratio_ki_position`，`ki = ratio_ki · kp` 由装配层计算 ⇒ **`CL-4` 的『`ki_*` 必须严格为正』对该组不适用**，于是**纯 PD 外环**（`ratio_ki = 0`）可在**不修改任何 Phase 3B 冻结内容**的前提下表达——这正是选方案 ② 的理由。**单位纪律**：外环 `kp` 是 **1/s²**（位置误差→加速度），与 `kp_rate`/`kp_att` 的 **1/s** **量纲不同**；`kd` 为 1/s；积分状态 `ξ` 为 **m·s**。**刻意不落盘的派生量**（避免双数据源，`parameter_management.md` §6）：`ki_*`（由比值派生）、`a_max_down_mps2`（由 `ratio_max_down_altitude · g` 派生）、`a_max_horizontal_mps2`（由 `θ_max` 与当步竖直力**逐步导出**，`P4-FV4`）——三者写入文件即为第二数据源。**下降侧用比值（结构性安全）**：`ratio_max_down_altitude ∈ (0, 1]` ⇒ `a_max_down ≤ g` **结构性成立**；由 **`P4-FV9`** 的物理地板（推力不能为负）决定。若用绝对键，用户可填超过地板的**永不生效**的值，正是 `CL-5` 要防的**静默失效参数**。**新增校验规则 V15（本阶段新提，已写入 `docs/parameter_management.md` §5）**：`a_max_up_mps2 ≤ max_thrust_N / m − g`——`CL-5`『限幅必须有意义』从『必须为正』推广到『**必须可达**』；超出即『任何周期都立即饱和』，退化为永久钳位而非指令形状。**它是跨组校验**（同时需要 `body.mass_kg`、`environment.gravity_mps2`、`control.limits.max_thrust_N`、`control.altitude.a_max_up_mps2`），故置于装载器的组间检查；`g` **取自 `environment.gravity_mps2` 而非硬编码常量**，否则与 `P4-FV9` 的下降侧地板不一致；`max_thrust_N = null` 时**跳过**（CL-1：未配置不等于错误）。**空组语义变更（已测）**：2.4.0 之前 `{}` 表示『未设计的空组』并被接受；现在两组有冻结键集，`{}` 是『缺全部增益』⇒ **硬错误**（与 `rate`/`attitude` 一致），而 **`null` 仍合法**。**`yaw_ref` 接口同步（关闭 `P4-3-O-2`）**：`docs/control/phase4_interface_design.md` 的 `P4-I-2` 补第 5 项——**`AltitudeReference` 的 `yaw_ref_rad` 为必填**（裁决 `P4-2-O-8`），并说明**不同步水平字段**的理由（否则两类型等价、`AltitudeController` 沦为冗余；保留两类型的价值是『**用类型表达限制**』）与校验口径（有限即可，**不设范围**，偏航是周期量）；对象总表同步补该字段。**基线文档同步**：`docs/reference/baseline_vehicle.md` 更新 schema 标注、§4 当前哈希（`c479b5ef…b02ee28`）与哈希历史；`tests/fixtures.py` 的 `SYNTHETIC_SCHEMA_VERSION` 跟随。**新增测试**：`tests/unit/test_control_params.py` 新增 §11『Phase 4-4 外环组』共 **26 项**——类型化与填充、**量纲（`kp = ω²` 使单位成为 1/s² 而非 1/s）**、`ki` 为派生量且**不存在该属性**、YAML **不含任何派生量**、下降比值不破物理地板、V15 的**拒绝与边界接受**两侧、`max_thrust_N` 清过 `m·g/cos θ_max` 下界（**DV**）、**水平权限来自倾角而非推力**（`a_horiz,max = g·tan θ_max = 5.6618720173484425`，而推力允许的倾角远大于姿态上界）、非正 `kp`/负 `kd`/负比值/越界比值/非正积分界/非正上升界/能力越界**全部被拒**、**`ratio_ki = 0` 被接受**（纯 PD 可达）、position 组**拒绝竖直键**、非映射值被拒、**空组被拒且 `null` 仍合法**；另把『禁止硬编码字面量』集合与『配置含全部键』检查扩展到外环。**测试总数 538 → 566**（其中 `test_control_params.py` 89 → 117）。**一处遗留（登记 `P4-4-O-1`）**：`control.altitude`/`control.position` **仍为可选**——是否按 D-045 先例改为必填，应在**外环实现**落地时裁决；**本阶段不改**，因为外环尚不存在，强制必填会拒绝合法配置 | ACCEPTED-PENDING-REVIEW (Phase 4-4 参数落盘，待审核) | `core/params/schema.py`（两组类型化）· `core/params/loader.py`（组读取器 + V15 跨组校验 + 移除已死的 `_read_undesigned_control`/`_GroupT`/`Callable`）· `configs/quad_params.yaml`（两组填充 + `max_thrust_N = 20.0` + `schema_version` 2.4.0 + CH-12…CH-22 注释）· `docs/parameter_management.md`（**新增 V15**）· `docs/control/phase4_interface_design.md`（`P4-I-2` 第 5 项 + 对象表）· `docs/reference/baseline_vehicle.md`（schema + §4 哈希 + 历史）· `tests/fixtures.py` · `tests/unit/test_control_params.py`（+26 项，共 117）· `tests/unit/test_baseline_config.py`；依据 D-059（参数与装配设计）、D-058、D-057、D-056、CL-1、CL-4、CL-5、D-045、D-049、D-050、D-051、CF-7、`P4-FV9`、`P4-3-D1` |
 | D-061 | **Phase 4-6 外环闭环验证层**：新增 `experiments/outer_loop_verification.py` 与 `tests/physics/test_outer_loop_closed_loop.py`（**28 项**）——把 Phase 3B-3c 的**内环**闭环扩展为**全链路**闭环（外环 → 管道 → 速率环 → 分配 → 电机 → 动力学 → 状态）。**组合而非继承** `ClosedLoopVerification`，复用其**验收用 RK4** 与**旋翼力矩复合**两个纯函数：该内环层是 **D-053/D-054 已裁决的交付物**，向其添加外环字段会**改变冻结契约**，故其一**行未改**。Phase 3B-3c 始终以**悬停推力**驱动内环，而外环拥有推力正是本阶段要移除的假设。**六项场景全部覆盖**：① **高度单轴释放**（误差 `0.99875` → **`1.18e-05`**；首周期竖直速度为正、前 10 周期单调递增；倾角恒为 0；水平轴 `< 1e-9`；**积分时序**为每外环周期一次 `dt_outer·e_z`；限幅周期 `gate = 0` 且积分状态**逐位不变**）② **水平位置恢复**（`x` 稳态误差 **`0.0085 m`**；**未激励轴 `< 1e-9`**；首周期加速度方向与推力倾斜方向均正确；远离目标时首周期指令为负）③ **倾角约束**（从未超过 `theta_max`；饱和时**恰等于** `30.000000°`；`T = F_z/cos(theta) = 11.323744 N`，**`1/cos` 耦合在闭环中成立**）④ **推力限制**（见下关键发现）⑤ **零推力退化**（`F_z ≤ eps_F` ⇒ 水平姿态 + **航向精确** + 退化标志；**竖直不等于退化**，两者不混淆）⑥ **完整链路恒等式**（`T_cmd` **透传**至 `Wrench`，RC-8；`achieved_wrench` 回显请求，FP-3；本层独立复合的力矩 == 分配器自述，S-42；时间为纯仿真时间；**两次全新运行逐位相同**）。**关键发现一：推力饱和路径在基线不可达**——`F_z,max = m·(a_max_up + g) = 14.70998 N`，在 `theta_max` 处 `T = 16.98562 N < max_thrust_N = 20 N`，故**必须注入更紧的上界**（测试用 14 N）才可测；验证层因此**允许注入** `max_thrust_N`（**不改任何控制律或增益**，只改外环被告知要遵守的值）。**积分规则未被修改**：`P4-IW-7` 成立（收紧上界使 `THRUST_LIMIT` 由 0 → 43 周期却**未增加**任何仅由推力引起的竖直冻结）；且**无隐式重置**——竖直积分**不被断言单调**（车辆超调后误差变号、积分随之回落），改为以 `dt_outer·\|e\|` 为上界约束逐周期差分以排除**不连续跳变**。**关键发现二（缺陷，已修复，独立提交 `3f353a8`）**：`build_reference_rotation` 原以 `x_b = normalize((z_w × b) × b)` 构造机体 x 轴，对 **`+x_w` 倾角**（水平恢复方向）给出 `x_b = −h`，即参考姿态含 **180° 偏航**，闭环表现为未激励轴横向漂移（最大 **`0.62 m`**）。**为何测试未抓到**：该矩阵**正交、det = +1、`R·z_b = b`** 三条全成立，而 Phase 4-5 恰好**只断言这三条 + `x_b` 与 `b` 正交**——**全是必要条件、无一条充分**。**修复**：`x_b = normalize(h − (h·b) b)`、`y_b = b × x_b`、`z_b = b`（**定义式**，任意倾角皆正确、`b = z_w` 时无需特例退化为 `x_b = h`；推力与航向平行时**显式拒绝**，该情形本平台不可达）。**证据**：横向漂移 `0.62 m` → **`~1e-15`**；小俯仰参考四元数由 `w ≈ 0`（180° 偏航）变为 `w ≈ 0.9995`；`quaternion_from_matrix` 与 `core.state` 的 **169 例往返**始终通过（**从未涉及**该缺陷）。**测试缺口已补**：定义式投影断言（按航向参数化）、**纯 `+x` 倾角 × 5 个航向**回归守卫、零航向不变量、不可达水平推力的拒绝——并已核实这些断言对**旧实现确实失败**。**关键发现三（未改动，登记 `P4-6-O-1`）**：**基线偏航权限远低于控制器限幅**——`torque_limit_body_Nm = 5.0 N·m`，而悬停时**可行**的最大纯偏航力矩仅 **`0.196133 N·m`**（**25.5×**）；其物理来源是 `tau_z,max ∝ (kQ/kT)·T`（阻力力矩与总推力成正比）。后果：偏航由**分配可行性**而非速率环限幅决定，较大偏航指令触发 **`AllocationFailure(NEGATIVE_COMPONENT)`**（正确行为：记录、不修复、执行力矩取零），故悬停附近**偏航无法执行**、航向不变；高度/位置任务**不受影响**（推力**大小**与**方向**解耦）。对照：滚转/俯仰的绑定限幅是速率环 `u_max`（`u_max·Ixx = 0.44 N·m`，远小于 5.0），最坏滚转力矩 `3.467 N·m` 有 69% 余量——**偏航与滚转/俯仰的不对称**正是 `kQ/kT` 量纲为**长度**（`0.02 m`）的体现。**范围声明（本文最重要）**：本阶段结果只说明**在所列举工况上链路自洽且符合冻结设计**，**不是稳定性证明**——**未构造 Lyapunov 函数**、**未声明吸引域**、覆盖的是**列举的 6 类场景**而非参数空间、用的是**验收用 RK4**（`P3B3C-O-1`/D-054 **禁止**提升为 `simulation/integrator`）、被控对象为冻结基线（准静态电机、无阻力、无噪声），故**全部结论不外推到真实飞行器或抗扰性**。**本阶段禁止项逐条遵从**：未改 Phase 3B controller（diff 为空）、未改 `ControllerPipeline`（diff 为空）、未改 mixer（diff 为空）、**未新增参数**（`configs/**` diff 为空，`max_thrust_N` 为**注入**）、**未调参**（全部使用冻结基线值；偏航权限与位置环收敛缓慢均**只记录不改**）；`controllers/position` 的唯一改动是上述**几何缺陷修复**（**独立提交**，供单独裁决）。**新开放项 `P4-6-O-1…O-5`**：偏航权限与力矩限幅不一致、位置环收敛缓慢、验证层用 `dt_physics_s = 0.005`（基线 0.001，轨迹逐位相同，收敛性研究属 Phase 6）、分配失败下的闭环行为（与 `P3B3C-O-2` 同源）、外环整链抗饱和。**验证**：`pytest` **652 passed**、`ruff` 干净、`mypy` **47 文件 0 问题** | DELIVERED-PENDING-REVIEW (Phase 4-6 外环闭环验证，待审核) | `experiments/outer_loop_verification.py` · `tests/physics/test_outer_loop_closed_loop.py`（28 项）· `docs/control/phase4b6_verification.md` · `experiments/__init__.py`（导出）· `controllers/position/orientation.py` + `tests/unit/test_position_controller.py`（**独立提交 `3f353a8`**）；依据 D-052、D-053、D-054、D-057、D-058、D-059、D-060、P4-S-3、P4-IW-7、P4-FV9、P4-CP-3、P4-ZT、RC-8、FP-3、S-42、AS-4、NF-1、FB-4、CF-7 |
+| D-062 | **Phase 4 已完成冻结状态登记（索引补录，非新裁决）**：本行**不重新设计、不修改任何 Phase 4 规则**，只把 **Phase 4 各轮已完成的冻结决策补录进 ADR 索引**，消除 Phase 5 架构审计发现的登记缺口（`P5-O-5`）。**背景**：Phase 4 分六轮推进，其裁决虽已由 D-056…D-061 逐条登记，但 `docs/architecture.md` §10.10–§10.14 的标题长期停留在"进行中"或"已交付，待审核"，与负责人实际已批准的状态不一致；且 **Phase 4-5（外环实现）当时受"禁止新增 D 项"约束而未留 ADR 行**。本行据实补齐状态，**不改动任何裁决文本**。**已冻结并确认的四条主线**：① **接口**（**D-056** `phase4_interface_design.md`）——`PositionReference` / `AltitudeReference` / `OuterLoopCommand` 三个新契约对象；**首次显式定义推力输出契约**（外环是 `total_thrust_N` 的**唯一所有者**，`F_cmd_w = m(a_des_w − g_w)`，`T = ‖F_cmd_w‖`，倾角约束 `F_h,max = F_z·tan θ_max`；外环饱和与混控可实现性判定**互不替代**，FB-1）。② **外环数学**（**D-057** `phase4_outer_loop_design.md`）——误差、增益、力向量合成、`AttitudeReference` 生成（**Gram–Schmidt**，无欧拉角、无万向节锁定）、平行退化规则。③ **外环控制器**（**D-058** `phase4_outer_controller_design.md`）——状态定义、离散时序、**条件积分（冻结不清零，同 RC-AW4）**、零推力退化规则、两控制器**一致性证明**（高度环 = 位置环在零水平误差上的限制）。**参数体系**（**D-059** `phase4_parameter_assembly_design.md`）——键集、单位与量纲（外环 `kp` 为 **1/s²**，非 1/s）、CH/DV/ST 分类、**`ki` 由比值派生**（使 `CL-4` 的"`ki_*` 必须严格为正"不适用，纯 PD 外环无需改 Phase 3B）、下降侧用**比值**使 `a_max_down ≤ g` **结构性成立**、装配边界。**参数落盘**（**D-060**）——两组类型化、`max_thrust_N = 20.0`、`schema_version` **2.4.0**、新增校验 **V15**、`AltitudeReference.yaw_ref_rad` 补为必填。④ **验证**（**D-061** `phase4b6_verification.md`）——全链路闭环验证层 `experiments/outer_loop_verification.py` + **28 项**物理验证；六项场景（高度单轴释放 / 水平恢复 / 倾角约束 / 推力限制 / 零推力退化 / 链路恒等式）全部覆盖；并**发现并修复**姿态参考构造的 **180° 偏航缺陷**（独立提交 `3f353a8`）；另记录两项发现（**基线偏航权限**仅 `≈0.196 N·m` 而限幅为 `5.0 N·m`，故悬停附近偏航实际不可执行；位置环收敛缓慢）——均**只记录未修改**。**Phase 4-5（外环实现）的补录**：该轮受"禁止新增 D 项"约束，未留 ADR 行。据实登记为：**已交付并经负责人批准**——`controllers/position/` 下 `altitude.py` / `controller.py` / `channels.py` / `orientation.py` / `__init__.py`，以及 `controllers/reference.py` 新增的外环契约对象；其行为由 `tests/unit/test_position_controller.py`（**58 项**）与 D-061 的闭环验证共同锚定。**状态**：Phase 4 **全部完成并冻结**；`P4-4-O-1`（两组是否改必填）、`P4-6-O-1`（偏航权限）、`P4-6-O-2`（位置环收敛速度）**保持开放**（见 `phase5_open_items.md`）。**本行不改动 D-056…D-061 任何一条**，也不重开任何已冻结项 | FROZEN (Phase 5-1 索引补录；记录 Phase 4 已完成状态) | 补录依据：`docs/control/phase5_architecture_audit.md`（审计发现 `P5-O-5`）· `docs/control/phase5_open_items.md` §5.1；所登记对象：D-056（接口）· D-057（数学）· D-058（控制器）· D-059（参数与装配）· D-060（参数落盘）· D-061（闭环验证）· Phase 4-5 实现交付物 |
 ---
 
 ## 10. 开放问题 (Open Items)
@@ -673,7 +674,7 @@ D-034/D-045 曾因**正确转义的 `\|`** 在字符计数中看似多列，剔�
 
 ---
 
-### 10.10 Phase 4-1 外环数学设计（进行中）
+### 10.10 Phase 4-1 外环数学设计（已冻结，已批准）
 
 **Phase 4-1** = altitude/position **外环数学**设计（负责人指令：完成外环数学设计文档）。
 交付 `docs/control/phase4_outer_loop_design.md`（D-057，**PROPOSED**）。
@@ -718,7 +719,7 @@ D-034/D-045 曾因**正确转义的 `\|`** 在字符计数中看似多列，剔�
 
 ---
 
-### 10.11 Phase 4-2 外环控制器数学设计（进行中）
+### 10.11 Phase 4-2 外环控制器数学设计（已冻结，已批准）
 
 **Phase 4-2** = 外环**控制器**数学（负责人指令：完成外环控制器数学设计）。
 交付 `docs/control/phase4_outer_controller_design.md`（D-058，**PROPOSED**）。
@@ -765,7 +766,7 @@ D-034/D-045 曾因**正确转义的 `\|`** 在字符计数中看似多列，剔�
 
 ---
 
-### 10.12 Phase 4-3 外环参数体系与装配设计（进行中）
+### 10.12 Phase 4-3 外环参数体系与装配设计（已冻结，已批准）
 
 **Phase 4-3** = 外环**实现前**的参数体系与装配设计。
 交付 `docs/control/phase4_parameter_assembly_design.md`（D-059，**PROPOSED**）。
@@ -814,7 +815,7 @@ D-034/D-045 曾因**正确转义的 `\|`** 在字符计数中看似多列，剔�
 
 ---
 
-### 10.13 Phase 4-4 外环参数落盘与类型化支持（已交付，待审核）
+### 10.13 Phase 4-4 外环参数落盘与类型化支持（已交付，已批准）
 
 **Phase 4-4** = 外环参数**落盘**与类型化支持。登记为 **D-060**（**ACCEPTED-PENDING-REVIEW**）。
 **只做参数体系**：不实现 controller（`controllers/position/*.py` 仍为 **0**）、不改 Phase 3B 控制律、
@@ -861,7 +862,7 @@ ADR 表 `D-001…D-060` 完整、唯一、各 4 列，且**既有行逐字不变
 
 ---
 
-### 10.14 Phase 4-6 外环闭环验证层（已交付，待审核）
+### 10.14 Phase 4-6 外环闭环验证层（已交付，已批准）
 
 **Phase 4-6** = 外环**闭环验证层**。登记为 **D-061**（**DELIVERED-PENDING-REVIEW**）。
 文档：`docs/control/phase4b6_verification.md`。
@@ -894,6 +895,34 @@ ADR 表 `D-001…D-060` 完整、唯一、各 4 列，且**既有行逐字不变
 > （无 Lyapunov 函数、无吸引域、用验收用 RK4、被控对象为冻结基线）。
 
 > **停止点**：待裁决 §5.1 的缺陷修复（接受或回退 `3f353a8`）与 `P4-6-O-1…O-5`。
+
+---
+
+### 10.15 Phase 4 已完成状态登记 + Phase 5-1 收口修复（已交付，已批准）
+
+**Phase 5-1 收口修复**：仅处理已批准事项，**不进入 Phase 6**。
+
+| 事项 | 处理 | 结果 |
+|---|---|---|
+| **`P5-O-1`** 控制器运行时依赖 `core.params` | 两处 import 移入 `if TYPE_CHECKING:` 守卫（模块均已 `from __future__ import annotations`，**零行为变化**） | ✅ **Closed** |
+| **`P5-O-5`** Phase 4 冻结决策未登记进 ADR | 新增 **D-062**（**索引补录，非新裁决**）；并同步 §10.10–§10.14 标题状态 | ✅ **Closed** |
+| **`P5-O-6`** `meta.pending_items` 过时 | 改动会变更**配置哈希**（受测试与 `baseline_vehicle.md` §4 锁定），超本轮授权 | ⏳ **Deferred** |
+
+**`P5-O-1` 的修复证据**（实测）：`controllers/**` 中**运行时** `core.params` import **归零**；
+`AttitudeControlParams` / `RateControlParams` 在运行期**不再存在于模块命名空间**，
+而类型提示保留（`mypy` 47→48 文件 0 问题）。
+
+> **一处如实说明**：修复后导入控制器**仍会**间接加载 `core.params`，路径是
+> `controllers/rate` → `core.mixer` → `core/mixer/geometry.py` → `core.params`。
+> 这是 **L2 对参数对象的合法向下依赖**（规则 A1 允许），**不是**控制器层的依赖，
+> 也不在本轮授权范围（`core/**` 禁止修改）。控制器层自身的契约违反**已消除**。
+
+**Phase 4 冻结状态登记（D-062 摘要）**：Phase 4 六轮（接口 D-056 · 数学 D-057 ·
+控制器 D-058 · 参数与装配 D-059 · 参数落盘 D-060 · 闭环验证 D-061）**全部完成并冻结**；
+Phase 4-5 实现交付物（`controllers/position/`）**据实补录**。
+
+**验证**：`pytest` **652 passed** ｜ `ruff` 干净 ｜ `mypy` **48 文件 0 问题** ｜
+`controllers` diff **仅限 import 结构** ｜ `configs/` 与 `core/`（含 mixer）**无修改**。
 
 ---
 

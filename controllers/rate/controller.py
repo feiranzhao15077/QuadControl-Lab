@@ -40,23 +40,33 @@ WHAT IS DELIBERATELY ABSENT
 
 DEPENDENCIES (D-038 / architecture rules A1, A4)
 -------------------------------------------------
-The module imports only ``numpy``, the injected configuration type, and the
-``Wrench`` output contract. It reads no file, imports no parameter loader, and
-does **not** import ``core.dynamics``: the inertia tensor arrives as an injected
-array, so the caller decides where it is composed.
+The module imports only ``numpy``, the ``Wrench`` output contract and - for typing
+only - the injected configuration type, which is behind a ``TYPE_CHECKING`` guard so
+that ``core.params`` is **not** imported at run time (Phase 5-1, closing ``P5-O-1``).
+It reads no file, imports no parameter loader, and does **not** import
+``core.dynamics``: the inertia tensor arrives as an injected array, so the caller
+decides where it is composed.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import StrEnum
+from typing import TYPE_CHECKING
 
 import numpy as np
 
 from controllers.rate.config import epsilon_alpha
 from controllers.reference import AllocationFeedback, AttitudeCommand
 from core.mixer import Wrench
-from core.params import RateControlParams
+
+if TYPE_CHECKING:  # pragma: no cover - typing only, no runtime dependency
+    # D-038: ``controllers/**`` must not import ``core.params``. Keeping the type behind
+    # this guard makes the injection-only rule structural instead of conventional, and
+    # costs nothing because the module already uses ``from __future__ import
+    # annotations``. An eager import would also drag in ``core.params.loader``, since
+    # ``core/params/__init__.py`` re-exports ``ParamLoader``.
+    from core.params import RateControlParams
 
 __all__ = [
     "RATE_AXES",

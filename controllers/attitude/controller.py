@@ -46,11 +46,20 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import StrEnum
+from typing import TYPE_CHECKING
 
 import numpy as np
 
 from controllers.reference import AttitudeCommand, AttitudeReference
-from core.params import AttitudeControlParams
+
+if TYPE_CHECKING:  # pragma: no cover - typing only, no runtime dependency
+    # D-038 / AT-3 / AT-41: ``controllers/**`` must not import ``core.params``. The
+    # guard is what makes that true rather than merely intended, and it is free because
+    # this module already uses ``from __future__ import annotations``: the annotation
+    # below is never evaluated at run time. Importing the package eagerly would pull in
+    # ``core.params.loader`` transitively (``core/params/__init__.py`` re-exports it),
+    # putting the parameter-loading machinery on the control kernel's import graph.
+    from core.params import AttitudeControlParams
 
 __all__ = [
     "ATTITUDE_AXES",

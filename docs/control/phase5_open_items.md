@@ -18,10 +18,13 @@
 | **Deferred** | **23** | 已明确**指派给后续阶段**，有归属与编号 |
 | **Rejected** | **6** | 已明确**不采用**，且**有理由** |
 | **Frozen** | **3** | 冻结的**禁令**（不是待办，是约束） |
-| **Blocked-Report** | **1** | **本阶段新发现**，按任务 6 规则**停止并报告**（`P5-O-1`） |
+| **Blocked-Report** | **0** | Phase 5-1 已收口：`P5-O-1` 修复关闭、`P5-O-5` 关闭、`P5-O-6` 延期 |
 | **合计** | **64** | |
 
 > **没有重新打开任何冻结项。** 本文件只做**归并、编号去重与状态判定**。
+>
+> **Phase 5-1 状态更新**：`P5-O-1` → ✅ **Closed after patch** ·
+> `P5-O-5` → ✅ **Closed** · `P5-O-6` → ⏳ **Deferred**（详见 §5）。
 
 ---
 
@@ -147,12 +150,52 @@
 
 | ID | 事项 | 类别 | 立场 |
 |---|---|---|---|
-| **`P5-O-1`** | **控制器模块级 import `core.params`**，传递性拉入 `core.params.loader`（实测：import 期**无**文件 I/O，`ParamLoader` **不可**从控制器取到） | **架构违反冻结（B）** | ⛔ **按任务 6 规则：停止并报告，未修改**。修法建议见 `phase5_architecture_audit.md` §6.1 |
-| **`P5-O-2`** | 两外环控制器的**互斥**尚无编排层强制（各自持有竖直积分） | 未实现 | 只登记（`P4-2-O-5` 同源） |
-| **`P5-O-3`** | `tests/regression/` 仅有 `.gitkeep`（0 测试）但已被 `pyproject.toml` 与架构文档声明 | 目录契约缺口 | 已登记（`P3B3D-O-3` 同源）；README 计数不把它算作已覆盖层 |
-| **`P5-O-4`** | tests 中 AST"去 docstring 源码扫描"有 **6 份**重复实现 | 测试结构 | 已整理（抽为单一实现，行为/断言/数量不变） |
-| **`P5-O-5`** | **Phase 4-1…4-6 的六轮裁决未登记进 ADR**（见 §5.1） | 流程/文档 | **已报告**；建议并入延期的 `P3B3D-O-1` |
-| **`P5-O-6`** | `configs/quad_params.yaml` 的 `meta.pending_items` 已过时（称"尚无冻结设计"，实际五组全部已填充） | 文档过期 | **已报告，未修改**——改动会变更配置**哈希**，超出"仅容许改 `README.md`"的授权范围（详见 `phase5_architecture_audit.md` §6.5） |
+| **`P5-O-1`** | **控制器模块级 import `core.params`**，传递性拉入 `core.params.loader` | **架构违反冻结（B）** | ✅ **Closed after patch**（Phase 5-1）：两处 import 移入 `if TYPE_CHECKING:` 守卫——模块均已 `from __future__ import annotations`，**零行为变化**。`controllers/**` 运行期 `core.params` import **归零**（详见 §5.2） |
+| `P5-O-2` | 两外环控制器的**互斥**尚无编排层强制 | 未实现（`P4-2-O-5` 同源） | 只登记 |
+| `P5-O-3` | `tests/regression/` 为空但已声明 | 目录契约缺口 | 已登记（`P3B3D-O-3` 同源） |
+| `P5-O-4` | 6 份重复的 AST 源码扫描 | 测试结构 | 已整理（§6.3） |
+| **`P5-O-5`** | **Phase 4-1…4-6 的六轮裁决未登记进 ADR**（见 §5.1） | 流程/文档 | ✅ **Closed**（Phase 5-1）：新增 **D-062**（索引补录，非新裁决），并同步 §10.10–§10.14 标题状态，新增 §10.15 |
+| **`P5-O-6`** | `configs/quad_params.yaml` 的 `meta.pending_items` 已过时（称"尚无冻结设计"，实际五组全部已填充） | 文档过期 | ⏳ **Deferred**：改动会变更配置**哈希**（受测试与 `baseline_vehicle.md` §4 锁定），超本轮授权；建议下次触碰该配置时一并更正 |
+
+### 5.2 `P5-O-1` 修复证据（Phase 5-1）
+
+**修法**（仅 import 结构，**未改控制律/接口/参数对象**）：
+
+```python
+# controllers/attitude/controller.py
+from typing import TYPE_CHECKING
+...
+if TYPE_CHECKING:  # pragma: no cover - typing only, no runtime dependency
+    from core.params import AttitudeControlParams
+```
+
+`controllers/rate/controller.py` 同法处理 `RateControlParams`。
+
+**实测结果**：
+
+| 检查 | 修复前 | 修复后 |
+|---|---|---|
+| `controllers/**` 中**运行时** `core.params` import | **2 处** | **0 处** ✅ |
+| `AttitudeControlParams` 是否在模块命名空间 | 是 | **否** ✅ |
+| `RateControlParams` 是否在模块命名空间 | 是 | **否** ✅ |
+| 类型提示是否保留（`mypy`） | 通过 | **通过**（48 文件 0 问题）✅ |
+
+> **一处如实说明（不夸大修复范围）**：修复后导入控制器**仍会**间接加载 `core.params`，
+> 路径为 `controllers/rate` → `core.mixer` → **`core/mixer/geometry.py`** → `core.params`。
+> 这是 **L2 模块对参数对象 `QuadParams` 的合法向下依赖**（规则 A1 允许），
+> **不是**控制器层的依赖，且 `core/**` 在本轮授权之外（禁止修改）。
+> 因此：**控制器层的契约违反已消除**；"导入控制器即不见 `core.params`"这一更强命题
+> **本轮未达成**，且**不在授权范围**。
+
+### 5.3 `P5-O-5` 的处理（Phase 5-1）
+
+新增 **D-062**（**索引补录，非新裁决**）：
+
+* **不重新设计、不修改任何 Phase 4 规则**；
+* 只把 Phase 4 六轮已完成的冻结决策（D-056…D-061）与 **Phase 4-5 实现交付物**
+  （当时受"禁止新增 D 项"约束而未留 ADR 行）据实登记进索引；
+* 同步 `docs/architecture.md` §10.10–§10.14 标题（"进行中"/"待审核" → **已批准**），
+  新增 §10.15 记录本轮收口。
 
 ### 5.1 ⚠️ **流程缺口（需负责人注意）**
 

@@ -210,6 +210,20 @@
 
 ### 6.1 发现 A（**类别 B：架构违反冻结**）——控制器 import `core.params`
 
+> ✅ **已在 Phase 5-1 修复并关闭（`P5-O-1` Closed after patch）。**
+> 修法：两处 import 移入 `if TYPE_CHECKING:` 守卫（两模块均已
+> `from __future__ import annotations`，**零行为变化**）。
+> 实测：`controllers/**` 运行期 `core.params` import **由 2 处降为 0 处**；
+> 两个参数类型在运行期**不再存在于模块命名空间**，类型提示保留（`mypy` 通过）。
+> **下述内容是修复前的审计记录，保留以说明问题为何成立。**
+>
+> **一处如实说明**：修复后导入控制器**仍会**间接加载 `core.params`，
+> 路径 `controllers/rate` → `core.mixer` → `core/mixer/geometry.py` → `core.params`。
+> 那是 **L2 对参数对象 `QuadParams` 的合法向下依赖**（A1 允许），
+> **不是**控制器层依赖，且 `core/**` 不在本轮授权内。
+> 因此"控制器层契约违反"**已消除**，而更强的"导入控制器即不见 `core.params`"
+> **未达成且不在授权范围**。
+
 **事实**：`controllers/attitude/controller.py:53` 与 `controllers/rate/controller.py:59`
 各有一处**模块级**（非 `TYPE_CHECKING`）import：
 
@@ -260,7 +274,8 @@ $ python -c "import controllers.attitude.controller, sys; \
 2. 更彻底：让 `core/params/__init__.py` **不要急切**导入 `ParamLoader`
    （改为惰性导出），使"只取类型"不再拖入装载器。此法同时修好**所有**消费者。
 
-**登记为 `P5-O-1`。按任务 6 规则，本阶段停止并报告，不直接修改。**
+**登记为 `P5-O-1`。** ~~按任务 6 规则，本阶段停止并报告，不直接修改。~~
+> ✅ **Phase 5-1 已修复并关闭**：`Closed after patch`（见 §6.1 顶部说明）。
 
 ### 6.2 发现 B（**类别：文档过期**，已修复）——README 严重滞后
 
@@ -348,11 +363,12 @@ pending_items:
 
 | ID | 事项 | 类别 | 立场 |
 |---|---|---|---|
-| **`P5-O-1`** | 控制器模块级 import `core.params`（传递性拉入 `ParamLoader`） | **架构违反冻结（B）** | **已报告，未修改**；待裁决修法（§6.1） |
+| **`P5-O-1`** | 控制器模块级 import `core.params`（传递性拉入 `ParamLoader`） | **架构违反冻结（B）** | ✅ **Closed after patch**（Phase 5-1，§6.1） |
 | `P5-O-2` | 两外环控制器的**互斥**尚无编排层强制 | 未实现（`P4-2-O-5` 同源） | 只登记 |
 | `P5-O-3` | `tests/regression/` 为空但已声明 | 目录契约缺口 | 已登记（`P3B3D-O-3` 同源） |
 | `P5-O-4` | 6 份重复的 AST 源码扫描 | 测试结构 | 已整理（§6.3） |
-| **`P5-O-6`** | `meta.pending_items` 已过时（称"尚无冻结设计"，实际五组全已填充） | 文档过期 | **已报告，未修改**（改动会变更配置哈希，超授权范围；§6.5） |
+| **`P5-O-5`** | Phase 4-1…4-6 六轮裁决未登记进 ADR | 流程/文档 | ✅ **Closed**（Phase 5-1：新增 **D-062** + §10.15） |
+| **`P5-O-6`** | `meta.pending_items` 已过时（称"尚无冻结设计"，实际五组全已填充） | 文档过期 | ⏳ **Deferred**（改动会变更配置哈希，超授权范围；§6.5） |
 
 ---
 
