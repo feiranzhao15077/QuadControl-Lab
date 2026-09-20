@@ -15,6 +15,7 @@ from simulation.integrator.model import (
     ExplicitEulerIntegrator,
     IntegratorProtocol,
     IntegratorStepResult,
+    RungeKutta4Integrator,
 )
 
 __all__ = [
@@ -23,4 +24,5 @@ __all__ = [
     "ExplicitEulerIntegrator",
     "IntegratorProtocol",
     "IntegratorStepResult",
+    "RungeKutta4Integrator",
 ]
