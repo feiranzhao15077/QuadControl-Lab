@@ -1,0 +1,110 @@
+{
+  "artifacts": {
+    "events_json": "events.json",
+    "plot_data_csv": "plot_data.csv",
+    "timeseries_csv": "timeseries.csv"
+  },
+  "controller_config_identity": {
+    "pipeline": "ControllerPipeline(AttitudeController,RateController)",
+    "quad_params_schema_version": "2.4.0",
+    "quad_params_sha256": "c479b5efb961eb0669dd96bf542b37bf04cf40458797c828f7f244bd8b02ee28",
+    "simulation_baseline_id": "sim-baseline-1"
+  },
+  "disturbance": {
+    "authority_basis": {
+      "controller_roll_pitch_authority_Nm": 0.440202,
+      "physical_roll_pitch_authority_Nm": 3.4671743578615284,
+      "pulse_fraction_of_controller_authority": 0.11358421815439276,
+      "pulse_fraction_of_physical_authority": 0.014420964981651175,
+      "selection": "Preselected from the existing 0.05 N*m hover mixer-feasibility regression; not selected by an amplitude sweep."
+    },
+    "axis": "body_x_roll",
+    "frame": "Body FLU",
+    "pulse_duration_s": 0.10000000000000009,
+    "pulse_end_s": 1.1,
+    "pulse_start_s": 1.0,
+    "sign": 1,
+    "torque_body_Nm": [
+      0.05,
+      0.0,
+      0.0
+    ],
+    "torque_magnitude_Nm": 0.05
+  },
+  "experiment_id": "T-RP",
+  "experiment_schema_version": "1.0.0",
+  "fixed_parameters": {
+    "actuator_policy": "HOLD_LAST_VALID_COMMAND",
+    "control_rate_hz": 100.0,
+    "dt_control_s": 0.01,
+    "dt_observation_s": 0.01,
+    "dt_physics_s": 0.001,
+    "duration_s": 10.0,
+    "integrator": "rk4",
+    "integrator_fixed_step": true,
+    "observation_rate_hz": 100.0,
+    "observation_source": "IDEAL_BENCHMARK",
+    "physics_rate_hz": 1000.0,
+    "random_seed": 0,
+    "renormalise_quaternion": true,
+    "rotor_time_constant_s": 0.0
+  },
+  "input": {
+    "attitude_reference_q_wb": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collective_thrust_N": 9.80665,
+    "initial_state": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "interpretation_limit": "Finite deterministic torque-pulse simulation observation only; not proof of disturbance stability, robustness, guaranteed recovery, or real-flight applicability.",
+  "metric_summary": {
+    "allocation_failure_count": 0,
+    "attitude_error_not_settled_within_window": false,
+    "attitude_error_settling_time_s": 1.662,
+    "disturbance_recovery_time_s": 0.69,
+    "final_attitude_geodesic_error_deg": 0.036092413416239436,
+    "final_attitude_geodesic_error_rad": 0.0006299314491043528,
+    "final_body_rate_norm_radps": 0.00012596536866874746,
+    "full_rate_sample_count": 10000,
+    "max_altitude_deviation_m": 0.010874952394045678,
+    "max_attitude_geodesic_error_deg": 1.6026688827701858,
+    "max_attitude_geodesic_error_rad": 0.027971848823598763,
+    "max_body_rate_norm_radps": 0.28008483803537176,
+    "max_horizontal_displacement_m": 0.6808635432147085,
+    "max_pre_normalization_quaternion_norm_error": 2.220446049250313e-16,
+    "motor_state_limiting_count": 0,
+    "non_finite_values_observed": false,
+    "not_recovered_within_window": false,
+    "recovery_attitude_tolerance_deg": 0.5,
+    "recovery_body_rate_tolerance_radps": 0.02,
+    "settling_tolerance_deg": 0.5
+  },
+  "phase": "6-6-2b",
+  "provenance": {
+    "git_commit": "d728863781830cccdd60c10aa14824951eb9f74a",
+    "parameter_hash": "c479b5efb961eb0669dd96bf542b37bf04cf40458797c828f7f244bd8b02ee28",
+    "quad_params_path": "configs/quad_params.yaml",
+    "quad_params_sha256": "c479b5efb961eb0669dd96bf542b37bf04cf40458797c828f7f244bd8b02ee28",
+    "simulation_baseline_id": "sim-baseline-1",
+    "simulation_params_path": "configs/simulation_params.yaml",
+    "simulation_params_sha256": "496812f44f18863643916c0a5d11fff48d77de5d0f3eef2a7b6ce7dd254c71df"
+  },
+  "scenario": "positive_roll_torque_pulse"
+}
