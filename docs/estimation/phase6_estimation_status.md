@@ -1,0 +1,103 @@
+# Phase 6 Estimation Status
+
+| Field | Value |
+| --- | --- |
+| **Phase** | Phase 6-6-4-e boundary audit |
+| **Status** | Audit complete; estimator has not replaced the benchmark |
+| **Current observation source** | `IDEAL_BENCHMARK` in the formal V1 runner |
+| **Estimator source** | `ESTIMATED`, partial observation only |
+| **Controller connection** | Not implemented |
+
+## 🧭 Current boundary
+
+The implemented estimation path is contract-complete but intentionally not connected to
+the formal controller loop:
+
+```mermaid
+flowchart LR
+    accTitle: Phase Six Estimation Boundary
+    accDescr: An IMU measurement can produce a partial estimated observation, while the current formal benchmark still uses an explicitly labelled ideal truth observation.
+
+    imu[ImuMeasurement] --> estimator[MinimalAttitudeEstimator]
+    estimator --> estimated[ControllerObservation<br/>ESTIMATED<br/>partial validity]
+    estimated --> adapter[ObservationAdapter]
+    adapter --> blocked[Controller connection<br/>not enabled]
+
+    truth[Committed true QuadState] --> benchmark[ControllerObservation<br/>IDEAL_BENCHMARK<br/>all fields valid]
+    benchmark --> v1_adapter[ObservationAdapter]
+    v1_adapter --> v1_controller[V1 benchmark controller path]
+
+    classDef measurement fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764
+    classDef estimated fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
+    classDef benchmark fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#713f12
+    classDef deferred fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d
+
+    class imu measurement
+    class estimator,estimated estimated
+    class truth,benchmark benchmark
+    class adapter,v1_adapter,v1_controller,blocked deferred
+```
+
+The two sources are deliberately not interchangeable:
+
+| Source | Field validity | Meaning | Current use |
+| --- | --- | --- | --- |
+| `IDEAL_BENCHMARK` | position, velocity, attitude, angular velocity all `VALID` | Explicit committed-truth benchmark observation | Formal V1 runner |
+| `ESTIMATED` | attitude and angular velocity `VALID`; position and velocity `INVALID` | Minimal IMU-derived partial estimate | Contract and boundary tests only |
+
+`ControllerObservation.state` remains a `QuadState` structural carrier. For an estimated
+partial observation, invalid carrier fields are not estimates and are blocked by the
+adapter from reaching a controller.
+
+## ✅ Completed
+
+- D-064 controller observation contract
+- D-066 observation-provider boundary
+- D-067 field-level observation validity
+- Shared `ImuMeasurement` contract
+- `EstimatorProtocol`
+- Explicit estimator lifecycle: `initialize`, `update`, `reset`
+- Minimal attitude estimator with quaternion propagation
+- Gravity-direction attitude correction
+- `ESTIMATED` provenance
+- Partial validity propagation and adapter blocking
+- Truth-isolation and benchmark-separation tests
+
+Relevant implementation commits:
+
+```text
+fb36f3a  feat(contracts): add field-level observation validity
+1d09399  feat(estimation): implement minimal attitude estimator
+00922d3  test(estimation): add attitude estimator verification
+```
+
+## ⏳ Not done
+
+- Position estimation
+- Velocity estimation
+- EKF or UKF
+- General sensor fusion
+- GPS, magnetometer, or barometer integration
+- Estimator-to-controller connection
+- Replacing `IDEAL_BENCHMARK` in the formal runner
+- Estimator closed-loop experiments
+- Controller retuning or gain changes
+
+## 🔒 Audit conclusions
+
+The current estimator satisfies the intended boundary:
+
+- it consumes `ImuMeasurement`, not plant truth;
+- it emits `source=ESTIMATED` only;
+- it marks position and velocity invalid;
+- it does not fall back to `IDEAL_BENCHMARK`;
+- it does not import `simulation`, `experiments`, or `controllers`;
+- `ObservationAdapter` does not supplement invalid fields;
+- the existing V1 benchmark remains unchanged.
+
+Passing these audits proves provenance and contract separation only. It does not prove
+full-state observability, estimator accuracy, controller performance, convergence, or
+flight readiness.
+
+Phase 6-6-5 remains pending human approval. No estimator replacement or closed-loop
+connection is authorized by this status document.
