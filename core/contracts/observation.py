@@ -18,12 +18,18 @@ from typing import Protocol, TypeVar, runtime_checkable
 from core.state import QuadState
 
 __all__ = [
+    "ATTITUDE_INNER_LOOP",
+    "FULL_STATE_OUTER_LOOP",
+    "ConsumerObservationProfile",
+    "ConsumerObservationRequirements",
     "ControllerObservation",
     "FieldValidity",
+    "ObservationField",
     "ObservationProviderProtocol",
     "ObservationProviderStatus",
     "ObservationSource",
     "ObservationValidity",
+    "observation_satisfies",
 ]
 
 MeasurementT = TypeVar("MeasurementT", contravariant=True)
@@ -42,6 +48,22 @@ class FieldValidity(StrEnum):
 
     INVALID = "INVALID"
     VALID = "VALID"
+
+
+class ObservationField(StrEnum):
+    """State fields that may be required by a downstream consumer."""
+
+    POSITION = "position"
+    VELOCITY = "velocity"
+    ATTITUDE = "attitude"
+    ANGULAR_VELOCITY = "angular_velocity"
+
+
+class ConsumerObservationProfile(StrEnum):
+    """Named consumer profiles frozen by the D-068 boundary proposal."""
+
+    ATTITUDE_INNER_LOOP = "ATTITUDE_INNER_LOOP"
+    FULL_STATE_OUTER_LOOP = "FULL_STATE_OUTER_LOOP"
 
 
 @dataclass(frozen=True, slots=True)
@@ -97,6 +119,91 @@ class ObservationValidity:
                 self.angular_velocity,
             )
         )
+
+
+@dataclass(frozen=True, slots=True)
+class ConsumerObservationRequirements:
+    """Fields a specific consumer requires from a controller observation.
+
+    This contract is deliberately separate from :class:`ObservationValidity`:
+    providers report what they can supply, while a consumer boundary declares what it
+    needs.  A partial observation can therefore satisfy an attitude-only consumer
+    without becoming a complete state observation.
+    """
+
+    profile: ConsumerObservationProfile
+    position: bool
+    velocity: bool
+    attitude: bool
+    angular_velocity: bool
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.profile, ConsumerObservationProfile):
+            raise TypeError("profile must be a ConsumerObservationProfile")
+        for name in ("position", "velocity", "attitude", "angular_velocity"):
+            if type(getattr(self, name)) is not bool:
+                raise TypeError(f"{name} must be a bool")
+
+    @classmethod
+    def attitude_inner_loop(cls) -> ConsumerObservationRequirements:
+        """Return the current attitude/rate inner-loop requirement profile."""
+        return cls(
+            profile=ConsumerObservationProfile.ATTITUDE_INNER_LOOP,
+            position=False,
+            velocity=False,
+            attitude=True,
+            angular_velocity=True,
+        )
+
+    @classmethod
+    def full_state_outer_loop(cls) -> ConsumerObservationRequirements:
+        """Return the complete state requirement for future outer-loop consumers."""
+        return cls(
+            profile=ConsumerObservationProfile.FULL_STATE_OUTER_LOOP,
+            position=True,
+            velocity=True,
+            attitude=True,
+            angular_velocity=True,
+        )
+
+    @property
+    def required_fields(self) -> frozenset[ObservationField]:
+        """Return the explicitly required fields without consulting an observation."""
+        return frozenset(
+            field
+            for field in ObservationField
+            if bool(getattr(self, field.value))
+        )
+
+
+ATTITUDE_INNER_LOOP = ConsumerObservationRequirements.attitude_inner_loop()
+FULL_STATE_OUTER_LOOP = ConsumerObservationRequirements.full_state_outer_loop()
+
+
+def observation_satisfies(
+    observation: ControllerObservation,
+    requirements: ConsumerObservationRequirements,
+) -> bool:
+    """Return whether an observation supplies every field required by a consumer.
+
+    The aggregate observation validity is intentionally not used as a rejection gate.
+    It describes complete-state validity; this function evaluates only the selected
+    consumer's required fields.  Source provenance is preserved by the observation and
+    does not alter this pure compatibility decision.
+    """
+    if not isinstance(observation, ControllerObservation):
+        raise TypeError("observation must be a ControllerObservation")
+    if not isinstance(requirements, ConsumerObservationRequirements):
+        raise TypeError(
+            "requirements must be a ConsumerObservationRequirements"
+        )
+    field_validity = observation.field_validity
+    if field_validity is None:  # pragma: no cover - ControllerObservation normalizes it
+        return False
+    return all(
+        getattr(field_validity, field.value) is FieldValidity.VALID
+        for field in requirements.required_fields
+    )
 
 
 class ObservationProviderStatus(StrEnum):

@@ -12,26 +12,38 @@ from core.contracts.actuator import (
 from core.contracts.actuator_policy import V1ActuatorPolicy
 from core.contracts.measurement import ImuMeasurement
 from core.contracts.observation import (
+    ATTITUDE_INNER_LOOP,
+    FULL_STATE_OUTER_LOOP,
+    ConsumerObservationProfile,
+    ConsumerObservationRequirements,
     ControllerObservation,
     FieldValidity,
+    ObservationField,
     ObservationProviderProtocol,
     ObservationProviderStatus,
     ObservationSource,
     ObservationValidity,
+    observation_satisfies,
 )
 
 __all__ = [
+    "ATTITUDE_INNER_LOOP",
+    "FULL_STATE_OUTER_LOOP",
     "ActuatorDecision",
     "ActuatorDecisionContext",
     "ActuatorDecisionStatus",
     "ActuatorFailureReason",
     "ActuatorPolicyProtocol",
+    "ConsumerObservationProfile",
+    "ConsumerObservationRequirements",
     "ControllerObservation",
     "FieldValidity",
     "ImuMeasurement",
+    "ObservationField",
     "ObservationProviderProtocol",
     "ObservationProviderStatus",
     "ObservationSource",
     "ObservationValidity",
     "V1ActuatorPolicy",
+    "observation_satisfies",
 ]
