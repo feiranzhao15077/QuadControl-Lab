@@ -1,0 +1,81 @@
+{
+  "artifacts": {
+    "events_json": "events.json",
+    "plot_data_csv": "plot_data.csv",
+    "timeseries_csv": "timeseries.csv"
+  },
+  "experiment_id": "phase6-6-1-attitude_step",
+  "experiment_schema_version": "1.0.0",
+  "fixed_parameters": {
+    "actuator_policy": "HOLD_LAST_VALID_COMMAND",
+    "dt_control_s": 0.01,
+    "dt_physics_s": 0.001,
+    "dt_sensor_s": 0.01,
+    "duration_s": 10.0,
+    "external_disturbance": "none",
+    "integrator": "rk4",
+    "integrator_fixed_step": true,
+    "observation_source": "IDEAL_BENCHMARK",
+    "random_seed": 0,
+    "renormalise_quaternion": true,
+    "rotor_time_constant_s": 0.0
+  },
+  "input": {
+    "attitude_reference_q_wb": [
+      0.9961946980917455,
+      0.08715574274765817,
+      0.0,
+      0.0
+    ],
+    "collective_thrust_N": 9.80665,
+    "initial_state": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "interpretation_limit": "Finite-scenario simulation evidence only; not a stability proof or real-flight validation.",
+  "provenance": {
+    "git_commit": "36c6aa7c28b75610be90140b3b46ea2b2b874ef7",
+    "quad_params_path": "configs/quad_params.yaml",
+    "quad_params_schema_version": "2.4.0",
+    "quad_params_sha256": "c479b5efb961eb0669dd96bf542b37bf04cf40458797c828f7f244bd8b02ee28",
+    "simulation_baseline_id": "sim-baseline-1",
+    "simulation_params_path": "configs/simulation_params.yaml",
+    "simulation_params_sha256": "496812f44f18863643916c0a5d11fff48d77de5d0f3eef2a7b6ce7dd254c71df"
+  },
+  "scenario": "attitude_step",
+  "summary": {
+    "allocation_failure_count": 0,
+    "final_position_world_m": [
+      -4.627613126470462e-14,
+      -77.06713743482211,
+      -5.424864316637592
+    ],
+    "final_quaternion_wb": [
+      0.9961983070597731,
+      0.08711448221301812,
+      -2.3874906656261454e-17,
+      -7.336812800246175e-18
+    ],
+    "final_state_time_s": 10.0,
+    "final_velocity_world_mps": [
+      -6.271658528010437e-15,
+      -16.176108790799027,
+      -1.380391961437894
+    ],
+    "max_quaternion_norm_error_before": 2.220446049250313e-16,
+    "motor_limiting_step_count": 0,
+    "physics_steps": 10000
+  }
+}
