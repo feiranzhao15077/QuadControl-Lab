@@ -136,7 +136,9 @@ def test_dependency__simulation_does_not_restate_frozen_physics() -> None:
     offenders: list[str] = []
     for path in simulation_files():
         for module in imported_modules(path, runtime_only=True):
-            if module in ("core.dynamics", "core.mixer"):
+            if module == "core.dynamics" and path != SIMULATION_DIR / "dynamics" / "model.py":
+                offenders.append(f"{path.name} imports {module} outside simulation/dynamics")
+            if module == "core.mixer":
                 offenders.append(f"{path.name} imports {module}")
             if module == "core.motor" and path != SIMULATION_DIR / "motors" / "model.py":
                 offenders.append(f"{path.name} imports {module} outside simulation/motors")
@@ -146,14 +148,15 @@ def test_dependency__simulation_does_not_restate_frozen_physics() -> None:
 def test_dependency__simulation_imports_only_allowed_layers() -> None:
     """Every **runtime** import in ``simulation/`` is third-party, stdlib, or allowed.
 
-    Allowed layers are ``core.state`` and ``core.params`` (types the scheduler needs) and
-    the ``simulation`` package itself.
+    Allowed layers are the approved ``core`` call sites and the ``simulation`` package
+    itself. The stricter test above pins each frozen physics import to its owning module.
     """
     allowed_prefixes = (
         "simulation",
         "core.state",
         "core.params",
         "core.motor",
+        "core.dynamics",
         "controllers",
     )
     offenders: list[str] = []

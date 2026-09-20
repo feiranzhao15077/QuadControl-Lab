@@ -7,6 +7,6 @@ in ``core/dynamics`` and is **called**, never restated - see
 
 from __future__ import annotations
 
-from simulation.dynamics.model import AggregatedWrench, DynamicsProtocol
+from simulation.dynamics.model import AggregatedWrench, DynamicsProtocol, RigidBodyDynamics
 
-__all__ = ["AggregatedWrench", "DynamicsProtocol"]
+__all__ = ["AggregatedWrench", "DynamicsProtocol", "RigidBodyDynamics"]
