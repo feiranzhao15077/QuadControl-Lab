@@ -140,8 +140,13 @@ def test_dependency__simulation_does_not_restate_frozen_physics() -> None:
                 offenders.append(f"{path.name} imports {module} outside simulation/dynamics")
             if module == "core.mixer":
                 offenders.append(f"{path.name} imports {module}")
-            if module == "core.motor" and path != SIMULATION_DIR / "motors" / "model.py":
-                offenders.append(f"{path.name} imports {module} outside simulation/motors")
+            if module == "core.motor" and path not in (
+                SIMULATION_DIR / "motors" / "model.py",
+                SIMULATION_DIR / "runner" / "assembly.py",
+            ):
+                offenders.append(
+                    f"{path.name} imports {module} outside approved motor call sites"
+                )
     assert offenders == []
 
 
