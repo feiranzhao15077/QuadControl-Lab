@@ -2,8 +2,8 @@
 
 | Field | Value |
 | --- | --- |
-| **Phase** | Phase 6-6-5-d provider composition design |
-| **Status** | Provider composition boundary designed; benchmark remains active |
+| **Phase** | Phase 6-6-6-a provider composition skeleton |
+| **Status** | Provider composition skeleton implemented; benchmark remains active |
 | **Current observation source** | `IDEAL_BENCHMARK` in the formal V1 runner |
 | **Estimator source** | `ESTIMATED`, partial observation only |
 | **Controller connection** | Not implemented |
@@ -64,6 +64,7 @@ adapter from reaching a controller.
 - Partial validity propagation and adapter blocking
 - Truth-isolation and benchmark-separation tests
 - Provider composition design: assembly-time path selection, ownership, provenance, and reset boundaries
+- Provider composition skeleton with explicit source binding and lifecycle delegation
 
 Relevant implementation commits:
 
@@ -85,6 +86,9 @@ fb36f3a  feat(contracts): add field-level observation validity
 - Estimator closed-loop experiments
 - Formal provider composition in the runner
 - Runtime switching between observation paths
+- Runner integration
+- Controller integration
+- Estimated closed-loop execution
 - Controller retuning or gain changes
 
 ## 🔒 Audit conclusions
@@ -102,6 +106,8 @@ The current estimator satisfies the intended boundary:
   the sensor, provider/estimator, and adapter graph;
 - `IDEAL_BENCHMARK` and `ESTIMATED` are mutually exclusive assembly-time paths, and
   estimated failure never falls back to the benchmark path.
+- The composition skeleton injects the estimator into the estimated provider; the provider
+  does not create a sensor or controller.
 
 Passing these audits proves provenance and contract separation only. It does not prove
 full-state observability, estimator accuracy, controller performance, convergence, or
