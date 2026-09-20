@@ -2,8 +2,8 @@
 
 | Field | Value |
 | --- | --- |
-| **Phase** | Phase 6-6-6-a provider composition skeleton |
-| **Status** | Provider composition skeleton implemented; benchmark remains active |
+| **Phase** | Phase 6-6-6-b estimated observation path validation |
+| **Status** | Standalone sensor-to-estimated-observation path validated; benchmark remains active |
 | **Current observation source** | `IDEAL_BENCHMARK` in the formal V1 runner |
 | **Estimator source** | `ESTIMATED`, partial observation only |
 | **Controller connection** | Not implemented |
@@ -65,6 +65,7 @@ adapter from reaching a controller.
 - Truth-isolation and benchmark-separation tests
 - Provider composition design: assembly-time path selection, ownership, provenance, and reset boundaries
 - Provider composition skeleton with explicit source binding and lifecycle delegation
+- Observation production path validation: `IdealImu → ImuMeasurement → MinimalAttitudeEstimator → EstimatedObservationProvider`
 
 Relevant implementation commits:
 
@@ -89,6 +90,8 @@ fb36f3a  feat(contracts): add field-level observation validity
 - Runner integration
 - Controller integration
 - Estimated closed-loop execution
+- ControllerPipeline integration
+- Estimated closed-loop control
 - Controller retuning or gain changes
 
 ## 🔒 Audit conclusions
@@ -108,12 +111,14 @@ The current estimator satisfies the intended boundary:
   estimated failure never falls back to the benchmark path.
 - The composition skeleton injects the estimator into the estimated provider; the provider
   does not create a sensor or controller.
+- The standalone production-path harness is the only component that connects truth to
+  `IdealImu`; the estimator and estimated provider receive measurements only.
 
 Passing these audits proves provenance and contract separation only. It does not prove
 full-state observability, estimator accuracy, controller performance, convergence, or
 flight readiness.
 
-Phase 6-6-5-d remains pending human approval. No estimator replacement or closed-loop
+Phase 6-6-6-b remains pending human approval. No estimator replacement or closed-loop
 connection is authorized by this status document.
 
 ## 🔗 Integration status
