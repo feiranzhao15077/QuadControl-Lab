@@ -237,6 +237,10 @@ class RotorStepResult:
     #: True when the quasi-static path was taken (``tau_m_s == 0``), so a log can show
     #: whether rotor dynamics were active at all.
     quasi_static: bool
+    #: Limitation requested from ``core.motor`` while updating the rotor state. This is
+    #: motor-state limiting only: it is not mixer allocation failure, controller
+    #: saturation, or a force/torque output. ``core.motor.rotor_forces`` may report its
+    #: own input-window status independently when a later layer evaluates this state.
     saturation: SaturationResult
 
 

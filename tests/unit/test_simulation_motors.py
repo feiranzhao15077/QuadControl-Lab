@@ -263,6 +263,33 @@ def test_step_result_contains_no_force_or_torque_output(params) -> None:
     assert not hasattr(result, "torque")
 
 
+def test_rotor_state_exposes_mapping_input_but_does_not_own_the_mapping() -> None:
+    state = RotorState(rotor_speed_radps=np.array([1.0, 2.0, 3.0, 4.0]))
+
+    assert np.array_equal(
+        state.rotor_speed_squared_radps2,
+        np.array([1.0, 4.0, 9.0, 16.0]),
+    )
+    assert not hasattr(state, "forces")
+    assert not hasattr(state, "thrust_N")
+    assert not hasattr(state, "torque_Nm")
+
+
+def test_motor_saturation_record_is_not_allocation_or_controller_status(params) -> None:
+    omega_max = float(params.motor.omega_max_radps)
+    result = FirstOrderRotorModel(spec=RotorDynamicsSpec()).step(
+        command=RotorCommand(rotor_speed_squared_radps2=np.full(4, (2.0 * omega_max) ** 2)),
+        state=RotorState.at_rest(),
+        params=params,
+        dt_s=0.001,
+    )
+
+    assert result.saturation.was_limited
+    assert not hasattr(result.saturation, "allocation_ok")
+    assert not hasattr(result.saturation, "allocation_failed")
+    assert not hasattr(result.saturation, "controller_saturated")
+
+
 def test_motor_interface_has_no_runtime_dependency_on_frozen_or_upper_layers() -> None:
     runtime_imports = imported_modules(MOTOR_MODEL_PATH, runtime_only=True)
     forbidden = (
