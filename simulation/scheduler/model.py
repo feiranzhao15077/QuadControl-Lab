@@ -62,15 +62,18 @@ __all__ = [
     "SimulationScheduler",
 ]
 
-#: Called on control steps. Receives the step and the latest sensor payload, and returns
-#: whatever the caller wants carried forward (in Phase 6-1: a rotor command, unwired).
+#: Called once on control boundaries. Receives the step and latest held sensor payload,
+#: and returns the command to hold until a later control boundary.
 ControlCallback = Callable[[SimulationStep, object | None], object]
 
-#: Called on sensor steps. Receives the step and returns a measurement payload.
-SensorCallback = Callable[[SimulationStep], object]
+#: Called once on sensor boundaries. The state is the committed ``x_k`` at the start of
+#: the physics step, never an RK4 stage state or the future ``x_{k+1}``.
+SensorCallback = Callable[[SimulationStep, np.ndarray], object]
 
-#: Called every physics step to produce the state derivative under the current command.
-DynamicsCallback = Callable[[SimulationStep, object | None], np.ndarray]
+#: Called by the integrator for each stage. It must be a side-effect-free evaluation of
+#: ``f(state_under_test, held_command)``: discrete motor, sensor, controller, clock and
+#: logging state may not advance inside this callback.
+DynamicsCallback = Callable[[SimulationStep, np.ndarray, object | None], np.ndarray]
 
 
 @dataclass(frozen=True, slots=True)
@@ -155,26 +158,38 @@ class SimulationScheduler:
 
         while not clock.finished:
             step = clock.current_step()
+            expected_clock_index = step.step_index
 
-            # 1. sensor: sample what is already available
+            # 1. sensor: sample the committed x_k exactly once on its discrete boundary.
+            # A read-only copy prevents an observer from mutating the state that is about
+            # to be integrated.
             sampled = False
             if hooks.on_sensor is not None and clock.is_sensor_step():
-                payload = hooks.on_sensor(step)
+                sensor_state = np.array(state, dtype=float, copy=True)
+                sensor_state.setflags(write=False)
+                payload = hooks.on_sensor(step, sensor_state)
+                self._require_clock_unchanged(
+                    expected_clock_index, callback_name="sensor callback"
+                )
                 sampled = True
 
-            # 2. control: decide from the most recent sample, never from the future state
+            # 2. control: decide once from the latest held sample. The returned object is
+            # held unchanged across every RK stage and subsequent physics substeps until
+            # the next control boundary. Dynamics callbacks must treat it as read-only.
             controlled = False
             if hooks.on_control is not None and clock.is_control_step():
                 command = hooks.on_control(step, payload)
+                self._require_clock_unchanged(
+                    expected_clock_index, callback_name="control callback"
+                )
                 controlled = True
 
             # 3. dynamics: the derivative under the current command, then
             # 4. integrate: advance the state.
             #
-            # The derivative is bound through a named closure rather than a lambda with
-            # default arguments: the integrator calls it with the state under test (for a
-            # multi-stage method that is an intermediate state, not the current one), so it
-            # must ignore that argument and evaluate the frozen derivative for this step.
+            # The derivative closure freezes only the discrete step and held command. It
+            # deliberately forwards ``state_under_test``: RK4 k1/k2/k3/k4 must evaluate
+            # the dynamics at their own stage states rather than at x_k four times.
             current_step = step
             current_command = command
             current_hooks = hooks
@@ -185,9 +200,13 @@ class SimulationScheduler:
                 _step: SimulationStep = current_step,
                 _command: object | None = current_command,
                 _hooks: SchedulerHooks = current_hooks,
+                _expected_clock_index: int = expected_clock_index,
             ) -> np.ndarray:
-                del state_under_test  # the dynamics callback owns the state it evaluates
-                return _hooks.on_dynamics(_step, _command)
+                evaluated = _hooks.on_dynamics(_step, state_under_test, _command)
+                self._require_clock_unchanged(
+                    _expected_clock_index, callback_name="dynamics callback"
+                )
+                return evaluated
 
             result = self._integrator.step(
                 derivative=derivative, state=state, dt_s=clock.dt_physics_s
@@ -207,3 +226,17 @@ class SimulationScheduler:
             )
 
         return tuple(outcomes)
+
+    def _require_clock_unchanged(self, expected_index: int, *, callback_name: str) -> None:
+        """Reject callbacks that advance the only simulation clock.
+
+        A derivative may be evaluated several times by one integrator step. Allowing any
+        callback to advance the clock would make one physics step consume several times,
+        so clock advancement remains the scheduler's operation after state commit.
+        """
+        actual_index = self._clock.step_index
+        if actual_index != expected_index:
+            raise ValueError(
+                f"{callback_name} advanced SimulationClock from step {expected_index} "
+                f"to {actual_index}; callbacks may not own simulation time"
+            )

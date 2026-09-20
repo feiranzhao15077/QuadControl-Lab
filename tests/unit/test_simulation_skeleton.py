@@ -300,7 +300,8 @@ def test_scheduler__invokes_the_layers_in_the_frozen_order() -> None:
     """sensor -> control -> dynamics, every step, with the slower loops on their boundaries."""
     events: list[str] = []
 
-    def on_sensor(step: SimulationStep) -> int:
+    def on_sensor(step: SimulationStep, state: np.ndarray) -> int:
+        del state
         events.append(f"sensor@{step.step_index}")
         return step.step_index
 
@@ -308,7 +309,10 @@ def test_scheduler__invokes_the_layers_in_the_frozen_order() -> None:
         events.append(f"control@{step.step_index}<-{payload}")
         return None
 
-    def on_dynamics(step: SimulationStep, command: object | None) -> np.ndarray:
+    def on_dynamics(
+        step: SimulationStep, state: np.ndarray, command: object | None
+    ) -> np.ndarray:
+        del state, command
         events.append(f"dynamics@{step.step_index}")
         return np.zeros(STATE_DIMENSION)
 
@@ -345,9 +349,9 @@ def test_scheduler__control_receives_the_most_recent_sample_not_the_future_one()
         dt_physics_s=0.001, dt_control_s=0.002, dt_sensor_s=0.002, duration_s=0.006
     )
     hooks = SchedulerHooks(
-        on_sensor=lambda step: f"sample-at-{step.time_s}",
+        on_sensor=lambda step, state: f"sample-at-{step.time_s}",
         on_control=on_control,
-        on_dynamics=lambda step, command: np.zeros(STATE_DIMENSION),
+        on_dynamics=lambda step, state, command: np.zeros(STATE_DIMENSION),
     )
     SimulationScheduler(clock=clock, integrator=ExplicitEulerIntegrator()).run(
         initial_state=hover_vector(), hooks=hooks
@@ -368,8 +372,10 @@ def test_scheduler__holds_the_command_across_steps_until_the_next_control_step()
         produced.append(step.step_index)
         return f"cmd-{step.step_index}"
 
-    def on_dynamics(step: SimulationStep, command: object | None) -> np.ndarray:
-        del step
+    def on_dynamics(
+        step: SimulationStep, state: np.ndarray, command: object | None
+    ) -> np.ndarray:
+        del step, state
         commands.append(command)
         return np.zeros(STATE_DIMENSION)
 
@@ -392,7 +398,9 @@ def test_scheduler__runs_without_sensor_or_control_callbacks() -> None:
     scheduler = SimulationScheduler(clock=clock, integrator=ExplicitEulerIntegrator())
     outcomes = scheduler.run(
         initial_state=hover_vector(),
-        hooks=SchedulerHooks(on_dynamics=lambda step, command: np.zeros(STATE_DIMENSION)),
+        hooks=SchedulerHooks(
+            on_dynamics=lambda step, state, command: np.zeros(STATE_DIMENSION)
+        ),
     )
     assert len(outcomes) == 3
     assert all(not o.sampled and not o.controlled for o in outcomes)
@@ -404,7 +412,9 @@ def test_scheduler__refuses_a_clock_that_has_already_advanced() -> None:
         dt_physics_s=0.001, dt_control_s=0.01, dt_sensor_s=0.01, duration_s=0.004
     )
     scheduler = SimulationScheduler(clock=clock, integrator=ExplicitEulerIntegrator())
-    hooks = SchedulerHooks(on_dynamics=lambda step, command: np.zeros(STATE_DIMENSION))
+    hooks = SchedulerHooks(
+        on_dynamics=lambda step, state, command: np.zeros(STATE_DIMENSION)
+    )
     scheduler.run(initial_state=hover_vector(), hooks=hooks)
     with pytest.raises(ValueError, match="fresh clock"):
         scheduler.run(initial_state=hover_vector(), hooks=hooks)
@@ -602,7 +612,9 @@ def test_runner__produces_one_outcome_per_physics_step_and_a_monotonic_log() -> 
     log = runner.run(
         spec=make_spec(duration_s=0.01),
         initial_state=hover_vector(),
-        hooks=SchedulerHooks(on_dynamics=lambda step, command: np.zeros(STATE_DIMENSION)),
+        hooks=SchedulerHooks(
+            on_dynamics=lambda step, state, command: np.zeros(STATE_DIMENSION)
+        ),
     )
     assert isinstance(log, SimulationLog)
     assert log.steps == 10
@@ -616,7 +628,9 @@ def test_runner__log_rows_are_scalars() -> None:
     log = runner.run(
         spec=make_spec(duration_s=0.003),
         initial_state=hover_vector(),
-        hooks=SchedulerHooks(on_dynamics=lambda step, command: np.zeros(STATE_DIMENSION)),
+        hooks=SchedulerHooks(
+            on_dynamics=lambda step, state, command: np.zeros(STATE_DIMENSION)
+        ),
     )
     rows = log.to_rows()
     assert len(rows) == 3
@@ -630,14 +644,18 @@ def test_runner__provenance_is_reported_absent_when_not_supplied() -> None:
     log = runner.run(
         spec=make_spec(duration_s=0.002),
         initial_state=hover_vector(),
-        hooks=SchedulerHooks(on_dynamics=lambda step, command: np.zeros(STATE_DIMENSION)),
+        hooks=SchedulerHooks(
+            on_dynamics=lambda step, state, command: np.zeros(STATE_DIMENSION)
+        ),
     )
     assert not log.provenance_complete
 
     complete = runner.run(
         spec=make_spec(duration_s=0.002),
         initial_state=hover_vector(),
-        hooks=SchedulerHooks(on_dynamics=lambda step, command: np.zeros(STATE_DIMENSION)),
+        hooks=SchedulerHooks(
+            on_dynamics=lambda step, state, command: np.zeros(STATE_DIMENSION)
+        ),
         quad_params_sha256="a" * 64,
         simulation_params_sha256="b" * 64,
         git_commit="deadbee",
@@ -651,7 +669,9 @@ def test_runner__rejects_a_malformed_initial_state() -> None:
         runner.run(
             spec=make_spec(),
             initial_state=np.zeros(6),
-            hooks=SchedulerHooks(on_dynamics=lambda step, command: np.zeros(STATE_DIMENSION)),
+            hooks=SchedulerHooks(
+                on_dynamics=lambda step, state, command: np.zeros(STATE_DIMENSION)
+            ),
         )
 
 
@@ -664,7 +684,7 @@ def test_runner__does_not_mutate_the_callers_initial_state() -> None:
     runner.run(
         spec=make_spec(duration_s=0.002),
         initial_state=initial,
-        hooks=SchedulerHooks(on_dynamics=lambda step, command: slope),
+        hooks=SchedulerHooks(on_dynamics=lambda step, state, command: slope),
     )
     assert np.array_equal(initial, original)
 
@@ -677,7 +697,9 @@ def test_runner__two_identical_runs_are_bit_identical() -> None:
         log = runner.run(
             spec=make_spec(duration_s=0.01),
             initial_state=hover_vector(),
-            hooks=SchedulerHooks(on_dynamics=lambda step, command: np.zeros(STATE_DIMENSION)),
+            hooks=SchedulerHooks(
+                on_dynamics=lambda step, state, command: np.zeros(STATE_DIMENSION)
+            ),
         )
         return np.array([o.state for o in log.outcomes])
 
