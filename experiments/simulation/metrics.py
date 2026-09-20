@@ -138,7 +138,8 @@ def disturbance_recovery_time_s(
     if not isfinite(body_rate_tolerance_radps) or body_rate_tolerance_radps <= 0.0:
         raise ValueError("body_rate_tolerance_radps must be finite and positive")
 
-    eligible = np.flatnonzero(times >= disturbance_end_s)
+    boundary_tolerance_s = 1e-12 * max(1.0, disturbance_end_s)
+    eligible = np.flatnonzero(times >= disturbance_end_s - boundary_tolerance_s)
     if eligible.size == 0:
         raise ValueError("timeseries does not reach disturbance_end_s")
     first = int(eligible[0])

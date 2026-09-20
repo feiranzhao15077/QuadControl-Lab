@@ -113,6 +113,17 @@ def test_recovery_starts_at_pulse_end_and_requires_both_conditions() -> None:
     assert not not_recovered
 
 
+def test_recovery_accepts_float_roundoff_at_exact_pulse_end() -> None:
+    recovery, not_recovered = disturbance_recovery_time_s(
+        [1.0999999999999999, 1.101],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        disturbance_end_s=1.1,
+    )
+    assert recovery == 0.0
+    assert not not_recovered
+
+
 def test_unrecovered_window_returns_null_and_explicit_status() -> None:
     recovery, not_recovered = disturbance_recovery_time_s(
         [1.1, 1.2, 1.3],
