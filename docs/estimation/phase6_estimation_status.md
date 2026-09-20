@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | **Phase** | Phase 6-6-4-e boundary audit |
-| **Status** | Audit complete; estimator has not replaced the benchmark |
+| **Status** | Standalone estimator pipeline validated; benchmark remains active |
 | **Current observation source** | `IDEAL_BENCHMARK` in the formal V1 runner |
 | **Estimator source** | `ESTIMATED`, partial observation only |
 | **Controller connection** | Not implemented |
@@ -101,3 +101,25 @@ flight readiness.
 
 Phase 6-6-5 remains pending human approval. No estimator replacement or closed-loop
 connection is authorized by this status document.
+
+## 🔗 Integration status
+
+### ✅ Done
+
+- Standalone `ImuMeasurement → MinimalAttitudeEstimator → ControllerObservation`
+  pipeline
+- `ControllerObservation → ObservationAdapter` verification
+- `ESTIMATED` provenance and partial field-validity propagation
+- Deterministic replay and timestamp-boundary checks
+- Explicit separation from the existing benchmark provider
+
+### ⏳ Not done
+
+- Controller integration
+- Flight closed loop
+- Full-state estimation
+- Replacing `IDEAL_BENCHMARK` in the formal runner
+
+The standalone pipeline is an independent contract verification chain. It does not call
+`ControllerPipeline`, advance a simulation, modify a `QuadState` input, or authorize
+Phase 6-6-5.
