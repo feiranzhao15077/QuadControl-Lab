@@ -2,9 +2,9 @@
 
 | Field | Value |
 | --- | --- |
-| **Status** | Draft Pending Review |
+| **Status** | Approved |
 | **Phase** | Phase 6-5 architecture decision |
-| **Nature** | Design proposal only; not an approved or registered ADR |
+| **Nature** | Approved and frozen architecture decision record |
 | **Implementation** | Not authorized by this document |
 
 ---
@@ -75,8 +75,9 @@ RotorCommand | explicit no-command outcome
 PlantInput
 ```
 
-D-065 does not choose a failure action. It proposes the ownership, information flow,
-lifecycle, and audit requirements that must be frozen before one can be selected.
+D-065 does not choose a failure action. It freezes the ownership, information flow,
+lifecycle, and audit requirements that must govern any later selection. The V1 failure
+action remains deferred.
 
 ## 📚 2. Existing frozen constraints
 
@@ -104,11 +105,11 @@ The following decisions predate D-065 and remain unchanged:
 These constraints rule out placing an unreported fallback inside the mixer, motor model,
 plant, or controller.
 
-## 🎯 3. Proposed responsibility boundary
+## 🎯 3. Frozen responsibility boundary
 
 ### 3.1 ActuatorPolicy responsibilities
 
-`ActuatorPolicy` is proposed as the single boundary that:
+`ActuatorPolicy` is the approved independent boundary that:
 
 - consumes the explicit allocation outcome;
 - distinguishes success from failure without duck-typing or inferred values;
@@ -199,7 +200,7 @@ The names and concrete log schema remain outside this proposal.
 
 ## 📊 5. Candidate policy analysis
 
-No option in this section is selected by D-065 Draft.
+No option in this section is selected as the V1 default by D-065.
 
 ### 5.1 Option A — Hold previous actuator command
 
@@ -273,8 +274,8 @@ be zero.
 | **D. Terminate** | No | No | No | Yes; automatic termination violates `NF-3` |
 | **E. Injected fallback** | Yes, explicit fallback | Yes | Depends on profile | Yes; fallback must not impersonate allocation success |
 
-No candidate is safe or complete without additional lifecycle decisions. The review must
-select or reject policy behavior explicitly rather than infer it from the table.
+No candidate is safe or complete without additional policy decisions. A future decision
+must select or reject V1 behavior explicitly rather than infer it from the table.
 
 ## 🔄 6. Lifecycle requirements
 
@@ -354,22 +355,29 @@ Each policy decision should be recorded at the discrete decision boundary with a
 Logging must retain the separate event classes from Section 4. It must not reinterpret a
 fallback command as achieved wrench or successful allocation.
 
-## 🔗 7. Candidate interface
+## 🔗 7. Approved future contract
 
-The following interface is a design candidate only. It is not authorized for implementation:
+`ActuatorDecision` is approved as the future result contract of `ActuatorPolicy`. This ADR
+freezes four required field concepts without authorizing their implementation:
+
+| Field concept | Frozen semantics |
+| --- | --- |
+| `actuator_command` | The explicit actuator command selected for the plant, or `None` when the later-approved policy produces no command. Presence does not imply allocation success. |
+| `decision_status` | The policy decision category. It distinguishes accepted allocation, fallback, held command, rejection, or another future-approved outcome without collapsing unrelated events into one fault flag. Concrete enum values remain deferred with the V1 action. |
+| `failure_reason` | The original allocation failure reason when the decision follows `AllocationFailure`; `None` on an allocation-success decision. It must not be rewritten to describe controller saturation, motor limiting, or physical-model limits. |
+| `timestamp_context` | Simulation-time context identifying when the decision applies, including explicit step/timestamp provenance. It must derive from `SimulationStep` or `SimulationClock`, never wall clock. |
+
+The future policy call is conceptually:
 
 ```python
-class ActuatorPolicyProtocol(Protocol):
-    def decide(
-        self,
-        allocation_outcome: AllocationResult | AllocationFailure,
-        context: ActuatorPolicyContext,
-        simulation_step: SimulationStep,
-    ) -> ActuatorDecision:
-        ...
+ActuatorPolicy.decide(
+    allocation_outcome,
+    previous_actuator_state,
+    simulation_step,
+) -> ActuatorDecision
 ```
 
-A minimal context may need:
+An implementation may require an explicit policy context containing:
 
 ```python
 ActuatorPolicyContext(
@@ -384,32 +392,21 @@ ActuatorPolicyContext(
 last commanded value are different when `tau_m_s > 0`. If hold-last remains a candidate,
 the prior valid command must be explicit rather than reconstructed from rotor state.
 
-The candidate output is:
+Frozen contract invariants:
 
-```python
-ActuatorDecision(
-    action,
-    rotor_command,
-    command_source,
-    source_step_index,
-    stop_requested,
-)
-```
-
-Candidate invariants:
-
-- `rotor_command` is present only when the action emits a valid command;
-- `command_source` identifies new allocation, previous valid command, or explicit fallback;
+- `actuator_command` is present only when the decision emits a valid command;
+- `decision_status` makes command provenance and non-command outcomes explicit;
+- `failure_reason` preserves the allocator's reason and does not become an all-purpose
+  fault field;
+- `timestamp_context` contains simulation-time provenance and no duplicated mutable time;
 - a fallback never changes the original allocation outcome;
-- `stop_requested` is only a request to an explicit experiment-level authority and cannot
-  terminate a run by itself;
 - all retained arrays or command objects are immutable or defensively copied;
 - the decision contains no merged all-purpose fault flag;
 - `simulation_step` supplies all time information;
 - `decide` runs once per allocation boundary, not once per RK stage.
 
-The final types, enum values, package location, state ownership, and exception semantics
-remain pending review.
+Concrete Python types, `decision_status` enum values, package location, policy-state
+representation, and exception semantics remain deferred until the V1 action is selected.
 
 ## ⚠️ 8. Consequences and unresolved decisions
 
@@ -446,9 +443,10 @@ remain pending review.
 9. How are `tau_m_s = 0` and `tau_m_s > 0` tested under each approved action?
 10. Does a no-command decision pause, fail loudly, or require an upstream experiment policy?
 
-## 📍 9. Proposed decision set for review
+## 📍 9. Approved decision set
 
-This draft proposes approval of the boundary, not of a concrete failure action:
+The following architecture decisions are approved and frozen. They do not approve a
+concrete V1 failure action:
 
 1. Introduce `ActuatorPolicy` as an independent strategy boundary between allocation
    outcome and actuator command.
@@ -458,25 +456,25 @@ This draft proposes approval of the boundary, not of a concrete failure action:
    channel; actuator policy does not modify controller integral state.
 5. Require one policy decision per discrete allocation boundary and prohibit policy calls
    inside RK4 stages.
-6. Require an explicit `ActuatorDecision` that exposes command provenance and any
-   non-command outcome.
+6. Adopt `ActuatorDecision` as the future contract with the required field concepts
+   `actuator_command`, `decision_status`, `failure_reason`, and `timestamp_context`.
 7. Keep allocation failure, motor state limiting, controller saturation, and physical model
    limitation as separate event classes.
-8. Freeze lifecycle requirements for first failure, consecutive failure, recovery, reset,
-   and logging before implementation.
-9. Do not select hold-last, zero, reject-step, terminate, or injected-fallback behavior in
-   this draft.
-10. Keep Phase 6-5-d blocked until D-065 is reviewed and a concrete policy plus D-064
-    observation wiring are separately authorized.
+8. Assign first failure, repeated failure, recovery, reset, and logging lifecycle management
+   to `ActuatorPolicy`.
+9. Do not select hold-last, zero-command, reject-step, terminate-simulation, or
+   injected-fallback behavior as the V1 default. V1 failure action is deferred.
+10. Keep Phase 6-5-d blocked until a concrete failure action and D-064 observation wiring
+    are separately authorized.
 
 ## 🚫 10. Status and stop condition
 
 ```text
 D-065:
-Draft Pending Review
+Approved
 
 ADR index registration:
-Not performed
+Performed
 
 ActuatorPolicy implementation:
 Not authorized
@@ -491,5 +489,5 @@ Phase 6-5-d:
 Blocked
 ```
 
-This document stops at architecture design. It does not select a default actuator failure
-policy, create an ADR index entry, or authorize closed-loop implementation.
+This document stops at architecture contract approval. It does not select a default
+actuator failure action or authorize closed-loop implementation.
