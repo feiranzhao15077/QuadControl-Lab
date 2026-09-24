@@ -17,6 +17,7 @@ from simulation.runner.closed_loop import (
     V1ClosedLoopRunner,
 )
 from simulation.runner.model import SimulationLog, SimulationRunner, SimulationSpec
+from simulation.runner.sensor_context import PlantAccelerationProvider, SensorContext
 
 __all__ = [
     "ActuatorTrace",
@@ -25,10 +26,12 @@ __all__ = [
     "ControlTrace",
     "ObservationTrace",
     "PlantInput",
+    "PlantAccelerationProvider",
     "PlantTrace",
     "SimulationLog",
     "SimulationPlant",
     "SimulationRunner",
+    "SensorContext",
     "SimulationSpec",
     "V1ClosedLoopRunner",
 ]

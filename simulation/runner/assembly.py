@@ -20,12 +20,21 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from core.motor import RotorForces, SaturationResult, rotor_forces
+from core.motor import (
+    RotorForces,
+    SaturationResult,
+    rotor_forces,
+    saturate_rotor_speed_squared,
+)
 from core.params import QuadParams
 from core.state import QuadState
 from simulation.clock import SimulationStep
 from simulation.dynamics import RigidBodyDynamics
-from simulation.environment import EnvironmentModelProtocol
+from simulation.environment import (
+    EnvironmentModelProtocol,
+    NoDisturbance,
+    PureAccelerationEnvironment,
+)
 from simulation.motors import (
     RotorCommand,
     RotorModelProtocol,
@@ -37,9 +46,8 @@ __all__ = ["PlantInput", "SimulationPlant"]
 
 
 def _readonly_copy(value: np.ndarray) -> np.ndarray:
-    copied = np.array(np.asarray(value), copy=True)
-    copied.setflags(write=False)
-    return copied
+    array = np.asarray(value)
+    return np.frombuffer(array.tobytes(), dtype=array.dtype).reshape(array.shape)
 
 
 def _frozen_saturation(value: SaturationResult) -> SaturationResult:
@@ -69,10 +77,13 @@ class PlantInput:
 
     rotor_step: RotorStepResult
     rotor_forces: RotorForces
+    source_step_index: int
 
     def __post_init__(self) -> None:
+        if type(self.source_step_index) is not int or self.source_step_index < -1:
+            raise ValueError("PlantInput source step must be -1 or a non-negative int")
         frozen_step = RotorStepResult(
-            state=self.rotor_step.state,
+            state=RotorState(self.rotor_step.state.rotor_speed_radps),
             quasi_static=bool(self.rotor_step.quasi_static),
             saturation=_frozen_saturation(self.rotor_step.saturation),
         )
@@ -116,7 +127,9 @@ class SimulationPlant:
 
         self._params = params
         self._rotor_model = rotor_model
+        self._initial_rotor_state = initial_rotor_state
         self._rotor_state = initial_rotor_state
+        self._input_advanced = False
         self._rotor_positions = _readonly_copy(positions)
         self._dynamics = dynamics
         self._environment = environment
@@ -125,6 +138,45 @@ class SimulationPlant:
     def rotor_state(self) -> RotorState:
         """Current discrete actuator state, updated once per physics step."""
         return self._rotor_state
+
+    def require_pure_acceleration_environment(self) -> None:
+        """Admit only the stateless, RNG-free V1 environment for Phase 1 sensing.
+
+        The general environment protocol does not promise a pure ``forces`` call.
+        Exact type admission also rejects subclasses that override it with side effects.
+        """
+        if (
+            type(self._environment) is not NoDisturbance
+            or not isinstance(self._environment, PureAccelerationEnvironment)
+            or not self._environment.pure_acceleration_evaluation
+        ):
+            raise TypeError(
+                "Phase 1 acceleration evaluation requires exact NoDisturbance"
+            )
+
+    def initial_input(self) -> PlantInput:
+        """Pure snapshot of the configured rotor state for the ``t_0`` sensor.
+
+        The ``RotorStepResult`` is a structural snapshot, not an actuator step:
+        neither the rotor model nor a controller is called. Out-of-window initial
+        speeds fail instead of being silently clamped into a different state.
+        """
+        if self._input_advanced:
+            raise ValueError("initial PlantInput requires a fresh SimulationPlant")
+        speeds_squared = self._initial_rotor_state.rotor_speed_squared_radps2
+        saturation = saturate_rotor_speed_squared(speeds_squared, self._params)
+        if saturation.was_limited:
+            raise ValueError("initial rotor state is outside the motor speed window")
+        snapshot = RotorStepResult(
+            state=self._initial_rotor_state,
+            quasi_static=self._rotor_model.tau_m_s == 0.0,
+            saturation=saturation,
+        )
+        return PlantInput(
+            rotor_step=snapshot,
+            rotor_forces=rotor_forces(speeds_squared, self._params),
+            source_step_index=-1,
+        )
 
     def advance_input(
         self,
@@ -156,8 +208,13 @@ class SimulationPlant:
             rotor_step.state.rotor_speed_squared_radps2,
             self._params,
         )
-        held_input = PlantInput(rotor_step=rotor_step, rotor_forces=mapped_forces)
+        held_input = PlantInput(
+            rotor_step=rotor_step,
+            rotor_forces=mapped_forces,
+            source_step_index=step.step_index,
+        )
         self._rotor_state = rotor_step.state
+        self._input_advanced = True
         return held_input
 
     def state_derivative(

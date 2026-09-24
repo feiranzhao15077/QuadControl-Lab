@@ -157,6 +157,7 @@ class SimulationRunner:
         spec: SimulationSpec,
         initial_state: np.ndarray,
         hooks: SchedulerHooks,
+        initial_plant_input: object | None = None,
         quad_params_sha256: str | None = None,
         simulation_params_sha256: str | None = None,
         git_commit: str | None = None,
@@ -182,7 +183,9 @@ class SimulationRunner:
             duration_s=spec.duration_s,
         )
         scheduler = SimulationScheduler(clock=clock, integrator=self._integrator)
-        outcomes = scheduler.run(initial_state=state, hooks=hooks)
+        outcomes = scheduler.run(
+            initial_state=state, hooks=hooks, initial_plant_input=initial_plant_input
+        )
 
         # The final state is the last recorded outcome, not a second integration: exactly
         # one advance per step keeps the log and the trajectory the same object.

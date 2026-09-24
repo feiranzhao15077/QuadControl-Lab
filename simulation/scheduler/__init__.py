@@ -8,21 +8,25 @@ preserves causality and the zero-order hold.
 from __future__ import annotations
 
 from simulation.scheduler.model import (
+    CommittedState,
     ControlCallback,
     DynamicsCallback,
     PlantInputCallback,
     SchedulerHooks,
     SensorCallback,
+    SensorContextCallback,
     SimulationScheduler,
     StepOutcome,
 )
 
 __all__ = [
+    "CommittedState",
     "ControlCallback",
     "DynamicsCallback",
     "PlantInputCallback",
     "SchedulerHooks",
     "SensorCallback",
+    "SensorContextCallback",
     "SimulationScheduler",
     "StepOutcome",
 ]

@@ -37,7 +37,12 @@ import numpy as np
 if TYPE_CHECKING:  # pragma: no cover - typing only
     from core.state import QuadState
 
-__all__ = ["EnvironmentModelProtocol", "NoDisturbance", "disturbance_is_zero"]
+__all__ = [
+    "EnvironmentModelProtocol",
+    "NoDisturbance",
+    "PureAccelerationEnvironment",
+    "disturbance_is_zero",
+]
 
 _VECTOR_SIZE = 3
 
@@ -78,6 +83,20 @@ class EnvironmentModelProtocol(Protocol):
         """Distributed force and torque acting on the vehicle at ``time_s``."""
 
 
+@runtime_checkable
+class PureAccelerationEnvironment(EnvironmentModelProtocol, Protocol):
+    """Environment whose force evaluation changes no discrete or external state.
+
+    Implementations declare that ``forces`` does not mutate internal state, clock,
+    RNG, or logger, and does not trigger simulation events. Phase 1 additionally
+    admits only the exact ``NoDisturbance`` implementation.
+    """
+
+    @property
+    def pure_acceleration_evaluation(self) -> bool:
+        """Whether this implementation declares the pure evaluation contract."""
+
+
 class NoDisturbance:
     """The V1 environment: no distributed force and no torque.
 
@@ -86,6 +105,11 @@ class NoDisturbance:
     an all-zero vector. ``core/dynamics`` applies gravity itself, so "no disturbance" is
     the complete and correct V1 statement.
     """
+
+    @property
+    def pure_acceleration_evaluation(self) -> bool:
+        """``forces`` has no state, RNG, clock, logger, or event side effects."""
+        return True
 
     def forces(self, *, state: QuadState, time_s: float) -> EnvironmentForces:
         del state, time_s  # V1 has no state- or time-dependence to evaluate

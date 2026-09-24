@@ -48,7 +48,7 @@ platform rule rather than a preference.
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 
@@ -56,11 +56,13 @@ from simulation.clock import SimulationClock, SimulationStep
 from simulation.integrator.model import IntegratorProtocol
 
 __all__ = [
+    "CommittedState",
     "ControlCallback",
     "DynamicsCallback",
     "PlantInputCallback",
     "SchedulerHooks",
     "SensorCallback",
+    "SensorContextCallback",
     "SimulationScheduler",
 ]
 
@@ -82,6 +84,38 @@ PlantInputCallback = Callable[[SimulationStep, np.ndarray, object | None], objec
 #: logging state may not advance inside this callback.
 DynamicsCallback = Callable[[SimulationStep, np.ndarray, object | None], np.ndarray]
 
+_COMMITTED_STATE_ORIGIN = object()
+
+
+@dataclass(frozen=True, slots=True)
+class CommittedState:
+    """A state snapshot issued only at a scheduler commit boundary.
+
+    This token distinguishes the formal sensor input from an arbitrary RK4 stage
+    vector. The array is backed by immutable bytes and cannot be reopened for writes.
+    """
+
+    step_index: int
+    vector: np.ndarray
+    _origin: object = field(repr=False, compare=False)
+
+    def __post_init__(self) -> None:
+        if self._origin is not _COMMITTED_STATE_ORIGIN:
+            raise ValueError("committed state must originate from the scheduler")
+        if type(self.step_index) is not int or self.step_index < 0:
+            raise ValueError("committed state step must be a non-negative int")
+        vector = np.asarray(self.vector, dtype=float)
+        if vector.shape != (13,) or not np.all(np.isfinite(vector)):
+            raise ValueError("committed state must be a finite 13-vector")
+        object.__setattr__(
+            self, "vector", np.frombuffer(vector.tobytes(), dtype=float)
+        )
+
+
+#: Optional formal-sensor boundary. The second argument proves scheduler commit
+#: provenance; the third is the preceding held input, never the current control output.
+SensorContextCallback = Callable[[SimulationStep, CommittedState, object], object]
+
 
 @dataclass(frozen=True, slots=True)
 class SchedulerHooks:
@@ -95,8 +129,13 @@ class SchedulerHooks:
 
     on_dynamics: DynamicsCallback
     on_sensor: SensorCallback | None = None
+    on_sensor_context: SensorContextCallback | None = None
     on_control: ControlCallback | None = None
     on_plant_input: PlantInputCallback | None = None
+
+    def __post_init__(self) -> None:
+        if self.on_sensor is not None and self.on_sensor_context is not None:
+            raise ValueError("choose only one sensor callback path")
 
 
 @dataclass(frozen=True, slots=True)
@@ -145,7 +184,13 @@ class SimulationScheduler:
         return self._integrator
 
     # --------------------------------------------------------------------- run
-    def run(self, *, initial_state: np.ndarray, hooks: SchedulerHooks) -> tuple[StepOutcome, ...]:
+    def run(
+        self,
+        *,
+        initial_state: np.ndarray,
+        hooks: SchedulerHooks,
+        initial_plant_input: object | None = None,
+    ) -> tuple[StepOutcome, ...]:
         """Run to the clock's configured duration and return one outcome per physics step.
 
         ``initial_state`` is the 13-dimensional state vector (C-5); it is copied, so the
@@ -163,6 +208,10 @@ class SimulationScheduler:
         outcomes: list[StepOutcome] = []
         payload: object | None = None
         command: object | None = None
+        previous_plant_input = initial_plant_input
+
+        if hooks.on_sensor_context is not None and previous_plant_input is None:
+            raise ValueError("context sensor requires an explicit initial plant input")
 
         while not clock.finished:
             step = clock.current_step()
@@ -172,10 +221,25 @@ class SimulationScheduler:
             # A read-only copy prevents an observer from mutating the state that is about
             # to be integrated.
             sampled = False
-            if hooks.on_sensor is not None and clock.is_sensor_step():
+            has_sensor = hooks.on_sensor is not None or hooks.on_sensor_context is not None
+            if has_sensor and clock.is_sensor_step():
                 sensor_state = np.array(state, dtype=float, copy=True)
                 sensor_state.setflags(write=False)
-                payload = hooks.on_sensor(step, sensor_state)
+                if hooks.on_sensor_context is not None:
+                    if previous_plant_input is None:
+                        raise ValueError(
+                            "context sensor requires the previous held plant input"
+                        )
+                    committed = CommittedState(
+                        step_index=step.step_index,
+                        vector=sensor_state,
+                        _origin=_COMMITTED_STATE_ORIGIN,
+                    )
+                    payload = hooks.on_sensor_context(
+                        step, committed, previous_plant_input
+                    )
+                elif hooks.on_sensor is not None:
+                    payload = hooks.on_sensor(step, sensor_state)
                 self._require_clock_unchanged(
                     expected_clock_index, callback_name="sensor callback"
                 )
@@ -232,6 +296,7 @@ class SimulationScheduler:
                 derivative=derivative, state=state, dt_s=clock.dt_physics_s
             )
             state = np.array(result.state, dtype=float)
+            previous_plant_input = plant_input
 
             completed = clock.advance()
             outcomes.append(

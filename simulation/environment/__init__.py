@@ -11,6 +11,7 @@ from simulation.environment.model import (
     EnvironmentForces,
     EnvironmentModelProtocol,
     NoDisturbance,
+    PureAccelerationEnvironment,
     disturbance_is_zero,
 )
 
@@ -18,5 +19,6 @@ __all__ = [
     "EnvironmentForces",
     "EnvironmentModelProtocol",
     "NoDisturbance",
+    "PureAccelerationEnvironment",
     "disturbance_is_zero",
 ]
