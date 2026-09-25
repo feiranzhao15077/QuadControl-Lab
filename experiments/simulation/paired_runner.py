@@ -3,13 +3,20 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 
+from core.contracts import ObservationSource
 from estimation.model import EstimatorContractError
 from experiments.simulation.estimated_attitude_loop import (
     EstimatedAttitudeLoopExperiment,
     EstimatedObservationRejected,
 )
-from experiments.simulation.formal_run_preflight import FormalRunPreflight
+from experiments.simulation.formal_result_schema import FormalFailureRecord
+from experiments.simulation.formal_result_writer import FormalResultWriter
+from experiments.simulation.formal_run_preflight import (
+    FormalRunPreflight,
+    FormalRunPreflightError,
+)
 from experiments.simulation.paired_configuration import (
     PairedExperimentArm,
     assert_pair_parity,
@@ -68,6 +75,7 @@ class PairedRunner:
         self._ideal_descriptor = ideal_descriptor
         self._estimated_descriptor = estimated_descriptor
         self._has_run = False
+        self._formal_execution_active = False
 
     def preflight(self) -> None:
         """Recheck hashes, fresh state, and actual assemblies before any run call."""
@@ -99,8 +107,95 @@ class PairedRunner:
             self._estimated_descriptor,
         )
 
+    def run_formal(self, *, output_root: Path) -> Path:
+        """Enforce the formal gate, then persist either a pair or its failure audit."""
+        writer = FormalResultWriter.begin_pair(
+            output_root=output_root,
+            ideal=self._ideal_descriptor,
+            estimated=self._estimated_descriptor,
+        )
+        estimated_runner = self._estimated.runner
+        try:
+            self.preflight_formal()
+            if (
+                not isinstance(estimated_runner, EstimatedAttitudeLoopExperiment)
+                or not estimated_runner.formal_preflight_armed
+            ):
+                raise FormalRunPreflightError("formal estimator gate was not armed")
+        except Exception as error:
+            writer.record_preflight_failure(
+                phase="formal_preflight",
+                reason=f"{type(error).__name__}: {error}",
+            )
+            raise
+
+        self._formal_execution_active = True
+        try:
+            result = self.run()
+        except PairedRunFailure as error:
+            event = error.audit.failure_event
+            if event is None:
+                raise ValueError("paired failure lacks a source and phase") from error
+            if error.completed_ideal is not None:
+                writer.record_arm_success(
+                    source=ObservationSource.IDEAL_BENCHMARK,
+                    log=error.completed_ideal,
+                )
+            descriptor = (
+                self._ideal_descriptor
+                if event.arm is ObservationSource.IDEAL_BENCHMARK
+                else self._estimated_descriptor
+            )
+            writer.record_arm_failure(
+                record=FormalFailureRecord(descriptor=descriptor, audit=error.audit),
+                initialization_provenance=(
+                    estimated_runner.initialization_provenance
+                    if event.arm is ObservationSource.ESTIMATED else None
+                ),
+            )
+            raise
+        except Exception as error:
+            writer.record_preflight_failure(
+                phase="run_boundary",
+                reason=f"{type(error).__name__}: {error}",
+            )
+            raise
+        finally:
+            self._formal_execution_active = False
+
+        for source, log, descriptor, provenance in (
+            (ObservationSource.IDEAL_BENCHMARK, result.ideal, self._ideal_descriptor, None),
+            (
+                ObservationSource.ESTIMATED, result.estimated,
+                self._estimated_descriptor, estimated_runner.initialization_provenance,
+            ),
+        ):
+            try:
+                writer.record_arm_success(
+                    source=source, log=log, initialization_provenance=provenance,
+                )
+            except Exception as error:
+                writer.record_arm_failure(record=FormalFailureRecord(
+                    descriptor=descriptor,
+                    audit=PairedAudit(
+                        failure_reason=f"{type(error).__name__}: {error}",
+                        failure_event=PairedFailureEvent(
+                            source, "result_logging", None, None, None, None,
+                        ),
+                    ),
+                ))
+                raise
+        return writer.finalize_pair()
+
     def run(self) -> PairedRunResult:
         """Execute only the locked inputs, fail closed, and return symmetric in-memory logs."""
+        estimated_runner = self._estimated.runner
+        if (
+            isinstance(estimated_runner, EstimatedAttitudeLoopExperiment)
+            and estimated_runner.formal_preflight_armed
+            and not self._formal_execution_active
+        ):
+            raise ValueError("formal-armed pair must use run_formal for persistence")
         self.preflight()
         self._has_run = True
         ideal_arm = self._ideal
