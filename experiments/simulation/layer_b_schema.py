@@ -8,6 +8,7 @@ from typing import Any
 from experiments.simulation.environment_fingerprint import EnvironmentFingerprint
 from experiments.simulation.estimator_diagnostic_schema import DIAGNOSTIC_SCHEMA_VERSION
 from experiments.simulation.layer_b_analysis import final_status
+from experiments.simulation.layer_b_diagnostic import validate_event_dt_semantics
 from experiments.simulation.layer_b_equivalence import ROW_FIELDS
 from experiments.simulation.layer_b_identity import (
     CRITERION_IDENTITY,
@@ -127,6 +128,11 @@ def validate_layer_b_result(record: dict[str, Any]) -> dict[str, Any]:
             or event["event_kind"] != ("INITIALIZE" if ordinal == 0 else "UPDATE")
         ):
             raise ValueError("diagnostic event provenance mismatch")
+        validate_event_dt_semantics(
+            timestamp=event["timestamp"],
+            previous_timestamp=events[ordinal - 1]["timestamp"] if ordinal else None,
+            dt_s=event["dt_s"],
+        )
     if record["event_integrity"] is True and len(events) != 1000:
         raise ValueError("complete event audit requires 1000 events")
     for key in ("B1_result", "B2_result", "B3_result", "formula_audit"):

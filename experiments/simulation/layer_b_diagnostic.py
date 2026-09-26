@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, fields
+from math import isfinite
 from typing import Any
 
 import numpy as np
@@ -46,6 +47,28 @@ class LayerBDiagnosticEvent:
 
 def _vector(value: np.ndarray | None) -> tuple[float, ...] | None:
     return tuple(float(x) for x in value) if value is not None else None
+
+
+def validate_event_dt_semantics(
+    *, timestamp: float, previous_timestamp: float | None, dt_s: float | None,
+) -> None:
+    """Check the exact interval used by the estimator, without a nominal-dt tolerance."""
+    if type(timestamp) not in (int, float) or not isfinite(timestamp):
+        raise ValueError("diagnostic event timestamp must be finite")
+    if previous_timestamp is None:
+        if dt_s is not None:
+            raise ValueError("INITIALIZE diagnostic dt_s must be null")
+        return
+    if (
+        type(previous_timestamp) not in (int, float)
+        or not isfinite(previous_timestamp)
+        or timestamp <= previous_timestamp
+        or dt_s is None
+        or type(dt_s) not in (int, float)
+        or not isfinite(dt_s)
+        or dt_s != timestamp - previous_timestamp
+    ):
+        raise ValueError("UPDATE diagnostic dt_s differs from adjacent timestamps")
 
 
 def collect_diagnostic_events(
@@ -108,7 +131,13 @@ def validate_event_sequence(
             or event.held_input_step_index != index - 1
             or event.timestamp != 0.01 * ordinal
             or event.event_kind != ("INITIALIZE" if ordinal == 0 else "UPDATE")
-            or (ordinal == 0 and event.dt_s is not None)
-            or (ordinal > 0 and event.dt_s != 0.01)
         ):
             raise ValueError(f"Layer B sensor event provenance mismatch at {ordinal}")
+        try:
+            validate_event_dt_semantics(
+                timestamp=event.timestamp,
+                previous_timestamp=events[ordinal - 1].timestamp if ordinal else None,
+                dt_s=event.dt_s,
+            )
+        except ValueError as error:
+            raise ValueError(f"Layer B sensor event dt_s mismatch at {ordinal}") from error
