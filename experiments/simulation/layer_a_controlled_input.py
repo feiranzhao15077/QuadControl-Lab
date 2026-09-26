@@ -365,13 +365,22 @@ class LayerACriterionInputs:
     timestamps_identical: bool
     estimator_parameters_identical: bool
     a2_formula_consistent: bool
-    a2_roll_correction_increments_rad: tuple[float, ...]
+    a2_roll_correction_increments_rad: tuple[float, ...] | None
     a1_terminal_attitude_error_rad: float
     a2_terminal_attitude_error_rad: float
 
 
-def evaluate_layer_a_criteria(inputs: LayerACriterionInputs) -> bool:
-    """Apply predeclared A1/A2 direction and >=0.01 rad terminal gap rule.
+@dataclass(frozen=True, slots=True)
+class LayerACriterionAudit:
+    input_parity_pass: bool
+    formula_consistency_pass: bool
+    sustained_negative_correction_pass: bool
+    terminal_error_gap_pass: bool
+    passed: bool
+
+
+def audit_layer_a_criteria(inputs: LayerACriterionInputs) -> LayerACriterionAudit:
+    """One source for the predeclared Layer A component and combined rules.
 
     "Sustained negative accumulation" means each cumulative sum after an
     UPDATE remains strictly negative. No result data is loaded by this rule.
@@ -380,16 +389,30 @@ def evaluate_layer_a_criteria(inputs: LayerACriterionInputs) -> bool:
     if any(not isfinite(value) or value < 0.0 for value in values):
         raise ValueError("terminal attitude errors must be finite and non-negative")
     increments = inputs.a2_roll_correction_increments_rad
-    if len(increments) != UPDATE_COUNT or any(not isfinite(value) for value in increments):
+    if increments is not None and (
+        len(increments) != UPDATE_COUNT or any(not isfinite(value) for value in increments)
+    ):
         raise ValueError("A2 requires 200 finite UPDATE correction increments")
-    sustained_negative = all(total < 0.0 for total in accumulate(increments))
-    return (
+    parity_pass = (
         inputs.initialization_identical
         and inputs.gyro_identical
         and inputs.force_norm_identical
         and inputs.timestamps_identical
         and inputs.estimator_parameters_identical
-        and inputs.a2_formula_consistent
-        and sustained_negative
-        and values[1] - values[0] >= 0.01
     )
+    sustained_negative = (
+        increments is not None and all(total < 0.0 for total in accumulate(increments))
+    )
+    terminal_gap = values[1] - values[0] >= 0.01
+    return LayerACriterionAudit(
+        input_parity_pass=parity_pass,
+        formula_consistency_pass=inputs.a2_formula_consistent,
+        sustained_negative_correction_pass=sustained_negative,
+        terminal_error_gap_pass=terminal_gap,
+        passed=parity_pass and inputs.a2_formula_consistent and sustained_negative and terminal_gap,
+    )
+
+
+def evaluate_layer_a_criteria(inputs: LayerACriterionInputs) -> bool:
+    """Compatibility bool API; all criterion math lives in the audit function."""
+    return audit_layer_a_criteria(inputs).passed
