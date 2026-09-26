@@ -27,6 +27,7 @@ from core.params import QuadParams
 from core.state import QuadState
 from estimation.attitude import MinimalAttitudeEstimator
 from estimation.provider_composition import EstimatedObservationProvider
+from experiments.simulation.estimator_diagnostic_schema import EstimatorDiagnosticEventRecord
 from experiments.simulation.formal_estimator_preflight import (
     InitialMeasurementProvenance,
     validate_first_control_initialization,
@@ -134,6 +135,7 @@ class EstimatedAttitudeLoopResult:
     accepted_views: tuple[ConsumerStateView, ...]
     controls: tuple[ControlStep, ...]
     control_traces: tuple[EstimatedControlTrace, ...]
+    diagnostic_events: tuple[EstimatorDiagnosticEventRecord, ...] = ()
     mode: str = ESTIMATED_ATTITUDE_LOOP
 
 
@@ -178,6 +180,7 @@ class EstimatedAttitudeLoopExperiment:
         self._thrust_N = thrust
         self._sensor = sensor
         self._provider = EstimatedObservationProvider(estimator)
+        self._estimator = estimator
         self._seed = random_seed
         self._policy = V1ActuatorPolicy(
             command_factory=lambda values: RotorCommand(rotor_speed_squared_radps2=values)
@@ -245,6 +248,7 @@ class EstimatedAttitudeLoopExperiment:
         accepted_views: list[ConsumerStateView] = []
         controls: list[ControlStep] = []
         control_traces: list[EstimatedControlTrace] = []
+        diagnostic_events: list[EstimatorDiagnosticEventRecord] = []
         feedback: AllocationFeedback | None = None
 
         def observe(
@@ -284,6 +288,14 @@ class EstimatedAttitudeLoopExperiment:
             if observation.timestamp != measurement.time_s:
                 raise EstimatedObservationRejected("observation timestamp does not match IMU")
             sampled = replace(observation, sample_index=context.physics_step_index)
+            diagnostic = self._estimator.diagnostic_snapshot
+            if diagnostic is not None:
+                diagnostic_events.append(
+                    EstimatorDiagnosticEventRecord.from_context(
+                        snapshot=replace(diagnostic, sample_index=context.physics_step_index),
+                        context=context,
+                    )
+                )
             contexts.append(context)
             observations.append(sampled)
             return sampled
@@ -366,4 +378,5 @@ class EstimatedAttitudeLoopExperiment:
             accepted_views=tuple(accepted_views),
             controls=tuple(controls),
             control_traces=tuple(control_traces),
+            diagnostic_events=tuple(diagnostic_events),
         )
