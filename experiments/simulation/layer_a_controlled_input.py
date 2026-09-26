@@ -151,15 +151,85 @@ def run_layer_a_case(
     return tuple(records)
 
 
-def check_update_formula(snapshot: AttitudeEstimatorDiagnosticSnapshot) -> bool:
-    """Check actual UPDATE intermediates against the frozen correction formula."""
+@dataclass(frozen=True, slots=True)
+class LayerAFormulaCheckAudit:
+    """Five-field checker result; None residual means the check was not computable."""
+
+    passed: bool
+    max_abs_residual: float | None
+    checked_field_count: int
+    failed_field_count: int
+    invalid_reason: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.checked_field_count not in (0, 5):
+            raise ValueError("checker audit covers exactly five fields or is invalid")
+        if not 0 <= self.failed_field_count <= self.checked_field_count:
+            raise ValueError("failed field count is outside checked fields")
+        if self.checked_field_count == 0:
+            if self.passed or self.max_abs_residual is not None or not self.invalid_reason:
+                raise ValueError("invalid checker audit has no numeric residual")
+        elif (
+            self.max_abs_residual is None
+            or not isfinite(self.max_abs_residual)
+            or self.max_abs_residual < 0.0
+            or self.invalid_reason is not None
+            or self.passed != (self.failed_field_count == 0)
+            or self.passed != (self.max_abs_residual <= 1e-10)
+        ):
+            raise ValueError("computed checker audit fields disagree")
+
+
+@dataclass(frozen=True, slots=True)
+class LayerAFormulaCaseAudit:
+    """Aggregate of exactly 200 valid UPDATE checks for one frozen case."""
+
+    checked_update_count: int
+    failure_count: int
+    max_abs_residual: float
+    passed: bool
+
+    def to_schema_record(self) -> dict[str, int | float | bool]:
+        return {
+            "checked_update_count": self.checked_update_count,
+            "failure_count": self.failure_count,
+            "max_abs_residual": self.max_abs_residual,
+            "pass": self.passed,
+        }
+
+
+def _invalid_formula_audit(reason: str) -> LayerAFormulaCheckAudit:
+    return LayerAFormulaCheckAudit(
+        passed=False,
+        max_abs_residual=None,
+        checked_field_count=0,
+        failed_field_count=0,
+        invalid_reason=reason,
+    )
+
+
+def audit_update_formula(snapshot: AttitudeEstimatorDiagnosticSnapshot) -> LayerAFormulaCheckAudit:
+    """Single source of the frozen formula and its five absolute residuals.
+
+    Vector/scalar residual is max(abs(actual-expected)). The quaternion residual
+    is min(max(abs(q-expected)), max(abs(q+expected))). A non-computable check
+    fails with no numeric residual; it cannot enter a case aggregate.
+    """
     if snapshot.event_kind != "UPDATE" or snapshot.correction_gate_pass is not True:
-        return False
-    if any(getattr(snapshot, key) is None for key in (
-        "q_pred_wb", "predicted_up_body", "measured_specific_force_direction_body",
-        "alignment_error_body", "correction_fraction", "delta_q_body", "dt_s"
-    )):
-        return False
+        return _invalid_formula_audit("UPDATE_WITH_APPLIED_GATE_REQUIRED")
+    if any(
+        getattr(snapshot, key) is None
+        for key in (
+            "q_pred_wb",
+            "predicted_up_body",
+            "measured_specific_force_direction_body",
+            "alignment_error_body",
+            "correction_fraction",
+            "delta_q_body",
+            "dt_s",
+        )
+    ):
+        return _invalid_formula_audit("MISSING_CHECKED_FIELD")
     assert snapshot.q_pred_wb is not None
     assert snapshot.predicted_up_body is not None
     assert snapshot.measured_specific_force_direction_body is not None
@@ -167,32 +237,79 @@ def check_update_formula(snapshot: AttitudeEstimatorDiagnosticSnapshot) -> bool:
     assert snapshot.correction_fraction is not None
     assert snapshot.delta_q_body is not None
     assert snapshot.dt_s is not None
-    force = snapshot.specific_force_body_mps2
-    force_norm = float(np.linalg.norm(force))
-    if (
-        abs(force_norm - snapshot.specific_force_norm) > 1e-10
-        or abs(force_norm - GRAVITY_MPS2) > NORM_TOLERANCE_MPS2
-    ):
-        return False
-    measured = force / force_norm
-    predicted = rotate_world_to_body(snapshot.q_pred_wb, _UP_WORLD)
-    residual = np.cross(measured, predicted)
-    fraction = min(1.0, CORRECTION_GAIN_S * snapshot.dt_s)
-    expected_delta = np.concatenate(([1.0], 0.5 * fraction * residual))
-    expected_delta /= np.linalg.norm(expected_delta)
-    atol = 1e-10
-    def close(left: np.ndarray, right: np.ndarray) -> bool:
-        return bool(np.allclose(left, right, rtol=0.0, atol=atol))
-
-    return (
-        close(snapshot.measured_specific_force_direction_body, measured)
-        and close(snapshot.predicted_up_body, predicted)
-        and close(snapshot.alignment_error_body, residual)
-        and abs(snapshot.correction_fraction - fraction) <= atol
-        and (
-            close(snapshot.delta_q_body, expected_delta)
-            or close(snapshot.delta_q_body, -expected_delta)
+    try:
+        force = np.asarray(snapshot.specific_force_body_mps2, dtype=float)
+        force_norm = float(np.linalg.norm(force))
+        if (
+            not isfinite(force_norm)
+            or force_norm <= 0.0
+            or not isfinite(snapshot.specific_force_norm)
+            or abs(force_norm - snapshot.specific_force_norm) > 1e-10
+            or abs(force_norm - GRAVITY_MPS2) > NORM_TOLERANCE_MPS2
+        ):
+            return _invalid_formula_audit("SPECIFIC_FORCE_NORM_PRECONDITION_FAILED")
+        measured = force / force_norm
+        predicted = rotate_world_to_body(snapshot.q_pred_wb, _UP_WORLD)
+        residual = np.cross(measured, predicted)
+        fraction = min(1.0, CORRECTION_GAIN_S * snapshot.dt_s)
+        expected_delta = np.concatenate(([1.0], 0.5 * fraction * residual))
+        expected_delta /= np.linalg.norm(expected_delta)
+        comparisons = (
+            (np.asarray(snapshot.measured_specific_force_direction_body), measured),
+            (np.asarray(snapshot.predicted_up_body), predicted),
+            (np.asarray(snapshot.alignment_error_body), residual),
+            (np.asarray([snapshot.correction_fraction]), np.asarray([fraction])),
         )
+        field_residuals = [
+            float(np.max(np.abs(actual - expected))) for actual, expected in comparisons
+        ]
+        actual_delta = np.asarray(snapshot.delta_q_body)
+        quaternion_residual = min(
+            float(np.max(np.abs(actual_delta - expected_delta))),
+            float(np.max(np.abs(actual_delta + expected_delta))),
+        )
+        field_residuals.append(quaternion_residual)
+        if len(field_residuals) != 5 or not all(isfinite(value) for value in field_residuals):
+            return _invalid_formula_audit("NONFINITE_CHECKED_FIELD")
+    except (TypeError, ValueError, FloatingPointError):
+        return _invalid_formula_audit("NONCOMPUTABLE_CHECKED_FIELD")
+    failed = sum(value > 1e-10 for value in field_residuals)
+    return LayerAFormulaCheckAudit(
+        passed=failed == 0,
+        max_abs_residual=max(field_residuals),
+        checked_field_count=5,
+        failed_field_count=failed,
+    )
+
+
+def check_update_formula(snapshot: AttitudeEstimatorDiagnosticSnapshot) -> bool:
+    """Compatibility bool API: delegate to the one frozen formula implementation."""
+    return audit_update_formula(snapshot).passed
+
+
+def aggregate_formula_audits(
+    audits: tuple[LayerAFormulaCheckAudit, ...],
+    *,
+    update_event_count: int,
+) -> LayerAFormulaCaseAudit:
+    """Reject incomplete/nonfinite UPDATE audit sets rather than hiding events."""
+    if update_event_count != UPDATE_COUNT or len(audits) != update_event_count:
+        raise ValueError("case checker aggregation requires exactly 200 UPDATE events")
+    if any(
+        not isinstance(audit, LayerAFormulaCheckAudit)
+        or audit.checked_field_count != 5
+        or audit.max_abs_residual is None
+        or not isfinite(audit.max_abs_residual)
+        for audit in audits
+    ):
+        raise ValueError("case checker aggregation received an invalid audit")
+    failures = sum(not audit.passed for audit in audits)
+    maximum = max(audit.max_abs_residual for audit in audits if audit.max_abs_residual is not None)
+    return LayerAFormulaCaseAudit(
+        checked_update_count=len(audits),
+        failure_count=failures,
+        max_abs_residual=maximum,
+        passed=failures == 0,
     )
 
 
