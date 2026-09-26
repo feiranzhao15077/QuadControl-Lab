@@ -287,10 +287,14 @@ def assert_pair_parity(ideal: PairedExperimentArm, estimated: PairedExperimentAr
 
 def build_paired_experiments(
     config: PairedExperimentConfig,
+    *,
+    estimated_diagnostics_enabled: bool = False,
 ) -> tuple[PairedExperimentArm, PairedExperimentArm]:
     """Prepare two fresh arms from one source without running either arm."""
     if not isinstance(config, PairedExperimentConfig):
         raise TypeError("config must be PairedExperimentConfig")
+    if type(estimated_diagnostics_enabled) is not bool:
+        raise TypeError("estimated_diagnostics_enabled must be bool")
     spec = config.spec
     initial_state = build_initial_state(config)
     reference = _build_reference(config)
@@ -352,7 +356,8 @@ def build_paired_experiments(
                 random_seed=config.seed,
             ),
             estimator=MinimalAttitudeEstimator(
-                gravity_mps2=config.params.environment.gravity_mps2
+                gravity_mps2=config.params.environment.gravity_mps2,
+                diagnostics_enabled=estimated_diagnostics_enabled,
             ),
             random_seed=config.seed,
         ),
