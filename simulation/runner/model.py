@@ -30,6 +30,7 @@ comes from the scheduler's ``SimulationStep`` values, which come from the clock.
 
 from __future__ import annotations
 
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -148,8 +149,40 @@ class SimulationLog:
 class SimulationRunner:
     """Runs one simulation from an initial state and a set of hooks."""
 
-    def __init__(self, *, integrator: IntegratorProtocol) -> None:
+    def __init__(
+        self,
+        *,
+        integrator: IntegratorProtocol,
+        on_commit: Callable[[StepOutcome], None] | None = None,
+    ) -> None:
         self._integrator = integrator
+        self._on_commit = on_commit
+
+    def iter_steps(
+        self,
+        *,
+        spec: SimulationSpec,
+        initial_state: np.ndarray,
+        hooks: SchedulerHooks,
+        initial_plant_input: object | None = None,
+    ) -> Iterator[StepOutcome]:
+        """Yield committed states; caller pacing cannot change fixed simulation steps."""
+        state = np.asarray(initial_state, dtype=float).reshape(-1)
+        if state.shape != (STATE_DIMENSION,):
+            raise ValueError(f"initial_state must have {STATE_DIMENSION} components (C-5)")
+        clock = SimulationClock(
+            dt_physics_s=spec.dt_physics_s,
+            dt_control_s=spec.dt_control_s,
+            dt_sensor_s=spec.dt_sensor_s,
+            duration_s=spec.duration_s,
+        )
+        scheduler = SimulationScheduler(clock=clock, integrator=self._integrator)
+        for outcome in scheduler.iter_steps(
+            initial_state=state, hooks=hooks, initial_plant_input=initial_plant_input
+        ):
+            if self._on_commit is not None:
+                self._on_commit(outcome)
+            yield outcome
 
     def run(
         self,
@@ -176,16 +209,10 @@ class SimulationRunner:
                 f"got shape {state.shape}"
             )
 
-        clock = SimulationClock(
-            dt_physics_s=spec.dt_physics_s,
-            dt_control_s=spec.dt_control_s,
-            dt_sensor_s=spec.dt_sensor_s,
-            duration_s=spec.duration_s,
-        )
-        scheduler = SimulationScheduler(clock=clock, integrator=self._integrator)
-        outcomes = scheduler.run(
-            initial_state=state, hooks=hooks, initial_plant_input=initial_plant_input
-        )
+        outcomes = tuple(self.iter_steps(
+            spec=spec, initial_state=state, hooks=hooks,
+            initial_plant_input=initial_plant_input,
+        ))
 
         # The final state is the last recorded outcome, not a second integration: exactly
         # one advance per step keeps the log and the trajectory the same object.

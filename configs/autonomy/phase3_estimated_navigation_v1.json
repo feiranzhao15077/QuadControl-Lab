@@ -1,0 +1,58 @@
+{
+  "protocol_id": "autonomy-phase3-aided-inertial-navigation-v1",
+  "frozen_before_first_run": "2026-10-19",
+  "base_protocol_sha256": "ba7d684486ce91898cd951a1d531cc2b6f4e975227b13e4ded142b9953692de7",
+  "experiment_kind": "ESTIMATED_NAVIGATION_DEVELOPMENT",
+  "sensor_assumptions": "IDEAL_SIMULATED_IMU_PLUS_POSITION_AND_HEADING_FIXES; KNOWN_ZERO_BIASES",
+  "initialization": "EXPLICIT_STATIONARY_PRIOR; IMU_GRAVITY_ALIGNMENT_PLUS_POSITION_HEADING_FIX; ZERO_INITIAL_VELOCITY_PRIOR",
+  "imu_dt_s": 0.005,
+  "aiding_dt_s": 0.05,
+  "touchdown_guard": {"minimum_estimated_pad_penetration_m": 0.0005, "motor_decay_time_constants": 10.0},
+  "estimator": {
+    "accel_noise_density_mps2_sqrt_hz": 0.02,
+    "gyro_noise_density_radps_sqrt_hz": 0.0005,
+    "position_fix_std_m": 0.01,
+    "heading_fix_std_rad": 0.002,
+    "initial_position_std_m": 0.01,
+    "initial_velocity_std_mps": 0.05,
+    "initial_attitude_std_rad": 0.02,
+    "maximum_imu_interval_s": 0.01,
+    "maximum_aiding_age_s": 0.15,
+    "maximum_observation_age_s": 0.01,
+    "position_nis_limit": 16.27,
+    "heading_nis_limit": 10.83,
+    "initial_force_norm_tolerance_mps2": 0.10,
+    "initial_gyro_limit_radps": 0.02,
+    "minimum_covariance_eigenvalue": -1e-10
+  },
+  "gates": {
+    "estimate_position_max_m": 0.05,
+    "estimate_position_rms_m": 0.02,
+    "estimate_velocity_max_mps": 0.05,
+    "estimate_velocity_rms_mps": 0.02,
+    "estimate_attitude_max_deg": 1.0,
+    "estimate_attitude_rms_deg": 0.30,
+    "estimate_angular_velocity_max_radps": 0.02,
+    "quaternion_norm_error": 1e-12,
+    "invalid_consumer_acceptances": 0,
+    "truth_fallback_count": 0,
+    "landing_final_rotor_speed_radps": 1.0,
+    "landing_missing_contact_pads": 0
+  },
+  "nominal_scenarios": ["hover_offset", "vertical_takeoff_land", "single_waypoint", "multi_waypoint_takeoff_land"],
+  "faults": {
+    "injection_time_s": 2.0,
+    "scenario": "hover_offset",
+    "duration_s": 4.0,
+    "cases": ["position_dropout", "stale_imu", "wrong_source", "invalid_fields", "position_outlier"],
+    "latest_rejection_time_s": 2.16,
+    "policy": "TERMINATE_EXPERIMENT_BEFORE_NEXT_CONTROL_OR_PLANT_STEP; PRESERVE_CONTEXT; NO_TRUTH_FALLBACK"
+  },
+  "dynamic_diagnostic": {
+    "duration_s": 6.0,
+    "acceleration_mps2": [0.8, 0.0, 0.0],
+    "maximum_aided_attitude_error_deg": 0.5,
+    "minimum_legacy_attitude_error_deg": 3.0,
+    "scope": "SYNTHETIC_SPECIFIC_FORCE_DIAGNOSTIC_OUTSIDE_FLIGHT_ENVELOPE; NOT_A_FLIGHT_TASK"
+  }
+}

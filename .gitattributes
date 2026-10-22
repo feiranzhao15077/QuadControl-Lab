@@ -1,0 +1,6 @@
+# Frozen autonomy protocols use byte-level SHA-256 dependencies. Preserve their
+# original bytes on every platform rather than applying checkout line endings.
+configs/autonomy/** -text
+
+# Unity replay resources are committed as exact fixture bytes.
+*.bytes -text

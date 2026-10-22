@@ -1,0 +1,244 @@
+{
+  "base_protocol_sha256": "ba7d684486ce91898cd951a1d531cc2b6f4e975227b13e4ded142b9953692de7",
+  "estimated_protocol_sha256": "164a8cccde357dc1177a8a97da88297215a187cf56f752fe34a393e0708e4e71",
+  "seed": 20261019,
+  "world_min_enu_m": [
+    -10.0,
+    -10.0,
+    0.0
+  ],
+  "world_max_enu_m": [
+    10.0,
+    10.0,
+    6.0
+  ],
+  "body_envelope_radius_m": 0.35,
+  "minimum_surface_clearance_m": 0.25,
+  "tracking_budget_m": 0.1,
+  "braking_reserve_m": 0.5,
+  "planner": {
+    "grid_m": 0.5,
+    "timeout_s": 2.0,
+    "maximum_expansions": 20000,
+    "neighbors": 6,
+    "maximum_path_length_m": 20.0
+  },
+  "flight_gate_overrides": {
+    "tracking_max_m": 0.1,
+    "maximum_speed_mps": 0.25
+  },
+  "reference_limit_overrides": {
+    "speed_mps": 0.15
+  },
+  "feedback_arms": [
+    "IDEAL_BENCHMARK",
+    "ESTIMATED"
+  ],
+  "protocol_id": "autonomy-phase5-observed-map-v2",
+  "frozen_before_first_experiment": "2026-10-19",
+  "known_map_protocol_sha256": "dcbf1acafb9a14498f64bbb87a94b581a5f5285a7ed14a94201c808b57c0a062",
+  "sensor": {
+    "source": "SIMULATED_FINITE_FOV_DEPTH",
+    "period_s": 0.05,
+    "range_m": 4.0,
+    "width": 12,
+    "height": 8,
+    "horizontal_fov_deg": 120.0,
+    "vertical_fov_deg": 120.0,
+    "maximum_age_s": 0.075,
+    "missing_timeout_s": 0.1,
+    "position_budget_m": 0.05,
+    "attitude_budget_deg": 1.0,
+    "view_count": 6
+  },
+  "navigation": {
+    "cruise_height_m": 2.5,
+    "horizon_m": 1.0,
+    "minimum_hold_s": 3.0,
+    "maximum_hold_s": 8.0,
+    "settled_error_m": 0.03,
+    "settled_speed_mps": 0.02,
+    "settled_dwell_s": 0.5,
+    "maximum_duration_s": 360.0,
+    "maximum_executed_path_m": 20.0,
+    "bootstrap_radius_cap_m": 1.5,
+    "bootstrap_origin_spread_m": 0.005,
+    "bootstrap_attitude_spread_deg": 0.1,
+    "certificate_subdivision_depth": 5,
+    "maximum_failed_scans": 3,
+    "candidate_policy": "ASTAR_FIRST_THEN_CERTIFIED_UNVISITED_FRONTIER"
+  },
+  "reachable": [
+    {
+      "id": "observed_detour",
+      "start_m": [
+        -3.0,
+        0.0,
+        2.5
+      ],
+      "goal_m": [
+        3.0,
+        0.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "near_tower",
+          "min_enu_m": [
+            -0.2,
+            -0.3,
+            0.0
+          ],
+          "max_enu_m": [
+            0.2,
+            0.3,
+            5.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "occluded_pair",
+      "start_m": [
+        -4.0,
+        0.0,
+        2.5
+      ],
+      "goal_m": [
+        4.0,
+        0.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "near_tower",
+          "min_enu_m": [
+            -1.2,
+            -0.3,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.8,
+            0.3,
+            5.5
+          ]
+        },
+        {
+          "id": "hidden_tower",
+          "min_enu_m": [
+            0.8,
+            -0.3,
+            0.0
+          ],
+          "max_enu_m": [
+            1.2,
+            0.3,
+            5.5
+          ]
+        }
+      ]
+    }
+  ],
+  "rejections": [
+    {
+      "id": "depth_stale",
+      "template": "observed_detour",
+      "fault_at_s": 2.0,
+      "expected": "DEPTH_TIMESTAMP_REJECTED",
+      "maximum_rejection_time_s": 2.06
+    },
+    {
+      "id": "planning_timeout",
+      "template": "observed_detour",
+      "expected": "TIMEOUT",
+      "maximum_rejection_time_s": 2.0
+    },
+    {
+      "id": "enclosed_start",
+      "start_m": [
+        0.0,
+        0.0,
+        2.5
+      ],
+      "goal_m": [
+        4.0,
+        0.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "east",
+          "min_enu_m": [
+            1.6,
+            -2.0,
+            0.0
+          ],
+          "max_enu_m": [
+            1.9,
+            2.0,
+            5.5
+          ]
+        },
+        {
+          "id": "west",
+          "min_enu_m": [
+            -1.9,
+            -2.0,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.6,
+            2.0,
+            5.5
+          ]
+        },
+        {
+          "id": "north",
+          "min_enu_m": [
+            -2.0,
+            1.6,
+            0.0
+          ],
+          "max_enu_m": [
+            2.0,
+            1.9,
+            5.5
+          ]
+        },
+        {
+          "id": "south",
+          "min_enu_m": [
+            -2.0,
+            -1.9,
+            0.0
+          ],
+          "max_enu_m": [
+            2.0,
+            -1.6,
+            5.5
+          ]
+        }
+      ],
+      "expected": "NO_CERTIFIED_PROGRESS",
+      "maximum_rejection_time_s": 3.0
+    }
+  ],
+  "gates": {
+    "minimum_replans_after_initial": 1,
+    "minimum_map_revisions": 2,
+    "minimum_collision_clearance_m": 0.25,
+    "truth_fallback_count": 0,
+    "minimum_obstacle_discoveries": 1,
+    "observed_frame_pose_source": "SAME_ACCEPTED_CONTROL_OBSERVATION",
+    "maximum_planning_wall_s": 2.0,
+    "occluded_pair_late_discovery_minimum_translation_m": 0.1,
+    "occluded_pair_observation_path_changes": 1
+  },
+  "scope": "Fixed cruise plane, static world, ideal finite-FOV depth and ideal aided localization. Six sequential views; no complete geometry in navigator. Unknown-space candidate planning is optimistic, execution requires a continuous free-space certificate. Completion is goal hover; takeoff/landing integration remains Phase 6.",
+  "mapping": {
+    "voxel_m": 0.25,
+    "fixed_cruise_plane": true,
+    "initial_prior": "Only a valid collision-free enclosing vehicle sphere, not a free launch-area map. Larger bootstrap free sphere requires six sequential depth views and bounded pose spread."
+  },
+  "revision_reason": "Retain failed v1 detour: conservative certificate correctly refused an occluded segment, but A*-only candidate selection did not explore an alternative viewing position. Add certified unvisited neighbor fallback; all sensor, controller, clearance, timing and acceptance gates unchanged."
+}

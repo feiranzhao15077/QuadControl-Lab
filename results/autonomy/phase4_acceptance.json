@@ -1,0 +1,283 @@
+{
+  "status": "PASS_G4",
+  "date": "2026-10-19",
+  "protocol": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\configs\\autonomy\\phase4_known_map.json",
+  "protocol_sha256": "dcbf1acafb9a14498f64bbb87a94b581a5f5285a7ed14a94201c808b57c0a062",
+  "scope": "V3_LOW_SPEED_COMPLETE_KNOWN_STATIC_MAP_DEVELOPMENT",
+  "numerical_suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\manifest.json",
+  "flights": [
+    {
+      "case_id": "braking_reserve",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "tracking_max_m": 0.08713209139578779,
+      "arrival_error_m": 0.017583201244274198,
+      "continuous_audit": {
+        "interval_count": 12550,
+        "minimum_surface_clearance_lower_bound_m": 3.649478562184902,
+        "maximum_dense_curve_chord_deviation_bound_m": 3.590533363610437e-08,
+        "collision_count": 0,
+        "clearance_violations": 0,
+        "braking_displacement_m": 0.3034904024113386,
+        "stop_dwell_completed_at_s": 9.269
+      },
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\missions\\known-map-84ce5f19808f46eeb11e251e956e7979\\flight\\truth-nav-348d764130ac4012aed22b784ad3e473\\manifest.json",
+      "trajectory": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\missions\\known-map-84ce5f19808f46eeb11e251e956e7979\\flight\\truth-nav-348d764130ac4012aed22b784ad3e473\\trajectory.csv"
+    },
+    {
+      "case_id": "block_detour",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "tracking_max_m": 0.01332109733179521,
+      "arrival_error_m": 0.002548455881038806,
+      "continuous_audit": {
+        "interval_count": 183300,
+        "minimum_surface_clearance_lower_bound_m": 0.9499996781797275,
+        "maximum_dense_curve_chord_deviation_bound_m": 6.422054187566625e-07,
+        "collision_count": 0,
+        "clearance_violations": 0
+      },
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\missions\\known-map-e75b54c6e96644bbaa39440c019f22c4\\flight\\truth-nav-30e5841bb66a4080ac62d1a5c199b473\\manifest.json",
+      "trajectory": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\missions\\known-map-e75b54c6e96644bbaa39440c019f22c4\\flight\\truth-nav-30e5841bb66a4080ac62d1a5c199b473\\trajectory.csv"
+    },
+    {
+      "case_id": "wide_passage",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "tracking_max_m": 0.0013535581236955112,
+      "arrival_error_m": 0.00048278580632375007,
+      "continuous_audit": {
+        "interval_count": 83000,
+        "minimum_surface_clearance_lower_bound_m": 1.2499999998104876,
+        "maximum_dense_curve_chord_deviation_bound_m": 1.0270315846687132e-09,
+        "collision_count": 0,
+        "clearance_violations": 0
+      },
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\missions\\known-map-4b50515eb68a41f7a5adf8224a72672f\\flight\\truth-nav-d55f849624a641dab0c3b0e104cb67c2\\manifest.json",
+      "trajectory": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\missions\\known-map-4b50515eb68a41f7a5adf8224a72672f\\flight\\truth-nav-d55f849624a641dab0c3b0e104cb67c2\\trajectory.csv"
+    },
+    {
+      "case_id": "overflight",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "tracking_max_m": 0.003991890296008147,
+      "arrival_error_m": 0.0015515872489532368,
+      "continuous_audit": {
+        "interval_count": 90100,
+        "minimum_surface_clearance_lower_bound_m": 1.0633417140958519,
+        "maximum_dense_curve_chord_deviation_bound_m": 2.0306529639203726e-09,
+        "collision_count": 0,
+        "clearance_violations": 0
+      },
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\missions\\known-map-ee368f1ee80f459c8264f1b70ebe1605\\flight\\truth-nav-e0b3d910216b4458a59e515a17a915f0\\manifest.json",
+      "trajectory": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\missions\\known-map-ee368f1ee80f459c8264f1b70ebe1605\\flight\\truth-nav-e0b3d910216b4458a59e515a17a915f0\\trajectory.csv"
+    },
+    {
+      "case_id": "braking_reserve",
+      "feedback_source": "ESTIMATED",
+      "tracking_max_m": 0.08713200964007263,
+      "arrival_error_m": 0.017582827499916444,
+      "continuous_audit": {
+        "interval_count": 12550,
+        "minimum_surface_clearance_lower_bound_m": 3.649478567029123,
+        "maximum_dense_curve_chord_deviation_bound_m": 3.5905346521472314e-08,
+        "collision_count": 0,
+        "clearance_violations": 0,
+        "braking_displacement_m": 0.30348945320501997,
+        "stop_dwell_completed_at_s": 9.269
+      },
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\missions\\known-map-6c57919ec3ab4a5b87e7d5aef27324a6\\flight\\estimated-nav-1991d6c27d33403d983f4e49ca9b1814\\manifest.json",
+      "trajectory": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\missions\\known-map-6c57919ec3ab4a5b87e7d5aef27324a6\\flight\\estimated-nav-1991d6c27d33403d983f4e49ca9b1814\\trajectory.csv"
+    },
+    {
+      "case_id": "block_detour",
+      "feedback_source": "ESTIMATED",
+      "tracking_max_m": 0.013321097779338443,
+      "arrival_error_m": 0.0025484384298146315,
+      "continuous_audit": {
+        "interval_count": 183300,
+        "minimum_surface_clearance_lower_bound_m": 0.9499996781381554,
+        "maximum_dense_curve_chord_deviation_bound_m": 6.422066197252712e-07,
+        "collision_count": 0,
+        "clearance_violations": 0
+      },
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\missions\\known-map-4ee08baeac964214af096bf167b1108f\\flight\\estimated-nav-5cbb95f7564b429380ef33529cea2c1f\\manifest.json",
+      "trajectory": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\missions\\known-map-4ee08baeac964214af096bf167b1108f\\flight\\estimated-nav-5cbb95f7564b429380ef33529cea2c1f\\trajectory.csv"
+    },
+    {
+      "case_id": "wide_passage",
+      "feedback_source": "ESTIMATED",
+      "tracking_max_m": 0.0013535522688446857,
+      "arrival_error_m": 0.00048278401901522667,
+      "continuous_audit": {
+        "interval_count": 83000,
+        "minimum_surface_clearance_lower_bound_m": 1.2499999998104885,
+        "maximum_dense_curve_chord_deviation_bound_m": 1.0270315790353876e-09,
+        "collision_count": 0,
+        "clearance_violations": 0
+      },
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\missions\\known-map-670b15e9a71d4167a9edc0cdcd6f09c2\\flight\\estimated-nav-d988a2e4cc934f1ca22e48eacb6333b1\\manifest.json",
+      "trajectory": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\missions\\known-map-670b15e9a71d4167a9edc0cdcd6f09c2\\flight\\estimated-nav-d988a2e4cc934f1ca22e48eacb6333b1\\trajectory.csv"
+    },
+    {
+      "case_id": "overflight",
+      "feedback_source": "ESTIMATED",
+      "tracking_max_m": 0.003991869960107816,
+      "arrival_error_m": 0.0015515785946261995,
+      "continuous_audit": {
+        "interval_count": 90100,
+        "minimum_surface_clearance_lower_bound_m": 1.063341715329669,
+        "maximum_dense_curve_chord_deviation_bound_m": 2.0306529305716867e-09,
+        "collision_count": 0,
+        "clearance_violations": 0
+      },
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\missions\\known-map-2bc6997e1fd640f8bd02550e6923c0e1\\flight\\estimated-nav-5e0a4b7d8789497aac760113a8256044\\manifest.json",
+      "trajectory": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\missions\\known-map-2bc6997e1fd640f8bd02550e6923c0e1\\flight\\estimated-nav-5e0a4b7d8789497aac760113a8256044\\trajectory.csv"
+    }
+  ],
+  "preflight_rejections": [
+    {
+      "case_id": "goal_occupied",
+      "status": "PLAN_REJECTED",
+      "reason": "GOAL_BLOCKED",
+      "expected_rejection": true,
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\rejections\\known-map-030ae0b63a5e481a9eaf706f74bd65fa\\manifest.json",
+      "plant_started": false
+    },
+    {
+      "case_id": "sealed_wall",
+      "status": "PLAN_REJECTED",
+      "reason": "NO_PATH",
+      "expected_rejection": true,
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\rejections\\known-map-a39b2e36814e47909d586b925f6c1ba4\\manifest.json",
+      "plant_started": false
+    },
+    {
+      "case_id": "narrow_passage",
+      "status": "PLAN_REJECTED",
+      "reason": "NO_PATH",
+      "expected_rejection": true,
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\rejections\\known-map-3996a1584ed54724bdbe15839a12f95e\\manifest.json",
+      "plant_started": false
+    },
+    {
+      "case_id": "route_blocked",
+      "status": "PLAN_REJECTED",
+      "reason": "NO_PATH",
+      "expected_rejection": true,
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\rejections\\known-map-126a94a37cf34badaeae8a06e30100d3\\manifest.json",
+      "plant_started": false
+    },
+    {
+      "case_id": "deadline",
+      "status": "PLAN_REJECTED",
+      "reason": "TIMEOUT",
+      "expected_rejection": true,
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\rejections\\known-map-d9096417accc469987aa95b9f3d64f41\\manifest.json",
+      "plant_started": false
+    }
+  ],
+  "planning_repeats": [
+    {
+      "case_id": "block_detour",
+      "identical": true,
+      "world_sha256": "14294e4915b8817b2db33fd651f625723c79d6dbf035349f19a75663ef1ded84"
+    },
+    {
+      "case_id": "wide_passage",
+      "identical": true,
+      "world_sha256": "3ea534979b980044e20103a5f763339fd0c360543f2d1da9bd4beb58a6b8cd5f"
+    },
+    {
+      "case_id": "overflight",
+      "identical": true,
+      "world_sha256": "f8ddd500c6fb6b68af6fc42fd0bc3a5e409c54ec2391273ce55e364ff6409e24"
+    }
+  ],
+  "phase2_regression": {
+    "run_id": "truth-nav-62a632026da945b7b48e1f8bd9423ab9",
+    "scenario_id": "hover_offset",
+    "status": "COMPLETED",
+    "reason": "",
+    "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\truth-regression\\truth-nav-62a632026da945b7b48e1f8bd9423ab9\\manifest.json",
+    "trajectory": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\truth-regression\\truth-nav-62a632026da945b7b48e1f8bd9423ab9\\trajectory.csv",
+    "metrics": {
+      "tracking_rms_m": 0.1364756207798006,
+      "tracking_max_m": 0.14999999958335253,
+      "maximum_speed_mps": 0.03631916130524545,
+      "maximum_airborne_acceleration_mps2": 0.0470531953013374,
+      "maximum_tilt_deg": 0.14425214087224553,
+      "maximum_attitude_error_deg": 0.20762266200733148,
+      "maximum_pad_penetration_m": 0.0,
+      "landing_contact_speed_mps": 0.0,
+      "maximum_continuous_saturation_s": 0.0,
+      "allocation_failures": 0,
+      "reference_speed_mps": 0.0,
+      "reference_acceleration_mps2": 0.0,
+      "reference_jerk_mps3": 0.0,
+      "arrival_error_m": 0.0,
+      "arrival_speed_mps": 0.0,
+      "hover_tail_rms_m": 0.0
+    },
+    "state_sha256": "fe7fcc1ed47104351288b7b147fd21634d793701eeb4f414ef04d8e979bdee06"
+  },
+  "continuous_interval_count": 737900,
+  "minimum_obstacle_surface_clearance_lower_bound_m": 0.9499996781381554,
+  "unity_evidence": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-0a2a1bc6e50e4d8ca105c8ccd5324ead",
+  "unity_comparison": {
+    "status": "PASS",
+    "recorded_fixtures": 501,
+    "live_samples_matched": 2771,
+    "source_mode": "KNOWN_MAP_ESTIMATED_NAVIGATION_REPLAY",
+    "maximum_position_error_m": 3.651147928649449e-06,
+    "maximum_attitude_error_rad": 1.6347972828436868e-08,
+    "maximum_time_error_s": 7.105427357601002e-15,
+    "world_frames_matched": 2771,
+    "maximum_world_geometry_error_m": 1.1920928910669204e-08,
+    "screenshots": [
+      "offline-initial.png",
+      "offline-replay.png",
+      "live-running.png",
+      "live-disconnected.png"
+    ]
+  },
+  "unity_verdict": {
+    "status": "PASS",
+    "unity_version": "6000.3.15f1",
+    "checks": [
+      "offline starts paused; UXML and world initialized without physics",
+      "offline play, pause and new-run reset buttons",
+      "bundled records deserialized and applied to actual Unity Transform",
+      "hashed authoritative boxes and collision-checked path rendered without physics",
+      "estimated-feedback navigation replay from formal plant; acknowledged controls hold source time",
+      "live reset replaces run identity and clears old trail",
+      "stale telemetry is labeled and pose is held",
+      "disconnect is labeled and last committed pose is held"
+    ],
+    "errors": []
+  },
+  "screenshot_inspected": true,
+  "source_provenance": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\delivery-ab37f04380964720b06c44bcf46c4470\\source_provenance.json",
+  "canonical_numerical_source_snapshot": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\acceptance-1158e846199a470ead86b20060762f6e\\source.zip",
+  "final_delivery_source_snapshot": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase4\\delivery-ab37f04380964720b06c44bcf46c4470\\source.zip",
+  "targeted_validation": {
+    "new_geometry_planning_display_identity_tests": 14,
+    "existing_display_contract_tests": 7,
+    "csharp_static_api_and_managed_checks": "PASS; 501 frames, six axis cases, world identity mutation rejection",
+    "full_project_suite_rerun": false
+  },
+  "retained_failed_protocols": [
+    "configs/autonomy/phase4_known_map_v1.json",
+    "configs/autonomy/phase4_known_map_v2.json"
+  ],
+  "retained_failed_suites": [
+    "results/autonomy/phase4/acceptance-d2afde87faad438b93c3394a6602ca88/manifest.json",
+    "results/autonomy/phase4/acceptance-4007a002cb2b423ebf7a91019cd37db2/manifest.json"
+  ],
+  "limitations": [
+    "Complete known map; no sensor-driven obstacle discovery or online replanning",
+    "Ideal IMU and truth-derived position/heading aids with known zero bias",
+    "Route reference speed 0.15 m/s; actual speed gate 0.25 m/s",
+    "Braking reserve validates this nominal profile, not arbitrary emergency faults",
+    "Continuous audit applies to declared RK4 numerical dense interpolation and enclosing sphere",
+    "Development maps only; Phase 7 independent acceptance and real-flight claims remain excluded"
+  ],
+  "historical_research_results_unchanged": true,
+  "commit_or_push_performed": false
+}

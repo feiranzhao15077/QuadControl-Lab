@@ -1,0 +1,23 @@
+{
+  "protocol_id": "phase7-certificate-development-v2",
+  "status": "DEVELOPMENT_REGRESSION_NOT_INDEPENDENT_ACCEPTANCE",
+  "regression_case_ids": [
+    "p7_observed_truth_09", "p7_observed_estimated_09",
+    "p7_observed_truth_10", "p7_observed_estimated_10",
+    "p7_observed_estimated_11", "p7_observed_truth_12",
+    "p7_observed_estimated_12", "p7_observed_truth_13",
+    "p7_observed_truth_14", "p7_observed_estimated_13",
+    "p7_observed_estimated_14", "p7_observed_truth_15",
+    "p7_observed_truth_16", "p7_observed_estimated_18",
+    "p7_observed_truth_01", "p7_observed_estimated_01"
+  ],
+  "parent_catalog_sha256": "759418b5881be41cf2e2de62aa6ad15f4bfa88509dc91693f59ab909921d5ca0",
+  "navigation_overrides": {
+    "certificate_model": "EUCLIDEAN_BEAM_UNION_V2",
+    "certificate_subdivision_depth": 7
+  },
+  "sensor_scan_overrides": {"scan_roll_pattern_deg": [0.0, 22.5, 45.0, 67.5]},
+  "unchanged": ["sensor_range_resolution_fov_cadence_and_error_budgets", "vehicle", "controller", "estimator", "clearance", "tracking", "braking", "planner_timeout", "case_geometry"],
+  "assumptions": "STATIC_WORLD; fixed world frame; accepted pose error within unchanged sensor budgets; historical capsule certificates valid only in this mission instance",
+  "scope": "V1 failure maps are development regressions. No V1 result is overwritten or relabelled. Computational subdivision depth changes from 5 to 7. The ideal six-direction scanning head additionally rolls its pixel grid on successive cycles; this is an explicit new scan-actuation assumption, NOT the frozen V1 measurement policy. Full scan bootstrap stays within the original 3 s takeoff wait. All safety distances and sensor range/resolution/FOV/cadence/error budgets remain unchanged."
+}

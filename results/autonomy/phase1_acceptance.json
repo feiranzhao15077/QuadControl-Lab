@@ -1,0 +1,73 @@
+{
+  "schema": "quadcontrol.phase1.acceptance.v1",
+  "review_date": "2026-10-19",
+  "base_commit": "123ab8a57f355e7c615a9c841fcd94b84b5ddd91",
+  "status": "PASS_G1",
+  "python_targeted_unique_tests_passed": 46,
+  "numerical_equivalence": {
+    "status": "PASS",
+    "physics_steps": 1000,
+    "control_events": 100,
+    "prechange_matches_default": true,
+    "prechange_matches_streaming": true,
+    "states_sha256": "66e75c4c116133d1b0c9a4d5ed36049c15f7976fec8d7c6f2e998e22faac52bf",
+    "torques_sha256": "136348b38ba425382d6533c68080f17b3a2bc0917d201df1d4af29dd276e2a54"
+  },
+  "csharp_static_compile": "PASS",
+  "managed_contract": {
+    "status": "PASS",
+    "replay_samples": 501,
+    "signed_axis_cases": 6,
+    "maximum_basis_error": 1.2322992731110872e-08
+  },
+  "bounded_live_run": {
+    "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\viewer\\viewer-ff05353b1e4e4d229d0c767be8417c24\\manifest.json",
+    "status": "COMPLETED",
+    "samples": 1000,
+    "sample_sha256": "14465ab3d266219e55c5d2fd56894bccd9173890e778d486c73652656d573b32"
+  },
+  "unity_runtime": {
+    "status": "PASS",
+    "editor": "6000.3.15f1",
+    "play_mode": true,
+    "evidence_directory": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-e08a2b0d77314b1b8f9ce90bb19d9444",
+    "verdict": {
+      "status": "PASS",
+      "unity_version": "6000.3.15f1",
+      "checks": [
+        "offline starts paused; UXML and world initialized without physics",
+        "offline play, pause and new-run reset buttons",
+        "bundled records deserialized and applied to actual Unity Transform",
+        "real Python live stream; play and acknowledged pause hold simulation state",
+        "live reset replaces run identity and clears old trail",
+        "stale telemetry is labeled and pose is held",
+        "disconnect is labeled and last committed pose is held"
+      ],
+      "errors": []
+    },
+    "comparison": {
+      "status": "PASS",
+      "recorded_fixtures": 501,
+      "live_samples_matched": 28,
+      "maximum_position_error_m": 3.651147928649449e-06,
+      "maximum_attitude_error_rad": 1.6347972828436868e-08,
+      "maximum_time_error_s": 2.220446049250313e-16,
+      "screenshots": [
+        "offline-initial.png",
+        "offline-replay.png",
+        "live-running.png",
+        "live-disconnected.png"
+      ]
+    },
+    "visual_inspection": "PASS; live scene and disconnected screenshots inspected; control rows no longer overlap",
+    "retained_failed_attempts": [
+      "results/autonomy/unity-acceptance-9c8cf1f8e9094070bd492658d37c7f94",
+      "results/autonomy/unity-acceptance-4e6d4240f0b2447781aea4aec9762a2a"
+    ]
+  },
+  "next_required_gate": "Phase 2: freeze truth-navigation scenarios and acceptance thresholds before experiments",
+  "phase2_started": false,
+  "committed": false,
+  "pushed": false,
+  "previous_report": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase1_acceptance_before_runtime.json"
+}

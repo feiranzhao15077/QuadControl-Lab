@@ -1,0 +1,20 @@
+{
+  "protocol_id": "autonomy-phase1-viewer-v1",
+  "approved_route_date": "2026-10-19",
+  "base_commit": "123ab8a57f355e7c615a9c841fcd94b84b5ddd91",
+  "experiment_kind": "VISUALIZATION_DEVELOPMENT",
+  "frames": {"world": "ENU", "body": "FLU", "quaternion": "wxyz_body_to_world"},
+  "transport": {"host": "127.0.0.1", "port": 5057, "display_hz": 50, "maximum_bytes": 65536},
+  "gates": {
+    "sample_position_error_m": 0.0001,
+    "sample_attitude_error_rad": 0.001,
+    "sample_time_error_s": 0.000001,
+    "stale_wall_time_s": 0.2,
+    "disconnect_wall_time_s": 1.0,
+    "numerical_equality": "bit-identical fixed-step states and controls",
+    "invalid_packet_acceptance": 0,
+    "unity_import_and_play_mode": "required; static compilation is insufficient"
+  },
+  "claims": ["recorded state replay", "live formal Python plant telemetry"],
+  "excluded_claims": ["autonomous navigation", "estimated navigation", "obstacle avoidance", "real flight"]
+}

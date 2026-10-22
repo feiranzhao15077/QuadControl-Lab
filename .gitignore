@@ -52,3 +52,20 @@ results/**/*.parquet
 results/**/*.h5
 results/**/*.log
 !results/.gitkeep
+
+# Autonomy run folders contain regenerable raw states, captures and source ZIPs.
+# Track the small root-level result indexes and portable publication summary only.
+/results/autonomy/*/
+
+# Local autonomy runtime and Unity-generated files (source assets remain tracked).
+.local/
+unity/**/[Ll]ibrary/
+unity/**/[Tt]emp/
+unity/**/[Oo]bj/
+unity/**/[Ll]ogs/
+unity/**/[Uu]ser[Ss]ettings/
+unity/**/[Bb]uild/
+unity/**/[Bb]uilds/
+unity/**/*.csproj
+unity/**/*.sln
+unity/**/*.slnx

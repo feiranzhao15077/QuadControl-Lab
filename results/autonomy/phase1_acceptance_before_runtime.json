@@ -1,0 +1,47 @@
+{
+  "schema": "quadcontrol.phase1.acceptance.v1",
+  "review_date": "2026-10-19",
+  "base_commit": "123ab8a57f355e7c615a9c841fcd94b84b5ddd91",
+  "status": "PENDING_UNITY_RUNTIME_ACCEPTANCE",
+  "python_targeted_unique_tests_passed": 46,
+  "numerical_equivalence": {
+    "status": "PASS",
+    "physics_steps": 1000,
+    "control_events": 100,
+    "prechange_matches_default": true,
+    "prechange_matches_streaming": true,
+    "states_sha256": "66e75c4c116133d1b0c9a4d5ed36049c15f7976fec8d7c6f2e998e22faac52bf",
+    "torques_sha256": "136348b38ba425382d6533c68080f17b3a2bc0917d201df1d4af29dd276e2a54"
+  },
+  "csharp_static_compile": "PASS",
+  "managed_contract": {
+    "status": "PASS",
+    "replay_samples": 501,
+    "signed_axis_cases": 6,
+    "maximum_basis_error": 1.2322992731110872e-08
+  },
+  "bounded_live_run": {
+    "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\viewer\\viewer-ff05353b1e4e4d229d0c767be8417c24\\manifest.json",
+    "status": "COMPLETED",
+    "samples": 1000,
+    "sample_sha256": "14465ab3d266219e55c5d2fd56894bccd9173890e778d486c73652656d573b32"
+  },
+  "unity_runtime": {
+    "status": "UNVERIFIED_LICENSE_ACCESS",
+    "attempts": [
+      "batch_nographics",
+      "batch_graphics",
+      "normal_editor"
+    ],
+    "logs": [
+      ".local/unity-create.log",
+      ".local/unity-create-retry.log",
+      ".local/unity-editor-normal.log"
+    ],
+    "observed": "No valid Unity Editor license found; access token unavailable; missing headless/UI entitlement"
+  },
+  "next_required_gate": "Unity import, scene creation, rendering and live-client interaction",
+  "phase2_started": false,
+  "committed": false,
+  "pushed": false
+}

@@ -1,0 +1,210 @@
+# QuadControl autonomy development
+
+_Approved route, 2026-10-19. Development starts from 123ab8a; this document does not promote the historical attitude experiments into navigation evidence._
+
+---
+
+Python owns rigid-body state, actuator state, fixed-step integration and simulation time.
+Unity displays committed states and submits acknowledged UI requests. The existing
+MinimalAttitudeEstimator and frozen Phase 3.7 results remain unchanged.
+
+The independent worktree is `E:\deepseekworks\QuadControl-Lab-v2-autonomy`, on
+`feat/autonomy-unity-viewer`. No automatic commit or push is authorized. The original
+source checkout and `E:\鏃犱汉鏈簎nity` are not development targets.
+
+| Phase | Dependency | Runnable increment | Current status |
+| --- | --- | --- | --- |
+| 0 | Approved route | Source/environment audit and explicit contracts | Recorded in phase0_audit.md |
+| 1 | 0 | Artifact replay, loopback service, Unity viewer, numerical equivalence | G1 passed: actual Editor Play Mode, rendering, live controls and pose comparison |
+| 2 | 1 | Formal-plant truth-navigation hover, ground contact, takeoff/landing and references | G2 passed: four frozen scenarios, deterministic repeat, contact convergence and Unity replay |
+| 3 | 2 | Dynamically suitable attitude/navigation estimation from simulated measurements | G3 passed: four estimated-feedback scenarios, five fault rejections and Unity replay |
+| 4 | 2 | Authoritative world, inflated map, feasible static-obstacle trajectories | G4 passed under low-speed v3: six obstacle missions, two braking diagnostics, five preflight rejections and Unity geometry replay |
+| 5 | 4; estimated arm also needs 3 | Finite-FOV sensing, observed map and local replanning | G5 passed under v3 ideal volume-depth/fixed-plane scope: four observed-map flights, both-arm rejection audits, visibility invariance and Unity dynamic replay |
+| 6 | 2-5 | Mission states and fault responses validated end to end | G6 passed under v2: full both-arm ground missions, six fault types, independent response audits and Unity completion replay |
+| 7 | All relevant gates | Frozen independent acceptance scenarios, all successes/failures retained | G7 V2 passed: 80/80 new independent tasks, 4/4 extra deterministic repeats and two complete Unity replays. V1 interrupted record (58/72 passed, 14 failed) retained; see phase7_v2_delivery.md |
+| Noise robustness | Ideal G7 and noise development | Bounded-pose certification and smooth takeoff startup | Fixed nine-attempt startup v2 regression passed: six complete primary flights, two unchanged expected rejections, one identical repeat; 91 tests and complete Unity replay passed. See takeoff_startup_delivery.md. Prior failed campaigns retained. |
+| Estimator covariance | Frozen noise and startup v2 | Declared Q/R/P0 matching | Characterization complete: 100 tests, 8,192 paired ensemble records, 12 audited tasks (2 complete, 10 failed). Original gates and all failures retained; see covariance_matching_delivery.md. |
+
+```mermaid
+flowchart LR
+    accTitle: QuadControl Development Gate Dependencies
+    accDescr: Visualization precedes control integration. Truth navigation supports planning development, while full estimated navigation additionally requires the estimator gate.
+    phase_zero["0 Audit"] --> phase_one["1 Viewer"]
+    phase_one --> phase_two["2 Truth navigation"]
+    phase_two --> phase_three["3 Navigation estimation"]
+    phase_two --> phase_four["4 Known-map planning"]
+    phase_four --> phase_five["5 Observed-map planning"]
+    phase_three -->|"estimated arm"| phase_five
+    phase_five --> phase_six["6 Mission and failures"]
+    phase_six --> phase_seven["7 Independent acceptance"]
+```
+
+Phase 1 passed actual Unity 6000.3.15f1 Play Mode acceptance on 2026-10-19.
+The viewer rendered offline and real Python telemetry, acknowledged play/pause/reset,
+and held the last pose on stale or disconnected telemetry. All 501 bundled records
+and 28 live displayed states were checked against their native coordinates; the
+maximum position error was 3.6512e-6 m. Reproduction commands, screenshots and failed
+attempts are recorded in phase1_delivery.md. This gate establishes visualization,
+not autonomous navigation.
+
+Phase 2 passed the frozen truth-navigation development gate on 2026-10-19.
+The formal Python plant completed offset hover, vertical takeoff/landing, a diagonal
+waypoint and a three-leg waypoint mission with landing. Navigation tracking remained
+within the predeclared limits, and an actual Unity client displayed the recorded
+plant states with task/reference provenance. See phase2_protocol.md and
+phase2_delivery.md. Its feedback source is explicitly IDEAL_BENCHMARK.
+
+Phase 3 passed the ideal aided-navigation development gate on 2026-10-19.
+The separate navigation estimator consumes simulated IMU increments plus simulated
+position/yaw fixes; every accepted controller observation is ESTIMATED. Four frozen
+missions, five rejection cases, repeatability and the Phase 2 numerical regression
+passed. Unity displays recorded physical states with estimated-feedback provenance.
+The initial failed takeoff/landing runs are preserved. See phase3_protocol.md,
+phase3_delivery.md and results/autonomy/phase3_acceptance.json. Known zero biases,
+stationary initialization and ideal truth-derived aiding limit this result; obstacle
+avoidance is the next development gate.
+
+The following approved v0 operating envelope is retained for later phase protocols:
+single vehicle; static obstacles; ideal simulated measurements; approximately
+20 x 20 x 6 m world; routes up to 20 m; 1 ms physics; 100 Hz inner control; 20 Hz
+outer control; maximum speed 0.5 m/s, acceleration 0.5 m/s^2, jerk 1 m/s^3,
+and tilt 15 degrees. These are proposed experiment limits, not achieved results.
+
+Before each new phase experiment, freeze its complete thresholds, scenario identities,
+sources, seeds and failure policy in a new protocol. Preserve all failed runs. Do not
+change thresholds retroactively. Separate truth navigation, external simulated
+odometry and sensor-driven estimated navigation. No implicit truth fallback is allowed.
+
+Later gates retain the approved target/hover/trajectory tolerances, minimum 0.25 m
+surface clearance, verified braking reserve, explicit planning deadlines, and
+20 independent reachable tasks per truth/estimated x known/unknown-map group.
+They must not be claimed before their corresponding implementations and audits exist.
+
+Phase 4 passed its lower-speed v3 known-map development gate on 2026-10-19. Both
+feedback arms completed block detour with takeoff/landing, wide passage and 3D
+overflight. All continuous numerical intervals and the actual Unity geometry replay
+passed. Failed v1/v2 braking attempts remain preserved; no distance or deadline gate
+was relaxed. Normal route reference speed is 0.15 m/s. See phase4_protocol.md,
+phase4_delivery.md and results/autonomy/phase4_acceptance.json. Finite-FOV sensing
+and observed-map replanning are the next gate.
+
+Phase 5 passed its v3 observed-map development gate on 2026-10-19. The navigator
+receives finite-FOV measurement packets and accepted localization, with no complete
+geometry input. Both feedback arms complete a detour and an occluded pair using
+certified short segments and updated observed maps. Independent voxel reconstruction,
+occlusion counterfactuals and actual Unity dynamic-scene comparison passed. Earlier
+logging/progress failures and the v2 visibility failure remain preserved. Scope is
+ideal volume-depth sensing at fixed altitude with goal-hover completion, not full
+unknown-map takeoff/landing or real localization. See phase5_protocol.md,
+phase5_delivery.md and results/autonomy/phase5_acceptance.json. Phase 6 full mission
+states and validated fault responses are next.
+
+Phase 6 passed its v2 full-mission development gate on 2026-10-19. Both feedback
+arms complete certified takeoff, observed-map detour, goal dwell, landing and
+motor stop. Six fault types across twelve injected trials pass their declared
+responses. Ground operation uses explicitly identified ideal support-plane-filtered
+volume-depth with known flat ground. The failed v1 tight-room fixture is preserved;
+v2 corrects only that fixture, reusing unchanged cases after source/input identity
+checks. 22 focused tests and actual Unity playback through COMPLETED passed. See
+phase6_protocol.md, phase6_delivery.md and results/autonomy/phase6_acceptance.json.
+Phase 7 independent acceptance remains pending.
+
+The agreed progressive forest scene track starts with Level 1: a 20 x 20 m plot,
+seven irregular trees, shared solid trunk/canopy geometry and two clearings. Both
+feedback arms completed the full observed-map crossing and landing on 2026-10-20.
+27 focused tests, continuous audit of 418,892 intervals and actual Unity natural /
+audit rendering passed. See forest_level1_protocol.md, forest_level1_delivery.md
+and results/autonomy/forest_level1_acceptance.json. More difficult scene levels
+and Phase 7 independent acceptance remain separate.
+
+Level 2 mixed-density forest passed its v2 development gate on 2026-10-20. The
+20 x 20 m scene has 17 irregularly clustered trees / 68 shared solids and a 10 m
+crossing. Both feedback arms complete 15 certified local segments, a 12.535534 m
+reference route and full landing. All 526,992 physical intervals pass continuous
+audit; maximum tracking error is 0.051174 m and minimum obstacle clearance is
+1.313684 m. The v1 southern detour was explicitly aborted after its best possible
+total reference length exceeded 20 m; it remains preserved and is not an accepted
+fault trial. V2 moves four peripheral trees and adds a conservative offline wide
+bypass check, keeping all inherited flight/task limits. 31 focused tests and actual
+Unity comparison of 8,073 forest frames passed. See forest_level2_protocol.md,
+forest_level2_delivery.md and results/autonomy/forest_level2_acceptance.json.
+Later scene levels, realistic sensor errors and independent Phase 7 remain separate work.
+
+Level 3 turns-and-dead-ends passed its frozen development gate, delivered on
+2026-10-21 (protocol frozen 2026-10-20). Six fresh flights cover slalom, dead-end
+retreat/detour and sealed rejection across both feedback arms. Four reachable
+missions finish landing; two sealed missions remain FAILED as expected after
+hovering and termination, with zero cruise segments. All 1,286,906 physical
+intervals pass; maximum tracking error is 0.050622407 m and minimum obstacle
+clearance is 1.267234183 m. 37 focused tests and two actual Unity sessions
+matching 9,477 forest frames pass. The sealed rejection occurs while hovering
+and adds no braking-from-motion evidence. See forest_level3_protocol.md,
+forest_level3_delivery.md and results/autonomy/forest_level3_acceptance.json.
+Level 4 multipoint inspection/return landing is next. Realistic sensor errors
+and the independent 80-task Phase 7 campaign remain pending.
+
+Level 4 ordered hover patrol passed its frozen development gate on 2026-10-21.
+Both fresh truth and estimated flights visit three inspection points, continuously
+dwell for 3 s at each, return home, dwell and land with contact/motor-stop checks.
+The map, certificates, time and path budget remain cumulative across goals.
+45 focused tests and actual Unity patrol progress/geometry replay pass.
+This validates hover inspection, without photographic or semantic recognition.
+See forest_level4_protocol.md, forest_level4_delivery.md and
+results/autonomy/forest_level4_acceptance.json. The agreed four forest levels are
+complete. Ideal sensor assumptions persist; independent Phase 7's 80 tasks and
+realistic sensor errors remain pending.
+
+
+Post-failure certificate development is recorded in certificate_development.md. The V1 raw campaign remains unchanged; its RUNNING marker is stale after interruption. The V2 scan policy and certificate changes are development work, not a replacement independent acceptance result.
+
+V2 certificate development completed 16/16 fresh full-flight regressions, covering all 14 original failures and two prior-pass controls. The minimum independently reconstructed obstacle clearance was 1.161099 m, maximum tracking error 0.050622 m, and 3,467,466 committed 1 ms intervals were verified. See certificate_development.md for the explicit new scan-head assumption and linked result artifacts; this is not independent G7 acceptance.
+
+G7 V2 independent acceptance subsequently passed on 2026-10-21: all 80 new tasks
+passed (20/20 in each known/observed-map and truth/estimated-feedback group), and
+all four preselected additional repeats reproduced their physical-state digests
+exactly. The numerical sources stayed frozen throughout the campaign. 57 focused
+tests and two preselected actual Unity complete-mission replays/videos passed.
+Earlier pending statements above describe the state at those historical deliveries.
+See [the independent V2 delivery](phase7_v2_delivery.md) and
+[its frozen protocol](phase7_v2_protocol.md) for metrics, source fingerprints and
+all evidence paths. The V1 failures and 16-case development regression remain
+separate records. This result covers the five declared static geometry families,
+ideal aided localization/depth and the explicit rolling scan-head assumption;
+realistic sensor errors, moving obstacles and hardware performance remain unvalidated.
+
+The first white-sensor-noise development round completed on 2026-10-21; see
+[the noise protocol](sensor_noise_protocol.md) and [delivery](sensor_noise_delivery.md).
+All 12 declared attempts were retained: 5/10 primary tasks completed and 2/2
+additional low-noise repeats were identical. Both zero-noise controls matched
+their previous G7 V2 state digests exactly. Low noise completed both map modes;
+medium noise completed the known-map task but failed observed-map startup
+certification (minimum estimated origin spread 6.130 mm versus the existing
+5 mm limit). Higher position-noise levels triggered estimator innovation
+rejection. 54 focused tests, audits of 966,172 primary physical intervals and
+one actual Unity complete-mission replay/video passed. The baseline metadata
+lookup error and its separate reconciliation are retained in the report.
+This is a two-map, two-seed development characterization with ideal heading/depth
+and zero biases, not a new independent acceptance or a full GPS model.
+Priority is now noise-aware startup certification and consistent measurement
+noise configuration before dropout or wind experiments.
+
+The subsequent pose-bounded bootstrap development round completed all nine
+declared attempts on 2026-10-21. See [the protocol](bootstrap_noise_protocol.md)
+and [actual delivery](bootstrap_noise_delivery.md). The original medium-noise
+case now receives a measured-space takeoff certificate at 2.65 s, and all three
+medium-noise seeds pass startup and reach mission-state completion. Overall
+acceptance remains FAILED: two medium-noise flights exceed the unchanged
+0.5 m/s^2 airborne-acceleration limit during near-ground takeoff (0.504267 and
+0.502912 m/s^2). Of eight primary tasks, four pass all gates, two fail this gate,
+and two retain their expected high-noise estimator rejection. The extra repeat
+reproduces the original failed trace exactly. 75 focused tests and independent
+reconstruction of 1,236,635 primary physical intervals passed. The actual Unity
+diagnostic replay is linked with its source flight's FAILED gate status.
+All previous records and limits remain unchanged. The next issue is thrust
+establishment and compliant-contact release during takeoff; startup-space
+certification and complete-flight acceptance are recorded separately.
+
+
+The subsequent fixed 2 s certified thrust startup passed all nine declared development attempts on 2026-10-21, including both prior takeoff-acceleration failures. All original physical gates and failed campaigns remain unchanged. See [the startup protocol](takeoff_startup_protocol.md) and [delivery](takeoff_startup_delivery.md). This is existing-map development, not a new G7 or real-GPS claim.
+
+The 2026-10-22 opt-in covariance-matching round is implemented and characterized. Matching corrected innovation scales without widening any gates. Characterization completion does not promote failed flights; see [protocol](covariance_matching_protocol.md) and [delivery](covariance_matching_delivery.md).

@@ -1,0 +1,142 @@
+{
+  "protocol_id": "white-sensor-noise-development-v1",
+  "frozen_before_first_flight": "2026-10-21",
+  "scope": "DEVELOPMENT_ON_TWO_EXISTING_MAPS; NOT_INDEPENDENT_G7; local ENU position white-noise proxy at existing 20Hz, IMU 200Hz; ideal heading/depth, known zero biases; no delay, dropout, wind, multipath, antenna or real GPS/hardware claim",
+  "dependencies": {
+    "configs/autonomy/phase7_acceptance_v2.json": "a611b4994a791d1b27a48c37f0864b4379034969139948782e9d07adcf231be4",
+    "configs/autonomy/phase7_certificate_development.json": "79fa48aa63c4ea1ccceed710650669c8f12e49c56aa2de2821fe972666c0f3f4",
+    "configs/autonomy/phase3_estimated_navigation.json": "164a8cccde357dc1177a8a97da88297215a187cf56f752fe34a393e0708e4e71"
+  },
+  "profiles": {
+    "zero": {
+      "model": "INDEPENDENT_GAUSSIAN_WHITE_V1",
+      "position_std_m": 0,
+      "accel_density": 0,
+      "gyro_density": 0
+    },
+    "low": {
+      "model": "INDEPENDENT_GAUSSIAN_WHITE_V1",
+      "position_std_m": 0.002,
+      "accel_density": 0.0005,
+      "gyro_density": 2e-05
+    },
+    "medium": {
+      "model": "INDEPENDENT_GAUSSIAN_WHITE_V1",
+      "position_std_m": 0.005,
+      "accel_density": 0.001,
+      "gyro_density": 5e-05
+    },
+    "high": {
+      "model": "INDEPENDENT_GAUSSIAN_WHITE_V1",
+      "position_std_m": 0.02,
+      "accel_density": 0.002,
+      "gyro_density": 0.0001
+    },
+    "gps_scale": {
+      "model": "INDEPENDENT_GAUSSIAN_WHITE_V1",
+      "position_std_m": 0.5,
+      "accel_density": 0.002,
+      "gyro_density": 0.0001
+    }
+  },
+  "tasks": [
+    {
+      "id": "noise_known_zero",
+      "base_case_id": "p7v2_known_estimated_01",
+      "profile": "zero",
+      "seed": 20261021081,
+      "role": "primary"
+    },
+    {
+      "id": "noise_known_low",
+      "base_case_id": "p7v2_known_estimated_01",
+      "profile": "low",
+      "seed": 20261021081,
+      "role": "primary"
+    },
+    {
+      "id": "noise_known_medium",
+      "base_case_id": "p7v2_known_estimated_01",
+      "profile": "medium",
+      "seed": 20261021081,
+      "role": "primary"
+    },
+    {
+      "id": "noise_known_high",
+      "base_case_id": "p7v2_known_estimated_01",
+      "profile": "high",
+      "seed": 20261021081,
+      "role": "primary"
+    },
+    {
+      "id": "noise_known_gps_scale",
+      "base_case_id": "p7v2_known_estimated_01",
+      "profile": "gps_scale",
+      "seed": 20261021081,
+      "role": "primary"
+    },
+    {
+      "id": "noise_known_low_repeat",
+      "base_case_id": "p7v2_known_estimated_01",
+      "profile": "low",
+      "seed": 20261021081,
+      "role": "repeat",
+      "repeat_of": "noise_known_low"
+    },
+    {
+      "id": "noise_observed_zero",
+      "base_case_id": "p7v2_observed_estimated_01",
+      "profile": "zero",
+      "seed": 20261021082,
+      "role": "primary"
+    },
+    {
+      "id": "noise_observed_low",
+      "base_case_id": "p7v2_observed_estimated_01",
+      "profile": "low",
+      "seed": 20261021082,
+      "role": "primary"
+    },
+    {
+      "id": "noise_observed_medium",
+      "base_case_id": "p7v2_observed_estimated_01",
+      "profile": "medium",
+      "seed": 20261021082,
+      "role": "primary"
+    },
+    {
+      "id": "noise_observed_high",
+      "base_case_id": "p7v2_observed_estimated_01",
+      "profile": "high",
+      "seed": 20261021082,
+      "role": "primary"
+    },
+    {
+      "id": "noise_observed_gps_scale",
+      "base_case_id": "p7v2_observed_estimated_01",
+      "profile": "gps_scale",
+      "seed": 20261021082,
+      "role": "primary"
+    },
+    {
+      "id": "noise_observed_low_repeat",
+      "base_case_id": "p7v2_observed_estimated_01",
+      "profile": "low",
+      "seed": 20261021082,
+      "role": "repeat",
+      "repeat_of": "noise_observed_low"
+    }
+  ],
+  "policy": "ALL_12_ATTEMPTS_RETAINED; NO_CLIPPING_OR_RESAMPLING; NO_GATE_OR_FILTER_GAIN_CHANGE; NO_POST_OUTCOME_REPLACEMENT",
+  "units": {
+    "position_std_m": "m per axis per fix",
+    "accel_density": "m/s^2/sqrt(Hz)",
+    "gyro_density": "rad/s/sqrt(Hz)"
+  },
+  "model": "One independent averaged Gaussian IMU error per 5ms packet; same sample error enters rate/force and deltas, sigma_sample=density/sqrt(dt), sigma_delta=density*sqrt(dt). Position draws only on fixes. Independent PCG64 streams gyro,accel,position from SeedSequence(seed).spawn(3). Initial sample uses nominal5ms for noise scale but has no integrated delta. Heading remains ideal. Fixed common random numbers across profiles; repeat reuses same seed in fresh process.",
+  "baseline": "Zero profiles must reproduce pre-existing Phase7 V2 case state_sha256 exactly. Other profiles are characterization: every existing flight/estimation/certification gate applies without modification. gps_scale is a diagnostic of current compatibility, not a required-success mission.",
+  "sources": [
+    "https://github.com/ethz-asl/kalibr/wiki/IMU-Noise-Model",
+    "https://docs.px4.io/main/en/advanced_config/tuning_the_ecl_ekf"
+  ]
+}

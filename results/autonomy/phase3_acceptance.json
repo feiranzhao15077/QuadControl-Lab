@@ -1,0 +1,298 @@
+{
+  "status": "PASS_G3",
+  "date": "2026-10-19",
+  "scope": "IDEAL_SIMULATED_IMU_PLUS_POSITION_HEADING_AIDED_ESTIMATED_NAVIGATION",
+  "protocol": "configs/autonomy/phase3_estimated_navigation.json",
+  "protocol_sha256": "164a8cccde357dc1177a8a97da88297215a187cf56f752fe34a393e0708e4e71",
+  "suite": "results/autonomy/phase3/suite-d615d9c20b834dc384bc64b2f08246aa.json",
+  "nominal": [
+    {
+      "scenario_id": "vertical_takeoff_land",
+      "run_id": "estimated-nav-df4079bd1b934749ac9d24fec09e4b48",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase3\\estimated-nav-df4079bd1b934749ac9d24fec09e4b48\\manifest.json",
+      "metrics": {
+        "tracking_rms_m": 0.00804958512342806,
+        "tracking_max_m": 0.027393146403309185,
+        "maximum_speed_mps": 0.25199309319594865,
+        "maximum_airborne_acceleration_mps2": 0.48794289277193786,
+        "maximum_tilt_deg": 0.0,
+        "maximum_attitude_error_deg": 0.0,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.06093154387820565,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.24999999999999997,
+        "reference_acceleration_mps2": 0.1151451390866234,
+        "reference_jerk_mps3": 0.17994337349960915,
+        "arrival_error_m": 0.00018132974399742707,
+        "arrival_speed_mps": 0.00018113644221146304,
+        "hover_tail_rms_m": 8.690143797441214e-05,
+        "estimate_position_max_m": 1.423390596819174e-05,
+        "estimate_velocity_max_mps": 3.4583356291447964e-06,
+        "estimate_attitude_max_deg": 0.0,
+        "estimate_angular_velocity_max_radps": 0.0,
+        "estimate_position_rms_m": 3.547248682398831e-07,
+        "estimate_velocity_rms_mps": 7.356650375011098e-07,
+        "estimate_attitude_rms_deg": 0.0,
+        "quaternion_norm_error": 0.0,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 1.9963838027848025e-70,
+        "landing_missing_contact_pads": 0
+      },
+      "state_sha256": "3048def889f76719926614421a62377fd2336386d8a988b47048df29a97c2c74"
+    },
+    {
+      "scenario_id": "hover_offset",
+      "run_id": "estimated-nav-5515fcccd3b14ce8b2b6a2fc40649506",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase3\\estimated-nav-5515fcccd3b14ce8b2b6a2fc40649506\\manifest.json",
+      "metrics": {
+        "tracking_rms_m": 0.050706806667382524,
+        "tracking_max_m": 0.14999999958335253,
+        "maximum_speed_mps": 0.03649775473272039,
+        "maximum_airborne_acceleration_mps2": 0.04705324583343593,
+        "maximum_tilt_deg": 0.14425319738460707,
+        "maximum_attitude_error_deg": 0.20762266200733148,
+        "maximum_pad_penetration_m": 0.0,
+        "landing_contact_speed_mps": 0.0,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.0,
+        "reference_acceleration_mps2": 0.0,
+        "reference_jerk_mps3": 0.0,
+        "arrival_error_m": 8.964692162673294e-05,
+        "arrival_speed_mps": 3.5402527459677997e-05,
+        "hover_tail_rms_m": 6.390958371327281e-05,
+        "estimate_position_max_m": 8.760370183244427e-08,
+        "estimate_velocity_max_mps": 2.0678337383255396e-07,
+        "estimate_attitude_max_deg": 2.4148365394514667e-06,
+        "estimate_angular_velocity_max_radps": 0.0,
+        "estimate_position_rms_m": 7.3973866558279035e-09,
+        "estimate_velocity_rms_mps": 4.804579676344985e-08,
+        "estimate_attitude_rms_deg": 3.958785538422789e-07,
+        "quaternion_norm_error": 1.1102230246251565e-16,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 0.0,
+        "landing_missing_contact_pads": 0
+      },
+      "state_sha256": "24b72466eff55e6385f45c428322b64dcdf256e6c8351fb03ed72090edf1a7a3"
+    },
+    {
+      "scenario_id": "single_waypoint",
+      "run_id": "estimated-nav-30e63b0b9dbb4e6b956cfc8d34ff2855",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase3\\estimated-nav-30e63b0b9dbb4e6b956cfc8d34ff2855\\manifest.json",
+      "metrics": {
+        "tracking_rms_m": 0.013988687881927381,
+        "tracking_max_m": 0.02400356547167059,
+        "maximum_speed_mps": 0.2564452510969917,
+        "maximum_airborne_acceleration_mps2": 0.05218946141796107,
+        "maximum_tilt_deg": 0.3049167948813303,
+        "maximum_attitude_error_deg": 0.0871643038080887,
+        "maximum_pad_penetration_m": 0.0,
+        "landing_contact_speed_mps": 0.0,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.2495611582031015,
+        "reference_acceleration_mps2": 0.04574101627219142,
+        "reference_jerk_mps3": 0.028294915896043254,
+        "arrival_error_m": 0.008491837611679137,
+        "arrival_speed_mps": 0.004228107883514303,
+        "hover_tail_rms_m": 0.005494065827231036,
+        "estimate_position_max_m": 1.5520685503002025e-08,
+        "estimate_velocity_max_mps": 8.990801212613318e-08,
+        "estimate_attitude_max_deg": 2.4148365394514667e-06,
+        "estimate_angular_velocity_max_radps": 0.0,
+        "estimate_position_rms_m": 3.946867032551629e-09,
+        "estimate_velocity_rms_mps": 3.217941314958889e-08,
+        "estimate_attitude_rms_deg": 2.743069980707378e-07,
+        "quaternion_norm_error": 1.1102230246251565e-16,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 0.0,
+        "landing_missing_contact_pads": 0
+      },
+      "state_sha256": "12afdd6983900647c347284c9711c946db769708aa2dc44b45ccaf56d8a64065"
+    },
+    {
+      "scenario_id": "multi_waypoint_takeoff_land",
+      "run_id": "estimated-nav-bce74785d23c4a0ca82d6b9615a55f13",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase3\\estimated-nav-bce74785d23c4a0ca82d6b9615a55f13\\manifest.json",
+      "metrics": {
+        "tracking_rms_m": 0.015297488189065024,
+        "tracking_max_m": 0.028931788447333025,
+        "maximum_speed_mps": 0.25987146735005145,
+        "maximum_airborne_acceleration_mps2": 0.48794289277193786,
+        "maximum_tilt_deg": 0.3494802153124812,
+        "maximum_attitude_error_deg": 0.10977186046115488,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.06093172082302576,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.25,
+        "reference_acceleration_mps2": 0.1151451390866234,
+        "reference_jerk_mps3": 0.17994337349960915,
+        "arrival_error_m": 0.009685082077345095,
+        "arrival_speed_mps": 0.004813547703685672,
+        "hover_tail_rms_m": 0.006255918958629737,
+        "estimate_position_max_m": 1.4234857915138883e-05,
+        "estimate_velocity_max_mps": 3.675997583945312e-06,
+        "estimate_attitude_max_deg": 2.4148365394514667e-06,
+        "estimate_angular_velocity_max_radps": 0.0,
+        "estimate_position_rms_m": 1.9097059373665188e-07,
+        "estimate_velocity_rms_mps": 4.120848106614836e-07,
+        "estimate_attitude_rms_deg": 1.6039613891132616e-07,
+        "quaternion_norm_error": 1.1102230246251565e-16,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 1.99638426218624e-70,
+        "landing_missing_contact_pads": 0
+      },
+      "state_sha256": "5371c42d8bd569b7591f2a22af549ed43f401465c0d50c762ecf5439c654a9c5"
+    }
+  ],
+  "diagnostics": "results/autonomy/phase3/validation-4541512ba635496b89de92629b2b55cf/manifest.json",
+  "faults": [
+    {
+      "fault": "position_dropout",
+      "expected_rejection": "PASS",
+      "time_s": 2.105,
+      "reason": "Position or heading aiding is stale",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase3\\validation-4541512ba635496b89de92629b2b55cf\\faults\\position_dropout\\estimated-nav-11afac353a4e4efab88741afa9aa4c90\\manifest.json",
+      "no_next_plant_commit": true,
+      "accepted_sources": {
+        "ESTIMATED": 211
+      }
+    },
+    {
+      "fault": "stale_imu",
+      "expected_rejection": "PASS",
+      "time_s": 2.0,
+      "reason": "IMU timestamp is repeated, stale or missing",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase3\\validation-4541512ba635496b89de92629b2b55cf\\faults\\stale_imu\\estimated-nav-cfa4ce370146445faf7524c9d8be68e7\\manifest.json",
+      "no_next_plant_commit": true,
+      "accepted_sources": {
+        "ESTIMATED": 200
+      }
+    },
+    {
+      "fault": "wrong_source",
+      "expected_rejection": "PASS",
+      "time_s": 2.0,
+      "reason": "Estimated navigation source is wrong; no truth fallback",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase3\\validation-4541512ba635496b89de92629b2b55cf\\faults\\wrong_source\\estimated-nav-d1cec45820634aa19332952fe0c5840e\\manifest.json",
+      "no_next_plant_commit": true,
+      "accepted_sources": {
+        "ESTIMATED": 200
+      }
+    },
+    {
+      "fault": "invalid_fields",
+      "expected_rejection": "PASS",
+      "time_s": 2.0,
+      "reason": "Estimated navigation fields are invalid",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase3\\validation-4541512ba635496b89de92629b2b55cf\\faults\\invalid_fields\\estimated-nav-db752c5e9eb74f19b41309e308df5494\\manifest.json",
+      "no_next_plant_commit": true,
+      "accepted_sources": {
+        "ESTIMATED": 200
+      }
+    },
+    {
+      "fault": "position_outlier",
+      "expected_rejection": "PASS",
+      "time_s": 2.0,
+      "reason": "Aiding innovation rejected: NIS=7687.4324637001",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase3\\validation-4541512ba635496b89de92629b2b55cf\\faults\\position_outlier\\estimated-nav-3869edfeba6445359193a0ef50d5f3c0\\manifest.json",
+      "no_next_plant_commit": true,
+      "accepted_sources": {
+        "ESTIMATED": 200
+      }
+    }
+  ],
+  "repeat": {
+    "bit_identical": true,
+    "state_sha256": "31c0109764b26f99ccf81f424bf2417e215fb06e7d5eb2d4c48a361985d833c4",
+    "manifests": [
+      "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase3\\validation-4541512ba635496b89de92629b2b55cf\\repeats\\estimated-nav-3ef4fe82f4e1454681b877874ea5fe88\\manifest.json",
+      "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase3\\validation-4541512ba635496b89de92629b2b55cf\\repeats\\estimated-nav-eb1221cb8507475abb592ed9936cc071\\manifest.json"
+    ]
+  },
+  "phase2_truth_regression": {
+    "bit_identical": true,
+    "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase3\\validation-4541512ba635496b89de92629b2b55cf\\truth-regression\\truth-nav-fce7f0c20a12415f95bfdb2be07fadaf\\manifest.json"
+  },
+  "specific_force_diagnostic": {
+    "aided_attitude_max_deg": 0.0,
+    "legacy_attitude_max_deg": 4.663707624525616,
+    "scope": "SYNTHETIC_SPECIFIC_FORCE_DIAGNOSTIC_OUTSIDE_FLIGHT_ENVELOPE; NOT_A_FLIGHT_TASK"
+  },
+  "unity": {
+    "evidence": "results/autonomy/unity-acceptance-dd00178cf5d245a089d62d049c5af36f",
+    "comparison": {
+      "status": "PASS",
+      "recorded_fixtures": 501,
+      "live_samples_matched": 779,
+      "source_mode": "ESTIMATED_NAVIGATION_REPLAY",
+      "maximum_position_error_m": 3.651147928649449e-06,
+      "maximum_attitude_error_rad": 1.6347972828436868e-08,
+      "maximum_time_error_s": 3.552713678800501e-15,
+      "screenshots": [
+        "offline-initial.png",
+        "offline-replay.png",
+        "live-running.png",
+        "live-disconnected.png"
+      ]
+    },
+    "verdict": {
+      "status": "PASS",
+      "unity_version": "6000.3.15f1",
+      "checks": [
+        "offline starts paused; UXML and world initialized without physics",
+        "offline play, pause and new-run reset buttons",
+        "bundled records deserialized and applied to actual Unity Transform",
+        "estimated-feedback navigation replay from formal plant; acknowledged controls hold source time",
+        "live reset replaces run identity and clears old trail",
+        "stale telemetry is labeled and pose is held",
+        "disconnect is labeled and last committed pose is held"
+      ],
+      "errors": []
+    },
+    "orchestration": {
+      "errors": [],
+      "session_stopped": true,
+      "relay_stopped": true
+    },
+    "comparison_repair": {
+      "initial_python_comparison": "FAILED: KeyError reference_x_world_m",
+      "cause": "CSV column name typo in new metadata assertion",
+      "repair": "reference_position_x/y/z_world_m",
+      "unity_rerun": false,
+      "preserved_samples": true
+    },
+    "screenshot_inspected": true
+  },
+  "targeted_tests": {
+    "passed": 15,
+    "files": [
+      "tests/unit/test_aided_inertial_navigation.py",
+      "tests/unit/test_navigation_imu_quadrature.py"
+    ],
+    "full_suite_rerun": false
+  },
+  "retained_initial_failures": {
+    "protocol": "configs/autonomy/phase3_estimated_navigation_v1.json",
+    "suite": "results/autonomy/phase3/suite-5db27fe0d0654c67b87aa23c1a381713.json",
+    "diagnostics": "results/autonomy/phase3/validation-a990d0f314974018a4d43691538ab9f2/manifest.json"
+  },
+  "acceptance_limits_controller_filter_gains_and_sensor_rates_unchanged": true,
+  "limitations": [
+    "Noise-free simulated measurements; known zero IMU bias",
+    "Position and heading fixes derived by the sensor bridge from simulated truth",
+    "Explicit stationary initialization and zero velocity prior",
+    "Known ground plane; ideal low-speed/low-tilt development scenarios",
+    "No independent real localization, obstacle avoidance or real-flight guarantee"
+  ],
+  "historical_minimal_estimator_unchanged": true,
+  "historical_scientific_experiments_rerun": false,
+  "commit_or_push_performed": false
+}

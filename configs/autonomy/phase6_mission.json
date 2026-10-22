@@ -1,0 +1,244 @@
+{
+  "base_protocol_sha256": "ba7d684486ce91898cd951a1d531cc2b6f4e975227b13e4ded142b9953692de7",
+  "estimated_protocol_sha256": "164a8cccde357dc1177a8a97da88297215a187cf56f752fe34a393e0708e4e71",
+  "seed": 20261019,
+  "world_min_enu_m": [
+    -10.0,
+    -10.0,
+    0.0
+  ],
+  "world_max_enu_m": [
+    10.0,
+    10.0,
+    6.0
+  ],
+  "body_envelope_radius_m": 0.35,
+  "minimum_surface_clearance_m": 0.25,
+  "tracking_budget_m": 0.1,
+  "braking_reserve_m": 0.5,
+  "planner": {
+    "grid_m": 0.5,
+    "timeout_s": 2.0,
+    "maximum_expansions": 20000,
+    "neighbors": 6,
+    "maximum_path_length_m": 20.0
+  },
+  "flight_gate_overrides": {
+    "tracking_max_m": 0.1,
+    "maximum_speed_mps": 0.25
+  },
+  "reference_limit_overrides": {
+    "speed_mps": 0.15
+  },
+  "feedback_arms": [
+    "IDEAL_BENCHMARK",
+    "ESTIMATED"
+  ],
+  "protocol_id": "autonomy-phase6-mission-v2",
+  "frozen_before_first_experiment": "2026-10-19",
+  "known_map_protocol_sha256": "dcbf1acafb9a14498f64bbb87a94b581a5f5285a7ed14a94201c808b57c0a062",
+  "sensor": {
+    "source": "SIMULATED_SUPPORT_PLANE_FILTERED_VOLUME_DEPTH",
+    "period_s": 0.05,
+    "range_m": 4.0,
+    "width": 12,
+    "height": 8,
+    "horizontal_fov_deg": 120.0,
+    "vertical_fov_deg": 120.0,
+    "maximum_age_s": 0.075,
+    "missing_timeout_s": 0.1,
+    "position_budget_m": 0.05,
+    "attitude_budget_deg": 1.0,
+    "view_count": 6,
+    "beam_volume_model": "CLIPPED_PIXEL_CONE_BOX_MINIMUM_RADIUS",
+    "beam_bound_arithmetic_guard_m": 1e-06,
+    "known_support_plane_m": 0.0
+  },
+  "navigation": {
+    "cruise_height_m": 2.5,
+    "horizon_m": 1.0,
+    "minimum_hold_s": 3.0,
+    "maximum_hold_s": 8.0,
+    "settled_error_m": 0.03,
+    "settled_speed_mps": 0.02,
+    "settled_dwell_s": 0.5,
+    "maximum_duration_s": 450.0,
+    "maximum_executed_path_m": 20.0,
+    "bootstrap_radius_cap_m": 1.5,
+    "bootstrap_origin_spread_m": 0.005,
+    "bootstrap_attitude_spread_deg": 0.1,
+    "certificate_subdivision_depth": 5,
+    "maximum_failed_scans": 3,
+    "candidate_policy": "ASTAR_FIRST_THEN_CERTIFIED_UNVISITED_FRONTIER"
+  },
+  "reachable": [
+    {
+      "id": "full_observed_detour",
+      "start_m": [
+        -3.0,
+        0.0,
+        2.5
+      ],
+      "goal_m": [
+        3.0,
+        0.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "near_tower",
+          "min_enu_m": [
+            -0.2,
+            -0.3,
+            0.0
+          ],
+          "max_enu_m": [
+            0.2,
+            0.3,
+            5.5
+          ]
+        }
+      ]
+    }
+  ],
+  "gates": {
+    "minimum_replans_after_initial": 1,
+    "minimum_map_revisions": 2,
+    "minimum_collision_clearance_m": 0.25,
+    "truth_fallback_count": 0,
+    "minimum_obstacle_discoveries": 1,
+    "observed_frame_pose_source": "SAME_ACCEPTED_CONTROL_OBSERVATION",
+    "maximum_planning_wall_s": 2.0,
+    "occluded_pair_late_discovery_minimum_translation_m": 0.1,
+    "occluded_pair_observation_path_changes": 1,
+    "occluded_geometry_frame_invariance": "CENTER_RANGES_AND_VOLUME_RADII_UNCHANGED"
+  },
+  "scope": "Single vehicle/static obstacles/fixed cruise plane; complete ground takeoff, observed-map detour, goal dwell and landing. Ideal aided localization. New ideal support-plane-filtered depth explicitly removes the known flat support plane from measurement generation, retains every obstacle including those touching the floor, and certifies the full vertical capsule. Negative-z certificate volume is a declared ground-contact exception, not free airborne space. No real segmentation, hardware or realtime claim. Faults hover/stop only inside a previously certified corridor; invalid localization or persistent controller saturation terminates the numerical experiment, without a physical failsafe claim.",
+  "mapping": {
+    "voxel_m": 0.25,
+    "fixed_cruise_plane": true,
+    "initial_prior": "Only a valid collision-free enclosing vehicle sphere, not a free launch-area map. Larger bootstrap free sphere requires six sequential depth views and bounded pose spread."
+  },
+  "revision_reason": "V1 no-path fixture was rejected safely before takeoff because the complete vertical capsule could not be certified with finite angular bins in the tight enclosure; it did not exercise the required cruise no-path branch. Preserve that failed gate. V2 changes only the no-path fixture to a larger sealed room with an exterior goal, retaining all vehicle/sensor/controller/clearance/planning/stop thresholds. Unchanged cases may be reused only after numerical-source and full case-relevant-input equality checks, with original protocol identities preserved.",
+  "observed_map_protocol_sha256": "21eab8a5ff5ba1506818b9fc4c2dbf5239661474a54e298c4f3cd8dfb79aae91",
+  "mission": {
+    "ready_s": 1.0,
+    "cruise_hold_s": 3.0,
+    "landing_guard_s": 8.0,
+    "maximum_takeoff_wait_s": 3.0,
+    "command_period_s": 0.1,
+    "command_timeout_s": 0.3,
+    "stop_duration_s": 2.0,
+    "stop_hold_s": 3.0,
+    "stop_deadline_s": 5.0,
+    "stop_speed_mps": 0.02,
+    "stop_dwell_s": 0.5,
+    "stop_distance_m": 0.5,
+    "saturation_deadline_s": 0.2,
+    "fault_trigger": {
+      "state": "NAVIGATE",
+      "elapsed_s": 3.0
+    },
+    "support_plane_extension_min_m": -10.0
+  },
+  "fault_cases": [
+    {
+      "id": "depth_stale",
+      "expected": "DEPTH_TIMESTAMP_REJECTED",
+      "response": "CERTIFIED_STOP_HOVER_THEN_TERMINATE"
+    },
+    {
+      "id": "command_disconnect",
+      "expected": "COMMAND_LEASE_EXPIRED",
+      "response": "CERTIFIED_STOP_HOVER_THEN_TERMINATE"
+    },
+    {
+      "id": "planning_timeout",
+      "expected": "TIMEOUT",
+      "response": "CERTIFIED_HOVER_THEN_TERMINATE"
+    },
+    {
+      "id": "no_path",
+      "expected": "NO_CERTIFIED_PROGRESS",
+      "response": "CERTIFIED_HOVER_THEN_TERMINATE"
+    },
+    {
+      "id": "control_saturation",
+      "expected": "CONTROL_SATURATION",
+      "response": "TERMINATE_BEFORE_NEXT_COMMIT",
+      "feedforward_acceleration_z_mps2": 2.0
+    },
+    {
+      "id": "localization_stale",
+      "expected": "stale",
+      "response": "TERMINATE_BEFORE_NEXT_COMMIT",
+      "estimated_only": true
+    }
+  ],
+  "no_path_world": {
+    "start_m": [
+      0.0,
+      0.0,
+      2.5
+    ],
+    "goal_m": [
+      5.0,
+      0.0,
+      2.5
+    ],
+    "obstacles": [
+      {
+        "id": "east",
+        "min_enu_m": [
+          3.0,
+          -3.5,
+          0.0
+        ],
+        "max_enu_m": [
+          3.3,
+          3.5,
+          5.5
+        ]
+      },
+      {
+        "id": "west",
+        "min_enu_m": [
+          -3.3,
+          -3.5,
+          0.0
+        ],
+        "max_enu_m": [
+          -3.0,
+          3.5,
+          5.5
+        ]
+      },
+      {
+        "id": "north",
+        "min_enu_m": [
+          -3.5,
+          3.0,
+          0.0
+        ],
+        "max_enu_m": [
+          3.5,
+          3.3,
+          5.5
+        ]
+      },
+      {
+        "id": "south",
+        "min_enu_m": [
+          -3.5,
+          -3.3,
+          0.0
+        ],
+        "max_enu_m": [
+          3.5,
+          -3.0,
+          5.5
+        ]
+      }
+    ]
+  }
+}

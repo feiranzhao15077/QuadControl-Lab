@@ -1,0 +1,38 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Viewer.uss" />
+    <ui:VisualElement class="viewer-root" picking-mode="Ignore">
+        <ui:ScrollView class="panel" horizontal-scroller-visibility="Hidden">
+            <ui:Label text="QUADCONTROL / SIMULATION LAB" class="eyebrow" />
+            <ui:Label name="title" text="Flight viewer" class="title" />
+            <ui:Label name="status" text="Waiting for recorded state" class="status" />
+            <ui:Label name="mode" class="mode" />
+            <ui:Label text="SIMULATION TIME" class="section" />
+            <ui:Label name="time" class="value" />
+            <ui:Label text="POSITION / ENU · m" class="section" />
+            <ui:Label name="position" class="value" />
+            <ui:Label text="VELOCITY / ENU · m/s" class="section" />
+            <ui:Label name="velocity" class="value" />
+            <ui:Label text="ATTITUDE / roll · pitch · yaw" class="section" />
+            <ui:Label name="attitude" class="value" />
+            <ui:VisualElement class="row">
+                <ui:Button name="play" text="Play" />
+                <ui:Button name="pause" text="Pause" />
+                <ui:Button name="reset" text="Reset run" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row">
+                <ui:Button name="connect" text="Connect Python" />
+                <ui:TextField name="port" value="5057" class="port" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row">
+                <ui:Button name="offline" text="Recorded replay" />
+                <ui:Button name="camera" text="Follow / overview" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row">
+                <ui:Button name="layers" text="Debug layers: on" />
+            </ui:VisualElement>
+            <ui:Label name="source" class="provenance" />
+            <ui:Label name="reply" class="provenance" />
+            <ui:Label text="Python owns flight physics. Unity displays committed states. Blue axis: north. Red axis: east." class="footnote" />
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

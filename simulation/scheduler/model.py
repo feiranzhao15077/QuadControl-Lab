@@ -47,7 +47,7 @@ platform rule rather than a preference.
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -191,6 +191,20 @@ class SimulationScheduler:
         hooks: SchedulerHooks,
         initial_plant_input: object | None = None,
     ) -> tuple[StepOutcome, ...]:
+        """Collect the same committed steps exposed by :meth:`iter_steps`."""
+        return tuple(self.iter_steps(
+            initial_state=initial_state,
+            hooks=hooks,
+            initial_plant_input=initial_plant_input,
+        ))
+
+    def iter_steps(
+        self,
+        *,
+        initial_state: np.ndarray,
+        hooks: SchedulerHooks,
+        initial_plant_input: object | None = None,
+    ) -> Iterator[StepOutcome]:
         """Run to the clock's configured duration and return one outcome per physics step.
 
         ``initial_state`` is the 13-dimensional state vector (C-5); it is copied, so the
@@ -205,7 +219,6 @@ class SimulationScheduler:
             )
 
         state = np.array(np.asarray(initial_state, dtype=float), dtype=float, copy=True)
-        outcomes: list[StepOutcome] = []
         payload: object | None = None
         command: object | None = None
         previous_plant_input = initial_plant_input
@@ -299,18 +312,18 @@ class SimulationScheduler:
             previous_plant_input = plant_input
 
             completed = clock.advance()
-            outcomes.append(
-                StepOutcome(
+            yield StepOutcome(
                     step=completed,
                     state=state,
                     sampled=sampled,
                     controlled=controlled,
                     quaternion_norm_error_before=result.quaternion_norm_error_before,
                     quaternion_norm_error_after=result.quaternion_norm_error_after,
-                )
             )
-
-        return tuple(outcomes)
+            # Consumers may pause outside numerical work, but never own the clock.
+            self._require_clock_unchanged(
+                expected_clock_index + 1, callback_name="committed-step consumer"
+            )
 
     def _require_clock_unchanged(self, expected_index: int, *, callback_name: str) -> None:
         """Reject callbacks that advance the only simulation clock.

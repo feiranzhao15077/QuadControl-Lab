@@ -1,0 +1,247 @@
+{
+  "protocol_id": "autonomy-phase4-known-map-v2",
+  "frozen_before_first_experiment": "2026-10-19",
+  "base_protocol_sha256": "ba7d684486ce91898cd951a1d531cc2b6f4e975227b13e4ded142b9953692de7",
+  "estimated_protocol_sha256": "164a8cccde357dc1177a8a97da88297215a187cf56f752fe34a393e0708e4e71",
+  "seed": 20261019,
+  "world_min_enu_m": [
+    -10.0,
+    -10.0,
+    0.0
+  ],
+  "world_max_enu_m": [
+    10.0,
+    10.0,
+    6.0
+  ],
+  "body_envelope_radius_m": 0.35,
+  "minimum_surface_clearance_m": 0.25,
+  "tracking_budget_m": 0.1,
+  "braking_reserve_m": 0.5,
+  "planner": {
+    "grid_m": 0.5,
+    "timeout_s": 2.0,
+    "maximum_expansions": 20000,
+    "neighbors": 6,
+    "maximum_path_length_m": 20.0
+  },
+  "flight_gate_overrides": {
+    "tracking_max_m": 0.1,
+    "maximum_speed_mps": 0.25
+  },
+  "braking": {
+    "target_speed_mps": 0.2,
+    "ramp_s": 2.5,
+    "cruise_s": 1.0,
+    "reaction_s": 0.05,
+    "hold_s": 6.0,
+    "stop_speed_mps": 0.02,
+    "stop_dwell_s": 0.5,
+    "stop_deadline_from_brake_s": 5.0,
+    "maximum_distance_m": 0.5
+  },
+  "feedback_arms": [
+    "IDEAL_BENCHMARK",
+    "ESTIMATED"
+  ],
+  "hold_s": 6.0,
+  "reachable": [
+    {
+      "id": "block_detour",
+      "start_m": [
+        -3.0,
+        0.0,
+        2.0
+      ],
+      "goal_m": [
+        3.0,
+        0.0,
+        2.0
+      ],
+      "takeoff_land": true,
+      "obstacles": [
+        {
+          "id": "tower",
+          "min_enu_m": [
+            -0.4,
+            -0.7,
+            0.0
+          ],
+          "max_enu_m": [
+            0.4,
+            0.7,
+            4.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wide_passage",
+      "start_m": [
+        -3.0,
+        0.0,
+        2.0
+      ],
+      "goal_m": [
+        3.0,
+        0.0,
+        2.0
+      ],
+      "takeoff_land": false,
+      "obstacles": [
+        {
+          "id": "south_wall",
+          "min_enu_m": [
+            -0.4,
+            -10.0,
+            0.0
+          ],
+          "max_enu_m": [
+            0.4,
+            -1.6,
+            6.0
+          ]
+        },
+        {
+          "id": "north_wall",
+          "min_enu_m": [
+            -0.4,
+            1.6,
+            0.0
+          ],
+          "max_enu_m": [
+            0.4,
+            10.0,
+            6.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overflight",
+      "start_m": [
+        -3.0,
+        0.0,
+        2.0
+      ],
+      "goal_m": [
+        3.0,
+        0.0,
+        2.0
+      ],
+      "takeoff_land": false,
+      "obstacles": [
+        {
+          "id": "low_wall",
+          "min_enu_m": [
+            -0.4,
+            -10.0,
+            0.0
+          ],
+          "max_enu_m": [
+            0.4,
+            10.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  ],
+  "rejections": [
+    {
+      "id": "goal_occupied",
+      "template": "block_detour",
+      "goal_m": [
+        0.0,
+        0.0,
+        2.0
+      ],
+      "expected": "GOAL_BLOCKED"
+    },
+    {
+      "id": "sealed_wall",
+      "template": "block_detour",
+      "obstacles": [
+        {
+          "id": "seal",
+          "min_enu_m": [
+            -0.4,
+            -10.0,
+            0.0
+          ],
+          "max_enu_m": [
+            0.4,
+            10.0,
+            6.0
+          ]
+        }
+      ],
+      "expected": "NO_PATH"
+    },
+    {
+      "id": "narrow_passage",
+      "template": "wide_passage",
+      "obstacles": [
+        {
+          "id": "south",
+          "min_enu_m": [
+            -0.4,
+            -10.0,
+            0.0
+          ],
+          "max_enu_m": [
+            0.4,
+            -0.9,
+            6.0
+          ]
+        },
+        {
+          "id": "north",
+          "min_enu_m": [
+            -0.4,
+            0.9,
+            0.0
+          ],
+          "max_enu_m": [
+            0.4,
+            10.0,
+            6.0
+          ]
+        }
+      ],
+      "expected": "NO_PATH"
+    },
+    {
+      "id": "route_blocked",
+      "template": "wide_passage",
+      "obstacles": [
+        {
+          "id": "closed_door",
+          "min_enu_m": [
+            -0.4,
+            -10.0,
+            0.0
+          ],
+          "max_enu_m": [
+            0.4,
+            10.0,
+            6.0
+          ]
+        }
+      ],
+      "expected": "NO_PATH"
+    },
+    {
+      "id": "deadline",
+      "template": "block_detour",
+      "timeout_s": 0.0,
+      "expected": "TIMEOUT"
+    }
+  ],
+  "collision_policy": "Terminate and preserve experiment on first conservative clearance violation; no obstacle impulse or state replacement",
+  "scope": "Development maps only; not Phase 7 independent acceptance, unknown-map sensing or real-flight safety",
+  "reference_limit_overrides": {
+    "speed_mps": 0.15
+  },
+  "revision_reason": "Retained v1 braking failure: 0.520026 m displacement, late stop and overspeed. Tighten operating speeds; preserve controller gains, clearance, tracking, braking-distance and stop-deadline gates."
+}

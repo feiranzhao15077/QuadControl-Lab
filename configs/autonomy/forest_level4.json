@@ -1,0 +1,886 @@
+{
+  "id": "forest_level4_patrol",
+  "protocol_id": "forest-level4-patrol-v1",
+  "frozen_before_physical_runs": "2026-10-21",
+  "base_mission_protocol_sha256": "0a2e94876ad2dc3d2c5d5978747c142a49f53688e68650e36dcb449f72dfc32c",
+  "level": 4,
+  "seed": 2026102104,
+  "style": "SOLID_BLOCK_CANOPY",
+  "world_min_enu_m": [
+    -10.0,
+    -10.0,
+    0.0
+  ],
+  "world_max_enu_m": [
+    10.0,
+    10.0,
+    6.0
+  ],
+  "start_m": [
+    -3.0,
+    -3.0,
+    2.5
+  ],
+  "goal_m": [
+    -3.0,
+    -3.0,
+    2.5
+  ],
+  "clearing_radius_m": 1.5,
+  "trees": [
+    {
+      "id": "tree-01",
+      "center_xy_m": [
+        -1.0,
+        -1.0
+      ],
+      "component_ids": [
+        "tree-01.trunk",
+        "tree-01.canopy-0",
+        "tree-01.canopy-1",
+        "tree-01.canopy-2"
+      ]
+    },
+    {
+      "id": "tree-02",
+      "center_xy_m": [
+        -1.1,
+        -0.85
+      ],
+      "component_ids": [
+        "tree-02.trunk",
+        "tree-02.canopy-0",
+        "tree-02.canopy-1",
+        "tree-02.canopy-2"
+      ]
+    },
+    {
+      "id": "tree-03",
+      "center_xy_m": [
+        -6.4,
+        -4.8
+      ],
+      "component_ids": [
+        "tree-03.trunk",
+        "tree-03.canopy-0",
+        "tree-03.canopy-1",
+        "tree-03.canopy-2"
+      ]
+    },
+    {
+      "id": "tree-04",
+      "center_xy_m": [
+        -5.7,
+        4.5
+      ],
+      "component_ids": [
+        "tree-04.trunk",
+        "tree-04.canopy-0",
+        "tree-04.canopy-1",
+        "tree-04.canopy-2"
+      ]
+    },
+    {
+      "id": "tree-05",
+      "center_xy_m": [
+        4.4,
+        3.6
+      ],
+      "component_ids": [
+        "tree-05.trunk",
+        "tree-05.canopy-0",
+        "tree-05.canopy-1",
+        "tree-05.canopy-2"
+      ]
+    },
+    {
+      "id": "tree-06",
+      "center_xy_m": [
+        5.5,
+        4.2
+      ],
+      "component_ids": [
+        "tree-06.trunk",
+        "tree-06.canopy-0",
+        "tree-06.canopy-1",
+        "tree-06.canopy-2"
+      ]
+    },
+    {
+      "id": "tree-07",
+      "center_xy_m": [
+        3.4,
+        -5.8
+      ],
+      "component_ids": [
+        "tree-07.trunk",
+        "tree-07.canopy-0",
+        "tree-07.canopy-1",
+        "tree-07.canopy-2"
+      ]
+    },
+    {
+      "id": "tree-08",
+      "center_xy_m": [
+        6.8,
+        -4.7
+      ],
+      "component_ids": [
+        "tree-08.trunk",
+        "tree-08.canopy-0",
+        "tree-08.canopy-1",
+        "tree-08.canopy-2"
+      ]
+    },
+    {
+      "id": "tree-09",
+      "center_xy_m": [
+        -6.7,
+        0.2
+      ],
+      "component_ids": [
+        "tree-09.trunk",
+        "tree-09.canopy-0",
+        "tree-09.canopy-1",
+        "tree-09.canopy-2"
+      ]
+    }
+  ],
+  "obstacles": [
+    {
+      "id": "tree-01.trunk",
+      "min_enu_m": [
+        -1.226,
+        -1.226,
+        0.0
+      ],
+      "max_enu_m": [
+        -0.774,
+        -0.774,
+        4.614
+      ],
+      "role": "TRUNK",
+      "color_rgb": [
+        0.3,
+        0.205,
+        0.12
+      ]
+    },
+    {
+      "id": "tree-01.canopy-0",
+      "min_enu_m": [
+        -1.939,
+        -1.998,
+        4.314
+      ],
+      "max_enu_m": [
+        -0.061,
+        -0.002,
+        4.734
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.27,
+        0.46,
+        0.22
+      ]
+    },
+    {
+      "id": "tree-01.canopy-1",
+      "min_enu_m": [
+        -1.806,
+        -1.681,
+        4.584
+      ],
+      "max_enu_m": [
+        -0.194,
+        -0.319,
+        5.004
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.31,
+        0.51,
+        0.25
+      ]
+    },
+    {
+      "id": "tree-01.canopy-2",
+      "min_enu_m": [
+        -1.631,
+        -1.616,
+        4.854
+      ],
+      "max_enu_m": [
+        -0.369,
+        -0.384,
+        5.274
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.35,
+        0.56,
+        0.28
+      ]
+    },
+    {
+      "id": "tree-02.trunk",
+      "min_enu_m": [
+        -1.319,
+        -1.069,
+        0.0
+      ],
+      "max_enu_m": [
+        -0.881,
+        -0.631,
+        4.552
+      ],
+      "role": "TRUNK",
+      "color_rgb": [
+        0.3,
+        0.205,
+        0.12
+      ]
+    },
+    {
+      "id": "tree-02.canopy-0",
+      "min_enu_m": [
+        -1.98,
+        -1.704,
+        4.252
+      ],
+      "max_enu_m": [
+        -0.22,
+        0.004,
+        4.672
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.27,
+        0.46,
+        0.22
+      ]
+    },
+    {
+      "id": "tree-02.canopy-1",
+      "min_enu_m": [
+        -1.926,
+        -1.741,
+        4.522
+      ],
+      "max_enu_m": [
+        -0.274,
+        0.041,
+        4.942
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.31,
+        0.51,
+        0.25
+      ]
+    },
+    {
+      "id": "tree-02.canopy-2",
+      "min_enu_m": [
+        -1.706,
+        -1.447,
+        4.792
+      ],
+      "max_enu_m": [
+        -0.494,
+        -0.253,
+        5.212
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.35,
+        0.56,
+        0.28
+      ]
+    },
+    {
+      "id": "tree-03.trunk",
+      "min_enu_m": [
+        -6.616,
+        -5.016,
+        0.0
+      ],
+      "max_enu_m": [
+        -6.184,
+        -4.584,
+        4.747
+      ],
+      "role": "TRUNK",
+      "color_rgb": [
+        0.3,
+        0.205,
+        0.12
+      ]
+    },
+    {
+      "id": "tree-03.canopy-0",
+      "min_enu_m": [
+        -7.396,
+        -5.733,
+        4.447
+      ],
+      "max_enu_m": [
+        -5.404,
+        -3.867,
+        4.867
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.27,
+        0.46,
+        0.22
+      ]
+    },
+    {
+      "id": "tree-03.canopy-1",
+      "min_enu_m": [
+        -7.115,
+        -5.611,
+        4.717
+      ],
+      "max_enu_m": [
+        -5.685,
+        -3.989,
+        5.137
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.31,
+        0.51,
+        0.25
+      ]
+    },
+    {
+      "id": "tree-03.canopy-2",
+      "min_enu_m": [
+        -7.116,
+        -5.472,
+        4.987
+      ],
+      "max_enu_m": [
+        -5.684,
+        -4.128,
+        5.407
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.35,
+        0.56,
+        0.28
+      ]
+    },
+    {
+      "id": "tree-04.trunk",
+      "min_enu_m": [
+        -5.906,
+        4.294,
+        0.0
+      ],
+      "max_enu_m": [
+        -5.494,
+        4.706,
+        4.707
+      ],
+      "role": "TRUNK",
+      "color_rgb": [
+        0.3,
+        0.205,
+        0.12
+      ]
+    },
+    {
+      "id": "tree-04.canopy-0",
+      "min_enu_m": [
+        -6.594,
+        3.669,
+        4.407
+      ],
+      "max_enu_m": [
+        -4.806,
+        5.331,
+        4.827
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.27,
+        0.46,
+        0.22
+      ]
+    },
+    {
+      "id": "tree-04.canopy-1",
+      "min_enu_m": [
+        -6.542,
+        3.784,
+        4.677
+      ],
+      "max_enu_m": [
+        -4.858,
+        5.216,
+        5.097
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.31,
+        0.51,
+        0.25
+      ]
+    },
+    {
+      "id": "tree-04.canopy-2",
+      "min_enu_m": [
+        -6.395,
+        3.843,
+        4.947
+      ],
+      "max_enu_m": [
+        -5.005,
+        5.157,
+        5.367
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.35,
+        0.56,
+        0.28
+      ]
+    },
+    {
+      "id": "tree-05.trunk",
+      "min_enu_m": [
+        4.18,
+        3.38,
+        0.0
+      ],
+      "max_enu_m": [
+        4.62,
+        3.82,
+        4.675
+      ],
+      "role": "TRUNK",
+      "color_rgb": [
+        0.3,
+        0.205,
+        0.12
+      ]
+    },
+    {
+      "id": "tree-05.canopy-0",
+      "min_enu_m": [
+        3.443,
+        2.697,
+        4.375
+      ],
+      "max_enu_m": [
+        5.357,
+        4.503,
+        4.795
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.27,
+        0.46,
+        0.22
+      ]
+    },
+    {
+      "id": "tree-05.canopy-1",
+      "min_enu_m": [
+        3.658,
+        2.89,
+        4.645
+      ],
+      "max_enu_m": [
+        5.142,
+        4.31,
+        5.065
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.31,
+        0.51,
+        0.25
+      ]
+    },
+    {
+      "id": "tree-05.canopy-2",
+      "min_enu_m": [
+        3.713,
+        3.038,
+        4.915
+      ],
+      "max_enu_m": [
+        5.087,
+        4.162,
+        5.335
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.35,
+        0.56,
+        0.28
+      ]
+    },
+    {
+      "id": "tree-06.trunk",
+      "min_enu_m": [
+        5.273,
+        3.973,
+        0.0
+      ],
+      "max_enu_m": [
+        5.727,
+        4.427,
+        4.671
+      ],
+      "role": "TRUNK",
+      "color_rgb": [
+        0.3,
+        0.205,
+        0.12
+      ]
+    },
+    {
+      "id": "tree-06.canopy-0",
+      "min_enu_m": [
+        4.558,
+        3.23,
+        4.371
+      ],
+      "max_enu_m": [
+        6.442,
+        5.17,
+        4.791
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.27,
+        0.46,
+        0.22
+      ]
+    },
+    {
+      "id": "tree-06.canopy-1",
+      "min_enu_m": [
+        4.718,
+        3.449,
+        4.641
+      ],
+      "max_enu_m": [
+        6.282,
+        4.951,
+        5.061
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.31,
+        0.51,
+        0.25
+      ]
+    },
+    {
+      "id": "tree-06.canopy-2",
+      "min_enu_m": [
+        4.773,
+        3.552,
+        4.911
+      ],
+      "max_enu_m": [
+        6.227,
+        4.848,
+        5.331
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.35,
+        0.56,
+        0.28
+      ]
+    },
+    {
+      "id": "tree-07.trunk",
+      "min_enu_m": [
+        3.188,
+        -6.012,
+        0.0
+      ],
+      "max_enu_m": [
+        3.612,
+        -5.588,
+        4.692
+      ],
+      "role": "TRUNK",
+      "color_rgb": [
+        0.3,
+        0.205,
+        0.12
+      ]
+    },
+    {
+      "id": "tree-07.canopy-0",
+      "min_enu_m": [
+        2.391,
+        -6.64,
+        4.392
+      ],
+      "max_enu_m": [
+        4.409,
+        -4.96,
+        4.812
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.27,
+        0.46,
+        0.22
+      ]
+    },
+    {
+      "id": "tree-07.canopy-1",
+      "min_enu_m": [
+        2.655,
+        -6.55,
+        4.662
+      ],
+      "max_enu_m": [
+        4.145,
+        -5.05,
+        5.082
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.31,
+        0.51,
+        0.25
+      ]
+    },
+    {
+      "id": "tree-07.canopy-2",
+      "min_enu_m": [
+        2.771,
+        -6.403,
+        4.932
+      ],
+      "max_enu_m": [
+        4.029,
+        -5.197,
+        5.352
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.35,
+        0.56,
+        0.28
+      ]
+    },
+    {
+      "id": "tree-08.trunk",
+      "min_enu_m": [
+        6.587,
+        -4.913,
+        0.0
+      ],
+      "max_enu_m": [
+        7.013,
+        -4.487,
+        4.56
+      ],
+      "role": "TRUNK",
+      "color_rgb": [
+        0.3,
+        0.205,
+        0.12
+      ]
+    },
+    {
+      "id": "tree-08.canopy-0",
+      "min_enu_m": [
+        5.772,
+        -5.584,
+        4.26
+      ],
+      "max_enu_m": [
+        7.828,
+        -3.816,
+        4.68
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.27,
+        0.46,
+        0.22
+      ]
+    },
+    {
+      "id": "tree-08.canopy-1",
+      "min_enu_m": [
+        6.088,
+        -5.505,
+        4.53
+      ],
+      "max_enu_m": [
+        7.512,
+        -3.895,
+        4.95
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.31,
+        0.51,
+        0.25
+      ]
+    },
+    {
+      "id": "tree-08.canopy-2",
+      "min_enu_m": [
+        6.094,
+        -5.302,
+        4.8
+      ],
+      "max_enu_m": [
+        7.506,
+        -4.098,
+        5.22
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.35,
+        0.56,
+        0.28
+      ]
+    },
+    {
+      "id": "tree-09.trunk",
+      "min_enu_m": [
+        -6.902,
+        -0.002,
+        0.0
+      ],
+      "max_enu_m": [
+        -6.498,
+        0.402,
+        4.746
+      ],
+      "role": "TRUNK",
+      "color_rgb": [
+        0.3,
+        0.205,
+        0.12
+      ]
+    },
+    {
+      "id": "tree-09.canopy-0",
+      "min_enu_m": [
+        -7.679,
+        -0.816,
+        4.446
+      ],
+      "max_enu_m": [
+        -5.721,
+        1.216,
+        4.866
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.27,
+        0.46,
+        0.22
+      ]
+    },
+    {
+      "id": "tree-09.canopy-1",
+      "min_enu_m": [
+        -7.526,
+        -0.483,
+        4.716
+      ],
+      "max_enu_m": [
+        -5.874,
+        0.883,
+        5.136
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.31,
+        0.51,
+        0.25
+      ]
+    },
+    {
+      "id": "tree-09.canopy-2",
+      "min_enu_m": [
+        -7.325,
+        -0.454,
+        4.986
+      ],
+      "max_enu_m": [
+        -6.075,
+        0.854,
+        5.406
+      ],
+      "role": "CANOPY",
+      "color_rgb": [
+        0.35,
+        0.56,
+        0.28
+      ]
+    }
+  ],
+  "patrol": {
+    "dwell_s": 3.0,
+    "position_tolerance_m": 0.03,
+    "speed_tolerance_mps": 0.02,
+    "targets": [
+      {
+        "id": "inspection-1",
+        "kind": "INSPECT",
+        "position_enu_m": [
+          -3.0,
+          1.0,
+          2.5
+        ]
+      },
+      {
+        "id": "inspection-2",
+        "kind": "INSPECT",
+        "position_enu_m": [
+          1.0,
+          1.0,
+          2.5
+        ]
+      },
+      {
+        "id": "inspection-3",
+        "kind": "INSPECT",
+        "position_enu_m": [
+          1.0,
+          -3.0,
+          2.5
+        ]
+      },
+      {
+        "id": "home",
+        "kind": "RETURN_HOME",
+        "position_enu_m": [
+          -3.0,
+          -3.0,
+          2.5
+        ]
+      }
+    ]
+  },
+  "gates": {
+    "tree_count": 9,
+    "minimum_local_plans": 16,
+    "minimum_map_revisions": 2,
+    "required_inspections": 3,
+    "required_return_home": true
+  },
+  "geometry_sha256": "c85cb33b9e24d8aab35c1be4ff8b7256f8e8a74104e370e5d7a5d04592895aa8"
+}

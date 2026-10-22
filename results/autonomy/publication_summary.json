@@ -1,0 +1,249 @@
+{
+  "publication_date": "2026-10-22",
+  "scope": "Portable summary only; source reports and raw evidence remain local. See docs/navigation/github_delivery.md. Characterized failures are not flight passes.",
+  "results": {
+    "phase7_v2_acceptance": {
+      "status": "PASS_G7_V2",
+      "summary": {
+        "groups": {
+          "known_truth": {
+            "declared": 20,
+            "finished": 20,
+            "passed": 20,
+            "failed": 0
+          },
+          "known_estimated": {
+            "declared": 20,
+            "finished": 20,
+            "passed": 20,
+            "failed": 0
+          },
+          "observed_truth": {
+            "declared": 20,
+            "finished": 20,
+            "passed": 20,
+            "failed": 0
+          },
+          "observed_estimated": {
+            "declared": 20,
+            "finished": 20,
+            "passed": 20,
+            "failed": 0
+          }
+        },
+        "primary_finished": 80,
+        "primary_passed": 80,
+        "repeat_finished": 4,
+        "tasks_declared": 84
+      },
+      "local_report_sha256": "67ce3de4dfc4aa1bfc5931f7661edfa6b9ff643df685844d91efbd07a1658dca"
+    },
+    "takeoff_startup_development": {
+      "status": "PASS_TAKEOFF_DEVELOPMENT",
+      "summary": {
+        "finished": 9,
+        "evidence_passed": 9,
+        "primary_completed": 6,
+        "expected_rejections": 2,
+        "repeat_identical": 1
+      },
+      "local_report_sha256": "768354e230c202d57f03136f8a7470c853422098bf5da57b5878298f190456d1",
+      "tests_passed": 91,
+      "maximum_airborne_acceleration_mps2": 0.46216653576363853
+    },
+    "covariance_matching_development": {
+      "status": "COVARIANCE_MATCHING_IMPLEMENTED_AND_CHARACTERIZED",
+      "summary": {
+        "finished": 12,
+        "evidence_passed": 12,
+        "primary_completed": 2,
+        "characterized_failed_flights": 10,
+        "full_flights_completed": 2,
+        "repeat_identical": 1
+      },
+      "local_report_sha256": "30f2b9e1d13c1c223b0ad59e2b9a811ff3929a8af9d614335c57aabd6af543c2",
+      "tests_passed": 100,
+      "statistical_records": 8192,
+      "flight_outcomes": [
+        {
+          "task": "cov_known_medium",
+          "seed": 20261021081,
+          "flight_status": "COMPLETED",
+          "category": "FULL_FLIGHT_PASS",
+          "reason": "",
+          "simulated_duration_s": 180.4
+        },
+        {
+          "task": "cov_observed_zero",
+          "seed": 20261021082,
+          "flight_status": "COMPLETED",
+          "category": "FULL_FLIGHT_PASS",
+          "reason": "",
+          "simulated_duration_s": 211.641
+        },
+        {
+          "task": "cov_observed_low",
+          "seed": 20261021082,
+          "flight_status": "FAILED",
+          "category": "ORIGINAL_NIS_GATE_REJECTED",
+          "reason": "NavigationEstimateRejected('Aiding innovation rejected: NIS=17.03792065343627')",
+          "simulated_duration_s": 8.5
+        },
+        {
+          "task": "cov_observed_medium",
+          "seed": 20261021082,
+          "flight_status": "FAILED",
+          "category": "ORIGINAL_NIS_GATE_REJECTED",
+          "reason": "NavigationEstimateRejected('Aiding innovation rejected: NIS=17.044355721859944')",
+          "simulated_duration_s": 8.5
+        },
+        {
+          "task": "cov_observed_high",
+          "seed": 20261021082,
+          "flight_status": "FAILED",
+          "category": "BOOTSTRAP_CERTIFICATION_REJECTED",
+          "reason": "MissionTerminated('TAKEOFF_BOOTSTRAP_UNCERTIFIED')",
+          "simulated_duration_s": 3.0100000000000002
+        },
+        {
+          "task": "cov_observed_gps_scale",
+          "seed": 20261021082,
+          "flight_status": "FAILED",
+          "category": "BOOTSTRAP_CERTIFICATION_REJECTED",
+          "reason": "MissionTerminated('TAKEOFF_BOOTSTRAP_UNCERTIFIED')",
+          "simulated_duration_s": 3.0100000000000002
+        },
+        {
+          "task": "cov_observed_medium_seed2",
+          "seed": 20261021083,
+          "flight_status": "FAILED",
+          "category": "ORIGINAL_NIS_GATE_REJECTED",
+          "reason": "NavigationEstimateRejected('Aiding innovation rejected: NIS=20.03642447583644')",
+          "simulated_duration_s": 153.15
+        },
+        {
+          "task": "cov_observed_medium_seed3",
+          "seed": 20261021084,
+          "flight_status": "FAILED",
+          "category": "ORIGINAL_NIS_GATE_REJECTED",
+          "reason": "NavigationEstimateRejected('Aiding innovation rejected: NIS=20.842520300552156')",
+          "simulated_duration_s": 47.65
+        },
+        {
+          "task": "cov_observed_medium_repeat",
+          "seed": 20261021082,
+          "flight_status": "FAILED",
+          "category": "ORIGINAL_NIS_GATE_REJECTED",
+          "reason": "NavigationEstimateRejected('Aiding innovation rejected: NIS=17.044355721859944')",
+          "simulated_duration_s": 8.5
+        },
+        {
+          "task": "cov_observed_high_seed2",
+          "seed": 20261022011,
+          "flight_status": "FAILED",
+          "category": "BOOTSTRAP_CERTIFICATION_REJECTED",
+          "reason": "MissionTerminated('TAKEOFF_BOOTSTRAP_UNCERTIFIED')",
+          "simulated_duration_s": 3.0100000000000002
+        },
+        {
+          "task": "cov_observed_high_seed3",
+          "seed": 20261022012,
+          "flight_status": "FAILED",
+          "category": "BOOTSTRAP_CERTIFICATION_REJECTED",
+          "reason": "MissionTerminated('TAKEOFF_BOOTSTRAP_UNCERTIFIED')",
+          "simulated_duration_s": 3.0100000000000002
+        },
+        {
+          "task": "cov_observed_gps_scale_seed2",
+          "seed": 20261022013,
+          "flight_status": "FAILED",
+          "category": "BOOTSTRAP_CERTIFICATION_REJECTED",
+          "reason": "MissionTerminated('TAKEOFF_BOOTSTRAP_UNCERTIFIED')",
+          "simulated_duration_s": 3.0100000000000002
+        }
+      ],
+      "statistical_groups": {
+        "low:legacy": {
+          "trials": 1024,
+          "innovation_trials": 1024,
+          "pre_innovation_rejections": 0,
+          "innovation_rejections": 0,
+          "all_trial_rejections": 0,
+          "nis_mean_including_rejected_innovations": 0.11117678347516878,
+          "nis_max_including_rejected_innovations": 0.579910292539116,
+          "initial_5cm_gate_violations": 0
+        },
+        "low:matched": {
+          "trials": 1024,
+          "innovation_trials": 1024,
+          "pre_innovation_rejections": 0,
+          "innovation_rejections": 0,
+          "all_trial_rejections": 0,
+          "nis_mean_including_rejected_innovations": 2.866917378309849,
+          "nis_max_including_rejected_innovations": 14.953697521505498,
+          "initial_5cm_gate_violations": 0
+        },
+        "medium:legacy": {
+          "trials": 1024,
+          "innovation_trials": 1024,
+          "pre_innovation_rejections": 0,
+          "innovation_rejections": 0,
+          "all_trial_rejections": 0,
+          "nis_mean_including_rejected_innovations": 0.6948637060090713,
+          "nis_max_including_rejected_innovations": 3.624222244118285,
+          "initial_5cm_gate_violations": 0
+        },
+        "medium:matched": {
+          "trials": 1024,
+          "innovation_trials": 1024,
+          "pre_innovation_rejections": 0,
+          "innovation_rejections": 0,
+          "all_trial_rejections": 0,
+          "nis_mean_including_rejected_innovations": 2.8670756883401354,
+          "nis_max_including_rejected_innovations": 14.95330530520965,
+          "initial_5cm_gate_violations": 0
+        },
+        "high:legacy": {
+          "trials": 1024,
+          "innovation_trials": 1022,
+          "pre_innovation_rejections": 2,
+          "innovation_rejections": 231,
+          "all_trial_rejections": 233,
+          "nis_mean_including_rejected_innovations": 11.127633069948917,
+          "nis_max_including_rejected_innovations": 57.98058960820899,
+          "initial_5cm_gate_violations": 96
+        },
+        "high:matched": {
+          "trials": 1024,
+          "innovation_trials": 1022,
+          "pre_innovation_rejections": 2,
+          "innovation_rejections": 0,
+          "all_trial_rejections": 2,
+          "nis_mean_including_rejected_innovations": 2.8696286212695403,
+          "nis_max_including_rejected_innovations": 14.951602909544018,
+          "initial_5cm_gate_violations": 96
+        },
+        "gps_scale:legacy": {
+          "trials": 1024,
+          "innovation_trials": 1022,
+          "pre_innovation_rejections": 2,
+          "innovation_rejections": 1022,
+          "all_trial_rejections": 1024,
+          "nis_mean_including_rejected_innovations": 6954.958080207246,
+          "nis_max_including_rejected_innovations": 36233.670554087475,
+          "initial_5cm_gate_violations": 1024
+        },
+        "gps_scale:matched": {
+          "trials": 1024,
+          "innovation_trials": 1022,
+          "pre_innovation_rejections": 2,
+          "innovation_rejections": 0,
+          "all_trial_rejections": 2,
+          "nis_mean_including_rejected_innovations": 2.8697095621243416,
+          "nis_max_including_rejected_innovations": 14.949885758649579,
+          "initial_5cm_gate_violations": 1024
+        }
+      }
+    }
+  }
+}

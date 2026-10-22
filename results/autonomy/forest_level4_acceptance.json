@@ -1,0 +1,1591 @@
+{
+  "schema": "quadcontrol.autonomy.forest_level4.acceptance.v1",
+  "status": "PASS",
+  "client_date": "2026-10-21",
+  "frozen_before_physical_runs": "2026-10-21",
+  "scope": "LEVEL4_DEVELOPMENT_NOT_PHASE7_INDEPENDENT_ACCEPTANCE",
+  "spec": {
+    "id": "forest_level4_patrol",
+    "protocol_id": "forest-level4-patrol-v1",
+    "frozen_before_physical_runs": "2026-10-21",
+    "base_mission_protocol_sha256": "0a2e94876ad2dc3d2c5d5978747c142a49f53688e68650e36dcb449f72dfc32c",
+    "level": 4,
+    "seed": 2026102104,
+    "style": "SOLID_BLOCK_CANOPY",
+    "world_min_enu_m": [
+      -10.0,
+      -10.0,
+      0.0
+    ],
+    "world_max_enu_m": [
+      10.0,
+      10.0,
+      6.0
+    ],
+    "start_m": [
+      -3.0,
+      -3.0,
+      2.5
+    ],
+    "goal_m": [
+      -3.0,
+      -3.0,
+      2.5
+    ],
+    "clearing_radius_m": 1.5,
+    "trees": [
+      {
+        "id": "tree-01",
+        "center_xy_m": [
+          -1.0,
+          -1.0
+        ],
+        "component_ids": [
+          "tree-01.trunk",
+          "tree-01.canopy-0",
+          "tree-01.canopy-1",
+          "tree-01.canopy-2"
+        ]
+      },
+      {
+        "id": "tree-02",
+        "center_xy_m": [
+          -1.1,
+          -0.85
+        ],
+        "component_ids": [
+          "tree-02.trunk",
+          "tree-02.canopy-0",
+          "tree-02.canopy-1",
+          "tree-02.canopy-2"
+        ]
+      },
+      {
+        "id": "tree-03",
+        "center_xy_m": [
+          -6.4,
+          -4.8
+        ],
+        "component_ids": [
+          "tree-03.trunk",
+          "tree-03.canopy-0",
+          "tree-03.canopy-1",
+          "tree-03.canopy-2"
+        ]
+      },
+      {
+        "id": "tree-04",
+        "center_xy_m": [
+          -5.7,
+          4.5
+        ],
+        "component_ids": [
+          "tree-04.trunk",
+          "tree-04.canopy-0",
+          "tree-04.canopy-1",
+          "tree-04.canopy-2"
+        ]
+      },
+      {
+        "id": "tree-05",
+        "center_xy_m": [
+          4.4,
+          3.6
+        ],
+        "component_ids": [
+          "tree-05.trunk",
+          "tree-05.canopy-0",
+          "tree-05.canopy-1",
+          "tree-05.canopy-2"
+        ]
+      },
+      {
+        "id": "tree-06",
+        "center_xy_m": [
+          5.5,
+          4.2
+        ],
+        "component_ids": [
+          "tree-06.trunk",
+          "tree-06.canopy-0",
+          "tree-06.canopy-1",
+          "tree-06.canopy-2"
+        ]
+      },
+      {
+        "id": "tree-07",
+        "center_xy_m": [
+          3.4,
+          -5.8
+        ],
+        "component_ids": [
+          "tree-07.trunk",
+          "tree-07.canopy-0",
+          "tree-07.canopy-1",
+          "tree-07.canopy-2"
+        ]
+      },
+      {
+        "id": "tree-08",
+        "center_xy_m": [
+          6.8,
+          -4.7
+        ],
+        "component_ids": [
+          "tree-08.trunk",
+          "tree-08.canopy-0",
+          "tree-08.canopy-1",
+          "tree-08.canopy-2"
+        ]
+      },
+      {
+        "id": "tree-09",
+        "center_xy_m": [
+          -6.7,
+          0.2
+        ],
+        "component_ids": [
+          "tree-09.trunk",
+          "tree-09.canopy-0",
+          "tree-09.canopy-1",
+          "tree-09.canopy-2"
+        ]
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "tree-01.trunk",
+        "min_enu_m": [
+          -1.226,
+          -1.226,
+          0.0
+        ],
+        "max_enu_m": [
+          -0.774,
+          -0.774,
+          4.614
+        ],
+        "role": "TRUNK",
+        "color_rgb": [
+          0.3,
+          0.205,
+          0.12
+        ]
+      },
+      {
+        "id": "tree-01.canopy-0",
+        "min_enu_m": [
+          -1.939,
+          -1.998,
+          4.314
+        ],
+        "max_enu_m": [
+          -0.061,
+          -0.002,
+          4.734
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.27,
+          0.46,
+          0.22
+        ]
+      },
+      {
+        "id": "tree-01.canopy-1",
+        "min_enu_m": [
+          -1.806,
+          -1.681,
+          4.584
+        ],
+        "max_enu_m": [
+          -0.194,
+          -0.319,
+          5.004
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.31,
+          0.51,
+          0.25
+        ]
+      },
+      {
+        "id": "tree-01.canopy-2",
+        "min_enu_m": [
+          -1.631,
+          -1.616,
+          4.854
+        ],
+        "max_enu_m": [
+          -0.369,
+          -0.384,
+          5.274
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.35,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "id": "tree-02.trunk",
+        "min_enu_m": [
+          -1.319,
+          -1.069,
+          0.0
+        ],
+        "max_enu_m": [
+          -0.881,
+          -0.631,
+          4.552
+        ],
+        "role": "TRUNK",
+        "color_rgb": [
+          0.3,
+          0.205,
+          0.12
+        ]
+      },
+      {
+        "id": "tree-02.canopy-0",
+        "min_enu_m": [
+          -1.98,
+          -1.704,
+          4.252
+        ],
+        "max_enu_m": [
+          -0.22,
+          0.004,
+          4.672
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.27,
+          0.46,
+          0.22
+        ]
+      },
+      {
+        "id": "tree-02.canopy-1",
+        "min_enu_m": [
+          -1.926,
+          -1.741,
+          4.522
+        ],
+        "max_enu_m": [
+          -0.274,
+          0.041,
+          4.942
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.31,
+          0.51,
+          0.25
+        ]
+      },
+      {
+        "id": "tree-02.canopy-2",
+        "min_enu_m": [
+          -1.706,
+          -1.447,
+          4.792
+        ],
+        "max_enu_m": [
+          -0.494,
+          -0.253,
+          5.212
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.35,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "id": "tree-03.trunk",
+        "min_enu_m": [
+          -6.616,
+          -5.016,
+          0.0
+        ],
+        "max_enu_m": [
+          -6.184,
+          -4.584,
+          4.747
+        ],
+        "role": "TRUNK",
+        "color_rgb": [
+          0.3,
+          0.205,
+          0.12
+        ]
+      },
+      {
+        "id": "tree-03.canopy-0",
+        "min_enu_m": [
+          -7.396,
+          -5.733,
+          4.447
+        ],
+        "max_enu_m": [
+          -5.404,
+          -3.867,
+          4.867
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.27,
+          0.46,
+          0.22
+        ]
+      },
+      {
+        "id": "tree-03.canopy-1",
+        "min_enu_m": [
+          -7.115,
+          -5.611,
+          4.717
+        ],
+        "max_enu_m": [
+          -5.685,
+          -3.989,
+          5.137
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.31,
+          0.51,
+          0.25
+        ]
+      },
+      {
+        "id": "tree-03.canopy-2",
+        "min_enu_m": [
+          -7.116,
+          -5.472,
+          4.987
+        ],
+        "max_enu_m": [
+          -5.684,
+          -4.128,
+          5.407
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.35,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "id": "tree-04.trunk",
+        "min_enu_m": [
+          -5.906,
+          4.294,
+          0.0
+        ],
+        "max_enu_m": [
+          -5.494,
+          4.706,
+          4.707
+        ],
+        "role": "TRUNK",
+        "color_rgb": [
+          0.3,
+          0.205,
+          0.12
+        ]
+      },
+      {
+        "id": "tree-04.canopy-0",
+        "min_enu_m": [
+          -6.594,
+          3.669,
+          4.407
+        ],
+        "max_enu_m": [
+          -4.806,
+          5.331,
+          4.827
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.27,
+          0.46,
+          0.22
+        ]
+      },
+      {
+        "id": "tree-04.canopy-1",
+        "min_enu_m": [
+          -6.542,
+          3.784,
+          4.677
+        ],
+        "max_enu_m": [
+          -4.858,
+          5.216,
+          5.097
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.31,
+          0.51,
+          0.25
+        ]
+      },
+      {
+        "id": "tree-04.canopy-2",
+        "min_enu_m": [
+          -6.395,
+          3.843,
+          4.947
+        ],
+        "max_enu_m": [
+          -5.005,
+          5.157,
+          5.367
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.35,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "id": "tree-05.trunk",
+        "min_enu_m": [
+          4.18,
+          3.38,
+          0.0
+        ],
+        "max_enu_m": [
+          4.62,
+          3.82,
+          4.675
+        ],
+        "role": "TRUNK",
+        "color_rgb": [
+          0.3,
+          0.205,
+          0.12
+        ]
+      },
+      {
+        "id": "tree-05.canopy-0",
+        "min_enu_m": [
+          3.443,
+          2.697,
+          4.375
+        ],
+        "max_enu_m": [
+          5.357,
+          4.503,
+          4.795
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.27,
+          0.46,
+          0.22
+        ]
+      },
+      {
+        "id": "tree-05.canopy-1",
+        "min_enu_m": [
+          3.658,
+          2.89,
+          4.645
+        ],
+        "max_enu_m": [
+          5.142,
+          4.31,
+          5.065
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.31,
+          0.51,
+          0.25
+        ]
+      },
+      {
+        "id": "tree-05.canopy-2",
+        "min_enu_m": [
+          3.713,
+          3.038,
+          4.915
+        ],
+        "max_enu_m": [
+          5.087,
+          4.162,
+          5.335
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.35,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "id": "tree-06.trunk",
+        "min_enu_m": [
+          5.273,
+          3.973,
+          0.0
+        ],
+        "max_enu_m": [
+          5.727,
+          4.427,
+          4.671
+        ],
+        "role": "TRUNK",
+        "color_rgb": [
+          0.3,
+          0.205,
+          0.12
+        ]
+      },
+      {
+        "id": "tree-06.canopy-0",
+        "min_enu_m": [
+          4.558,
+          3.23,
+          4.371
+        ],
+        "max_enu_m": [
+          6.442,
+          5.17,
+          4.791
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.27,
+          0.46,
+          0.22
+        ]
+      },
+      {
+        "id": "tree-06.canopy-1",
+        "min_enu_m": [
+          4.718,
+          3.449,
+          4.641
+        ],
+        "max_enu_m": [
+          6.282,
+          4.951,
+          5.061
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.31,
+          0.51,
+          0.25
+        ]
+      },
+      {
+        "id": "tree-06.canopy-2",
+        "min_enu_m": [
+          4.773,
+          3.552,
+          4.911
+        ],
+        "max_enu_m": [
+          6.227,
+          4.848,
+          5.331
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.35,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "id": "tree-07.trunk",
+        "min_enu_m": [
+          3.188,
+          -6.012,
+          0.0
+        ],
+        "max_enu_m": [
+          3.612,
+          -5.588,
+          4.692
+        ],
+        "role": "TRUNK",
+        "color_rgb": [
+          0.3,
+          0.205,
+          0.12
+        ]
+      },
+      {
+        "id": "tree-07.canopy-0",
+        "min_enu_m": [
+          2.391,
+          -6.64,
+          4.392
+        ],
+        "max_enu_m": [
+          4.409,
+          -4.96,
+          4.812
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.27,
+          0.46,
+          0.22
+        ]
+      },
+      {
+        "id": "tree-07.canopy-1",
+        "min_enu_m": [
+          2.655,
+          -6.55,
+          4.662
+        ],
+        "max_enu_m": [
+          4.145,
+          -5.05,
+          5.082
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.31,
+          0.51,
+          0.25
+        ]
+      },
+      {
+        "id": "tree-07.canopy-2",
+        "min_enu_m": [
+          2.771,
+          -6.403,
+          4.932
+        ],
+        "max_enu_m": [
+          4.029,
+          -5.197,
+          5.352
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.35,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "id": "tree-08.trunk",
+        "min_enu_m": [
+          6.587,
+          -4.913,
+          0.0
+        ],
+        "max_enu_m": [
+          7.013,
+          -4.487,
+          4.56
+        ],
+        "role": "TRUNK",
+        "color_rgb": [
+          0.3,
+          0.205,
+          0.12
+        ]
+      },
+      {
+        "id": "tree-08.canopy-0",
+        "min_enu_m": [
+          5.772,
+          -5.584,
+          4.26
+        ],
+        "max_enu_m": [
+          7.828,
+          -3.816,
+          4.68
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.27,
+          0.46,
+          0.22
+        ]
+      },
+      {
+        "id": "tree-08.canopy-1",
+        "min_enu_m": [
+          6.088,
+          -5.505,
+          4.53
+        ],
+        "max_enu_m": [
+          7.512,
+          -3.895,
+          4.95
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.31,
+          0.51,
+          0.25
+        ]
+      },
+      {
+        "id": "tree-08.canopy-2",
+        "min_enu_m": [
+          6.094,
+          -5.302,
+          4.8
+        ],
+        "max_enu_m": [
+          7.506,
+          -4.098,
+          5.22
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.35,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "id": "tree-09.trunk",
+        "min_enu_m": [
+          -6.902,
+          -0.002,
+          0.0
+        ],
+        "max_enu_m": [
+          -6.498,
+          0.402,
+          4.746
+        ],
+        "role": "TRUNK",
+        "color_rgb": [
+          0.3,
+          0.205,
+          0.12
+        ]
+      },
+      {
+        "id": "tree-09.canopy-0",
+        "min_enu_m": [
+          -7.679,
+          -0.816,
+          4.446
+        ],
+        "max_enu_m": [
+          -5.721,
+          1.216,
+          4.866
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.27,
+          0.46,
+          0.22
+        ]
+      },
+      {
+        "id": "tree-09.canopy-1",
+        "min_enu_m": [
+          -7.526,
+          -0.483,
+          4.716
+        ],
+        "max_enu_m": [
+          -5.874,
+          0.883,
+          5.136
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.31,
+          0.51,
+          0.25
+        ]
+      },
+      {
+        "id": "tree-09.canopy-2",
+        "min_enu_m": [
+          -7.325,
+          -0.454,
+          4.986
+        ],
+        "max_enu_m": [
+          -6.075,
+          0.854,
+          5.406
+        ],
+        "role": "CANOPY",
+        "color_rgb": [
+          0.35,
+          0.56,
+          0.28
+        ]
+      }
+    ],
+    "patrol": {
+      "dwell_s": 3.0,
+      "position_tolerance_m": 0.03,
+      "speed_tolerance_mps": 0.02,
+      "targets": [
+        {
+          "id": "inspection-1",
+          "kind": "INSPECT",
+          "position_enu_m": [
+            -3.0,
+            1.0,
+            2.5
+          ]
+        },
+        {
+          "id": "inspection-2",
+          "kind": "INSPECT",
+          "position_enu_m": [
+            1.0,
+            1.0,
+            2.5
+          ]
+        },
+        {
+          "id": "inspection-3",
+          "kind": "INSPECT",
+          "position_enu_m": [
+            1.0,
+            -3.0,
+            2.5
+          ]
+        },
+        {
+          "id": "home",
+          "kind": "RETURN_HOME",
+          "position_enu_m": [
+            -3.0,
+            -3.0,
+            2.5
+          ]
+        }
+      ]
+    },
+    "gates": {
+      "tree_count": 9,
+      "minimum_local_plans": 16,
+      "minimum_map_revisions": 2,
+      "required_inspections": 3,
+      "required_return_home": true
+    },
+    "geometry_sha256": "c85cb33b9e24d8aab35c1be4ff8b7256f8e8a74104e370e5d7a5d04592895aa8"
+  },
+  "spec_sha256": "68da2b08913b07f08b9dd8fe9d028b2b6cbc91e649913a8463ff382b87af8eda",
+  "suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\audit-recovery-ccbf68a5cbb64a7a956a37743ff7dbdc\\manifest.json",
+  "suite_sha256": "f1c895f66f6dcd9ba6984b7923149acb9f03a742b06bc8d0f9bd51f4a43a4834",
+  "audit_correction": {
+    "original_suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\acceptance-6b17d1f9cfe24f19837f96dc179c41b5\\manifest.json",
+    "original_suite_sha256": "7c6f8ccabd0c64a76cf9b9bb5ff0ba8ebabd9d840133eaa950e86b25c9150bae",
+    "original_status": "FAILED",
+    "failure": "Auditor used decimated trajectory.csv for a 3001-sample physical dwell gate.",
+    "repair": "Read hashed samples.csv containing every committed 1 ms physical state.",
+    "changed_frozen_closure_files": [
+      "tools/audit_patrol.py"
+    ],
+    "before_sha256": {
+      "tools/audit_patrol.py": "d9508eafd6fcd3fe9a691bb74470e04ccf2a818bf50882888978560a96485920"
+    },
+    "after_sha256": {
+      "tools/audit_patrol.py": "269d8ed874e672f3a68b7f52c5016035862e57ea8daa030bfb28a33066ba7396"
+    },
+    "physical_numerical_config_viewer_identity_unchanged": true,
+    "thresholds_unchanged": true,
+    "physical_flights_reexecuted": false
+  },
+  "source_files_verified": 126,
+  "verified_source_sha256": {
+    "configs/autonomy/forest_level1.json": "17cd5dc2b843231fbbdb1932c6f7b7134fb99dd5577ddf9f237a07d256fd6284",
+    "configs/autonomy/forest_level2.json": "eb5119ef5f84ac940a6f4c7ba09d1654688471a138925c8e73d13aef1189535e",
+    "configs/autonomy/forest_level2_v1.json": "93de1200e79f4947c54b8c2440ef326bcfca2dd9a3793e9d9ba2e93a8ce7a8f1",
+    "configs/autonomy/forest_level3.json": "2f5c18b33fcf660edad1a7c5f3cc53a4fc070a39c541df9a025e41fb9616c692",
+    "configs/autonomy/forest_level4.json": "68da2b08913b07f08b9dd8fe9d028b2b6cbc91e649913a8463ff382b87af8eda",
+    "configs/autonomy/phase1_viewer.json": "e0921cf8fedf4565e87917df9495a60ea850311a838e9a0c120fec3d93ff97e9",
+    "configs/autonomy/phase2_contact_validation.json": "007f70a07cdd4a61fe4461a5fcb577eac6f1c703e1748f3658e2772fbeb291b6",
+    "configs/autonomy/phase2_truth_navigation.json": "ba7d684486ce91898cd951a1d531cc2b6f4e975227b13e4ded142b9953692de7",
+    "configs/autonomy/phase3_estimated_navigation.json": "164a8cccde357dc1177a8a97da88297215a187cf56f752fe34a393e0708e4e71",
+    "configs/autonomy/phase3_estimated_navigation_v1.json": "d59fc7ccbf47d593b72f70648a931fdf064706ac3e17b14a505c3ea82cbfbd94",
+    "configs/autonomy/phase4_known_map.json": "dcbf1acafb9a14498f64bbb87a94b581a5f5285a7ed14a94201c808b57c0a062",
+    "configs/autonomy/phase4_known_map_v1.json": "92a55f29ba1dc902d5f7ba5d1d9afc02e4180010a4944aec74f3080c9414b2af",
+    "configs/autonomy/phase4_known_map_v2.json": "525812b8ddcc12b48da6b436d109ab43593d4d706e332fafaab348ce462adc96",
+    "configs/autonomy/phase5_observed_map.json": "21eab8a5ff5ba1506818b9fc4c2dbf5239661474a54e298c4f3cd8dfb79aae91",
+    "configs/autonomy/phase5_observed_map_v1.json": "9e60bdebf1a98268ee562a93016e79a7f8c843d83ce2df36767184934f60bd70",
+    "configs/autonomy/phase5_observed_map_v2.json": "4d762fa967b4d8975a01697c958505625813aaf1af9e90007fe68569ea2667d0",
+    "configs/autonomy/phase6_mission.json": "0a2e94876ad2dc3d2c5d5978747c142a49f53688e68650e36dcb449f72dfc32c",
+    "configs/autonomy/phase6_mission_v1.json": "9ca9cdc0f5e0433ce0e1ac0a0b1ab046ea8fe324b55d736d05e9709f69cff0a6",
+    "configs/quad_params.yaml": "8999c46f08e5486e04227fd2f5f31fd72367b62c6ffaa62b1f49b20bc1cf00ce",
+    "configs/simulation_params.yaml": "d560629018bd6847ac544d0e25f20660ebc7cb73c2ad2ced7392d6cd2eb50992",
+    "controllers/__init__.py": "1589969d1d6c60fd26dbb472052554eeabe1bf77f411d7c7f7dd6fbe50258835",
+    "controllers/attitude/__init__.py": "c96ce9ac86d3f66feae0b1d6fd6be28e82f3479110f531bbee37b8b895dc6a28",
+    "controllers/attitude/controller.py": "ff8e73c082b9283729233616e787d44f6a6ccb8ca8a0be7eb5982a71b769d995",
+    "controllers/pipeline.py": "54ae16f93ab7698cc12e7e5a13c76452d43514a934a4eb0a05be25215799904b",
+    "controllers/position/__init__.py": "44ac154b342d54bc2903b9897dba065bf7baf2eee3e17a4369b37480cb28a1f5",
+    "controllers/position/altitude.py": "975b61e8db3a0bd8234b4737e47225d9e678a399cdeaa48b45cf4717a611b4a6",
+    "controllers/position/channels.py": "4e789ef9a9e1f5952b9c5a5a7eb64edfa676b238f43f23da1e5e86b6d7a45c34",
+    "controllers/position/controller.py": "59280902aa7650f1de9d72a0c18d3357d9a913eacbe450cf8de28e051abcca75",
+    "controllers/position/orientation.py": "88d30de0b67f143f1926d68c95a9b0be6d290b62486c9a21ffe8fb8ae7b77a11",
+    "controllers/rate/__init__.py": "bced77540406f4dbe1425f6ae59516192fa6721f6f967afacfd0305b94d894e8",
+    "controllers/rate/config.py": "8e1d3e9d7a29b2abf37b69562bf0f1bc47baa1c545e998fe10a053af45886c0c",
+    "controllers/rate/controller.py": "5f5625e9a643b85b0d2671e960af2c51dcb7b83daff27c517aaa73037ea571b6",
+    "controllers/reference.py": "2f9f1c2074eeaf7c85303d085fa0adc51933c6384fd8d5cec23610c37e01e06a",
+    "core/__init__.py": "b269cdd61fbe39e8b5d80d2fed1cd20a55bec14ba017586c0cc4757378346bc3",
+    "core/contracts/__init__.py": "b0c404fa1efe9be03feb5ae89f131535069e0d10019cc07769b8b085a6797f0d",
+    "core/contracts/actuator.py": "98520ebb76a8130b63d0673d341320f1f4afe3fcfd71d8de129572a2eb33bde9",
+    "core/contracts/actuator_policy.py": "26da5e481b803ef5abab5a3226387b4754a04fb8165c079e8821acbaea7c92ad",
+    "core/contracts/consumer_observation_adapter.py": "381cfe24448074dd33692683294e7afdd2eb98102b2473a8aa329c08ac77c680",
+    "core/contracts/depth_measurement.py": "25f83ef22c20306504a04809681579ef5f50d61e2f7ee0574c64502c454d7299",
+    "core/contracts/measurement.py": "ab198490d53a1e03ff99d529c8ff8ad5bfc82e50b4e812d30b39449709c3d210",
+    "core/contracts/navigation_measurement.py": "4abb84470c1db141593268e3de80a7af45f5dbb7823f8c1840df7a705669fb33",
+    "core/contracts/observation.py": "87debd045f17617d10c9bd42cf757b243e0c9c0706fe50d7ef9332c52c75ff8b",
+    "core/contracts/observation_adapter.py": "7817f0746a7fc49c27bc3a6eb8b7b85ff59c691bbcee2da940a0a9967eec3764",
+    "core/dynamics/__init__.py": "0e67ca283f187bb14a6f4871472989eb94ed6c1920c327383ee172192bdd90fe",
+    "core/dynamics/rigid_body.py": "339aa9b7a6de08e1ae8c322f7220761b13e93ab7e00998d4ac6d398385de4f69",
+    "core/mixer/__init__.py": "d65688065ffb94a3ce2cea4b319440ba2b40aa459898e847e94834dc432cc995",
+    "core/mixer/allocation.py": "633470e800d5f1c25e42cad31b3b0d292c437279854d149a5cfec843a0199d59",
+    "core/mixer/geometry.py": "9afbde64460012a893fca1774a2b7ebc2a3431b3fbe0a5e8d4be5fe09202e5d4",
+    "core/motor/__init__.py": "89f505ab830dd9b297f3e34c9a0f56882552780a1910354d62ab57a287580be9",
+    "core/motor/errors.py": "7c89f021cd26294e46d2c6e26e051f173775584e07a380505c168a2ef87cf233",
+    "core/motor/propeller.py": "effd7f46ca54c09e1c0ea1efd4d6fb92bd0250aa46ac24cde26bec1d8d80b693",
+    "core/params/__init__.py": "fc60f4d35342101c5a390994482ef857c413839b0aa79c136b6b469c09cc825d",
+    "core/params/loader.py": "707913ad42c9a429d19e5814431323c38bb8caa143510c0191b12306ad961e7e",
+    "core/params/schema.py": "6f3ab7be4b5108be8249d2cc6c56c25b123bc4836f048ccbfa5b338743bb9d19",
+    "core/state/__init__.py": "97dacd8ef5702c87c3320ce5efde612d5e163233df1b780724266b1f654080a6",
+    "core/state/errors.py": "95bd648390d159a3f3f810565837839f87b9cf3efaa093ae5d6aef5757a8f862",
+    "core/state/quaternion.py": "97df6e59fc4b15fb6628d8e1007f4b52ebbf7e9e0ac3e9a0cf87f671e2c0652f",
+    "core/state/state.py": "c774d5422769292c2d89a574cd99f55ad9c5516ca8cb06471af1a5c26af5432e",
+    "estimation/__init__.py": "069ee02ecb27a2b70789ac2d674290dcc8f3ef22485548cb48a909d07f862ef1",
+    "estimation/attitude/__init__.py": "c6c9e5bee4820983c2c3948040051e6eb68f6d1e9c334d193c907593a1caa0c0",
+    "estimation/attitude/diagnostic.py": "2be20c506c36b6c3406e48b4ca3b59e10b41249df56dc8775077e7ec018e9f91",
+    "estimation/attitude/estimator.py": "bcd22371dc01f3d606d511d9f4db22bd33d304d140e0fcb00df8f33edee43aad",
+    "estimation/model.py": "d9358b5c3c8138d436082e671c8da585f8b52c7694dc7f5eafc5363e64665c38",
+    "estimation/navigation/__init__.py": "e11c7b392556c540a9d5980d59589e28abf28c850ee7fb52fa9c955debad847b",
+    "estimation/navigation/filter.py": "6be5285ed4d0f42be6ac4f81fbb9f429fa6e7526b4875c09fa9f77013ce4a236",
+    "estimation/navigation/gate.py": "055b38f7ee419b2eff772066ab53827810ef62918c7aeace1d53a1eff04e9fcd",
+    "estimation/provider_composition.py": "34685d769e9e2d066a07c74df46dd261f1507c50dc12bb584fae918d052138a2",
+    "navigation/__init__.py": "38bb6a4bb7627725259891f2619586fd9b333c9c10d691ef4789187db3c9f241",
+    "navigation/__main__.py": "7efb6d4589a8481c721620444f9f27da9607bda54d8d892b8e57bdba98e7aa6f",
+    "navigation/beam_volume.py": "babb2ab10a492072e887b99dae5e1683636e637235c903505dc359db87f05f8e",
+    "navigation/benchmark.py": "62af6f10001c73c56935be7b453f9acf15de2e1849e47ec059b2d61fbce60335",
+    "navigation/depth.py": "3a5f7154b29f877548d31b148f795b1d1361f97a68d09fcbb8bb3ae53623d2b4",
+    "navigation/forest.py": "bc39fa9b150b6d50c1f9f7d6899b5b2f3bfe3fd07c5c242cb97a50de7a106e0d",
+    "navigation/forest_challenge.py": "c29fb95caef5f15fd042da38d6dccd316fe3b0de1dc5335ffce0054ab7ac3d50",
+    "navigation/full_mission.py": "ad0f9b4c99b7b40a2688dee95cf60297adea3655d24fae93871eda014aee536c",
+    "navigation/ground.py": "e55229ceb27a758afd6917a70b2184467c72efe66b2771d1837b389b9147ee06",
+    "navigation/known_map.py": "e602b8a8a09a0948b5c4fd133555500251b7aa954422105c05252bdfee72170e",
+    "navigation/mission.py": "7017c09d90b6aa41a19e1f220ebbd7e612caf4c2de778b8ec1080cf802750b8b",
+    "navigation/observed_map.py": "6fc54b48dba67750c6314ccd364365c46f045c6cf38b474c068ecb54e7a65de2",
+    "navigation/online.py": "e2ae63cbf9d9cbb2a3955cebacf2126bcb8cd486e1524d48a7eb040efbf56e25",
+    "navigation/patrol.py": "54bbee0d538243c04d7e7e4ca4245a49f21cb82e1ef1089e42360c4539e30adc",
+    "navigation/planner.py": "1ae3c8702ff4d1ba8439be41f3db1a77f4784be97b1123bf2e9152983b61968a",
+    "navigation/reference.py": "d5888986c87f1a37d2af7a5ec4c3a95a0c9217bb9cfb74a07dd830927aa463b2",
+    "navigation/sensing.py": "854f8dc3cac2b492a20da5f24f71764cb436de3f71a1c4c2c1ca54fadd5ddfa0",
+    "navigation/unknown.py": "599f292287a8447a4b69a6ab2fbed890b95856d455dd815fb137f18c69e8b9b0",
+    "navigation/world.py": "7b6e9d1e79a662e5edc95044a1d581a24d73461739d80087666b293f30f1c364",
+    "simulation/__init__.py": "bbb17f21e6b64d688f878e9db27e34b67240fdbdb347c657e4184f9b5d3e0b59",
+    "simulation/clock.py": "f70db8f68725e1b15b9d085951ede927a41b8a126d634fb620b24beee08856ab",
+    "simulation/dynamics/__init__.py": "0b9f4d47bb7923984d0bdda02aa32fa4203a9771442960c54bcd52826ce8eac9",
+    "simulation/dynamics/model.py": "b5704f92da04534fb2bcac61779ad4cbb74b35c1fb539193f7658c72c8a5c8b1",
+    "simulation/environment/__init__.py": "a57eb2cd41bfcc0ee2bfb04811127d1ea24d07d3d77d5e3303bdf4a36e3ff618",
+    "simulation/environment/model.py": "dc218926363e73473bd8f217746a78502f80fdd23a85951334e88be0d78a5646",
+    "simulation/integrator/__init__.py": "0128894e13488a9d8e816b6e2ab06b978beabf7c6601f51a9188ec381a54fcf6",
+    "simulation/integrator/model.py": "a0f3d07cfc272485abba33b964002f96d3ce78674027e1e5e719c17c2337facb",
+    "simulation/motors/__init__.py": "c05140eca9f70714b37dbdf722d95b75af7ce631148f5e7e20946648f7e04f35",
+    "simulation/motors/model.py": "0fdfc2a3a180e79730d0b3ccc2582fdf091c41138e67d3e4d39823517ac13e08",
+    "simulation/runner/__init__.py": "bae602937eeea40cbe181974892bf02b35ec84b30f19615a1750d04279af7129",
+    "simulation/runner/assembly.py": "9488a0845f98bc14452eb17d0a6f84c9a2f1d37bab9beba0fd1c8a3b3f5b501d",
+    "simulation/runner/closed_loop.py": "4d223d6a8bc7c4b994ff21fdf90fc61f96a68b7895650d522883159141a7594b",
+    "simulation/runner/model.py": "aa2865e7d21e51ef925746abe0de216e7995eaa2a0143f72a588dd9f05613602",
+    "simulation/runner/sensor_context.py": "d9b8bb19c06988dae191eaf0b73c12678af0289de8742d811359f288607c23f2",
+    "simulation/scheduler/__init__.py": "0cf9694123d09e928a1a366dd6f195329569fbe2c93fca5afdfd797678d0329a",
+    "simulation/scheduler/model.py": "3f18ae4d2a68779677862998eac5c886fde56986b1a6e8905918ac13d6ab68df",
+    "simulation/sensors/__init__.py": "90bf98f41a1fb7fc3026f50c43e81be927acea2db526040d7058c9772f173770",
+    "simulation/sensors/model.py": "f458b131823db98b952bb731a0080d58314aaea08f1ea6cac193d424d6f218c5",
+    "tools/accept_patrol.py": "bb2dc099fbfa05d117c9d42aca1a9350c954c087417549e3f53ef4d6ee7f26d3",
+    "tools/accept_viewer.py": "ddad3dcdcaf4f4fbb5a0168e7195d839ef9915accedbb080c91a2cb0f655d99a",
+    "tools/audit_patrol.py": "269d8ed874e672f3a68b7f52c5016035862e57ea8daa030bfb28a33066ba7396",
+    "unity/QuadControlViewer/Assets/Editor/ViewerAcceptance.cs": "927165e115883bf41fa4eadf9c18de556fba759b078aef44b855c39d0320ef50",
+    "unity/QuadControlViewer/Assets/Editor/ViewerBuild.cs": "b4716d88b53a79fbfb2206f5badf3d6446604ee040c6951934f35964241a7603",
+    "unity/QuadControlViewer/Assets/Resources/Viewer/DefaultReplay.bytes": "8ab1fc0a1cff5c45edacc06579fa395fed11de19623d59171e441997e0bf354a",
+    "unity/QuadControlViewer/Assets/Resources/Viewer/ForestSurface.shader": "a7e7e1c1fc1da15bfd2dcda9d72446e70b89aa3cfe3ccbbbb1291fc1b0285778",
+    "unity/QuadControlViewer/Assets/Resources/Viewer/Viewer.uss": "b5ed2c9984129cfdaefc179ac38a29fcb227487578a56dfad4f3ee7e252f4586",
+    "unity/QuadControlViewer/Assets/Resources/Viewer/Viewer.uxml": "60d34155dd011472a0a5be2de156894941e01376296dbf93f9679fa143d68290",
+    "unity/QuadControlViewer/Assets/Resources/Viewer/ViewerTheme.tss": "682e2b1c6cc1d6e332c15f56c840f7d8282cb1e5bc627eb6664580352a752fda",
+    "unity/QuadControlViewer/Assets/Scripts/DisplayContract.cs": "5ac23605a567cb93d4f59f22fcc0ac6faa51575e74f5588711716cb317b644ac",
+    "unity/QuadControlViewer/Assets/Scripts/ForestEnvironment.cs": "e164987668cc2cc6e198664bdb364fe642ab728438eaf72e2015444ebd632318",
+    "unity/QuadControlViewer/Assets/Scripts/ViewerApp.cs": "756c9f773ababd930bfc2bd65ed2f842823377ccb5a6f03e92296d5f505b2674",
+    "unity/QuadControlViewer/Assets/Scripts/ViewerConnection.cs": "2991d4b27402933255ef841108bc499f2edf45617ad0bee59b80d664db034e5e",
+    "unity/QuadControlViewer/Assets/Scripts/WorldDisplay.cs": "5f06530c6cb299dd045f8d339fdfd10cc4a50eae5fb315d96915a51066402923",
+    "visualization/__init__.py": "91b4d1bc5273ee0b96edceee800e12ea9ff6cd04c3414501563a6c1ef3529948",
+    "visualization/__main__.py": "6a3491b2cca8e04bc9335f0564a2707065eef695790d9a36964554592caef9a3",
+    "visualization/journal.py": "ee8fedecab3dfc700167f506585dad4e283639c69ec2320442b26f58229d4f62",
+    "visualization/protocol.py": "6b1592675050e46be3e441581b846dcf50ce082c43c30b34ff9da49ecadd7790",
+    "visualization/replay.py": "c9a5001a217aebaf04cb87a695e370974b49c8d0719e59ed840f13b94236a140",
+    "visualization/transport.py": "937f58db12e92e6d1724913b42f150d7cba30798e01208659d81737c91e3c7b7"
+  },
+  "physical_source_identity_note": "Original frozen physical source matches the corrected audit source closure except tools/audit_patrol.py; see audit_correction.",
+  "test_sha256": {
+    "tests/unit/test_forest_level1.py": "841691885b06bdf7df9c711ec82741e8bcfdc0343a101533d3e33ad02b5668a2",
+    "tests/unit/test_forest_level2.py": "a020320f0166f430a5732f0068910933b04c4390dba9fb2fa8c7fc8256e1a1be",
+    "tests/unit/test_forest_level3.py": "3e7279e588eb8f4be569dea1910f2bef45ca327f1af8f06a92f7f9ae11541958",
+    "tests/unit/test_forest_level4.py": "615873327d37c06be655e540f082eff7b07c9fd1ee7574b46309ba340991c44b",
+    "tests/unit/test_mission_safety.py": "f126470c1d5d2d8296f744b4c740d8e0f22c92b77779cbb8ac8e2a9804fe9f3f",
+    "tests/unit/test_observed_mapping.py": "8ca2b0d00be1beca457fdad2e29dd970352c8005a9d823764529cc4f55e87aa0",
+    "tests/unit/test_dynamic_scene_replay.py": "1d4609b69948f8faf96f40d28a3b1bb9ec97a98964758d59f064610b2552d39c",
+    "tests/unit/test_patrol_audit.py": "d174e94d2bd7db09fa617e586a35f55e35048669603c644e26ee630163d5f304"
+  },
+  "totals": {
+    "fresh_flights": 2,
+    "completed_missions": 2,
+    "continuous_physics_intervals": 691202,
+    "maximum_tracking_error_m": 0.05117409246965346,
+    "minimum_obstacle_clearance_m": 1.2863066468595101,
+    "actual_unity_forest_frames": 10507
+  },
+  "flights": [
+    {
+      "case_id": "forest_level4_patrol",
+      "feedback_source": "ESTIMATED",
+      "status": "COMPLETED",
+      "reason": "",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\acceptance-6b17d1f9cfe24f19837f96dc179c41b5\\estimated\\patrol-case-70a5bead68954ecbae00e22005c8347f\\estimated-nav-fa364a5b0fb24f8b9a8cce9ed9177572\\manifest.json",
+      "spec_sha256": "68da2b08913b07f08b9dd8fe9d028b2b6cbc91e649913a8463ff382b87af8eda",
+      "child_exit_code": 0,
+      "audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "af5d0938c8f41f31d147a2bf1aa2b6db76ff393b929a71a681aa42da9a994578",
+        "inherited_audit": {
+          "status": "PASS",
+          "source_manifest_sha256": "af5d0938c8f41f31d147a2bf1aa2b6db76ff393b929a71a681aa42da9a994578",
+          "source": "ESTIMATED",
+          "response": "LANDING_CONTACT_AND_MOTOR_STOP",
+          "states": [
+            "COMPLETED",
+            "HOVER",
+            "LAND",
+            "NAVIGATE",
+            "READY",
+            "REPLAN",
+            "TAKEOFF"
+          ],
+          "map_updates_reconstructed": 6913,
+          "occupied_voxels_reconstructed": 978,
+          "continuous_interval_count": 345641,
+          "minimum_clearance_m": 1.2863066720227962,
+          "stop_displacement_m": null,
+          "stop_dwell_completed_at_s": null,
+          "no_truth_geometry_in_packets": true
+        },
+        "dwell_windows": [
+          {
+            "target_id": "inspection-1",
+            "start_s": 95.81,
+            "end_s": 98.81,
+            "accepted_observation_samples": 301,
+            "maximum_observation_error_m": 0.010739553983202801,
+            "maximum_observation_speed_mps": 0.003817578642631919,
+            "physical_samples": 3001,
+            "maximum_physical_error_m": 0.010739556182383555,
+            "maximum_physical_speed_mps": 0.0038175696441269985,
+            "target": [
+              -3.0,
+              1.0,
+              2.5
+            ]
+          },
+          {
+            "target_id": "inspection-2",
+            "start_s": 178.66,
+            "end_s": 181.66,
+            "accepted_observation_samples": 301,
+            "maximum_observation_error_m": 0.013547971581073808,
+            "maximum_observation_speed_mps": 0.004504313721204682,
+            "physical_samples": 3001,
+            "maximum_physical_error_m": 0.01354797462323697,
+            "maximum_physical_speed_mps": 0.004504307952559731,
+            "target": [
+              1.0,
+              1.0,
+              2.5
+            ]
+          },
+          {
+            "target_id": "inspection-3",
+            "start_s": 246.66,
+            "end_s": 249.66,
+            "accepted_observation_samples": 301,
+            "maximum_observation_error_m": 0.010739554043457158,
+            "maximum_observation_speed_mps": 0.0038175786538071715,
+            "physical_samples": 3001,
+            "maximum_physical_error_m": 0.010739556242640466,
+            "maximum_physical_speed_mps": 0.0038175696553033297,
+            "target": [
+              1.0,
+              -3.0,
+              2.5
+            ]
+          },
+          {
+            "target_id": "home",
+            "start_s": 314.66,
+            "end_s": 317.66,
+            "accepted_observation_samples": 301,
+            "maximum_observation_error_m": 0.010739553983207568,
+            "maximum_observation_speed_mps": 0.0038175786426295506,
+            "physical_samples": 3001,
+            "maximum_physical_error_m": 0.010739556182388213,
+            "maximum_physical_speed_mps": 0.0038175696441258454,
+            "target": [
+              -3.0,
+              -3.0,
+              2.5
+            ]
+          }
+        ],
+        "physical_sample_source": "samples.csv / every committed 1 ms state",
+        "physical_samples_sha256": "42f1ed2b82a04a6b5e77de6a3501168ea22a625689cf27e087cdd9adced4f13f",
+        "cumulative_reference_length_m": 16.707106781186546,
+        "local_plans": 18,
+        "target_order": [
+          "inspection-1",
+          "inspection-2",
+          "inspection-3",
+          "home"
+        ],
+        "landing_after_home_dwell": true
+      },
+      "original_result": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\acceptance-6b17d1f9cfe24f19837f96dc179c41b5\\estimated\\patrol-case-70a5bead68954ecbae00e22005c8347f\\result.json",
+      "physical_elapsed_s": 345.641,
+      "configured_time_budget_s": 450.0,
+      "metrics": {
+        "tracking_rms_m": 0.014000228635942184,
+        "tracking_max_m": 0.05117382475940489,
+        "maximum_speed_mps": 0.1797485065960238,
+        "maximum_airborne_acceleration_mps2": 0.4939773538708454,
+        "maximum_tilt_deg": 0.5982363592387472,
+        "maximum_attitude_error_deg": 0.34807632009675044,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.019063581288871093,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.15,
+        "reference_acceleration_mps2": 0.07390083281426842,
+        "reference_jerk_mps3": 0.12276205407436751,
+        "arrival_error_m": 0.014724846143574303,
+        "arrival_speed_mps": 0.018504139278060078,
+        "hover_tail_rms_m": 0.012238710317956876,
+        "estimate_position_max_m": 4.086369621778354e-06,
+        "estimate_velocity_max_mps": 1.711106087843017e-06,
+        "estimate_attitude_max_deg": 2.4148365394514667e-06,
+        "estimate_angular_velocity_max_radps": 0.0,
+        "estimate_position_rms_m": 6.628545229097641e-08,
+        "estimate_velocity_rms_mps": 9.000189241478435e-08,
+        "estimate_attitude_rms_deg": 1.4709614327966217e-07,
+        "quaternion_norm_error": 1.1102230246251565e-16,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 0.009957596630921663,
+        "landing_missing_contact_pads": 0
+      },
+      "continuous_audit": {
+        "interval_count": 345641,
+        "minimum_surface_clearance_lower_bound_m": 1.2863066720227962,
+        "maximum_dense_curve_chord_deviation_bound_m": 4.894255061334067e-07,
+        "collision_count": 0,
+        "clearance_violations": 0
+      },
+      "mission_physical_final": {
+        "time_s": 345.641,
+        "maximum_rotor_speed_radps": 0.009957596630921663,
+        "contact_pad_count": 4,
+        "speed_mps": 1.8154553140612393e-06
+      },
+      "completed_landing": true,
+      "disarmed_at_s": 345.43,
+      "csv": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\acceptance-6b17d1f9cfe24f19837f96dc179c41b5\\estimated\\patrol-case-70a5bead68954ecbae00e22005c8347f\\estimated-nav-fa364a5b0fb24f8b9a8cce9ed9177572\\trajectory.csv",
+      "csv_sha256": "b9ab63a217029e6b0faaf8791dace5e06e30b97881563acaa2213daa2920d5bd"
+    },
+    {
+      "case_id": "forest_level4_patrol",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "status": "COMPLETED",
+      "reason": "",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\acceptance-6b17d1f9cfe24f19837f96dc179c41b5\\truth\\patrol-case-ea00246588854a5590913a9a90585767\\truth-nav-a5cbd5141517414ab3a33dbb1f8313a8\\manifest.json",
+      "spec_sha256": "68da2b08913b07f08b9dd8fe9d028b2b6cbc91e649913a8463ff382b87af8eda",
+      "child_exit_code": 0,
+      "audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "fe6bc067c895187f140f58c65b00dc98f89f507428777c37a4ff66bed0377e72",
+        "inherited_audit": {
+          "status": "PASS",
+          "source_manifest_sha256": "fe6bc067c895187f140f58c65b00dc98f89f507428777c37a4ff66bed0377e72",
+          "source": "IDEAL_BENCHMARK",
+          "response": "LANDING_CONTACT_AND_MOTOR_STOP",
+          "states": [
+            "COMPLETED",
+            "HOVER",
+            "LAND",
+            "NAVIGATE",
+            "READY",
+            "REPLAN",
+            "TAKEOFF"
+          ],
+          "map_updates_reconstructed": 6912,
+          "occupied_voxels_reconstructed": 853,
+          "continuous_interval_count": 345561,
+          "minimum_clearance_m": 1.2863066468595101,
+          "stop_displacement_m": null,
+          "stop_dwell_completed_at_s": null,
+          "no_truth_geometry_in_packets": true
+        },
+        "dwell_windows": [
+          {
+            "target_id": "inspection-1",
+            "start_s": 95.81,
+            "end_s": 98.81,
+            "accepted_observation_samples": 301,
+            "maximum_observation_error_m": 0.01073968660351051,
+            "maximum_observation_speed_mps": 0.003817608483523243,
+            "physical_samples": 3001,
+            "maximum_physical_error_m": 0.01073968660351051,
+            "maximum_physical_speed_mps": 0.00381761404879138,
+            "target": [
+              -3.0,
+              1.0,
+              2.5
+            ]
+          },
+          {
+            "target_id": "inspection-2",
+            "start_s": 178.66,
+            "end_s": 181.66,
+            "accepted_observation_samples": 301,
+            "maximum_observation_error_m": 0.013548163069156668,
+            "maximum_observation_speed_mps": 0.0045043603985224275,
+            "physical_samples": 3001,
+            "maximum_physical_error_m": 0.013548163069156668,
+            "maximum_physical_speed_mps": 0.004504374333218207,
+            "target": [
+              1.0,
+              1.0,
+              2.5
+            ]
+          },
+          {
+            "target_id": "inspection-3",
+            "start_s": 246.66,
+            "end_s": 249.66,
+            "accepted_observation_samples": 301,
+            "maximum_observation_error_m": 0.010739686663773305,
+            "maximum_observation_speed_mps": 0.0038176084946999634,
+            "physical_samples": 3001,
+            "maximum_physical_error_m": 0.010739686663773305,
+            "maximum_physical_speed_mps": 0.0038176140599725707,
+            "target": [
+              1.0,
+              -3.0,
+              2.5
+            ]
+          },
+          {
+            "target_id": "home",
+            "start_s": 314.66,
+            "end_s": 317.66,
+            "accepted_observation_samples": 301,
+            "maximum_observation_error_m": 0.010739686603517505,
+            "maximum_observation_speed_mps": 0.0038176084835260466,
+            "physical_samples": 3001,
+            "maximum_physical_error_m": 0.010739686603517505,
+            "maximum_physical_speed_mps": 0.003817614048794186,
+            "target": [
+              -3.0,
+              -3.0,
+              2.5
+            ]
+          }
+        ],
+        "physical_sample_source": "samples.csv / every committed 1 ms state",
+        "physical_samples_sha256": "1672296a8956bf1e6a8a0c310539e583d0a59fd4a1f1dab63f14e70719f90173",
+        "cumulative_reference_length_m": 16.707106781186546,
+        "local_plans": 18,
+        "target_order": [
+          "inspection-1",
+          "inspection-2",
+          "inspection-3",
+          "home"
+        ],
+        "landing_after_home_dwell": true
+      },
+      "original_result": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\acceptance-6b17d1f9cfe24f19837f96dc179c41b5\\truth\\patrol-case-ea00246588854a5590913a9a90585767\\result.json",
+      "physical_elapsed_s": 345.56100000000004,
+      "configured_time_budget_s": 450.0,
+      "metrics": {
+        "tracking_rms_m": 0.014000314876047573,
+        "tracking_max_m": 0.05117409246965346,
+        "maximum_speed_mps": 0.17974847445751307,
+        "maximum_airborne_acceleration_mps2": 0.4939773919876364,
+        "maximum_tilt_deg": 0.598236419198617,
+        "maximum_attitude_error_deg": 0.3480762003898545,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.01906357886777935,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.15,
+        "reference_acceleration_mps2": 0.07390083281426842,
+        "reference_jerk_mps3": 0.12276205407436751,
+        "arrival_error_m": 0.014724995850217639,
+        "arrival_speed_mps": 0.018504331796319398,
+        "hover_tail_rms_m": 0.012238808651232436
+      },
+      "continuous_audit": {
+        "interval_count": 345561,
+        "minimum_surface_clearance_lower_bound_m": 1.2863066468595101,
+        "maximum_dense_curve_chord_deviation_bound_m": 4.894255928968505e-07,
+        "collision_count": 0,
+        "clearance_violations": 0
+      },
+      "mission_physical_final": {
+        "time_s": 345.56100000000004,
+        "maximum_rotor_speed_radps": 0.6029289624596383,
+        "contact_pad_count": 4,
+        "speed_mps": 0.0002901742133507105
+      },
+      "completed_landing": true,
+      "disarmed_at_s": 345.43,
+      "csv": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\acceptance-6b17d1f9cfe24f19837f96dc179c41b5\\truth\\patrol-case-ea00246588854a5590913a9a90585767\\truth-nav-a5cbd5141517414ab3a33dbb1f8313a8\\trajectory.csv",
+      "csv_sha256": "49794dd47cfd8f634958a8aea71177b3181a425cad10c2e6cb96255ef2e9613c"
+    }
+  ],
+  "preflight": {
+    "folder": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\preflight-42b97b78929d4f949622c49509bfd761",
+    "role": "STATIONARY_SENSOR_GEOMETRY_ONLY_NOT_PHYSICAL_FLIGHT"
+  },
+  "validation": {
+    "folder": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\validation-0429f16053de49818200db149b4bf55d",
+    "focused_tests": 45,
+    "status": "PASS",
+    "spec_sha256": "68da2b08913b07f08b9dd8fe9d028b2b6cbc91e649913a8463ff382b87af8eda",
+    "checks": {
+      "pytest": {
+        "exit_code": 0,
+        "command": [
+          ".venv/Scripts/python.exe",
+          "-m",
+          "pytest",
+          "tests/unit/test_forest_level1.py",
+          "tests/unit/test_forest_level2.py",
+          "tests/unit/test_forest_level3.py",
+          "tests/unit/test_forest_level4.py",
+          "tests/unit/test_mission_safety.py",
+          "tests/unit/test_observed_mapping.py",
+          "tests/unit/test_dynamic_scene_replay.py",
+          "-q"
+        ]
+      },
+      "ruff": {
+        "exit_code": 0,
+        "command": [
+          ".venv/Scripts/python.exe",
+          "-m",
+          "ruff",
+          "check",
+          "navigation/patrol.py",
+          "navigation/mission.py",
+          "tools/accept_patrol.py",
+          "tools/audit_patrol.py",
+          "tools/accept_viewer.py",
+          "tests/unit/test_forest_level4.py"
+        ]
+      },
+      "managed-viewer": {
+        "exit_code": 0,
+        "command": [
+          "powershell",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "tools/check_viewer.ps1"
+        ]
+      }
+    },
+    "prior_validation": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\validation-4c4ba8ca4e6648199ab3b0cf9cac1330",
+    "additional_auditor_tests": 2,
+    "additional_auditor_tests_exit_code": 0,
+    "auditor_ruff_exit_code": 0,
+    "rerun_policy": "Reuse 43 unchanged preflight tests and C# check; run only two new auditor regressions."
+  },
+  "actual_unity": {
+    "folder": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-145e99b5c8594bf78d8ca1a84af6f692",
+    "comparison": {
+      "status": "PASS",
+      "recorded_fixtures": 501,
+      "live_samples_matched": 10507,
+      "source_mode": "OBSERVED_MAP_ESTIMATED_NAVIGATION_REPLAY",
+      "maximum_position_error_m": 3.651147928649449e-06,
+      "maximum_attitude_error_rad": 1.6347972828436868e-08,
+      "maximum_time_error_s": 2.842170943040401e-14,
+      "world_frames_matched": 10507,
+      "maximum_world_geometry_error_m": 6.713867186647349e-07,
+      "world_scene_revisions_matched": 458,
+      "observed_point_frames_matched": 15,
+      "forest_frames_matched": 10507,
+      "forest_layer_modes_checked": [
+        false,
+        true
+      ],
+      "displayed_mission_states": [
+        "COMPLETED",
+        "HOVER",
+        "LAND",
+        "NAVIGATE",
+        "READY",
+        "TAKEOFF"
+      ],
+      "patrol_targets_checked": [
+        "home",
+        "inspection-1",
+        "inspection-2",
+        "inspection-3"
+      ],
+      "patrol_phases_checked": [
+        "COMPLETE",
+        "INSPECT",
+        "INSPECTION_DWELL",
+        "LANDING_HOME",
+        "RETURN_HOME"
+      ],
+      "screenshots": [
+        "offline-initial.png",
+        "offline-replay.png",
+        "live-running.png",
+        "live-disconnected.png",
+        "forest-flight.png",
+        "forest-completed.png",
+        "forest-audit.png",
+        "patrol-home.png",
+        "patrol-inspection-1.png",
+        "patrol-inspection-2.png",
+        "patrol-inspection-3.png"
+      ]
+    },
+    "verdict": {
+      "status": "PASS",
+      "unity_version": "6000.3.15f1",
+      "checks": [
+        "offline starts paused; UXML and world initialized without physics",
+        "offline play, pause and new-run reset buttons",
+        "bundled records deserialized and applied to actual Unity Transform",
+        "hashed authoritative boxes and collision-checked path rendered without physics",
+        "forest natural/audit layers toggle without changing committed pose or source time",
+        "estimated-feedback navigation replay from formal plant; acknowledged controls hold source time",
+        "live reset replaces run identity and clears old trail",
+        "stale telemetry is labeled and pose is held",
+        "disconnect is labeled and last committed pose is held"
+      ],
+      "errors": []
+    },
+    "orchestration": {
+      "errors": [],
+      "session_stopped": true,
+      "relay_stopped": true
+    },
+    "runs": [
+      {
+        "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-145e99b5c8594bf78d8ca1a84af6f692\\runs\\viewer-6c0974c4bf9f48a2adad181064f6d4e4\\manifest.json",
+        "sha256": "9d011a9ced4402cda1789f330a4d2fbaed6698c5118a2fb349b54d70963c2aaf",
+        "input_artifact_path": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\acceptance-6b17d1f9cfe24f19837f96dc179c41b5\\estimated\\patrol-case-70a5bead68954ecbae00e22005c8347f\\estimated-nav-fa364a5b0fb24f8b9a8cce9ed9177572\\trajectory.csv",
+        "input_artifact_sha256": "b9ab63a217029e6b0faaf8791dace5e06e30b97881563acaa2213daa2920d5bd"
+      },
+      {
+        "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-145e99b5c8594bf78d8ca1a84af6f692\\runs\\viewer-a60ecfb5606047d18a72efe3cce47b32\\manifest.json",
+        "sha256": "481e60e872edd85a1a397a33d3bb5626d33e0c813ae3413a86dd3f52c03fa944",
+        "input_artifact_path": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\acceptance-6b17d1f9cfe24f19837f96dc179c41b5\\estimated\\patrol-case-70a5bead68954ecbae00e22005c8347f\\estimated-nav-fa364a5b0fb24f8b9a8cce9ed9177572\\trajectory.csv",
+        "input_artifact_sha256": "b9ab63a217029e6b0faaf8791dace5e06e30b97881563acaa2213daa2920d5bd"
+      }
+    ],
+    "screenshots_sha256": {
+      "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-145e99b5c8594bf78d8ca1a84af6f692\\offline-initial.png": "3753d76d36c69495dec38cec8a8a2237d3705aa3d46112f0eb5c0cd3cd6cc5ce",
+      "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-145e99b5c8594bf78d8ca1a84af6f692\\offline-replay.png": "236d3ac27a48e8f672ef73c91c362ac2748383cfbe05a932a422b81b6c29b9a8",
+      "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-145e99b5c8594bf78d8ca1a84af6f692\\live-running.png": "b239acfc50ada00eaef62b50f296cc0d8610f52a50480144b967eac30aad85b4",
+      "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-145e99b5c8594bf78d8ca1a84af6f692\\live-disconnected.png": "1ff9b96051bc09d505a33beaa058c28c8e8042bb9087bf6cb1982b3d0d738f12",
+      "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-145e99b5c8594bf78d8ca1a84af6f692\\forest-flight.png": "2d140bb81fa6a05213060cf1d12f513ef2af67777c22b1ef0e92ccc5253334df",
+      "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-145e99b5c8594bf78d8ca1a84af6f692\\forest-completed.png": "df70ad1b55e0e383fd65af5e3352e10d435f38a47e570b05de1ffc12d54d479e",
+      "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-145e99b5c8594bf78d8ca1a84af6f692\\forest-audit.png": "128b0f72d8bea648e2d091321d245bb28a272954510404a5b0e8261752c0a3f1",
+      "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-145e99b5c8594bf78d8ca1a84af6f692\\patrol-home.png": "909d03f7509ecd8901b0fcb48cc09af35a93fa14601e83d6a2fe2714ac05a584",
+      "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-145e99b5c8594bf78d8ca1a84af6f692\\patrol-inspection-1.png": "a94d0faee0c07f61adc82c8676e5b9ab099e6959792662096c613989dafc89b9",
+      "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-145e99b5c8594bf78d8ca1a84af6f692\\patrol-inspection-2.png": "0648c9971649b1d3dffd76fd54f0a6ab83d853784e0cf28713cc92aa7e297687",
+      "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-145e99b5c8594bf78d8ca1a84af6f692\\patrol-inspection-3.png": "5b9a68858ce65b5a0d5f98de1fadd3052704f08e61ee9f06fe3886e2f013c382"
+    },
+    "visually_inspected_patrol_and_terminal_screenshots": true
+  },
+  "figures": {
+    "folder": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\figures-16c1a371a35846dd8f200ce822375018",
+    "provenance": {
+      "suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\audit-recovery-ccbf68a5cbb64a7a956a37743ff7dbdc\\manifest.json",
+      "suite_sha256": "f1c895f66f6dcd9ba6984b7923149acb9f03a742b06bc8d0f9bd51f4a43a4834",
+      "producer": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\tools\\plot_patrol.py",
+      "producer_sha256": "d545b26c3befa31c576e6526bc53fa9c348a362d6a69752616b2c4955b615517",
+      "runtime": {
+        "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+        "executable": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\.venv\\Scripts\\python.exe",
+        "matplotlib": "3.10.7",
+        "numpy": "2.4.6",
+        "matplotlib_path": "C:\\Users\\15077\\.cache\\codex-forest3-presentation\\matplotlib\\__init__.py"
+      },
+      "cases": [
+        {
+          "feedback": "IDEAL_BENCHMARK",
+          "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\acceptance-6b17d1f9cfe24f19837f96dc179c41b5\\truth\\patrol-case-ea00246588854a5590913a9a90585767\\truth-nav-a5cbd5141517414ab3a33dbb1f8313a8\\manifest.json",
+          "manifest_sha256": "fe6bc067c895187f140f58c65b00dc98f89f507428777c37a4ff66bed0377e72",
+          "csv": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\acceptance-6b17d1f9cfe24f19837f96dc179c41b5\\truth\\patrol-case-ea00246588854a5590913a9a90585767\\truth-nav-a5cbd5141517414ab3a33dbb1f8313a8\\trajectory.csv",
+          "csv_sha256": "49794dd47cfd8f634958a8aea71177b3181a425cad10c2e6cb96255ef2e9613c",
+          "source_rows": 17280
+        },
+        {
+          "feedback": "ESTIMATED",
+          "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\acceptance-6b17d1f9cfe24f19837f96dc179c41b5\\estimated\\patrol-case-70a5bead68954ecbae00e22005c8347f\\estimated-nav-fa364a5b0fb24f8b9a8cce9ed9177572\\manifest.json",
+          "manifest_sha256": "af5d0938c8f41f31d147a2bf1aa2b6db76ff393b929a71a681aa42da9a994578",
+          "csv": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\acceptance-6b17d1f9cfe24f19837f96dc179c41b5\\estimated\\patrol-case-70a5bead68954ecbae00e22005c8347f\\estimated-nav-fa364a5b0fb24f8b9a8cce9ed9177572\\trajectory.csv",
+          "csv_sha256": "b9ab63a217029e6b0faaf8791dace5e06e30b97881563acaa2213daa2920d5bd",
+          "source_rows": 17284
+        }
+      ],
+      "projection": "ENU_XY_METRES",
+      "smoothing": false
+    },
+    "visually_inspected": true,
+    "files_sha256": {
+      "forest-level4-patrol.png": "4e2242e412fdeea42e0f5f2fdba78f1e913f3fe3f26f03101a18efb8251ca1e3",
+      "forest-level4-patrol.svg": "45cf2302a593553e4f38e3b5cf0eb4ec3af5af0e6272068d0b9c9a84cfa11e40",
+      "provenance.json": "b13688196c5252856e1de0d52750124e51e89e447684523b5c296f938668a3a4"
+    }
+  },
+  "delivery": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level4\\delivery-26e1b885cda84b63aee30b474018c46a",
+  "limitations": [
+    "Three hover inspections with dwell validation, without photographic or semantic recognition.",
+    "Ideal simulated IMU and position/yaw aiding; known zero biases; no realistic GPS/IMU/depth noise.",
+    "Static shared box solids, known flat support plane, fixed 2.5 m cruise, ideal support-plane-filtered finite-FOV depth.",
+    "Independent Phase 7 80-task campaign not started. Development flights do not count.",
+    "No hardware/real-flight guarantee; no new fault-injection campaign."
+  ],
+  "commit_or_push_performed": false
+}

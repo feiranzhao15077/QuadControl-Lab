@@ -1,0 +1,160 @@
+{
+  "protocol_id": "sensor-estimator-covariance-matching-v1",
+  "declared_before_flight": "2026-10-22",
+  "base_protocol": "configs/autonomy/takeoff_startup_v2.json",
+  "base_protocol_sha256": "8a6029bc50f28f3a496407a717aee89728f4f131cc9dff2a0e41784a029f13e3",
+  "scope": "Existing static maps and all nine original startup tasks plus three predeclared noise seeds. Characterization under UNCHANGED safety and per-fix innovation gates, not independent G7 or real GPS.",
+  "matching": {
+    "process_model": "INTERVAL_AVERAGE_IMU_V1",
+    "R_position": "declared_position_std_squared",
+    "P0_position": "declared_position_std_squared",
+    "P0_velocity": "zero_explicit_stationary_prior",
+    "P0_attitude_std": "max(accel_density/sqrt(.005)/9.80665,original_heading_regularizer)",
+    "heading": "ideal; original .002rad regularizer retained",
+    "zero_noise": "exact_legacy_path",
+    "Q": "G diag(n_accel_squared/dt,n_gyro_squared/dt) G_transpose using actual midpoint propagation input Jacobian"
+  },
+  "statistical_ensemble": {
+    "trials": 1024,
+    "seed_start": 202610220000,
+    "profiles": [
+      "low",
+      "medium",
+      "high",
+      "gps_scale"
+    ],
+    "duration_s": 0.05,
+    "imu_dt_s": 0.005,
+    "scope": "Independent stationary synthetic measurement ensembles, paired legacy/matched, ALL initial and innovation rejections retained; not flights."
+  },
+  "tasks": [
+    {
+      "id": "cov_known_medium",
+      "base_task_id": "noise_known_medium",
+      "seed": 20261021081,
+      "expectation": "DIGEST_IDENTICAL",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_known_medium",
+      "base_takeoff_task_id": "start_known_medium",
+      "matching_enabled": false
+    },
+    {
+      "id": "cov_observed_zero",
+      "base_task_id": "noise_observed_zero",
+      "seed": 20261021082,
+      "expectation": "DIGEST_IDENTICAL",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_zero",
+      "base_takeoff_task_id": "start_observed_zero",
+      "matching_enabled": true
+    },
+    {
+      "id": "cov_observed_low",
+      "base_task_id": "noise_observed_low",
+      "seed": 20261021082,
+      "expectation": "CHARACTERIZE_WITH_UNCHANGED_GATES",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_low",
+      "base_takeoff_task_id": "start_observed_low",
+      "matching_enabled": true
+    },
+    {
+      "id": "cov_observed_medium",
+      "base_task_id": "noise_observed_medium",
+      "seed": 20261021082,
+      "expectation": "CHARACTERIZE_WITH_UNCHANGED_GATES",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_medium",
+      "base_takeoff_task_id": "start_observed_medium",
+      "matching_enabled": true
+    },
+    {
+      "id": "cov_observed_high",
+      "base_task_id": "noise_observed_high",
+      "seed": 20261021082,
+      "expectation": "CHARACTERIZE_WITH_UNCHANGED_GATES",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_high",
+      "base_takeoff_task_id": "start_observed_high",
+      "matching_enabled": true
+    },
+    {
+      "id": "cov_observed_gps_scale",
+      "base_task_id": "noise_observed_gps_scale",
+      "seed": 20261021082,
+      "expectation": "CHARACTERIZE_WITH_UNCHANGED_GATES",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_gps_scale",
+      "base_takeoff_task_id": "start_observed_gps_scale",
+      "matching_enabled": true
+    },
+    {
+      "id": "cov_observed_medium_seed2",
+      "base_task_id": "noise_observed_medium",
+      "seed": 20261021083,
+      "expectation": "CHARACTERIZE_WITH_UNCHANGED_GATES",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_medium_seed2",
+      "base_takeoff_task_id": "start_observed_medium_seed2",
+      "matching_enabled": true
+    },
+    {
+      "id": "cov_observed_medium_seed3",
+      "base_task_id": "noise_observed_medium",
+      "seed": 20261021084,
+      "expectation": "CHARACTERIZE_WITH_UNCHANGED_GATES",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_medium_seed3",
+      "base_takeoff_task_id": "start_observed_medium_seed3",
+      "matching_enabled": true
+    },
+    {
+      "id": "cov_observed_medium_repeat",
+      "base_task_id": "noise_observed_medium",
+      "seed": 20261021082,
+      "expectation": "CHARACTERIZE_WITH_UNCHANGED_GATES",
+      "role": "repeat",
+      "repeat_of": "cov_observed_medium",
+      "base_bootstrap_task_id": "boot_observed_medium_repeat",
+      "base_takeoff_task_id": "start_observed_medium_repeat",
+      "matching_enabled": true
+    },
+    {
+      "id": "cov_observed_high_seed2",
+      "base_task_id": "noise_observed_high",
+      "seed": 20261022011,
+      "expectation": "CHARACTERIZE_WITH_UNCHANGED_GATES",
+      "role": "additional_fixed_seed",
+      "base_bootstrap_task_id": "boot_observed_high",
+      "base_takeoff_task_id": "start_observed_high",
+      "matching_enabled": true
+    },
+    {
+      "id": "cov_observed_high_seed3",
+      "base_task_id": "noise_observed_high",
+      "seed": 20261022012,
+      "expectation": "CHARACTERIZE_WITH_UNCHANGED_GATES",
+      "role": "additional_fixed_seed",
+      "base_bootstrap_task_id": "boot_observed_high",
+      "base_takeoff_task_id": "start_observed_high",
+      "matching_enabled": true
+    },
+    {
+      "id": "cov_observed_gps_scale_seed2",
+      "base_task_id": "noise_observed_gps_scale",
+      "seed": 20261022013,
+      "expectation": "CHARACTERIZE_WITH_UNCHANGED_GATES",
+      "role": "additional_fixed_seed",
+      "base_bootstrap_task_id": "boot_observed_gps_scale",
+      "base_takeoff_task_id": "start_observed_gps_scale",
+      "matching_enabled": true
+    }
+  ],
+  "unity_preselected_case": "cov_observed_medium",
+  "unchanged": "Plant/controllers/reference speed/scenes/noise generator and draws/measurement times/full bootstrap and corridor proofs; all physical, estimation, timestamp, NIS and landing gates. No clipping/resampling/averaging/recovery/truth fallback or seed selection.",
+  "interpretation": "Matching Q/R/P0 is not a guarantee of full-flight success. A first .5m-std position fix need not satisfy the existing .05m localization budget. Gaussian tails can cross a fixed per-fix NIS gate on a long mission; no threshold widening or trial removal is permitted.",
+  "references": [
+    "https://docs.px4.io/main/en/advanced_config/tuning_the_ecl_ekf",
+    "https://github.com/PX4/PX4-ECL/blob/master/EKF/python/ekf_derivation/main.py"
+  ]
+}

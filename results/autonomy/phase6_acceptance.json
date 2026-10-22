@@ -1,0 +1,4063 @@
+{
+  "schema": "quadcontrol.autonomy.phase6.acceptance.v1",
+  "status": "PASS",
+  "gate": "G6",
+  "experiment_kind": "FULL_MISSION_DEVELOPMENT",
+  "protocol_sha256": "0a2e94876ad2dc3d2c5d5978747c142a49f53688e68650e36dcb449f72dfc32c",
+  "protocol": {
+    "base_protocol_sha256": "ba7d684486ce91898cd951a1d531cc2b6f4e975227b13e4ded142b9953692de7",
+    "estimated_protocol_sha256": "164a8cccde357dc1177a8a97da88297215a187cf56f752fe34a393e0708e4e71",
+    "seed": 20261019,
+    "world_min_enu_m": [
+      -10.0,
+      -10.0,
+      0.0
+    ],
+    "world_max_enu_m": [
+      10.0,
+      10.0,
+      6.0
+    ],
+    "body_envelope_radius_m": 0.35,
+    "minimum_surface_clearance_m": 0.25,
+    "tracking_budget_m": 0.1,
+    "braking_reserve_m": 0.5,
+    "planner": {
+      "grid_m": 0.5,
+      "timeout_s": 2.0,
+      "maximum_expansions": 20000,
+      "neighbors": 6,
+      "maximum_path_length_m": 20.0
+    },
+    "flight_gate_overrides": {
+      "tracking_max_m": 0.1,
+      "maximum_speed_mps": 0.25
+    },
+    "reference_limit_overrides": {
+      "speed_mps": 0.15
+    },
+    "feedback_arms": [
+      "IDEAL_BENCHMARK",
+      "ESTIMATED"
+    ],
+    "protocol_id": "autonomy-phase6-mission-v2",
+    "frozen_before_first_experiment": "2026-10-19",
+    "known_map_protocol_sha256": "dcbf1acafb9a14498f64bbb87a94b581a5f5285a7ed14a94201c808b57c0a062",
+    "sensor": {
+      "source": "SIMULATED_SUPPORT_PLANE_FILTERED_VOLUME_DEPTH",
+      "period_s": 0.05,
+      "range_m": 4.0,
+      "width": 12,
+      "height": 8,
+      "horizontal_fov_deg": 120.0,
+      "vertical_fov_deg": 120.0,
+      "maximum_age_s": 0.075,
+      "missing_timeout_s": 0.1,
+      "position_budget_m": 0.05,
+      "attitude_budget_deg": 1.0,
+      "view_count": 6,
+      "beam_volume_model": "CLIPPED_PIXEL_CONE_BOX_MINIMUM_RADIUS",
+      "beam_bound_arithmetic_guard_m": 1e-06,
+      "known_support_plane_m": 0.0
+    },
+    "navigation": {
+      "cruise_height_m": 2.5,
+      "horizon_m": 1.0,
+      "minimum_hold_s": 3.0,
+      "maximum_hold_s": 8.0,
+      "settled_error_m": 0.03,
+      "settled_speed_mps": 0.02,
+      "settled_dwell_s": 0.5,
+      "maximum_duration_s": 450.0,
+      "maximum_executed_path_m": 20.0,
+      "bootstrap_radius_cap_m": 1.5,
+      "bootstrap_origin_spread_m": 0.005,
+      "bootstrap_attitude_spread_deg": 0.1,
+      "certificate_subdivision_depth": 5,
+      "maximum_failed_scans": 3,
+      "candidate_policy": "ASTAR_FIRST_THEN_CERTIFIED_UNVISITED_FRONTIER"
+    },
+    "reachable": [
+      {
+        "id": "full_observed_detour",
+        "start_m": [
+          -3.0,
+          0.0,
+          2.5
+        ],
+        "goal_m": [
+          3.0,
+          0.0,
+          2.5
+        ],
+        "obstacles": [
+          {
+            "id": "near_tower",
+            "min_enu_m": [
+              -0.2,
+              -0.3,
+              0.0
+            ],
+            "max_enu_m": [
+              0.2,
+              0.3,
+              5.5
+            ]
+          }
+        ]
+      }
+    ],
+    "gates": {
+      "minimum_replans_after_initial": 1,
+      "minimum_map_revisions": 2,
+      "minimum_collision_clearance_m": 0.25,
+      "truth_fallback_count": 0,
+      "minimum_obstacle_discoveries": 1,
+      "observed_frame_pose_source": "SAME_ACCEPTED_CONTROL_OBSERVATION",
+      "maximum_planning_wall_s": 2.0,
+      "occluded_pair_late_discovery_minimum_translation_m": 0.1,
+      "occluded_pair_observation_path_changes": 1,
+      "occluded_geometry_frame_invariance": "CENTER_RANGES_AND_VOLUME_RADII_UNCHANGED"
+    },
+    "scope": "Single vehicle/static obstacles/fixed cruise plane; complete ground takeoff, observed-map detour, goal dwell and landing. Ideal aided localization. New ideal support-plane-filtered depth explicitly removes the known flat support plane from measurement generation, retains every obstacle including those touching the floor, and certifies the full vertical capsule. Negative-z certificate volume is a declared ground-contact exception, not free airborne space. No real segmentation, hardware or realtime claim. Faults hover/stop only inside a previously certified corridor; invalid localization or persistent controller saturation terminates the numerical experiment, without a physical failsafe claim.",
+    "mapping": {
+      "voxel_m": 0.25,
+      "fixed_cruise_plane": true,
+      "initial_prior": "Only a valid collision-free enclosing vehicle sphere, not a free launch-area map. Larger bootstrap free sphere requires six sequential depth views and bounded pose spread."
+    },
+    "revision_reason": "V1 no-path fixture was rejected safely before takeoff because the complete vertical capsule could not be certified with finite angular bins in the tight enclosure; it did not exercise the required cruise no-path branch. Preserve that failed gate. V2 changes only the no-path fixture to a larger sealed room with an exterior goal, retaining all vehicle/sensor/controller/clearance/planning/stop thresholds. Unchanged cases may be reused only after numerical-source and full case-relevant-input equality checks, with original protocol identities preserved.",
+    "observed_map_protocol_sha256": "21eab8a5ff5ba1506818b9fc4c2dbf5239661474a54e298c4f3cd8dfb79aae91",
+    "mission": {
+      "ready_s": 1.0,
+      "cruise_hold_s": 3.0,
+      "landing_guard_s": 8.0,
+      "maximum_takeoff_wait_s": 3.0,
+      "command_period_s": 0.1,
+      "command_timeout_s": 0.3,
+      "stop_duration_s": 2.0,
+      "stop_hold_s": 3.0,
+      "stop_deadline_s": 5.0,
+      "stop_speed_mps": 0.02,
+      "stop_dwell_s": 0.5,
+      "stop_distance_m": 0.5,
+      "saturation_deadline_s": 0.2,
+      "fault_trigger": {
+        "state": "NAVIGATE",
+        "elapsed_s": 3.0
+      },
+      "support_plane_extension_min_m": -10.0
+    },
+    "fault_cases": [
+      {
+        "id": "depth_stale",
+        "expected": "DEPTH_TIMESTAMP_REJECTED",
+        "response": "CERTIFIED_STOP_HOVER_THEN_TERMINATE"
+      },
+      {
+        "id": "command_disconnect",
+        "expected": "COMMAND_LEASE_EXPIRED",
+        "response": "CERTIFIED_STOP_HOVER_THEN_TERMINATE"
+      },
+      {
+        "id": "planning_timeout",
+        "expected": "TIMEOUT",
+        "response": "CERTIFIED_HOVER_THEN_TERMINATE"
+      },
+      {
+        "id": "no_path",
+        "expected": "NO_CERTIFIED_PROGRESS",
+        "response": "CERTIFIED_HOVER_THEN_TERMINATE"
+      },
+      {
+        "id": "control_saturation",
+        "expected": "CONTROL_SATURATION",
+        "response": "TERMINATE_BEFORE_NEXT_COMMIT",
+        "feedforward_acceleration_z_mps2": 2.0
+      },
+      {
+        "id": "localization_stale",
+        "expected": "stale",
+        "response": "TERMINATE_BEFORE_NEXT_COMMIT",
+        "estimated_only": true
+      }
+    ],
+    "no_path_world": {
+      "start_m": [
+        0.0,
+        0.0,
+        2.5
+      ],
+      "goal_m": [
+        5.0,
+        0.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "east",
+          "min_enu_m": [
+            3.0,
+            -3.5,
+            0.0
+          ],
+          "max_enu_m": [
+            3.3,
+            3.5,
+            5.5
+          ]
+        },
+        {
+          "id": "west",
+          "min_enu_m": [
+            -3.3,
+            -3.5,
+            0.0
+          ],
+          "max_enu_m": [
+            -3.0,
+            3.5,
+            5.5
+          ]
+        },
+        {
+          "id": "north",
+          "min_enu_m": [
+            -3.5,
+            3.0,
+            0.0
+          ],
+          "max_enu_m": [
+            3.5,
+            3.3,
+            5.5
+          ]
+        },
+        {
+          "id": "south",
+          "min_enu_m": [
+            -3.5,
+            -3.3,
+            0.0
+          ],
+          "max_enu_m": [
+            3.5,
+            -3.0,
+            5.5
+          ]
+        }
+      ]
+    }
+  },
+  "suite_manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-624b662c514245dbb24da6925f07d238\\manifest.json",
+  "suite_manifest_sha256": "44c85cb1009c6bf9647e97fa0fc362439cf462f6f60d6a225c879c9a06757c1d",
+  "flights": [
+    {
+      "case_id": "full_observed_detour",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "status": "COMPLETED",
+      "reason": "",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\job-00-full_observed_detour\\mission-case-f34acddc634b4d5bbb8944cc1bed7993\\truth-nav-0281aa31129943f6b12dd35c9dc2713e\\manifest.json",
+      "metrics": {
+        "tracking_rms_m": 0.013179899593521555,
+        "tracking_max_m": 0.03640869874628655,
+        "maximum_speed_mps": 0.17020383267184744,
+        "maximum_airborne_acceleration_mps2": 0.4939773919876364,
+        "maximum_tilt_deg": 0.3812213459362436,
+        "maximum_attitude_error_deg": 0.18784400511512678,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.019063578994931902,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.15,
+        "reference_acceleration_mps2": 0.05212401107107649,
+        "reference_jerk_mps3": 0.06116626147994102,
+        "arrival_error_m": 0.014755352853055263,
+        "arrival_speed_mps": 0.018478829731889225,
+        "hover_tail_rms_m": 0.012562654292060792
+      },
+      "expected_failure": false,
+      "mission": {
+        "state": "COMPLETED",
+        "transitions": [
+          {
+            "kind": "mission_transition",
+            "time_s": 1.0,
+            "from": "READY",
+            "to": "TAKEOFF",
+            "reason": "CERTIFIED_VERTICAL_CORRIDOR"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 30.8,
+            "from": "TAKEOFF",
+            "to": "HOVER",
+            "reason": "TAKEOFF_REFERENCE_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.8,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 46.31,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 49.31,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 49.31,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 61.81,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 64.81,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 64.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 77.31,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 80.31,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 80.31,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 92.81,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 95.81,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 95.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 108.31,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 111.31,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 111.31,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 123.81,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 126.81,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 126.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 139.31,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 142.31,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 142.31,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 154.81,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 157.81,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 157.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 166.66,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 169.66,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 169.66,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 178.51,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 181.51,
+            "from": "HOVER",
+            "to": "LAND",
+            "reason": "CERTIFIED_VERTICAL_CORRIDOR"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 209.41,
+            "from": "LAND",
+            "to": "COMPLETED",
+            "reason": "CONTACT_DWELL_AND_MOTOR_DECAY_COMPLETE"
+          }
+        ],
+        "fault": null,
+        "vertical_corridors": [
+          {
+            "kind": "mission_corridor",
+            "time_s": 1.0,
+            "phase": "TAKEOFF",
+            "start_enu_m": [
+              -3.0,
+              0.0,
+              0.11803867
+            ],
+            "end_enu_m": [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            "accepted": true,
+            "nodes": 541,
+            "wall_s": 0.010593599999992875,
+            "frame_sequences": [
+              18,
+              19,
+              20,
+              15,
+              16,
+              17
+            ],
+            "source": "IDEAL_BENCHMARK",
+            "known_support_plane_exception": true
+          },
+          {
+            "kind": "mission_corridor",
+            "time_s": 181.51,
+            "phase": "LAND",
+            "start_enu_m": [
+              3.0,
+              0.0,
+              2.5
+            ],
+            "end_enu_m": [
+              3.0,
+              0.0,
+              0.09999999999999999
+            ],
+            "accepted": true,
+            "nodes": 1114,
+            "wall_s": 0.02578670000002603,
+            "frame_sequences": [
+              3630,
+              3625,
+              3626,
+              3627,
+              3628,
+              3629
+            ],
+            "source": "IDEAL_BENCHMARK",
+            "known_support_plane_exception": true
+          }
+        ],
+        "feedback_source": "IDEAL_BENCHMARK",
+        "first_navigation_at_s": 33.81
+      },
+      "reuse": {
+        "original_suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\manifest.json",
+        "original_protocol_id": "autonomy-phase6-mission-v1",
+        "case_relevant_inputs_identical": true,
+        "excluded_nonconsumed_keys": [
+          "no_path_world",
+          "protocol_id",
+          "revision_reason"
+        ]
+      },
+      "audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "72d4acd5668257bcc7112c2f1576bd2a0044fb4d76b8328e3957924d9b6aa8b7",
+        "source": "IDEAL_BENCHMARK",
+        "response": "LANDING_CONTACT_AND_MOTOR_STOP",
+        "states": [
+          "COMPLETED",
+          "HOVER",
+          "LAND",
+          "NAVIGATE",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 4189,
+        "occupied_voxels_reconstructed": 494,
+        "continuous_interval_count": 209411,
+        "minimum_clearance_m": 1.349999180301782,
+        "stop_displacement_m": null,
+        "stop_dwell_completed_at_s": null,
+        "no_truth_geometry_in_packets": true
+      },
+      "final_physical_audit": {
+        "time_s": 209.411,
+        "maximum_rotor_speed_radps": 0.6029289626626824,
+        "contact_pad_count": 4,
+        "speed_mps": 0.0002901742133507109
+      },
+      "duration_s": 209.411
+    },
+    {
+      "case_id": "full_observed_detour",
+      "feedback_source": "ESTIMATED",
+      "status": "COMPLETED",
+      "reason": "",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\job-01-full_observed_detour\\mission-case-e0e4c1df149c48b4892cc1a3dc880ff8\\estimated-nav-669f647fa3de41549a7eb75bbd17d773\\manifest.json",
+      "metrics": {
+        "tracking_rms_m": 0.013179814787307103,
+        "tracking_max_m": 0.03640844853811695,
+        "maximum_speed_mps": 0.17020374720128487,
+        "maximum_airborne_acceleration_mps2": 0.4939773538708454,
+        "maximum_tilt_deg": 0.3812208230739454,
+        "maximum_attitude_error_deg": 0.18784370507417286,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.01906358141603536,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.15,
+        "reference_acceleration_mps2": 0.05212401107107649,
+        "reference_jerk_mps3": 0.06116626147994102,
+        "arrival_error_m": 0.014755203414173223,
+        "arrival_speed_mps": 0.018478637436888757,
+        "hover_tail_rms_m": 0.012562562342743704,
+        "estimate_position_max_m": 4.086369619420484e-06,
+        "estimate_velocity_max_mps": 1.7111060651226858e-06,
+        "estimate_attitude_max_deg": 2.4148365394514667e-06,
+        "estimate_angular_velocity_max_radps": 0.0,
+        "estimate_position_rms_m": 8.444687032340997e-08,
+        "estimate_velocity_rms_mps": 1.0184634065580429e-07,
+        "estimate_attitude_rms_deg": 1.7298781183266416e-07,
+        "quaternion_norm_error": 1.1102230246251565e-16,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 0.016631004338804704,
+        "landing_missing_contact_pads": 0
+      },
+      "expected_failure": false,
+      "mission": {
+        "state": "COMPLETED",
+        "transitions": [
+          {
+            "kind": "mission_transition",
+            "time_s": 1.0,
+            "from": "READY",
+            "to": "TAKEOFF",
+            "reason": "CERTIFIED_VERTICAL_CORRIDOR"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 30.8,
+            "from": "TAKEOFF",
+            "to": "HOVER",
+            "reason": "TAKEOFF_REFERENCE_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.8,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 46.31,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 49.31,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 49.31,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 61.81,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 64.81,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 64.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 77.31,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 80.31,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 80.31,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 92.81,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 95.81,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 95.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 108.31,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 111.31,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 111.31,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 123.81,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 126.81,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 126.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 139.31,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 142.31,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 142.31,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 154.81,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 157.81,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 157.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 166.66,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 169.66,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 169.66,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 178.51,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "NAVIGATION_SEGMENT_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 181.51,
+            "from": "HOVER",
+            "to": "LAND",
+            "reason": "CERTIFIED_VERTICAL_CORRIDOR"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 209.48000000000002,
+            "from": "LAND",
+            "to": "COMPLETED",
+            "reason": "CONTACT_DWELL_AND_MOTOR_DECAY_COMPLETE"
+          }
+        ],
+        "fault": null,
+        "vertical_corridors": [
+          {
+            "kind": "mission_corridor",
+            "time_s": 1.0,
+            "phase": "TAKEOFF",
+            "start_enu_m": [
+              -3.0,
+              0.0,
+              0.11803867
+            ],
+            "end_enu_m": [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            "accepted": true,
+            "nodes": 541,
+            "wall_s": 0.010683300002710894,
+            "frame_sequences": [
+              18,
+              19,
+              20,
+              15,
+              16,
+              17
+            ],
+            "source": "ESTIMATED",
+            "known_support_plane_exception": true
+          },
+          {
+            "kind": "mission_corridor",
+            "time_s": 181.51,
+            "phase": "LAND",
+            "start_enu_m": [
+              3.0,
+              0.0,
+              2.5
+            ],
+            "end_enu_m": [
+              3.0,
+              0.0,
+              0.09999999999999999
+            ],
+            "accepted": true,
+            "nodes": 1114,
+            "wall_s": 0.02553720000287285,
+            "frame_sequences": [
+              3630,
+              3625,
+              3626,
+              3627,
+              3628,
+              3629
+            ],
+            "source": "ESTIMATED",
+            "known_support_plane_exception": true
+          }
+        ],
+        "feedback_source": "ESTIMATED",
+        "first_navigation_at_s": 33.81
+      },
+      "reuse": {
+        "original_suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\manifest.json",
+        "original_protocol_id": "autonomy-phase6-mission-v1",
+        "case_relevant_inputs_identical": true,
+        "excluded_nonconsumed_keys": [
+          "no_path_world",
+          "protocol_id",
+          "revision_reason"
+        ]
+      },
+      "audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "9e69b71d66b2a86b3df42ffe151b603ac3123e14835530e0d99de938683aed56",
+        "source": "ESTIMATED",
+        "response": "LANDING_CONTACT_AND_MOTOR_STOP",
+        "states": [
+          "COMPLETED",
+          "HOVER",
+          "LAND",
+          "NAVIGATE",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 4190,
+        "occupied_voxels_reconstructed": 580,
+        "continuous_interval_count": 209481,
+        "minimum_clearance_m": 1.3499991801935056,
+        "stop_displacement_m": null,
+        "stop_dwell_completed_at_s": null,
+        "no_truth_geometry_in_packets": true
+      },
+      "final_physical_audit": {
+        "time_s": 209.481,
+        "maximum_rotor_speed_radps": 0.016631004338804704,
+        "contact_pad_count": 4,
+        "speed_mps": 3.477867546624011e-06
+      },
+      "duration_s": 209.481
+    }
+  ],
+  "fault_responses": [
+    {
+      "case_id": "depth_stale",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "status": "FAILED",
+      "reason": "MissionTerminated('DEPTH_TIMESTAMP_REJECTED')",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\job-02-depth_stale\\mission-case-db3995005fbc40689df9fee02be61fbf\\truth-nav-2555ffb369d54b7483acd9212c184c66\\manifest.json",
+      "metrics": {
+        "tracking_rms_m": 0.006785419863107223,
+        "tracking_max_m": 0.0325223071984986,
+        "maximum_speed_mps": 0.14987755550513374,
+        "maximum_airborne_acceleration_mps2": 0.4939773919876364,
+        "maximum_tilt_deg": 0.5206346769803675,
+        "maximum_attitude_error_deg": 0.3920063150048266,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.0,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.1498717279781879,
+        "reference_acceleration_mps2": 0.0709849973602438,
+        "reference_jerk_mps3": 0.19437547808687755,
+        "arrival_error_m": 0.0,
+        "arrival_speed_mps": 0.0,
+        "hover_tail_rms_m": 0.0,
+        "exception": "MissionTerminated('DEPTH_TIMESTAMP_REJECTED')"
+      },
+      "expected_failure": true,
+      "mission": {
+        "state": "FAILED",
+        "transitions": [
+          {
+            "kind": "mission_transition",
+            "time_s": 1.0,
+            "from": "READY",
+            "to": "TAKEOFF",
+            "reason": "CERTIFIED_VERTICAL_CORRIDOR"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 30.8,
+            "from": "TAKEOFF",
+            "to": "HOVER",
+            "reason": "TAKEOFF_REFERENCE_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.8,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 36.85,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "BRAKING_INSIDE_PRIOR_CERTIFICATE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 41.85,
+            "from": "HOVER",
+            "to": "FAILED",
+            "reason": "DEPTH_TIMESTAMP_REJECTED"
+          }
+        ],
+        "fault": {
+          "reason": "DEPTH_TIMESTAMP_REJECTED",
+          "time_s": 36.85,
+          "step_index": 36850,
+          "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+          "position_used_enu_m": [
+            -2.920387821744115,
+            1.3959395565167366e-15,
+            2.5000183797035875
+          ],
+          "velocity_used_enu_mps": [
+            0.07971157376486145,
+            5.806694962258447e-17,
+            -4.479307883442161e-06
+          ],
+          "source": "IDEAL_BENCHMARK",
+          "stop_control_points_enu_m": [
+            [
+              -2.903525823083268,
+              0.0,
+              2.5
+            ],
+            [
+              -2.871005067975936,
+              0.0,
+              2.5
+            ],
+            [
+              -2.831224408013359,
+              0.0,
+              2.5
+            ],
+            [
+              -2.8101240938895296,
+              0.0,
+              2.5
+            ],
+            [
+              -2.8101240938895296,
+              0.0,
+              2.5
+            ],
+            [
+              -2.8101240938895296,
+              0.0,
+              2.5
+            ]
+          ],
+          "certificate_start_enu_m": [
+            -3.0,
+            0.0,
+            2.5
+          ],
+          "certificate_end_enu_m": [
+            -2.0,
+            0.0,
+            2.5
+          ],
+          "hover_verified_at_s": 41.85
+        },
+        "vertical_corridors": [
+          {
+            "kind": "mission_corridor",
+            "time_s": 1.0,
+            "phase": "TAKEOFF",
+            "start_enu_m": [
+              -3.0,
+              0.0,
+              0.11803867
+            ],
+            "end_enu_m": [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            "accepted": true,
+            "nodes": 541,
+            "wall_s": 0.010806100002810126,
+            "frame_sequences": [
+              18,
+              19,
+              20,
+              15,
+              16,
+              17
+            ],
+            "source": "IDEAL_BENCHMARK",
+            "known_support_plane_exception": true
+          }
+        ],
+        "feedback_source": "IDEAL_BENCHMARK",
+        "first_navigation_at_s": 33.81
+      },
+      "reuse": {
+        "original_suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\manifest.json",
+        "original_protocol_id": "autonomy-phase6-mission-v1",
+        "case_relevant_inputs_identical": true,
+        "excluded_nonconsumed_keys": [
+          "no_path_world",
+          "protocol_id",
+          "revision_reason"
+        ]
+      },
+      "audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "8b9de67519d01ba7b71e071580cedd1e7d00989674a92abb301381b6a3e382d2",
+        "source": "IDEAL_BENCHMARK",
+        "response": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "states": [
+          "FAILED",
+          "HOVER",
+          "NAVIGATE",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 737,
+        "occupied_voxels_reconstructed": 40,
+        "continuous_interval_count": 41851,
+        "minimum_clearance_m": 2.227601930696821,
+        "stop_displacement_m": 0.1427859143688839,
+        "stop_dwell_completed_at_s": 39.206,
+        "no_truth_geometry_in_packets": true
+      },
+      "failure_context": {
+        "reason": "DEPTH_TIMESTAMP_REJECTED",
+        "time_s": 36.85,
+        "step_index": 36850,
+        "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "position_used_enu_m": [
+          -2.920387821744115,
+          1.3959395565167366e-15,
+          2.5000183797035875
+        ],
+        "velocity_used_enu_mps": [
+          0.07971157376486145,
+          5.806694962258447e-17,
+          -4.479307883442161e-06
+        ],
+        "source": "IDEAL_BENCHMARK",
+        "stop_control_points_enu_m": [
+          [
+            -2.903525823083268,
+            0.0,
+            2.5
+          ],
+          [
+            -2.871005067975936,
+            0.0,
+            2.5
+          ],
+          [
+            -2.831224408013359,
+            0.0,
+            2.5
+          ],
+          [
+            -2.8101240938895296,
+            0.0,
+            2.5
+          ],
+          [
+            -2.8101240938895296,
+            0.0,
+            2.5
+          ],
+          [
+            -2.8101240938895296,
+            0.0,
+            2.5
+          ]
+        ],
+        "certificate_start_enu_m": [
+          -3.0,
+          0.0,
+          2.5
+        ],
+        "certificate_end_enu_m": [
+          -2.0,
+          0.0,
+          2.5
+        ],
+        "hover_verified_at_s": 41.85
+      },
+      "stop_completion_after_detection_s": 2.3560000000000016
+    },
+    {
+      "case_id": "depth_stale",
+      "feedback_source": "ESTIMATED",
+      "status": "FAILED",
+      "reason": "MissionTerminated('DEPTH_TIMESTAMP_REJECTED')",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\job-03-depth_stale\\mission-case-364796bb49774fd1977a2dacaac5c915\\estimated-nav-f32ed488ab044189aa22cb917f3888a8\\manifest.json",
+      "metrics": {
+        "tracking_rms_m": 0.006785389664403232,
+        "tracking_max_m": 0.032522308869690854,
+        "maximum_speed_mps": 0.14987755491195828,
+        "maximum_airborne_acceleration_mps2": 0.4939773538708454,
+        "maximum_tilt_deg": 0.5206367849948629,
+        "maximum_attitude_error_deg": 0.3920065340672742,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.0,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.1498717279781879,
+        "reference_acceleration_mps2": 0.0709849973602438,
+        "reference_jerk_mps3": 0.19437547808687755,
+        "arrival_error_m": 0.0,
+        "arrival_speed_mps": 0.0,
+        "hover_tail_rms_m": 0.0,
+        "exception": "MissionTerminated('DEPTH_TIMESTAMP_REJECTED')"
+      },
+      "expected_failure": true,
+      "mission": {
+        "state": "FAILED",
+        "transitions": [
+          {
+            "kind": "mission_transition",
+            "time_s": 1.0,
+            "from": "READY",
+            "to": "TAKEOFF",
+            "reason": "CERTIFIED_VERTICAL_CORRIDOR"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 30.8,
+            "from": "TAKEOFF",
+            "to": "HOVER",
+            "reason": "TAKEOFF_REFERENCE_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.8,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 36.85,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "BRAKING_INSIDE_PRIOR_CERTIFICATE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 41.85,
+            "from": "HOVER",
+            "to": "FAILED",
+            "reason": "DEPTH_TIMESTAMP_REJECTED"
+          }
+        ],
+        "fault": {
+          "reason": "DEPTH_TIMESTAMP_REJECTED",
+          "time_s": 36.85,
+          "step_index": 36850,
+          "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+          "position_used_enu_m": [
+            -2.920387758291993,
+            -2.521290573933472e-17,
+            2.5000183796557516
+          ],
+          "velocity_used_enu_mps": [
+            0.07971161989038378,
+            -3.3101293393851463e-16,
+            -4.479572187636082e-06
+          ],
+          "source": "ESTIMATED",
+          "stop_control_points_enu_m": [
+            [
+              -2.903525823083268,
+              0.0,
+              2.5
+            ],
+            [
+              -2.871005067975936,
+              0.0,
+              2.5
+            ],
+            [
+              -2.831224408013359,
+              0.0,
+              2.5
+            ],
+            [
+              -2.8101240938895296,
+              0.0,
+              2.5
+            ],
+            [
+              -2.8101240938895296,
+              0.0,
+              2.5
+            ],
+            [
+              -2.8101240938895296,
+              0.0,
+              2.5
+            ]
+          ],
+          "certificate_start_enu_m": [
+            -3.0,
+            0.0,
+            2.5
+          ],
+          "certificate_end_enu_m": [
+            -2.0,
+            0.0,
+            2.5
+          ],
+          "hover_verified_at_s": 41.85
+        },
+        "vertical_corridors": [
+          {
+            "kind": "mission_corridor",
+            "time_s": 1.0,
+            "phase": "TAKEOFF",
+            "start_enu_m": [
+              -3.0,
+              0.0,
+              0.11803867
+            ],
+            "end_enu_m": [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            "accepted": true,
+            "nodes": 541,
+            "wall_s": 0.0104858000013337,
+            "frame_sequences": [
+              18,
+              19,
+              20,
+              15,
+              16,
+              17
+            ],
+            "source": "ESTIMATED",
+            "known_support_plane_exception": true
+          }
+        ],
+        "feedback_source": "ESTIMATED",
+        "first_navigation_at_s": 33.81
+      },
+      "reuse": {
+        "original_suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\manifest.json",
+        "original_protocol_id": "autonomy-phase6-mission-v1",
+        "case_relevant_inputs_identical": true,
+        "excluded_nonconsumed_keys": [
+          "no_path_world",
+          "protocol_id",
+          "revision_reason"
+        ]
+      },
+      "audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "76bbfae9ae78b04c0c9cd6c300b3a20fac172225d2e83bba552ba34a5130a1c5",
+        "source": "ESTIMATED",
+        "response": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "states": [
+          "FAILED",
+          "HOVER",
+          "NAVIGATE",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 737,
+        "occupied_voxels_reconstructed": 52,
+        "continuous_interval_count": 41851,
+        "minimum_clearance_m": 2.2276019290214317,
+        "stop_displacement_m": 0.142785845760383,
+        "stop_dwell_completed_at_s": 39.206,
+        "no_truth_geometry_in_packets": true
+      },
+      "failure_context": {
+        "reason": "DEPTH_TIMESTAMP_REJECTED",
+        "time_s": 36.85,
+        "step_index": 36850,
+        "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "position_used_enu_m": [
+          -2.920387758291993,
+          -2.521290573933472e-17,
+          2.5000183796557516
+        ],
+        "velocity_used_enu_mps": [
+          0.07971161989038378,
+          -3.3101293393851463e-16,
+          -4.479572187636082e-06
+        ],
+        "source": "ESTIMATED",
+        "stop_control_points_enu_m": [
+          [
+            -2.903525823083268,
+            0.0,
+            2.5
+          ],
+          [
+            -2.871005067975936,
+            0.0,
+            2.5
+          ],
+          [
+            -2.831224408013359,
+            0.0,
+            2.5
+          ],
+          [
+            -2.8101240938895296,
+            0.0,
+            2.5
+          ],
+          [
+            -2.8101240938895296,
+            0.0,
+            2.5
+          ],
+          [
+            -2.8101240938895296,
+            0.0,
+            2.5
+          ]
+        ],
+        "certificate_start_enu_m": [
+          -3.0,
+          0.0,
+          2.5
+        ],
+        "certificate_end_enu_m": [
+          -2.0,
+          0.0,
+          2.5
+        ],
+        "hover_verified_at_s": 41.85
+      },
+      "stop_completion_after_detection_s": 2.3560000000000016
+    },
+    {
+      "case_id": "command_disconnect",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "status": "FAILED",
+      "reason": "MissionTerminated('COMMAND_LEASE_EXPIRED')",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\job-04-command_disconnect\\mission-case-811de1eb204145eda9f8f2a96d387fe4\\truth-nav-23dfef53d53d4bb5b1a57bd3f3326d51\\manifest.json",
+      "metrics": {
+        "tracking_rms_m": 0.007444778676916377,
+        "tracking_max_m": 0.036128893530468914,
+        "maximum_speed_mps": 0.14987755550513374,
+        "maximum_airborne_acceleration_mps2": 0.4939773919876364,
+        "maximum_tilt_deg": 0.5689104735840844,
+        "maximum_attitude_error_deg": 0.41390868267912817,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.0,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.1498717279781879,
+        "reference_acceleration_mps2": 0.07758297536625344,
+        "reference_jerk_mps3": 0.20616024230460692,
+        "arrival_error_m": 0.0,
+        "arrival_speed_mps": 0.0,
+        "hover_tail_rms_m": 0.0,
+        "exception": "MissionTerminated('COMMAND_LEASE_EXPIRED')"
+      },
+      "expected_failure": true,
+      "mission": {
+        "state": "FAILED",
+        "transitions": [
+          {
+            "kind": "mission_transition",
+            "time_s": 1.0,
+            "from": "READY",
+            "to": "TAKEOFF",
+            "reason": "CERTIFIED_VERTICAL_CORRIDOR"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 30.8,
+            "from": "TAKEOFF",
+            "to": "HOVER",
+            "reason": "TAKEOFF_REFERENCE_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.8,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 37.11,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "BRAKING_INSIDE_PRIOR_CERTIFICATE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 42.11,
+            "from": "HOVER",
+            "to": "FAILED",
+            "reason": "COMMAND_LEASE_EXPIRED"
+          }
+        ],
+        "fault": {
+          "reason": "COMMAND_LEASE_EXPIRED",
+          "time_s": 37.11,
+          "step_index": 37110,
+          "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+          "position_used_enu_m": [
+            -2.8981879127768413,
+            1.372443039925975e-15,
+            2.500016609566579
+          ],
+          "velocity_used_enu_mps": [
+            0.0910034576366351,
+            -2.5076905226578646e-16,
+            -8.963120986736055e-06
+          ],
+          "source": "IDEAL_BENCHMARK",
+          "stop_control_points_enu_m": [
+            [
+              -2.8811712148930564,
+              0.0,
+              2.5
+            ],
+            [
+              -2.8449273322536963,
+              0.0,
+              2.5
+            ],
+            [
+              -2.8016400073359367,
+              0.0,
+              2.5
+            ],
+            [
+              -2.7788224378306565,
+              0.0,
+              2.5
+            ],
+            [
+              -2.7788224378306565,
+              0.0,
+              2.5
+            ],
+            [
+              -2.7788224378306565,
+              0.0,
+              2.5
+            ]
+          ],
+          "certificate_start_enu_m": [
+            -3.0,
+            0.0,
+            2.5
+          ],
+          "certificate_end_enu_m": [
+            -2.0,
+            0.0,
+            2.5
+          ],
+          "hover_verified_at_s": 42.11
+        },
+        "vertical_corridors": [
+          {
+            "kind": "mission_corridor",
+            "time_s": 1.0,
+            "phase": "TAKEOFF",
+            "start_enu_m": [
+              -3.0,
+              0.0,
+              0.11803867
+            ],
+            "end_enu_m": [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            "accepted": true,
+            "nodes": 541,
+            "wall_s": 0.010885800002142787,
+            "frame_sequences": [
+              18,
+              19,
+              20,
+              15,
+              16,
+              17
+            ],
+            "source": "IDEAL_BENCHMARK",
+            "known_support_plane_exception": true
+          }
+        ],
+        "feedback_source": "IDEAL_BENCHMARK",
+        "first_navigation_at_s": 33.81
+      },
+      "reuse": {
+        "original_suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\manifest.json",
+        "original_protocol_id": "autonomy-phase6-mission-v1",
+        "case_relevant_inputs_identical": true,
+        "excluded_nonconsumed_keys": [
+          "no_path_world",
+          "protocol_id",
+          "revision_reason"
+        ]
+      },
+      "audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "a2897a7968c2dc697988e8ee638ac7dffd0aafa89cc9b4049b9b1551f4db2049",
+        "source": "IDEAL_BENCHMARK",
+        "response": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "states": [
+          "FAILED",
+          "HOVER",
+          "NAVIGATE",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 743,
+        "occupied_voxels_reconstructed": 40,
+        "continuous_interval_count": 42111,
+        "minimum_clearance_m": 2.1926937241703874,
+        "stop_displacement_m": 0.15549422127192516,
+        "stop_dwell_completed_at_s": 39.468,
+        "no_truth_geometry_in_packets": true
+      },
+      "failure_context": {
+        "reason": "COMMAND_LEASE_EXPIRED",
+        "time_s": 37.11,
+        "step_index": 37110,
+        "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "position_used_enu_m": [
+          -2.8981879127768413,
+          1.372443039925975e-15,
+          2.500016609566579
+        ],
+        "velocity_used_enu_mps": [
+          0.0910034576366351,
+          -2.5076905226578646e-16,
+          -8.963120986736055e-06
+        ],
+        "source": "IDEAL_BENCHMARK",
+        "stop_control_points_enu_m": [
+          [
+            -2.8811712148930564,
+            0.0,
+            2.5
+          ],
+          [
+            -2.8449273322536963,
+            0.0,
+            2.5
+          ],
+          [
+            -2.8016400073359367,
+            0.0,
+            2.5
+          ],
+          [
+            -2.7788224378306565,
+            0.0,
+            2.5
+          ],
+          [
+            -2.7788224378306565,
+            0.0,
+            2.5
+          ],
+          [
+            -2.7788224378306565,
+            0.0,
+            2.5
+          ]
+        ],
+        "certificate_start_enu_m": [
+          -3.0,
+          0.0,
+          2.5
+        ],
+        "certificate_end_enu_m": [
+          -2.0,
+          0.0,
+          2.5
+        ],
+        "hover_verified_at_s": 42.11
+      },
+      "stop_completion_after_detection_s": 2.358000000000004
+    },
+    {
+      "case_id": "command_disconnect",
+      "feedback_source": "ESTIMATED",
+      "status": "FAILED",
+      "reason": "MissionTerminated('COMMAND_LEASE_EXPIRED')",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\job-05-command_disconnect\\mission-case-cd6dff8a4c0148b7b21b46466b9c819d\\estimated-nav-cab43dc2b3824f51952ecd973bc84627\\manifest.json",
+      "metrics": {
+        "tracking_rms_m": 0.0074447458417716585,
+        "tracking_max_m": 0.036128881095027314,
+        "maximum_speed_mps": 0.14987755491195828,
+        "maximum_airborne_acceleration_mps2": 0.4939773538708454,
+        "maximum_tilt_deg": 0.5689126042575157,
+        "maximum_attitude_error_deg": 0.41390880228187266,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.0,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.1498717279781879,
+        "reference_acceleration_mps2": 0.07758297536625344,
+        "reference_jerk_mps3": 0.20616024230460692,
+        "arrival_error_m": 0.0,
+        "arrival_speed_mps": 0.0,
+        "hover_tail_rms_m": 0.0,
+        "exception": "MissionTerminated('COMMAND_LEASE_EXPIRED')"
+      },
+      "expected_failure": true,
+      "mission": {
+        "state": "FAILED",
+        "transitions": [
+          {
+            "kind": "mission_transition",
+            "time_s": 1.0,
+            "from": "READY",
+            "to": "TAKEOFF",
+            "reason": "CERTIFIED_VERTICAL_CORRIDOR"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 30.8,
+            "from": "TAKEOFF",
+            "to": "HOVER",
+            "reason": "TAKEOFF_REFERENCE_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.8,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 37.11,
+            "from": "NAVIGATE",
+            "to": "HOVER",
+            "reason": "BRAKING_INSIDE_PRIOR_CERTIFICATE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 42.11,
+            "from": "HOVER",
+            "to": "FAILED",
+            "reason": "COMMAND_LEASE_EXPIRED"
+          }
+        ],
+        "fault": {
+          "reason": "COMMAND_LEASE_EXPIRED",
+          "time_s": 37.11,
+          "step_index": 37110,
+          "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+          "position_used_enu_m": [
+            -2.898187831760851,
+            -1.062882803752882e-16,
+            2.500016609441655
+          ],
+          "velocity_used_enu_mps": [
+            0.09100350864863965,
+            -3.3425524096527767e-16,
+            -8.96332145243178e-06
+          ],
+          "source": "ESTIMATED",
+          "stop_control_points_enu_m": [
+            [
+              -2.8811712148930564,
+              0.0,
+              2.5
+            ],
+            [
+              -2.8449273322536963,
+              0.0,
+              2.5
+            ],
+            [
+              -2.8016400073359367,
+              0.0,
+              2.5
+            ],
+            [
+              -2.7788224378306565,
+              0.0,
+              2.5
+            ],
+            [
+              -2.7788224378306565,
+              0.0,
+              2.5
+            ],
+            [
+              -2.7788224378306565,
+              0.0,
+              2.5
+            ]
+          ],
+          "certificate_start_enu_m": [
+            -3.0,
+            0.0,
+            2.5
+          ],
+          "certificate_end_enu_m": [
+            -2.0,
+            0.0,
+            2.5
+          ],
+          "hover_verified_at_s": 42.11
+        },
+        "vertical_corridors": [
+          {
+            "kind": "mission_corridor",
+            "time_s": 1.0,
+            "phase": "TAKEOFF",
+            "start_enu_m": [
+              -3.0,
+              0.0,
+              0.11803867
+            ],
+            "end_enu_m": [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            "accepted": true,
+            "nodes": 541,
+            "wall_s": 0.02006980000078329,
+            "frame_sequences": [
+              18,
+              19,
+              20,
+              15,
+              16,
+              17
+            ],
+            "source": "ESTIMATED",
+            "known_support_plane_exception": true
+          }
+        ],
+        "feedback_source": "ESTIMATED",
+        "first_navigation_at_s": 33.81
+      },
+      "reuse": {
+        "original_suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\manifest.json",
+        "original_protocol_id": "autonomy-phase6-mission-v1",
+        "case_relevant_inputs_identical": true,
+        "excluded_nonconsumed_keys": [
+          "no_path_world",
+          "protocol_id",
+          "revision_reason"
+        ]
+      },
+      "audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "c262339d82ec9f2cbfdec73ec64c78e10ecc28ea9af32ec876a1a4d43120d011",
+        "source": "ESTIMATED",
+        "response": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "states": [
+          "FAILED",
+          "HOVER",
+          "NAVIGATE",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 743,
+        "occupied_voxels_reconstructed": 52,
+        "continuous_interval_count": 42111,
+        "minimum_clearance_m": 2.192693736600971,
+        "stop_displacement_m": 0.1554941218956047,
+        "stop_dwell_completed_at_s": 39.468,
+        "no_truth_geometry_in_packets": true
+      },
+      "failure_context": {
+        "reason": "COMMAND_LEASE_EXPIRED",
+        "time_s": 37.11,
+        "step_index": 37110,
+        "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "position_used_enu_m": [
+          -2.898187831760851,
+          -1.062882803752882e-16,
+          2.500016609441655
+        ],
+        "velocity_used_enu_mps": [
+          0.09100350864863965,
+          -3.3425524096527767e-16,
+          -8.96332145243178e-06
+        ],
+        "source": "ESTIMATED",
+        "stop_control_points_enu_m": [
+          [
+            -2.8811712148930564,
+            0.0,
+            2.5
+          ],
+          [
+            -2.8449273322536963,
+            0.0,
+            2.5
+          ],
+          [
+            -2.8016400073359367,
+            0.0,
+            2.5
+          ],
+          [
+            -2.7788224378306565,
+            0.0,
+            2.5
+          ],
+          [
+            -2.7788224378306565,
+            0.0,
+            2.5
+          ],
+          [
+            -2.7788224378306565,
+            0.0,
+            2.5
+          ]
+        ],
+        "certificate_start_enu_m": [
+          -3.0,
+          0.0,
+          2.5
+        ],
+        "certificate_end_enu_m": [
+          -2.0,
+          0.0,
+          2.5
+        ],
+        "hover_verified_at_s": 42.11
+      },
+      "stop_completion_after_detection_s": 2.358000000000004
+    },
+    {
+      "case_id": "planning_timeout",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "status": "FAILED",
+      "reason": "MissionTerminated('TIMEOUT')",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\job-06-planning_timeout\\mission-case-89abced4520741c68a246ae4588b93b6\\truth-nav-a98be95797f1497b876314c419fcb237\\manifest.json",
+      "metrics": {
+        "tracking_rms_m": 0.0008218077976322027,
+        "tracking_max_m": 0.003917606194516268,
+        "maximum_speed_mps": 0.14987755550513374,
+        "maximum_airborne_acceleration_mps2": 0.4939773919876364,
+        "maximum_tilt_deg": 0.0,
+        "maximum_attitude_error_deg": 0.0,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.0,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.1498717279781879,
+        "reference_acceleration_mps2": 0.015486081805163915,
+        "reference_jerk_mps3": 0.0053994524021472486,
+        "arrival_error_m": 0.0,
+        "arrival_speed_mps": 0.0,
+        "hover_tail_rms_m": 0.0,
+        "exception": "MissionTerminated('TIMEOUT')"
+      },
+      "expected_failure": true,
+      "mission": {
+        "state": "FAILED",
+        "transitions": [
+          {
+            "kind": "mission_transition",
+            "time_s": 1.0,
+            "from": "READY",
+            "to": "TAKEOFF",
+            "reason": "CERTIFIED_VERTICAL_CORRIDOR"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 30.8,
+            "from": "TAKEOFF",
+            "to": "HOVER",
+            "reason": "TAKEOFF_REFERENCE_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.8,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.81,
+            "from": "REPLAN",
+            "to": "HOVER",
+            "reason": "BRAKING_INSIDE_PRIOR_CERTIFICATE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 38.81,
+            "from": "HOVER",
+            "to": "FAILED",
+            "reason": "TIMEOUT"
+          }
+        ],
+        "fault": {
+          "reason": "TIMEOUT",
+          "time_s": 33.81,
+          "step_index": 33810,
+          "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+          "position_used_enu_m": [
+            -3.0,
+            1.1527770582912203e-15,
+            2.499971597563282
+          ],
+          "velocity_used_enu_mps": [
+            -1.0780685941279768e-15,
+            -5.344888193327206e-17,
+            2.7331381060204627e-05
+          ],
+          "source": "IDEAL_BENCHMARK",
+          "stop_control_points_enu_m": [
+            [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            [
+              -3.0,
+              0.0,
+              2.5
+            ]
+          ],
+          "certificate_start_enu_m": [
+            -3.0,
+            0.0,
+            0.11803867
+          ],
+          "certificate_end_enu_m": [
+            -3.0,
+            0.0,
+            2.5
+          ],
+          "hover_verified_at_s": 38.81
+        },
+        "vertical_corridors": [
+          {
+            "kind": "mission_corridor",
+            "time_s": 1.0,
+            "phase": "TAKEOFF",
+            "start_enu_m": [
+              -3.0,
+              0.0,
+              0.11803867
+            ],
+            "end_enu_m": [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            "accepted": true,
+            "nodes": 541,
+            "wall_s": 0.017025100001774263,
+            "frame_sequences": [
+              18,
+              19,
+              20,
+              15,
+              16,
+              17
+            ],
+            "source": "IDEAL_BENCHMARK",
+            "known_support_plane_exception": true
+          }
+        ],
+        "feedback_source": "IDEAL_BENCHMARK",
+        "first_navigation_at_s": null
+      },
+      "reuse": {
+        "original_suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\manifest.json",
+        "original_protocol_id": "autonomy-phase6-mission-v1",
+        "case_relevant_inputs_identical": true,
+        "excluded_nonconsumed_keys": [
+          "no_path_world",
+          "protocol_id",
+          "revision_reason"
+        ]
+      },
+      "audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "f3cecd75cd57e6ba708cb0646f53658167c884e232f588d54cb591c1beb92f54",
+        "source": "IDEAL_BENCHMARK",
+        "response": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "states": [
+          "FAILED",
+          "HOVER",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 677,
+        "occupied_voxels_reconstructed": 36,
+        "continuous_interval_count": 38811,
+        "minimum_clearance_m": 2.4499997828721662,
+        "stop_displacement_m": 2.853325243318431e-05,
+        "stop_dwell_completed_at_s": 34.31,
+        "no_truth_geometry_in_packets": true
+      },
+      "failure_context": {
+        "reason": "TIMEOUT",
+        "time_s": 33.81,
+        "step_index": 33810,
+        "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "position_used_enu_m": [
+          -3.0,
+          1.1527770582912203e-15,
+          2.499971597563282
+        ],
+        "velocity_used_enu_mps": [
+          -1.0780685941279768e-15,
+          -5.344888193327206e-17,
+          2.7331381060204627e-05
+        ],
+        "source": "IDEAL_BENCHMARK",
+        "stop_control_points_enu_m": [
+          [
+            -3.0,
+            0.0,
+            2.5
+          ],
+          [
+            -3.0,
+            0.0,
+            2.5
+          ],
+          [
+            -3.0,
+            0.0,
+            2.5
+          ],
+          [
+            -3.0,
+            0.0,
+            2.5
+          ],
+          [
+            -3.0,
+            0.0,
+            2.5
+          ],
+          [
+            -3.0,
+            0.0,
+            2.5
+          ]
+        ],
+        "certificate_start_enu_m": [
+          -3.0,
+          0.0,
+          0.11803867
+        ],
+        "certificate_end_enu_m": [
+          -3.0,
+          0.0,
+          2.5
+        ],
+        "hover_verified_at_s": 38.81
+      },
+      "stop_completion_after_detection_s": 0.5
+    },
+    {
+      "case_id": "planning_timeout",
+      "feedback_source": "ESTIMATED",
+      "status": "FAILED",
+      "reason": "MissionTerminated('TIMEOUT')",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\job-07-planning_timeout\\mission-case-b5102ddf687947e1a2845092103bde56\\estimated-nav-f067814fb1c949ae9faf9cb0674e7e67\\manifest.json",
+      "metrics": {
+        "tracking_rms_m": 0.000821707913245024,
+        "tracking_max_m": 0.003917291354116101,
+        "maximum_speed_mps": 0.14987755491195828,
+        "maximum_airborne_acceleration_mps2": 0.4939773538708454,
+        "maximum_tilt_deg": 0.0,
+        "maximum_attitude_error_deg": 0.0,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.0,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.1498717279781879,
+        "reference_acceleration_mps2": 0.015486081805163915,
+        "reference_jerk_mps3": 0.0053994524021472486,
+        "arrival_error_m": 0.0,
+        "arrival_speed_mps": 0.0,
+        "hover_tail_rms_m": 0.0,
+        "exception": "MissionTerminated('TIMEOUT')"
+      },
+      "expected_failure": true,
+      "mission": {
+        "state": "FAILED",
+        "transitions": [
+          {
+            "kind": "mission_transition",
+            "time_s": 1.0,
+            "from": "READY",
+            "to": "TAKEOFF",
+            "reason": "CERTIFIED_VERTICAL_CORRIDOR"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 30.8,
+            "from": "TAKEOFF",
+            "to": "HOVER",
+            "reason": "TAKEOFF_REFERENCE_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.8,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.81,
+            "from": "REPLAN",
+            "to": "HOVER",
+            "reason": "BRAKING_INSIDE_PRIOR_CERTIFICATE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 38.81,
+            "from": "HOVER",
+            "to": "FAILED",
+            "reason": "TIMEOUT"
+          }
+        ],
+        "fault": {
+          "reason": "TIMEOUT",
+          "time_s": 33.81,
+          "step_index": 33810,
+          "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+          "position_used_enu_m": [
+            -3.0,
+            1.3627427888704576e-16,
+            2.4999716011702273
+          ],
+          "velocity_used_enu_mps": [
+            -1.6606790012992109e-15,
+            -2.7564956089978745e-16,
+            2.732805953170279e-05
+          ],
+          "source": "ESTIMATED",
+          "stop_control_points_enu_m": [
+            [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            [
+              -3.0,
+              0.0,
+              2.5
+            ]
+          ],
+          "certificate_start_enu_m": [
+            -3.0,
+            0.0,
+            0.11803867
+          ],
+          "certificate_end_enu_m": [
+            -3.0,
+            0.0,
+            2.5
+          ],
+          "hover_verified_at_s": 38.81
+        },
+        "vertical_corridors": [
+          {
+            "kind": "mission_corridor",
+            "time_s": 1.0,
+            "phase": "TAKEOFF",
+            "start_enu_m": [
+              -3.0,
+              0.0,
+              0.11803867
+            ],
+            "end_enu_m": [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            "accepted": true,
+            "nodes": 541,
+            "wall_s": 0.016813900001579896,
+            "frame_sequences": [
+              18,
+              19,
+              20,
+              15,
+              16,
+              17
+            ],
+            "source": "ESTIMATED",
+            "known_support_plane_exception": true
+          }
+        ],
+        "feedback_source": "ESTIMATED",
+        "first_navigation_at_s": null
+      },
+      "reuse": {
+        "original_suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\manifest.json",
+        "original_protocol_id": "autonomy-phase6-mission-v1",
+        "case_relevant_inputs_identical": true,
+        "excluded_nonconsumed_keys": [
+          "no_path_world",
+          "protocol_id",
+          "revision_reason"
+        ]
+      },
+      "audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "1be08a3f4d7caae9e9c05c1a2628108fb19a86445a74ba2eebf7d559aa93a298",
+        "source": "ESTIMATED",
+        "response": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "states": [
+          "FAILED",
+          "HOVER",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 677,
+        "occupied_voxels_reconstructed": 44,
+        "continuous_interval_count": 38811,
+        "minimum_clearance_m": 2.4499997828721662,
+        "stop_displacement_m": 2.8529650557513246e-05,
+        "stop_dwell_completed_at_s": 34.31,
+        "no_truth_geometry_in_packets": true
+      },
+      "failure_context": {
+        "reason": "TIMEOUT",
+        "time_s": 33.81,
+        "step_index": 33810,
+        "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "position_used_enu_m": [
+          -3.0,
+          1.3627427888704576e-16,
+          2.4999716011702273
+        ],
+        "velocity_used_enu_mps": [
+          -1.6606790012992109e-15,
+          -2.7564956089978745e-16,
+          2.732805953170279e-05
+        ],
+        "source": "ESTIMATED",
+        "stop_control_points_enu_m": [
+          [
+            -3.0,
+            0.0,
+            2.5
+          ],
+          [
+            -3.0,
+            0.0,
+            2.5
+          ],
+          [
+            -3.0,
+            0.0,
+            2.5
+          ],
+          [
+            -3.0,
+            0.0,
+            2.5
+          ],
+          [
+            -3.0,
+            0.0,
+            2.5
+          ],
+          [
+            -3.0,
+            0.0,
+            2.5
+          ]
+        ],
+        "certificate_start_enu_m": [
+          -3.0,
+          0.0,
+          0.11803867
+        ],
+        "certificate_end_enu_m": [
+          -3.0,
+          0.0,
+          2.5
+        ],
+        "hover_verified_at_s": 38.81
+      },
+      "stop_completion_after_detection_s": 0.5
+    },
+    {
+      "case_id": "control_saturation",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "status": "FAILED",
+      "reason": "MissionTerminated('CONTROL_SATURATION')",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\job-10-control_saturation\\mission-case-111922a69db847eebf82810cbea00f8d\\truth-nav-988a9790ca694d90ac430f606e7abec1\\manifest.json",
+      "metrics": {
+        "exception": "MissionTerminated('CONTROL_SATURATION')"
+      },
+      "expected_failure": true,
+      "mission": {
+        "state": "FAILED",
+        "transitions": [
+          {
+            "kind": "mission_transition",
+            "time_s": 1.0,
+            "from": "READY",
+            "to": "TAKEOFF",
+            "reason": "CERTIFIED_VERTICAL_CORRIDOR"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 30.8,
+            "from": "TAKEOFF",
+            "to": "HOVER",
+            "reason": "TAKEOFF_REFERENCE_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.8,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 37.04,
+            "from": "NAVIGATE",
+            "to": "FAILED",
+            "reason": "CONTROL_SATURATION"
+          }
+        ],
+        "fault": {
+          "reason": "CONTROL_SATURATION",
+          "time_s": 37.04,
+          "step_index": 37040,
+          "policy": "TERMINATE_BEFORE_NEXT_COMMIT",
+          "context": {
+            "duration_s": 0.20000000000000004,
+            "outer_flags": [
+              "VERTICAL_ACCEL_LIMIT",
+              "INTEGRAL_FROZEN_VERTICAL"
+            ],
+            "requested_wrench": [
+              10.306728159538881,
+              -3.3034433323141257e-16,
+              3.858253460893659e-06,
+              2.837775994409461e-17
+            ],
+            "allocation_alpha": 1.0,
+            "uncommitted_candidate_rotor_command_radps2": [
+              262747.8887785685,
+              262747.88877856854,
+              262749.00157332944,
+              262749.0015733295
+            ]
+          },
+          "last_accepted": {
+            "timestamp_s": 37.04,
+            "source": "IDEAL_BENCHMARK",
+            "position_enu_m": [
+              -2.9044223143581536,
+              1.3872722069017316e-15,
+              2.5074126744178225
+            ],
+            "velocity_enu_mps": [
+              0.08833273456686885,
+              -1.5507063083588674e-16,
+              0.08543204584828626
+            ]
+          }
+        },
+        "vertical_corridors": [
+          {
+            "kind": "mission_corridor",
+            "time_s": 1.0,
+            "phase": "TAKEOFF",
+            "start_enu_m": [
+              -3.0,
+              0.0,
+              0.11803867
+            ],
+            "end_enu_m": [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            "accepted": true,
+            "nodes": 541,
+            "wall_s": 0.020807199998671422,
+            "frame_sequences": [
+              18,
+              19,
+              20,
+              15,
+              16,
+              17
+            ],
+            "source": "IDEAL_BENCHMARK",
+            "known_support_plane_exception": true
+          }
+        ],
+        "feedback_source": "IDEAL_BENCHMARK",
+        "first_navigation_at_s": 33.81
+      },
+      "reuse": {
+        "original_suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\manifest.json",
+        "original_protocol_id": "autonomy-phase6-mission-v1",
+        "case_relevant_inputs_identical": true,
+        "excluded_nonconsumed_keys": [
+          "no_path_world",
+          "protocol_id",
+          "revision_reason"
+        ]
+      },
+      "audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "17917a204c731a56e07cea887f0821631aed652d6b6db4e0b4a62402633b4571",
+        "source": "IDEAL_BENCHMARK",
+        "response": "TERMINATE_BEFORE_NEXT_COMMIT",
+        "states": [
+          "FAILED",
+          "HOVER",
+          "NAVIGATE",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 741,
+        "occupied_voxels_reconstructed": 40,
+        "continuous_interval_count": 37040,
+        "minimum_clearance_m": 2.3544222306993547,
+        "stop_displacement_m": null,
+        "stop_dwell_completed_at_s": null,
+        "no_truth_geometry_in_packets": true
+      },
+      "failure_context": {
+        "reason": "CONTROL_SATURATION",
+        "time_s": 37.04,
+        "step_index": 37040,
+        "policy": "TERMINATE_BEFORE_NEXT_COMMIT",
+        "context": {
+          "duration_s": 0.20000000000000004,
+          "outer_flags": [
+            "VERTICAL_ACCEL_LIMIT",
+            "INTEGRAL_FROZEN_VERTICAL"
+          ],
+          "requested_wrench": [
+            10.306728159538881,
+            -3.3034433323141257e-16,
+            3.858253460893659e-06,
+            2.837775994409461e-17
+          ],
+          "allocation_alpha": 1.0,
+          "uncommitted_candidate_rotor_command_radps2": [
+            262747.8887785685,
+            262747.88877856854,
+            262749.00157332944,
+            262749.0015733295
+          ]
+        },
+        "last_accepted": {
+          "timestamp_s": 37.04,
+          "source": "IDEAL_BENCHMARK",
+          "position_enu_m": [
+            -2.9044223143581536,
+            1.3872722069017316e-15,
+            2.5074126744178225
+          ],
+          "velocity_enu_mps": [
+            0.08833273456686885,
+            -1.5507063083588674e-16,
+            0.08543204584828626
+          ]
+        }
+      },
+      "stop_completion_after_detection_s": null
+    },
+    {
+      "case_id": "control_saturation",
+      "feedback_source": "ESTIMATED",
+      "status": "FAILED",
+      "reason": "MissionTerminated('CONTROL_SATURATION')",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\job-11-control_saturation\\mission-case-08406fb856ea4d7f817eab0567d1e869\\estimated-nav-be3dd48483aa40ae940f0d70cd15e457\\manifest.json",
+      "metrics": {
+        "exception": "MissionTerminated('CONTROL_SATURATION')"
+      },
+      "expected_failure": true,
+      "mission": {
+        "state": "FAILED",
+        "transitions": [
+          {
+            "kind": "mission_transition",
+            "time_s": 1.0,
+            "from": "READY",
+            "to": "TAKEOFF",
+            "reason": "CERTIFIED_VERTICAL_CORRIDOR"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 30.8,
+            "from": "TAKEOFF",
+            "to": "HOVER",
+            "reason": "TAKEOFF_REFERENCE_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.8,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 37.04,
+            "from": "NAVIGATE",
+            "to": "FAILED",
+            "reason": "CONTROL_SATURATION"
+          }
+        ],
+        "fault": {
+          "reason": "CONTROL_SATURATION",
+          "time_s": 37.04,
+          "step_index": 37040,
+          "policy": "TERMINATE_BEFORE_NEXT_COMMIT",
+          "context": {
+            "duration_s": 0.20000000000000004,
+            "outer_flags": [
+              "VERTICAL_ACCEL_LIMIT",
+              "INTEGRAL_FROZEN_VERTICAL"
+            ],
+            "requested_wrench": [
+              10.306728159329886,
+              -3.6525674132781733e-17,
+              3.858324682171022e-06,
+              4.590182738715405e-17
+            ],
+            "allocation_alpha": 1.0,
+            "uncommitted_candidate_rotor_command_radps2": [
+              262747.8887629698,
+              262747.8887629698,
+              262749.0015782724,
+              262749.0015782724
+            ]
+          },
+          "last_accepted": {
+            "timestamp_s": 37.04,
+            "source": "ESTIMATED",
+            "position_enu_m": [
+              -2.9044222387271175,
+              -7.455670102622426e-17,
+              2.50741312524137
+            ],
+            "velocity_enu_mps": [
+              0.0883327718286278,
+              -1.7098671161508115e-16,
+              0.08543112875792831
+            ]
+          }
+        },
+        "vertical_corridors": [
+          {
+            "kind": "mission_corridor",
+            "time_s": 1.0,
+            "phase": "TAKEOFF",
+            "start_enu_m": [
+              -3.0,
+              0.0,
+              0.11803867
+            ],
+            "end_enu_m": [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            "accepted": true,
+            "nodes": 541,
+            "wall_s": 0.010549800001172116,
+            "frame_sequences": [
+              18,
+              19,
+              20,
+              15,
+              16,
+              17
+            ],
+            "source": "ESTIMATED",
+            "known_support_plane_exception": true
+          }
+        ],
+        "feedback_source": "ESTIMATED",
+        "first_navigation_at_s": 33.81
+      },
+      "reuse": {
+        "original_suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\manifest.json",
+        "original_protocol_id": "autonomy-phase6-mission-v1",
+        "case_relevant_inputs_identical": true,
+        "excluded_nonconsumed_keys": [
+          "no_path_world",
+          "protocol_id",
+          "revision_reason"
+        ]
+      },
+      "audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "e9cbd9ed2a69282b8a784ed1f6bd52f25641fffa047e04b53d2b8312783ea126",
+        "source": "ESTIMATED",
+        "response": "TERMINATE_BEFORE_NEXT_COMMIT",
+        "states": [
+          "FAILED",
+          "HOVER",
+          "NAVIGATE",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 741,
+        "occupied_voxels_reconstructed": 52,
+        "continuous_interval_count": 37040,
+        "minimum_clearance_m": 2.354422148060043,
+        "stop_displacement_m": null,
+        "stop_dwell_completed_at_s": null,
+        "no_truth_geometry_in_packets": true
+      },
+      "failure_context": {
+        "reason": "CONTROL_SATURATION",
+        "time_s": 37.04,
+        "step_index": 37040,
+        "policy": "TERMINATE_BEFORE_NEXT_COMMIT",
+        "context": {
+          "duration_s": 0.20000000000000004,
+          "outer_flags": [
+            "VERTICAL_ACCEL_LIMIT",
+            "INTEGRAL_FROZEN_VERTICAL"
+          ],
+          "requested_wrench": [
+            10.306728159329886,
+            -3.6525674132781733e-17,
+            3.858324682171022e-06,
+            4.590182738715405e-17
+          ],
+          "allocation_alpha": 1.0,
+          "uncommitted_candidate_rotor_command_radps2": [
+            262747.8887629698,
+            262747.8887629698,
+            262749.0015782724,
+            262749.0015782724
+          ]
+        },
+        "last_accepted": {
+          "timestamp_s": 37.04,
+          "source": "ESTIMATED",
+          "position_enu_m": [
+            -2.9044222387271175,
+            -7.455670102622426e-17,
+            2.50741312524137
+          ],
+          "velocity_enu_mps": [
+            0.0883327718286278,
+            -1.7098671161508115e-16,
+            0.08543112875792831
+          ]
+        }
+      },
+      "stop_completion_after_detection_s": null
+    },
+    {
+      "case_id": "localization_stale",
+      "feedback_source": "ESTIMATED",
+      "status": "FAILED",
+      "reason": "MissionTerminated('Estimated navigation observation is stale')",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\job-12-localization_stale\\mission-case-5d5532b685204bd8bd78a146c7a75fe4\\estimated-nav-c76d6bdf17164eca9d0ec4b4951e5cbe\\manifest.json",
+      "metrics": {
+        "exception": "MissionTerminated('Estimated navigation observation is stale')"
+      },
+      "expected_failure": true,
+      "mission": {
+        "state": "FAILED",
+        "transitions": [
+          {
+            "kind": "mission_transition",
+            "time_s": 1.0,
+            "from": "READY",
+            "to": "TAKEOFF",
+            "reason": "CERTIFIED_VERTICAL_CORRIDOR"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 30.8,
+            "from": "TAKEOFF",
+            "to": "HOVER",
+            "reason": "TAKEOFF_REFERENCE_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.8,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 36.81,
+            "from": "NAVIGATE",
+            "to": "FAILED",
+            "reason": "Estimated navigation observation is stale"
+          }
+        ],
+        "fault": {
+          "reason": "Estimated navigation observation is stale",
+          "time_s": 36.81,
+          "step_index": 36810,
+          "policy": "TERMINATE_BEFORE_NEXT_COMMIT",
+          "context": {
+            "observed_timestamp_s": 36.71,
+            "observation_source": "ESTIMATED",
+            "gate": "NavigationEstimateRejected"
+          },
+          "last_accepted": {
+            "timestamp_s": 36.800000000000004,
+            "source": "ESTIMATED",
+            "position_enu_m": [
+              -2.9243183092250167,
+              -7.872969465933775e-18,
+              2.500018579459258
+            ],
+            "velocity_enu_mps": [
+              0.07750921908064051,
+              -3.596270203362979e-16,
+              -3.5071938794736617e-06
+            ]
+          }
+        },
+        "vertical_corridors": [
+          {
+            "kind": "mission_corridor",
+            "time_s": 1.0,
+            "phase": "TAKEOFF",
+            "start_enu_m": [
+              -3.0,
+              0.0,
+              0.11803867
+            ],
+            "end_enu_m": [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            "accepted": true,
+            "nodes": 541,
+            "wall_s": 0.010992799998348346,
+            "frame_sequences": [
+              18,
+              19,
+              20,
+              15,
+              16,
+              17
+            ],
+            "source": "ESTIMATED",
+            "known_support_plane_exception": true
+          }
+        ],
+        "feedback_source": "ESTIMATED",
+        "first_navigation_at_s": 33.81
+      },
+      "reuse": {
+        "original_suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\manifest.json",
+        "original_protocol_id": "autonomy-phase6-mission-v1",
+        "case_relevant_inputs_identical": true,
+        "excluded_nonconsumed_keys": [
+          "no_path_world",
+          "protocol_id",
+          "revision_reason"
+        ]
+      },
+      "audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "eba493775321f5163901100d976c1f7764205aa64fd712982af2e8b52ca64269",
+        "source": "ESTIMATED",
+        "response": "TERMINATE_BEFORE_NEXT_COMMIT",
+        "states": [
+          "FAILED",
+          "HOVER",
+          "NAVIGATE",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 737,
+        "occupied_voxels_reconstructed": 52,
+        "continuous_interval_count": 36810,
+        "minimum_clearance_m": 2.3735409971285515,
+        "stop_displacement_m": null,
+        "stop_dwell_completed_at_s": null,
+        "no_truth_geometry_in_packets": true
+      },
+      "failure_context": {
+        "reason": "Estimated navigation observation is stale",
+        "time_s": 36.81,
+        "step_index": 36810,
+        "policy": "TERMINATE_BEFORE_NEXT_COMMIT",
+        "context": {
+          "observed_timestamp_s": 36.71,
+          "observation_source": "ESTIMATED",
+          "gate": "NavigationEstimateRejected"
+        },
+        "last_accepted": {
+          "timestamp_s": 36.800000000000004,
+          "source": "ESTIMATED",
+          "position_enu_m": [
+            -2.9243183092250167,
+            -7.872969465933775e-18,
+            2.500018579459258
+          ],
+          "velocity_enu_mps": [
+            0.07750921908064051,
+            -3.596270203362979e-16,
+            -3.5071938794736617e-06
+          ]
+        }
+      },
+      "stop_completion_after_detection_s": null
+    },
+    {
+      "case_id": "localization_stale",
+      "feedback_source": "ESTIMATED",
+      "status": "FAILED",
+      "reason": "MissionTerminated('Estimated navigation observation is stale')",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\job-13-localization_stale\\mission-case-4078f4494a5c4af4bc37fd45389e0baf\\estimated-nav-054f4440f4df4bb3b943e73cbd481e5f\\manifest.json",
+      "metrics": {
+        "exception": "MissionTerminated('Estimated navigation observation is stale')"
+      },
+      "expected_failure": true,
+      "mission": {
+        "state": "FAILED",
+        "transitions": [
+          {
+            "kind": "mission_transition",
+            "time_s": 1.0,
+            "from": "READY",
+            "to": "TAKEOFF",
+            "reason": "CERTIFIED_VERTICAL_CORRIDOR"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 30.8,
+            "from": "TAKEOFF",
+            "to": "HOVER",
+            "reason": "TAKEOFF_REFERENCE_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.8,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.81,
+            "from": "REPLAN",
+            "to": "NAVIGATE",
+            "reason": "OBSERVED_SEGMENT_CERTIFIED"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 36.81,
+            "from": "NAVIGATE",
+            "to": "FAILED",
+            "reason": "Estimated navigation observation is stale"
+          }
+        ],
+        "fault": {
+          "reason": "Estimated navigation observation is stale",
+          "time_s": 36.81,
+          "step_index": 36810,
+          "policy": "TERMINATE_BEFORE_NEXT_COMMIT",
+          "context": {
+            "observed_timestamp_s": 36.71,
+            "observation_source": "ESTIMATED",
+            "gate": "NavigationEstimateRejected"
+          },
+          "last_accepted": {
+            "timestamp_s": 36.800000000000004,
+            "source": "ESTIMATED",
+            "position_enu_m": [
+              -2.9243183092250167,
+              -7.872969465933775e-18,
+              2.500018579459258
+            ],
+            "velocity_enu_mps": [
+              0.07750921908064051,
+              -3.596270203362979e-16,
+              -3.5071938794736617e-06
+            ]
+          }
+        },
+        "vertical_corridors": [
+          {
+            "kind": "mission_corridor",
+            "time_s": 1.0,
+            "phase": "TAKEOFF",
+            "start_enu_m": [
+              -3.0,
+              0.0,
+              0.11803867
+            ],
+            "end_enu_m": [
+              -3.0,
+              0.0,
+              2.5
+            ],
+            "accepted": true,
+            "nodes": 541,
+            "wall_s": 0.010731999998824904,
+            "frame_sequences": [
+              18,
+              19,
+              20,
+              15,
+              16,
+              17
+            ],
+            "source": "ESTIMATED",
+            "known_support_plane_exception": true
+          }
+        ],
+        "feedback_source": "ESTIMATED",
+        "first_navigation_at_s": 33.81
+      },
+      "reuse": {
+        "original_suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\manifest.json",
+        "original_protocol_id": "autonomy-phase6-mission-v1",
+        "case_relevant_inputs_identical": true,
+        "excluded_nonconsumed_keys": [
+          "no_path_world",
+          "protocol_id",
+          "revision_reason"
+        ]
+      },
+      "audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "153a57b4d04462ab94d1dc79c53c05857ec7cd0ac80148e3382d052db7254da9",
+        "source": "ESTIMATED",
+        "response": "TERMINATE_BEFORE_NEXT_COMMIT",
+        "states": [
+          "FAILED",
+          "HOVER",
+          "NAVIGATE",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 737,
+        "occupied_voxels_reconstructed": 52,
+        "continuous_interval_count": 36810,
+        "minimum_clearance_m": 2.3735409971285515,
+        "stop_displacement_m": null,
+        "stop_dwell_completed_at_s": null,
+        "no_truth_geometry_in_packets": true
+      },
+      "failure_context": {
+        "reason": "Estimated navigation observation is stale",
+        "time_s": 36.81,
+        "step_index": 36810,
+        "policy": "TERMINATE_BEFORE_NEXT_COMMIT",
+        "context": {
+          "observed_timestamp_s": 36.71,
+          "observation_source": "ESTIMATED",
+          "gate": "NavigationEstimateRejected"
+        },
+        "last_accepted": {
+          "timestamp_s": 36.800000000000004,
+          "source": "ESTIMATED",
+          "position_enu_m": [
+            -2.9243183092250167,
+            -7.872969465933775e-18,
+            2.500018579459258
+          ],
+          "velocity_enu_mps": [
+            0.07750921908064051,
+            -3.596270203362979e-16,
+            -3.5071938794736617e-06
+          ]
+        }
+      },
+      "stop_completion_after_detection_s": null
+    },
+    {
+      "case_id": "no_path",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "status": "FAILED",
+      "reason": "MissionTerminated('NO_CERTIFIED_PROGRESS')",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-624b662c514245dbb24da6925f07d238\\job-00-no_path\\mission-case-9b241b2a497843138cc10bb2915b4f16\\truth-nav-6246a3a9232b4a29a58448535aecff43\\manifest.json",
+      "metrics": {
+        "tracking_rms_m": 0.0008176020535600547,
+        "tracking_max_m": 0.003917606194516268,
+        "maximum_speed_mps": 0.1498775555051336,
+        "maximum_airborne_acceleration_mps2": 0.4939773919876364,
+        "maximum_tilt_deg": 0.0,
+        "maximum_attitude_error_deg": 0.0,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.0,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.1498717279781879,
+        "reference_acceleration_mps2": 0.015486081805163915,
+        "reference_jerk_mps3": 0.0053994524021472486,
+        "arrival_error_m": 0.0,
+        "arrival_speed_mps": 0.0,
+        "hover_tail_rms_m": 0.0,
+        "exception": "MissionTerminated('NO_CERTIFIED_PROGRESS')"
+      },
+      "expected_failure": true,
+      "mission": {
+        "state": "FAILED",
+        "transitions": [
+          {
+            "kind": "mission_transition",
+            "time_s": 1.0,
+            "from": "READY",
+            "to": "TAKEOFF",
+            "reason": "CERTIFIED_VERTICAL_CORRIDOR"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 30.8,
+            "from": "TAKEOFF",
+            "to": "HOVER",
+            "reason": "TAKEOFF_REFERENCE_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.8,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 34.2,
+            "from": "REPLAN",
+            "to": "HOVER",
+            "reason": "BRAKING_INSIDE_PRIOR_CERTIFICATE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 39.2,
+            "from": "HOVER",
+            "to": "FAILED",
+            "reason": "NO_CERTIFIED_PROGRESS"
+          }
+        ],
+        "fault": {
+          "reason": "NO_CERTIFIED_PROGRESS",
+          "time_s": 34.2,
+          "step_index": 34200,
+          "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+          "position_used_enu_m": [
+            -1.1423054101459366e-15,
+            1.2246784666471097e-15,
+            2.4999807477621876
+          ],
+          "velocity_used_enu_mps": [
+            -1.0041160913066895e-15,
+            -4.591822904671142e-16,
+            1.987112802879139e-05
+          ],
+          "source": "IDEAL_BENCHMARK",
+          "stop_control_points_enu_m": [
+            [
+              0.0,
+              0.0,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              2.5
+            ]
+          ],
+          "certificate_start_enu_m": [
+            0.0,
+            0.0,
+            0.11803867
+          ],
+          "certificate_end_enu_m": [
+            0.0,
+            0.0,
+            2.5
+          ],
+          "hover_verified_at_s": 39.2
+        },
+        "vertical_corridors": [
+          {
+            "kind": "mission_corridor",
+            "time_s": 1.0,
+            "phase": "TAKEOFF",
+            "start_enu_m": [
+              0.0,
+              0.0,
+              0.11803867
+            ],
+            "end_enu_m": [
+              0.0,
+              0.0,
+              2.5
+            ],
+            "accepted": true,
+            "nodes": 541,
+            "wall_s": 0.010811299998749746,
+            "frame_sequences": [
+              18,
+              19,
+              20,
+              15,
+              16,
+              17
+            ],
+            "source": "IDEAL_BENCHMARK",
+            "known_support_plane_exception": true
+          }
+        ],
+        "feedback_source": "IDEAL_BENCHMARK",
+        "first_navigation_at_s": null
+      },
+      "child_exit_code": 0,
+      "audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "0f28c03c2ca1336dbcb0faca73e573e6bbc2cf561b01b8ba94332e96e8e40434",
+        "source": "IDEAL_BENCHMARK",
+        "response": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "states": [
+          "FAILED",
+          "HOVER",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 685,
+        "occupied_voxels_reconstructed": 1174,
+        "continuous_interval_count": 39201,
+        "minimum_clearance_m": 2.6499997828721664,
+        "stop_displacement_m": 1.9383053527501297e-05,
+        "stop_dwell_completed_at_s": 34.7,
+        "no_truth_geometry_in_packets": true
+      },
+      "failure_context": {
+        "reason": "NO_CERTIFIED_PROGRESS",
+        "time_s": 34.2,
+        "step_index": 34200,
+        "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "position_used_enu_m": [
+          -1.1423054101459366e-15,
+          1.2246784666471097e-15,
+          2.4999807477621876
+        ],
+        "velocity_used_enu_mps": [
+          -1.0041160913066895e-15,
+          -4.591822904671142e-16,
+          1.987112802879139e-05
+        ],
+        "source": "IDEAL_BENCHMARK",
+        "stop_control_points_enu_m": [
+          [
+            0.0,
+            0.0,
+            2.5
+          ],
+          [
+            0.0,
+            0.0,
+            2.5
+          ],
+          [
+            0.0,
+            0.0,
+            2.5
+          ],
+          [
+            0.0,
+            0.0,
+            2.5
+          ],
+          [
+            0.0,
+            0.0,
+            2.5
+          ],
+          [
+            0.0,
+            0.0,
+            2.5
+          ]
+        ],
+        "certificate_start_enu_m": [
+          0.0,
+          0.0,
+          0.11803867
+        ],
+        "certificate_end_enu_m": [
+          0.0,
+          0.0,
+          2.5
+        ],
+        "hover_verified_at_s": 39.2
+      },
+      "stop_completion_after_detection_s": 0.5
+    },
+    {
+      "case_id": "no_path",
+      "feedback_source": "ESTIMATED",
+      "status": "FAILED",
+      "reason": "MissionTerminated('NO_CERTIFIED_PROGRESS')",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-624b662c514245dbb24da6925f07d238\\job-01-no_path\\mission-case-d142a4297fa248b88267ea9916814633\\estimated-nav-f2fa7d281ee243e59f59391649e19140\\manifest.json",
+      "metrics": {
+        "tracking_rms_m": 0.0008175026803485843,
+        "tracking_max_m": 0.003917291354116101,
+        "maximum_speed_mps": 0.1498775549119581,
+        "maximum_airborne_acceleration_mps2": 0.4939773538708454,
+        "maximum_tilt_deg": 0.0,
+        "maximum_attitude_error_deg": 0.0,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.0,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.1498717279781879,
+        "reference_acceleration_mps2": 0.015486081805163915,
+        "reference_jerk_mps3": 0.0053994524021472486,
+        "arrival_error_m": 0.0,
+        "arrival_speed_mps": 0.0,
+        "hover_tail_rms_m": 0.0,
+        "exception": "MissionTerminated('NO_CERTIFIED_PROGRESS')"
+      },
+      "expected_failure": true,
+      "mission": {
+        "state": "FAILED",
+        "transitions": [
+          {
+            "kind": "mission_transition",
+            "time_s": 1.0,
+            "from": "READY",
+            "to": "TAKEOFF",
+            "reason": "CERTIFIED_VERTICAL_CORRIDOR"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 30.8,
+            "from": "TAKEOFF",
+            "to": "HOVER",
+            "reason": "TAKEOFF_REFERENCE_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 33.8,
+            "from": "HOVER",
+            "to": "REPLAN",
+            "reason": "HOVER_DWELL_COMPLETE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 34.2,
+            "from": "REPLAN",
+            "to": "HOVER",
+            "reason": "BRAKING_INSIDE_PRIOR_CERTIFICATE"
+          },
+          {
+            "kind": "mission_transition",
+            "time_s": 39.2,
+            "from": "HOVER",
+            "to": "FAILED",
+            "reason": "NO_CERTIFIED_PROGRESS"
+          }
+        ],
+        "fault": {
+          "reason": "NO_CERTIFIED_PROGRESS",
+          "time_s": 34.2,
+          "step_index": 34200,
+          "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+          "position_used_enu_m": [
+            -6.663506451009784e-16,
+            1.6963383680291075e-15,
+            2.4999807502561797
+          ],
+          "velocity_used_enu_mps": [
+            -1.1127252025030213e-15,
+            1.0856685244792574e-15,
+            1.986866965145579e-05
+          ],
+          "source": "ESTIMATED",
+          "stop_control_points_enu_m": [
+            [
+              0.0,
+              0.0,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              2.5
+            ],
+            [
+              0.0,
+              0.0,
+              2.5
+            ]
+          ],
+          "certificate_start_enu_m": [
+            0.0,
+            0.0,
+            0.11803867
+          ],
+          "certificate_end_enu_m": [
+            0.0,
+            0.0,
+            2.5
+          ],
+          "hover_verified_at_s": 39.2
+        },
+        "vertical_corridors": [
+          {
+            "kind": "mission_corridor",
+            "time_s": 1.0,
+            "phase": "TAKEOFF",
+            "start_enu_m": [
+              0.0,
+              0.0,
+              0.11803867
+            ],
+            "end_enu_m": [
+              0.0,
+              0.0,
+              2.5
+            ],
+            "accepted": true,
+            "nodes": 541,
+            "wall_s": 0.010548299997026334,
+            "frame_sequences": [
+              18,
+              19,
+              20,
+              15,
+              16,
+              17
+            ],
+            "source": "ESTIMATED",
+            "known_support_plane_exception": true
+          }
+        ],
+        "feedback_source": "ESTIMATED",
+        "first_navigation_at_s": null
+      },
+      "child_exit_code": 0,
+      "audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "acee91fb9f69027b2ef24b4ff6359ec521cec91490659e20998dca8eb98a296b",
+        "source": "ESTIMATED",
+        "response": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "states": [
+          "FAILED",
+          "HOVER",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 685,
+        "occupied_voxels_reconstructed": 1146,
+        "continuous_interval_count": 39201,
+        "minimum_clearance_m": 2.6499997828721664,
+        "stop_displacement_m": 1.9380559030907233e-05,
+        "stop_dwell_completed_at_s": 34.7,
+        "no_truth_geometry_in_packets": true
+      },
+      "failure_context": {
+        "reason": "NO_CERTIFIED_PROGRESS",
+        "time_s": 34.2,
+        "step_index": 34200,
+        "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "position_used_enu_m": [
+          -6.663506451009784e-16,
+          1.6963383680291075e-15,
+          2.4999807502561797
+        ],
+        "velocity_used_enu_mps": [
+          -1.1127252025030213e-15,
+          1.0856685244792574e-15,
+          1.986866965145579e-05
+        ],
+        "source": "ESTIMATED",
+        "stop_control_points_enu_m": [
+          [
+            0.0,
+            0.0,
+            2.5
+          ],
+          [
+            0.0,
+            0.0,
+            2.5
+          ],
+          [
+            0.0,
+            0.0,
+            2.5
+          ],
+          [
+            0.0,
+            0.0,
+            2.5
+          ],
+          [
+            0.0,
+            0.0,
+            2.5
+          ],
+          [
+            0.0,
+            0.0,
+            2.5
+          ]
+        ],
+        "certificate_start_enu_m": [
+          0.0,
+          0.0,
+          0.11803867
+        ],
+        "certificate_end_enu_m": [
+          0.0,
+          0.0,
+          2.5
+        ],
+        "hover_verified_at_s": 39.2
+      },
+      "stop_completion_after_detection_s": 0.5
+    }
+  ],
+  "regressions": {
+    "truth": "fe7fcc1ed47104351288b7b147fd21634d793701eeb4f414ef04d8e979bdee06",
+    "estimated": "31c0109764b26f99ccf81f424bf2417e215fb06e7d5eb2d4c48a361985d833c4",
+    "deterministic_failure_repeat": {
+      "bit_identical": true,
+      "state_sha256": "f1e08c5275924d1ede4002e4bfbbb3dd46cf5aa8c71b305ee5f4d2e412340070"
+    }
+  },
+  "unity": {
+    "evidence": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-1137a4dc7e2e44b78a42da40f1636e8c",
+    "source_csv": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\job-01-full_observed_detour\\mission-case-e0e4c1df149c48b4892cc1a3dc880ff8\\estimated-nav-669f647fa3de41549a7eb75bbd17d773\\trajectory.csv",
+    "source_csv_sha256": "40c1d0bdbb677e8ec8e55fea25e37e814f8cfc9c94bac915602946eb429e2499",
+    "complete_mission": true,
+    "comparison": {
+      "status": "PASS",
+      "recorded_fixtures": 501,
+      "live_samples_matched": 6412,
+      "source_mode": "OBSERVED_MAP_ESTIMATED_NAVIGATION_REPLAY",
+      "maximum_position_error_m": 3.651147928649449e-06,
+      "maximum_attitude_error_rad": 1.6347972828436868e-08,
+      "maximum_time_error_s": 2.842170943040401e-14,
+      "world_frames_matched": 6412,
+      "maximum_world_geometry_error_m": 1.1920928966180355e-08,
+      "world_scene_revisions_matched": 203,
+      "observed_point_frames_matched": 6402,
+      "displayed_mission_states": [
+        "COMPLETED",
+        "HOVER",
+        "LAND",
+        "NAVIGATE",
+        "READY",
+        "TAKEOFF"
+      ],
+      "screenshots": [
+        "offline-initial.png",
+        "offline-replay.png",
+        "live-running.png",
+        "live-disconnected.png"
+      ]
+    },
+    "screenshot_visually_inspected": true
+  },
+  "validation": {
+    "pytest": "22 passed",
+    "pytest_log": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\validation-61eb26c68c154b05961a7a5bcf5cd7ea\\pytest.log",
+    "ruff": "PASS",
+    "ruff_log": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\validation-61eb26c68c154b05961a7a5bcf5cd7ea\\ruff.log",
+    "tests_sha256": {
+      "tests/unit/test_mission_safety.py": "f126470c1d5d2d8296f744b4c740d8e0f22c92b77779cbb8ac8e2a9804fe9f3f",
+      "tests/unit/test_observed_mapping.py": "8ca2b0d00be1beca457fdad2e29dd970352c8005a9d823764529cc4f55e87aa0",
+      "tests/unit/test_dynamic_scene_replay.py": "1d4609b69948f8faf96f40d28a3b1bb9ec97a98964758d59f064610b2552d39c"
+    },
+    "csharp_static_and_managed_checks": "PASS; 501 records + 6 axis cases; actual Editor checked separately",
+    "no_full_frozen_research_rerun": true
+  },
+  "delivery_directory": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\delivery-2fa34c73521343c3b4fbdd027bdacc67",
+  "source": {
+    "base_commit": "123ab8a57f355e7c615a9c841fcd94b84b5ddd91",
+    "dirty_status": [
+      " M .gitignore",
+      " M pyproject.toml",
+      " M simulation/runner/model.py",
+      " M simulation/scheduler/model.py",
+      "?? configs/autonomy/",
+      "?? core/contracts/depth_measurement.py",
+      "?? core/contracts/navigation_measurement.py",
+      "?? docs/navigation/",
+      "?? estimation/navigation/",
+      "?? experiments/autonomy/",
+      "?? navigation/",
+      "?? requirements-autonomy.lock.txt",
+      "?? requirements-autonomy.txt",
+      "?? results/autonomy/",
+      "?? tests/integration/test_streaming_non_intrusion.py",
+      "?? tests/integration/test_truth_navigation_failure.py",
+      "?? tests/integration/test_viewer_session.py",
+      "?? tests/unit/test_aided_inertial_navigation.py",
+      "?? tests/unit/test_dynamic_scene_replay.py",
+      "?? tests/unit/test_known_map_geometry_planning.py",
+      "?? tests/unit/test_mission_safety.py",
+      "?? tests/unit/test_navigation_imu_quadrature.py",
+      "?? tests/unit/test_navigation_reference_contact.py",
+      "?? tests/unit/test_observed_mapping.py",
+      "?? tests/unit/test_viewer_contract.py",
+      "?? tools/",
+      "?? unity/",
+      "?? visualization/"
+    ],
+    "source_sha256": {
+      "configs/autonomy/phase1_viewer.json": "e0921cf8fedf4565e87917df9495a60ea850311a838e9a0c120fec3d93ff97e9",
+      "configs/autonomy/phase2_contact_validation.json": "007f70a07cdd4a61fe4461a5fcb577eac6f1c703e1748f3658e2772fbeb291b6",
+      "configs/autonomy/phase2_truth_navigation.json": "ba7d684486ce91898cd951a1d531cc2b6f4e975227b13e4ded142b9953692de7",
+      "configs/autonomy/phase3_estimated_navigation.json": "164a8cccde357dc1177a8a97da88297215a187cf56f752fe34a393e0708e4e71",
+      "configs/autonomy/phase3_estimated_navigation_v1.json": "d59fc7ccbf47d593b72f70648a931fdf064706ac3e17b14a505c3ea82cbfbd94",
+      "configs/autonomy/phase4_known_map.json": "dcbf1acafb9a14498f64bbb87a94b581a5f5285a7ed14a94201c808b57c0a062",
+      "configs/autonomy/phase4_known_map_v1.json": "92a55f29ba1dc902d5f7ba5d1d9afc02e4180010a4944aec74f3080c9414b2af",
+      "configs/autonomy/phase4_known_map_v2.json": "525812b8ddcc12b48da6b436d109ab43593d4d706e332fafaab348ce462adc96",
+      "configs/autonomy/phase5_observed_map.json": "21eab8a5ff5ba1506818b9fc4c2dbf5239661474a54e298c4f3cd8dfb79aae91",
+      "configs/autonomy/phase5_observed_map_v1.json": "9e60bdebf1a98268ee562a93016e79a7f8c843d83ce2df36767184934f60bd70",
+      "configs/autonomy/phase5_observed_map_v2.json": "4d762fa967b4d8975a01697c958505625813aaf1af9e90007fe68569ea2667d0",
+      "configs/autonomy/phase6_mission.json": "0a2e94876ad2dc3d2c5d5978747c142a49f53688e68650e36dcb449f72dfc32c",
+      "configs/autonomy/phase6_mission_v1.json": "9ca9cdc0f5e0433ce0e1ac0a0b1ab046ea8fe324b55d736d05e9709f69cff0a6",
+      "configs/quad_params.yaml": "8999c46f08e5486e04227fd2f5f31fd72367b62c6ffaa62b1f49b20bc1cf00ce",
+      "configs/simulation_params.yaml": "d560629018bd6847ac544d0e25f20660ebc7cb73c2ad2ced7392d6cd2eb50992",
+      "controllers/__init__.py": "1589969d1d6c60fd26dbb472052554eeabe1bf77f411d7c7f7dd6fbe50258835",
+      "controllers/attitude/__init__.py": "c96ce9ac86d3f66feae0b1d6fd6be28e82f3479110f531bbee37b8b895dc6a28",
+      "controllers/attitude/controller.py": "ff8e73c082b9283729233616e787d44f6a6ccb8ca8a0be7eb5982a71b769d995",
+      "controllers/pipeline.py": "54ae16f93ab7698cc12e7e5a13c76452d43514a934a4eb0a05be25215799904b",
+      "controllers/position/__init__.py": "44ac154b342d54bc2903b9897dba065bf7baf2eee3e17a4369b37480cb28a1f5",
+      "controllers/position/altitude.py": "975b61e8db3a0bd8234b4737e47225d9e678a399cdeaa48b45cf4717a611b4a6",
+      "controllers/position/channels.py": "4e789ef9a9e1f5952b9c5a5a7eb64edfa676b238f43f23da1e5e86b6d7a45c34",
+      "controllers/position/controller.py": "59280902aa7650f1de9d72a0c18d3357d9a913eacbe450cf8de28e051abcca75",
+      "controllers/position/orientation.py": "88d30de0b67f143f1926d68c95a9b0be6d290b62486c9a21ffe8fb8ae7b77a11",
+      "controllers/rate/__init__.py": "bced77540406f4dbe1425f6ae59516192fa6721f6f967afacfd0305b94d894e8",
+      "controllers/rate/config.py": "8e1d3e9d7a29b2abf37b69562bf0f1bc47baa1c545e998fe10a053af45886c0c",
+      "controllers/rate/controller.py": "5f5625e9a643b85b0d2671e960af2c51dcb7b83daff27c517aaa73037ea571b6",
+      "controllers/reference.py": "2f9f1c2074eeaf7c85303d085fa0adc51933c6384fd8d5cec23610c37e01e06a",
+      "core/__init__.py": "b269cdd61fbe39e8b5d80d2fed1cd20a55bec14ba017586c0cc4757378346bc3",
+      "core/contracts/__init__.py": "b0c404fa1efe9be03feb5ae89f131535069e0d10019cc07769b8b085a6797f0d",
+      "core/contracts/actuator.py": "98520ebb76a8130b63d0673d341320f1f4afe3fcfd71d8de129572a2eb33bde9",
+      "core/contracts/actuator_policy.py": "26da5e481b803ef5abab5a3226387b4754a04fb8165c079e8821acbaea7c92ad",
+      "core/contracts/consumer_observation_adapter.py": "381cfe24448074dd33692683294e7afdd2eb98102b2473a8aa329c08ac77c680",
+      "core/contracts/depth_measurement.py": "25f83ef22c20306504a04809681579ef5f50d61e2f7ee0574c64502c454d7299",
+      "core/contracts/measurement.py": "ab198490d53a1e03ff99d529c8ff8ad5bfc82e50b4e812d30b39449709c3d210",
+      "core/contracts/navigation_measurement.py": "4abb84470c1db141593268e3de80a7af45f5dbb7823f8c1840df7a705669fb33",
+      "core/contracts/observation.py": "87debd045f17617d10c9bd42cf757b243e0c9c0706fe50d7ef9332c52c75ff8b",
+      "core/contracts/observation_adapter.py": "7817f0746a7fc49c27bc3a6eb8b7b85ff59c691bbcee2da940a0a9967eec3764",
+      "core/dynamics/__init__.py": "0e67ca283f187bb14a6f4871472989eb94ed6c1920c327383ee172192bdd90fe",
+      "core/dynamics/rigid_body.py": "339aa9b7a6de08e1ae8c322f7220761b13e93ab7e00998d4ac6d398385de4f69",
+      "core/mixer/__init__.py": "d65688065ffb94a3ce2cea4b319440ba2b40aa459898e847e94834dc432cc995",
+      "core/mixer/allocation.py": "633470e800d5f1c25e42cad31b3b0d292c437279854d149a5cfec843a0199d59",
+      "core/mixer/geometry.py": "9afbde64460012a893fca1774a2b7ebc2a3431b3fbe0a5e8d4be5fe09202e5d4",
+      "core/motor/__init__.py": "89f505ab830dd9b297f3e34c9a0f56882552780a1910354d62ab57a287580be9",
+      "core/motor/errors.py": "7c89f021cd26294e46d2c6e26e051f173775584e07a380505c168a2ef87cf233",
+      "core/motor/propeller.py": "effd7f46ca54c09e1c0ea1efd4d6fb92bd0250aa46ac24cde26bec1d8d80b693",
+      "core/params/__init__.py": "fc60f4d35342101c5a390994482ef857c413839b0aa79c136b6b469c09cc825d",
+      "core/params/loader.py": "707913ad42c9a429d19e5814431323c38bb8caa143510c0191b12306ad961e7e",
+      "core/params/schema.py": "6f3ab7be4b5108be8249d2cc6c56c25b123bc4836f048ccbfa5b338743bb9d19",
+      "core/state/__init__.py": "97dacd8ef5702c87c3320ce5efde612d5e163233df1b780724266b1f654080a6",
+      "core/state/errors.py": "95bd648390d159a3f3f810565837839f87b9cf3efaa093ae5d6aef5757a8f862",
+      "core/state/quaternion.py": "97df6e59fc4b15fb6628d8e1007f4b52ebbf7e9e0ac3e9a0cf87f671e2c0652f",
+      "core/state/state.py": "c774d5422769292c2d89a574cd99f55ad9c5516ca8cb06471af1a5c26af5432e",
+      "estimation/__init__.py": "069ee02ecb27a2b70789ac2d674290dcc8f3ef22485548cb48a909d07f862ef1",
+      "estimation/attitude/__init__.py": "c6c9e5bee4820983c2c3948040051e6eb68f6d1e9c334d193c907593a1caa0c0",
+      "estimation/attitude/diagnostic.py": "2be20c506c36b6c3406e48b4ca3b59e10b41249df56dc8775077e7ec018e9f91",
+      "estimation/attitude/estimator.py": "bcd22371dc01f3d606d511d9f4db22bd33d304d140e0fcb00df8f33edee43aad",
+      "estimation/model.py": "d9358b5c3c8138d436082e671c8da585f8b52c7694dc7f5eafc5363e64665c38",
+      "estimation/navigation/__init__.py": "e11c7b392556c540a9d5980d59589e28abf28c850ee7fb52fa9c955debad847b",
+      "estimation/navigation/filter.py": "6be5285ed4d0f42be6ac4f81fbb9f429fa6e7526b4875c09fa9f77013ce4a236",
+      "estimation/navigation/gate.py": "055b38f7ee419b2eff772066ab53827810ef62918c7aeace1d53a1eff04e9fcd",
+      "estimation/provider_composition.py": "34685d769e9e2d066a07c74df46dd261f1507c50dc12bb584fae918d052138a2",
+      "experiments/__init__.py": "3b04da881ee297fe763c0b1cdd9e6c7cef7c1cd7da4e66266ab5991411206deb",
+      "experiments/autonomy/__init__.py": "f65c26975ea02f5d221e70a622e2255270ce6bdfb9e7ea19bbc75a5f3bbad43d",
+      "experiments/autonomy/live_benchmark.py": "769eeed9f7a60b758e930849ccec37b516809fe59d953326c7ecf8b6665bbf0f",
+      "experiments/closed_loop_verification.py": "18f320d67778c7a3bcbf17c07384398d372f40b9ab9b4f065e4723ca97b5fbff",
+      "experiments/outer_loop_verification.py": "684b6ab7acbca29ef8aeb6db16e26646a03bea7ec4d9d7795fc8410043dcc63a",
+      "experiments/simulation/__init__.py": "bbd9b1987bcbd9974b34bf2c4d3feeba9612c28add5517e9f1e77afc6fbbe4dc",
+      "experiments/simulation/baseline.py": "2882f1b115d60534957483bcfff4f0c1a0e1a260b185dc44f7de9e3cf49ca696",
+      "experiments/simulation/deterministic_disturbance.py": "493e9ec72c0f46838bb4da5c842bb26cfc257afe2a592983c569d7fdd3d8c4b4",
+      "experiments/simulation/deterministic_robustness.py": "c5cb0851c50093547709db80ef1370dfa604bf927150d3e029ae5af19932013f",
+      "experiments/simulation/environment_fingerprint.py": "91e2b1d69adfd5751a882931ff18babe3a1f6e0f650133f28008bb8c2742b24e",
+      "experiments/simulation/estimated_attitude_loop.py": "53b7f1b7856ad621ef535096949203b8c4401e364ffb700a2b56b2370efd91f5",
+      "experiments/simulation/estimated_inner_loop.py": "c85d84270d3209af68a1d9a1462dfa92d74e7c38357bf4fa11494481f0a4cb3a",
+      "experiments/simulation/estimator_diagnostic_schema.py": "32c49d7d6fb12912472fdd8b822af91e9919c4984b7f23ac3d19eaff500f0c3c",
+      "experiments/simulation/formal_estimator_preflight.py": "89309c191ee82dd537b1ae8440722edf4c856f64e952c4b61640686cecf04c10",
+      "experiments/simulation/formal_result_schema.py": "42cfd227e28f4004256adde90241a3bfed0bb0c374f663789e6134f981be5724",
+      "experiments/simulation/formal_result_writer.py": "752f7960db739a1b7811dcb4e5a65fc93f2142189950bbb06b46023b19cc2316",
+      "experiments/simulation/formal_run_preflight.py": "6e4531aa965f81d7b1fb7be739c5d99b3c9a686f9d7378837b17a7ca3f915999",
+      "experiments/simulation/layer_a_controlled_input.py": "866a89962c7a4afe3239c4a185d5b5ff00526d0fac8381464833818d6612b001",
+      "experiments/simulation/layer_a_execution_identity.py": "caae286921278df99cc31ae78a3a7bbd70912c88c1ef1b2812d0d2c1d8e5a810",
+      "experiments/simulation/layer_a_formal_runner.py": "f4fcb8d97b08358901ad449a8fe8e072cc0877658d3e3d538ef2059abb6c54ba",
+      "experiments/simulation/layer_a_result_assembler.py": "bdb881682334d2749177221885fbc0850d6a05108a810223e876495f87225b78",
+      "experiments/simulation/layer_a_result_schema.py": "3ed735581301948dd5bc5403cbf0f8db1fea5fa66a1651e436cf78b99301becf",
+      "experiments/simulation/layer_a_result_writer.py": "62472a9d64214dbf00904b201076b22235bd740862c9a255ca744fe568280bef",
+      "experiments/simulation/layer_b_analysis.py": "19dd42ea9dcd1aed8ca80dd044e6933dda9cc4955a1845b732c9f034d9370ead",
+      "experiments/simulation/layer_b_assembler.py": "8bb184821cb2188836c783a1cad1cc8e5a019f5037eee59ef929df044342e8a9",
+      "experiments/simulation/layer_b_diagnostic.py": "7851937e881fbd774a8e7ae8b565b8590b2223b6da3bc53c4144ce4fa92e8d86",
+      "experiments/simulation/layer_b_equivalence.py": "52eea797fe69bd194e44c67a8ef82c4b58f1ddcdf9c53379d6c49ac17d2ce52c",
+      "experiments/simulation/layer_b_identity.py": "d9974849ce6c8065eb97cb25a9d9f9e1174c1af66a43f3572816d891d3f3a8c2",
+      "experiments/simulation/layer_b_runner.py": "58a80e8bb93ea5364817219c734056ca0f70e0b6c5f4f7a5c7448f8cfaf635e4",
+      "experiments/simulation/layer_b_schema.py": "ba45797351d44fa0467e520bebf3e6d0d0cfa43316166ab474a1badf5f216b68",
+      "experiments/simulation/layer_b_writer.py": "b1b52049a337c5e211ed0a024c1f8a6763825cd7e74a37919dd367f2a07c80cb",
+      "experiments/simulation/metrics.py": "270e7486940f74b5ac2bbb18d04e113596859d320bbd651268d740eb0e3f5d20",
+      "experiments/simulation/observation_inner_loop.py": "832dd16a17de0bc24e986bcf158065db13963ed62be55d990d0db7fad9985f00",
+      "experiments/simulation/paired_configuration.py": "8eb8b19427a1f30e8e7ef27b04ec1f39bbb3ab3fa8a3181a20e3b8f7ecbd2f64",
+      "experiments/simulation/paired_logging.py": "676449f1d44c8072e5fa7ec455aeb5c8c033c3a0358d34a51425fe0f03fd8b53",
+      "experiments/simulation/paired_protocol.py": "b3d1b7691a92afa031c57427b3e5abf86807d69755f28563cb9cfe8b3a5b018c",
+      "experiments/simulation/paired_run_descriptor.py": "18b6e3e6db4db215da2fa5c49690cb38a6b93645308da1a0e6e994ac44a1c7e2",
+      "experiments/simulation/paired_runner.py": "00fcbe82353e7f8862d64cc2ab89031e6055006a1d3cd79111278e4e1ba30904",
+      "navigation/__init__.py": "38bb6a4bb7627725259891f2619586fd9b333c9c10d691ef4789187db3c9f241",
+      "navigation/__main__.py": "7efb6d4589a8481c721620444f9f27da9607bda54d8d892b8e57bdba98e7aa6f",
+      "navigation/beam_volume.py": "babb2ab10a492072e887b99dae5e1683636e637235c903505dc359db87f05f8e",
+      "navigation/benchmark.py": "62af6f10001c73c56935be7b453f9acf15de2e1849e47ec059b2d61fbce60335",
+      "navigation/depth.py": "3a5f7154b29f877548d31b148f795b1d1361f97a68d09fcbb8bb3ae53623d2b4",
+      "navigation/full_mission.py": "ad0f9b4c99b7b40a2688dee95cf60297adea3655d24fae93871eda014aee536c",
+      "navigation/ground.py": "e55229ceb27a758afd6917a70b2184467c72efe66b2771d1837b389b9147ee06",
+      "navigation/known_map.py": "e602b8a8a09a0948b5c4fd133555500251b7aa954422105c05252bdfee72170e",
+      "navigation/mission.py": "0a1d97726b4e2778eba61a95fe1b7e8c7aef77d037efe2ad89534bbd731f1c79",
+      "navigation/observed_map.py": "6fc54b48dba67750c6314ccd364365c46f045c6cf38b474c068ecb54e7a65de2",
+      "navigation/online.py": "e2ae63cbf9d9cbb2a3955cebacf2126bcb8cd486e1524d48a7eb040efbf56e25",
+      "navigation/planner.py": "1ae3c8702ff4d1ba8439be41f3db1a77f4784be97b1123bf2e9152983b61968a",
+      "navigation/reference.py": "d5888986c87f1a37d2af7a5ec4c3a95a0c9217bb9cfb74a07dd830927aa463b2",
+      "navigation/sensing.py": "854f8dc3cac2b492a20da5f24f71764cb436de3f71a1c4c2c1ca54fadd5ddfa0",
+      "navigation/unknown.py": "599f292287a8447a4b69a6ab2fbed890b95856d455dd815fb137f18c69e8b9b0",
+      "navigation/world.py": "7b6e9d1e79a662e5edc95044a1d581a24d73461739d80087666b293f30f1c364",
+      "pyproject.toml": "b2541dbe93114164115ca34c03400760608ae4e53f958004255ccc5cab58e096",
+      "requirements-autonomy.lock.txt": "4114933499dd6c3e62e675676a52511c1372f8c11ba0be4841c1116dc2473c89",
+      "requirements-autonomy.txt": "13510fb387df45cf458a92f9b2a4b063beee1a989d888fa26d008bd1ed424fc0",
+      "simulation/__init__.py": "bbb17f21e6b64d688f878e9db27e34b67240fdbdb347c657e4184f9b5d3e0b59",
+      "simulation/clock.py": "f70db8f68725e1b15b9d085951ede927a41b8a126d634fb620b24beee08856ab",
+      "simulation/dynamics/__init__.py": "0b9f4d47bb7923984d0bdda02aa32fa4203a9771442960c54bcd52826ce8eac9",
+      "simulation/dynamics/model.py": "b5704f92da04534fb2bcac61779ad4cbb74b35c1fb539193f7658c72c8a5c8b1",
+      "simulation/environment/__init__.py": "a57eb2cd41bfcc0ee2bfb04811127d1ea24d07d3d77d5e3303bdf4a36e3ff618",
+      "simulation/environment/model.py": "dc218926363e73473bd8f217746a78502f80fdd23a85951334e88be0d78a5646",
+      "simulation/integrator/__init__.py": "0128894e13488a9d8e816b6e2ab06b978beabf7c6601f51a9188ec381a54fcf6",
+      "simulation/integrator/model.py": "a0f3d07cfc272485abba33b964002f96d3ce78674027e1e5e719c17c2337facb",
+      "simulation/motors/__init__.py": "c05140eca9f70714b37dbdf722d95b75af7ce631148f5e7e20946648f7e04f35",
+      "simulation/motors/model.py": "0fdfc2a3a180e79730d0b3ccc2582fdf091c41138e67d3e4d39823517ac13e08",
+      "simulation/runner/__init__.py": "bae602937eeea40cbe181974892bf02b35ec84b30f19615a1750d04279af7129",
+      "simulation/runner/assembly.py": "9488a0845f98bc14452eb17d0a6f84c9a2f1d37bab9beba0fd1c8a3b3f5b501d",
+      "simulation/runner/closed_loop.py": "4d223d6a8bc7c4b994ff21fdf90fc61f96a68b7895650d522883159141a7594b",
+      "simulation/runner/model.py": "aa2865e7d21e51ef925746abe0de216e7995eaa2a0143f72a588dd9f05613602",
+      "simulation/runner/sensor_context.py": "d9b8bb19c06988dae191eaf0b73c12678af0289de8742d811359f288607c23f2",
+      "simulation/scheduler/__init__.py": "0cf9694123d09e928a1a366dd6f195329569fbe2c93fca5afdfd797678d0329a",
+      "simulation/scheduler/model.py": "3f18ae4d2a68779677862998eac5c886fde56986b1a6e8905918ac13d6ab68df",
+      "simulation/sensors/__init__.py": "90bf98f41a1fb7fc3026f50c43e81be927acea2db526040d7058c9772f173770",
+      "simulation/sensors/model.py": "f458b131823db98b952bb731a0080d58314aaea08f1ea6cac193d424d6f218c5",
+      "tools/accept_estimated_navigation.py": "118c0d931654a30c42194eb4bee139c01910e09c36ea9bbd34f746a343d2df74",
+      "tools/accept_known_map.py": "976df697b62961f40ac76a0a5832e2d9381c04e641dc76d73907263720818e15",
+      "tools/accept_mission.py": "48062c6d3cae750ca2285a6ca52ddecfcf3874d19ac86286080e2e681b4df4a3",
+      "tools/accept_navigation.py": "435040c91d225a8834ab429404b3024461498b26c7a4d79bba3d6c90dcc356bc",
+      "tools/accept_observed_map.py": "ef18225ba47fdad90450095cd45f039361a1d7456e5cd959fbadf3110e86aaf2",
+      "tools/accept_viewer.py": "af89bbe09991cf455386a7151085980549b3458568dceccc314d8dc25833a36f",
+      "tools/audit_mission.py": "38df310c6ae1c760ecdfdc0ed5ba18d69b372e1e710e9921b2edf10d01c87a86",
+      "tools/audit_observed_run.py": "42a7b7804ee84f7ef59107a33c65b15fee49135ddf7619e6f33009a652418082",
+      "tools/check_viewer.ps1": "5d574d116df9bc59c3732d0a462b337b8f22b594794885ff6488bc5422b70ecc",
+      "tools/initialize_viewer.ps1": "787d0856e418fb1c9e4e94b295969a6eb09120fa3be7f5f05f5a59016723fb01",
+      "tools/run_viewer.ps1": "74cdfb732fbb3bedd3661b01c134bd1cad2782625e1c7f8d05c7ca626629f426",
+      "tools/ViewerContractCheck.cs": "cb57033d1e3e58f01d5b427ee9665191b6a08aa3fff9d72367469d70789ea59e",
+      "unity/QuadControlViewer/Assets/Editor/ViewerAcceptance.cs": "ab0773edc622526e30149df21e44044a075209184d4657f2950bc785b6f623e6",
+      "unity/QuadControlViewer/Assets/Editor/ViewerAcceptance.cs.meta": "e3268c7d8307c15cd826e64883a0dd22d0d0cbab179f5d96383f8c50d80cf504",
+      "unity/QuadControlViewer/Assets/Editor/ViewerBuild.cs": "b4716d88b53a79fbfb2206f5badf3d6446604ee040c6951934f35964241a7603",
+      "unity/QuadControlViewer/Assets/Editor/ViewerBuild.cs.meta": "e1b6bc8f6c951253d260257475820b654232c154eb2e0d6c7b640a6cc25a5d8b",
+      "unity/QuadControlViewer/Assets/Editor.meta": "4c867f21ebb8b33ad60e3ffb91970fa1df5b652b00050b6c2899f41b2da6b1b7",
+      "unity/QuadControlViewer/Assets/Resources/Viewer/DefaultReplay.bytes": "8ab1fc0a1cff5c45edacc06579fa395fed11de19623d59171e441997e0bf354a",
+      "unity/QuadControlViewer/Assets/Resources/Viewer/DefaultReplay.bytes.meta": "4148c1577027efee70160728d9b8cd3a42628dfe28eded231f42a466af21243b",
+      "unity/QuadControlViewer/Assets/Resources/Viewer/Viewer.uss": "b5ed2c9984129cfdaefc179ac38a29fcb227487578a56dfad4f3ee7e252f4586",
+      "unity/QuadControlViewer/Assets/Resources/Viewer/Viewer.uss.meta": "632ffd62cd803b58973e9b01e1a3e966f9e9f5df2875575cec42da53fb31617e",
+      "unity/QuadControlViewer/Assets/Resources/Viewer/Viewer.uxml": "658652c7312dac9577802eecac7c862635ac1519262e6a3f8322a6ead96ef1e6",
+      "unity/QuadControlViewer/Assets/Resources/Viewer/Viewer.uxml.meta": "3c1e71cbdad458be206dd37e7bcd9435297740dedd37b1a7f5c071956c137304",
+      "unity/QuadControlViewer/Assets/Resources/Viewer/ViewerTheme.tss": "682e2b1c6cc1d6e332c15f56c840f7d8282cb1e5bc627eb6664580352a752fda",
+      "unity/QuadControlViewer/Assets/Resources/Viewer/ViewerTheme.tss.meta": "2231cd38de96ba939b69336bd903f19893ef0c38774610c9f8401616fbae48dd",
+      "unity/QuadControlViewer/Assets/Resources/Viewer.meta": "806eaea56dae25253c6904d8c3d33447d68c9a337c3a2fbbeeabd4b87207762d",
+      "unity/QuadControlViewer/Assets/Resources.meta": "bf5c004a9343e3e883bfbdd1066fa974a4eea2d01bc650a22cc06088314eef71",
+      "unity/QuadControlViewer/Assets/Scenes/Viewer.unity": "2dab5017419a2ee28505c5594da8f22a492895f3ae30dd8afc70a6a0c52ddc1a",
+      "unity/QuadControlViewer/Assets/Scenes/Viewer.unity.meta": "c41bcb89bd9b04e6f73949cfe1554c0dfc9f07154b2c204da98719478526d826",
+      "unity/QuadControlViewer/Assets/Scenes.meta": "3d631a8e08753303d2ecff6b4e9d1530e7fd3a1d996f4fb10aed738af52f291e",
+      "unity/QuadControlViewer/Assets/Scripts/DisplayContract.cs": "5ac23605a567cb93d4f59f22fcc0ac6faa51575e74f5588711716cb317b644ac",
+      "unity/QuadControlViewer/Assets/Scripts/DisplayContract.cs.meta": "792d27689c3b6aeff11280488548da8e3cfef12441c19ecb41f35f762a30a3ad",
+      "unity/QuadControlViewer/Assets/Scripts/ViewerApp.cs": "201ebbcaf2b2801fdea8a7d879a2048829f1f9bdce374db111f5d65e364880dd",
+      "unity/QuadControlViewer/Assets/Scripts/ViewerApp.cs.meta": "b3d421f72bbef8df5fdc6fe154a406e9da33acdeb3a47ab8f1b394dfaadb5919",
+      "unity/QuadControlViewer/Assets/Scripts/ViewerConnection.cs": "2991d4b27402933255ef841108bc499f2edf45617ad0bee59b80d664db034e5e",
+      "unity/QuadControlViewer/Assets/Scripts/ViewerConnection.cs.meta": "6db520fcf50a0f186332b5818ae84aa65b5bbe36cd61ced580da06705e030b07",
+      "unity/QuadControlViewer/Assets/Scripts/WorldDisplay.cs": "7a0076a11aa8d4ab83a486890dd21dbf3db4b801218023c9f6cd3bd9c667cd79",
+      "unity/QuadControlViewer/Assets/Scripts/WorldDisplay.cs.meta": "c5c4ab786c75d3523051a7cf0bfb27fc17bc397b81271d4f70dc5458e90d581f",
+      "unity/QuadControlViewer/Assets/Scripts.meta": "e72b14b1eb91c3f15b103e21a2beb347f7076408ae44bbab17b164e326b7ead6",
+      "unity/QuadControlViewer/Packages/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "unity/QuadControlViewer/Packages/manifest.json": "fc25e68b919de17266ad1cc606b43c4f1d134032444f78877f1e8ae7371aaf57",
+      "unity/QuadControlViewer/Packages/packages-lock.json": "6d7f5ecc2704ac6b0a1e233ac762de469aa44df7f061a68bfb1bee3460520685",
+      "unity/QuadControlViewer/ProjectSettings/AudioManager.asset": "9543c41dbfc7d3951217c4dd9481ed026eb8e529b85ecf4463969a0fea747729",
+      "unity/QuadControlViewer/ProjectSettings/ClusterInputManager.asset": "40e65dd214bf254955d2c8829ca8ce2130fd3510485560ce012e9a1ddd93e623",
+      "unity/QuadControlViewer/ProjectSettings/DynamicsManager.asset": "fb36e677f7de32325bede8462e7e3eaf0be86ca374216d2907886fce7cb1d488",
+      "unity/QuadControlViewer/ProjectSettings/EditorBuildSettings.asset": "0062bf889f7e42c8b5cdb6063d1403f2cc8c8c6ed07eb2bf52ca318dbe104072",
+      "unity/QuadControlViewer/ProjectSettings/EditorSettings.asset": "4a87c54b3541c7bd242aad68c3fc28661083db1117ec56149694ee592156415e",
+      "unity/QuadControlViewer/ProjectSettings/GraphicsSettings.asset": "40de98f4d46d02fb08e268ad3a722a00eed7289f4ef6d2e759984b1b4a85d2af",
+      "unity/QuadControlViewer/ProjectSettings/InputManager.asset": "d0f454ddb880912abcae92e3e12957a7446786ba89e24937e019ff3bbc0d4300",
+      "unity/QuadControlViewer/ProjectSettings/MemorySettings.asset": "1e8379a461b10ae09f3f696911088c16875d63e87ed5f2d95df9e1892703f9fd",
+      "unity/QuadControlViewer/ProjectSettings/MultiplayerManager.asset": "ce4075d7a7dd8ac7ffe55de2427692c63f90dae398208bd80cec0f27cbe09f4b",
+      "unity/QuadControlViewer/ProjectSettings/NavMeshAreas.asset": "7ebbf8f53b8033104e1878b95ca07a28d0954092d81c220f14196a42f651e658",
+      "unity/QuadControlViewer/ProjectSettings/PackageManagerSettings.asset": "8f19147a8cca86d1b47fa1af6cd2e2d45b16747f409f55b61cde7dc2bc4c599d",
+      "unity/QuadControlViewer/ProjectSettings/Physics2DSettings.asset": "1cfc0c8fbceec604fd7cd2a06c04ff05dddee6335b75c92b0f5715ad80ba9490",
+      "unity/QuadControlViewer/ProjectSettings/PresetManager.asset": "29c125923fe6e29f90190d4fce1c82d660e7051546e2c9d02908d18c9cf2436c",
+      "unity/QuadControlViewer/ProjectSettings/ProjectSettings.asset": "c40af7915f75b1a79f0789fef6e96e7b578b08f12d5cffdfb7b2421b306f3228",
+      "unity/QuadControlViewer/ProjectSettings/ProjectVersion.txt": "eb53e4b5d12d3d06d286e892c35ad0e21a56c047ae570b0797f78cbc4b1bfdb7",
+      "unity/QuadControlViewer/ProjectSettings/QualitySettings.asset": "f1f893b1be47ad2442f58338dd7c860dc1986bb317e2f5bb31084454ffabbf4c",
+      "unity/QuadControlViewer/ProjectSettings/SceneTemplateSettings.json": "bb9098b3bfcde78d93e264b96f7b77b5430e64e8c57a7aad7f5a5d9c3945e16a",
+      "unity/QuadControlViewer/ProjectSettings/TagManager.asset": "da4b5eefc927f8b91bcf9e56a186d2b852f49d9cbe91d466638d26c79d6a83ce",
+      "unity/QuadControlViewer/ProjectSettings/TimeManager.asset": "3396f52fdc16d445024e01d7a2d99db6f0a37569d1d73c0302e9ffb857d90287",
+      "unity/QuadControlViewer/ProjectSettings/UnityConnectSettings.asset": "11251dae0356b6f43dd2c67bb511f6b7ecda4e5de425186bba3297e6f3dc1c6f",
+      "unity/QuadControlViewer/ProjectSettings/VersionControlSettings.asset": "e199cdfa6a8f2bf33cfd47e549198f13e3eb2a5099e908fdb4e0f14d939ccc6b",
+      "unity/QuadControlViewer/ProjectSettings/VFXManager.asset": "2973a6af930e142f62cde00076beda8a3cc3a66d9bfcde7a58ba7d4be2251c26",
+      "visualization/__init__.py": "91b4d1bc5273ee0b96edceee800e12ea9ff6cd04c3414501563a6c1ef3529948",
+      "visualization/__main__.py": "6a3491b2cca8e04bc9335f0564a2707065eef695790d9a36964554592caef9a3",
+      "visualization/journal.py": "ee8fedecab3dfc700167f506585dad4e283639c69ec2320442b26f58229d4f62",
+      "visualization/protocol.py": "6b1592675050e46be3e441581b846dcf50ce082c43c30b34ff9da49ecadd7790",
+      "visualization/replay.py": "c9a5001a217aebaf04cb87a695e370974b49c8d0719e59ed840f13b94236a140",
+      "visualization/transport.py": "937f58db12e92e6d1724913b42f150d7cba30798e01208659d81737c91e3c7b7"
+    },
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.4.6",
+      "PyYAML": "6.0.3"
+    }
+  },
+  "maximum_tracking_error_m": 0.03640869874628655,
+  "minimum_continuous_clearance_m": 1.3499991801935056,
+  "continuous_interval_count": 890540,
+  "maximum_stop_displacement_m": 0.15549422127192516,
+  "maximum_stop_completion_after_detection_s": 2.358000000000004,
+  "failed_v1_suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\acceptance-9e1dbcd0557e432f8459e581b9eb1b09\\manifest.json",
+  "reuse_policy": "Only unchanged case-relevant inputs plus identical numerical source; original execution identities retained on each reused result. V2 reruns both no-path arms.",
+  "preserved_development_run": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase6\\probe-4a32420ba6ab455e979a37ca4592d146",
+  "limitations": [
+    "Static world and fixed cruise altitude; ideal aided localization.",
+    "Ground operations assume explicitly identified ideal support-plane-filtered volume-depth and known flat support plane.",
+    "Command disconnect is a simulated mission command session, separate from viewer telemetry.",
+    "Stale localization and persistent saturation terminate the numerical experiment; no physical emergency recovery is claimed.",
+    "One injected fault at a time; no coupled-fault or real-time latency claim.",
+    "Independent Phase 7 acceptance, dynamic obstacles, noise/delay, standalone deployment and real flight remain unestablished."
+  ],
+  "no_automatic_commit_or_push": true
+}

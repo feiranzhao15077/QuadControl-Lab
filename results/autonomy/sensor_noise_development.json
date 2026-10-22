@@ -1,0 +1,8 @@
+{
+  "status": "NOISE_DEVELOPMENT_CHARACTERIZED",
+  "report": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-sensor-noise\\delivery-1eb4f6c90d084eb9b46f59e05ff5c912\\report.json",
+  "report_sha256": "1e42ff08b35ade82a05c705a53c7280f78c93db88b4c92fd0b26184a13332443",
+  "campaign": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-sensor-noise\\campaign-a7aa27d712c24a2a95cf0554b43e13c7\\manifest.json",
+  "raw_orchestration_status": "EVIDENCE_FAILED",
+  "baseline_metadata_reconciled": true
+}

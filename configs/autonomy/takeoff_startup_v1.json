@@ -1,0 +1,89 @@
+{
+  "protocol_id": "certified-takeoff-startup-v1",
+  "declared_before_first_flight": "2026-10-21",
+  "base_protocol": "configs/autonomy/bootstrap_noise_v1.json",
+  "base_protocol_sha256": "2e0ede12fa54714dc638481a1cd9ee4d2ff37e0729834cba324911466a52076b",
+  "takeoff_startup": {
+    "model": "CERTIFIED_QUINTIC_THRUST_V1",
+    "duration_s": 2.0
+  },
+  "scope": "Development on existing bootstrap maps and ALL nine fixed tasks/seeds, including two failed acceleration cases; not independent G7 or real flight. No seed-dependent scheduling.",
+  "policy": "After full vertical corridor certificate, hold ground reference for 2s while scheduled thrust rises smoothly from zero to mg. Position integrators are not stepped. Inner attitude/rate control, allocator feedback, motor lag and compliant ground remain active and unchanged. Then start original C2 quintic climb; all original physical gates apply during the entire armed startup. No truth feedback or rotor initialization. Known-map airborne control remains unchanged.",
+  "tasks": [
+    {
+      "id": "start_known_medium",
+      "base_task_id": "noise_known_medium",
+      "seed": 20261021081,
+      "expectation": "DIGEST_IDENTICAL",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_known_medium"
+    },
+    {
+      "id": "start_observed_zero",
+      "base_task_id": "noise_observed_zero",
+      "seed": 20261021082,
+      "expectation": "COMPLETE",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_zero"
+    },
+    {
+      "id": "start_observed_low",
+      "base_task_id": "noise_observed_low",
+      "seed": 20261021082,
+      "expectation": "COMPLETE",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_low"
+    },
+    {
+      "id": "start_observed_medium",
+      "base_task_id": "noise_observed_medium",
+      "seed": 20261021082,
+      "expectation": "COMPLETE",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_medium"
+    },
+    {
+      "id": "start_observed_high",
+      "base_task_id": "noise_observed_high",
+      "seed": 20261021082,
+      "expectation": "REJECTION_IDENTICAL",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_high"
+    },
+    {
+      "id": "start_observed_gps_scale",
+      "base_task_id": "noise_observed_gps_scale",
+      "seed": 20261021082,
+      "expectation": "REJECTION_IDENTICAL",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_gps_scale"
+    },
+    {
+      "id": "start_observed_medium_seed2",
+      "base_task_id": "noise_observed_medium",
+      "seed": 20261021083,
+      "expectation": "COMPLETE",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_medium_seed2"
+    },
+    {
+      "id": "start_observed_medium_seed3",
+      "base_task_id": "noise_observed_medium",
+      "seed": 20261021084,
+      "expectation": "COMPLETE",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_medium_seed3"
+    },
+    {
+      "id": "start_observed_medium_repeat",
+      "base_task_id": "noise_observed_medium",
+      "seed": 20261021082,
+      "expectation": "COMPLETE",
+      "role": "repeat",
+      "repeat_of": "start_observed_medium",
+      "base_bootstrap_task_id": "boot_observed_medium_repeat"
+    }
+  ],
+  "unity_preselected_case": "start_observed_medium",
+  "reference": "https://github.com/PX4/PX4-Autopilot/blob/main/src/modules/mc_pos_control/Takeoff/Takeoff.cpp"
+}

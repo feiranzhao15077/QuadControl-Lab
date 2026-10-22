@@ -1,0 +1,15 @@
+{
+  "protocol_id": "autonomy-phase2-contact-determinism-v1",
+  "frozen_before_diagnostic_run": "2026-10-19",
+  "repeat_scenario": "hover_offset",
+  "repeat_duration_s": 2.0,
+  "repeat_state_equality": "bit-identical",
+  "drop_initial_com_height_m": 0.40,
+  "drop_duration_s": 3.0,
+  "coarse_dt_s": 0.001,
+  "fine_dt_s": 0.0005,
+  "maximum_matched_position_difference_m": 0.001,
+  "maximum_peak_penetration_difference_m": 0.001,
+  "maximum_final_position_difference_m": 0.0001,
+  "scope": "Unpowered contact diagnostic, not an accepted landing scenario"
+}

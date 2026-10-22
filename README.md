@@ -2,6 +2,13 @@
 
 *A modular, deterministic quadrotor flight-control simulation and architecture study.*
 
+Autonomy/Unity development is on this experimental branch. See the
+[navigation overview](docs/navigation/README.md) and
+[GitHub delivery notes](docs/navigation/github_delivery.md) for source, reproducibility
+and current acceptance limits. Covariance matching is characterized but has not
+passed complete-flight acceptance; the earlier ideal-model and smooth-startup
+results retain their original scope.
+
 ---
 
 ## 📋 Overview

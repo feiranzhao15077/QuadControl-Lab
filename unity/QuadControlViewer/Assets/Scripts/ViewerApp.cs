@@ -1,0 +1,322 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace QuadControl.Viewer
+{
+    public sealed class ViewerApp : MonoBehaviour
+    {
+        private readonly ViewerConnection connection = new ViewerConnection();
+        private readonly List<DisplayFrame> recording = new List<DisplayFrame>();
+        private readonly List<Vector3> trail = new List<Vector3>();
+        private FrameGate frameGate = new FrameGate();
+        private readonly WorldDisplay worldDisplay = new WorldDisplay();
+        private VisualElement ui;
+        private Transform aircraft;
+        private Camera viewCamera;
+        private LineRenderer trajectory;
+        private DisplayFrame current;
+        private bool online, playing, following = true;
+        private double playhead, lastReceive;
+        private int replayIndex;
+        private long lastTrailIndex = -1;
+        private string localRun;
+        private GameObject referenceGrid;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void Bootstrap()
+        {
+            if (FindFirstObjectByType<ViewerApp>() == null)
+                new GameObject("QuadControl Viewer").AddComponent<ViewerApp>();
+        }
+
+        private void Start()
+        {
+            Application.runInBackground = true;
+            Application.targetFrameRate = 60;
+            var settings = ScriptableObject.CreateInstance<PanelSettings>();
+            settings.scaleMode = PanelScaleMode.ScaleWithScreenSize;
+            settings.referenceResolution = new Vector2Int(1600, 900);
+            settings.themeStyleSheet = Resources.Load<ThemeStyleSheet>("Viewer/ViewerTheme");
+            UIDocument document = gameObject.AddComponent<UIDocument>();
+            document.panelSettings = settings;
+            document.visualTreeAsset = Resources.Load<VisualTreeAsset>("Viewer/Viewer");
+            ui = document.rootVisualElement;
+            ui.Q<Button>("play").clicked += () => Control("play");
+            ui.Q<Button>("pause").clicked += () => Control("pause");
+            ui.Q<Button>("reset").clicked += () => Control("reset");
+            ui.Q<Button>("offline").clicked += LoadRecording;
+            ui.Q<Button>("camera").clicked += () => following = !following;
+            ui.Q<Button>("connect").clicked += Connect;
+            ui.Q<Button>("layers").clicked += () => worldDisplay.SetDebugVisible(!worldDisplay.DebugVisible);
+            CreateWorld();
+            LoadRecording();
+        }
+
+        private void CreateWorld()
+        {
+            aircraft = new GameObject("Committed pose / no Rigidbody").transform;
+            // Root axes are forward +X, up +Y, left +Z, matching the C R C^-1 contract.
+            Part("Body", new Vector3(0, 0, 0), new Vector3(.26f, .09f, .17f),
+                new Color(.22f, .29f, .34f), PrimitiveType.Cube);
+            Part("Nose +body X", new Vector3(.17f, .025f, 0), new Vector3(.11f, .045f, .08f),
+                new Color(1, .48f, .19f), PrimitiveType.Cube);
+            for (int x = -1; x <= 1; x += 2)
+            for (int z = -1; z <= 1; z += 2)
+            {
+                Part("Rotor", new Vector3(x * .177f, .025f, z * .177f),
+                    new Vector3(.14f, .008f, .14f), new Color(.32f, .76f, .74f), PrimitiveType.Cylinder);
+                Part("Arm", new Vector3(x * .09f, 0, z * .09f),
+                    new Vector3(.23f, .025f, .025f), new Color(.35f, .40f, .45f), PrimitiveType.Cube,
+                    Quaternion.Euler(0, -x * z * 45, 0));
+            }
+            var grid = new GameObject("Reference grid");
+            referenceGrid = grid;
+            for (int i = -15; i <= 15; i++)
+            {
+                DrawLine(grid.transform, new Vector3(i, 0, -15), new Vector3(i, 0, 15),
+                    i == 0 ? new Color(.2f, .45f, .8f) : new Color(.22f, .28f, .32f), .012f);
+                DrawLine(grid.transform, new Vector3(-15, 0, i), new Vector3(15, 0, i),
+                    i == 0 ? new Color(.8f, .3f, .25f) : new Color(.22f, .28f, .32f), .012f);
+            }
+            trajectory = DrawLine(transform, Vector3.zero, Vector3.zero,
+                new Color(.4f, .85f, .74f), .025f);
+            trajectory.positionCount = 0;
+            viewCamera = Camera.main;
+            if (viewCamera == null) viewCamera = new GameObject("Viewer camera").AddComponent<Camera>();
+            viewCamera.backgroundColor = new Color(.045f, .065f, .085f);
+            viewCamera.clearFlags = CameraClearFlags.SolidColor;
+            viewCamera.nearClipPlane = .05f;
+            viewCamera.farClipPlane = 500;
+            viewCamera.transform.position = new Vector3(5, 5, -7);
+            var light = new GameObject("Viewer key light").AddComponent<Light>();
+            light.type = LightType.Directional;
+            light.intensity = 1.3f;
+            light.transform.rotation = Quaternion.Euler(45, -30, 0);
+            RenderSettings.ambientLight = new Color(.5f, .55f, .6f);
+        }
+
+        private void Part(string name, Vector3 position, Vector3 scale, Color color,
+                          PrimitiveType shape, Quaternion? rotation = null)
+        {
+            GameObject part = GameObject.CreatePrimitive(shape);
+            part.name = name;
+            part.transform.SetParent(aircraft, false);
+            part.transform.localPosition = position;
+            part.transform.localScale = scale;
+            part.transform.localRotation = rotation ?? Quaternion.identity;
+            Destroy(part.GetComponent<Collider>());
+            part.GetComponent<Renderer>().material.color = color;
+        }
+
+        private static LineRenderer DrawLine(Transform parent, Vector3 from, Vector3 to,
+                                             Color color, float width)
+        {
+            var line = new GameObject("Display line").AddComponent<LineRenderer>();
+            line.transform.SetParent(parent, false);
+            line.material = new Material(Shader.Find("Sprites/Default"));
+            line.startColor = line.endColor = color;
+            line.startWidth = line.endWidth = width;
+            line.positionCount = 2;
+            line.SetPosition(0, from);
+            line.SetPosition(1, to);
+            return line;
+        }
+
+        private void LoadRecording()
+        {
+            connection.Dispose();
+            online = false;
+            playing = false;
+            recording.Clear();
+            TextAsset data = Resources.Load<TextAsset>("Viewer/DefaultReplay");
+            if (data == null) { Set("status", "Replay asset missing; run Python export."); return; }
+            foreach (string line in data.text.Split('\n'))
+            {
+                if (string.IsNullOrWhiteSpace(line)) continue;
+                var frame = JsonUtility.FromJson<DisplayFrame>(line);
+                if (!DisplayContract.Validate(frame)) throw new InvalidDataException("Invalid recorded frame");
+                recording.Add(frame);
+            }
+            ResetRecording();
+        }
+
+        private void ResetRecording()
+        {
+            if (recording.Count == 0) return;
+            playing = false;
+            localRun = "offline-" + Guid.NewGuid().ToString("N");
+            frameGate = new FrameGate();
+            replayIndex = 0;
+            playhead = recording[0].sim_time_s;
+            ShowRecording();
+        }
+
+        private void ShowRecording()
+        {
+            DisplayFrame frame = recording[replayIndex];
+            frame.run_id = localRun;
+            frame.sequence = replayIndex;
+            frame.playback_state = playing ? "RUNNING" : "PAUSED";
+            Display(frame);
+        }
+
+        private void Connect()
+        {
+            if (!int.TryParse(ui.Q<TextField>("port").value, out int port) || port < 1 || port > 65535)
+            { Set("reply", "Port must be 1..65535"); return; }
+            frameGate = new FrameGate();
+            current = null;
+            online = true;
+            lastReceive = Time.realtimeSinceStartupAsDouble;
+            connection.Connect(port);
+        }
+
+        private void Control(string action)
+        {
+            if (online)
+            {
+                connection.Send(action, current?.run_id);
+                return;  // The local viewer cannot change the authoritative live clock.
+            }
+            if (action == "reset") ResetRecording();
+            else playing = action == "play";
+            RefreshLabels();
+        }
+
+        private void Update()
+        {
+            if (ui == null) return;
+            if (online)
+            {
+                DisplayFrame frame = connection.TakeLatest();
+                if (frame != null)
+                {
+                    lastReceive = Time.realtimeSinceStartupAsDouble;
+                    Display(frame);
+                }
+            }
+            else if (playing && recording.Count > 0)
+            {
+                playhead += Time.unscaledDeltaTime;
+                int previous = replayIndex;
+                while (replayIndex + 1 < recording.Count
+                       && recording[replayIndex + 1].sim_time_s <= playhead) replayIndex++;
+                if (previous != replayIndex) ShowRecording();
+                if (replayIndex == recording.Count - 1) playing = false;
+            }
+            RefreshLabels();
+        }
+
+        private void Display(DisplayFrame frame)
+        {
+            if (!frameGate.Accept(frame, out bool newRun)) return;
+            worldDisplay.Apply(frame);
+            bool forest = worldDisplay.Scene != null && worldDisplay.Scene.forest != null;
+            referenceGrid.SetActive(!forest);
+            viewCamera.backgroundColor = forest ? new Color(.68f, .76f, .80f) : new Color(.045f, .065f, .085f);
+            viewCamera.rect = forest ? new Rect(.245f, 0, .755f, 1) : new Rect(0, 0, 1, 1);
+            if (newRun && forest) following = false;
+            if (newRun) { trail.Clear(); trajectory.positionCount = 0; lastTrailIndex = -1; }
+            current = frame;
+            double[] q = DisplayContract.Rotation(frame.attitude_wxyz);
+            aircraft.rotation = new Quaternion((float)q[0], (float)q[1], (float)q[2], (float)q[3]);
+            if (frame.position_valid)
+            {
+                double[] p = DisplayContract.Position(frame.position_enu_m);
+                aircraft.position = new Vector3((float)p[0], (float)p[1], (float)p[2]);
+                if (frame.state_index != lastTrailIndex)
+                {
+                    trail.Add(aircraft.position);
+                    if (trail.Count > 4096) trail.RemoveAt(0);
+                    trajectory.positionCount = trail.Count;
+                    trajectory.SetPositions(trail.ToArray());
+                    lastTrailIndex = frame.state_index;
+                }
+            }
+            else
+            {
+                // Explicit orientation display anchor, not a fabricated recorded position.
+                aircraft.position = new Vector3(0, 1, 0);
+            }
+        }
+
+        private void LateUpdate()
+        {
+            if (viewCamera == null || aircraft == null) return;
+            Vector3 focus = following ? aircraft.position : Vector3.up;
+            Vector3 offset = following ? new Vector3(4, 3, -5) : new Vector3(11, 12, -15);
+            viewCamera.transform.position = Vector3.Lerp(viewCamera.transform.position,
+                focus + offset, 1 - Mathf.Exp(-5 * Time.unscaledDeltaTime));
+            viewCamera.transform.LookAt(focus);
+        }
+
+        private static string VectorText(double[] vector)
+        {
+            return $"{vector[0],7:F3}  {vector[1],7:F3}  {vector[2],7:F3}";
+        }
+
+        private void RefreshLabels()
+        {
+            if (current == null)
+            { Set("status", connection.Status); return; }
+            double age = online ? Time.realtimeSinceStartupAsDouble - lastReceive : 0;
+            string state = online ? current.playback_state : playing ? "RUNNING" : "PAUSED";
+            if (online && (!connection.Connected || age >= 1)) state = "DISCONNECTED / pose held";
+            else if (online && age >= .2) state = "STALE / pose held";
+            if (state == "COMPLETED" && current.mission_state == "FAILED")
+                state = "MISSION FAILED / replay complete";
+            Set("status", state);
+            bool observedMap = !string.IsNullOrEmpty(current.world_sha256)
+                && worldDisplay.Scene.map_source == "SENSOR_OBSERVED_MAP_WITH_AUDIT_TRUTH";
+            bool forest = observedMap && worldDisplay.Scene.forest != null;
+            Set("title", forest ? $"Forest {(worldDisplay.Scene.patrol != null ? "patrol" : "crossing")} / L{worldDisplay.Scene.forest.level}" : "Flight viewer");
+            ui.Q<Button>("layers").text = "Debug layers: " + (worldDisplay.DebugVisible ? "on" : "off");
+            Set("mode", forest
+                ? $"{(worldDisplay.Scene.forest.level == 1 ? "Irregular sparse trees" : worldDisplay.Scene.forest.level == 2 ? "Mixed-density tree clusters" : worldDisplay.Scene.forest.level == 3 ? "Turns and dead ends" : "Three inspections and return home")}. Feedback: {current.observation_source}; body: Python plant truth. Solid trunks + canopies. Debug: sensed voxels and safety bounds."
+                : observedMap
+                ? "Sensor-observed map navigation / recorded Python plant states. Red: truth audit only; blue: observed voxels; amber: committed path. Ideal depth 120° / 4 m."
+                : !string.IsNullOrEmpty(current.world_sha256)
+                ? "Known-map static obstacle navigation / recorded Python plant states. "
+                    + (current.observation_source == "ESTIMATED" ? "Estimated feedback with simulated aiding. " : "Truth feedback. ")
+                    + "Amber: planned route; green: actual trajectory."
+                : !string.IsNullOrEmpty(current.scenario_id)
+                ? current.observation_source == "ESTIMATED"
+                    ? "Estimated feedback navigation / recorded Python plant states. Simulated IMU + position/heading aiding. No obstacle avoidance."
+                    : "Truth navigation / replay of committed Python plant states. No obstacle avoidance."
+                : current.position_valid
+                    ? "Fixed-attitude research benchmark. No autonomous navigation or ground contact."
+                    : "Orientation display only. Position was not recorded in this artifact.");
+            Set("time", $"{current.sim_time_s:F3} s    /    state {current.state_index}");
+            Set("position", current.position_valid ? VectorText(current.position_enu_m) : "NOT RECORDED");
+            Set("velocity", current.velocity_valid ? VectorText(current.velocity_enu_mps) : "NOT RECORDED");
+            double[] q = current.attitude_wxyz;
+            double roll = Math.Atan2(2 * (q[0] * q[1] + q[2] * q[3]), 1 - 2 * (q[1] * q[1] + q[2] * q[2]));
+            double pitch = Math.Asin(Math.Max(-1, Math.Min(1, 2 * (q[0] * q[2] - q[3] * q[1]))));
+            double yaw = Math.Atan2(2 * (q[0] * q[3] + q[1] * q[2]), 1 - 2 * (q[2] * q[2] + q[3] * q[3]));
+            Set("attitude", $"{roll * 180 / Math.PI:F2}°   {pitch * 180 / Math.PI:F2}°   {yaw * 180 / Math.PI:F2}°");
+            string navigation = string.IsNullOrEmpty(current.scenario_id) ? ""
+                : $"Task: {current.scenario_id} / {current.mission_state}\n"
+                  + (current.reference_enu_m != null && current.reference_enu_m.Length == 3
+                    ? $"Reference ENU: {VectorText(current.reference_enu_m)}\n" : "");
+            string map = string.IsNullOrEmpty(current.world_sha256) ? ""
+                : observedMap
+                    ? $"Observed map: revision {worldDisplay.Scene.map_revision} / {worldDisplay.Scene.observed_voxel_count} voxels\nTruth geometry: audit display only\n"
+                    : $"Map: {worldDisplay.Scene.world_id} / complete known geometry\n";
+            if (observedMap && worldDisplay.Scene.patrol != null)
+            {
+                PatrolScene patrol = worldDisplay.Scene.patrol;
+                navigation += $"Patrol: {patrol.phase} / {patrol.target_id}\n"
+                    + $"Inspections: {patrol.inspections_completed} / {patrol.inspections_total}\n";
+            }
+            Set("source", navigation + map + $"Body pose: {current.attitude_source}\nFeedback: {current.observation_source}\n"
+                + $"Source: {Path.GetFileName(current.source_label)}\nRun: {current.run_id}");
+            Set("reply", online ? connection.LastReply : "Recorded states / playback clock only");
+        }
+
+        private void Set(string name, string value) { ui.Q<Label>(name).text = value; }
+        private void OnDestroy() { connection.Dispose(); }
+    }
+}

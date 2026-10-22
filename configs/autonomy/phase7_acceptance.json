@@ -1,0 +1,6181 @@
+{
+  "protocol_id": "autonomy-phase7-independent-v1",
+  "frozen_before_physical_runs": "2026-10-21",
+  "master_seed": 2026102107,
+  "base_mission_protocol_sha256": "0a2e94876ad2dc3d2c5d5978747c142a49f53688e68650e36dcb449f72dfc32c",
+  "groups": [
+    "known_truth",
+    "known_estimated",
+    "observed_truth",
+    "observed_estimated"
+  ],
+  "tasks_per_group": 20,
+  "primary_task_count": 80,
+  "families": [
+    "single_post",
+    "wide_passage",
+    "occluded_pair",
+    "irregular_cluster",
+    "opposing_turns"
+  ],
+  "cases": [
+    {
+      "id": "p7_known_truth_01",
+      "group": "known_truth",
+      "index": 1,
+      "seed": 2026102108,
+      "family": "single_post",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        1.0,
+        -0.5
+      ],
+      "start_m": [
+        1.0,
+        2.5,
+        2.5
+      ],
+      "goal_m": [
+        1.0,
+        -3.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.7264,
+            -0.6102,
+            0.0
+          ],
+          "max_enu_m": [
+            1.1284,
+            -0.2189,
+            5.7534
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          1.0,
+          2.5,
+          2.5
+        ],
+        [
+          -1.5,
+          2.5,
+          2.5
+        ],
+        [
+          -1.5,
+          -3.5,
+          2.5
+        ],
+        [
+          1.0,
+          -3.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_02",
+      "group": "known_truth",
+      "index": 2,
+      "seed": 2026102109,
+      "family": "single_post",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        -1.0,
+        0.0
+      ],
+      "start_m": [
+        2.0,
+        0.0,
+        2.5
+      ],
+      "goal_m": [
+        -4.0,
+        0.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -1.1195,
+            -0.2824,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.7314,
+            0.1824,
+            5.7104
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          2.0,
+          0.0,
+          2.5
+        ],
+        [
+          2.0,
+          2.5,
+          2.5
+        ],
+        [
+          -4.0,
+          2.5,
+          2.5
+        ],
+        [
+          -4.0,
+          0.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_03",
+      "group": "known_truth",
+      "index": 3,
+      "seed": 2026102110,
+      "family": "single_post",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        -0.5,
+        0.5
+      ],
+      "start_m": [
+        2.5,
+        0.5,
+        2.5
+      ],
+      "goal_m": [
+        -3.5,
+        0.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.723,
+            0.3372,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.3305,
+            0.8241,
+            5.7343
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          2.5,
+          0.5,
+          2.5
+        ],
+        [
+          2.5,
+          3.0,
+          2.5
+        ],
+        [
+          -3.5,
+          3.0,
+          2.5
+        ],
+        [
+          -3.5,
+          0.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_04",
+      "group": "known_truth",
+      "index": 4,
+      "seed": 2026102111,
+      "family": "single_post",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 0,
+      "translation_xy_m": [
+        -0.5,
+        -0.5
+      ],
+      "start_m": [
+        -3.5,
+        -0.5,
+        2.5
+      ],
+      "goal_m": [
+        2.5,
+        -0.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.5213,
+            -0.7946,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.1865,
+            -0.3855,
+            5.7476
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -3.5,
+          -0.5,
+          2.5
+        ],
+        [
+          -3.5,
+          -3.0,
+          2.5
+        ],
+        [
+          2.5,
+          -3.0,
+          2.5
+        ],
+        [
+          2.5,
+          -0.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_05",
+      "group": "known_truth",
+      "index": 5,
+      "seed": 2026102112,
+      "family": "wide_passage",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        1.0,
+        1.0
+      ],
+      "start_m": [
+        1.0,
+        4.0,
+        2.5
+      ],
+      "goal_m": [
+        1.0,
+        -2.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -2.2971,
+            0.7258,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.275,
+            1.2155,
+            5.6311
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            3.2123,
+            0.7272,
+            0.0
+          ],
+          "max_enu_m": [
+            4.3243,
+            1.0604,
+            5.5127
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          1.0,
+          4.0,
+          2.5
+        ],
+        [
+          1.0,
+          -2.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_06",
+      "group": "known_truth",
+      "index": 6,
+      "seed": 2026102113,
+      "family": "wide_passage",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        0.5,
+        0.0
+      ],
+      "start_m": [
+        0.5,
+        3.0,
+        2.5
+      ],
+      "goal_m": [
+        0.5,
+        -3.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -2.8027,
+            -0.2197,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.8326,
+            0.1613,
+            5.7176
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            2.7192,
+            -0.2982,
+            0.0
+          ],
+          "max_enu_m": [
+            3.8231,
+            0.1521,
+            5.7122
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.5,
+          3.0,
+          2.5
+        ],
+        [
+          0.5,
+          -3.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_07",
+      "group": "known_truth",
+      "index": 7,
+      "seed": 2026102114,
+      "family": "wide_passage",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        0.5,
+        1.0
+      ],
+      "start_m": [
+        0.5,
+        -2.0,
+        2.5
+      ],
+      "goal_m": [
+        0.5,
+        4.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            2.6563,
+            0.866,
+            0.0
+          ],
+          "max_enu_m": [
+            3.8382,
+            1.2529,
+            5.7959
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -2.763,
+            0.9033,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.7804,
+            1.3543,
+            5.5647
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.5,
+          -2.0,
+          2.5
+        ],
+        [
+          0.5,
+          4.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_08",
+      "group": "known_truth",
+      "index": 8,
+      "seed": 2026102115,
+      "family": "wide_passage",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        0.5,
+        0.5
+      ],
+      "start_m": [
+        0.5,
+        3.5,
+        2.5
+      ],
+      "goal_m": [
+        0.5,
+        -2.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -2.776,
+            0.2851,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.7087,
+            0.6907,
+            5.7571
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            2.871,
+            0.1472,
+            0.0
+          ],
+          "max_enu_m": [
+            3.8453,
+            0.5841,
+            5.7672
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.5,
+          3.5,
+          2.5
+        ],
+        [
+          0.5,
+          -2.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_09",
+      "group": "known_truth",
+      "index": 9,
+      "seed": 2026102116,
+      "family": "occluded_pair",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 0,
+      "translation_xy_m": [
+        1.0,
+        0.5
+      ],
+      "start_m": [
+        -2.0,
+        0.5,
+        2.5
+      ],
+      "goal_m": [
+        4.0,
+        0.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.0301,
+            0.3351,
+            0.0
+          ],
+          "max_enu_m": [
+            0.4441,
+            0.6658,
+            5.7559
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            1.7103,
+            0.3364,
+            0.0
+          ],
+          "max_enu_m": [
+            2.0495,
+            0.7546,
+            5.5502
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -2.0,
+          0.5,
+          2.5
+        ],
+        [
+          -2.0,
+          -2.0,
+          2.5
+        ],
+        [
+          4.0,
+          -2.0,
+          2.5
+        ],
+        [
+          4.0,
+          0.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_10",
+      "group": "known_truth",
+      "index": 10,
+      "seed": 2026102117,
+      "family": "occluded_pair",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 0,
+      "translation_xy_m": [
+        -1.0,
+        0.0
+      ],
+      "start_m": [
+        -4.0,
+        0.0,
+        2.5
+      ],
+      "goal_m": [
+        2.0,
+        0.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -2.039,
+            -0.1859,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.6137,
+            0.2073,
+            5.6648
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.2876,
+            -0.033,
+            0.0
+          ],
+          "max_enu_m": [
+            0.041,
+            0.3013,
+            5.5847
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -4.0,
+          0.0,
+          2.5
+        ],
+        [
+          -4.0,
+          -2.5,
+          2.5
+        ],
+        [
+          2.0,
+          -2.5,
+          2.5
+        ],
+        [
+          2.0,
+          0.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_11",
+      "group": "known_truth",
+      "index": 11,
+      "seed": 2026102118,
+      "family": "occluded_pair",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        0.5,
+        1.0
+      ],
+      "start_m": [
+        0.5,
+        -2.0,
+        2.5
+      ],
+      "goal_m": [
+        0.5,
+        4.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.3308,
+            -0.0551,
+            0.0
+          ],
+          "max_enu_m": [
+            0.6946,
+            0.3445,
+            5.6648
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            0.2089,
+            1.5794,
+            0.0
+          ],
+          "max_enu_m": [
+            0.6267,
+            2.0564,
+            5.6399
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.5,
+          -2.0,
+          2.5
+        ],
+        [
+          3.0,
+          -2.0,
+          2.5
+        ],
+        [
+          3.0,
+          4.0,
+          2.5
+        ],
+        [
+          0.5,
+          4.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_12",
+      "group": "known_truth",
+      "index": 12,
+      "seed": 2026102119,
+      "family": "occluded_pair",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        1.0,
+        -0.5
+      ],
+      "start_m": [
+        1.0,
+        -3.5,
+        2.5
+      ],
+      "goal_m": [
+        1.0,
+        2.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.7922,
+            -1.5388,
+            0.0
+          ],
+          "max_enu_m": [
+            1.1786,
+            -1.0914,
+            5.634
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            0.6343,
+            0.1738,
+            0.0
+          ],
+          "max_enu_m": [
+            1.127,
+            0.5155,
+            5.7662
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          1.0,
+          -3.5,
+          2.5
+        ],
+        [
+          3.5,
+          -3.5,
+          2.5
+        ],
+        [
+          3.5,
+          2.5,
+          2.5
+        ],
+        [
+          1.0,
+          2.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_13",
+      "group": "known_truth",
+      "index": 13,
+      "seed": 2026102120,
+      "family": "irregular_cluster",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        -1.0,
+        0.0
+      ],
+      "start_m": [
+        -1.0,
+        -3.0,
+        2.5
+      ],
+      "goal_m": [
+        -1.0,
+        3.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -1.0139,
+            -0.6966,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.573,
+            -0.3518,
+            5.7736
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -1.6026,
+            0.1081,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.2613,
+            0.4688,
+            5.6587
+          ]
+        },
+        {
+          "id": "obstacle-03",
+          "min_enu_m": [
+            -0.7676,
+            0.6377,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.4085,
+            1.0304,
+            5.7603
+          ]
+        },
+        {
+          "id": "obstacle-04",
+          "min_enu_m": [
+            -1.7519,
+            -0.8163,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.2569,
+            -0.318,
+            5.7317
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -1.0,
+          -3.0,
+          2.5
+        ],
+        [
+          2.0,
+          -3.0,
+          2.5
+        ],
+        [
+          2.0,
+          3.0,
+          2.5
+        ],
+        [
+          -1.0,
+          3.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_14",
+      "group": "known_truth",
+      "index": 14,
+      "seed": 2026102121,
+      "family": "irregular_cluster",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        -0.5,
+        -0.5
+      ],
+      "start_m": [
+        -0.5,
+        2.5,
+        2.5
+      ],
+      "goal_m": [
+        -0.5,
+        -3.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.8754,
+            -0.254,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.5002,
+            0.2186,
+            5.5042
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.2865,
+            -0.9743,
+            0.0
+          ],
+          "max_enu_m": [
+            0.1369,
+            -0.6428,
+            5.7486
+          ]
+        },
+        {
+          "id": "obstacle-03",
+          "min_enu_m": [
+            -1.1215,
+            -1.4981,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.7452,
+            -1.1599,
+            5.7715
+          ]
+        },
+        {
+          "id": "obstacle-04",
+          "min_enu_m": [
+            -0.1897,
+            -0.0436,
+            0.0
+          ],
+          "max_enu_m": [
+            0.165,
+            0.2846,
+            5.6897
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -0.5,
+          2.5,
+          2.5
+        ],
+        [
+          -3.5,
+          2.5,
+          2.5
+        ],
+        [
+          -3.5,
+          -3.5,
+          2.5
+        ],
+        [
+          -0.5,
+          -3.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_15",
+      "group": "known_truth",
+      "index": 15,
+      "seed": 2026102122,
+      "family": "irregular_cluster",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        -1.0,
+        0.5
+      ],
+      "start_m": [
+        -1.0,
+        3.5,
+        2.5
+      ],
+      "goal_m": [
+        -1.0,
+        -2.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -1.4232,
+            0.7714,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.055,
+            1.1109,
+            5.7566
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.7829,
+            -0.0108,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.2978,
+            0.3835,
+            5.7494
+          ]
+        },
+        {
+          "id": "obstacle-03",
+          "min_enu_m": [
+            -1.6636,
+            -0.5313,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.2193,
+            -0.1307,
+            5.5043
+          ]
+        },
+        {
+          "id": "obstacle-04",
+          "min_enu_m": [
+            -0.7808,
+            0.8825,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.3376,
+            1.3809,
+            5.5078
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -1.0,
+          3.5,
+          2.5
+        ],
+        [
+          -4.0,
+          3.5,
+          2.5
+        ],
+        [
+          -4.0,
+          -2.5,
+          2.5
+        ],
+        [
+          -1.0,
+          -2.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_16",
+      "group": "known_truth",
+      "index": 16,
+      "seed": 2026102123,
+      "family": "irregular_cluster",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        0.5,
+        -1.0
+      ],
+      "start_m": [
+        0.5,
+        2.0,
+        2.5
+      ],
+      "goal_m": [
+        0.5,
+        -4.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.1303,
+            -0.7132,
+            0.0
+          ],
+          "max_enu_m": [
+            0.4647,
+            -0.3562,
+            5.5204
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            0.6969,
+            -1.565,
+            0.0
+          ],
+          "max_enu_m": [
+            1.0202,
+            -1.1278,
+            5.5144
+          ]
+        },
+        {
+          "id": "obstacle-03",
+          "min_enu_m": [
+            -0.1301,
+            -2.0348,
+            0.0
+          ],
+          "max_enu_m": [
+            0.2133,
+            -1.5427,
+            5.7807
+          ]
+        },
+        {
+          "id": "obstacle-04",
+          "min_enu_m": [
+            0.815,
+            -0.634,
+            0.0
+          ],
+          "max_enu_m": [
+            1.2768,
+            -0.1686,
+            5.572
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.5,
+          2.0,
+          2.5
+        ],
+        [
+          -2.5,
+          2.0,
+          2.5
+        ],
+        [
+          -2.5,
+          -4.0,
+          2.5
+        ],
+        [
+          0.5,
+          -4.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_17",
+      "group": "known_truth",
+      "index": 17,
+      "seed": 2026102124,
+      "family": "opposing_turns",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        0.5,
+        -0.5
+      ],
+      "start_m": [
+        0.5,
+        3.5,
+        2.5
+      ],
+      "goal_m": [
+        0.5,
+        -4.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.6266,
+            0.676,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.2943,
+            1.0323,
+            5.6688
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            1.2473,
+            -1.9255,
+            0.0
+          ],
+          "max_enu_m": [
+            1.7277,
+            -1.5953,
+            5.5979
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.5,
+          3.5,
+          2.5
+        ],
+        [
+          4.0,
+          3.5,
+          2.5
+        ],
+        [
+          4.0,
+          -4.5,
+          2.5
+        ],
+        [
+          0.5,
+          -4.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_18",
+      "group": "known_truth",
+      "index": 18,
+      "seed": 2026102125,
+      "family": "opposing_turns",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        0.5,
+        -1.0
+      ],
+      "start_m": [
+        4.5,
+        -1.0,
+        2.5
+      ],
+      "goal_m": [
+        -3.5,
+        -1.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            1.5916,
+            -0.1372,
+            0.0
+          ],
+          "max_enu_m": [
+            1.9403,
+            0.1999,
+            5.6986
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.9886,
+            -2.2206,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.5026,
+            -1.8099,
+            5.5476
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          4.5,
+          -1.0,
+          2.5
+        ],
+        [
+          4.5,
+          -4.5,
+          2.5
+        ],
+        [
+          -3.5,
+          -4.5,
+          2.5
+        ],
+        [
+          -3.5,
+          -1.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_19",
+      "group": "known_truth",
+      "index": 19,
+      "seed": 2026102126,
+      "family": "opposing_turns",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        0.0,
+        0.0
+      ],
+      "start_m": [
+        0.0,
+        -4.0,
+        2.5
+      ],
+      "goal_m": [
+        0.0,
+        4.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.7994,
+            -1.5493,
+            0.0
+          ],
+          "max_enu_m": [
+            1.2674,
+            -1.1378,
+            5.777
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -1.228,
+            1.1025,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.8256,
+            1.5919,
+            5.5642
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.0,
+          -4.0,
+          2.5
+        ],
+        [
+          -3.5,
+          -4.0,
+          2.5
+        ],
+        [
+          -3.5,
+          4.0,
+          2.5
+        ],
+        [
+          0.0,
+          4.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_truth_20",
+      "group": "known_truth",
+      "index": 20,
+      "seed": 2026102127,
+      "family": "opposing_turns",
+      "map_mode": "KNOWN",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        0.0,
+        -1.0
+      ],
+      "start_m": [
+        4.0,
+        -1.0,
+        2.5
+      ],
+      "goal_m": [
+        -4.0,
+        -1.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            1.08,
+            -0.1988,
+            0.0
+          ],
+          "max_enu_m": [
+            1.5386,
+            0.1719,
+            5.6026
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -1.4242,
+            -2.2025,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.104,
+            -1.7665,
+            5.5173
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          4.0,
+          -1.0,
+          2.5
+        ],
+        [
+          4.0,
+          -4.5,
+          2.5
+        ],
+        [
+          -4.0,
+          -4.5,
+          2.5
+        ],
+        [
+          -4.0,
+          -1.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_01",
+      "group": "known_estimated",
+      "index": 1,
+      "seed": 2026103108,
+      "family": "single_post",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        1.0,
+        -1.0
+      ],
+      "start_m": [
+        1.0,
+        2.0,
+        2.5
+      ],
+      "goal_m": [
+        1.0,
+        -4.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.8485,
+            -1.1038,
+            0.0
+          ],
+          "max_enu_m": [
+            1.1734,
+            -0.6817,
+            5.5402
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          1.0,
+          2.0,
+          2.5
+        ],
+        [
+          -1.5,
+          2.0,
+          2.5
+        ],
+        [
+          -1.5,
+          -4.0,
+          2.5
+        ],
+        [
+          1.0,
+          -4.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_02",
+      "group": "known_estimated",
+      "index": 2,
+      "seed": 2026103109,
+      "family": "single_post",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        1.0,
+        0.0
+      ],
+      "start_m": [
+        4.0,
+        0.0,
+        2.5
+      ],
+      "goal_m": [
+        -2.0,
+        0.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.8006,
+            -0.3354,
+            0.0
+          ],
+          "max_enu_m": [
+            1.2342,
+            0.1316,
+            5.7264
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          4.0,
+          0.0,
+          2.5
+        ],
+        [
+          4.0,
+          2.5,
+          2.5
+        ],
+        [
+          -2.0,
+          2.5,
+          2.5
+        ],
+        [
+          -2.0,
+          0.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_03",
+      "group": "known_estimated",
+      "index": 3,
+      "seed": 2026103110,
+      "family": "single_post",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 0,
+      "translation_xy_m": [
+        0.0,
+        0.0
+      ],
+      "start_m": [
+        -3.0,
+        0.0,
+        2.5
+      ],
+      "goal_m": [
+        3.0,
+        0.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.1029,
+            -0.0799,
+            0.0
+          ],
+          "max_enu_m": [
+            0.2401,
+            0.2735,
+            5.6601
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -3.0,
+          0.0,
+          2.5
+        ],
+        [
+          -3.0,
+          -2.5,
+          2.5
+        ],
+        [
+          3.0,
+          -2.5,
+          2.5
+        ],
+        [
+          3.0,
+          0.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_04",
+      "group": "known_estimated",
+      "index": 4,
+      "seed": 2026103111,
+      "family": "single_post",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        1.0,
+        1.0
+      ],
+      "start_m": [
+        4.0,
+        1.0,
+        2.5
+      ],
+      "goal_m": [
+        -2.0,
+        1.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.9056,
+            0.8342,
+            0.0
+          ],
+          "max_enu_m": [
+            1.3199,
+            1.2297,
+            5.7718
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          4.0,
+          1.0,
+          2.5
+        ],
+        [
+          4.0,
+          3.5,
+          2.5
+        ],
+        [
+          -2.0,
+          3.5,
+          2.5
+        ],
+        [
+          -2.0,
+          1.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_05",
+      "group": "known_estimated",
+      "index": 5,
+      "seed": 2026103112,
+      "family": "wide_passage",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        0.0,
+        0.0
+      ],
+      "start_m": [
+        0.0,
+        -3.0,
+        2.5
+      ],
+      "goal_m": [
+        0.0,
+        3.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            2.2722,
+            -0.2112,
+            0.0
+          ],
+          "max_enu_m": [
+            3.321,
+            0.2114,
+            5.5979
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -3.3379,
+            -0.0596,
+            0.0
+          ],
+          "max_enu_m": [
+            -2.2853,
+            0.268,
+            5.5297
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.0,
+          -3.0,
+          2.5
+        ],
+        [
+          0.0,
+          3.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_06",
+      "group": "known_estimated",
+      "index": 6,
+      "seed": 2026103113,
+      "family": "wide_passage",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        0.0,
+        -1.0
+      ],
+      "start_m": [
+        3.0,
+        -1.0,
+        2.5
+      ],
+      "goal_m": [
+        -3.0,
+        -1.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.2644,
+            1.2465,
+            0.0
+          ],
+          "max_enu_m": [
+            0.2151,
+            2.2395,
+            5.755
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.2761,
+            -4.2878,
+            0.0
+          ],
+          "max_enu_m": [
+            0.0813,
+            -3.3033,
+            5.6028
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          3.0,
+          -1.0,
+          2.5
+        ],
+        [
+          -3.0,
+          -1.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_07",
+      "group": "known_estimated",
+      "index": 7,
+      "seed": 2026103114,
+      "family": "wide_passage",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        -0.5,
+        0.0
+      ],
+      "start_m": [
+        2.5,
+        0.0,
+        2.5
+      ],
+      "goal_m": [
+        -3.5,
+        0.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.6915,
+            2.2231,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.2422,
+            3.3924,
+            5.6392
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.772,
+            -3.3096,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.3554,
+            -2.1797,
+            5.6198
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          2.5,
+          0.0,
+          2.5
+        ],
+        [
+          -3.5,
+          0.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_08",
+      "group": "known_estimated",
+      "index": 8,
+      "seed": 2026103115,
+      "family": "wide_passage",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        1.0,
+        -1.0
+      ],
+      "start_m": [
+        1.0,
+        2.0,
+        2.5
+      ],
+      "goal_m": [
+        1.0,
+        -4.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -2.3728,
+            -1.177,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.2379,
+            -0.8212,
+            5.5208
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            3.1974,
+            -1.2603,
+            0.0
+          ],
+          "max_enu_m": [
+            4.3532,
+            -0.9055,
+            5.535
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          1.0,
+          2.0,
+          2.5
+        ],
+        [
+          1.0,
+          -4.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_09",
+      "group": "known_estimated",
+      "index": 9,
+      "seed": 2026103116,
+      "family": "occluded_pair",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        0.5,
+        1.0
+      ],
+      "start_m": [
+        0.5,
+        -2.0,
+        2.5
+      ],
+      "goal_m": [
+        0.5,
+        4.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.3178,
+            0.0765,
+            0.0
+          ],
+          "max_enu_m": [
+            0.7877,
+            0.4011,
+            5.6969
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            0.2197,
+            1.5651,
+            0.0
+          ],
+          "max_enu_m": [
+            0.6139,
+            2.0422,
+            5.6502
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.5,
+          -2.0,
+          2.5
+        ],
+        [
+          3.0,
+          -2.0,
+          2.5
+        ],
+        [
+          3.0,
+          4.0,
+          2.5
+        ],
+        [
+          0.5,
+          4.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_10",
+      "group": "known_estimated",
+      "index": 10,
+      "seed": 2026103117,
+      "family": "occluded_pair",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        -1.0,
+        0.5
+      ],
+      "start_m": [
+        2.0,
+        0.5,
+        2.5
+      ],
+      "goal_m": [
+        -4.0,
+        0.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.3989,
+            0.3174,
+            0.0
+          ],
+          "max_enu_m": [
+            0.0706,
+            0.7372,
+            5.6395
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -1.9884,
+            0.1292,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.6586,
+            0.5906,
+            5.6947
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          2.0,
+          0.5,
+          2.5
+        ],
+        [
+          2.0,
+          3.0,
+          2.5
+        ],
+        [
+          -4.0,
+          3.0,
+          2.5
+        ],
+        [
+          -4.0,
+          0.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_11",
+      "group": "known_estimated",
+      "index": 11,
+      "seed": 2026103118,
+      "family": "occluded_pair",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        0.5,
+        -1.0
+      ],
+      "start_m": [
+        0.5,
+        -4.0,
+        2.5
+      ],
+      "goal_m": [
+        0.5,
+        2.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.3316,
+            -1.9282,
+            0.0
+          ],
+          "max_enu_m": [
+            0.6649,
+            -1.5606,
+            5.5851
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            0.1151,
+            -0.348,
+            0.0
+          ],
+          "max_enu_m": [
+            0.5735,
+            0.0233,
+            5.7114
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.5,
+          -4.0,
+          2.5
+        ],
+        [
+          3.0,
+          -4.0,
+          2.5
+        ],
+        [
+          3.0,
+          2.0,
+          2.5
+        ],
+        [
+          0.5,
+          2.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_12",
+      "group": "known_estimated",
+      "index": 12,
+      "seed": 2026103119,
+      "family": "occluded_pair",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        1.0,
+        0.0
+      ],
+      "start_m": [
+        1.0,
+        -3.0,
+        2.5
+      ],
+      "goal_m": [
+        1.0,
+        3.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.813,
+            -1.0461,
+            0.0
+          ],
+          "max_enu_m": [
+            1.2462,
+            -0.6669,
+            5.5994
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            0.7018,
+            0.5686,
+            0.0
+          ],
+          "max_enu_m": [
+            1.1988,
+            1.0664,
+            5.7897
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          1.0,
+          -3.0,
+          2.5
+        ],
+        [
+          3.5,
+          -3.0,
+          2.5
+        ],
+        [
+          3.5,
+          3.0,
+          2.5
+        ],
+        [
+          1.0,
+          3.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_13",
+      "group": "known_estimated",
+      "index": 13,
+      "seed": 2026103120,
+      "family": "irregular_cluster",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        0.5,
+        1.0
+      ],
+      "start_m": [
+        0.5,
+        -2.0,
+        2.5
+      ],
+      "goal_m": [
+        0.5,
+        4.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.4733,
+            0.267,
+            0.0
+          ],
+          "max_enu_m": [
+            0.8524,
+            0.7148,
+            5.6882
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.0693,
+            1.0724,
+            0.0
+          ],
+          "max_enu_m": [
+            0.3291,
+            1.4453,
+            5.5931
+          ]
+        },
+        {
+          "id": "obstacle-03",
+          "min_enu_m": [
+            0.7745,
+            1.6195,
+            0.0
+          ],
+          "max_enu_m": [
+            1.1389,
+            1.9631,
+            5.558
+          ]
+        },
+        {
+          "id": "obstacle-04",
+          "min_enu_m": [
+            -0.2234,
+            0.2165,
+            0.0
+          ],
+          "max_enu_m": [
+            0.2152,
+            0.637,
+            5.53
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.5,
+          -2.0,
+          2.5
+        ],
+        [
+          3.5,
+          -2.0,
+          2.5
+        ],
+        [
+          3.5,
+          4.0,
+          2.5
+        ],
+        [
+          0.5,
+          4.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_14",
+      "group": "known_estimated",
+      "index": 14,
+      "seed": 2026103121,
+      "family": "irregular_cluster",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        1.0,
+        -0.5
+      ],
+      "start_m": [
+        4.0,
+        -0.5,
+        2.5
+      ],
+      "goal_m": [
+        -2.0,
+        -0.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            1.3211,
+            -0.5585,
+            0.0
+          ],
+          "max_enu_m": [
+            1.6931,
+            -0.1327,
+            5.7241
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            0.5195,
+            -1.1435,
+            0.0
+          ],
+          "max_enu_m": [
+            0.9017,
+            -0.7323,
+            5.5526
+          ]
+        },
+        {
+          "id": "obstacle-03",
+          "min_enu_m": [
+            -0.07,
+            -0.285,
+            0.0
+          ],
+          "max_enu_m": [
+            0.3903,
+            0.1789,
+            5.7512
+          ]
+        },
+        {
+          "id": "obstacle-04",
+          "min_enu_m": [
+            1.384,
+            -1.2037,
+            0.0
+          ],
+          "max_enu_m": [
+            1.7855,
+            -0.7857,
+            5.5327
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          4.0,
+          -0.5,
+          2.5
+        ],
+        [
+          4.0,
+          2.5,
+          2.5
+        ],
+        [
+          -2.0,
+          2.5,
+          2.5
+        ],
+        [
+          -2.0,
+          -0.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_15",
+      "group": "known_estimated",
+      "index": 15,
+      "seed": 2026103122,
+      "family": "irregular_cluster",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        0.5,
+        0.0
+      ],
+      "start_m": [
+        0.5,
+        -3.0,
+        2.5
+      ],
+      "goal_m": [
+        0.5,
+        3.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.4683,
+            -0.705,
+            0.0
+          ],
+          "max_enu_m": [
+            0.9488,
+            -0.3819,
+            5.5651
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.0771,
+            0.1127,
+            0.0
+          ],
+          "max_enu_m": [
+            0.3461,
+            0.5427,
+            5.6402
+          ]
+        },
+        {
+          "id": "obstacle-03",
+          "min_enu_m": [
+            0.6351,
+            0.5854,
+            0.0
+          ],
+          "max_enu_m": [
+            1.1164,
+            1.0302,
+            5.6359
+          ]
+        },
+        {
+          "id": "obstacle-04",
+          "min_enu_m": [
+            -0.2022,
+            -0.8289,
+            0.0
+          ],
+          "max_enu_m": [
+            0.1469,
+            -0.3479,
+            5.6169
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.5,
+          -3.0,
+          2.5
+        ],
+        [
+          3.5,
+          -3.0,
+          2.5
+        ],
+        [
+          3.5,
+          3.0,
+          2.5
+        ],
+        [
+          0.5,
+          3.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_16",
+      "group": "known_estimated",
+      "index": 16,
+      "seed": 2026103123,
+      "family": "irregular_cluster",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        0.0,
+        0.5
+      ],
+      "start_m": [
+        0.0,
+        3.5,
+        2.5
+      ],
+      "goal_m": [
+        0.0,
+        -2.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.424,
+            0.7741,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.0526,
+            1.1239,
+            5.7034
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            0.179,
+            0.015,
+            0.0
+          ],
+          "max_enu_m": [
+            0.5182,
+            0.3514,
+            5.6205
+          ]
+        },
+        {
+          "id": "obstacle-03",
+          "min_enu_m": [
+            -0.6105,
+            -0.5454,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.1157,
+            -0.0967,
+            5.7298
+          ]
+        },
+        {
+          "id": "obstacle-04",
+          "min_enu_m": [
+            0.3752,
+            0.8733,
+            0.0
+          ],
+          "max_enu_m": [
+            0.7238,
+            1.2648,
+            5.6045
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.0,
+          3.5,
+          2.5
+        ],
+        [
+          -3.0,
+          3.5,
+          2.5
+        ],
+        [
+          -3.0,
+          -2.5,
+          2.5
+        ],
+        [
+          0.0,
+          -2.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_17",
+      "group": "known_estimated",
+      "index": 17,
+      "seed": 2026103124,
+      "family": "opposing_turns",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        1.0,
+        -0.5
+      ],
+      "start_m": [
+        5.0,
+        -0.5,
+        2.5
+      ],
+      "goal_m": [
+        -3.0,
+        -0.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            2.0524,
+            0.3392,
+            0.0
+          ],
+          "max_enu_m": [
+            2.4286,
+            0.7072,
+            5.5366
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.5584,
+            -1.7416,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.1092,
+            -1.2615,
+            5.6934
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          5.0,
+          -0.5,
+          2.5
+        ],
+        [
+          5.0,
+          -4.0,
+          2.5
+        ],
+        [
+          -3.0,
+          -4.0,
+          2.5
+        ],
+        [
+          -3.0,
+          -0.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_18",
+      "group": "known_estimated",
+      "index": 18,
+      "seed": 2026103125,
+      "family": "opposing_turns",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        -1.0,
+        -0.5
+      ],
+      "start_m": [
+        -1.0,
+        3.5,
+        2.5
+      ],
+      "goal_m": [
+        -1.0,
+        -4.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -2.1544,
+            0.6054,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.8252,
+            0.9872,
+            5.7759
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.1583,
+            -1.9192,
+            0.0
+          ],
+          "max_enu_m": [
+            0.189,
+            -1.5894,
+            5.6918
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -1.0,
+          3.5,
+          2.5
+        ],
+        [
+          2.5,
+          3.5,
+          2.5
+        ],
+        [
+          2.5,
+          -4.5,
+          2.5
+        ],
+        [
+          -1.0,
+          -4.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_19",
+      "group": "known_estimated",
+      "index": 19,
+      "seed": 2026103126,
+      "family": "opposing_turns",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        0.5,
+        -1.0
+      ],
+      "start_m": [
+        0.5,
+        3.0,
+        2.5
+      ],
+      "goal_m": [
+        0.5,
+        -5.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.6667,
+            0.0908,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.2183,
+            0.5273,
+            5.5882
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            1.3665,
+            -2.5361,
+            0.0
+          ],
+          "max_enu_m": [
+            1.7081,
+            -2.0688,
+            5.5463
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.5,
+          3.0,
+          2.5
+        ],
+        [
+          4.0,
+          3.0,
+          2.5
+        ],
+        [
+          4.0,
+          -5.0,
+          2.5
+        ],
+        [
+          0.5,
+          -5.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_known_estimated_20",
+      "group": "known_estimated",
+      "index": 20,
+      "seed": 2026103127,
+      "family": "opposing_turns",
+      "map_mode": "KNOWN",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        0.5,
+        0.5
+      ],
+      "start_m": [
+        0.5,
+        4.5,
+        2.5
+      ],
+      "goal_m": [
+        0.5,
+        -3.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.7137,
+            1.553,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.306,
+            1.9459,
+            5.6789
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            1.2706,
+            -1.0394,
+            0.0
+          ],
+          "max_enu_m": [
+            1.6442,
+            -0.6462,
+            5.7349
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.5,
+          4.5,
+          2.5
+        ],
+        [
+          4.0,
+          4.5,
+          2.5
+        ],
+        [
+          4.0,
+          -3.5,
+          2.5
+        ],
+        [
+          0.5,
+          -3.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_01",
+      "group": "observed_truth",
+      "index": 1,
+      "seed": 2026104108,
+      "family": "single_post",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        -1.0,
+        0.5
+      ],
+      "start_m": [
+        -1.0,
+        3.5,
+        2.5
+      ],
+      "goal_m": [
+        -1.0,
+        -2.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -1.1321,
+            0.1711,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.6705,
+            0.6422,
+            5.5801
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -1.0,
+          3.5,
+          2.5
+        ],
+        [
+          -3.5,
+          3.5,
+          2.5
+        ],
+        [
+          -3.5,
+          -2.5,
+          2.5
+        ],
+        [
+          -1.0,
+          -2.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_02",
+      "group": "observed_truth",
+      "index": 2,
+      "seed": 2026104109,
+      "family": "single_post",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 0,
+      "translation_xy_m": [
+        -0.5,
+        1.0
+      ],
+      "start_m": [
+        -3.5,
+        1.0,
+        2.5
+      ],
+      "goal_m": [
+        2.5,
+        1.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.7411,
+            0.7343,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.3843,
+            1.1113,
+            5.5175
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -3.5,
+          1.0,
+          2.5
+        ],
+        [
+          -3.5,
+          -1.5,
+          2.5
+        ],
+        [
+          2.5,
+          -1.5,
+          2.5
+        ],
+        [
+          2.5,
+          1.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_03",
+      "group": "observed_truth",
+      "index": 3,
+      "seed": 2026104110,
+      "family": "single_post",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        0.5,
+        1.0
+      ],
+      "start_m": [
+        3.5,
+        1.0,
+        2.5
+      ],
+      "goal_m": [
+        -2.5,
+        1.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.2766,
+            0.73,
+            0.0
+          ],
+          "max_enu_m": [
+            0.6871,
+            1.1878,
+            5.7683
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          3.5,
+          1.0,
+          2.5
+        ],
+        [
+          3.5,
+          3.5,
+          2.5
+        ],
+        [
+          -2.5,
+          3.5,
+          2.5
+        ],
+        [
+          -2.5,
+          1.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_04",
+      "group": "observed_truth",
+      "index": 4,
+      "seed": 2026104111,
+      "family": "single_post",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 0,
+      "translation_xy_m": [
+        0.5,
+        1.0
+      ],
+      "start_m": [
+        -2.5,
+        1.0,
+        2.5
+      ],
+      "goal_m": [
+        3.5,
+        1.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.2514,
+            0.7582,
+            0.0
+          ],
+          "max_enu_m": [
+            0.7075,
+            1.0828,
+            5.6071
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -2.5,
+          1.0,
+          2.5
+        ],
+        [
+          -2.5,
+          -1.5,
+          2.5
+        ],
+        [
+          3.5,
+          -1.5,
+          2.5
+        ],
+        [
+          3.5,
+          1.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_05",
+      "group": "observed_truth",
+      "index": 5,
+      "seed": 2026104112,
+      "family": "wide_passage",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        0.5,
+        0.0
+      ],
+      "start_m": [
+        3.5,
+        0.0,
+        2.5
+      ],
+      "goal_m": [
+        -2.5,
+        0.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.2469,
+            2.2575,
+            0.0
+          ],
+          "max_enu_m": [
+            0.6509,
+            3.3566,
+            5.5143
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            0.1792,
+            -3.3756,
+            0.0
+          ],
+          "max_enu_m": [
+            0.588,
+            -2.2605,
+            5.6953
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          3.5,
+          0.0,
+          2.5
+        ],
+        [
+          -2.5,
+          0.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_06",
+      "group": "observed_truth",
+      "index": 6,
+      "seed": 2026104113,
+      "family": "wide_passage",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 0,
+      "translation_xy_m": [
+        1.0,
+        -0.5
+      ],
+      "start_m": [
+        -2.0,
+        -0.5,
+        2.5
+      ],
+      "goal_m": [
+        4.0,
+        -0.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.8215,
+            -3.8655,
+            0.0
+          ],
+          "max_enu_m": [
+            1.2879,
+            -2.6701,
+            5.5302
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            0.9448,
+            1.6834,
+            0.0
+          ],
+          "max_enu_m": [
+            1.3198,
+            2.8222,
+            5.5988
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -2.0,
+          -0.5,
+          2.5
+        ],
+        [
+          4.0,
+          -0.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_07",
+      "group": "observed_truth",
+      "index": 7,
+      "seed": 2026104114,
+      "family": "wide_passage",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 0,
+      "translation_xy_m": [
+        0.0,
+        0.5
+      ],
+      "start_m": [
+        -3.0,
+        0.5,
+        2.5
+      ],
+      "goal_m": [
+        3.0,
+        0.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.2166,
+            -2.821,
+            0.0
+          ],
+          "max_enu_m": [
+            0.1436,
+            -1.826,
+            5.5041
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.0345,
+            2.8186,
+            0.0
+          ],
+          "max_enu_m": [
+            0.3182,
+            3.867,
+            5.5397
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -3.0,
+          0.5,
+          2.5
+        ],
+        [
+          3.0,
+          0.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_08",
+      "group": "observed_truth",
+      "index": 8,
+      "seed": 2026104115,
+      "family": "wide_passage",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        -1.0,
+        -0.5
+      ],
+      "start_m": [
+        2.0,
+        -0.5,
+        2.5
+      ],
+      "goal_m": [
+        -4.0,
+        -0.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -1.26,
+            1.7337,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.8328,
+            2.7528,
+            5.6185
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -1.3851,
+            -3.7977,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.8919,
+            -2.8052,
+            5.534
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          2.0,
+          -0.5,
+          2.5
+        ],
+        [
+          -4.0,
+          -0.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_09",
+      "group": "observed_truth",
+      "index": 9,
+      "seed": 2026104116,
+      "family": "occluded_pair",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        0.5,
+        0.5
+      ],
+      "start_m": [
+        0.5,
+        -2.5,
+        2.5
+      ],
+      "goal_m": [
+        0.5,
+        3.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.3296,
+            -0.5359,
+            0.0
+          ],
+          "max_enu_m": [
+            0.6843,
+            -0.0394,
+            5.7733
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            0.1582,
+            1.1766,
+            0.0
+          ],
+          "max_enu_m": [
+            0.5582,
+            1.5509,
+            5.7658
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.5,
+          -2.5,
+          2.5
+        ],
+        [
+          3.0,
+          -2.5,
+          2.5
+        ],
+        [
+          3.0,
+          3.5,
+          2.5
+        ],
+        [
+          0.5,
+          3.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_10",
+      "group": "observed_truth",
+      "index": 10,
+      "seed": 2026104117,
+      "family": "occluded_pair",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 0,
+      "translation_xy_m": [
+        1.0,
+        -1.0
+      ],
+      "start_m": [
+        -2.0,
+        -1.0,
+        2.5
+      ],
+      "goal_m": [
+        4.0,
+        -1.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.0209,
+            -1.2173,
+            0.0
+          ],
+          "max_enu_m": [
+            0.3972,
+            -0.8344,
+            5.7663
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            1.6741,
+            -1.1081,
+            0.0
+          ],
+          "max_enu_m": [
+            1.9985,
+            -0.6995,
+            5.6752
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -2.0,
+          -1.0,
+          2.5
+        ],
+        [
+          -2.0,
+          -3.5,
+          2.5
+        ],
+        [
+          4.0,
+          -3.5,
+          2.5
+        ],
+        [
+          4.0,
+          -1.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_11",
+      "group": "observed_truth",
+      "index": 11,
+      "seed": 2026104118,
+      "family": "occluded_pair",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        1.0,
+        0.5
+      ],
+      "start_m": [
+        1.0,
+        3.5,
+        2.5
+      ],
+      "goal_m": [
+        1.0,
+        -2.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.7752,
+            1.1171,
+            0.0
+          ],
+          "max_enu_m": [
+            1.1289,
+            1.46,
+            5.5635
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            0.9324,
+            -0.5036,
+            0.0
+          ],
+          "max_enu_m": [
+            1.3278,
+            -0.1023,
+            5.6377
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          1.0,
+          3.5,
+          2.5
+        ],
+        [
+          -1.5,
+          3.5,
+          2.5
+        ],
+        [
+          -1.5,
+          -2.5,
+          2.5
+        ],
+        [
+          1.0,
+          -2.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_12",
+      "group": "observed_truth",
+      "index": 12,
+      "seed": 2026104119,
+      "family": "occluded_pair",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 0,
+      "translation_xy_m": [
+        0.5,
+        0.5
+      ],
+      "start_m": [
+        -2.5,
+        0.5,
+        2.5
+      ],
+      "goal_m": [
+        3.5,
+        0.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.5323,
+            0.2111,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.1592,
+            0.6769,
+            5.664
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            1.1501,
+            0.3429,
+            0.0
+          ],
+          "max_enu_m": [
+            1.5488,
+            0.8191,
+            5.5539
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -2.5,
+          0.5,
+          2.5
+        ],
+        [
+          -2.5,
+          -2.0,
+          2.5
+        ],
+        [
+          3.5,
+          -2.0,
+          2.5
+        ],
+        [
+          3.5,
+          0.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_13",
+      "group": "observed_truth",
+      "index": 13,
+      "seed": 2026104120,
+      "family": "irregular_cluster",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        -1.0,
+        0.5
+      ],
+      "start_m": [
+        2.0,
+        0.5,
+        2.5
+      ],
+      "goal_m": [
+        -4.0,
+        0.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.7073,
+            0.5541,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.2258,
+            0.9149,
+            5.7679
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -1.5983,
+            -0.0431,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.1064,
+            0.3322,
+            5.7919
+          ]
+        },
+        {
+          "id": "obstacle-03",
+          "min_enu_m": [
+            -1.9598,
+            0.7139,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.5505,
+            1.0598,
+            5.7176
+          ]
+        },
+        {
+          "id": "obstacle-04",
+          "min_enu_m": [
+            -0.6391,
+            -0.2106,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.2195,
+            0.1646,
+            5.5355
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          2.0,
+          0.5,
+          2.5
+        ],
+        [
+          2.0,
+          3.5,
+          2.5
+        ],
+        [
+          -4.0,
+          3.5,
+          2.5
+        ],
+        [
+          -4.0,
+          0.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_14",
+      "group": "observed_truth",
+      "index": 14,
+      "seed": 2026104121,
+      "family": "irregular_cluster",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 0,
+      "translation_xy_m": [
+        -0.5,
+        0.0
+      ],
+      "start_m": [
+        -3.5,
+        0.0,
+        2.5
+      ],
+      "goal_m": [
+        2.5,
+        0.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -1.1536,
+            -0.4726,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.7667,
+            0.0006,
+            5.5292
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.3811,
+            0.2243,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.0277,
+            0.6194,
+            5.7171
+          ]
+        },
+        {
+          "id": "obstacle-03",
+          "min_enu_m": [
+            0.1526,
+            -0.5342,
+            0.0
+          ],
+          "max_enu_m": [
+            0.5095,
+            -0.2085,
+            5.7464
+          ]
+        },
+        {
+          "id": "obstacle-04",
+          "min_enu_m": [
+            -1.299,
+            0.2706,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.8275,
+            0.6799,
+            5.5064
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -3.5,
+          0.0,
+          2.5
+        ],
+        [
+          -3.5,
+          -3.0,
+          2.5
+        ],
+        [
+          2.5,
+          -3.0,
+          2.5
+        ],
+        [
+          2.5,
+          0.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_15",
+      "group": "observed_truth",
+      "index": 15,
+      "seed": 2026104122,
+      "family": "irregular_cluster",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        -1.0,
+        -1.0
+      ],
+      "start_m": [
+        2.0,
+        -1.0,
+        2.5
+      ],
+      "goal_m": [
+        -4.0,
+        -1.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.6743,
+            -1.0933,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.2821,
+            -0.6085,
+            5.7616
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -1.511,
+            -1.6358,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.1787,
+            -1.2831,
+            5.5822
+          ]
+        },
+        {
+          "id": "obstacle-03",
+          "min_enu_m": [
+            -2.0096,
+            -0.741,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.6408,
+            -0.4008,
+            5.7842
+          ]
+        },
+        {
+          "id": "obstacle-04",
+          "min_enu_m": [
+            -0.5769,
+            -1.692,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.2141,
+            -1.2121,
+            5.5082
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          2.0,
+          -1.0,
+          2.5
+        ],
+        [
+          2.0,
+          2.0,
+          2.5
+        ],
+        [
+          -4.0,
+          2.0,
+          2.5
+        ],
+        [
+          -4.0,
+          -1.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_16",
+      "group": "observed_truth",
+      "index": 16,
+      "seed": 2026104123,
+      "family": "irregular_cluster",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 0,
+      "translation_xy_m": [
+        1.0,
+        -0.5
+      ],
+      "start_m": [
+        -2.0,
+        -0.5,
+        2.5
+      ],
+      "goal_m": [
+        4.0,
+        -0.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.3179,
+            -0.9298,
+            0.0
+          ],
+          "max_enu_m": [
+            0.7378,
+            -0.5813,
+            5.6333
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            1.1713,
+            -0.342,
+            0.0
+          ],
+          "max_enu_m": [
+            1.5379,
+            0.0883,
+            5.5904
+          ]
+        },
+        {
+          "id": "obstacle-03",
+          "min_enu_m": [
+            1.5594,
+            -1.1761,
+            0.0
+          ],
+          "max_enu_m": [
+            2.0314,
+            -0.7265,
+            5.7139
+          ]
+        },
+        {
+          "id": "obstacle-04",
+          "min_enu_m": [
+            0.2825,
+            -0.1638,
+            0.0
+          ],
+          "max_enu_m": [
+            0.6131,
+            0.2268,
+            5.5475
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -2.0,
+          -0.5,
+          2.5
+        ],
+        [
+          -2.0,
+          -3.5,
+          2.5
+        ],
+        [
+          4.0,
+          -3.5,
+          2.5
+        ],
+        [
+          4.0,
+          -0.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_17",
+      "group": "observed_truth",
+      "index": 17,
+      "seed": 2026104124,
+      "family": "opposing_turns",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        0.0,
+        1.0
+      ],
+      "start_m": [
+        0.0,
+        -3.0,
+        2.5
+      ],
+      "goal_m": [
+        0.0,
+        5.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.7669,
+            -0.4559,
+            0.0
+          ],
+          "max_enu_m": [
+            1.2321,
+            -0.0248,
+            5.6314
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -1.1281,
+            2.0744,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.796,
+            2.4581,
+            5.582
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.0,
+          -3.0,
+          2.5
+        ],
+        [
+          -3.5,
+          -3.0,
+          2.5
+        ],
+        [
+          -3.5,
+          5.0,
+          2.5
+        ],
+        [
+          0.0,
+          5.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_18",
+      "group": "observed_truth",
+      "index": 18,
+      "seed": 2026104125,
+      "family": "opposing_turns",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        0.5,
+        1.0
+      ],
+      "start_m": [
+        4.5,
+        1.0,
+        2.5
+      ],
+      "goal_m": [
+        -3.5,
+        1.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            1.6063,
+            1.7892,
+            0.0
+          ],
+          "max_enu_m": [
+            1.9362,
+            2.2412,
+            5.6879
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -1.0956,
+            -0.1678,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.6008,
+            0.2574,
+            5.5044
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          4.5,
+          1.0,
+          2.5
+        ],
+        [
+          4.5,
+          -2.5,
+          2.5
+        ],
+        [
+          -3.5,
+          -2.5,
+          2.5
+        ],
+        [
+          -3.5,
+          1.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_19",
+      "group": "observed_truth",
+      "index": 19,
+      "seed": 2026104126,
+      "family": "opposing_turns",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        1.0,
+        -0.5
+      ],
+      "start_m": [
+        1.0,
+        3.5,
+        2.5
+      ],
+      "goal_m": [
+        1.0,
+        -4.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.2147,
+            0.631,
+            0.0
+          ],
+          "max_enu_m": [
+            0.1928,
+            1.0498,
+            5.5451
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            1.7065,
+            -1.958,
+            0.0
+          ],
+          "max_enu_m": [
+            2.2029,
+            -1.5798,
+            5.7293
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          1.0,
+          3.5,
+          2.5
+        ],
+        [
+          4.5,
+          3.5,
+          2.5
+        ],
+        [
+          4.5,
+          -4.5,
+          2.5
+        ],
+        [
+          1.0,
+          -4.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_truth_20",
+      "group": "observed_truth",
+      "index": 20,
+      "seed": 2026104127,
+      "family": "opposing_turns",
+      "map_mode": "OBSERVED",
+      "feedback_source": "IDEAL_BENCHMARK",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        -0.5,
+        -1.0
+      ],
+      "start_m": [
+        -0.5,
+        -5.0,
+        2.5
+      ],
+      "goal_m": [
+        -0.5,
+        3.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.3063,
+            -2.512,
+            0.0
+          ],
+          "max_enu_m": [
+            0.6777,
+            -2.0642,
+            5.7759
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -1.6473,
+            0.104,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.2893,
+            0.4316,
+            5.7426
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -0.5,
+          -5.0,
+          2.5
+        ],
+        [
+          -4.0,
+          -5.0,
+          2.5
+        ],
+        [
+          -4.0,
+          3.0,
+          2.5
+        ],
+        [
+          -0.5,
+          3.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_01",
+      "group": "observed_estimated",
+      "index": 1,
+      "seed": 2026105108,
+      "family": "single_post",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        0.5,
+        -1.0
+      ],
+      "start_m": [
+        0.5,
+        2.0,
+        2.5
+      ],
+      "goal_m": [
+        0.5,
+        -4.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.3625,
+            -1.2218,
+            0.0
+          ],
+          "max_enu_m": [
+            0.7628,
+            -0.8324,
+            5.6273
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.5,
+          2.0,
+          2.5
+        ],
+        [
+          -2.0,
+          2.0,
+          2.5
+        ],
+        [
+          -2.0,
+          -4.0,
+          2.5
+        ],
+        [
+          0.5,
+          -4.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_02",
+      "group": "observed_estimated",
+      "index": 2,
+      "seed": 2026105109,
+      "family": "single_post",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        -0.5,
+        -0.5
+      ],
+      "start_m": [
+        -0.5,
+        -3.5,
+        2.5
+      ],
+      "goal_m": [
+        -0.5,
+        2.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.6891,
+            -0.8013,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.2504,
+            -0.3161,
+            5.5184
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -0.5,
+          -3.5,
+          2.5
+        ],
+        [
+          2.0,
+          -3.5,
+          2.5
+        ],
+        [
+          2.0,
+          2.5,
+          2.5
+        ],
+        [
+          -0.5,
+          2.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_03",
+      "group": "observed_estimated",
+      "index": 3,
+      "seed": 2026105110,
+      "family": "single_post",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        0.0,
+        0.5
+      ],
+      "start_m": [
+        0.0,
+        3.5,
+        2.5
+      ],
+      "goal_m": [
+        0.0,
+        -2.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.0624,
+            0.3623,
+            0.0
+          ],
+          "max_enu_m": [
+            0.3183,
+            0.6944,
+            5.792
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.0,
+          3.5,
+          2.5
+        ],
+        [
+          -2.5,
+          3.5,
+          2.5
+        ],
+        [
+          -2.5,
+          -2.5,
+          2.5
+        ],
+        [
+          0.0,
+          -2.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_04",
+      "group": "observed_estimated",
+      "index": 4,
+      "seed": 2026105111,
+      "family": "single_post",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 0,
+      "translation_xy_m": [
+        0.5,
+        -1.0
+      ],
+      "start_m": [
+        -2.5,
+        -1.0,
+        2.5
+      ],
+      "goal_m": [
+        3.5,
+        -1.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.1254,
+            -1.1469,
+            0.0
+          ],
+          "max_enu_m": [
+            0.6086,
+            -0.7642,
+            5.7194
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -2.5,
+          -1.0,
+          2.5
+        ],
+        [
+          -2.5,
+          -3.5,
+          2.5
+        ],
+        [
+          3.5,
+          -3.5,
+          2.5
+        ],
+        [
+          3.5,
+          -1.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_05",
+      "group": "observed_estimated",
+      "index": 5,
+      "seed": 2026105112,
+      "family": "wide_passage",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 0,
+      "translation_xy_m": [
+        0.0,
+        0.5
+      ],
+      "start_m": [
+        -3.0,
+        0.5,
+        2.5
+      ],
+      "goal_m": [
+        3.0,
+        0.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.2053,
+            -2.8473,
+            0.0
+          ],
+          "max_enu_m": [
+            0.2587,
+            -1.7563,
+            5.6951
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.1035,
+            2.7567,
+            0.0
+          ],
+          "max_enu_m": [
+            0.2304,
+            3.9143,
+            5.7378
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -3.0,
+          0.5,
+          2.5
+        ],
+        [
+          3.0,
+          0.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_06",
+      "group": "observed_estimated",
+      "index": 6,
+      "seed": 2026105113,
+      "family": "wide_passage",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        0.5,
+        -0.5
+      ],
+      "start_m": [
+        3.5,
+        -0.5,
+        2.5
+      ],
+      "goal_m": [
+        -2.5,
+        -0.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.1964,
+            1.7812,
+            0.0
+          ],
+          "max_enu_m": [
+            0.6943,
+            2.8008,
+            5.7959
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            0.2022,
+            -3.7952,
+            0.0
+          ],
+          "max_enu_m": [
+            0.6359,
+            -2.8055,
+            5.7814
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          3.5,
+          -0.5,
+          2.5
+        ],
+        [
+          -2.5,
+          -0.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_07",
+      "group": "observed_estimated",
+      "index": 7,
+      "seed": 2026105114,
+      "family": "wide_passage",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        0.0,
+        0.5
+      ],
+      "start_m": [
+        0.0,
+        -2.5,
+        2.5
+      ],
+      "goal_m": [
+        0.0,
+        3.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            2.2614,
+            0.2643,
+            0.0
+          ],
+          "max_enu_m": [
+            3.2531,
+            0.6561,
+            5.5346
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -3.4201,
+            0.4278,
+            0.0
+          ],
+          "max_enu_m": [
+            -2.2416,
+            0.7672,
+            5.619
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.0,
+          -2.5,
+          2.5
+        ],
+        [
+          0.0,
+          3.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_08",
+      "group": "observed_estimated",
+      "index": 8,
+      "seed": 2026105115,
+      "family": "wide_passage",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        -1.0,
+        1.0
+      ],
+      "start_m": [
+        2.0,
+        1.0,
+        2.5
+      ],
+      "goal_m": [
+        -4.0,
+        1.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -1.2427,
+            3.2765,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.7905,
+            4.4153,
+            5.6915
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -1.3327,
+            -2.3681,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.8722,
+            -1.2053,
+            5.5105
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          2.0,
+          1.0,
+          2.5
+        ],
+        [
+          -4.0,
+          1.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_09",
+      "group": "observed_estimated",
+      "index": 9,
+      "seed": 2026105116,
+      "family": "occluded_pair",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        -1.0,
+        0.5
+      ],
+      "start_m": [
+        -1.0,
+        -2.5,
+        2.5
+      ],
+      "goal_m": [
+        -1.0,
+        3.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -1.1538,
+            -0.4937,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.7593,
+            -0.1565,
+            5.6365
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -1.2421,
+            1.1378,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.907,
+            1.5923,
+            5.761
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -1.0,
+          -2.5,
+          2.5
+        ],
+        [
+          1.5,
+          -2.5,
+          2.5
+        ],
+        [
+          1.5,
+          3.5,
+          2.5
+        ],
+        [
+          -1.0,
+          3.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_10",
+      "group": "observed_estimated",
+      "index": 10,
+      "seed": 2026105117,
+      "family": "occluded_pair",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 0,
+      "translation_xy_m": [
+        -0.5,
+        -1.0
+      ],
+      "start_m": [
+        -3.5,
+        -1.0,
+        2.5
+      ],
+      "goal_m": [
+        2.5,
+        -1.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -1.5521,
+            -1.2124,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.067,
+            -0.8066,
+            5.6608
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            0.1279,
+            -1.1159,
+            0.0
+          ],
+          "max_enu_m": [
+            0.4536,
+            -0.6964,
+            5.6777
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -3.5,
+          -1.0,
+          2.5
+        ],
+        [
+          -3.5,
+          -3.5,
+          2.5
+        ],
+        [
+          2.5,
+          -3.5,
+          2.5
+        ],
+        [
+          2.5,
+          -1.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_11",
+      "group": "observed_estimated",
+      "index": 11,
+      "seed": 2026105118,
+      "family": "occluded_pair",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        -0.5,
+        -1.0
+      ],
+      "start_m": [
+        -0.5,
+        2.0,
+        2.5
+      ],
+      "goal_m": [
+        -0.5,
+        -4.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.7133,
+            -0.3421,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.3708,
+            0.0334,
+            5.6542
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.5922,
+            -1.9883,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.2285,
+            -1.6539,
+            5.7623
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -0.5,
+          2.0,
+          2.5
+        ],
+        [
+          -3.0,
+          2.0,
+          2.5
+        ],
+        [
+          -3.0,
+          -4.0,
+          2.5
+        ],
+        [
+          -0.5,
+          -4.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_12",
+      "group": "observed_estimated",
+      "index": 12,
+      "seed": 2026105119,
+      "family": "occluded_pair",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        0.5,
+        1.0
+      ],
+      "start_m": [
+        3.5,
+        1.0,
+        2.5
+      ],
+      "goal_m": [
+        -2.5,
+        1.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            1.1273,
+            0.8004,
+            0.0
+          ],
+          "max_enu_m": [
+            1.4614,
+            1.2815,
+            5.5652
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.5478,
+            0.6172,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.126,
+            1.0783,
+            5.7637
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          3.5,
+          1.0,
+          2.5
+        ],
+        [
+          3.5,
+          3.5,
+          2.5
+        ],
+        [
+          -2.5,
+          3.5,
+          2.5
+        ],
+        [
+          -2.5,
+          1.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_13",
+      "group": "observed_estimated",
+      "index": 13,
+      "seed": 2026105120,
+      "family": "irregular_cluster",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        1.0,
+        -0.5
+      ],
+      "start_m": [
+        1.0,
+        2.5,
+        2.5
+      ],
+      "goal_m": [
+        1.0,
+        -3.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.5792,
+            -0.2576,
+            0.0
+          ],
+          "max_enu_m": [
+            0.9421,
+            0.2119,
+            5.7242
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            1.1063,
+            -0.992,
+            0.0
+          ],
+          "max_enu_m": [
+            1.5972,
+            -0.6622,
+            5.626
+          ]
+        },
+        {
+          "id": "obstacle-03",
+          "min_enu_m": [
+            0.3842,
+            -1.5454,
+            0.0
+          ],
+          "max_enu_m": [
+            0.8254,
+            -1.1701,
+            5.5299
+          ]
+        },
+        {
+          "id": "obstacle-04",
+          "min_enu_m": [
+            1.3282,
+            -0.1416,
+            0.0
+          ],
+          "max_enu_m": [
+            1.777,
+            0.2608,
+            5.5842
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          1.0,
+          2.5,
+          2.5
+        ],
+        [
+          -2.0,
+          2.5,
+          2.5
+        ],
+        [
+          -2.0,
+          -3.5,
+          2.5
+        ],
+        [
+          1.0,
+          -3.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_14",
+      "group": "observed_estimated",
+      "index": 14,
+      "seed": 2026105121,
+      "family": "irregular_cluster",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        -1.0,
+        0.0
+      ],
+      "start_m": [
+        2.0,
+        0.0,
+        2.5
+      ],
+      "goal_m": [
+        -4.0,
+        0.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -0.6801,
+            -0.082,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.3356,
+            0.3651,
+            5.5576
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -1.5672,
+            -0.5989,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.0938,
+            -0.2702,
+            5.6798
+          ]
+        },
+        {
+          "id": "obstacle-03",
+          "min_enu_m": [
+            -1.9889,
+            0.2524,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.5477,
+            0.646,
+            5.663
+          ]
+        },
+        {
+          "id": "obstacle-04",
+          "min_enu_m": [
+            -0.6531,
+            -0.7748,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.2476,
+            -0.2916,
+            5.5161
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          2.0,
+          0.0,
+          2.5
+        ],
+        [
+          2.0,
+          3.0,
+          2.5
+        ],
+        [
+          -4.0,
+          3.0,
+          2.5
+        ],
+        [
+          -4.0,
+          0.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_15",
+      "group": "observed_estimated",
+      "index": 15,
+      "seed": 2026105122,
+      "family": "irregular_cluster",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        1.0,
+        0.5
+      ],
+      "start_m": [
+        1.0,
+        -2.5,
+        2.5
+      ],
+      "goal_m": [
+        1.0,
+        3.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.9978,
+            -0.1632,
+            0.0
+          ],
+          "max_enu_m": [
+            1.3227,
+            0.1824,
+            5.6246
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            0.4128,
+            0.5749,
+            0.0
+          ],
+          "max_enu_m": [
+            0.8891,
+            0.9484,
+            5.5889
+          ]
+        },
+        {
+          "id": "obstacle-03",
+          "min_enu_m": [
+            1.1998,
+            1.0036,
+            0.0
+          ],
+          "max_enu_m": [
+            1.6558,
+            1.4906,
+            5.5863
+          ]
+        },
+        {
+          "id": "obstacle-04",
+          "min_enu_m": [
+            0.2255,
+            -0.3619,
+            0.0
+          ],
+          "max_enu_m": [
+            0.725,
+            0.0795,
+            5.7424
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          1.0,
+          -2.5,
+          2.5
+        ],
+        [
+          4.0,
+          -2.5,
+          2.5
+        ],
+        [
+          4.0,
+          3.5,
+          2.5
+        ],
+        [
+          1.0,
+          3.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_16",
+      "group": "observed_estimated",
+      "index": 16,
+      "seed": 2026105123,
+      "family": "irregular_cluster",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        0.0,
+        -1.0
+      ],
+      "start_m": [
+        0.0,
+        -4.0,
+        2.5
+      ],
+      "goal_m": [
+        0.0,
+        2.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.04,
+            -1.7994,
+            0.0
+          ],
+          "max_enu_m": [
+            0.419,
+            -1.3187,
+            5.6393
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.5593,
+            -0.8966,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.2097,
+            -0.4792,
+            5.7345
+          ]
+        },
+        {
+          "id": "obstacle-03",
+          "min_enu_m": [
+            0.1347,
+            -0.4054,
+            0.0
+          ],
+          "max_enu_m": [
+            0.5701,
+            -0.0681,
+            5.5082
+          ]
+        },
+        {
+          "id": "obstacle-04",
+          "min_enu_m": [
+            -0.7308,
+            -1.8113,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.3342,
+            -1.413,
+            5.6192
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          0.0,
+          -4.0,
+          2.5
+        ],
+        [
+          3.0,
+          -4.0,
+          2.5
+        ],
+        [
+          3.0,
+          2.0,
+          2.5
+        ],
+        [
+          0.0,
+          2.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_17",
+      "group": "observed_estimated",
+      "index": 17,
+      "seed": 2026105124,
+      "family": "opposing_turns",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 0,
+      "translation_xy_m": [
+        -1.0,
+        0.5
+      ],
+      "start_m": [
+        -5.0,
+        0.5,
+        2.5
+      ],
+      "goal_m": [
+        3.0,
+        0.5,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -2.503,
+            -0.6919,
+            0.0
+          ],
+          "max_enu_m": [
+            -2.1796,
+            -0.2172,
+            5.7695
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            0.0904,
+            1.2766,
+            0.0
+          ],
+          "max_enu_m": [
+            0.5107,
+            1.7651,
+            5.6571
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -5.0,
+          0.5,
+          2.5
+        ],
+        [
+          -5.0,
+          4.0,
+          2.5
+        ],
+        [
+          3.0,
+          4.0,
+          2.5
+        ],
+        [
+          3.0,
+          0.5,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_18",
+      "group": "observed_estimated",
+      "index": 18,
+      "seed": 2026105125,
+      "family": "opposing_turns",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 2,
+      "translation_xy_m": [
+        0.5,
+        -1.0
+      ],
+      "start_m": [
+        4.5,
+        -1.0,
+        2.5
+      ],
+      "goal_m": [
+        -3.5,
+        -1.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            1.532,
+            -0.2788,
+            0.0
+          ],
+          "max_enu_m": [
+            1.9849,
+            0.1825,
+            5.7817
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.9827,
+            -2.1635,
+            0.0
+          ],
+          "max_enu_m": [
+            -0.5002,
+            -1.8336,
+            5.7265
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          4.5,
+          -1.0,
+          2.5
+        ],
+        [
+          4.5,
+          -4.5,
+          2.5
+        ],
+        [
+          -3.5,
+          -4.5,
+          2.5
+        ],
+        [
+          -3.5,
+          -1.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_19",
+      "group": "observed_estimated",
+      "index": 19,
+      "seed": 2026105126,
+      "family": "opposing_turns",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 3,
+      "translation_xy_m": [
+        -1.0,
+        0.0
+      ],
+      "start_m": [
+        -1.0,
+        4.0,
+        2.5
+      ],
+      "goal_m": [
+        -1.0,
+        -4.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            -2.2774,
+            1.1017,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.8071,
+            1.4729,
+            5.7061
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -0.1387,
+            -1.4774,
+            0.0
+          ],
+          "max_enu_m": [
+            0.2423,
+            -1.0482,
+            5.6332
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -1.0,
+          4.0,
+          2.5
+        ],
+        [
+          2.5,
+          4.0,
+          2.5
+        ],
+        [
+          2.5,
+          -4.0,
+          2.5
+        ],
+        [
+          -1.0,
+          -4.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    },
+    {
+      "id": "p7_observed_estimated_20",
+      "group": "observed_estimated",
+      "index": 20,
+      "seed": 2026105127,
+      "family": "opposing_turns",
+      "map_mode": "OBSERVED",
+      "feedback_source": "ESTIMATED",
+      "rotation_quarter_turns": 1,
+      "translation_xy_m": [
+        -0.5,
+        1.0
+      ],
+      "start_m": [
+        -0.5,
+        -3.0,
+        2.5
+      ],
+      "goal_m": [
+        -0.5,
+        5.0,
+        2.5
+      ],
+      "obstacles": [
+        {
+          "id": "obstacle-01",
+          "min_enu_m": [
+            0.3263,
+            -0.5626,
+            0.0
+          ],
+          "max_enu_m": [
+            0.7508,
+            -0.1131,
+            5.5459
+          ]
+        },
+        {
+          "id": "obstacle-02",
+          "min_enu_m": [
+            -1.6883,
+            2.0506,
+            0.0
+          ],
+          "max_enu_m": [
+            -1.3329,
+            2.5225,
+            5.5925
+          ]
+        }
+      ],
+      "takeoff_land": true,
+      "geometry_witness_enu_m": [
+        [
+          -0.5,
+          -3.0,
+          2.5
+        ],
+        [
+          -4.0,
+          -3.0,
+          2.5
+        ],
+        [
+          -4.0,
+          5.0,
+          2.5
+        ],
+        [
+          -0.5,
+          5.0,
+          2.5
+        ]
+      ],
+      "witness_access": "STATIC_REACHABILITY_AUDIT_ONLY_NEVER_SENT_TO_NAVIGATOR"
+    }
+  ],
+  "execution": {
+    "maximum_workers": 4,
+    "child_timeout_s": 3600,
+    "minimum_free_disk_bytes": 3221225472
+  },
+  "acceptance": {
+    "required_completed_per_group": 20,
+    "required_success_fraction": 1.0,
+    "maximum_collisions": 0,
+    "maximum_clearance_violations": 0,
+    "truth_fallback_count": 0,
+    "maximum_task_time_s": 450.0,
+    "maximum_executed_navigation_reference_m": 20.0,
+    "minimum_surface_clearance_m": 0.25,
+    "maximum_tracking_error_m": 0.1,
+    "maximum_speed_mps": 0.25,
+    "maximum_planning_wall_s": 2.0
+  },
+  "repeat_case_ids": [
+    "p7_known_truth_01",
+    "p7_known_estimated_01",
+    "p7_observed_truth_01",
+    "p7_observed_estimated_01"
+  ],
+  "unity_video_case_ids": [
+    "p7_known_estimated_01",
+    "p7_observed_estimated_01"
+  ],
+  "selection_policy": "ALL_80_FROZEN_TASKS_COUNT; NO_POST_OUTCOME_REPLACEMENT_OR_THRESHOLD_CHANGE",
+  "scope": "New stratified static-box tasks, full takeoff/navigation/landing, ideal aided localization and ideal support-plane-filtered depth. No noisy GPS, moving obstacles, photographic inspection or real flight claim."
+}

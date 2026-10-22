@@ -1,0 +1,168 @@
+{
+  "schema": "quadcontrol.phase2.acceptance.v1",
+  "status": "PASS_G2",
+  "review_date": "2026-10-19",
+  "protocol_sha256": "ba7d684486ce91898cd951a1d531cc2b6f4e975227b13e4ded142b9953692de7",
+  "suite": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase2\\suite-9c8a6f87e26140abae02b7564de4afae.json",
+  "scenarios": [
+    {
+      "run_id": "truth-nav-c7dd7420785240038c1614c306e0638d",
+      "scenario_id": "hover_offset",
+      "status": "COMPLETED",
+      "reason": "",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase2\\truth-nav-c7dd7420785240038c1614c306e0638d\\manifest.json",
+      "trajectory": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase2\\truth-nav-c7dd7420785240038c1614c306e0638d\\trajectory.csv",
+      "metrics": {
+        "tracking_rms_m": 0.050706765087423424,
+        "tracking_max_m": 0.14999999958335253,
+        "maximum_speed_mps": 0.0364978892245421,
+        "maximum_airborne_acceleration_mps2": 0.0470531953013374,
+        "maximum_tilt_deg": 0.14425214087224553,
+        "maximum_attitude_error_deg": 0.20762266200733148,
+        "maximum_pad_penetration_m": 0.0,
+        "landing_contact_speed_mps": 0.0,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.0,
+        "reference_acceleration_mps2": 0.0,
+        "reference_jerk_mps3": 0.0,
+        "arrival_error_m": 8.963365171328536e-05,
+        "arrival_speed_mps": 3.539942843185259e-05,
+        "hover_tail_rms_m": 6.389892280080202e-05
+      },
+      "state_sha256": "a6a1898b352528ada195f6788c4733374a340becfc9c5d0c191fc75365c6d96e"
+    },
+    {
+      "run_id": "truth-nav-c98c3e2e410b400dbde97569e1334968",
+      "scenario_id": "vertical_takeoff_land",
+      "status": "COMPLETED",
+      "reason": "",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase2\\truth-nav-c98c3e2e410b400dbde97569e1334968\\manifest.json",
+      "trajectory": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase2\\truth-nav-c98c3e2e410b400dbde97569e1334968\\trajectory.csv",
+      "metrics": {
+        "tracking_rms_m": 0.008050192417991991,
+        "tracking_max_m": 0.027395976013005183,
+        "maximum_speed_mps": 0.25199325665909134,
+        "maximum_airborne_acceleration_mps2": 0.48794293088364954,
+        "maximum_tilt_deg": 0.0,
+        "maximum_attitude_error_deg": 0.0,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.060931517624507006,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.24999999999999997,
+        "reference_acceleration_mps2": 0.1151451390866234,
+        "reference_jerk_mps3": 0.17994337349960915,
+        "arrival_error_m": 0.00018135262031637733,
+        "arrival_speed_mps": 0.00018115818243319014,
+        "hover_tail_rms_m": 8.691268983064853e-05
+      },
+      "state_sha256": "2568ba1b29c262c54242b4eb8377f2e2e8be1a3c32ad1ddee2b9ee18a54349e9"
+    },
+    {
+      "run_id": "truth-nav-27f913dcccd049f0be34f73d982a9d95",
+      "scenario_id": "single_waypoint",
+      "status": "COMPLETED",
+      "reason": "",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase2\\truth-nav-27f913dcccd049f0be34f73d982a9d95\\manifest.json",
+      "trajectory": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase2\\truth-nav-27f913dcccd049f0be34f73d982a9d95\\trajectory.csv",
+      "metrics": {
+        "tracking_rms_m": 0.013988777516337517,
+        "tracking_max_m": 0.024003698627438258,
+        "maximum_speed_mps": 0.2564453049459899,
+        "maximum_airborne_acceleration_mps2": 0.05218951321130835,
+        "maximum_tilt_deg": 0.3049170972808206,
+        "maximum_attitude_error_deg": 0.0871644287133868,
+        "maximum_pad_penetration_m": 0.0,
+        "landing_contact_speed_mps": 0.0,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.2495611582031015,
+        "reference_acceleration_mps2": 0.04574101627219142,
+        "reference_jerk_mps3": 0.028294915896043254,
+        "arrival_error_m": 0.00849192035471518,
+        "arrival_speed_mps": 0.004228173279135137,
+        "hover_tail_rms_m": 0.005494102549638954
+      },
+      "state_sha256": "21d287348b8f5c6d34e4f1457ae047db09c80a744154f8e67eed9ef126a2ac14"
+    },
+    {
+      "run_id": "truth-nav-e5abade491cd4985bc0436bcf0898c19",
+      "scenario_id": "multi_waypoint_takeoff_land",
+      "status": "COMPLETED",
+      "reason": "",
+      "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase2\\truth-nav-e5abade491cd4985bc0436bcf0898c19\\manifest.json",
+      "trajectory": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase2\\truth-nav-e5abade491cd4985bc0436bcf0898c19\\trajectory.csv",
+      "metrics": {
+        "tracking_rms_m": 0.015297656373993301,
+        "tracking_max_m": 0.028931961381433488,
+        "maximum_speed_mps": 0.2598715469469064,
+        "maximum_airborne_acceleration_mps2": 0.48794293088364954,
+        "maximum_tilt_deg": 0.3494803578651739,
+        "maximum_attitude_error_deg": 0.10977202109242097,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.06093169455454724,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.25,
+        "reference_acceleration_mps2": 0.1151451390866234,
+        "reference_jerk_mps3": 0.17994337349960915,
+        "arrival_error_m": 0.009685183965943056,
+        "arrival_speed_mps": 0.004813624861686518,
+        "hover_tail_rms_m": 0.006255965473384073
+      },
+      "state_sha256": "9e55f422c38500172f57f4742bf8aac7ac2f250e74e679765c685516f2b14401"
+    }
+  ],
+  "contact_and_determinism": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase2\\validation-1436cb580a6d49729875bc2028ba353e\\manifest.json",
+  "contact_convergence": {
+    "maximum_matched_position_difference_m": 0.00014388716475793872,
+    "maximum_peak_penetration_difference_m": 0.00014364004241942951,
+    "maximum_final_position_difference_m": 6.938893903907228e-17,
+    "coarse_peak_penetration_m": 0.01250608187989058,
+    "fine_peak_penetration_m": 0.012649721922310009
+  },
+  "current_source_equivalence": {
+    "manifest": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\phase2\\post-display-extension\\truth-nav-d9d7baa4121644c48a24c79345126d8b\\manifest.json",
+    "samples": 2000,
+    "matches_previous_state_sha256": true,
+    "state_sha256": "fe7fcc1ed47104351288b7b147fd21634d793701eeb4f414ef04d8e979bdee06"
+  },
+  "unity": {
+    "evidence": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-247da456e87249d9a22db809814845a4",
+    "comparison": {
+      "status": "PASS",
+      "recorded_fixtures": 501,
+      "live_samples_matched": 779,
+      "source_mode": "TRUTH_NAVIGATION_REPLAY",
+      "maximum_position_error_m": 3.651147928649449e-06,
+      "maximum_attitude_error_rad": 1.6347972828436868e-08,
+      "maximum_time_error_s": 3.552713678800501e-15,
+      "screenshots": [
+        "offline-initial.png",
+        "offline-replay.png",
+        "live-running.png",
+        "live-disconnected.png"
+      ]
+    },
+    "visual_inspection": "PASS: native position, task phase, reference and physical-state trajectory displayed"
+  },
+  "targeted_tests_passed": 16,
+  "retained_failed_unity_attempt": "results/autonomy/unity-acceptance-ca28e98d7f764ef0aa312a791a1e91aa",
+  "environment_note": "Editor auto-launched a different Hub without an entitlement; signed-in Microsoft Store Hub restored license access.",
+  "scope": [
+    "ideal truth-feedback navigation",
+    "four frozen development scenarios",
+    "formal Python plant",
+    "Unity recorded-state visualization"
+  ],
+  "not_yet_validated": [
+    "estimated navigation",
+    "obstacle avoidance",
+    "arbitrary interactive waypoint tasks",
+    "real flight"
+  ],
+  "phase3_started": false,
+  "committed": false,
+  "pushed": false
+}

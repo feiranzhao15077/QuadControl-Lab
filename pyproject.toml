@@ -64,6 +64,9 @@ include = [
   "controllers*",
   "simulation*",
   "experiments*",
+  "estimation*",
+  "visualization*",
+  "navigation*",
 ]
 # Namespace-style discovery is disabled: a package must carry an explicit
 # `__init__.py`, so an empty placeholder directory can never be imported by

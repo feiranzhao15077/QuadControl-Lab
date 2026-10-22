@@ -1,0 +1,77 @@
+{
+  "protocol_id": "pose-bounded-bootstrap-development-v1",
+  "frozen_before_first_flight": "2026-10-21",
+  "bootstrap_model": "POSE_BOUNDED_SIX_CONE_V1",
+  "base_noise_protocol": "configs/autonomy/sensor_noise_v1.json",
+  "base_noise_sha256": "d0077c464a5de6ff2582bada0eda361201e1b517b0b5585f9ed7ff25982ae312",
+  "scope": "DEVELOPMENT_ON_EXISTING_MAPS; three fixed medium-noise seeds; no independent G7 or real-GPS claim. Same 20Hz local position/200Hz IMU white-noise model, ideal heading/depth and known zero biases; static scene and declared collision-free enclosing body-sphere prior.",
+  "tasks": [
+    {
+      "id": "boot_known_medium",
+      "base_task_id": "noise_known_medium",
+      "seed": 20261021081,
+      "expectation": "DIGEST_IDENTICAL",
+      "role": "primary"
+    },
+    {
+      "id": "boot_observed_zero",
+      "base_task_id": "noise_observed_zero",
+      "seed": 20261021082,
+      "expectation": "DIGEST_IDENTICAL",
+      "role": "primary"
+    },
+    {
+      "id": "boot_observed_low",
+      "base_task_id": "noise_observed_low",
+      "seed": 20261021082,
+      "expectation": "COMPLETE",
+      "role": "primary"
+    },
+    {
+      "id": "boot_observed_medium",
+      "base_task_id": "noise_observed_medium",
+      "seed": 20261021082,
+      "expectation": "COMPLETE",
+      "role": "primary"
+    },
+    {
+      "id": "boot_observed_high",
+      "base_task_id": "noise_observed_high",
+      "seed": 20261021082,
+      "expectation": "REJECTION_IDENTICAL",
+      "role": "primary"
+    },
+    {
+      "id": "boot_observed_gps_scale",
+      "base_task_id": "noise_observed_gps_scale",
+      "seed": 20261021082,
+      "expectation": "REJECTION_IDENTICAL",
+      "role": "primary"
+    },
+    {
+      "id": "boot_observed_medium_seed2",
+      "base_task_id": "noise_observed_medium",
+      "seed": 20261021083,
+      "expectation": "COMPLETE",
+      "role": "primary"
+    },
+    {
+      "id": "boot_observed_medium_seed3",
+      "base_task_id": "noise_observed_medium",
+      "seed": 20261021084,
+      "expectation": "COMPLETE",
+      "role": "primary"
+    },
+    {
+      "id": "boot_observed_medium_repeat",
+      "base_task_id": "noise_observed_medium",
+      "seed": 20261021082,
+      "expectation": "COMPLETE",
+      "role": "repeat",
+      "repeat_of": "boot_observed_medium"
+    }
+  ],
+  "unity_preselected_case": "boot_observed_medium",
+  "proof": "Require entire24-view roll cycle; use six predeclared zero-roll views for cube-face cone covering. About latest view0 estimate, prior anchored to first accepted depth pose at t=0; inner prior ball radius=bodyradius-positionbudget-distance(current reference center,initial prior center). asin((max zero-roll origin separation+positionbudget)/inner)+max zero-roll relative body rotation+attitudebudget must fit min(12deg, exact camera side-plane angular inset). Radius=min(originalcap, min all24 radial bounds-original Euclidean margin-origin separation). Original .005m/.1deg spread proxy remains in legacy mode; new mode admits only by this geometric proof. Full vertical capsule certificate still required before movement.",
+  "unchanged": "All sources of plant/controllers/estimator/noise generation and original configuration files; .25m surface clearance/.1m tracking/.25mps speed/2s planning/450s mission/20m path and all estimation and contact gates unchanged. No re-sampling, averaging, truth fallback, silent motion, removed failed result or uncertainty budget reduction."
+}
