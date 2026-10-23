@@ -1,0 +1,61 @@
+"""Frozen L1 tree solids composed with the already validated guarded estimator."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+from navigation.forest import ROOT, ForestMission
+from navigation.forest import configuration as forest_configuration
+from navigation.guarded_covariance_development import configuration as guarded_configuration
+from navigation.noise_development import run_case
+
+SPEC = ROOT / "configs/autonomy/guarded_forest_v1.json"
+
+
+def configuration(case_id):
+    spec = json.loads(SPEC.read_text())
+    for name, digest in spec["dependencies"].items():
+        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Frozen guarded forest dependency changed: {name}")
+    task = next(t for t in spec["tasks"] if t["id"] == case_id)
+    _, _, protocol, _ = guarded_configuration(task["base_guarded_task_id"])
+    forest, original, case = forest_configuration(spec["level"])
+    for key in ("world_min_enu_m", "world_max_enu_m", "body_envelope_radius_m",
+                "minimum_surface_clearance_m", "tracking_budget_m", "braking_reserve_m"):
+        if protocol[key] != original[key]:
+            raise ValueError(f"Guarded and forest physical constraints differ: {key}")
+    assert protocol["measurement_noise"]["seed"] == task["seed"]
+    protocol.update(
+        protocol_id=spec["protocol_id"],
+        forest_spec_sha256=hashlib.sha256(
+            (ROOT / f"configs/autonomy/forest_level{spec['level']}.json").read_bytes()
+        ).hexdigest(),
+        reachable=[case],
+        noise_development_task=task,
+        guarded_forest={"protocol_sha256": hashlib.sha256(SPEC.read_bytes()).hexdigest(),
+                        "geometry_sha256": forest["geometry_sha256"], "level": spec["level"]},
+    )
+    row = {"id": case["id"], "group": "forest_l1_guarded_estimated",
+           "map_mode": "OBSERVED", "feedback_source": "ESTIMATED"}
+    return spec, row, protocol, case
+
+
+def make_mission(protocol, case):
+    spec, _, expected_case = forest_configuration(protocol["guarded_forest"]["level"])
+    assert case == expected_case
+    base = json.loads((SPEC.parent / "phase2_truth_navigation.json").read_text())
+    return ForestMission(spec, protocol, case, True, base)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", required=True)
+    parser.add_argument("--output-root", type=Path, required=True)
+    args = parser.parse_args()
+    if run_case(args.case, args.output_root, forest=True)["status"] != "COMPLETED":
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -34,7 +34,8 @@ def configuration(case_id):
     return spec, row, protocol, case
 
 
-def run_case(case_id, output_root, *, bootstrap=False, takeoff=False, matching=False, guarded=False):
+def run_case(case_id, output_root, *, bootstrap=False, takeoff=False, matching=False, guarded=False,
+             forest=False):
     selected_configuration, selected_spec = configuration, SPEC
     if bootstrap:
         from navigation.bootstrap_development import SPEC as selected_spec
@@ -48,6 +49,9 @@ def run_case(case_id, output_root, *, bootstrap=False, takeoff=False, matching=F
     if guarded:
         from navigation.guarded_covariance_development import SPEC as selected_spec
         from navigation.guarded_covariance_development import configuration as selected_configuration
+    if forest:
+        from navigation.guarded_forest_development import SPEC as selected_spec
+        from navigation.guarded_forest_development import configuration as selected_configuration
 
     spec, row, protocol, case = selected_configuration(case_id)
     folder = output_root / ("noise-case-" + uuid.uuid4().hex)
@@ -56,7 +60,11 @@ def run_case(case_id, output_root, *, bootstrap=False, takeoff=False, matching=F
     target = folder / "result.json"
     target.write_text(json.dumps(record, indent=2))
     try:
-        if row["map_mode"] == "KNOWN":
+        if forest:
+            from navigation.guarded_forest_development import make_mission
+
+            mission = make_mission(protocol, case)
+        elif row["map_mode"] == "KNOWN":
             mission = prepare(case, protocol)
         else:
             base = json.loads((SPEC.parent / "phase2_truth_navigation.json").read_text())

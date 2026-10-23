@@ -76,7 +76,8 @@ def partial_physics(path, m, protocol, case):
     }
 
 
-def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False, guarded=False):
+def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False, guarded=False,
+          forest=False):
     path = Path(path)
     m = json.loads(path.read_text())
     selected_configuration = configuration
@@ -89,6 +90,9 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False, guar
     if guarded:
         from navigation.guarded_covariance_development import configuration as selected_configuration
         matching = True
+    if forest:
+        from navigation.guarded_forest_development import configuration as selected_configuration
+        matching = guarded = True
 
     _, row, protocol, case = selected_configuration(case_id)
     assert m["known_map_protocol"] == protocol
@@ -228,6 +232,7 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False, guar
             takeoff_development=takeoff,
             covariance_development=matching,
             guarded_covariance=guarded,
+            guarded_forest=forest,
         )
         if m["status"] == "COMPLETED"
         else partial_physics(path, m, protocol, case)
@@ -243,7 +248,9 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False, guar
         "physics": physics,
     }
     name = (
-        "guarded-covariance-noise-evidence-audit.json"
+        "guarded-forest-noise-evidence-audit.json"
+        if forest
+        else "guarded-covariance-noise-evidence-audit.json"
         if guarded
         else "covariance-noise-evidence-audit.json"
         if matching

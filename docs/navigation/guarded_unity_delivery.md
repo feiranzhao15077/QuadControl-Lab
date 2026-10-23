@@ -61,3 +61,5 @@ $case = $delivery.cases | Where-Object id -eq 'guard_observed_medium'
 本机官方安装入口目前仍返回 Unity CLI 0.1.0-beta.3，缺少技能文档所述的新版 status/self-update 命令。本轮使用工程已有的 Editor Play Mode 验收入口，直接检查实际画面和逐帧状态。
 
 下一步应将新抗噪估计器与真实森林任务联合验证，再继续升级定位来源。真实 GPS、相机输入、风扰动及实机表现仍未验证。
+
+后续更新：L1 新抗噪模式的四次完整森林飞行及其主任务 Unity 回放已单独通过，见 [森林联合验证交付](guarded_forest_delivery.md)。本文继续保留此前两份独立回放的原范围。

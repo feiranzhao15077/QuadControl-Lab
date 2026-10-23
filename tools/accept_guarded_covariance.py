@@ -23,26 +23,39 @@ from visualization.journal import source_snapshot
 TESTS = (*PREVIOUS_TESTS, "tests/unit/test_guarded_covariance.py")
 
 
-def run(output_root):
+def run(output_root, *, forest=False, workers=2):
+    if workers not in range(1, 5):
+        raise ValueError("Use one to four independent task workers")
+    selected_spec = SPEC
+    module = "navigation.guarded_covariance_development"
+    tests_to_run = TESTS
+    if forest:
+        from navigation.guarded_forest_development import SPEC as selected_spec
+
+        module = "navigation.guarded_forest_development"
+        tests_to_run = (*TESTS, "tests/unit/test_forest_level1.py",
+                        "tests/unit/test_guarded_forest.py")
     folder = output_root / ("campaign-" + uuid.uuid4().hex)
     folder.mkdir(parents=True, exist_ok=False)
-    spec = json.loads(SPEC.read_text())
+    spec = json.loads(selected_spec.read_text())
     source = source_snapshot(ROOT, folder / "source.zip")
-    tests = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in TESTS}
+    tests = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in tests_to_run}
     test_run = subprocess.run(
-        [sys.executable, "-m", "pytest", *TESTS, "-q", f"--junitxml={folder / 'unit-tests.xml'}"],
+        [sys.executable, "-m", "pytest", *tests_to_run, "-q", f"--junitxml={folder / 'unit-tests.xml'}"],
         cwd=ROOT, capture_output=True, text=True, check=False,
     )
     (folder / "unit-tests.log").write_text(test_run.stdout + test_run.stderr)
     if test_run.returncode:
         raise RuntimeError(f"Unit tests failed: {folder / 'unit-tests.log'}")
-    previous_path = Path(json.loads(
-        (ROOT / "results/autonomy/covariance_matching_development.json").read_text()
-    )["campaign"])
-    baselines = {r["task"]["id"]: r for r in json.loads(previous_path.read_text())["results"]}
+    previous_path, baselines = None, {}
+    if not forest:
+        previous_path = Path(json.loads(
+            (ROOT / "results/autonomy/covariance_matching_development.json").read_text()
+        )["campaign"])
+        baselines = {r["task"]["id"]: r for r in json.loads(previous_path.read_text())["results"]}
     manifest = folder / "manifest.json"
     m = dict(status="RUNNING", protocol=spec, source=source, tests_sha256=tests,
-             baseline_manifest=str(previous_path), results=[])
+             baseline_manifest=str(previous_path) if previous_path else None, results=[])
     lock = threading.Lock()
 
     def guard():
@@ -61,7 +74,7 @@ def run(output_root):
             assert shutil.disk_usage(output_root).free > 3 * 1024**3
             destination = folder / task["id"]
             destination.mkdir()
-            command = [sys.executable, "-m", "navigation.guarded_covariance_development",
+            command = [sys.executable, "-m", module,
                        "--case", task["id"], "--output-root", str(destination)]
             with (destination / "process.log").open("x") as stream:
                 child = subprocess.run(command, cwd=ROOT, stdout=stream,
@@ -78,10 +91,22 @@ def run(output_root):
                           sample_count=physical["sample_count"])
             assert physical["source"]["source_sha256"] == source["source_sha256"]
             assert child.returncode == (0 if physical["status"] == "COMPLETED" else 1)
-            record["noise_audit"] = noise_audit(path, task["id"], guarded=True)
+            record["noise_audit"] = noise_audit(path, task["id"], guarded=True, forest=forest)
             record["startup_audit"] = startup_audit(path)
-            if "observed" in task["id"]:
+            if forest or "observed" in task["id"]:
                 record["bootstrap_audit"] = bootstrap_audit(path)
+            if forest:
+                from navigation.guarded_forest_development import configuration
+
+                _, _, expected_protocol, expected_case = configuration(task["id"])
+                scene = json.loads(path.with_name("world.json").read_text())
+                assert scene["obstacles"] == expected_case["obstacles"]
+                assert scene["forest"]["geometry_sha256"] == expected_protocol[
+                    "guarded_forest"
+                ]["geometry_sha256"]
+                assert scene["forest"]["tree_count"] == 7
+                assert len(scene["forest"]["component_ids"]) == len(scene["obstacles"]) == 28
+                record["forest_solids_verified"] = 28
             if task["expectation"] == "PRECISION_REFUSAL":
                 assert physical["status"] == "FAILED"
                 assert "LOCALIZATION_PRECISION_INSUFFICIENT" in physical["reason"]
@@ -107,7 +132,7 @@ def run(output_root):
 
     save()
     print(json.dumps(dict(campaign=str(manifest), tests=test_run.stdout.strip())), flush=True)
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         list(pool.map(job, spec["tasks"]))
     guard()
     by_id = {r["task"]["id"]: r for r in m["results"]}
@@ -124,9 +149,12 @@ def run(output_root):
                               for r in m["results"]),
         repeat_identical=sum(r.get("repeat_identical", False) for r in m["results"]),
     )
-    m["status"] = "GUARDED_REGRESSION_PASS" if all(
+    passed = all(
         r["status"] == "PASS" and r.get("repeat_identical", True) for r in m["results"]
-    ) else "GUARDED_REGRESSION_FAILED"
+    )
+    m["status"] = (
+        "GUARDED_FOREST_REGRESSION_PASS" if passed else "GUARDED_FOREST_REGRESSION_FAILED"
+    ) if forest else ("GUARDED_REGRESSION_PASS" if passed else "GUARDED_REGRESSION_FAILED")
     save()
     print(json.dumps(dict(manifest=str(manifest), status=m["status"], summary=m["summary"])), flush=True)
     return m
@@ -135,8 +163,11 @@ def run(output_root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-root", type=Path, required=True)
+    parser.add_argument("--forest", action="store_true", help="Run frozen L1 joint noise/forest tasks")
+    parser.add_argument("--workers", type=int, choices=range(1, 5), default=2)
     args = parser.parse_args()
-    if run(args.output_root)["status"] != "GUARDED_REGRESSION_PASS":
+    expected = "GUARDED_FOREST_REGRESSION_PASS" if args.forest else "GUARDED_REGRESSION_PASS"
+    if run(args.output_root, forest=args.forest, workers=args.workers)["status"] != expected:
         raise SystemExit(1)
 
 

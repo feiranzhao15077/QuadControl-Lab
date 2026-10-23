@@ -223,3 +223,12 @@ medium-noise obstacle-map flight and, separately, the existing ideal-sensor L1 f
 baseline. Both include complete mission videos and frame provenance. See
 [Unity replay delivery](guarded_unity_delivery.md). The forest baseline does not
 establish a combined guarded-noise forest flight result.
+
+The subsequent L1 guarded-noise forest joint regression passed all four complete
+flights (three fixed medium-noise seeds plus one exact repeat), all evidence audits
+and 112 tests. Original seven-tree/28-solid geometry and all gates remained intact.
+Minimum independently reconstructed surface clearance exceeded 1.411277 m. The
+preselected new noisy forest source also passed actual Unity full-mission replay
+with 6,206 matched states and a 724-frame video. See
+[joint protocol](guarded_forest_protocol.md) and [delivery](guarded_forest_delivery.md).
+This remains existing-map development with ideal heading/depth and known zero biases.

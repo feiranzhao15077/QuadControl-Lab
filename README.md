@@ -15,6 +15,10 @@ Actual Editor replay checks and complete videos for the latest guarded flight an
 the separate ideal-sensor forest baseline are recorded in the
 [Unity replay delivery](docs/navigation/guarded_unity_delivery.md).
 
+The subsequent L1 forest/noise joint regression passed three fixed medium-noise
+seeds plus an exact repeat, 112 tests, and an actual complete Unity replay/video.
+See [the joint forest delivery](docs/navigation/guarded_forest_delivery.md).
+
 ---
 
 ## 📋 Overview

@@ -1,0 +1,45 @@
+{
+  "protocol_id": "guarded-forest-level1-development-v1",
+  "declared_before_flight": "2026-10-23",
+  "level": 1,
+  "scope": "JOINT_GUARDED_MEDIUM_NOISE_AND_REAL_L1_FOREST_SOLIDS; existing 7-tree/28-solid map, three fixed noise seeds and one exact repeat, not independent G7 or real GPS.",
+  "dependencies": {
+    "configs/autonomy/guarded_covariance_v1.json": "8104ddf89a9106ce9773fd902edd99ea77f3d78f3c02caa56e24f1727b5c07ad",
+    "configs/autonomy/forest_level1.json": "17cd5dc2b843231fbbdb1932c6f7b7134fb99dd5577ddf9f237a07d256fd6284"
+  },
+  "composition": "Use guarded estimator Q/R/P0 and bounded position rejection, original certified 2s spoolup, V2 24-view cone certificate, original L1 tree solids/start/goal/bounds. Same original clearance/speed/tracking/estimation/timestamp/NIS/contact/landing gates. No changes to noise generation, plant or controllers.",
+  "tasks": [
+    {
+      "id": "forest_l1_medium",
+      "base_guarded_task_id": "guard_observed_medium",
+      "seed": 20261021082,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS"
+    },
+    {
+      "id": "forest_l1_medium_seed2",
+      "base_guarded_task_id": "guard_observed_medium_seed2",
+      "seed": 20261021083,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS"
+    },
+    {
+      "id": "forest_l1_medium_seed3",
+      "base_guarded_task_id": "guard_observed_medium_seed3",
+      "seed": 20261021084,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS"
+    },
+    {
+      "id": "forest_l1_medium_repeat",
+      "base_guarded_task_id": "guard_observed_medium_repeat",
+      "seed": 20261021082,
+      "role": "repeat",
+      "expectation": "FULL_FLIGHT_PASS",
+      "repeat_of": "forest_l1_medium"
+    }
+  ],
+  "unity_preselected_case": "forest_l1_medium",
+  "failure_policy": "Retain every task and failed proof; no seed replacement, truth fallback, lower localization budget, NIS widening or geometry edits. Only preselected successful primary may produce a success Unity video.",
+  "unchanged_assumptions": "Ideal heading and depth; white noisy IMU and local ENU position, known zero biases. Fixed .15m/s reference and .001s physical step. No wind, dropout, real camera, real GPS or hardware claim."
+}
