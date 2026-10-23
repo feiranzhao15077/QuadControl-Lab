@@ -24,12 +24,15 @@ def audit(
     bootstrap_development=False,
     takeoff_development=False,
     covariance_development=False,
+    guarded_covariance=False,
 ):
     path = Path(path)
     if catalog_version not in {"v1", "v2"} or (certificate_development and catalog_version != "v1"):
         raise ValueError("Invalid acceptance audit scope")
     prior = path.with_name(
-        "covariance-matching-audit.json"
+        "guarded-covariance-audit.json"
+        if guarded_covariance
+        else "covariance-matching-audit.json"
         if covariance_development
         else "takeoff-startup-audit.json"
         if takeoff_development
@@ -59,6 +62,8 @@ def audit(
             from navigation.takeoff_development import configuration as noise_configuration
         if covariance_development:
             from navigation.covariance_development import configuration as noise_configuration
+        if guarded_covariance:
+            from navigation.guarded_covariance_development import configuration as noise_configuration
 
         _catalog, row, protocol, case = noise_configuration(noise_case_id)
     elif catalog_version == "v2":

@@ -1,0 +1,13 @@
+{
+  "status": "GUARDED_REGRESSION_PASS",
+  "report": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-guarded-covariance\\campaign-e9a86f64f2cc4e3a8d0c68050e5c7140\\delivery-report.json",
+  "campaign": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-guarded-covariance\\campaign-e9a86f64f2cc4e3a8d0c68050e5c7140\\manifest.json",
+  "human_report": "docs/navigation/guarded_covariance_delivery.md",
+  "summary": {
+    "attempts": 12,
+    "evidence_passed": 12,
+    "full_flight_passes": 7,
+    "precision_refusals": 5,
+    "repeat_identical": 1
+  }
+}

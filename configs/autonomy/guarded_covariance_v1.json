@@ -1,0 +1,159 @@
+{
+  "protocol_id": "guarded-covariance-development-v1",
+  "declared_before_flight": "2026-10-22",
+  "base_protocol": "configs/autonomy/covariance_matching_v1.json",
+  "base_protocol_sha256": "9b9fea57c9e1d1e1059dbbf08499947152f9a3364f95e99f732a9c8839f47e40",
+  "scope": "Same twelve fixed tasks and seeds; bounded rejection development, not independent G7 or real flight.",
+  "policy": "BOUNDED_SINGLE_POSITION_REJECTION_V1",
+  "rules": {
+    "position_nis_limit": 16.27,
+    "heading_nis_limit": 10.83,
+    "maximum_consecutive_position_rejections": 1,
+    "severe_position_nis_multiplier": 4,
+    "maximum_accepted_aiding_age_s": 0.15,
+    "initial_radial_confidence_squared": 16.27,
+    "initial_position_budget_m": 0.05,
+    "precision_policy": "Reject before first controller/physics step if sqrt(16.27)*declared initial position std exceeds existing .05m budget; no averaging, truth or fix selection.",
+    "measurement_rejection": "Retain prediction and uncontracted covariance. Reject measurement, not estimator, only for a single finite position NIS in (16.27,65.08]. Next consecutive reject, nonfinite innovation, heading reject, stale/repeated packet, or accepted aiding age>.15s remains fatal. All rejects logged; accepted timestamps alone renew freshness."
+  },
+  "tasks": [
+    {
+      "id": "guard_known_medium",
+      "base_task_id": "noise_known_medium",
+      "seed": 20261021081,
+      "expectation": "DIGEST_IDENTICAL",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_known_medium",
+      "base_takeoff_task_id": "start_known_medium",
+      "matching_enabled": false,
+      "base_covariance_task_id": "cov_known_medium"
+    },
+    {
+      "id": "guard_observed_zero",
+      "base_task_id": "noise_observed_zero",
+      "seed": 20261021082,
+      "expectation": "DIGEST_IDENTICAL",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_zero",
+      "base_takeoff_task_id": "start_observed_zero",
+      "matching_enabled": true,
+      "base_covariance_task_id": "cov_observed_zero"
+    },
+    {
+      "id": "guard_observed_low",
+      "base_task_id": "noise_observed_low",
+      "seed": 20261021082,
+      "expectation": "FULL_FLIGHT_PASS",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_low",
+      "base_takeoff_task_id": "start_observed_low",
+      "matching_enabled": true,
+      "base_covariance_task_id": "cov_observed_low"
+    },
+    {
+      "id": "guard_observed_medium",
+      "base_task_id": "noise_observed_medium",
+      "seed": 20261021082,
+      "expectation": "FULL_FLIGHT_PASS",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_medium",
+      "base_takeoff_task_id": "start_observed_medium",
+      "matching_enabled": true,
+      "base_covariance_task_id": "cov_observed_medium"
+    },
+    {
+      "id": "guard_observed_high",
+      "base_task_id": "noise_observed_high",
+      "seed": 20261021082,
+      "expectation": "PRECISION_REFUSAL",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_high",
+      "base_takeoff_task_id": "start_observed_high",
+      "matching_enabled": true,
+      "base_covariance_task_id": "cov_observed_high"
+    },
+    {
+      "id": "guard_observed_gps_scale",
+      "base_task_id": "noise_observed_gps_scale",
+      "seed": 20261021082,
+      "expectation": "PRECISION_REFUSAL",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_gps_scale",
+      "base_takeoff_task_id": "start_observed_gps_scale",
+      "matching_enabled": true,
+      "base_covariance_task_id": "cov_observed_gps_scale"
+    },
+    {
+      "id": "guard_observed_medium_seed2",
+      "base_task_id": "noise_observed_medium",
+      "seed": 20261021083,
+      "expectation": "FULL_FLIGHT_PASS",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_medium_seed2",
+      "base_takeoff_task_id": "start_observed_medium_seed2",
+      "matching_enabled": true,
+      "base_covariance_task_id": "cov_observed_medium_seed2"
+    },
+    {
+      "id": "guard_observed_medium_seed3",
+      "base_task_id": "noise_observed_medium",
+      "seed": 20261021084,
+      "expectation": "FULL_FLIGHT_PASS",
+      "role": "primary",
+      "base_bootstrap_task_id": "boot_observed_medium_seed3",
+      "base_takeoff_task_id": "start_observed_medium_seed3",
+      "matching_enabled": true,
+      "base_covariance_task_id": "cov_observed_medium_seed3"
+    },
+    {
+      "id": "guard_observed_medium_repeat",
+      "base_task_id": "noise_observed_medium",
+      "seed": 20261021082,
+      "expectation": "FULL_FLIGHT_PASS",
+      "role": "repeat",
+      "repeat_of": "guard_observed_medium",
+      "base_bootstrap_task_id": "boot_observed_medium_repeat",
+      "base_takeoff_task_id": "start_observed_medium_repeat",
+      "matching_enabled": true,
+      "base_covariance_task_id": "cov_observed_medium_repeat"
+    },
+    {
+      "id": "guard_observed_high_seed2",
+      "base_task_id": "noise_observed_high",
+      "seed": 20261022011,
+      "expectation": "PRECISION_REFUSAL",
+      "role": "additional_fixed_seed",
+      "base_bootstrap_task_id": "boot_observed_high",
+      "base_takeoff_task_id": "start_observed_high",
+      "matching_enabled": true,
+      "base_covariance_task_id": "cov_observed_high_seed2"
+    },
+    {
+      "id": "guard_observed_high_seed3",
+      "base_task_id": "noise_observed_high",
+      "seed": 20261022012,
+      "expectation": "PRECISION_REFUSAL",
+      "role": "additional_fixed_seed",
+      "base_bootstrap_task_id": "boot_observed_high",
+      "base_takeoff_task_id": "start_observed_high",
+      "matching_enabled": true,
+      "base_covariance_task_id": "cov_observed_high_seed3"
+    },
+    {
+      "id": "guard_observed_gps_scale_seed2",
+      "base_task_id": "noise_observed_gps_scale",
+      "seed": 20261022013,
+      "expectation": "PRECISION_REFUSAL",
+      "role": "additional_fixed_seed",
+      "base_bootstrap_task_id": "boot_observed_gps_scale",
+      "base_takeoff_task_id": "start_observed_gps_scale",
+      "matching_enabled": true,
+      "base_covariance_task_id": "cov_observed_gps_scale_seed2"
+    }
+  ],
+  "unity_preselected_case": "guard_observed_medium",
+  "unchanged": "Original configs, Q/R/P0, IMU noise generation/draws, plant/controllers, map geometry, bootstrap proof and all physical/estimation/landing gates. Legacy mode defaults to immediate invalidation.",
+  "references": [
+    "https://docs.px4.io/main/en/advanced_config/tuning_the_ecl_ekf#observation-errors"
+  ]
+}

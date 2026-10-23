@@ -5,9 +5,11 @@
 Autonomy/Unity development is on this experimental branch. See the
 [navigation overview](docs/navigation/README.md) and
 [GitHub delivery notes](docs/navigation/github_delivery.md) for source, reproducibility
-and current acceptance limits. Covariance matching is characterized but has not
-passed complete-flight acceptance; the earlier ideal-model and smooth-startup
-results retain their original scope.
+and current acceptance limits. Covariance matching v1 exposed flight failures;
+the subsequent explicit bounded-rejection mode passed seven full-flight regressions
+and safely refused five precision-ineligible starts. See the
+[guarded covariance delivery](docs/navigation/guarded_covariance_delivery.md).
+The earlier ideal-model and smooth-startup results retain their original scope.
 
 ---
 

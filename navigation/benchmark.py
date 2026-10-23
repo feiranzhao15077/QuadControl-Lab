@@ -120,6 +120,14 @@ def run_scenario(
                 imu_dt_s=estimated_protocol["imu_dt_s"],
             )
         estimated_protocol["noise_matching"] = mission.protocol["estimator_noise_matching"]
+        if mission.protocol.get("guarded_covariance") and estimated_protocol["estimator"].get(
+            "process_covariance_model"
+        ):
+            settings = mission.protocol["guarded_covariance"]
+            estimated_protocol["estimator"].update(
+                position_rejection_policy=settings["policy"],
+                initial_position_budget_m=settings["initial_position_budget_m"],
+            )
     params = load_params(ROOT / "configs/quad_params.yaml")
     dt = protocol["dt_physics_s"] if dt_override is None else dt_override
     inner_dt, outer_dt = protocol["dt_inner_s"], protocol["dt_outer_s"]

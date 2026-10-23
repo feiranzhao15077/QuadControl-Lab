@@ -34,7 +34,7 @@ def configuration(case_id):
     return spec, row, protocol, case
 
 
-def run_case(case_id, output_root, *, bootstrap=False, takeoff=False, matching=False):
+def run_case(case_id, output_root, *, bootstrap=False, takeoff=False, matching=False, guarded=False):
     selected_configuration, selected_spec = configuration, SPEC
     if bootstrap:
         from navigation.bootstrap_development import SPEC as selected_spec
@@ -45,6 +45,9 @@ def run_case(case_id, output_root, *, bootstrap=False, takeoff=False, matching=F
     if matching:
         from navigation.covariance_development import SPEC as selected_spec
         from navigation.covariance_development import configuration as selected_configuration
+    if guarded:
+        from navigation.guarded_covariance_development import SPEC as selected_spec
+        from navigation.guarded_covariance_development import configuration as selected_configuration
 
     spec, row, protocol, case = selected_configuration(case_id)
     folder = output_root / ("noise-case-" + uuid.uuid4().hex)

@@ -9,8 +9,9 @@
 |独立场景 G7 v2|80/80 新任务、4 次额外确定性重复通过；限定理想辅助定位/深度、静态地图等原协议假设|[G7 v2](phase7_v2_delivery.md)|
 |平滑起转 v2|6 个主任务完整飞行通过，2 个原高噪声拒绝保持一致，1 次重复逐位一致；91 项测试和实际 Unity 完整回放通过|[起转报告](takeoff_startup_delivery.md)|
 |协方差匹配 v1|100 项测试通过，8,192 条统计试验经独立审计；12 次任务中 2 个兼容对照完整通过，10 个匹配模式任务仍失败（5 个 NIS、5 个启动认证）|[匹配报告](covariance_matching_delivery.md)|
+|有界位置观测拒绝|104 项测试和全部 12 项证据审计通过；7 次完整飞行、5 次起飞前精度拒绝，三个中噪声种子均完成；重复和兼容对照逐位一致|[修复报告](guarded_covariance_delivery.md)|
 
-协方差匹配是可选实验模式。统计改善不代表完整飞行验收通过。原阈值与失败记录保留，尚未实现真实 GPS、风扰动或实机鲁棒性验收。
+协方差匹配及有界拒绝均为可选实验模式。后者修复了低、中噪声长任务被单次位置创新拒绝终止的问题；高噪声/GPS 档仍因精度不足拒绝启动，不能算飞行通过。原阈值与失败记录保留，尚未实现真实 GPS、风扰动或实机鲁棒性验收。
 
 ## 上传范围
 
@@ -25,6 +26,7 @@
 ```powershell
 python -m navigation.takeoff_development --case start_observed_medium --output-root ./results/autonomy/local-startup
 python -m navigation.covariance_development --case cov_observed_medium --output-root ./results/autonomy/local-covariance
+python -m navigation.guarded_covariance_development --case guard_observed_medium --output-root ./results/autonomy/local-guarded
 ```
 
 单任务失败时返回非零退出码并保留记录；匹配案例触发原拒绝规则属于当前已记录的实验结果。依赖历史基线的完整 campaign 审计入口需要相应原始基线文件，只有本仓库中的摘要不能替代这些原始证据。

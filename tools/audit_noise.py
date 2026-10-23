@@ -76,7 +76,7 @@ def partial_physics(path, m, protocol, case):
     }
 
 
-def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False):
+def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False, guarded=False):
     path = Path(path)
     m = json.loads(path.read_text())
     selected_configuration = configuration
@@ -86,6 +86,9 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False):
         from navigation.takeoff_development import configuration as selected_configuration
     if matching:
         from navigation.covariance_development import configuration as selected_configuration
+    if guarded:
+        from navigation.guarded_covariance_development import configuration as selected_configuration
+        matching = True
 
     _, row, protocol, case = selected_configuration(case_id)
     assert m["known_map_protocol"] == protocol
@@ -116,6 +119,11 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False):
                 ),
                 process_covariance_model="INTERVAL_AVERAGE_IMU_V1",
             )
+        if guarded and expected_config.get("process_covariance_model"):
+            expected_config.update(
+                position_rejection_policy="BOUNDED_SINGLE_POSITION_REJECTION_V1",
+                initial_position_budget_m=0.05,
+            )
         assert m["estimated_protocol"]["estimator"] == expected_config
     rngs = [
         np.random.Generator(np.random.PCG64(s))
@@ -124,6 +132,9 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False):
     estimator = AidedInertialEstimator(m["estimated_protocol"]["estimator"])
     accepted = path.with_name("estimation.jsonl").open()
     records, rejected, previous = 0, None, None
+    prediction_only = []
+    consecutive = 0
+    last_accepted_position = 0.0
     with path.with_name("measurement-noise.jsonl").open() as trace:
         for line in trace:
             r = json.loads(line)
@@ -183,7 +194,20 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False):
                     value = float(residual @ np.linalg.solve(covariance, residual))
                     assert abs(value - item["nis"]) < 1e-10
                     assert item["limit"] == expected_config[kind + "_nis_limit"]
-                    assert item["accepted"] and value <= item["limit"]
+                    assert item["accepted"] == (value <= item["limit"])
+                    if kind == "position":
+                        if item["accepted"]:
+                            consecutive = 0
+                            last_accepted_position = r["time_s"]
+                        else:
+                            consecutive += 1
+                            assert guarded and consecutive == 1
+                            assert value <= 4 * item["limit"]
+                            assert item["decision"] == "PREDICTION_ONLY"
+                            prediction_only.append({"time_s": r["time_s"], "nis": value})
+                        assert r["time_s"] - last_accepted_position <= 0.15 + 1e-12
+                    else:
+                        assert item["accepted"]
             truth = np.array(logged["truth_state_audit_only"])
             assert np.allclose(
                 np.array(p["gyro"]) - r["gyro_error_radps"], truth[10:13], atol=1e-14
@@ -203,6 +227,7 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False):
             bootstrap_development=bootstrap,
             takeoff_development=takeoff,
             covariance_development=matching,
+            guarded_covariance=guarded,
         )
         if m["status"] == "COMPLETED"
         else partial_physics(path, m, protocol, case)
@@ -213,11 +238,14 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False):
         "source_manifest_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "noise_packets_reconstructed": records,
         "rejection_reproduced": rejected,
+        "prediction_only_position_updates": prediction_only,
         "estimator_replayed_from_measurements": True,
         "physics": physics,
     }
     name = (
-        "covariance-noise-evidence-audit.json"
+        "guarded-covariance-noise-evidence-audit.json"
+        if guarded
+        else "covariance-noise-evidence-audit.json"
         if matching
         else "takeoff-noise-evidence-audit.json"
         if takeoff

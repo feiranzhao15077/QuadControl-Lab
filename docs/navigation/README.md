@@ -208,3 +208,12 @@ certification and complete-flight acceptance are recorded separately.
 The subsequent fixed 2 s certified thrust startup passed all nine declared development attempts on 2026-10-21, including both prior takeoff-acceleration failures. All original physical gates and failed campaigns remain unchanged. See [the startup protocol](takeoff_startup_protocol.md) and [delivery](takeoff_startup_delivery.md). This is existing-map development, not a new G7 or real-GPS claim.
 
 The 2026-10-22 opt-in covariance-matching round is implemented and characterized. Matching corrected innovation scales without widening any gates. Characterization completion does not promote failed flights; see [protocol](covariance_matching_protocol.md) and [delivery](covariance_matching_delivery.md).
+
+The subsequent explicit bounded position-rejection regression passed all twelve evidence audits:
+seven complete flights and five precision refusals before any control/physics step.
+All three medium-noise seeds completed; the repeat and two legacy controls retained
+their required exact digests. 104 related tests passed. The original NIS measurement
+threshold and physical gates remain unchanged; safe precision refusal is not a flight
+pass. See [protocol](guarded_covariance_protocol.md) and
+[delivery](guarded_covariance_delivery.md). High-noise and GPS-scale localization
+remain unsuitable for the current near-obstacle precision budget.

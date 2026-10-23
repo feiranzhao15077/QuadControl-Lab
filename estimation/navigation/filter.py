@@ -71,6 +71,11 @@ class AidedInertialEstimator:
         self.config = dict(config)
         if self.config.get("process_covariance_model") not in {None, "INTERVAL_AVERAGE_IMU_V1"}:
             raise ValueError("Unknown navigation process covariance model")
+        policy = self.config.get("position_rejection_policy")
+        if policy not in {None, "BOUNDED_SINGLE_POSITION_REJECTION_V1"}:
+            raise ValueError("Unknown position rejection policy")
+        if policy and self.config.get("process_covariance_model") != "INTERVAL_AVERAGE_IMU_V1":
+            raise ValueError("Bounded rejection requires matched process covariance")
         self.gravity = float(gravity_mps2)
         self.reset()
 
@@ -90,6 +95,9 @@ class AidedInertialEstimator:
         self.position_time = self.heading_time = None
         self.last_position_nis = self.last_heading_nis = 0.0
         self.innovation_records = {}
+        self.position_received_time = None
+        self.position_rejections = 0
+        self.consecutive_position_rejections = 0
 
     def _validate_packet(self, packet):
         if not isinstance(packet, NavigationMeasurements):
@@ -107,6 +115,14 @@ class AidedInertialEstimator:
             raise NavigationEstimateRejected("Initialization requires a fresh estimator")
         try:
             self._validate_packet(packet)
+            if self.config.get("position_rejection_policy"):
+                # Radial 99.9% Gaussian confidence ellipsoid enclosing sphere,
+                # not a guarantee about unbounded Gaussian tails or measured truth.
+                radius = math.sqrt(16.27) * self.config["initial_position_std_m"]
+                if radius > self.config["initial_position_budget_m"]:
+                    raise NavigationEstimateRejected(
+                        f"LOCALIZATION_PRECISION_INSUFFICIENT: initial radius={radius}m"
+                    )
             if stationary_prior is not True or packet.position is None or packet.heading is None:
                 raise NavigationEstimateRejected(
                     "Initialization requires explicit stationary prior and both aiding fixes"
@@ -133,6 +149,7 @@ class AidedInertialEstimator:
             self.velocity = np.zeros(3)  # Declared stationary prior, never plant velocity.
             self.previous_imu = packet.imu
             self.position_time = packet.position.time_s
+            self.position_received_time = packet.position.time_s
             self.heading_time = packet.heading.time_s
             self.status = ObservationProviderStatus.READY
             return self._observation(packet)
@@ -154,7 +171,23 @@ class AidedInertialEstimator:
                 "accepted": math.isfinite(nis) and nis <= limit,
             }
         if not math.isfinite(nis) or nis > limit:
+            if (
+                kind == "position"
+                and self.config.get("position_rejection_policy")
+                and math.isfinite(nis)
+            ):
+                self.position_rejections += 1
+                self.consecutive_position_rejections += 1
+                tolerated = self.consecutive_position_rejections == 1 and nis <= 4 * limit
+                self.innovation_records[kind].update(
+                    decision="PREDICTION_ONLY" if tolerated else "TERMINATE",
+                    consecutive_rejections=self.consecutive_position_rejections,
+                )
+                if tolerated:
+                    return nis  # No correction, no covariance reduction, no freshness renewal.
             raise NavigationEstimateRejected(f"Aiding innovation rejected: NIS={nis}")
+        if kind == "position":
+            self.consecutive_position_rejections = 0
         gain = np.linalg.solve(innovation, jacobian @ self.covariance).T
         delta = gain @ residual
         self.position += delta[:3]
@@ -214,7 +247,7 @@ class AidedInertialEstimator:
             self.covariance = transition @ self.covariance @ transition.T + noise
             if packet.position is not None:
                 if (
-                    packet.position.time_s <= self.position_time
+                    packet.position.time_s <= self.position_received_time
                     or packet.position.time_s != packet.imu.time_s
                 ):
                     raise NavigationEstimateRejected(
@@ -229,7 +262,11 @@ class AidedInertialEstimator:
                     self.config["position_nis_limit"],
                     kind="position",
                 )
-                self.position_time = packet.position.time_s
+                self.position_received_time = packet.position.time_s
+                if not self.config.get("position_rejection_policy") or self.innovation_records[
+                    "position"
+                ]["accepted"]:
+                    self.position_time = packet.position.time_s
             if packet.heading is not None:
                 if (
                     packet.heading.time_s <= self.heading_time
