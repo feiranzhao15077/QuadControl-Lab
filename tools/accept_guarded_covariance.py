@@ -23,18 +23,26 @@ from visualization.journal import source_snapshot
 TESTS = (*PREVIOUS_TESTS, "tests/unit/test_guarded_covariance.py")
 
 
-def run(output_root, *, forest=False, workers=2):
+def run(output_root, *, forest=False, workers=2, forest_level=1):
     if workers not in range(1, 5):
         raise ValueError("Use one to four independent task workers")
+    if forest_level != 1 and not forest:
+        raise ValueError("Forest level requires forest mode")
     selected_spec = SPEC
     module = "navigation.guarded_covariance_development"
     tests_to_run = TESTS
     if forest:
         from navigation.guarded_forest_development import SPEC as selected_spec
+        if forest_level == 2:
+            from navigation.guarded_forest_development import SPEC_LEVEL2 as selected_spec
+        elif forest_level != 1:
+            raise ValueError("Only forest levels 1 and 2 are supported")
 
         module = "navigation.guarded_forest_development"
         tests_to_run = (*TESTS, "tests/unit/test_forest_level1.py",
                         "tests/unit/test_guarded_forest.py")
+        if forest_level == 2:
+            tests_to_run += ("tests/unit/test_forest_level2.py",)
     folder = output_root / ("campaign-" + uuid.uuid4().hex)
     folder.mkdir(parents=True, exist_ok=False)
     spec = json.loads(selected_spec.read_text())
@@ -78,7 +86,9 @@ def run(output_root, *, forest=False, workers=2):
                        "--case", task["id"], "--output-root", str(destination)]
             with (destination / "process.log").open("x") as stream:
                 child = subprocess.run(command, cwd=ROOT, stdout=stream,
-                                       stderr=subprocess.STDOUT, timeout=3600, check=False)
+                                       stderr=subprocess.STDOUT,
+                                       timeout=7200 if forest and forest_level == 2 else 3600,
+                                       check=False)
             result_paths = list(destination.glob("noise-case-*/result.json"))
             assert len(result_paths) == 1
             result = json.loads(result_paths[0].read_text())
@@ -97,6 +107,7 @@ def run(output_root, *, forest=False, workers=2):
                 record["bootstrap_audit"] = bootstrap_audit(path)
             if forest:
                 from navigation.guarded_forest_development import configuration
+                from navigation.forest import configuration as forest_configuration
 
                 _, _, expected_protocol, expected_case = configuration(task["id"])
                 scene = json.loads(path.with_name("world.json").read_text())
@@ -104,9 +115,18 @@ def run(output_root, *, forest=False, workers=2):
                 assert scene["forest"]["geometry_sha256"] == expected_protocol[
                     "guarded_forest"
                 ]["geometry_sha256"]
-                assert scene["forest"]["tree_count"] == 7
-                assert len(scene["forest"]["component_ids"]) == len(scene["obstacles"]) == 28
-                record["forest_solids_verified"] = 28
+                forest_spec, _, _ = forest_configuration(forest_level)
+                assert scene["forest"]["level"] == forest_level
+                assert scene["forest"]["tree_count"] == len(forest_spec["trees"])
+                solids = len(forest_spec["obstacles"])
+                assert len(scene["forest"]["component_ids"]) == len(scene["obstacles"]) == solids
+                record["forest_solids_verified"] = solids
+                if forest_level == 2:
+                    gates = forest_spec["gates"]
+                    nav = physical["observed_navigation"]
+                    assert nav["local_plans"] >= gates["minimum_local_plans"]
+                    assert nav["map_revisions"] >= gates["minimum_map_revisions"]
+                    record["level2_original_navigation_gates_verified"] = True
             if task["expectation"] == "PRECISION_REFUSAL":
                 assert physical["status"] == "FAILED"
                 assert "LOCALIZATION_PRECISION_INSUFFICIENT" in physical["reason"]
@@ -163,11 +183,15 @@ def run(output_root, *, forest=False, workers=2):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-root", type=Path, required=True)
-    parser.add_argument("--forest", action="store_true", help="Run frozen L1 joint noise/forest tasks")
+    parser.add_argument("--forest", action="store_true", help="Run frozen joint noise/forest tasks")
     parser.add_argument("--workers", type=int, choices=range(1, 5), default=2)
+    parser.add_argument("--forest-level", type=int, choices=(1, 2), default=1)
     args = parser.parse_args()
     expected = "GUARDED_FOREST_REGRESSION_PASS" if args.forest else "GUARDED_REGRESSION_PASS"
-    if run(args.output_root, forest=args.forest, workers=args.workers)["status"] != expected:
+    if args.forest_level != 1 and not args.forest:
+        parser.error("--forest-level requires --forest")
+    if run(args.output_root, forest=args.forest, workers=args.workers,
+           forest_level=args.forest_level)["status"] != expected:
         raise SystemExit(1)
 
 

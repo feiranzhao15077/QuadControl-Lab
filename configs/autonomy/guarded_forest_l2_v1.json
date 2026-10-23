@@ -1,0 +1,47 @@
+{
+  "protocol_id": "guarded-forest-level2-development-v1",
+  "declared_before_flight": "2026-10-23",
+  "level": 2,
+  "scope": "JOINT_GUARDED_MEDIUM_NOISE_AND_L2_FOREST_SIMULATION; existing 17-tree/68-solid mixed-density map, three fixed noise seeds plus exact repeat; not independent G7 or real GPS.",
+  "dependencies": {
+    "configs/autonomy/guarded_covariance_v1.json": "8104ddf89a9106ce9773fd902edd99ea77f3d78f3c02caa56e24f1727b5c07ad",
+    "configs/autonomy/forest_level2.json": "eb5119ef5f84ac940a6f4c7ba09d1654688471a138925c8e73d13aef1189535e"
+  },
+  "composition": "Use guarded estimator Q/R/P0 and bounded position rejection, original certified 2s spoolup, V2 24-view cone certificate, original L2 tree solids/start/goal/bounds. Same original clearance/speed/tracking/estimation/timestamp/NIS/contact/landing gates. No changes to noise generation, plant or controllers.",
+  "tasks": [
+    {
+      "id": "forest_l2_medium",
+      "base_guarded_task_id": "guard_observed_medium",
+      "seed": 20261021082,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS"
+    },
+    {
+      "id": "forest_l2_medium_seed2",
+      "base_guarded_task_id": "guard_observed_medium_seed2",
+      "seed": 20261021083,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS"
+    },
+    {
+      "id": "forest_l2_medium_seed3",
+      "base_guarded_task_id": "guard_observed_medium_seed3",
+      "seed": 20261021084,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS"
+    },
+    {
+      "id": "forest_l2_medium_repeat",
+      "base_guarded_task_id": "guard_observed_medium_repeat",
+      "seed": 20261021082,
+      "role": "repeat",
+      "expectation": "FULL_FLIGHT_PASS",
+      "repeat_of": "forest_l2_medium"
+    }
+  ],
+  "unity_preselected_case": "forest_l2_medium",
+  "failure_policy": "Retain every task and failed proof; no seed replacement, truth fallback, lower localization budget, NIS widening or geometry edits. Only preselected successful primary may produce a success Unity video.",
+  "unchanged_assumptions": "Ideal heading and depth; white noisy IMU and local ENU position, known zero biases. Fixed .15m/s reference and .001s physical step. No wind, dropout, real camera, real GPS or hardware claim.",
+  "additional_gates": "Retain original L2 minimum 12 local plans, two map revisions and all original physical gates. Static reachability witness and occlusion probe never sent to navigator.",
+  "per_process_wall_timeout_s": 7200
+}

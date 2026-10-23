@@ -1,0 +1,54 @@
+{
+  "status": "GUARDED_FOREST_L2_JOINT_PASS",
+  "campaign": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-guarded-forest-l2\\campaign-20ed76c6d06446638fa73cf5888197fa\\manifest.json",
+  "report": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-guarded-forest-l2\\campaign-20ed76c6d06446638fa73cf5888197fa\\delivery-report.json",
+  "unity": {
+    "status": "PASS",
+    "evidence": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-3920c8ef112a456387cb1f7fa6e440a3",
+    "source": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-guarded-forest-l2\\campaign-20ed76c6d06446638fa73cf5888197fa\\forest_l2_medium\\noise-case-e26efa7e9b554996832e1b28dc305c60\\flight\\estimated-nav-c43812a50af94bc4a73f64ed64392428\\trajectory.csv",
+    "source_sha256": "d9568059dbffc390e146195d569e13ca5a1b6308400d5fee1f0f73e3957da0e3",
+    "comparison": {
+      "status": "PASS",
+      "recorded_fixtures": 501,
+      "live_samples_matched": 7489,
+      "source_mode": "OBSERVED_MAP_ESTIMATED_NAVIGATION_REPLAY",
+      "maximum_position_error_m": 3.651147928649449e-06,
+      "maximum_attitude_error_rad": 1.6347972828436868e-08,
+      "maximum_time_error_s": 2.842170943040401e-14,
+      "world_frames_matched": 7489,
+      "maximum_world_geometry_error_m": 6.881713865425354e-07,
+      "world_scene_revisions_matched": 1186,
+      "observed_point_frames_matched": 15,
+      "forest_frames_matched": 7489,
+      "forest_layer_modes_checked": [
+        false,
+        true
+      ],
+      "displayed_mission_states": [
+        "COMPLETED",
+        "HOVER",
+        "LAND",
+        "NAVIGATE",
+        "READY",
+        "TAKEOFF"
+      ],
+      "patrol_targets_checked": [],
+      "patrol_phases_checked": [],
+      "screenshots": [
+        "offline-initial.png",
+        "offline-replay.png",
+        "live-running.png",
+        "live-disconnected.png",
+        "forest-flight.png",
+        "forest-completed.png",
+        "forest-audit.png"
+      ]
+    },
+    "version": "6000.3.15f1",
+    "video": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-3920c8ef112a456387cb1f7fa6e440a3\\video-export-7f0ee221776848b4be028451ee18745f\\demonstration.mp4",
+    "video_sha256": "16327f5db7249029398cc4e1ce959d242347c43179d4309a5ce3cfd74fcd68fa",
+    "video_provenance": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-3920c8ef112a456387cb1f7fa6e440a3\\video-export-7f0ee221776848b4be028451ee18745f\\video-provenance.json",
+    "video_frames": 870,
+    "terminal_state": "COMPLETED"
+  }
+}

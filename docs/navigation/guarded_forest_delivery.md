@@ -70,3 +70,5 @@ $run = Get-Content results/autonomy/guarded_forest_development.json -Raw | Conve
 - [调试层截图](E:/deepseekworks/QuadControl-Lab-v2-autonomy/results/autonomy/unity-acceptance-e35f73b4a439429bba3b8db44e5c86ae/forest-audit.png)
 
 原始物理数据、视频及帧保留本机，失败历史未修改。E/C 盘路径不是 GitHub 下载链接。下一阶段按由易到难推进 L2 更密森林的抗噪联合验证。
+
+后续 L2 更密森林抗噪联合验证已完成，见 [L2 交付报告](guarded_forest_l2_delivery.md)。本页保留 L1 原始结果。

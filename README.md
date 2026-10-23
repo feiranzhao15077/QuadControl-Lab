@@ -19,6 +19,10 @@ The subsequent L1 forest/noise joint regression passed three fixed medium-noise
 seeds plus an exact repeat, 112 tests, and an actual complete Unity replay/video.
 See [the joint forest delivery](docs/navigation/guarded_forest_delivery.md).
 
+The L2 denser forest/noise joint regression also passed all four flights, 119 tests,
+independent audits and an actual Unity full-mission replay/video. See
+[the L2 delivery](docs/navigation/guarded_forest_l2_delivery.md).
+
 ---
 
 ## 📋 Overview

@@ -50,8 +50,10 @@ def run_case(case_id, output_root, *, bootstrap=False, takeoff=False, matching=F
         from navigation.guarded_covariance_development import SPEC as selected_spec
         from navigation.guarded_covariance_development import configuration as selected_configuration
     if forest:
-        from navigation.guarded_forest_development import SPEC as selected_spec
         from navigation.guarded_forest_development import configuration as selected_configuration
+        from navigation.guarded_forest_development import specification_path
+
+        selected_spec = specification_path(case_id)
 
     spec, row, protocol, case = selected_configuration(case_id)
     folder = output_root / ("noise-case-" + uuid.uuid4().hex)

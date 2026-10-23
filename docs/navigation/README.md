@@ -232,3 +232,11 @@ preselected new noisy forest source also passed actual Unity full-mission replay
 with 6,206 matched states and a 724-frame video. See
 [joint protocol](guarded_forest_protocol.md) and [delivery](guarded_forest_delivery.md).
 This remains existing-map development with ideal heading/depth and known zero biases.
+
+The L2 denser forest/noise joint development passed three fixed seeds plus an exact
+repeat, 119 tests and all independent audits. The original 17-tree/68-solid
+geometry and L2 navigation gates remained intact; each flight made 13 local plans.
+Minimum surface clearance was 1.299759 m. Actual Unity complete replay matched
+7,489 states, with a 870-frame video. See
+[L2 protocol](guarded_forest_l2_protocol.md) and [delivery](guarded_forest_l2_delivery.md).
+The same ideal heading/depth, known-zero-bias and scan-head assumptions apply.

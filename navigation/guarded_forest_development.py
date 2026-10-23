@@ -1,4 +1,4 @@
-"""Frozen L1 tree solids composed with the already validated guarded estimator."""
+"""Frozen forest tree solids composed with the already validated guarded estimator."""
 
 import argparse
 import hashlib
@@ -11,10 +11,16 @@ from navigation.guarded_covariance_development import configuration as guarded_c
 from navigation.noise_development import run_case
 
 SPEC = ROOT / "configs/autonomy/guarded_forest_v1.json"
+SPEC_LEVEL2 = ROOT / "configs/autonomy/guarded_forest_l2_v1.json"
+
+
+def specification_path(case_id):
+    return SPEC_LEVEL2 if case_id.startswith("forest_l2_") else SPEC
 
 
 def configuration(case_id):
-    spec = json.loads(SPEC.read_text())
+    selected_spec = specification_path(case_id)
+    spec = json.loads(selected_spec.read_text())
     for name, digest in spec["dependencies"].items():
         if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Frozen guarded forest dependency changed: {name}")
@@ -33,10 +39,10 @@ def configuration(case_id):
         ).hexdigest(),
         reachable=[case],
         noise_development_task=task,
-        guarded_forest={"protocol_sha256": hashlib.sha256(SPEC.read_bytes()).hexdigest(),
+        guarded_forest={"protocol_sha256": hashlib.sha256(selected_spec.read_bytes()).hexdigest(),
                         "geometry_sha256": forest["geometry_sha256"], "level": spec["level"]},
     )
-    row = {"id": case["id"], "group": "forest_l1_guarded_estimated",
+    row = {"id": case["id"], "group": f"forest_l{spec['level']}_guarded_estimated",
            "map_mode": "OBSERVED", "feedback_source": "ESTIMATED"}
     return spec, row, protocol, case
 
