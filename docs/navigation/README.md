@@ -217,3 +217,9 @@ threshold and physical gates remain unchanged; safe precision refusal is not a f
 pass. See [protocol](guarded_covariance_protocol.md) and
 [delivery](guarded_covariance_delivery.md). High-noise and GPS-scale localization
 remain unsuitable for the current near-obstacle precision budget.
+
+On 2026-10-23 actual Unity Editor replay verification passed for the latest guarded
+medium-noise obstacle-map flight and, separately, the existing ideal-sensor L1 forest
+baseline. Both include complete mission videos and frame provenance. See
+[Unity replay delivery](guarded_unity_delivery.md). The forest baseline does not
+establish a combined guarded-noise forest flight result.

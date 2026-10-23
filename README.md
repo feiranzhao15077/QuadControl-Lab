@@ -11,6 +11,10 @@ and safely refused five precision-ineligible starts. See the
 [guarded covariance delivery](docs/navigation/guarded_covariance_delivery.md).
 The earlier ideal-model and smooth-startup results retain their original scope.
 
+Actual Editor replay checks and complete videos for the latest guarded flight and
+the separate ideal-sensor forest baseline are recorded in the
+[Unity replay delivery](docs/navigation/guarded_unity_delivery.md).
+
 ---
 
 ## 📋 Overview

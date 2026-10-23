@@ -39,6 +39,8 @@
 
 本轮是已有静态地图上的 Python 估计器策略开发，仍假设理想航向/深度及已知零偏，不构成新的独立 G7、真实 GPS 或实机验收。本轮没有运行 Unity Editor 或生成新的 Unity 成功视频。
 
+后续于 2026-10-23 单独完成最新中噪声任务及已有森林基线的真实 Unity 回放验证，见 [可视化交付](guarded_unity_delivery.md)。该后续验证没有重跑本轮物理任务，也不构成森林抗噪联合飞行验收。
+
 - [冻结协议](guarded_covariance_protocol.md)
 - [跨机器可读结果摘要](../../results/autonomy/guarded_covariance_summary.json)
 - [本机完整验收清单](C:/Users/15077/.codex/artifacts/quadcontrol-guarded-covariance/campaign-e9a86f64f2cc4e3a8d0c68050e5c7140/manifest.json)

@@ -846,5 +846,131 @@
     ],
     "unity": "NOT_RUN_THIS_ROUND_PYTHON_ESTIMATOR_REGRESSION",
     "limitations": "Precision refusal is not full-flight acceptance. High noise and GPS remain ineligible for this near-obstacle localization budget. Static existing maps, ideal heading/depth and known zero biases; not independent G7 or real hardware."
+  },
+  "guarded_unity_replay": {
+    "status": "PASS_UNITY_REPLAY_VERIFICATION",
+    "client_date": "2026-10-23",
+    "scope": "ACTUAL_EDITOR_VISUALIZATION_ONLY; no numerical flight reruns or new forest noise acceptance",
+    "limitations": [
+      "Guarded medium flight uses a generic obstacle map without forest metadata.",
+      "Forest source is an existing ideal-sensor baseline, not a flight with the new guarded noise policy.",
+      "Overview view can temporarily occlude the aircraft behind tree canopies; follow and audit layers remain available.",
+      "Raw captures and videos stay local; no real hardware, GPS or camera validation."
+    ],
+    "cases": [
+      {
+        "id": "guard_observed_medium",
+        "scope": "NEW_GUARDED_MEDIUM_FLIGHT_ON_GENERIC_OBSTACLE_MAP",
+        "source_sha256": "27024ea024c368c4283f4ade386fd32542c5e7390cdc453407f50120aa66174d",
+        "physical_manifest_sha256": "b668c52096af3bdc7f9d98c46049ab3bf1e59ca5e7f6ec29ccbb97865577ac54",
+        "unity_version": "6000.3.15f1",
+        "comparison": {
+          "status": "PASS",
+          "recorded_fixtures": 501,
+          "live_samples_matched": 6075,
+          "source_mode": "OBSERVED_MAP_ESTIMATED_NAVIGATION_REPLAY",
+          "maximum_position_error_m": 3.651147928649449e-06,
+          "maximum_attitude_error_rad": 1.6347972828436868e-08,
+          "maximum_time_error_s": 2.842170943040401e-14,
+          "world_frames_matched": 6075,
+          "maximum_world_geometry_error_m": 6.942749042337937e-08,
+          "world_scene_revisions_matched": 647,
+          "observed_point_frames_matched": 6055,
+          "forest_frames_matched": 0,
+          "forest_layer_modes_checked": [],
+          "displayed_mission_states": [
+            "COMPLETED",
+            "HOVER",
+            "LAND",
+            "NAVIGATE",
+            "READY",
+            "TAKEOFF"
+          ],
+          "patrol_targets_checked": [],
+          "patrol_phases_checked": [],
+          "screenshots": [
+            "offline-initial.png",
+            "offline-replay.png",
+            "live-running.png",
+            "live-disconnected.png"
+          ]
+        },
+        "checks": [
+          "offline starts paused; UXML and world initialized without physics",
+          "offline play, pause and new-run reset buttons",
+          "bundled records deserialized and applied to actual Unity Transform",
+          "hashed authoritative boxes and collision-checked path rendered without physics",
+          "estimated-feedback navigation replay from formal plant; acknowledged controls hold source time",
+          "live reset replaces run identity and clears old trail",
+          "stale telemetry is labeled and pose is held",
+          "disconnect is labeled and last committed pose is held"
+        ],
+        "video_sha256": "d8604bcba07d617e4c5d92e5842be279fe528e547443817f746649e5a6bffe1e",
+        "capture_frames": 707,
+        "captured_last_sim_time_s": 211.761,
+        "source_last_sim_time_s": 211.761,
+        "terminal_state": "COMPLETED"
+      },
+      {
+        "id": "forest_level1_baseline",
+        "scope": "EXISTING_IDEAL_SENSOR_FOREST_BASELINE_DISPLAY_NOT_GUARDED_NOISE_FOREST_VALIDATION",
+        "source_sha256": "c46157565adddde87a490cc1621d3fd1f356e655661eb4385ebad8493886415d",
+        "physical_manifest_sha256": "2c9e8e531ddcd73d9454eb5d6c92025f8d71540f8a54966ca1b943108012e9b6",
+        "unity_version": "6000.3.15f1",
+        "comparison": {
+          "status": "PASS",
+          "recorded_fixtures": 501,
+          "live_samples_matched": 5740,
+          "source_mode": "OBSERVED_MAP_ESTIMATED_NAVIGATION_REPLAY",
+          "maximum_position_error_m": 3.651147928649449e-06,
+          "maximum_attitude_error_rad": 1.6347972828436868e-08,
+          "maximum_time_error_s": 2.842170943040401e-14,
+          "world_frames_matched": 5740,
+          "maximum_world_geometry_error_m": 7.09533691356512e-07,
+          "world_scene_revisions_matched": 285,
+          "observed_point_frames_matched": 15,
+          "forest_frames_matched": 5740,
+          "forest_layer_modes_checked": [
+            false,
+            true
+          ],
+          "displayed_mission_states": [
+            "COMPLETED",
+            "HOVER",
+            "LAND",
+            "NAVIGATE",
+            "READY",
+            "TAKEOFF"
+          ],
+          "patrol_targets_checked": [],
+          "patrol_phases_checked": [],
+          "screenshots": [
+            "offline-initial.png",
+            "offline-replay.png",
+            "live-running.png",
+            "live-disconnected.png",
+            "forest-flight.png",
+            "forest-completed.png",
+            "forest-audit.png"
+          ]
+        },
+        "checks": [
+          "offline starts paused; UXML and world initialized without physics",
+          "offline play, pause and new-run reset buttons",
+          "bundled records deserialized and applied to actual Unity Transform",
+          "hashed authoritative boxes and collision-checked path rendered without physics",
+          "forest natural/audit layers toggle without changing committed pose or source time",
+          "estimated-feedback navigation replay from formal plant; acknowledged controls hold source time",
+          "live reset replaces run identity and clears old trail",
+          "stale telemetry is labeled and pose is held",
+          "disconnect is labeled and last committed pose is held"
+        ],
+        "video_sha256": "95af2a578a68832f9c0b91a83bbc5ce88e10bffbd6cd8496c8b82aa78d3662f7",
+        "capture_frames": 669,
+        "captured_last_sim_time_s": 209.481,
+        "source_last_sim_time_s": 209.481,
+        "terminal_state": "COMPLETED"
+      }
+    ]
   }
 }

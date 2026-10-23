@@ -8,8 +8,6 @@ import subprocess
 import uuid
 from pathlib import Path
 
-import imageio_ffmpeg
-
 
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -20,7 +18,18 @@ def main():
     parser.add_argument("--acceptance", type=Path, required=True)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--require-complete", action="store_true")
+    parser.add_argument("--ffmpeg", type=Path, help="Existing FFmpeg binary; avoids an imageio-ffmpeg dependency")
     args = parser.parse_args()
+    if args.ffmpeg is not None:
+        binary = args.ffmpeg.resolve()
+        if not binary.is_file():
+            parser.error("The supplied FFmpeg binary does not exist")
+    else:
+        try:
+            import imageio_ffmpeg
+        except ModuleNotFoundError:
+            parser.error("Install imageio-ffmpeg or supply an existing binary with --ffmpeg")
+        binary = Path(imageio_ffmpeg.get_ffmpeg_exe()).resolve()
     output = args.acceptance.resolve()
     metadata = output / "video-frames.jsonl"
     frames = [json.loads(line) for line in metadata.read_text(encoding="utf-8").splitlines()]
@@ -58,7 +67,6 @@ def main():
             f.write("file '../" + frame["file"] + "'\n")
             f.write(f"duration {duration:.9f}\n")
         f.write("file '../" + frames[-1]["file"] + "'\n")
-    binary = Path(imageio_ffmpeg.get_ffmpeg_exe())
     target = export / "demonstration.mp4"
     assert not target.exists()
     command = [

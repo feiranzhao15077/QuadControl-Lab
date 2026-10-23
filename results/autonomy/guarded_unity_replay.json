@@ -1,0 +1,26 @@
+{
+  "status": "PASS_UNITY_REPLAY_VERIFICATION",
+  "report": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-replay-delivery-2af37566e5b44e33a1a48106e05a8264\\report.json",
+  "cases": [
+    {
+      "id": "guard_observed_medium",
+      "scope": "NEW_GUARDED_MEDIUM_FLIGHT_ON_GENERIC_OBSTACLE_MAP",
+      "source": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-guarded-covariance\\campaign-e9a86f64f2cc4e3a8d0c68050e5c7140\\guard_observed_medium\\noise-case-310a9a90b2b84a95882c9cee95caba2f\\flight\\estimated-nav-d7b9c18bf9ac41718cb06d176e89866a\\trajectory.csv",
+      "source_sha256": "27024ea024c368c4283f4ade386fd32542c5e7390cdc453407f50120aa66174d",
+      "evidence": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-1f9cd6c3245b480cb6940a6a672d8dd4",
+      "video": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-1f9cd6c3245b480cb6940a6a672d8dd4\\video-export-d0b2a13ba8f9436bb7425d2edfac273a\\demonstration.mp4",
+      "video_provenance": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-1f9cd6c3245b480cb6940a6a672d8dd4\\video-export-d0b2a13ba8f9436bb7425d2edfac273a\\video-provenance.json",
+      "duration_s": 211.761
+    },
+    {
+      "id": "forest_level1_baseline",
+      "scope": "EXISTING_IDEAL_SENSOR_FOREST_BASELINE_DISPLAY_NOT_GUARDED_NOISE_FOREST_VALIDATION",
+      "source": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\forest_level1\\acceptance-f88f30a93fa145978ff7afd0bf1601ba\\estimated\\forest-case-de3c8a2d8b454bbdabd99f6b89b8ea71\\estimated-nav-84d08cda19d74c33af21f29b0177501b\\trajectory.csv",
+      "source_sha256": "c46157565adddde87a490cc1621d3fd1f356e655661eb4385ebad8493886415d",
+      "evidence": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-8843e125272b4a1a906b886311cc1c26",
+      "video": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-8843e125272b4a1a906b886311cc1c26\\video-export-f44fc2e32bef494ab9818f4565bf26ed\\demonstration.mp4",
+      "video_provenance": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-8843e125272b4a1a906b886311cc1c26\\video-export-f44fc2e32bef494ab9818f4565bf26ed\\video-provenance.json",
+      "duration_s": 209.481
+    }
+  ]
+}
