@@ -32,7 +32,7 @@ def partial_physics(path, m, protocol, case):
     )
     boxes = [Box.parse(b) for b in case["obstacles"]]
     digest = hashlib.sha256()
-    count, minimum = 0, math.inf
+    count, minimum, maximum_speed = 0, math.inf, 0.0
     fields = ("px", "py", "pz", "vx", "vy", "vz", "qw", "qx", "qy", "qz", "wx", "wy", "wz")
     with path.with_name("samples.csv").open() as s, path.with_name("clearance.csv").open() as c:
         for sample, clearance in zip_longest(csv.DictReader(s), csv.DictReader(c)):
@@ -43,6 +43,7 @@ def partial_physics(path, m, protocol, case):
             assert abs(float(sample["sim_time_s"]) - count * 0.001) < 1e-10
             assert sample["observation_source"] == "ESTIMATED"
             vector = np.array([float(sample[k]) for k in fields])
+            maximum_speed = max(maximum_speed, float(np.linalg.norm(vector[3:6])))
             digest.update(vector.tobytes())
             end = vector[:3]
             low, high = protocol["world_min_enu_m"], protocol["world_max_enu_m"]
@@ -60,6 +61,7 @@ def partial_physics(path, m, protocol, case):
             previous = end
     assert count == m["sample_count"] == m["continuous_audit"]["interval_count"]
     assert digest.hexdigest() == m["state_sha256"]
+    assert maximum_speed <= protocol["flight_gate_overrides"]["maximum_speed_mps"] + 1e-12
     assert (
         hashlib.sha256(path.with_name("samples.csv").read_bytes()).hexdigest()
         == m["samples_sha256"]
@@ -72,6 +74,7 @@ def partial_physics(path, m, protocol, case):
     return {
         "full_rate_physical_states_verified": count,
         "minimum_surface_clearance_m": minimum if count else None,
+        "maximum_speed_mps": maximum_speed,
         "scope": "COMMITTED_PARTIAL_FLIGHT_ONLY_NOT_COMPLETED_MISSION",
     }
 
@@ -134,6 +137,13 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False, guar
         for s in np.random.SeedSequence(cfg["seed"]).spawn(3)
     ]
     estimator = AidedInertialEstimator(m["estimated_protocol"]["estimator"])
+    transport = transport_trace = None
+    if "position_transport" in protocol:
+        from tools.position_transport_reference import ReferenceTransport
+
+        assert m["estimated_protocol"]["position_transport"] == protocol["position_transport"]
+        transport = ReferenceTransport(protocol["position_transport"])
+        transport_trace = path.with_name("position-transport.jsonl").open()
     accepted = path.with_name("estimation.jsonl").open()
     records, rejected, previous = 0, None, None
     prediction_only = []
@@ -173,6 +183,9 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False, guar
                 np.array(p["delta_velocity"]) if dt else None,
                 np.array(p["delta_angle"]) if dt else None,
             )
+            if transport is not None:
+                packet, reconstructed = transport.apply(packet)
+                assert json.loads(next(transport_trace)) == reconstructed
             assert rejected is None
             try:
                 estimate = (
@@ -188,7 +201,12 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False, guar
             assert logged["time_s"] == r["time_s"]
             assert np.array_equal(estimate.state.as_vector(), np.array(logged["estimate_state"]))
             assert logged["imu_gyro"] == p["gyro"] and logged["imu_specific_force"] == p["force"]
-            assert logged["position_fix"] == p["position"]
+            assert logged["position_fix"] == (
+                packet.position.position_enu_m.tolist() if packet.position else None
+            )
+            if transport is not None:
+                assert logged["position_fix_time_s"] == (packet.position.time_s if packet.position else None)
+                assert r["time_s"] - estimator.position_time <= 0.15 + 1e-12
             if matching:
                 assert logged["innovation_records"] == estimator.innovation_records
                 assert logged["covariance_diagonal"] == np.diag(estimator.covariance).tolist()
@@ -222,6 +240,9 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False, guar
                 )
         assert next(accepted, None) is None
     accepted.close()
+    if transport_trace is not None:
+        assert next(transport_trace, None) is None
+        transport_trace.close()
     assert records == m["estimator_sample_count"] + int(rejected is not None)
     physics = (
         complete_audit(
@@ -245,6 +266,7 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False, guar
         "rejection_reproduced": rejected,
         "prediction_only_position_updates": prediction_only,
         "estimator_replayed_from_measurements": True,
+        **({"position_transport_independently_replayed": True} if transport else {}),
         "physics": physics,
     }
     name = (

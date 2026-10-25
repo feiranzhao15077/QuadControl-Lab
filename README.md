@@ -27,6 +27,11 @@ The sequential L2 speed experiment passed both .18 and .20 m/s tiers with unchan
 safety gates, eight complete flights, 124 tests and actual Unity replay/video. See
 [the speed experiment delivery](docs/navigation/guarded_forest_speed_delivery.md).
 
+Position transport characterization passed four short-loss complete flights and
+two expected estimator-refusal evidence cases, with 134 tests and actual Unity
+replay/video. Delayed fusion and safe landing after position loss remain unsupported.
+See [the transport delivery](docs/navigation/position_transport_delivery.md).
+
 ---
 
 ## 📋 Overview

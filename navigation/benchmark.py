@@ -128,6 +128,14 @@ def run_scenario(
                 position_rejection_policy=settings["policy"],
                 initial_position_budget_m=settings["initial_position_budget_m"],
             )
+    if mission and "position_transport" in mission.protocol:
+        if not estimated or measurement_noise is None or fault is not None:
+            raise ValueError("Position transport requires the declared noisy estimated path")
+        from navigation.position_transport import PositionTransport
+
+        PositionTransport(mission.protocol["position_transport"], estimated_protocol["imu_dt_s"])
+        estimated_protocol["position_transport"] = dict(mission.protocol["position_transport"])
+        estimated_protocol["experiment_kind"] = "POSITION_TRANSPORT_CHARACTERIZATION_NOT_G7"
     params = load_params(ROOT / "configs/quad_params.yaml")
     dt = protocol["dt_physics_s"] if dt_override is None else dt_override
     inner_dt, outer_dt = protocol["dt_inner_s"], protocol["dt_outer_s"]

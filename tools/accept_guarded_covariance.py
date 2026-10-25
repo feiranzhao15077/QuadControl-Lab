@@ -23,13 +23,16 @@ from visualization.journal import source_snapshot
 TESTS = (*PREVIOUS_TESTS, "tests/unit/test_guarded_covariance.py")
 
 
-def run(output_root, *, forest=False, workers=2, forest_level=1, forest_speed=False):
+def run(output_root, *, forest=False, workers=2, forest_level=1, forest_speed=False,
+        position_transport=False):
     if workers not in range(1, 5):
         raise ValueError("Use one to four independent task workers")
     if forest_level != 1 and not forest:
         raise ValueError("Forest level requires forest mode")
     if forest_speed and (not forest or forest_level != 2):
         raise ValueError("Speed ladder requires forest level 2")
+    if position_transport and (not forest or forest_level != 2 or forest_speed):
+        raise ValueError("Position transport requires L2 without speed-ladder mode")
     selected_spec = SPEC
     module = "navigation.guarded_covariance_development"
     tests_to_run = TESTS
@@ -49,6 +52,10 @@ def run(output_root, *, forest=False, workers=2, forest_level=1, forest_speed=Fa
             from navigation.guarded_forest_development import SPEC_SPEED as selected_spec
 
             tests_to_run += ("tests/unit/test_forest_speed.py",)
+        if position_transport:
+            from navigation.guarded_forest_development import SPEC_TRANSPORT as selected_spec
+
+            tests_to_run += ("tests/unit/test_forest_speed.py", "tests/unit/test_position_transport.py")
     folder = output_root / ("campaign-" + uuid.uuid4().hex)
     folder.mkdir(parents=True, exist_ok=False)
     spec = json.loads(selected_spec.read_text())
@@ -107,17 +114,20 @@ def run(output_root, *, forest=False, workers=2, forest_level=1, forest_speed=Fa
                           sample_count=physical["sample_count"])
             assert physical["source"]["source_sha256"] == source["source_sha256"]
             assert child.returncode == (0 if physical["status"] == "COMPLETED" else 1)
-            if forest_speed:
+            if forest_speed or position_transport:
                 # Independent audit processes avoid serializing four CPU-heavy
                 # Python replays under the orchestrator's interpreter lock.
                 with (destination / "audit-process.log").open("x") as stream:
                     audited = subprocess.run(
-                        [sys.executable, "-m", "tools.audit_forest_speed", "--manifest",
+                        [sys.executable, "-m", "tools.audit_position_transport" if position_transport
+                         else "tools.audit_forest_speed", "--manifest",
                          str(path), "--case", task["id"]], cwd=ROOT, stdout=stream,
                         stderr=subprocess.STDOUT, timeout=7200, check=False,
                     )
-                assert audited.returncode == 0, f"Speed audit failed: {destination}"
-                record.update(json.loads(path.with_name("speed-evidence-audit.json").read_text()))
+                assert audited.returncode == 0, f"Evidence audit failed: {destination}"
+                record.update(json.loads(path.with_name(
+                    "position-transport-evidence-audit.json" if position_transport
+                    else "speed-evidence-audit.json").read_text()))
             else:
                 record["noise_audit"] = noise_audit(path, task["id"], guarded=True, forest=forest)
                 record["startup_audit"] = startup_audit(path)
@@ -139,7 +149,7 @@ def run(output_root, *, forest=False, workers=2, forest_level=1, forest_speed=Fa
                 solids = len(forest_spec["obstacles"])
                 assert len(scene["forest"]["component_ids"]) == len(scene["obstacles"]) == solids
                 record["forest_solids_verified"] = solids
-                if forest_level == 2:
+                if forest_level == 2 and physical["status"] == "COMPLETED":
                     gates = forest_spec["gates"]
                     nav = physical["observed_navigation"]
                     assert nav["local_plans"] >= gates["minimum_local_plans"]
@@ -150,6 +160,10 @@ def run(output_root, *, forest=False, workers=2, forest_level=1, forest_speed=Fa
                 assert "LOCALIZATION_PRECISION_INSUFFICIENT" in physical["reason"]
                 assert physical["sample_count"] == physical["accepted_controller_count"] == 0
                 record["outcome"] = "SAFE_PRECISION_REFUSAL_NOT_A_FLIGHT_PASS"
+            elif task["expectation"] == "ESTIMATOR_REFUSAL":
+                assert physical["status"] == "FAILED"
+                assert task["expected_reason"] in physical["reason"]
+                record["outcome"] = "EXPECTED_ESTIMATOR_REFUSAL_NOT_LANDING_PASS"
             else:
                 assert physical["status"] == "COMPLETED", physical["reason"]
                 record["outcome"] = "FULL_FLIGHT_PASS"
@@ -205,6 +219,8 @@ def run(output_root, *, forest=False, workers=2, forest_level=1, forest_speed=Fa
         full_flight_passes=sum(r.get("outcome") == "FULL_FLIGHT_PASS" for r in m["results"]),
         precision_refusals=sum(r.get("outcome") == "SAFE_PRECISION_REFUSAL_NOT_A_FLIGHT_PASS"
                               for r in m["results"]),
+        expected_estimator_refusals=sum(
+            r.get("outcome") == "EXPECTED_ESTIMATOR_REFUSAL_NOT_LANDING_PASS" for r in m["results"]),
         repeat_identical=sum(r.get("repeat_identical", False) for r in m["results"]),
     )
     passed = len(m["results"]) == len(spec["tasks"]) and all(
@@ -226,14 +242,19 @@ def main():
     parser.add_argument("--forest-level", type=int, choices=(1, 2), default=1)
     parser.add_argument("--forest-speed", action="store_true",
                         help="Run sequential .18/.20 m/s L2 stages with unchanged gates")
+    parser.add_argument("--position-transport", action="store_true",
+                        help="Characterize L2 position delay and dropout at .18 m/s")
     args = parser.parse_args()
     expected = "GUARDED_FOREST_REGRESSION_PASS" if args.forest else "GUARDED_REGRESSION_PASS"
     if args.forest_level != 1 and not args.forest:
         parser.error("--forest-level requires --forest")
     if args.forest_speed and (not args.forest or args.forest_level != 2):
         parser.error("--forest-speed requires --forest --forest-level 2")
+    if args.position_transport and (not args.forest or args.forest_level != 2 or args.forest_speed):
+        parser.error("--position-transport requires L2 and excludes --forest-speed")
     if run(args.output_root, forest=args.forest, workers=args.workers,
-           forest_level=args.forest_level, forest_speed=args.forest_speed)["status"] != expected:
+           forest_level=args.forest_level, forest_speed=args.forest_speed,
+           position_transport=args.position_transport)["status"] != expected:
         raise SystemExit(1)
 
 

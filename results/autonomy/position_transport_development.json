@@ -1,0 +1,55 @@
+{
+  "status": "POSITION_TRANSPORT_CHARACTERIZATION_PASS",
+  "campaign": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-position-transport\\campaign-ab011033f0344516b48db4913e5a029c\\manifest.json",
+  "report": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-position-transport\\campaign-ab011033f0344516b48db4913e5a029c\\delivery-report.json",
+  "unity": {
+    "status": "PASS",
+    "evidence": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-74432ade13584495bf0c3b28ce0d1786",
+    "source": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-position-transport\\campaign-ab011033f0344516b48db4913e5a029c\\forest_l2_transport_drop050\\noise-case-cd82e9fa8b9e405e88c01bfb4369b5b0\\flight\\estimated-nav-3a63ff12845d44668261b250a83e983d\\trajectory.csv",
+    "source_sha256": "600a9c180c04c72bf4395b5a4e6b21e23ca17467efe197e84703945b2aa8ca01",
+    "comparison": {
+      "status": "PASS",
+      "recorded_fixtures": 501,
+      "live_samples_matched": 6518,
+      "source_mode": "OBSERVED_MAP_ESTIMATED_NAVIGATION_REPLAY",
+      "maximum_position_error_m": 3.651147928649449e-06,
+      "maximum_attitude_error_rad": 1.6347972828436868e-08,
+      "maximum_time_error_s": 2.842170943040401e-14,
+      "world_frames_matched": 6518,
+      "maximum_world_geometry_error_m": 6.881713865425354e-07,
+      "world_scene_revisions_matched": 1123,
+      "observed_point_frames_matched": 15,
+      "forest_frames_matched": 6518,
+      "forest_layer_modes_checked": [
+        false,
+        true
+      ],
+      "displayed_mission_states": [
+        "COMPLETED",
+        "HOVER",
+        "LAND",
+        "NAVIGATE",
+        "READY",
+        "REPLAN",
+        "TAKEOFF"
+      ],
+      "patrol_targets_checked": [],
+      "patrol_phases_checked": [],
+      "screenshots": [
+        "offline-initial.png",
+        "offline-replay.png",
+        "live-running.png",
+        "live-disconnected.png",
+        "forest-flight.png",
+        "forest-completed.png",
+        "forest-audit.png"
+      ]
+    },
+    "version": "6000.3.15f1",
+    "video": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-74432ade13584495bf0c3b28ce0d1786\\video-export-c1ecd0cced6b485e84b4fbee4175ac93\\demonstration.mp4",
+    "video_sha256": "6638a98642a23b6f0b99d91fe402a9336ecd462e563810ad14c04cd6abdd4454",
+    "video_provenance": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-74432ade13584495bf0c3b28ce0d1786\\video-export-c1ecd0cced6b485e84b4fbee4175ac93\\video-provenance.json",
+    "video_frames": 753,
+    "terminal_state": "COMPLETED"
+  }
+}

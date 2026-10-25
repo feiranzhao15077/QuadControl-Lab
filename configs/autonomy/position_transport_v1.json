@@ -1,0 +1,121 @@
+{
+  "protocol_id": "l2-position-transport-characterization-v1",
+  "declared_before_flight": "2026-10-25",
+  "level": 2,
+  "reference_speed_mps": 0.18,
+  "scope": "POSITION_TRANSPORT_CHARACTERIZATION_NOT_G7; original L2 .18m/s medium-noise path. One 50ms loss at 60s, three seeds plus repeat. Primary-seed 20ms persistent latency and 200ms loss probe existing estimator refusal, not safe landing.",
+  "dependencies": {
+    "configs/autonomy/guarded_covariance_v1.json": "8104ddf89a9106ce9773fd902edd99ea77f3d78f3c02caa56e24f1727b5c07ad",
+    "configs/autonomy/forest_level2.json": "eb5119ef5f84ac940a6f4c7ba09d1654688471a138925c8e73d13aef1189535e",
+    "configs/autonomy/guarded_forest_speed_v1.json": "186b4e8fbf666246529a11fd291551d50386d64a50432f7ad86d0ea1e1656dc7",
+    "results/autonomy/guarded_forest_speed_summary.json": "0ef7e09ff45d8de19380af908e8f0cd5a1ab73c2d69078435a5d3b3790f64ee3"
+  },
+  "baseline_summary": "results/autonomy/guarded_forest_speed_summary.json",
+  "baseline_index": "results/autonomy/guarded_forest_speed_development.json",
+  "tasks": [
+    {
+      "id": "forest_l2_transport_delay020",
+      "base_guarded_task_id": "guard_observed_medium",
+      "baseline_case_id": "forest_l2_speed_018_medium",
+      "seed": 20261021082,
+      "role": "fault_probe",
+      "reference_speed_mps": 0.18,
+      "transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "DELAY_AFTER",
+        "start_s": 60.0,
+        "drop_duration_s": 0.0,
+        "delay_s": 0.02
+      },
+      "expectation": "ESTIMATOR_REFUSAL",
+      "expected_reason": "Position aiding timestamp is stale or repeated"
+    },
+    {
+      "id": "forest_l2_transport_drop200",
+      "base_guarded_task_id": "guard_observed_medium",
+      "baseline_case_id": "forest_l2_speed_018_medium",
+      "seed": 20261021082,
+      "role": "fault_probe",
+      "reference_speed_mps": 0.18,
+      "transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "BURST_DROP",
+        "start_s": 60.0,
+        "drop_duration_s": 0.2,
+        "delay_s": 0.0
+      },
+      "expectation": "ESTIMATOR_REFUSAL",
+      "expected_reason": "Position or heading aiding is stale"
+    },
+    {
+      "id": "forest_l2_transport_drop050",
+      "base_guarded_task_id": "guard_observed_medium",
+      "seed": 20261021082,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS",
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_speed_018_medium",
+      "transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "BURST_DROP",
+        "start_s": 60.0,
+        "drop_duration_s": 0.05,
+        "delay_s": 0.0
+      }
+    },
+    {
+      "id": "forest_l2_transport_drop050_seed2",
+      "base_guarded_task_id": "guard_observed_medium_seed2",
+      "seed": 20261021083,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS",
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_speed_018_medium_seed2",
+      "transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "BURST_DROP",
+        "start_s": 60.0,
+        "drop_duration_s": 0.05,
+        "delay_s": 0.0
+      }
+    },
+    {
+      "id": "forest_l2_transport_drop050_seed3",
+      "base_guarded_task_id": "guard_observed_medium_seed3",
+      "seed": 20261021084,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS",
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_speed_018_medium_seed3",
+      "transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "BURST_DROP",
+        "start_s": 60.0,
+        "drop_duration_s": 0.05,
+        "delay_s": 0.0
+      }
+    },
+    {
+      "id": "forest_l2_transport_drop050_repeat",
+      "base_guarded_task_id": "guard_observed_medium_repeat",
+      "seed": 20261021082,
+      "role": "repeat",
+      "expectation": "FULL_FLIGHT_PASS",
+      "repeat_of": "forest_l2_transport_drop050",
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_speed_018_medium_repeat",
+      "transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "BURST_DROP",
+        "start_s": 60.0,
+        "drop_duration_s": 0.05,
+        "delay_s": 0.0
+      }
+    }
+  ],
+  "unity_preselected_case": "forest_l2_transport_drop050",
+  "composition": "Generate identical seeded noise before transport; preserve generation times and independently audit delivery. No retimestamping, noise clipping, changed estimator, Q/R/P0/NIS/age gates, plant/controller, 24-view certificate, geometry or .18 reference. IMU and heading remain on-time.",
+  "failure_policy": "Retain every record. Expected estimator refusals are failed partial flights and never safe-landing/full-flight passes. Freeze seeds and timing; no replacement. Short-drop full-flight failures remain failures.",
+  "unchanged_assumptions": "Ideal heading/depth; known zero biases; one static 17-tree/68-solid map and fixed local ENU white-noise position. No real GPS/wind/camera/hardware validation. Delay compensation and physical landing after loss are not implemented.",
+  "per_process_wall_timeout_s": 7200
+}

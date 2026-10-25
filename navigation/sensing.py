@@ -50,6 +50,12 @@ class EstimatedNavigationStream:
         self.last_integrated_index = -1
         self.gravity_world = np.array([0.0, 0.0, -params.environment.gravity_mps2])
         self.noise = self.noise_trace = None
+        self.transport = self.transport_trace = None
+        if "position_transport" in protocol:
+            from navigation.position_transport import PositionTransport
+
+            self.transport = PositionTransport(protocol["position_transport"], protocol["imu_dt_s"])
+            self.transport_trace = (journal.path / "position-transport.jsonl").open("x", encoding="utf-8")
         if "measurement_noise" in protocol:
             from navigation.measurement_noise import WhiteMeasurementNoise
 
@@ -168,6 +174,11 @@ class EstimatedNavigationStream:
                 }
                 self.noise_trace.write(json.dumps(noise_record) + "\n")
                 self.noise_trace.flush()  # Includes the packet even if the filter rejects it.
+            if self.transport is not None:
+                packet, transport_record = self.transport.apply(packet)
+                self.transport_trace.write(json.dumps(transport_record) + "\n")
+                self.transport_trace.flush()
+                measurement, position, heading = packet.imu, packet.position, packet.heading
             if self.count == 0:
                 observation = self.filter.initialize(packet, stationary_prior=True)
             else:
@@ -225,6 +236,8 @@ class EstimatedNavigationStream:
                         "imu_gyro": measurement.angular_velocity_body_radps.tolist(),
                         "imu_specific_force": measurement.specific_force_body_mps2.tolist(),
                         "position_fix": position.position_enu_m.tolist() if position else None,
+                        **({"position_fix_time_s": position.time_s if position else None}
+                           if self.transport is not None else {}),
                         "heading_fix": heading.yaw_rad if heading else None,
                         "estimate_state": estimate.as_vector().tolist(),
                         "truth_state_audit_only": context.state.as_vector().tolist(),
@@ -285,3 +298,10 @@ class EstimatedNavigationStream:
         self.trace.close()
         if self.noise_trace is not None:
             self.noise_trace.close()
+        if self.transport_trace is not None:
+            self.transport_trace.close()
+            self.journal.manifest["position_transport_report"] = {
+                "estimator_status": self.filter.status.value,
+                "rejected_at_s": self.rejection_time,
+                "pending_fixes": len(self.transport.pending),
+            }

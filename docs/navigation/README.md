@@ -246,3 +246,10 @@ with all original gates and exact repeats preserved. 124 tests and actual Unity
 complete replay/video passed. Minimum surface clearance was 1.302736 m.
 Only reference speed changed; old defaults remain .15 m/s. See
 [speed protocol](guarded_forest_speed_protocol.md) and [delivery](guarded_forest_speed_delivery.md).
+
+The 2026-10-25 position-transport characterization preserved original sample times
+and noise draws: one 50ms loss burst completed for three seeds and an exact repeat.
+20ms delayed fixes and a 200ms loss burst triggered the original estimator refusal;
+these remain FAILED partial flights, not safe landings. 134 tests, independent
+transport/estimator/physics audits and actual short-loss Unity replay/video passed.
+See [protocol](position_transport_protocol.md) and [delivery](position_transport_delivery.md).

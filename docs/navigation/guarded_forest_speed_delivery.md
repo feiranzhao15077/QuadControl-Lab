@@ -64,3 +64,5 @@ $run = Get-Content results/autonomy/guarded_forest_speed_development.json -Raw |
 这是既有静态地图、三个固定中噪声种子的开发结果，仍假设理想航向/深度、已知零偏、本地 ENU 白噪声位置辅助和 24 视向扫描头。没有验证真实 GPS、风扰动、丢包、真实相机或实机，也不构成新独立 G7。本轮最高只验证到 0.20 m/s，不自动修改旧默认速度或继续增加速度。最高档物理速度距原上限仅余 0.010952 m/s（约 4.38%），后续优先验证传感器延迟与短时丢包，不据此继续提高速度。
 
 [^baseline]: [0.15 m/s L2 交付](guarded_forest_l2_delivery.md)及其[冻结摘要](../../results/autonomy/guarded_forest_l2_summary.json)；主任务阶段时长来自该报告链接的原始物理 manifest 中 `observed_navigation.mission.transitions`。
+
+后续定位传输故障验证已完成，见[延迟与丢包交付](position_transport_delivery.md)。本页保留原提速结果。
