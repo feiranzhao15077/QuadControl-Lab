@@ -67,3 +67,5 @@ $run = Get-Content results/autonomy/guarded_forest_l2_development.json -Raw | Co
 原始物理记录、源快照和视频保留本机；E/C 盘路径不是 GitHub 下载链接。历史失败和 L1 结果未改写。
 
 本轮是一张既有 L2 地图、三个固定种子加重复的开发验证，仍假设理想航向/深度、已知零偏和显式 24 视向扫描头。它不构成独立 G7、真实 GPS、风扰动、丢包、真实相机或实机验收。后续可单独冻结速度阶梯实验，逐档检验规划、跟踪与净空余量。
+
+后续 0.18 / 0.20 m/s 两档提速已完成，见[分档提速交付](guarded_forest_speed_delivery.md)。本页保留原 0.15 m/s 基线。

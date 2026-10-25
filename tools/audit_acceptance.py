@@ -188,7 +188,9 @@ def audit(
     assert length <= 20.0 and planning_wall <= 2.0
     result = {
         "status": "PASS",
-        "scope": f"GUARDED_FOREST_L{protocol['guarded_forest']['level']}_DEVELOPMENT_NOT_G7"
+        "scope": "GUARDED_FOREST_L2_SPEED_DEVELOPMENT_NOT_G7"
+        if "forest_speed_experiment" in protocol
+        else f"GUARDED_FOREST_L{protocol['guarded_forest']['level']}_DEVELOPMENT_NOT_G7"
         if guarded_forest
         else "COVARIANCE_MATCHING_CHARACTERIZATION_NOT_G7"
         if covariance_development

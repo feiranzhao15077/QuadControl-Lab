@@ -12,9 +12,12 @@ from navigation.noise_development import run_case
 
 SPEC = ROOT / "configs/autonomy/guarded_forest_v1.json"
 SPEC_LEVEL2 = ROOT / "configs/autonomy/guarded_forest_l2_v1.json"
+SPEC_SPEED = ROOT / "configs/autonomy/guarded_forest_speed_v1.json"
 
 
 def specification_path(case_id):
+    if case_id.startswith("forest_l2_speed_"):
+        return SPEC_SPEED
     return SPEC_LEVEL2 if case_id.startswith("forest_l2_") else SPEC
 
 
@@ -44,6 +47,17 @@ def configuration(case_id):
     )
     row = {"id": case["id"], "group": f"forest_l{spec['level']}_guarded_estimated",
            "map_mode": "OBSERVED", "feedback_source": "ESTIMATED"}
+    if selected_spec == SPEC_SPEED:
+        speed = task["reference_speed_mps"]
+        if speed not in spec["speed_stages_mps"] or not 0.15 < speed < 0.25:
+            raise ValueError("Speed is outside the frozen development ladder")
+        protocol["reference_limit_overrides"]["speed_mps"] = speed
+        protocol["forest_speed_experiment"] = {
+            "reference_speed_mps": speed,
+            "baseline_reference_speed_mps": spec["baseline_reference_speed_mps"],
+            "baseline_summary_sha256": spec["dependencies"][spec["baseline_summary"]],
+        }
+        row["group"] = "forest_l2_guarded_speed_estimated"
     return spec, row, protocol, case
 
 

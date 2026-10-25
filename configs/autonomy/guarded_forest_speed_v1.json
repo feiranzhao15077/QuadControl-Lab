@@ -1,0 +1,103 @@
+{
+  "protocol_id": "guarded-forest-l2-speed-development-v1",
+  "declared_before_flight": "2026-10-25",
+  "level": 2,
+  "scope": "EXISTING_L2_GUARDED_MEDIUM_NOISE_SPEED_LADDER; .18 then .20 m/s, three fixed seeds plus exact repeat per tier; existing-map development, not G7 or real GPS.",
+  "dependencies": {
+    "configs/autonomy/guarded_forest_l2_v1.json": "1a44f58eab59a47a2bdd79a70f3f5a922f265d6b3e7433f54379c2f082d49a62",
+    "configs/autonomy/guarded_covariance_v1.json": "8104ddf89a9106ce9773fd902edd99ea77f3d78f3c02caa56e24f1727b5c07ad",
+    "configs/autonomy/forest_level2.json": "eb5119ef5f84ac940a6f4c7ba09d1654688471a138925c8e73d13aef1189535e",
+    "results/autonomy/guarded_forest_l2_summary.json": "9c291732314db6068989bb6e11207e1f149f8d9736d872e05fab73dd99264576"
+  },
+  "baseline_summary": "results/autonomy/guarded_forest_l2_summary.json",
+  "baseline_reference_speed_mps": 0.15,
+  "speed_stages_mps": [
+    0.18,
+    0.2
+  ],
+  "composition": "Change only reference_limit_overrides.speed_mps. Original acceleration .15 m/s^2, jerk .3 m/s^3, plant/controller, matched Q/R/P0, noise, 2s spoolup, 24-view certificate, geometry and gates remain unchanged. Speed override applies to navigator and mission references, including takeoff/landing if speed-limited.",
+  "tasks": [
+    {
+      "id": "forest_l2_speed_018_medium",
+      "base_guarded_task_id": "guard_observed_medium",
+      "seed": 20261021082,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS",
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_medium"
+    },
+    {
+      "id": "forest_l2_speed_018_medium_seed2",
+      "base_guarded_task_id": "guard_observed_medium_seed2",
+      "seed": 20261021083,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS",
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_medium_seed2"
+    },
+    {
+      "id": "forest_l2_speed_018_medium_seed3",
+      "base_guarded_task_id": "guard_observed_medium_seed3",
+      "seed": 20261021084,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS",
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_medium_seed3"
+    },
+    {
+      "id": "forest_l2_speed_018_medium_repeat",
+      "base_guarded_task_id": "guard_observed_medium_repeat",
+      "seed": 20261021082,
+      "role": "repeat",
+      "expectation": "FULL_FLIGHT_PASS",
+      "repeat_of": "forest_l2_speed_018_medium",
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_medium_repeat"
+    },
+    {
+      "id": "forest_l2_speed_020_medium",
+      "base_guarded_task_id": "guard_observed_medium",
+      "seed": 20261021082,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS",
+      "reference_speed_mps": 0.2,
+      "baseline_case_id": "forest_l2_medium"
+    },
+    {
+      "id": "forest_l2_speed_020_medium_seed2",
+      "base_guarded_task_id": "guard_observed_medium_seed2",
+      "seed": 20261021083,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS",
+      "reference_speed_mps": 0.2,
+      "baseline_case_id": "forest_l2_medium_seed2"
+    },
+    {
+      "id": "forest_l2_speed_020_medium_seed3",
+      "base_guarded_task_id": "guard_observed_medium_seed3",
+      "seed": 20261021084,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS",
+      "reference_speed_mps": 0.2,
+      "baseline_case_id": "forest_l2_medium_seed3"
+    },
+    {
+      "id": "forest_l2_speed_020_medium_repeat",
+      "base_guarded_task_id": "guard_observed_medium_repeat",
+      "seed": 20261021082,
+      "role": "repeat",
+      "expectation": "FULL_FLIGHT_PASS",
+      "repeat_of": "forest_l2_speed_020_medium",
+      "reference_speed_mps": 0.2,
+      "baseline_case_id": "forest_l2_medium_repeat"
+    }
+  ],
+  "unity_preselected_case": "forest_l2_speed_020_medium",
+  "failure_policy": "All four .18 attempts and exact repeat must pass before .20 starts. Retain every attempt, failed proof and unrun stage IDs. No gate widening, seed replacement, geometry edits or truth fallback. No automatic higher speed. Unity success video only from the preselected .20 primary if the entire ladder passes.",
+  "unchanged_assumptions": "Ideal heading/depth, known zero biases, white noisy IMU/local ENU position, 1ms physical step. No wind/dropout/real camera/real GPS/hardware claim.",
+  "additional_gates": "Original L2 >=12 local plans, >=2 map revisions; max speed .25 m/s, tracking .10m, surface clearance .25m, position estimate .05m, airborne acceleration .5m/s^2 and original NIS/timestamps/contact/landing gates.",
+  "per_process_wall_timeout_s": 7200,
+  "references": [
+    "https://docs.px4.io/main/en/config_mc/mc_jerk_limited_type_trajectory"
+  ]
+}

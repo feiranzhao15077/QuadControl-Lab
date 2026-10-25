@@ -23,6 +23,10 @@ The L2 denser forest/noise joint regression also passed all four flights, 119 te
 independent audits and an actual Unity full-mission replay/video. See
 [the L2 delivery](docs/navigation/guarded_forest_l2_delivery.md).
 
+The sequential L2 speed experiment passed both .18 and .20 m/s tiers with unchanged
+safety gates, eight complete flights, 124 tests and actual Unity replay/video. See
+[the speed experiment delivery](docs/navigation/guarded_forest_speed_delivery.md).
+
 ---
 
 ## 📋 Overview

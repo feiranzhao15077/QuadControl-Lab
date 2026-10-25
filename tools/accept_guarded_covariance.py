@@ -23,11 +23,13 @@ from visualization.journal import source_snapshot
 TESTS = (*PREVIOUS_TESTS, "tests/unit/test_guarded_covariance.py")
 
 
-def run(output_root, *, forest=False, workers=2, forest_level=1):
+def run(output_root, *, forest=False, workers=2, forest_level=1, forest_speed=False):
     if workers not in range(1, 5):
         raise ValueError("Use one to four independent task workers")
     if forest_level != 1 and not forest:
         raise ValueError("Forest level requires forest mode")
+    if forest_speed and (not forest or forest_level != 2):
+        raise ValueError("Speed ladder requires forest level 2")
     selected_spec = SPEC
     module = "navigation.guarded_covariance_development"
     tests_to_run = TESTS
@@ -43,6 +45,10 @@ def run(output_root, *, forest=False, workers=2, forest_level=1):
                         "tests/unit/test_guarded_forest.py")
         if forest_level == 2:
             tests_to_run += ("tests/unit/test_forest_level2.py",)
+        if forest_speed:
+            from navigation.guarded_forest_development import SPEC_SPEED as selected_spec
+
+            tests_to_run += ("tests/unit/test_forest_speed.py",)
     folder = output_root / ("campaign-" + uuid.uuid4().hex)
     folder.mkdir(parents=True, exist_ok=False)
     spec = json.loads(selected_spec.read_text())
@@ -101,10 +107,22 @@ def run(output_root, *, forest=False, workers=2, forest_level=1):
                           sample_count=physical["sample_count"])
             assert physical["source"]["source_sha256"] == source["source_sha256"]
             assert child.returncode == (0 if physical["status"] == "COMPLETED" else 1)
-            record["noise_audit"] = noise_audit(path, task["id"], guarded=True, forest=forest)
-            record["startup_audit"] = startup_audit(path)
-            if forest or "observed" in task["id"]:
-                record["bootstrap_audit"] = bootstrap_audit(path)
+            if forest_speed:
+                # Independent audit processes avoid serializing four CPU-heavy
+                # Python replays under the orchestrator's interpreter lock.
+                with (destination / "audit-process.log").open("x") as stream:
+                    audited = subprocess.run(
+                        [sys.executable, "-m", "tools.audit_forest_speed", "--manifest",
+                         str(path), "--case", task["id"]], cwd=ROOT, stdout=stream,
+                        stderr=subprocess.STDOUT, timeout=7200, check=False,
+                    )
+                assert audited.returncode == 0, f"Speed audit failed: {destination}"
+                record.update(json.loads(path.with_name("speed-evidence-audit.json").read_text()))
+            else:
+                record["noise_audit"] = noise_audit(path, task["id"], guarded=True, forest=forest)
+                record["startup_audit"] = startup_audit(path)
+                if forest or "observed" in task["id"]:
+                    record["bootstrap_audit"] = bootstrap_audit(path)
             if forest:
                 from navigation.guarded_forest_development import configuration
                 from navigation.forest import configuration as forest_configuration
@@ -152,8 +170,28 @@ def run(output_root, *, forest=False, workers=2, forest_level=1):
 
     save()
     print(json.dumps(dict(campaign=str(manifest), tests=test_run.stdout.strip())), flush=True)
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        list(pool.map(job, spec["tasks"]))
+    stages = spec.get("speed_stages_mps", [None])
+    m["stages"] = []
+    for speed in stages:
+        tasks = [t for t in spec["tasks"]
+                 if speed is None or t["reference_speed_mps"] == speed]
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            list(pool.map(job, tasks))
+        by_id = {r["task"]["id"]: r for r in m["results"]}
+        for task in tasks:
+            if task.get("repeat_of"):
+                r, primary = by_id[task["id"]], by_id[task["repeat_of"]]
+                r["repeat_identical"] = all(r.get(k) == primary.get(k) for k in
+                                            ("state_sha256", "noise_trace_sha256", "flight_status"))
+        passed_stage = all(by_id[t["id"]]["status"] == "PASS"
+                           and by_id[t["id"]].get("repeat_identical", True) for t in tasks)
+        m["stages"].append(dict(reference_speed_mps=speed,
+                                status="PASS" if passed_stage else "FAILED"))
+        save()
+        if forest_speed and not passed_stage:
+            m["not_run_after_failed_stage"] = [t["id"] for t in spec["tasks"]
+                                               if t["id"] not in by_id]
+            break
     guard()
     by_id = {r["task"]["id"]: r for r in m["results"]}
     for r in m["results"]:
@@ -169,7 +207,7 @@ def run(output_root, *, forest=False, workers=2, forest_level=1):
                               for r in m["results"]),
         repeat_identical=sum(r.get("repeat_identical", False) for r in m["results"]),
     )
-    passed = all(
+    passed = len(m["results"]) == len(spec["tasks"]) and all(
         r["status"] == "PASS" and r.get("repeat_identical", True) for r in m["results"]
     )
     m["status"] = (
@@ -186,12 +224,16 @@ def main():
     parser.add_argument("--forest", action="store_true", help="Run frozen joint noise/forest tasks")
     parser.add_argument("--workers", type=int, choices=range(1, 5), default=2)
     parser.add_argument("--forest-level", type=int, choices=(1, 2), default=1)
+    parser.add_argument("--forest-speed", action="store_true",
+                        help="Run sequential .18/.20 m/s L2 stages with unchanged gates")
     args = parser.parse_args()
     expected = "GUARDED_FOREST_REGRESSION_PASS" if args.forest else "GUARDED_REGRESSION_PASS"
     if args.forest_level != 1 and not args.forest:
         parser.error("--forest-level requires --forest")
+    if args.forest_speed and (not args.forest or args.forest_level != 2):
+        parser.error("--forest-speed requires --forest --forest-level 2")
     if run(args.output_root, forest=args.forest, workers=args.workers,
-           forest_level=args.forest_level)["status"] != expected:
+           forest_level=args.forest_level, forest_speed=args.forest_speed)["status"] != expected:
         raise SystemExit(1)
 
 

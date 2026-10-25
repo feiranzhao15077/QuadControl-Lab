@@ -240,3 +240,9 @@ Minimum surface clearance was 1.299759 m. Actual Unity complete replay matched
 7,489 states, with a 870-frame video. See
 [L2 protocol](guarded_forest_l2_protocol.md) and [delivery](guarded_forest_l2_delivery.md).
 The same ideal heading/depth, known-zero-bias and scan-head assumptions apply.
+
+The 2026-10-25 L2 speed ladder passed both .18 and .20 m/s tiers, four flights each,
+with all original gates and exact repeats preserved. 124 tests and actual Unity
+complete replay/video passed. Minimum surface clearance was 1.302736 m.
+Only reference speed changed; old defaults remain .15 m/s. See
+[speed protocol](guarded_forest_speed_protocol.md) and [delivery](guarded_forest_speed_delivery.md).

@@ -1,0 +1,55 @@
+{
+  "status": "GUARDED_FOREST_SPEED_JOINT_PASS",
+  "campaign": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-guarded-forest-speed\\campaign-2b7ce56402b14790befad2abc24e3093\\manifest.json",
+  "report": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-guarded-forest-speed\\campaign-2b7ce56402b14790befad2abc24e3093\\delivery-report.json",
+  "unity": {
+    "status": "PASS",
+    "evidence": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-da62013aebff48dc98bb4dd48e0066ec",
+    "source": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-guarded-forest-speed\\campaign-2b7ce56402b14790befad2abc24e3093\\forest_l2_speed_020_medium\\noise-case-62702af33ac8424ab3b0ea12ab13dd56\\flight\\estimated-nav-ac9deb40cafa43409c42774725fc3543\\trajectory.csv",
+    "source_sha256": "64074c8979e297b46a6a5efa93bf9aaed3ddc1b34bd82387eda79fd46c8bb31d",
+    "comparison": {
+      "status": "PASS",
+      "recorded_fixtures": 501,
+      "live_samples_matched": 5969,
+      "source_mode": "OBSERVED_MAP_ESTIMATED_NAVIGATION_REPLAY",
+      "maximum_position_error_m": 3.651147928649449e-06,
+      "maximum_attitude_error_rad": 1.6347972828436868e-08,
+      "maximum_time_error_s": 2.842170943040401e-14,
+      "world_frames_matched": 5969,
+      "maximum_world_geometry_error_m": 6.881713865425354e-07,
+      "world_scene_revisions_matched": 1085,
+      "observed_point_frames_matched": 16,
+      "forest_frames_matched": 5969,
+      "forest_layer_modes_checked": [
+        false,
+        true
+      ],
+      "displayed_mission_states": [
+        "COMPLETED",
+        "HOVER",
+        "LAND",
+        "NAVIGATE",
+        "READY",
+        "REPLAN",
+        "TAKEOFF"
+      ],
+      "patrol_targets_checked": [],
+      "patrol_phases_checked": [],
+      "screenshots": [
+        "offline-initial.png",
+        "offline-replay.png",
+        "live-running.png",
+        "live-disconnected.png",
+        "forest-flight.png",
+        "forest-completed.png",
+        "forest-audit.png"
+      ]
+    },
+    "version": "6000.3.15f1",
+    "video": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-da62013aebff48dc98bb4dd48e0066ec\\video-export-ad789e784a04462b94f3f7d305e40dab\\demonstration.mp4",
+    "video_sha256": "9852fc1b0a5ebd9bddccf012c5842ee27b2e9bcb6e18e2d8d5475399b489942f",
+    "video_provenance": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\results\\autonomy\\unity-acceptance-da62013aebff48dc98bb4dd48e0066ec\\video-export-ad789e784a04462b94f3f7d305e40dab\\video-provenance.json",
+    "video_frames": 687,
+    "terminal_state": "COMPLETED"
+  }
+}
