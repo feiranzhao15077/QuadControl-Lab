@@ -29,7 +29,7 @@ safety gates, eight complete flights, 124 tests and actual Unity replay/video. S
 
 Position transport characterization passed four short-loss complete flights and
 two expected estimator-refusal evidence cases, with 134 tests and actual Unity
-replay/video. Delayed fusion and safe landing after position loss remain unsupported.
+replay/video. That characterization retains the strict estimator; bounded delayed fusion is documented below. Safe landing after position loss remains unsupported.
 See [the transport delivery](docs/navigation/position_transport_delivery.md).
 
 ---
@@ -158,3 +158,8 @@ docs/          Architecture decisions, phase records, and final project document
 ## 📄 License
 
 No license has been selected yet. The repository is currently an engineering/research workspace; a formal license decision remains a project-owner responsibility.
+
+Bounded delayed-position fusion now completes 20ms delayed-fix L2 flights for
+three fixed seeds and an exact repeat. Zero delay retains the complete legacy
+state digest; out-of-window fixes and long loss still refuse.
+See [the delayed-fusion delivery](docs/navigation/delayed_position_delivery.md).

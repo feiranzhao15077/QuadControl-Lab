@@ -12,7 +12,7 @@ from core.contracts import ObservationSource, ObservationValidity
 from core.contracts.measurement import ImuMeasurement
 from core.contracts.navigation_measurement import HeadingFix, NavigationMeasurements, PositionFix
 from core.state import QuadState, euler_zyx_from_quaternion
-from estimation.navigation import AidedInertialEstimator
+from estimation.navigation.delayed import navigation_estimator
 from navigation.ground import CompliantGround
 from simulation.runner import SensorContext
 from simulation.sensors import IdealImu
@@ -31,7 +31,7 @@ class EstimatedNavigationStream:
         self.imu = IdealImu(
             gravity_mps2=params.environment.gravity_mps2, random_seed=protocol.get("seed", 20261019)
         )
-        self.filter = AidedInertialEstimator(
+        self.filter = navigation_estimator(
             protocol["estimator"], gravity_mps2=params.environment.gravity_mps2
         )
         self.trace = (journal.path / "estimation.jsonl").open("x", encoding="utf-8")
@@ -238,6 +238,8 @@ class EstimatedNavigationStream:
                         "position_fix": position.position_enu_m.tolist() if position else None,
                         **({"position_fix_time_s": position.time_s if position else None}
                            if self.transport is not None else {}),
+                        **({"delayed_position_fusion": self.filter.fusion_record}
+                           if "delayed_position_fusion" in self.protocol["estimator"] else {}),
                         "heading_fix": heading.yaw_rad if heading else None,
                         "estimate_state": estimate.as_vector().tolist(),
                         "truth_state_audit_only": context.state.as_vector().tolist(),
@@ -304,4 +306,11 @@ class EstimatedNavigationStream:
                 "estimator_status": self.filter.status.value,
                 "rejected_at_s": self.rejection_time,
                 "pending_fixes": len(self.transport.pending),
+            }
+        if "delayed_position_fusion" in self.protocol["estimator"]:
+            self.journal.manifest["delayed_position_fusion_report"] = {
+                "delayed_updates": self.filter.delayed_updates,
+                "replayed_intervals": self.filter.replayed_intervals,
+                "retained_imu_boundaries": len(self.filter._history),
+                "maximum_delay_s": self.filter.maximum_delay_s,
             }

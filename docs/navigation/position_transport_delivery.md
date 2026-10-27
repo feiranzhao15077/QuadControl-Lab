@@ -63,3 +63,5 @@ $run = Get-Content results/autonomy/position_transport_development.json -Raw | C
 原始 FAILED 轨迹、测量、投递记录、源快照和视频保留本机；E/C 盘路径不是 GitHub 下载链接。原基线及历史失败保留。仍假设理想航向/深度、已知零偏，未验证真实 GPS、复杂网络、风扰动、真实相机或实机；不构成独立 G7。
 
 [^protocol]: [首个物理任务前冻结的实验协议](position_transport_protocol.md)。
+
+后续有界延迟融合已单独验证，见[延迟融合交付](delayed_position_delivery.md)。本页保留原严格模式的拒绝边界和原始结果。

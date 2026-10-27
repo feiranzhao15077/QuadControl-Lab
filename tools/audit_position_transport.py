@@ -69,8 +69,29 @@ def audit(path, case_id):
         baseline_case_id=task["baseline_case_id"],
         classification="EXPECTED_ESTIMATOR_REFUSAL_NOT_A_SAFE_LANDING" if rejected else "FULL_FLIGHT_PASS",
         no_control_after_refusal_verified=bool(rejected),
-        delayed_fusion_supported=False,
+        delayed_fusion_supported="delayed_position_fusion" in protocol,
     )
+    if "delayed_position_fusion" in protocol:
+        records = []
+        with path.with_name("estimation.jsonl").open() as trace:
+            for line in trace:
+                record = json.loads(line)["delayed_position_fusion"]
+                if record is not None:
+                    assert record["sample_time_s"] < record["arrival_time_s"]
+                    assert record["delay_s"] <= .04 + 1e-12
+                    assert record["accepted_position_time_s"] <= record["sample_time_s"]
+                    records.append(record)
+        report = m["delayed_position_fusion_report"]
+        assert report["delayed_updates"] == len(records)
+        assert report["replayed_intervals"] == sum(r["replayed_intervals"] for r in records)
+        assert report["retained_imu_boundaries"] <= 9
+        if task['transport']['mode'] == 'DELAY_AFTER' and m['status'] == 'COMPLETED':
+            assert records and records[0]['sample_time_s'] == 60.
+            assert all(abs(r['delay_s']-.02) < 1e-10 for r in records)
+        if task.get('full_baseline_identical'):
+            assert m['state_sha256'] == frozen['state_sha256']
+        result['transport_audit']['delayed_updates_verified'] = len(records)
+        result['transport_audit']['delayed_fusion_report'] = report
     with path.with_name("position-transport-evidence-audit.json").open("x") as f:
         json.dump(result, f, indent=2)
     return result

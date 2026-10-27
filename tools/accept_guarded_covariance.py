@@ -24,7 +24,7 @@ TESTS = (*PREVIOUS_TESTS, "tests/unit/test_guarded_covariance.py")
 
 
 def run(output_root, *, forest=False, workers=2, forest_level=1, forest_speed=False,
-        position_transport=False):
+        position_transport=False, delayed_position=False):
     if workers not in range(1, 5):
         raise ValueError("Use one to four independent task workers")
     if forest_level != 1 and not forest:
@@ -33,6 +33,8 @@ def run(output_root, *, forest=False, workers=2, forest_level=1, forest_speed=Fa
         raise ValueError("Speed ladder requires forest level 2")
     if position_transport and (not forest or forest_level != 2 or forest_speed):
         raise ValueError("Position transport requires L2 without speed-ladder mode")
+    if delayed_position and (not forest or forest_level != 2 or forest_speed or position_transport):
+        raise ValueError("Delayed position requires L2 without other experiment modes")
     selected_spec = SPEC
     module = "navigation.guarded_covariance_development"
     tests_to_run = TESTS
@@ -56,6 +58,11 @@ def run(output_root, *, forest=False, workers=2, forest_level=1, forest_speed=Fa
             from navigation.guarded_forest_development import SPEC_TRANSPORT as selected_spec
 
             tests_to_run += ("tests/unit/test_forest_speed.py", "tests/unit/test_position_transport.py")
+        if delayed_position:
+            from navigation.guarded_forest_development import SPEC_DELAYED as selected_spec
+
+            tests_to_run += ("tests/unit/test_forest_speed.py", "tests/unit/test_position_transport.py",
+                             "tests/unit/test_delayed_position_fusion.py")
     folder = output_root / ("campaign-" + uuid.uuid4().hex)
     folder.mkdir(parents=True, exist_ok=False)
     spec = json.loads(selected_spec.read_text())
@@ -114,19 +121,19 @@ def run(output_root, *, forest=False, workers=2, forest_level=1, forest_speed=Fa
                           sample_count=physical["sample_count"])
             assert physical["source"]["source_sha256"] == source["source_sha256"]
             assert child.returncode == (0 if physical["status"] == "COMPLETED" else 1)
-            if forest_speed or position_transport:
+            if forest_speed or position_transport or delayed_position:
                 # Independent audit processes avoid serializing four CPU-heavy
                 # Python replays under the orchestrator's interpreter lock.
                 with (destination / "audit-process.log").open("x") as stream:
                     audited = subprocess.run(
-                        [sys.executable, "-m", "tools.audit_position_transport" if position_transport
+                        [sys.executable, "-m", "tools.audit_position_transport" if (position_transport or delayed_position)
                          else "tools.audit_forest_speed", "--manifest",
                          str(path), "--case", task["id"]], cwd=ROOT, stdout=stream,
                         stderr=subprocess.STDOUT, timeout=7200, check=False,
                     )
                 assert audited.returncode == 0, f"Evidence audit failed: {destination}"
                 record.update(json.loads(path.with_name(
-                    "position-transport-evidence-audit.json" if position_transport
+                    "position-transport-evidence-audit.json" if (position_transport or delayed_position)
                     else "speed-evidence-audit.json").read_text()))
             else:
                 record["noise_audit"] = noise_audit(path, task["id"], guarded=True, forest=forest)
@@ -244,6 +251,8 @@ def main():
                         help="Run sequential .18/.20 m/s L2 stages with unchanged gates")
     parser.add_argument("--position-transport", action="store_true",
                         help="Characterize L2 position delay and dropout at .18 m/s")
+    parser.add_argument("--delayed-position", action="store_true",
+                        help="Validate bounded position rewind/replay on the original L2 path")
     args = parser.parse_args()
     expected = "GUARDED_FOREST_REGRESSION_PASS" if args.forest else "GUARDED_REGRESSION_PASS"
     if args.forest_level != 1 and not args.forest:
@@ -252,9 +261,12 @@ def main():
         parser.error("--forest-speed requires --forest --forest-level 2")
     if args.position_transport and (not args.forest or args.forest_level != 2 or args.forest_speed):
         parser.error("--position-transport requires L2 and excludes --forest-speed")
+    if args.delayed_position and (not args.forest or args.forest_level != 2
+                                 or args.forest_speed or args.position_transport):
+        parser.error("--delayed-position requires L2 and excludes other experiment modes")
     if run(args.output_root, forest=args.forest, workers=args.workers,
            forest_level=args.forest_level, forest_speed=args.forest_speed,
-           position_transport=args.position_transport)["status"] != expected:
+           position_transport=args.position_transport, delayed_position=args.delayed_position)["status"] != expected:
         raise SystemExit(1)
 
 

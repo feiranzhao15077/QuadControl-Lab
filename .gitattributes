@@ -9,3 +9,5 @@ results/autonomy/position_transport_summary.json -text whitespace=blank-at-eol,b
 
 # Unity replay resources are committed as exact fixture bytes.
 *.bytes -text
+results/autonomy/delayed_position_summary.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+configs/autonomy/delayed_position_v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

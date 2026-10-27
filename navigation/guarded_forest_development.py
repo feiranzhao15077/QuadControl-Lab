@@ -14,9 +14,12 @@ SPEC = ROOT / "configs/autonomy/guarded_forest_v1.json"
 SPEC_LEVEL2 = ROOT / "configs/autonomy/guarded_forest_l2_v1.json"
 SPEC_SPEED = ROOT / "configs/autonomy/guarded_forest_speed_v1.json"
 SPEC_TRANSPORT = ROOT / "configs/autonomy/position_transport_v1.json"
+SPEC_DELAYED = ROOT / "configs/autonomy/delayed_position_v1.json"
 
 
 def specification_path(case_id):
+    if case_id.startswith("forest_l2_delayed_"):
+        return SPEC_DELAYED
     if case_id.startswith("forest_l2_transport_"):
         return SPEC_TRANSPORT
     if case_id.startswith("forest_l2_speed_"):
@@ -61,7 +64,7 @@ def configuration(case_id):
             "baseline_summary_sha256": spec["dependencies"][spec["baseline_summary"]],
         }
         row["group"] = "forest_l2_guarded_speed_estimated"
-    if selected_spec == SPEC_TRANSPORT:
+    if selected_spec in (SPEC_TRANSPORT, SPEC_DELAYED):
         protocol["reference_limit_overrides"]["speed_mps"] = spec["reference_speed_mps"]
         protocol["position_transport"] = task["transport"]
         protocol["position_transport_experiment"] = {
@@ -69,6 +72,9 @@ def configuration(case_id):
             "baseline_summary_sha256": spec["dependencies"][spec["baseline_summary"]],
         }
         row["group"] = "forest_l2_guarded_position_transport"
+    if selected_spec == SPEC_DELAYED:
+        protocol["delayed_position_fusion"] = dict(spec["delayed_position_fusion"])
+        row["group"] = "forest_l2_bounded_delayed_position"
     return spec, row, protocol, case
 
 

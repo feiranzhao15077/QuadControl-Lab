@@ -131,12 +131,19 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False, guar
                 position_rejection_policy="BOUNDED_SINGLE_POSITION_REJECTION_V1",
                 initial_position_budget_m=0.05,
             )
+        if "delayed_position_fusion" in protocol:
+            expected_config["delayed_position_fusion"] = protocol["delayed_position_fusion"]
         assert m["estimated_protocol"]["estimator"] == expected_config
     rngs = [
         np.random.Generator(np.random.PCG64(s))
         for s in np.random.SeedSequence(cfg["seed"]).spawn(3)
     ]
     estimator = AidedInertialEstimator(m["estimated_protocol"]["estimator"])
+    delayed = "delayed_position_fusion" in protocol
+    if delayed:
+        from tools.delayed_position_reference import ReferenceDelayedEstimator
+
+        estimator = ReferenceDelayedEstimator(m["estimated_protocol"]["estimator"])
     transport = transport_trace = None
     if "position_transport" in protocol:
         from tools.position_transport_reference import ReferenceTransport
@@ -208,6 +215,8 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False, guar
                 assert logged["position_fix_time_s"] == (packet.position.time_s if packet.position else None)
                 assert r["time_s"] - estimator.position_time <= 0.15 + 1e-12
             if matching:
+                if delayed:
+                    assert logged["delayed_position_fusion"] == estimator.fusion_record
                 assert logged["innovation_records"] == estimator.innovation_records
                 assert logged["covariance_diagonal"] == np.diag(estimator.covariance).tolist()
                 for kind, item in logged["innovation_records"].items():
@@ -220,7 +229,7 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False, guar
                     if kind == "position":
                         if item["accepted"]:
                             consecutive = 0
-                            last_accepted_position = r["time_s"]
+                            last_accepted_position = packet.position.time_s
                         else:
                             consecutive += 1
                             assert guarded and consecutive == 1
@@ -267,6 +276,7 @@ def audit(path, case_id, *, bootstrap=False, takeoff=False, matching=False, guar
         "prediction_only_position_updates": prediction_only,
         "estimator_replayed_from_measurements": True,
         **({"position_transport_independently_replayed": True} if transport else {}),
+        **({"delayed_fusion_independent_window_replayed": True} if delayed else {}),
         "physics": physics,
     }
     name = (

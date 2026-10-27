@@ -1,0 +1,880 @@
+{
+  "status": "DELAYED_POSITION_FUSION_PASS",
+  "client_date": "2026-10-27",
+  "scope": "BOUNDED_DELAYED_POSITION_FUSION_NOT_G7; 20ms position delay after 60s with three fixed seeds and repeat; zero-delay exact legacy control; 100ms outside-window and 200ms drop refusal probes. No physical recovery after invalidation.",
+  "campaign_sha256": "e55126c92bedab924c187834b461d22039e74e218c84822a29dc0e6415bed074",
+  "summary": {
+    "attempts": 7,
+    "evidence_passed": 7,
+    "full_flight_passes": 5,
+    "precision_refusals": 0,
+    "expected_estimator_refusals": 2,
+    "repeat_identical": 1
+  },
+  "tests_passed": 149,
+  "results": [
+    {
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_speed_018_medium",
+      "id": "forest_l2_delayed_delay020",
+      "seed": 20261021082,
+      "status": "COMPLETED",
+      "sim_time_s": 221.071,
+      "position_rejections": [
+        {
+          "time_s": 8.5,
+          "nis": 17.044650421182617
+        },
+        {
+          "time_s": 83.22,
+          "nis": 17.018259844424627
+        },
+        {
+          "time_s": 145.07,
+          "nis": 16.834614098525243
+        },
+        {
+          "time_s": 146.97,
+          "nis": 17.581671176926935
+        }
+      ],
+      "state_sha256": "961fee07c61128201e75ecf907fd111e98c43024dc77987b4308d87ca4e8ff5e",
+      "noise_trace_sha256": "c84d3d5adf1c5fdac88488b92f08d356dbf64e296cd273ddd919cee5d282818d",
+      "repeat_identical": null,
+      "forest_solids_verified": 68,
+      "minimum_clearance_m": 1.3071196772421647,
+      "reference_length_m": 11.828427124746192,
+      "estimation_metrics": {
+        "estimate_position_max_m": 0.008874214669250953,
+        "estimate_velocity_max_mps": 0.012532049545121566,
+        "estimate_attitude_max_deg": 0.11393904671830139,
+        "estimate_angular_velocity_max_radps": 0.004103279936806951,
+        "estimate_position_rms_m": 0.0024596709880509615,
+        "estimate_velocity_rms_mps": 0.0027310950106209956,
+        "estimate_attitude_rms_deg": 0.010257728023453287,
+        "quaternion_norm_error": 1.1102230246251565e-16
+      },
+      "flight_metrics": {
+        "tracking_rms_m": 0.02189595136839151,
+        "tracking_max_m": 0.05838154998326563,
+        "maximum_speed_mps": 0.21144508603478723,
+        "maximum_airborne_acceleration_mps2": 0.101356646144691,
+        "maximum_tilt_deg": 0.5921900213970015,
+        "maximum_attitude_error_deg": 0.32407262160541395,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.024890106351655592,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.18,
+        "reference_acceleration_mps2": 0.0745522800053014,
+        "reference_jerk_mps3": 0.10461377344495593,
+        "arrival_error_m": 0.024496605872391535,
+        "arrival_speed_mps": 0.030102543523952224,
+        "hover_tail_rms_m": 0.020814006914270367,
+        "estimate_position_max_m": 0.008874214669250953,
+        "estimate_velocity_max_mps": 0.012532049545121566,
+        "estimate_attitude_max_deg": 0.11393904671830139,
+        "estimate_angular_velocity_max_radps": 0.004103279936806951,
+        "estimate_position_rms_m": 0.0024596709880509615,
+        "estimate_velocity_rms_mps": 0.0027310950106209956,
+        "estimate_attitude_rms_deg": 0.010257728023453287,
+        "quaternion_norm_error": 1.1102230246251565e-16,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 0.009966896819570935,
+        "landing_missing_contact_pads": 0
+      },
+      "outcome": "FULL_FLIGHT_PASS",
+      "transport_audit": {
+        "status": "PASS",
+        "baseline_prefix_bit_identical_through_s": 60.0,
+        "baseline_prefix_intervals": 60000,
+        "baseline_prefix_sha256": "0ffc88b234ac34c7a91abd42ca3677982f43bb0dfec98ca30b435cce33b117b5",
+        "baseline_case_id": "forest_l2_speed_018_medium",
+        "classification": "FULL_FLIGHT_PASS",
+        "no_control_after_refusal_verified": false,
+        "delayed_fusion_supported": true,
+        "delayed_updates_verified": 3222,
+        "delayed_fusion_report": {
+          "delayed_updates": 3222,
+          "replayed_intervals": 16110,
+          "retained_imu_boundaries": 9,
+          "maximum_delay_s": 0.04
+        }
+      },
+      "transport_report": {
+        "estimator_status": "READY",
+        "rejected_at_s": null,
+        "pending_fixes": 0
+      },
+      "startup_audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "6ce4dccea1f3475bb7bbd1e18e082765330b5da98fdefb90e7a14e73800a2e62",
+        "startup_control_samples": 200,
+        "maximum_airborne_acceleration_mps2": 0.101356646144691,
+        "peak_time_s": 179.32500000000002,
+        "force_based_airborne_definition_unchanged": true
+      },
+      "delayed_fusion_report": {
+        "delayed_updates": 3222,
+        "replayed_intervals": 16110,
+        "retained_imu_boundaries": 9,
+        "maximum_delay_s": 0.04
+      }
+    },
+    {
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_speed_018_medium_repeat",
+      "id": "forest_l2_delayed_delay020_repeat",
+      "seed": 20261021082,
+      "status": "COMPLETED",
+      "sim_time_s": 221.071,
+      "position_rejections": [
+        {
+          "time_s": 8.5,
+          "nis": 17.044650421182617
+        },
+        {
+          "time_s": 83.22,
+          "nis": 17.018259844424627
+        },
+        {
+          "time_s": 145.07,
+          "nis": 16.834614098525243
+        },
+        {
+          "time_s": 146.97,
+          "nis": 17.581671176926935
+        }
+      ],
+      "state_sha256": "961fee07c61128201e75ecf907fd111e98c43024dc77987b4308d87ca4e8ff5e",
+      "noise_trace_sha256": "c84d3d5adf1c5fdac88488b92f08d356dbf64e296cd273ddd919cee5d282818d",
+      "repeat_identical": true,
+      "forest_solids_verified": 68,
+      "minimum_clearance_m": 1.3071196772421647,
+      "reference_length_m": 11.828427124746192,
+      "estimation_metrics": {
+        "estimate_position_max_m": 0.008874214669250953,
+        "estimate_velocity_max_mps": 0.012532049545121566,
+        "estimate_attitude_max_deg": 0.11393904671830139,
+        "estimate_angular_velocity_max_radps": 0.004103279936806951,
+        "estimate_position_rms_m": 0.0024596709880509615,
+        "estimate_velocity_rms_mps": 0.0027310950106209956,
+        "estimate_attitude_rms_deg": 0.010257728023453287,
+        "quaternion_norm_error": 1.1102230246251565e-16
+      },
+      "flight_metrics": {
+        "tracking_rms_m": 0.02189595136839151,
+        "tracking_max_m": 0.05838154998326563,
+        "maximum_speed_mps": 0.21144508603478723,
+        "maximum_airborne_acceleration_mps2": 0.101356646144691,
+        "maximum_tilt_deg": 0.5921900213970015,
+        "maximum_attitude_error_deg": 0.32407262160541395,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.024890106351655592,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.18,
+        "reference_acceleration_mps2": 0.0745522800053014,
+        "reference_jerk_mps3": 0.10461377344495593,
+        "arrival_error_m": 0.024496605872391535,
+        "arrival_speed_mps": 0.030102543523952224,
+        "hover_tail_rms_m": 0.020814006914270367,
+        "estimate_position_max_m": 0.008874214669250953,
+        "estimate_velocity_max_mps": 0.012532049545121566,
+        "estimate_attitude_max_deg": 0.11393904671830139,
+        "estimate_angular_velocity_max_radps": 0.004103279936806951,
+        "estimate_position_rms_m": 0.0024596709880509615,
+        "estimate_velocity_rms_mps": 0.0027310950106209956,
+        "estimate_attitude_rms_deg": 0.010257728023453287,
+        "quaternion_norm_error": 1.1102230246251565e-16,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 0.009966896819570935,
+        "landing_missing_contact_pads": 0
+      },
+      "outcome": "FULL_FLIGHT_PASS",
+      "transport_audit": {
+        "status": "PASS",
+        "baseline_prefix_bit_identical_through_s": 60.0,
+        "baseline_prefix_intervals": 60000,
+        "baseline_prefix_sha256": "0ffc88b234ac34c7a91abd42ca3677982f43bb0dfec98ca30b435cce33b117b5",
+        "baseline_case_id": "forest_l2_speed_018_medium_repeat",
+        "classification": "FULL_FLIGHT_PASS",
+        "no_control_after_refusal_verified": false,
+        "delayed_fusion_supported": true,
+        "delayed_updates_verified": 3222,
+        "delayed_fusion_report": {
+          "delayed_updates": 3222,
+          "replayed_intervals": 16110,
+          "retained_imu_boundaries": 9,
+          "maximum_delay_s": 0.04
+        }
+      },
+      "transport_report": {
+        "estimator_status": "READY",
+        "rejected_at_s": null,
+        "pending_fixes": 0
+      },
+      "startup_audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "103c3f9f6423f7e694fd54c4360a9c0abf3c2b2cdd203014ab4c0485784143d2",
+        "startup_control_samples": 200,
+        "maximum_airborne_acceleration_mps2": 0.101356646144691,
+        "peak_time_s": 179.32500000000002,
+        "force_based_airborne_definition_unchanged": true
+      },
+      "delayed_fusion_report": {
+        "delayed_updates": 3222,
+        "replayed_intervals": 16110,
+        "retained_imu_boundaries": 9,
+        "maximum_delay_s": 0.04
+      }
+    },
+    {
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_speed_018_medium_seed2",
+      "id": "forest_l2_delayed_delay020_seed2",
+      "seed": 20261021083,
+      "status": "COMPLETED",
+      "sim_time_s": 218.52100000000002,
+      "position_rejections": [
+        {
+          "time_s": 153.17000000000002,
+          "nis": 20.035523239204824
+        },
+        {
+          "time_s": 154.07,
+          "nis": 16.929641780103854
+        },
+        {
+          "time_s": 163.42000000000002,
+          "nis": 18.14564586211738
+        }
+      ],
+      "state_sha256": "e5113c4e958d31f755b6e6efeff3859c570b39a1efdb16092bb3ac13320770e0",
+      "noise_trace_sha256": "7893601f7a4a131937d538bc0d842f5a22d532759bc1dfb84d1c220c01057dae",
+      "repeat_identical": null,
+      "forest_solids_verified": 68,
+      "minimum_clearance_m": 1.3040832764356336,
+      "reference_length_m": 11.828427124746192,
+      "estimation_metrics": {
+        "estimate_position_max_m": 0.006267376577126335,
+        "estimate_velocity_max_mps": 0.014557265696399348,
+        "estimate_attitude_max_deg": 0.2033073002665183,
+        "estimate_angular_velocity_max_radps": 0.0035781486819202782,
+        "estimate_position_rms_m": 0.002447578280340411,
+        "estimate_velocity_rms_mps": 0.0027516106088436567,
+        "estimate_attitude_rms_deg": 0.01431765189084405,
+        "quaternion_norm_error": 1.1102230246251565e-16
+      },
+      "flight_metrics": {
+        "tracking_rms_m": 0.022290435509611177,
+        "tracking_max_m": 0.05740586336024075,
+        "maximum_speed_mps": 0.21466484708606423,
+        "maximum_airborne_acceleration_mps2": 0.10197033403485563,
+        "maximum_tilt_deg": 0.595574006911555,
+        "maximum_attitude_error_deg": 0.32255746426196097,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.024912173471163413,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.18,
+        "reference_acceleration_mps2": 0.0745522800053014,
+        "reference_jerk_mps3": 0.10461377344495411,
+        "arrival_error_m": 0.017667370022274493,
+        "arrival_speed_mps": 0.03078371648064556,
+        "hover_tail_rms_m": 0.014214925977387922,
+        "estimate_position_max_m": 0.006267376577126335,
+        "estimate_velocity_max_mps": 0.014557265696399348,
+        "estimate_attitude_max_deg": 0.2033073002665183,
+        "estimate_angular_velocity_max_radps": 0.0035781486819202782,
+        "estimate_position_rms_m": 0.002447578280340411,
+        "estimate_velocity_rms_mps": 0.0027516106088436567,
+        "estimate_attitude_rms_deg": 0.01431765189084405,
+        "quaternion_norm_error": 1.1102230246251565e-16,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 0.009964251349646736,
+        "landing_missing_contact_pads": 0
+      },
+      "outcome": "FULL_FLIGHT_PASS",
+      "transport_audit": {
+        "status": "PASS",
+        "baseline_prefix_bit_identical_through_s": 60.0,
+        "baseline_prefix_intervals": 60000,
+        "baseline_prefix_sha256": "e603bf77cb06a7715f62b0821319daf386c0c0cb74767ef51191870ae4e28970",
+        "baseline_case_id": "forest_l2_speed_018_medium_seed2",
+        "classification": "FULL_FLIGHT_PASS",
+        "no_control_after_refusal_verified": false,
+        "delayed_fusion_supported": true,
+        "delayed_updates_verified": 3171,
+        "delayed_fusion_report": {
+          "delayed_updates": 3171,
+          "replayed_intervals": 15855,
+          "retained_imu_boundaries": 9,
+          "maximum_delay_s": 0.04
+        }
+      },
+      "transport_report": {
+        "estimator_status": "READY",
+        "rejected_at_s": null,
+        "pending_fixes": 0
+      },
+      "startup_audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "bb31cd9d90d81385e569d16169a3bc6b53928d66af6ec37a3aa19266ea85eafe",
+        "startup_control_samples": 200,
+        "maximum_airborne_acceleration_mps2": 0.10197033403485563,
+        "peak_time_s": 50.366,
+        "force_based_airborne_definition_unchanged": true
+      },
+      "delayed_fusion_report": {
+        "delayed_updates": 3171,
+        "replayed_intervals": 15855,
+        "retained_imu_boundaries": 9,
+        "maximum_delay_s": 0.04
+      }
+    },
+    {
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_speed_018_medium_seed3",
+      "id": "forest_l2_delayed_delay020_seed3",
+      "seed": 20261021084,
+      "status": "COMPLETED",
+      "sim_time_s": 217.27100000000002,
+      "position_rejections": [
+        {
+          "time_s": 47.65,
+          "nis": 20.84730546958309
+        },
+        {
+          "time_s": 103.62,
+          "nis": 17.909982995850193
+        },
+        {
+          "time_s": 181.12,
+          "nis": 16.658829086736013
+        },
+        {
+          "time_s": 205.32,
+          "nis": 16.441361710185223
+        }
+      ],
+      "state_sha256": "56e085fb5631d3d3fca06c6c053baac289ca0eabfad59e29ec3b20d306cc4c60",
+      "noise_trace_sha256": "d9281c870e7bc4c965b1b9f3513d0fdbfc1386cfd7075a2642043cf474b7e0ac",
+      "repeat_identical": null,
+      "forest_solids_verified": 68,
+      "minimum_clearance_m": 1.3026551942587243,
+      "reference_length_m": 11.828427124746192,
+      "estimation_metrics": {
+        "estimate_position_max_m": 0.006918354703572299,
+        "estimate_velocity_max_mps": 0.012482048800920575,
+        "estimate_attitude_max_deg": 0.11296872632274135,
+        "estimate_angular_velocity_max_radps": 0.0037271681286552678,
+        "estimate_position_rms_m": 0.002447417227465401,
+        "estimate_velocity_rms_mps": 0.0027340758086924787,
+        "estimate_attitude_rms_deg": 0.01082125805369961,
+        "quaternion_norm_error": 1.1102230246251565e-16
+      },
+      "flight_metrics": {
+        "tracking_rms_m": 0.022889344549470173,
+        "tracking_max_m": 0.05663032894358308,
+        "maximum_speed_mps": 0.21218849602149073,
+        "maximum_airborne_acceleration_mps2": 0.10211497560793707,
+        "maximum_tilt_deg": 0.5966217711859816,
+        "maximum_attitude_error_deg": 0.3286064984860478,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.021477343617950714,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.18,
+        "reference_acceleration_mps2": 0.0745522800053014,
+        "reference_jerk_mps3": 0.10461377344495593,
+        "arrival_error_m": 0.022145301807808576,
+        "arrival_speed_mps": 0.031109942447290654,
+        "hover_tail_rms_m": 0.017642511243172235,
+        "estimate_position_max_m": 0.006918354703572299,
+        "estimate_velocity_max_mps": 0.012482048800920575,
+        "estimate_attitude_max_deg": 0.11296872632274135,
+        "estimate_angular_velocity_max_radps": 0.0037271681286552678,
+        "estimate_position_rms_m": 0.002447417227465401,
+        "estimate_velocity_rms_mps": 0.0027340758086924787,
+        "estimate_attitude_rms_deg": 0.01082125805369961,
+        "quaternion_norm_error": 1.1102230246251565e-16,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 0.009959262700596891,
+        "landing_missing_contact_pads": 0
+      },
+      "outcome": "FULL_FLIGHT_PASS",
+      "transport_audit": {
+        "status": "PASS",
+        "baseline_prefix_bit_identical_through_s": 60.0,
+        "baseline_prefix_intervals": 60000,
+        "baseline_prefix_sha256": "f039ad349d98dc563d0b3a9cce4faaa834b49be2e9740ef0b3220c7610221785",
+        "baseline_case_id": "forest_l2_speed_018_medium_seed3",
+        "classification": "FULL_FLIGHT_PASS",
+        "no_control_after_refusal_verified": false,
+        "delayed_fusion_supported": true,
+        "delayed_updates_verified": 3146,
+        "delayed_fusion_report": {
+          "delayed_updates": 3146,
+          "replayed_intervals": 15730,
+          "retained_imu_boundaries": 9,
+          "maximum_delay_s": 0.04
+        }
+      },
+      "transport_report": {
+        "estimator_status": "READY",
+        "rejected_at_s": null,
+        "pending_fixes": 0
+      },
+      "startup_audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "e8d07b3cb9f2899de91459350e70e4dfe72a0e97a66b090d71233705e5843715",
+        "startup_control_samples": 200,
+        "maximum_airborne_acceleration_mps2": 0.10211497560793707,
+        "peak_time_s": 50.72,
+        "force_based_airborne_definition_unchanged": true
+      },
+      "delayed_fusion_report": {
+        "delayed_updates": 3146,
+        "replayed_intervals": 15730,
+        "retained_imu_boundaries": 9,
+        "maximum_delay_s": 0.04
+      }
+    },
+    {
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_speed_018_medium",
+      "id": "forest_l2_delayed_delay100",
+      "seed": 20261021082,
+      "status": "FAILED",
+      "sim_time_s": 60.1,
+      "position_rejections": [
+        {
+          "time_s": 8.5,
+          "nis": 17.044650421182617
+        }
+      ],
+      "state_sha256": "6d16adc25e9d3f26b890824aeddbdb6c65cb17bed9f3b33ec53596603287465c",
+      "noise_trace_sha256": "33253bbf8dc2938bfc1c888305d95c032a5316443bb6f5efe40c09a37284bbbd",
+      "repeat_identical": null,
+      "forest_solids_verified": 68,
+      "minimum_clearance_m": 1.4237558986081549,
+      "reference_length_m": null,
+      "estimation_metrics": {
+        "estimate_position_max_m": 0.008874214669250953,
+        "estimate_velocity_max_mps": 0.012532049545121566,
+        "estimate_attitude_max_deg": 0.11393904671830139,
+        "estimate_angular_velocity_max_radps": 0.0031646579074426917,
+        "estimate_position_rms_m": 0.0025301394442568837,
+        "estimate_velocity_rms_mps": 0.003011456343608723,
+        "estimate_attitude_rms_deg": 0.01400867529989675,
+        "quaternion_norm_error": 1.1102230246251565e-16
+      },
+      "flight_metrics": {
+        "exception": "NavigationEstimateRejected('Position delay exceeds bounded replay horizon')"
+      },
+      "outcome": "EXPECTED_ESTIMATOR_REFUSAL_NOT_LANDING_PASS",
+      "transport_audit": {
+        "status": "PASS",
+        "baseline_prefix_bit_identical_through_s": 60.0,
+        "baseline_prefix_intervals": 60000,
+        "baseline_prefix_sha256": "0ffc88b234ac34c7a91abd42ca3677982f43bb0dfec98ca30b435cce33b117b5",
+        "baseline_case_id": "forest_l2_speed_018_medium",
+        "classification": "EXPECTED_ESTIMATOR_REFUSAL_NOT_A_SAFE_LANDING",
+        "no_control_after_refusal_verified": true,
+        "delayed_fusion_supported": true,
+        "delayed_updates_verified": 0,
+        "delayed_fusion_report": {
+          "delayed_updates": 0,
+          "replayed_intervals": 0,
+          "retained_imu_boundaries": 9,
+          "maximum_delay_s": 0.04
+        }
+      },
+      "transport_report": {
+        "estimator_status": "INVALID",
+        "rejected_at_s": 60.1,
+        "pending_fixes": 2
+      },
+      "startup_audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "15536a97b2f43d446840f2e943f34e25da1b2fa9e61234147a7ce09717139cc8",
+        "startup_control_samples": 200,
+        "maximum_airborne_acceleration_mps2": 0.09690147663576604,
+        "peak_time_s": 50.84,
+        "force_based_airborne_definition_unchanged": true
+      },
+      "delayed_fusion_report": {
+        "delayed_updates": 0,
+        "replayed_intervals": 0,
+        "retained_imu_boundaries": 9,
+        "maximum_delay_s": 0.04
+      }
+    },
+    {
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_speed_018_medium",
+      "id": "forest_l2_delayed_drop200",
+      "seed": 20261021082,
+      "status": "FAILED",
+      "sim_time_s": 60.105000000000004,
+      "position_rejections": [
+        {
+          "time_s": 8.5,
+          "nis": 17.044650421182617
+        }
+      ],
+      "state_sha256": "dad43fece0704a884b884acc209b27c554b71730a49172c16c1f18e2d0797e2f",
+      "noise_trace_sha256": "994b32ab7adbc5a078da9c029022ac957fe6461813a90dce6f2fec4257976fff",
+      "repeat_identical": null,
+      "forest_solids_verified": 68,
+      "minimum_clearance_m": 1.4237558986081549,
+      "reference_length_m": null,
+      "estimation_metrics": {
+        "estimate_position_max_m": 0.008874214669250953,
+        "estimate_velocity_max_mps": 0.012532049545121566,
+        "estimate_attitude_max_deg": 0.11393904671830139,
+        "estimate_angular_velocity_max_radps": 0.0031646579074426917,
+        "estimate_position_rms_m": 0.0025303582196834875,
+        "estimate_velocity_rms_mps": 0.0030114609577674327,
+        "estimate_attitude_rms_deg": 0.014008599321729697,
+        "quaternion_norm_error": 1.1102230246251565e-16
+      },
+      "flight_metrics": {
+        "exception": "NavigationEstimateRejected('Position or heading aiding is stale')"
+      },
+      "outcome": "EXPECTED_ESTIMATOR_REFUSAL_NOT_LANDING_PASS",
+      "transport_audit": {
+        "status": "PASS",
+        "baseline_prefix_bit_identical_through_s": 60.0,
+        "baseline_prefix_intervals": 60000,
+        "baseline_prefix_sha256": "0ffc88b234ac34c7a91abd42ca3677982f43bb0dfec98ca30b435cce33b117b5",
+        "baseline_case_id": "forest_l2_speed_018_medium",
+        "classification": "EXPECTED_ESTIMATOR_REFUSAL_NOT_A_SAFE_LANDING",
+        "no_control_after_refusal_verified": true,
+        "delayed_fusion_supported": true,
+        "delayed_updates_verified": 0,
+        "delayed_fusion_report": {
+          "delayed_updates": 0,
+          "replayed_intervals": 0,
+          "retained_imu_boundaries": 9,
+          "maximum_delay_s": 0.04
+        }
+      },
+      "transport_report": {
+        "estimator_status": "INVALID",
+        "rejected_at_s": 60.105000000000004,
+        "pending_fixes": 0
+      },
+      "startup_audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "cec3053f4c73df6f7ef44885d05196c93ef7254b9c542b256dcc6cbdef7b02a4",
+        "startup_control_samples": 200,
+        "maximum_airborne_acceleration_mps2": 0.09690147663576604,
+        "peak_time_s": 50.84,
+        "force_based_airborne_definition_unchanged": true
+      },
+      "delayed_fusion_report": {
+        "delayed_updates": 0,
+        "replayed_intervals": 0,
+        "retained_imu_boundaries": 9,
+        "maximum_delay_s": 0.04
+      }
+    },
+    {
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_speed_018_medium",
+      "id": "forest_l2_delayed_zero",
+      "seed": 20261021082,
+      "status": "COMPLETED",
+      "sim_time_s": 221.05100000000002,
+      "position_rejections": [
+        {
+          "time_s": 8.5,
+          "nis": 17.044650421182617
+        },
+        {
+          "time_s": 83.2,
+          "nis": 17.01826187987491
+        },
+        {
+          "time_s": 145.05,
+          "nis": 16.834629647436245
+        },
+        {
+          "time_s": 146.95000000000002,
+          "nis": 17.58166981992061
+        }
+      ],
+      "state_sha256": "f41c54bb35a720149c57eb109e8b344d9440566d1d6dfc182719d94e07ce61df",
+      "noise_trace_sha256": "608c4c86957eb61f4a53b766e8f56d245f9e2f91a895e7fac272ddf8b5476081",
+      "repeat_identical": null,
+      "forest_solids_verified": 68,
+      "minimum_clearance_m": 1.3072105799015776,
+      "reference_length_m": 11.828427124746192,
+      "estimation_metrics": {
+        "estimate_position_max_m": 0.008874214669250953,
+        "estimate_velocity_max_mps": 0.012532049545121566,
+        "estimate_attitude_max_deg": 0.11393904671830139,
+        "estimate_angular_velocity_max_radps": 0.004103279936806951,
+        "estimate_position_rms_m": 0.0024313113222712134,
+        "estimate_velocity_rms_mps": 0.002714369080668374,
+        "estimate_attitude_rms_deg": 0.010249605967498772,
+        "quaternion_norm_error": 1.1102230246251565e-16
+      },
+      "flight_metrics": {
+        "tracking_rms_m": 0.021846239971740736,
+        "tracking_max_m": 0.058347764501860556,
+        "maximum_speed_mps": 0.211406933575205,
+        "maximum_airborne_acceleration_mps2": 0.1014108400025216,
+        "maximum_tilt_deg": 0.5924911561669417,
+        "maximum_attitude_error_deg": 0.3282880401586901,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.024948048591257356,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.18,
+        "reference_acceleration_mps2": 0.0745522800053014,
+        "reference_jerk_mps3": 0.10461377344495593,
+        "arrival_error_m": 0.024232492534244157,
+        "arrival_speed_mps": 0.030078386596125863,
+        "hover_tail_rms_m": 0.020510058391631083,
+        "estimate_position_max_m": 0.008874214669250953,
+        "estimate_velocity_max_mps": 0.012532049545121566,
+        "estimate_attitude_max_deg": 0.11393904671830139,
+        "estimate_angular_velocity_max_radps": 0.004103279936806951,
+        "estimate_position_rms_m": 0.0024313113222712134,
+        "estimate_velocity_rms_mps": 0.002714369080668374,
+        "estimate_attitude_rms_deg": 0.010249605967498772,
+        "quaternion_norm_error": 1.1102230246251565e-16,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 0.00996488097262021,
+        "landing_missing_contact_pads": 0
+      },
+      "outcome": "FULL_FLIGHT_PASS",
+      "transport_audit": {
+        "status": "PASS",
+        "baseline_prefix_bit_identical_through_s": 60.0,
+        "baseline_prefix_intervals": 60000,
+        "baseline_prefix_sha256": "0ffc88b234ac34c7a91abd42ca3677982f43bb0dfec98ca30b435cce33b117b5",
+        "baseline_case_id": "forest_l2_speed_018_medium",
+        "classification": "FULL_FLIGHT_PASS",
+        "no_control_after_refusal_verified": false,
+        "delayed_fusion_supported": true,
+        "delayed_updates_verified": 0,
+        "delayed_fusion_report": {
+          "delayed_updates": 0,
+          "replayed_intervals": 0,
+          "retained_imu_boundaries": 9,
+          "maximum_delay_s": 0.04
+        }
+      },
+      "transport_report": {
+        "estimator_status": "READY",
+        "rejected_at_s": null,
+        "pending_fixes": 0
+      },
+      "startup_audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "da4e0daa22621fb55a8cbda67a5e0600fa57df52e2e6e1641b8503d7345a5b9b",
+        "startup_control_samples": 200,
+        "maximum_airborne_acceleration_mps2": 0.1014108400025216,
+        "peak_time_s": 179.32500000000002,
+        "force_based_airborne_definition_unchanged": true
+      },
+      "delayed_fusion_report": {
+        "delayed_updates": 0,
+        "replayed_intervals": 0,
+        "retained_imu_boundaries": 9,
+        "maximum_delay_s": 0.04
+      }
+    }
+  ],
+  "limitations": [
+    "20ms position delay from 60s, three fixed seeds and repeat on existing L2 at .18m/s. Zero-delay exact legacy control; 100ms beyond the 40ms window and 200ms loss remain expected estimator refusals. No safe landing after invalidation.",
+    "Ideal heading/depth, known zero biases and original 24-view scan-head assumption.",
+    "No real GPS, wind, complex networks, real camera or hardware validation; only the declared synthetic transport faults were tested."
+  ],
+  "baseline_prefix_comparison": [
+    {
+      "id": "forest_l2_delayed_delay020_seed3",
+      "status": "PASS",
+      "baseline_prefix_bit_identical_through_s": 60.0,
+      "baseline_prefix_intervals": 60000,
+      "baseline_prefix_sha256": "f039ad349d98dc563d0b3a9cce4faaa834b49be2e9740ef0b3220c7610221785",
+      "baseline_case_id": "forest_l2_speed_018_medium_seed3",
+      "classification": "FULL_FLIGHT_PASS",
+      "no_control_after_refusal_verified": false,
+      "delayed_fusion_supported": true,
+      "delayed_updates_verified": 3146,
+      "delayed_fusion_report": {
+        "delayed_updates": 3146,
+        "replayed_intervals": 15730,
+        "retained_imu_boundaries": 9,
+        "maximum_delay_s": 0.04
+      }
+    },
+    {
+      "id": "forest_l2_delayed_delay020_seed2",
+      "status": "PASS",
+      "baseline_prefix_bit_identical_through_s": 60.0,
+      "baseline_prefix_intervals": 60000,
+      "baseline_prefix_sha256": "e603bf77cb06a7715f62b0821319daf386c0c0cb74767ef51191870ae4e28970",
+      "baseline_case_id": "forest_l2_speed_018_medium_seed2",
+      "classification": "FULL_FLIGHT_PASS",
+      "no_control_after_refusal_verified": false,
+      "delayed_fusion_supported": true,
+      "delayed_updates_verified": 3171,
+      "delayed_fusion_report": {
+        "delayed_updates": 3171,
+        "replayed_intervals": 15855,
+        "retained_imu_boundaries": 9,
+        "maximum_delay_s": 0.04
+      }
+    },
+    {
+      "id": "forest_l2_delayed_delay020_repeat",
+      "status": "PASS",
+      "baseline_prefix_bit_identical_through_s": 60.0,
+      "baseline_prefix_intervals": 60000,
+      "baseline_prefix_sha256": "0ffc88b234ac34c7a91abd42ca3677982f43bb0dfec98ca30b435cce33b117b5",
+      "baseline_case_id": "forest_l2_speed_018_medium_repeat",
+      "classification": "FULL_FLIGHT_PASS",
+      "no_control_after_refusal_verified": false,
+      "delayed_fusion_supported": true,
+      "delayed_updates_verified": 3222,
+      "delayed_fusion_report": {
+        "delayed_updates": 3222,
+        "replayed_intervals": 16110,
+        "retained_imu_boundaries": 9,
+        "maximum_delay_s": 0.04
+      }
+    },
+    {
+      "id": "forest_l2_delayed_delay020",
+      "status": "PASS",
+      "baseline_prefix_bit_identical_through_s": 60.0,
+      "baseline_prefix_intervals": 60000,
+      "baseline_prefix_sha256": "0ffc88b234ac34c7a91abd42ca3677982f43bb0dfec98ca30b435cce33b117b5",
+      "baseline_case_id": "forest_l2_speed_018_medium",
+      "classification": "FULL_FLIGHT_PASS",
+      "no_control_after_refusal_verified": false,
+      "delayed_fusion_supported": true,
+      "delayed_updates_verified": 3222,
+      "delayed_fusion_report": {
+        "delayed_updates": 3222,
+        "replayed_intervals": 16110,
+        "retained_imu_boundaries": 9,
+        "maximum_delay_s": 0.04
+      }
+    },
+    {
+      "id": "forest_l2_delayed_delay100",
+      "status": "PASS",
+      "baseline_prefix_bit_identical_through_s": 60.0,
+      "baseline_prefix_intervals": 60000,
+      "baseline_prefix_sha256": "0ffc88b234ac34c7a91abd42ca3677982f43bb0dfec98ca30b435cce33b117b5",
+      "baseline_case_id": "forest_l2_speed_018_medium",
+      "classification": "EXPECTED_ESTIMATOR_REFUSAL_NOT_A_SAFE_LANDING",
+      "no_control_after_refusal_verified": true,
+      "delayed_fusion_supported": true,
+      "delayed_updates_verified": 0,
+      "delayed_fusion_report": {
+        "delayed_updates": 0,
+        "replayed_intervals": 0,
+        "retained_imu_boundaries": 9,
+        "maximum_delay_s": 0.04
+      }
+    },
+    {
+      "id": "forest_l2_delayed_drop200",
+      "status": "PASS",
+      "baseline_prefix_bit_identical_through_s": 60.0,
+      "baseline_prefix_intervals": 60000,
+      "baseline_prefix_sha256": "0ffc88b234ac34c7a91abd42ca3677982f43bb0dfec98ca30b435cce33b117b5",
+      "baseline_case_id": "forest_l2_speed_018_medium",
+      "classification": "EXPECTED_ESTIMATOR_REFUSAL_NOT_A_SAFE_LANDING",
+      "no_control_after_refusal_verified": true,
+      "delayed_fusion_supported": true,
+      "delayed_updates_verified": 0,
+      "delayed_fusion_report": {
+        "delayed_updates": 0,
+        "replayed_intervals": 0,
+        "retained_imu_boundaries": 9,
+        "maximum_delay_s": 0.04
+      }
+    },
+    {
+      "id": "forest_l2_delayed_zero",
+      "status": "PASS",
+      "baseline_prefix_bit_identical_through_s": 60.0,
+      "baseline_prefix_intervals": 60000,
+      "baseline_prefix_sha256": "0ffc88b234ac34c7a91abd42ca3677982f43bb0dfec98ca30b435cce33b117b5",
+      "baseline_case_id": "forest_l2_speed_018_medium",
+      "classification": "FULL_FLIGHT_PASS",
+      "no_control_after_refusal_verified": false,
+      "delayed_fusion_supported": true,
+      "delayed_updates_verified": 0,
+      "delayed_fusion_report": {
+        "delayed_updates": 0,
+        "replayed_intervals": 0,
+        "retained_imu_boundaries": 9,
+        "maximum_delay_s": 0.04
+      }
+    }
+  ],
+  "delayed_fusion_supported": true,
+  "maximum_position_delay_s": 0.04,
+  "refusals_are_not_safe_landings": true,
+  "unity": {
+    "status": "PASS",
+    "source_sha256": "84c0fdd62f3e7f7351ccfc631e5b26dd80bad1174b7e6a9129ff20adbbb47e6a",
+    "comparison": {
+      "status": "PASS",
+      "recorded_fixtures": 501,
+      "live_samples_matched": 6504,
+      "source_mode": "OBSERVED_MAP_ESTIMATED_NAVIGATION_REPLAY",
+      "maximum_position_error_m": 3.651147928649449e-06,
+      "maximum_attitude_error_rad": 1.6347972828436868e-08,
+      "maximum_time_error_s": 2.842170943040401e-14,
+      "world_frames_matched": 6504,
+      "maximum_world_geometry_error_m": 6.881713865425354e-07,
+      "world_scene_revisions_matched": 1134,
+      "observed_point_frames_matched": 15,
+      "forest_frames_matched": 6504,
+      "forest_layer_modes_checked": [
+        false,
+        true
+      ],
+      "displayed_mission_states": [
+        "COMPLETED",
+        "HOVER",
+        "LAND",
+        "NAVIGATE",
+        "READY",
+        "REPLAN",
+        "TAKEOFF"
+      ],
+      "patrol_targets_checked": [],
+      "patrol_phases_checked": [],
+      "screenshots": [
+        "offline-initial.png",
+        "offline-replay.png",
+        "live-running.png",
+        "live-disconnected.png",
+        "forest-flight.png",
+        "forest-completed.png",
+        "forest-audit.png"
+      ]
+    },
+    "version": "6000.3.15f1",
+    "video_sha256": "cc2fca85da551207bde67cbedcfe632e84f69876dacaa643e88272b19dcd2bcb",
+    "video_frames": 756,
+    "terminal_state": "COMPLETED"
+  }
+}

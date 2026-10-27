@@ -188,7 +188,9 @@ def audit(
     assert length <= 20.0 and planning_wall <= 2.0
     result = {
         "status": "PASS",
-        "scope": "L2_POSITION_TRANSPORT_CHARACTERIZATION_NOT_G7"
+        "scope": "BOUNDED_DELAYED_POSITION_FUSION_NOT_G7"
+        if "delayed_position_fusion" in protocol
+        else "L2_POSITION_TRANSPORT_CHARACTERIZATION_NOT_G7"
         if "position_transport_experiment" in protocol
         else "GUARDED_FOREST_L2_SPEED_DEVELOPMENT_NOT_G7"
         if "forest_speed_experiment" in protocol

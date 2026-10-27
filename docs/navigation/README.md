@@ -253,3 +253,8 @@ and noise draws: one 50ms loss burst completed for three seeds and an exact repe
 these remain FAILED partial flights, not safe landings. 134 tests, independent
 transport/estimator/physics audits and actual short-loss Unity replay/video passed.
 See [protocol](position_transport_protocol.md) and [delivery](position_transport_delivery.md).
+
+The bounded delayed-position opt-in replays the original EKF from the sample
+time to the current IMU boundary. 20ms-delay flights, zero-delay legacy identity,
+and refusal probes are recorded in [the delayed-fusion delivery](delayed_position_delivery.md).
+Physical landing after localization loss remains unsupported.

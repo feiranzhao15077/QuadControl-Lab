@@ -136,6 +136,16 @@ def run_scenario(
         PositionTransport(mission.protocol["position_transport"], estimated_protocol["imu_dt_s"])
         estimated_protocol["position_transport"] = dict(mission.protocol["position_transport"])
         estimated_protocol["experiment_kind"] = "POSITION_TRANSPORT_CHARACTERIZATION_NOT_G7"
+    if mission and "delayed_position_fusion" in mission.protocol:
+        if not estimated or "position_transport" not in estimated_protocol:
+            raise ValueError("Delayed fusion requires the declared position transport path")
+        from estimation.navigation.delayed import validate_delay_config
+
+        validate_delay_config(mission.protocol["delayed_position_fusion"])
+        estimated_protocol["estimator"]["delayed_position_fusion"] = dict(
+            mission.protocol["delayed_position_fusion"]
+        )
+        estimated_protocol["experiment_kind"] = "BOUNDED_DELAYED_POSITION_FUSION_NOT_G7"
     params = load_params(ROOT / "configs/quad_params.yaml")
     dt = protocol["dt_physics_s"] if dt_override is None else dt_override
     inner_dt, outer_dt = protocol["dt_inner_s"], protocol["dt_outer_s"]

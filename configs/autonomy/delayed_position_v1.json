@@ -1,0 +1,144 @@
+{
+  "protocol_id": "l2-bounded-delayed-position-v1",
+  "declared_before_flight": "2026-10-25",
+  "level": 2,
+  "reference_speed_mps": 0.18,
+  "scope": "BOUNDED_DELAYED_POSITION_FUSION_NOT_G7; 20ms position delay after 60s with three fixed seeds and repeat; zero-delay exact legacy control; 100ms outside-window and 200ms drop refusal probes. No physical recovery after invalidation.",
+  "dependencies": {
+    "configs/autonomy/guarded_covariance_v1.json": "8104ddf89a9106ce9773fd902edd99ea77f3d78f3c02caa56e24f1727b5c07ad",
+    "configs/autonomy/forest_level2.json": "eb5119ef5f84ac940a6f4c7ba09d1654688471a138925c8e73d13aef1189535e",
+    "configs/autonomy/guarded_forest_speed_v1.json": "186b4e8fbf666246529a11fd291551d50386d64a50432f7ad86d0ea1e1656dc7",
+    "results/autonomy/guarded_forest_speed_summary.json": "0ef7e09ff45d8de19380af908e8f0cd5a1ab73c2d69078435a5d3b3790f64ee3",
+    "configs/autonomy/position_transport_v1.json": "117436b31ab661793e9209aaff13be2a6ffbf3989fa36ef868ecb6ff00605855",
+    "results/autonomy/position_transport_summary.json": "3ec658c11744e69e2b829ef2602494f4e397e03c63440220f4d4f6bcb65cd3cd"
+  },
+  "baseline_summary": "results/autonomy/guarded_forest_speed_summary.json",
+  "baseline_index": "results/autonomy/guarded_forest_speed_development.json",
+  "tasks": [
+    {
+      "id": "forest_l2_delayed_delay020",
+      "base_guarded_task_id": "guard_observed_medium",
+      "seed": 20261021082,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS",
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_speed_018_medium",
+      "transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "DELAY_AFTER",
+        "start_s": 60.0,
+        "drop_duration_s": 0.0,
+        "delay_s": 0.02
+      }
+    },
+    {
+      "id": "forest_l2_delayed_delay020_seed2",
+      "base_guarded_task_id": "guard_observed_medium_seed2",
+      "seed": 20261021083,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS",
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_speed_018_medium_seed2",
+      "transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "DELAY_AFTER",
+        "start_s": 60.0,
+        "drop_duration_s": 0.0,
+        "delay_s": 0.02
+      }
+    },
+    {
+      "id": "forest_l2_delayed_delay020_seed3",
+      "base_guarded_task_id": "guard_observed_medium_seed3",
+      "seed": 20261021084,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS",
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_speed_018_medium_seed3",
+      "transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "DELAY_AFTER",
+        "start_s": 60.0,
+        "drop_duration_s": 0.0,
+        "delay_s": 0.02
+      }
+    },
+    {
+      "id": "forest_l2_delayed_delay020_repeat",
+      "base_guarded_task_id": "guard_observed_medium_repeat",
+      "seed": 20261021082,
+      "role": "repeat",
+      "expectation": "FULL_FLIGHT_PASS",
+      "repeat_of": "forest_l2_delayed_delay020",
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_speed_018_medium_repeat",
+      "transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "DELAY_AFTER",
+        "start_s": 60.0,
+        "drop_duration_s": 0.0,
+        "delay_s": 0.02
+      }
+    },
+    {
+      "id": "forest_l2_delayed_zero",
+      "base_guarded_task_id": "guard_observed_medium",
+      "seed": 20261021082,
+      "role": "primary",
+      "expectation": "FULL_FLIGHT_PASS",
+      "reference_speed_mps": 0.18,
+      "baseline_case_id": "forest_l2_speed_018_medium",
+      "transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "PASSTHROUGH",
+        "start_s": 60.0,
+        "drop_duration_s": 0.0,
+        "delay_s": 0.0
+      },
+      "full_baseline_identical": true
+    },
+    {
+      "id": "forest_l2_delayed_delay100",
+      "base_guarded_task_id": "guard_observed_medium",
+      "baseline_case_id": "forest_l2_speed_018_medium",
+      "seed": 20261021082,
+      "role": "fault_probe",
+      "reference_speed_mps": 0.18,
+      "transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "DELAY_AFTER",
+        "start_s": 60.0,
+        "drop_duration_s": 0.0,
+        "delay_s": 0.1
+      },
+      "expectation": "ESTIMATOR_REFUSAL",
+      "expected_reason": "Position delay exceeds bounded replay horizon"
+    },
+    {
+      "id": "forest_l2_delayed_drop200",
+      "base_guarded_task_id": "guard_observed_medium",
+      "baseline_case_id": "forest_l2_speed_018_medium",
+      "seed": 20261021082,
+      "role": "fault_probe",
+      "reference_speed_mps": 0.18,
+      "transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "BURST_DROP",
+        "start_s": 60.0,
+        "drop_duration_s": 0.2,
+        "delay_s": 0.0
+      },
+      "expectation": "ESTIMATOR_REFUSAL",
+      "expected_reason": "Position or heading aiding is stale"
+    }
+  ],
+  "unity_preselected_case": "forest_l2_delayed_delay020",
+  "composition": "Only explicitly enabled bounded rewind/replay changes. Original measurement timestamps, noise draws, Q/R/P0/NIS/150ms aiding age, plant/controller, geometry, .18m/s reference and all flight gates retained. Old strict transport protocol remains unchanged.",
+  "failure_policy": "Retain every record. Expected estimator refusals are failed partial flights and never safe-landing/full-flight passes. Freeze seeds and timing; no replacement. Short-drop full-flight failures remain failures.",
+  "unchanged_assumptions": "Ideal heading/depth; known zero biases; static L2 forest. Position samples must retain monotonic source times and match retained IMU boundaries. IMU and heading arrive on time. No real GPS/network/wind/camera/hardware or safe landing after localization loss.",
+  "per_process_wall_timeout_s": 7200,
+  "delayed_position_fusion": {
+    "model": "BOUNDED_POSITION_REPLAY_V1",
+    "maximum_delay_s": 0.04
+  }
+}
