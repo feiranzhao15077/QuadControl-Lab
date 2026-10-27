@@ -257,7 +257,7 @@ See [protocol](position_transport_protocol.md) and [delivery](position_transport
 The bounded delayed-position opt-in replays the original EKF from the sample
 time to the current IMU boundary. 20ms-delay flights, zero-delay legacy identity,
 and refusal probes are recorded in [the delayed-fusion delivery](delayed_position_delivery.md).
-Physical landing after localization loss remains unsupported.
+At that stage, physical landing after localization loss remained unsupported.
 
 The subsequent backup-position stopping development passed six predeclared
 evidence audits: three fixed-noise stops and one exact repeat, plus two expected
@@ -266,3 +266,11 @@ a landing. The two position measurements are independently noised simulations,
 but share IMU and heading. Actual Unity failed-mission replay and video passed.
 See [the recovery protocol](position_recovery_protocol.md) and
 [delivery](position_recovery_delivery.md).
+
+The subsequent backup-position emergency-landing development passed seven
+predeclared evidence audits: three fixed-noise landings and one exact repeat,
+plus three expected refusals for blocked descent, stale depth and backup loss
+during descent. All mission statuses remain FAILED. Unity replay and actual
+rendered video passed; see [protocol](recovery_landing_protocol.md) and
+[delivery](recovery_landing_delivery.md). These are simulated position sensors,
+shared IMU and ideal heading/depth on a known flat support plane.

@@ -167,3 +167,7 @@ See [the delayed-fusion delivery](docs/navigation/delayed_position_delivery.md).
 An opt-in simulated backup-position path now supports a certified stop and short
 hover after a primary position timeout; both-source failures still refuse further
 simulation. See [the recovery delivery](docs/navigation/position_recovery_delivery.md).
+
+The subsequent opt-in simulated recovery can certify a fresh observed descent
+corridor, land and stop the motors with a healthy backup position source. The
+original mission remains failed; see [the landing delivery](docs/navigation/recovery_landing_delivery.md).

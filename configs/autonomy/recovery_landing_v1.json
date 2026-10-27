@@ -1,0 +1,48 @@
+{
+  "protocol_id": "l2-shadow-position-certified-emergency-landing-v1",
+  "declared_before_physical_flights": "2026-10-27",
+  "scope": "SIMULATED_BACKUP_POSITION_WITH_SHARED_IMU_AND_IDEAL_HEADING; observed static-space certificate, emergency stop and landing on a known flat support plane; failure mission remains FAILED; not real flight or a new independent G7",
+  "dependencies": {
+    "configs/autonomy/position_recovery_v1.json": "d940aa099f620a942312bd949191295a6cd9244baa3c54d7032dbaa67bf7c286",
+    "results/autonomy/position_recovery_summary.json": "0ef64de2228f03a99d78ab35436c2b6df884d3e23b060b310922ea33a1dc97b5",
+    "configs/autonomy/forest_level2.json": "eb5119ef5f84ac940a6f4c7ba09d1654688471a138925c8e73d13aef1189535e"
+  },
+  "recovery_landing": {
+    "required_view_count": 24,
+    "maximum_scan_age_s": 1.25,
+    "scan_deadline_s": 12.0
+  },
+  "blocked_landing_obstacle": {
+    "id": "emergency-landing-probe-box",
+    "min_enu_m": [-3.8, -1.45, 0.0],
+    "max_enu_m": [-3.2, -0.85, 0.55],
+    "role": "OBSTACLE",
+    "color_rgb": [0.58, 0.31, 0.18]
+  },
+  "tasks": [
+    {"id": "landing_seed1", "base_recovery_case": "backup_stop_seed1", "backup_dropout_start_s": null, "depth_dropout_start_s": null, "blocked_landing": false, "expectation": "CERTIFIED_LAND_FAILED_MISSION"},
+    {"id": "landing_seed1_repeat", "base_recovery_case": "backup_stop_seed1_repeat", "backup_dropout_start_s": null, "depth_dropout_start_s": null, "blocked_landing": false, "repeat_of": "landing_seed1", "expectation": "CERTIFIED_LAND_FAILED_MISSION"},
+    {"id": "landing_seed2", "base_recovery_case": "backup_stop_seed2", "backup_dropout_start_s": null, "depth_dropout_start_s": null, "blocked_landing": false, "expectation": "CERTIFIED_LAND_FAILED_MISSION"},
+    {"id": "landing_seed3", "base_recovery_case": "backup_stop_seed3", "backup_dropout_start_s": null, "depth_dropout_start_s": null, "blocked_landing": false, "expectation": "CERTIFIED_LAND_FAILED_MISSION"},
+    {"id": "blocked_landing", "base_recovery_case": "backup_stop_seed1", "backup_dropout_start_s": null, "depth_dropout_start_s": null, "blocked_landing": true, "expectation": "UNCERTIFIED_DESCENT_REFUSAL"},
+    {"id": "depth_lost_before_landing", "base_recovery_case": "backup_stop_seed1", "backup_dropout_start_s": null, "depth_dropout_start_s": 64.0, "blocked_landing": false, "expectation": "STALE_DEPTH_REFUSAL"},
+    {"id": "backup_lost_during_landing", "base_recovery_case": "backup_stop_seed1", "backup_dropout_start_s": 70.0, "depth_dropout_start_s": null, "blocked_landing": false, "expectation": "BACKUP_LOSS_REFUSAL_DURING_LAND"}
+  ],
+  "acceptance": {
+    "minimum_surface_clearance_m": 0.25,
+    "maximum_flight_speed_mps": 0.25,
+    "maximum_tracking_error_m": 0.10,
+    "maximum_airborne_acceleration_mps2": 0.50,
+    "maximum_position_estimate_error_m": 0.05,
+    "maximum_stop_displacement_m": 0.50,
+    "maximum_stop_dwell_completion_s": 5.0,
+    "maximum_touchdown_speed_mps": 0.15,
+    "maximum_pad_penetration_m": 0.01,
+    "minimum_physical_contact_pads": 2,
+    "maximum_final_rotor_speed_radps": 1.0,
+    "prior_mission_status": "FAILED",
+    "prefix_comparison_s": 60.0,
+    "policy": "Every task retains FAILED; landing proof requires independent physical contact and motor-stop audit. Refusals must stop before the next control and physics commit, without claiming a landing."
+  },
+  "policy": "Reuse the previously frozen failover, control, Q/R/P0/NIS, 150ms aiding age, 24-view finite-range ideal depth and known flat support-plane exception. Before descent, require measured settled dwell and a new complete 24-view scan acquired after settling, then certify the full vertical swept volume using observation-derived free space and static prior certificates. Backup loss or stale depth aborts the numerical experiment. The blocked variant adds only the declared box to the sensor and audit world. After stopping, continue physical simulation to estimated contact, disarm and motor decay, then independently audit real simulated contact and rotor state. No truth feedback. Preserve every failure."
+}
