@@ -1,0 +1,48 @@
+{
+  "protocol_id": "l2-shadow-position-fault-stop-v1",
+  "declared_before_physical_flights": "2026-10-27",
+  "scope": "SIMULATED_INDEPENDENT_POSITION_BACKUP_WITH_SHARED_IMU_AND_HEADING; certified fault stop and bounded hover in existing L2 forest; not landing, G7, real GPS, independent full sensor suite or real flight",
+  "dependencies": {
+    "configs/autonomy/delayed_position_v1.json": "2d6444a5f8fa292eff9a2d1d2162f479d2ab230f02f9098a47bb42d19d3b7eef",
+    "configs/autonomy/forest_level2.json": "eb5119ef5f84ac940a6f4c7ba09d1654688471a138925c8e73d13aef1189535e",
+    "configs/autonomy/phase6_mission.json": "0a2e94876ad2dc3d2c5d5978747c142a49f53688e68650e36dcb449f72dfc32c",
+    "results/autonomy/delayed_position_summary.json": "eb1bcfa30e842cd2a3940ff43f8d1de33873851f5f03a4cfc1dac762da010555"
+  },
+  "primary_transport": {
+    "model": "POSITION_TRANSPORT_V1",
+    "mode": "BURST_DROP",
+    "start_s": 60.0,
+    "drop_duration_s": 10.0,
+    "delay_s": 0.0
+  },
+  "recovery": {
+    "model": "SHADOW_POSITION_RECOVERY_V1",
+    "backup_position_std_m": 0.005,
+    "agreement_max_age_s": 0.01,
+    "position_difference_limit_m": 0.03,
+    "velocity_difference_limit_mps": 0.05,
+    "backup_position_max_age_s": 0.05
+  },
+  "tasks": [
+    {"id": "backup_stop_seed1", "base_delayed_case": "forest_l2_delayed_drop200", "backup_seed": 20261027001, "backup_dropout_start_s": null, "expectation": "CERTIFIED_STOP_HOVER_FAILED_MISSION"},
+    {"id": "backup_stop_seed1_repeat", "base_delayed_case": "forest_l2_delayed_drop200", "backup_seed": 20261027001, "backup_dropout_start_s": null, "repeat_of": "backup_stop_seed1", "expectation": "CERTIFIED_STOP_HOVER_FAILED_MISSION"},
+    {"id": "backup_stop_seed2", "base_delayed_case": "forest_l2_delayed_delay020_seed2", "backup_seed": 20261027002, "backup_dropout_start_s": null, "expectation": "CERTIFIED_STOP_HOVER_FAILED_MISSION"},
+    {"id": "backup_stop_seed3", "base_delayed_case": "forest_l2_delayed_delay020_seed3", "backup_seed": 20261027003, "backup_dropout_start_s": null, "expectation": "CERTIFIED_STOP_HOVER_FAILED_MISSION"},
+    {"id": "both_position_sources_lost", "base_delayed_case": "forest_l2_delayed_drop200", "backup_seed": 20261027001, "backup_dropout_start_s": 60.0, "expectation": "REFUSE_BEFORE_FAILOVER"},
+    {"id": "backup_lost_after_switch", "base_delayed_case": "forest_l2_delayed_drop200", "backup_seed": 20261027001, "backup_dropout_start_s": 60.5, "expectation": "REFUSE_AFTER_FAILOVER"}
+  ],
+  "acceptance": {
+    "minimum_surface_clearance_m": 0.25,
+    "maximum_stop_displacement_m": 0.5,
+    "maximum_stop_dwell_completion_s": 5.0,
+    "maximum_final_speed_mps": 0.02,
+    "maximum_position_estimate_error_m": 0.05,
+    "maximum_flight_speed_mps": 0.25,
+    "maximum_airborne_acceleration_mps2": 0.5,
+    "prior_mission_status": "FAILED",
+    "primary_failure_policy": "POSITION_TIMEOUT_WITH_FRESH_HEADING_AND_RECENT_PRIMARY_BACKUP_AGREEMENT_ONLY",
+    "missing_backup_policy": "REJECT_BEFORE_NEXT_COMMIT",
+    "prefix_comparison_s": 60.0
+  },
+  "policy": "Primary and backup share the same noisy IMU and ideal heading. The backup is a second independently seeded 20 Hz local position sensor, not optical flow, GPS, terrain perception, or hardware. No truth is consumed outside sensor generation and audit. The fault stop uses the prior measured-space certificate. All cases retain FAILED mission status, including a verified hover; no landing is claimed. Every trial and failure is retained."
+}

@@ -146,6 +146,11 @@ def run_scenario(
             mission.protocol["delayed_position_fusion"]
         )
         estimated_protocol["experiment_kind"] = "BOUNDED_DELAYED_POSITION_FUSION_NOT_G7"
+    if mission and "position_recovery" in mission.protocol:
+        if not estimated or "delayed_position_fusion" not in mission.protocol:
+            raise ValueError("Position recovery requires the explicit delayed-fusion path")
+        estimated_protocol["position_recovery"] = dict(mission.protocol["position_recovery"])
+        estimated_protocol["experiment_kind"] = "BACKUP_POSITION_STOP_DEVELOPMENT_NOT_G7"
     params = load_params(ROOT / "configs/quad_params.yaml")
     dt = protocol["dt_physics_s"] if dt_override is None else dt_override
     inner_dt, outer_dt = protocol["dt_inner_s"], protocol["dt_outer_s"]
@@ -355,6 +360,10 @@ def run_scenario(
             if estimated
             else observe(step, committed.vector)
         )
+        if estimated and estimated_stream.recovery is not None:
+            recovery_event = estimated_stream.recovery.pop_event()
+            if recovery_event is not None:
+                mission.navigation_recovery_event(recovery_event)
         mission.sample_depth(step, committed)
         return observation
 
@@ -526,6 +535,8 @@ def run_scenario(
                 {
                     "time_s": step.time_s,
                     "source": adapted.source.value,
+                    **({"navigation_estimate_origin": estimated_stream.recovery.active}
+                       if estimated and estimated_stream.recovery is not None else {}),
                     "observation_timestamp_s": adapted.timestamp,
                     "phase": segment.phase,
                     "outer_cycle": outer.step_count,

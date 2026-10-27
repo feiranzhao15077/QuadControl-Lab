@@ -163,3 +163,7 @@ Bounded delayed-position fusion now completes 20ms delayed-fix L2 flights for
 three fixed seeds and an exact repeat. Zero delay retains the complete legacy
 state digest; out-of-window fixes and long loss still refuse.
 See [the delayed-fusion delivery](docs/navigation/delayed_position_delivery.md).
+
+An opt-in simulated backup-position path now supports a certified stop and short
+hover after a primary position timeout; both-source failures still refuse further
+simulation. See [the recovery delivery](docs/navigation/position_recovery_delivery.md).

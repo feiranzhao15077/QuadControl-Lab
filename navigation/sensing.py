@@ -34,6 +34,18 @@ class EstimatedNavigationStream:
         self.filter = navigation_estimator(
             protocol["estimator"], gravity_mps2=params.environment.gravity_mps2
         )
+        self.recovery = self.backup_sensor = self.backup_trace = None
+        if "position_recovery" in protocol:
+            from estimation.navigation.recovery import PositionFailover
+            from navigation.recovery_sensor import SimulatedBackupPosition
+
+            settings = protocol["position_recovery"]
+            self.recovery = PositionFailover(
+                self.filter, protocol["estimator"], settings,
+                gravity_mps2=params.environment.gravity_mps2,
+            )
+            self.backup_sensor = SimulatedBackupPosition(settings)
+            self.backup_trace = (journal.path / "backup-position.jsonl").open("x", encoding="utf-8")
         self.trace = (journal.path / "estimation.jsonl").open("x", encoding="utf-8")
         self.count = 0
         self.maximum = np.zeros(4)
@@ -55,7 +67,9 @@ class EstimatedNavigationStream:
             from navigation.position_transport import PositionTransport
 
             self.transport = PositionTransport(protocol["position_transport"], protocol["imu_dt_s"])
-            self.transport_trace = (journal.path / "position-transport.jsonl").open("x", encoding="utf-8")
+            self.transport_trace = (journal.path / "position-transport.jsonl").open(
+                "x", encoding="utf-8"
+            )
         if "measurement_noise" in protocol:
             from navigation.measurement_noise import WhiteMeasurementNoise
 
@@ -174,12 +188,23 @@ class EstimatedNavigationStream:
                 }
                 self.noise_trace.write(json.dumps(noise_record) + "\n")
                 self.noise_trace.flush()  # Includes the packet even if the filter rejects it.
+            backup_fix = None
+            if self.backup_sensor is not None and step.step_index % aiding_stride == 0:
+                backup_fix, backup_record = self.backup_sensor.sample(
+                    context.time_s, context.state.position_world_m
+                )
+                self.backup_trace.write(json.dumps(backup_record) + "\n")
+                self.backup_trace.flush()
             if self.transport is not None:
                 packet, transport_record = self.transport.apply(packet)
                 self.transport_trace.write(json.dumps(transport_record) + "\n")
                 self.transport_trace.flush()
                 measurement, position, heading = packet.imu, packet.position, packet.heading
-            if self.count == 0:
+            if self.recovery is not None:
+                observation = self.recovery.process(packet, backup_fix, initial=self.count == 0)
+                if self.recovery.pending_event is not None:
+                    self.journal.event(self.recovery.pending_event)
+            elif self.count == 0:
                 observation = self.filter.initialize(packet, stationary_prior=True)
             else:
                 observation = self.filter.update(packet)
@@ -217,7 +242,8 @@ class EstimatedNavigationStream:
             self.quaternion_norm_error = max(
                 self.quaternion_norm_error, abs(np.linalg.norm(estimate.attitude_wb) - 1)
             )
-            self.minimum_covariance = min(self.minimum_covariance, self.filter.minimum_eigenvalue)
+            active_filter = self.recovery.active_filter if self.recovery else self.filter
+            self.minimum_covariance = min(self.minimum_covariance, active_filter.minimum_eigenvalue)
             self.trace.write(
                 json.dumps(
                     {
@@ -233,22 +259,28 @@ class EstimatedNavigationStream:
                         if packet.delta_angle_body_rad is not None
                         else None,
                         "source": observation.source.value,
+                        **({"navigation_estimate_origin": self.recovery.active}
+                           if self.recovery is not None else {}),
                         "imu_gyro": measurement.angular_velocity_body_radps.tolist(),
                         "imu_specific_force": measurement.specific_force_body_mps2.tolist(),
                         "position_fix": position.position_enu_m.tolist() if position else None,
                         **({"position_fix_time_s": position.time_s if position else None}
                            if self.transport is not None else {}),
-                        **({"delayed_position_fusion": self.filter.fusion_record}
-                           if "delayed_position_fusion" in self.protocol["estimator"] else {}),
+                        **(
+                            {"delayed_position_fusion": self.filter.fusion_record}
+                            if "delayed_position_fusion" in self.protocol["estimator"]
+                            and (self.recovery is None or self.recovery.active == "PRIMARY")
+                            else {}
+                        ),
                         "heading_fix": heading.yaw_rad if heading else None,
                         "estimate_state": estimate.as_vector().tolist(),
                         "truth_state_audit_only": context.state.as_vector().tolist(),
                         "errors_p_v_att_omega": errors.tolist(),
-                        "minimum_covariance_eigenvalue": self.filter.minimum_eigenvalue,
+                        "minimum_covariance_eigenvalue": active_filter.minimum_eigenvalue,
                         **(
                             {
-                                "innovation_records": self.filter.innovation_records,
-                                "covariance_diagonal": np.diag(self.filter.covariance).tolist(),
+                                "innovation_records": active_filter.innovation_records,
+                                "covariance_diagonal": np.diag(active_filter.covariance).tolist(),
                             }
                             if self.protocol.get("noise_matching")
                             else {}
@@ -298,6 +330,15 @@ class EstimatedNavigationStream:
 
     def close(self):
         self.trace.close()
+        if self.backup_trace is not None:
+            self.backup_trace.close()
+            self.journal.manifest["position_recovery_report"] = {
+                "active": self.recovery.active,
+                "primary_status": self.filter.status.value,
+                "backup_status": self.recovery.backup.status.value,
+                "backup_error": self.recovery.backup_error,
+                "switch_event": self.recovery.switch_event,
+            }
         if self.noise_trace is not None:
             self.noise_trace.close()
         if self.transport_trace is not None:
