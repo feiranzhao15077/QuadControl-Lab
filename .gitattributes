@@ -25,3 +25,17 @@ tools/audit_recovery_landing.py -text
 tools/review_recovery_holdout.py -text
 tests/unit/test_recovery_holdout.py -text
 docs/navigation/recovery_holdout_protocol.md -text
+
+configs/autonomy/recovery_revision_v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/accept_recovery_revision.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/audit_recovery_revision.py -text
+tests/unit/test_recovery_revision.py -text
+docs/navigation/recovery_revision_protocol.md -text
+results/autonomy/recovery_revision_summary.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+configs/autonomy/recovery_revision_obstacle_v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/accept_recovery_obstacle.py -text
+docs/navigation/recovery_obstacle_protocol.md -text
+navigation/mission.py -text
+navigation/online.py -text
+navigation/observed_map.py -text
+navigation/world.py -text

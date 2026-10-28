@@ -110,10 +110,10 @@ def reconstruct_backup(manifest, folder, events):
     return by_time, generated, selected, switch
 
 
-def reconstruct_map(manifest, folder, events, estimates):
+def reconstruct_map(manifest, folder, events, estimates, map_type=ObservedMap):
     """Rebuild recorded depth/pose evidence and re-evaluate each published certificate."""
     protocol = manifest["mission_protocol"]
-    mapping = ObservedMap(protocol)
+    mapping = map_type(protocol)
     packets = {
         row["sequence"]: row
         for row in (json.loads(s) for s in (folder / "depth.jsonl").read_text().splitlines())
@@ -184,7 +184,7 @@ def reconstruct_map(manifest, folder, events, estimates):
     return emergency_certificate, scan_event, updates
 
 
-def audit(path, baseline=None):
+def audit(path, baseline=None, *, map_type=ObservedMap, allow_primary_scan=False):
     path = Path(path)
     manifest = json.loads(path.read_text(encoding="utf-8"))
     folder = path.parent
@@ -232,7 +232,7 @@ def audit(path, baseline=None):
     controls = [json.loads(s) for s in (folder / "controls.jsonl").read_text().splitlines()]
     assert all(row["source"] == "ESTIMATED" for row in controls)
     estimates, fixes, selected, switch = reconstruct_backup(manifest, folder, events)
-    cert, scan, updates = reconstruct_map(manifest, folder, events, estimates)
+    cert, scan, updates = reconstruct_map(manifest, folder, events, estimates, map_type)
     report = manifest["position_recovery_report"]
     assert report["primary_status"] == "INVALID" and report["active"] == "BACKUP"
     assert all(
@@ -257,7 +257,8 @@ def audit(path, baseline=None):
     if scan is not None:
         for index in range(round(scan["stable_since_s"] * 100), round(scan["time_s"] * 100) + 1):
             row = estimates[round(index / 100, 6)]
-            assert row["navigation_estimate_origin"] == "BACKUP"
+            expected_origin = "PRIMARY" if allow_primary_scan and index / 100 < switch else "BACKUP"
+            assert row["navigation_estimate_origin"] == expected_origin
             assert np.linalg.norm(np.array(row["estimate_state"][3:6])) <= 0.02 + 1e-10
             assert np.linalg.norm(np.array(row["estimate_state"][:3]) - stop[-1]) <= 0.03 + 1e-10
 

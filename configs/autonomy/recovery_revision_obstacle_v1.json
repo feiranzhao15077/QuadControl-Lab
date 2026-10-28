@@ -1,0 +1,1639 @@
+{
+  "protocol_id": "recovery-revision-isolated-descent-obstacle-v1",
+  "declared_before_physical_flights": "2026-10-28",
+  "scope": "SUPPLEMENTAL_DEVELOPMENT_NEGATIVE_FIXTURE; correct obstacle placement after initial fixture prevented takeoff; original failed campaign retained; no physical algorithm or gates changed",
+  "dependencies": {
+    "configs/autonomy/recovery_holdout_v1.json": "f8abbeb08cb344dbdd13af35c13b8b1529c48dfa41d27ff07683fdbe5c9c7733",
+    "results/autonomy/recovery_holdout_summary.json": "4d32129baedae88beaf0eba6a86fefaf6eb72a0400b132b24ad223a1ce3c32c0",
+    "navigation/recovery_landing.py": "24b8b70f1b2f16524712a9524fbf764538f88173dcb571ec67f5c1d604ff9563",
+    "navigation/recovery_development.py": "021ff491e546397c34815f53adab49eb07d40405baaf5cf2951674bf93dab38a",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "navigation/online.py": "473640f4c1a12dd1219ad614ca5ffebf8eb5de016dd1c0f6f21d46278c15436c",
+    "navigation/observed_map.py": "0d911e3282c79a09bb21da64a60c86545614ea56da623bf9c229f384a89db92f",
+    "navigation/world.py": "7b6e9d1e79a662e5edc95044a1d581a24d73461739d80087666b293f30f1c364",
+    "configs/autonomy/recovery_revision_v1.json": "591dd7b04374cdd4d457b3343d4b5bd1189b2825d8ecdeac7646efea25ed5a45"
+  },
+  "models": {
+    "coarse_search": "EUCLIDEAN_INFLATED_OBSERVED_VOXELS",
+    "stop": "ORIGINAL_STOP_OR_CERTIFIED_DECELERATION_TAIL",
+    "secondary_fault": "CONTINUE_EXISTING_CERTIFIED_RECOVERY"
+  },
+  "scenes": [
+    {
+      "id": "holdout-west-east",
+      "protocol_id": "holdout-west-east",
+      "level": 2,
+      "seed": 20261027011,
+      "style": "SOLID_BLOCK_CANOPY",
+      "start_m": [
+        -5.0,
+        -1.0,
+        2.5
+      ],
+      "goal_m": [
+        5.0,
+        -1.0,
+        2.5
+      ],
+      "world_min_enu_m": [
+        -10.0,
+        -10.0,
+        0.0
+      ],
+      "world_max_enu_m": [
+        10.0,
+        10.0,
+        6.0
+      ],
+      "clearing_radius_m": 1.5,
+      "trees": [
+        {
+          "id": "holdout-west-east-tree-01",
+          "center_xy_m": [
+            -0.43459,
+            3.38204
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-01.trunk",
+            "holdout-west-east-tree-01.canopy-0",
+            "holdout-west-east-tree-01.canopy-1",
+            "holdout-west-east-tree-01.canopy-2"
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-02",
+          "center_xy_m": [
+            -0.65307,
+            -4.1363
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-02.trunk",
+            "holdout-west-east-tree-02.canopy-0",
+            "holdout-west-east-tree-02.canopy-1",
+            "holdout-west-east-tree-02.canopy-2"
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-03",
+          "center_xy_m": [
+            -2.58341,
+            2.96991
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-03.trunk",
+            "holdout-west-east-tree-03.canopy-0",
+            "holdout-west-east-tree-03.canopy-1",
+            "holdout-west-east-tree-03.canopy-2"
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-04",
+          "center_xy_m": [
+            2.22038,
+            -3.64656
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-04.trunk",
+            "holdout-west-east-tree-04.canopy-0",
+            "holdout-west-east-tree-04.canopy-1",
+            "holdout-west-east-tree-04.canopy-2"
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-05",
+          "center_xy_m": [
+            -3.88441,
+            1.97272
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-05.trunk",
+            "holdout-west-east-tree-05.canopy-0",
+            "holdout-west-east-tree-05.canopy-1",
+            "holdout-west-east-tree-05.canopy-2"
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-06",
+          "center_xy_m": [
+            1.10057,
+            -4.12637
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-06.trunk",
+            "holdout-west-east-tree-06.canopy-0",
+            "holdout-west-east-tree-06.canopy-1",
+            "holdout-west-east-tree-06.canopy-2"
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-07",
+          "center_xy_m": [
+            0.74617,
+            2.50218
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-07.trunk",
+            "holdout-west-east-tree-07.canopy-0",
+            "holdout-west-east-tree-07.canopy-1",
+            "holdout-west-east-tree-07.canopy-2"
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-08",
+          "center_xy_m": [
+            5.17633,
+            -3.49652
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-08.trunk",
+            "holdout-west-east-tree-08.canopy-0",
+            "holdout-west-east-tree-08.canopy-1",
+            "holdout-west-east-tree-08.canopy-2"
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-09",
+          "center_xy_m": [
+            -0.0708,
+            2.07467
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-09.trunk",
+            "holdout-west-east-tree-09.canopy-0",
+            "holdout-west-east-tree-09.canopy-1",
+            "holdout-west-east-tree-09.canopy-2"
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-10",
+          "center_xy_m": [
+            3.659,
+            -3.79893
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-10.trunk",
+            "holdout-west-east-tree-10.canopy-0",
+            "holdout-west-east-tree-10.canopy-1",
+            "holdout-west-east-tree-10.canopy-2"
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-11",
+          "center_xy_m": [
+            1.95054,
+            2.44014
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-11.trunk",
+            "holdout-west-east-tree-11.canopy-0",
+            "holdout-west-east-tree-11.canopy-1",
+            "holdout-west-east-tree-11.canopy-2"
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-12",
+          "center_xy_m": [
+            4.04863,
+            -4.78382
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-12.trunk",
+            "holdout-west-east-tree-12.canopy-0",
+            "holdout-west-east-tree-12.canopy-1",
+            "holdout-west-east-tree-12.canopy-2"
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-13",
+          "center_xy_m": [
+            -0.87382,
+            1.22588
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-13.trunk",
+            "holdout-west-east-tree-13.canopy-0",
+            "holdout-west-east-tree-13.canopy-1",
+            "holdout-west-east-tree-13.canopy-2"
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-14",
+          "center_xy_m": [
+            -2.77178,
+            -3.55081
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-14.trunk",
+            "holdout-west-east-tree-14.canopy-0",
+            "holdout-west-east-tree-14.canopy-1",
+            "holdout-west-east-tree-14.canopy-2"
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-15",
+          "center_xy_m": [
+            1.51163,
+            3.42278
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-15.trunk",
+            "holdout-west-east-tree-15.canopy-0",
+            "holdout-west-east-tree-15.canopy-1",
+            "holdout-west-east-tree-15.canopy-2"
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-16",
+          "center_xy_m": [
+            -3.05919,
+            -5.1157
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-16.trunk",
+            "holdout-west-east-tree-16.canopy-0",
+            "holdout-west-east-tree-16.canopy-1",
+            "holdout-west-east-tree-16.canopy-2"
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-17",
+          "center_xy_m": [
+            -3.7225,
+            2.89314
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "holdout-west-east-tree-17.trunk",
+            "holdout-west-east-tree-17.canopy-0",
+            "holdout-west-east-tree-17.canopy-1",
+            "holdout-west-east-tree-17.canopy-2"
+          ]
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "holdout-west-east-tree-01.trunk",
+          "min_enu_m": [
+            -0.65206,
+            3.16457,
+            0
+          ],
+          "max_enu_m": [
+            -0.21712,
+            3.59951,
+            4.52161
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-01.canopy-0",
+          "min_enu_m": [
+            -1.27346,
+            2.56227,
+            4.27161
+          ],
+          "max_enu_m": [
+            0.40428,
+            4.20181,
+            4.87161
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-01.canopy-1",
+          "min_enu_m": [
+            -1.05088,
+            2.76678,
+            4.72161
+          ],
+          "max_enu_m": [
+            0.1817,
+            3.9973,
+            5.27161
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-01.canopy-2",
+          "min_enu_m": [
+            -1.00093,
+            2.79168,
+            5.17161
+          ],
+          "max_enu_m": [
+            0.13175,
+            3.9724,
+            5.67161
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-02.trunk",
+          "min_enu_m": [
+            -0.86244,
+            -4.34567,
+            0
+          ],
+          "max_enu_m": [
+            -0.4437,
+            -3.92693,
+            4.21474
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-02.canopy-0",
+          "min_enu_m": [
+            -1.63253,
+            -5.1892,
+            3.96474
+          ],
+          "max_enu_m": [
+            0.32639,
+            -3.0834,
+            4.56474
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-02.canopy-1",
+          "min_enu_m": [
+            -1.41472,
+            -4.80473,
+            4.41474
+          ],
+          "max_enu_m": [
+            0.10858,
+            -3.46787,
+            4.96474
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-02.canopy-2",
+          "min_enu_m": [
+            -1.21963,
+            -4.63241,
+            4.86474
+          ],
+          "max_enu_m": [
+            -0.08651,
+            -3.64019,
+            5.36474
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-03.trunk",
+          "min_enu_m": [
+            -2.81847,
+            2.73485,
+            0
+          ],
+          "max_enu_m": [
+            -2.34835,
+            3.20497,
+            4.73971
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-03.canopy-0",
+          "min_enu_m": [
+            -3.51391,
+            2.14894,
+            4.48971
+          ],
+          "max_enu_m": [
+            -1.65291,
+            3.79088,
+            5.08971
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-03.canopy-1",
+          "min_enu_m": [
+            -3.34737,
+            2.25491,
+            4.93971
+          ],
+          "max_enu_m": [
+            -1.81945,
+            3.68491,
+            5.48971
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-03.canopy-2",
+          "min_enu_m": [
+            -3.16477,
+            2.41718,
+            5.38971
+          ],
+          "max_enu_m": [
+            -2.00205,
+            3.52264,
+            5.88971
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-04.trunk",
+          "min_enu_m": [
+            2.04844,
+            -3.8185,
+            0
+          ],
+          "max_enu_m": [
+            2.39232,
+            -3.47462,
+            4.29607
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-04.canopy-0",
+          "min_enu_m": [
+            1.46832,
+            -4.41303,
+            4.04607
+          ],
+          "max_enu_m": [
+            2.97244,
+            -2.88009,
+            4.64607
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-04.canopy-1",
+          "min_enu_m": [
+            1.5537,
+            -4.36725,
+            4.49607
+          ],
+          "max_enu_m": [
+            2.88706,
+            -2.92587,
+            5.04607
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-04.canopy-2",
+          "min_enu_m": [
+            1.71509,
+            -4.17926,
+            4.94607
+          ],
+          "max_enu_m": [
+            2.72567,
+            -3.11386,
+            5.44607
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-05.trunk",
+          "min_enu_m": [
+            -4.0726,
+            1.78453,
+            0
+          ],
+          "max_enu_m": [
+            -3.69622,
+            2.16091,
+            4.11928
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-05.canopy-0",
+          "min_enu_m": [
+            -4.64211,
+            1.28885,
+            3.86928
+          ],
+          "max_enu_m": [
+            -3.12671,
+            2.65659,
+            4.46928
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-05.canopy-1",
+          "min_enu_m": [
+            -4.64081,
+            1.31871,
+            4.31928
+          ],
+          "max_enu_m": [
+            -3.12801,
+            2.62673,
+            4.86928
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-05.canopy-2",
+          "min_enu_m": [
+            -4.3501,
+            1.56163,
+            4.76928
+          ],
+          "max_enu_m": [
+            -3.41872,
+            2.38381,
+            5.26928
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-06.trunk",
+          "min_enu_m": [
+            0.92278,
+            -4.30416,
+            0
+          ],
+          "max_enu_m": [
+            1.27836,
+            -3.94858,
+            4.01809
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-06.canopy-0",
+          "min_enu_m": [
+            0.34428,
+            -4.7945,
+            3.76809
+          ],
+          "max_enu_m": [
+            1.85686,
+            -3.45824,
+            4.36809
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-06.canopy-1",
+          "min_enu_m": [
+            0.43343,
+            -4.73846,
+            4.21809
+          ],
+          "max_enu_m": [
+            1.76771,
+            -3.51428,
+            4.76809
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-06.canopy-2",
+          "min_enu_m": [
+            0.62239,
+            -4.62904,
+            4.66809
+          ],
+          "max_enu_m": [
+            1.57875,
+            -3.6237,
+            5.16809
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-07.trunk",
+          "min_enu_m": [
+            0.55688,
+            2.31289,
+            0
+          ],
+          "max_enu_m": [
+            0.93546,
+            2.69147,
+            4.50464
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-07.canopy-0",
+          "min_enu_m": [
+            -0.15404,
+            1.57056,
+            4.25464
+          ],
+          "max_enu_m": [
+            1.64638,
+            3.4338,
+            4.85464
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-07.canopy-1",
+          "min_enu_m": [
+            -0.00874,
+            1.74697,
+            4.70464
+          ],
+          "max_enu_m": [
+            1.50108,
+            3.25739,
+            5.25464
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-07.canopy-2",
+          "min_enu_m": [
+            0.17272,
+            1.9439,
+            5.15464
+          ],
+          "max_enu_m": [
+            1.31962,
+            3.06046,
+            5.65464
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-08.trunk",
+          "min_enu_m": [
+            4.98613,
+            -3.68672,
+            0
+          ],
+          "max_enu_m": [
+            5.36653,
+            -3.30632,
+            4.46045
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-08.canopy-0",
+          "min_enu_m": [
+            4.29567,
+            -4.33904,
+            4.21045
+          ],
+          "max_enu_m": [
+            6.05699,
+            -2.654,
+            4.81045
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-08.canopy-1",
+          "min_enu_m": [
+            4.51166,
+            -4.12107,
+            4.66045
+          ],
+          "max_enu_m": [
+            5.841,
+            -2.87197,
+            5.21045
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-08.canopy-2",
+          "min_enu_m": [
+            4.70388,
+            -3.98976,
+            5.11045
+          ],
+          "max_enu_m": [
+            5.64878,
+            -3.00328,
+            5.61045
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-09.trunk",
+          "min_enu_m": [
+            -0.28312,
+            1.86235,
+            0
+          ],
+          "max_enu_m": [
+            0.14152,
+            2.28699,
+            4.59996
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-09.canopy-0",
+          "min_enu_m": [
+            -0.94466,
+            1.32669,
+            4.34996
+          ],
+          "max_enu_m": [
+            0.80306,
+            2.82265,
+            4.94996
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-09.canopy-1",
+          "min_enu_m": [
+            -0.78226,
+            1.46515,
+            4.79996
+          ],
+          "max_enu_m": [
+            0.64066,
+            2.68419,
+            5.34996
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-09.canopy-2",
+          "min_enu_m": [
+            -0.52424,
+            1.6671,
+            5.24996
+          ],
+          "max_enu_m": [
+            0.38264,
+            2.48224,
+            5.74996
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-10.trunk",
+          "min_enu_m": [
+            3.43036,
+            -4.02757,
+            0
+          ],
+          "max_enu_m": [
+            3.88764,
+            -3.57029,
+            4.70938
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-10.canopy-0",
+          "min_enu_m": [
+            2.66628,
+            -4.86709,
+            4.45938
+          ],
+          "max_enu_m": [
+            4.65172,
+            -2.73077,
+            5.05938
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-10.canopy-1",
+          "min_enu_m": [
+            2.9231,
+            -4.60549,
+            4.90938
+          ],
+          "max_enu_m": [
+            4.3949,
+            -2.99237,
+            5.45938
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-10.canopy-2",
+          "min_enu_m": [
+            3.14272,
+            -4.23862,
+            5.35938
+          ],
+          "max_enu_m": [
+            4.17528,
+            -3.35924,
+            5.85938
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-11.trunk",
+          "min_enu_m": [
+            1.78658,
+            2.27618,
+            0
+          ],
+          "max_enu_m": [
+            2.1145,
+            2.6041,
+            4.49611
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-11.canopy-0",
+          "min_enu_m": [
+            1.04482,
+            1.60738,
+            4.24611
+          ],
+          "max_enu_m": [
+            2.85626,
+            3.2729,
+            4.84611
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-11.canopy-1",
+          "min_enu_m": [
+            1.23923,
+            1.76994,
+            4.69611
+          ],
+          "max_enu_m": [
+            2.66185,
+            3.11034,
+            5.24611
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-11.canopy-2",
+          "min_enu_m": [
+            1.38108,
+            1.84904,
+            5.14611
+          ],
+          "max_enu_m": [
+            2.52,
+            3.03124,
+            5.64611
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-12.trunk",
+          "min_enu_m": [
+            3.83685,
+            -4.9956,
+            0
+          ],
+          "max_enu_m": [
+            4.26041,
+            -4.57204,
+            4.382
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-12.canopy-0",
+          "min_enu_m": [
+            3.24065,
+            -5.60292,
+            4.132
+          ],
+          "max_enu_m": [
+            4.85661,
+            -3.96472,
+            4.732
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-12.canopy-1",
+          "min_enu_m": [
+            3.36499,
+            -5.43223,
+            4.582
+          ],
+          "max_enu_m": [
+            4.73227,
+            -4.13541,
+            5.132
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-12.canopy-2",
+          "min_enu_m": [
+            3.50341,
+            -5.36009,
+            5.032
+          ],
+          "max_enu_m": [
+            4.59385,
+            -4.20755,
+            5.532
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-13.trunk",
+          "min_enu_m": [
+            -1.08263,
+            1.01707,
+            0
+          ],
+          "max_enu_m": [
+            -0.66501,
+            1.43469,
+            4.10547
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-13.canopy-0",
+          "min_enu_m": [
+            -1.68143,
+            0.34814,
+            3.85547
+          ],
+          "max_enu_m": [
+            -0.06621,
+            2.10362,
+            4.45547
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-13.canopy-1",
+          "min_enu_m": [
+            -1.60879,
+            0.57659,
+            4.30547
+          ],
+          "max_enu_m": [
+            -0.13885,
+            1.87517,
+            4.85547
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-13.canopy-2",
+          "min_enu_m": [
+            -1.3861,
+            0.75863,
+            4.75547
+          ],
+          "max_enu_m": [
+            -0.36154,
+            1.69313,
+            5.25547
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-14.trunk",
+          "min_enu_m": [
+            -2.93356,
+            -3.71259,
+            0
+          ],
+          "max_enu_m": [
+            -2.61,
+            -3.38903,
+            4.54897
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-14.canopy-0",
+          "min_enu_m": [
+            -3.554,
+            -4.3824,
+            4.29897
+          ],
+          "max_enu_m": [
+            -1.98956,
+            -2.71922,
+            4.89897
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-14.canopy-1",
+          "min_enu_m": [
+            -3.52575,
+            -4.286,
+            4.74897
+          ],
+          "max_enu_m": [
+            -2.01781,
+            -2.81562,
+            5.29897
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-14.canopy-2",
+          "min_enu_m": [
+            -3.3537,
+            -4.14096,
+            5.19897
+          ],
+          "max_enu_m": [
+            -2.18986,
+            -2.96066,
+            5.69897
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-15.trunk",
+          "min_enu_m": [
+            1.29029,
+            3.20144,
+            0
+          ],
+          "max_enu_m": [
+            1.73297,
+            3.64412,
+            4.2335
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-15.canopy-0",
+          "min_enu_m": [
+            0.68992,
+            2.59281,
+            3.9835
+          ],
+          "max_enu_m": [
+            2.33334,
+            4.25275,
+            4.5835
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-15.canopy-1",
+          "min_enu_m": [
+            0.84634,
+            2.77545,
+            4.4335
+          ],
+          "max_enu_m": [
+            2.17692,
+            4.07011,
+            4.9835
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-15.canopy-2",
+          "min_enu_m": [
+            0.98642,
+            2.94691,
+            4.8835
+          ],
+          "max_enu_m": [
+            2.03684,
+            3.89865,
+            5.3835
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-16.trunk",
+          "min_enu_m": [
+            -3.28888,
+            -5.34539,
+            0
+          ],
+          "max_enu_m": [
+            -2.8295,
+            -4.88601,
+            4.05974
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-16.canopy-0",
+          "min_enu_m": [
+            -4.03445,
+            -6.03429,
+            3.80974
+          ],
+          "max_enu_m": [
+            -2.08393,
+            -4.19711,
+            4.40974
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-16.canopy-1",
+          "min_enu_m": [
+            -3.73713,
+            -5.82633,
+            4.25974
+          ],
+          "max_enu_m": [
+            -2.38125,
+            -4.40507,
+            4.80974
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-16.canopy-2",
+          "min_enu_m": [
+            -3.62547,
+            -5.68925,
+            4.70974
+          ],
+          "max_enu_m": [
+            -2.49291,
+            -4.54215,
+            5.20974
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-17.trunk",
+          "min_enu_m": [
+            -3.92232,
+            2.69332,
+            0
+          ],
+          "max_enu_m": [
+            -3.52268,
+            3.09296,
+            4.16558
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-17.canopy-0",
+          "min_enu_m": [
+            -4.55168,
+            2.07945,
+            3.91558
+          ],
+          "max_enu_m": [
+            -2.89332,
+            3.70683,
+            4.51558
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-17.canopy-1",
+          "min_enu_m": [
+            -4.4632,
+            2.20138,
+            4.36558
+          ],
+          "max_enu_m": [
+            -2.9818,
+            3.5849,
+            4.91558
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "holdout-west-east-tree-17.canopy-2",
+          "min_enu_m": [
+            -4.19166,
+            2.45226,
+            4.81558
+          ],
+          "max_enu_m": [
+            -3.25334,
+            3.33402,
+            5.31558
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        }
+      ],
+      "geometry_sha256": "9663a1fc56644dcfbfdb85582b4ef8c488a221107bcb0c6cd7f47da71e719850"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "blocked_descent_after_navigation",
+      "scene_id": "holdout-west-east",
+      "primary_dropout_start_s": 57.0,
+      "noise_seed": 20261027101,
+      "backup_seed": 20261027201,
+      "backup_dropout_start_s": null,
+      "depth_dropout_start_s": null,
+      "blocked_landing": true,
+      "expectation": "UNCERTIFIED_DESCENT_REFUSAL",
+      "prior_recovery_start_s": null,
+      "switch_context": "NORMAL_FLIGHT",
+      "baseline_case": null
+    }
+  ],
+  "blocked_landing_obstacle": {
+    "id": "revision-landing-probe-box-after-navigation",
+    "min_enu_m": [
+      -3.3,
+      -1.3,
+      0.0
+    ],
+    "max_enu_m": [
+      -2.7,
+      -0.7,
+      0.55
+    ],
+    "role": "OBSTACLE",
+    "color_rgb": [
+      0.58,
+      0.31,
+      0.18
+    ]
+  },
+  "acceptance": {
+    "minimum_surface_clearance_m": 0.25,
+    "maximum_flight_speed_mps": 0.25,
+    "maximum_tracking_error_m": 0.1,
+    "maximum_airborne_acceleration_mps2": 0.5,
+    "maximum_position_estimate_error_m": 0.05,
+    "maximum_stop_displacement_m": 0.5,
+    "maximum_stop_dwell_completion_s": 5.0,
+    "maximum_touchdown_speed_mps": 0.15,
+    "maximum_pad_penetration_m": 0.01,
+    "minimum_physical_contact_pads": 2,
+    "maximum_final_rotor_speed_radps": 1.0,
+    "prior_mission_status": "FAILED",
+    "prefix_comparison_s": 30.0,
+    "policy": "Every task retains FAILED; landing proof requires independent physical contact and motor-stop audit. Refusals must stop before the next control and physics commit, without claiming a landing."
+  },
+  "viewer_case_id": null,
+  "policy": "Declare this single negative fixture before its flight. Place the low box below the nominal stopped center (-3,-1) of the existing west/east 57s regression, outside initial takeoff volume. Preserve the initial blocked_descent attempt as an incorrect descent test that refused takeoff. Do not replace the original FAILED manifest, rerun other cases, change algorithms or gates. Require nominal navigation before position loss, then rejected descent before next control/physics commit."
+}

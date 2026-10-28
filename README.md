@@ -177,3 +177,11 @@ landing, two stop-admission refusals (including a repeat), two secondary-fault
 exceptions and two invalid off-lattice scene inputs. All raw attempts were retained;
 post-campaign preflight/audit corrections did not rerun or replace physical trials.
 See [the independent validation report](docs/navigation/recovery_holdout_delivery.md).
+
+The subsequent opt-in recovery revision resolves endpoint stopping, a coarse
+planning corner false positive and backup switching during an existing recovery.
+Corrected development regression verified nine simulated landings and three
+expected refusals. Thirteen attempts include one retained misconfigured descent
+fixture that refused takeoff; the original campaign remains FAILED and its
+single-case supplement is archived separately. Unity replay/video passed.
+See [the correction delivery](docs/navigation/recovery_revision_delivery.md).

@@ -282,3 +282,14 @@ The original campaign and post-campaign audit correction remain separately archi
 See [the frozen protocol](recovery_holdout_protocol.md) and
 [failure analysis and delivery](recovery_holdout_delivery.md). No new Unity acceptance
 or generalized forest-recovery capability is claimed.
+
+The subsequent opt-in correction uses a certified original deceleration suffix,
+Euclidean coarse occupancy checks and explicit secondary-fault handling. Its
+development regression has twelve intended evidence passes: nine landings and
+three refusals. An additional early-takeoff refusal caused by a mistaken descent
+fixture remains retained, so the original twelve-task campaign is still FAILED;
+the corrected single negative fixture has separate source/protocol provenance.
+All nine landing tasks remain FAILED missions. Actual Unity replay and a 293-frame
+video passed. See [protocol](recovery_revision_protocol.md),
+[supplement](recovery_obstacle_protocol.md) and [delivery](recovery_revision_delivery.md).
+This used-scene regression does not replace independent acceptance.
