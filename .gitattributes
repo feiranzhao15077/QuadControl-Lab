@@ -13,3 +13,15 @@ results/autonomy/delayed_position_summary.json -text whitespace=blank-at-eol,bla
 configs/autonomy/delayed_position_v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 results/autonomy/position_recovery_summary.json -text
 results/autonomy/recovery_landing_summary.json -text
+results/autonomy/recovery_holdout_summary.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Independent landing records and source dependencies retain their frozen bytes.
+configs/autonomy/recovery_holdout_v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+navigation/recovery*.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+estimation/navigation/recovery.py -text
+tools/accept_recovery_holdout.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/audit_recovery_holdout.py -text
+tools/audit_recovery_landing.py -text
+tools/review_recovery_holdout.py -text
+tests/unit/test_recovery_holdout.py -text
+docs/navigation/recovery_holdout_protocol.md -text

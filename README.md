@@ -171,3 +171,9 @@ simulation. See [the recovery delivery](docs/navigation/position_recovery_delive
 The subsequent opt-in simulated recovery can certify a fresh observed descent
 corridor, land and stop the motors with a healthy backup position source. The
 original mission remains failed; see [the landing delivery](docs/navigation/recovery_landing_delivery.md).
+
+New-forest emergency-landing holdout validation **did not pass**: one verified
+landing, two stop-admission refusals (including a repeat), two secondary-fault
+exceptions and two invalid off-lattice scene inputs. All raw attempts were retained;
+post-campaign preflight/audit corrections did not rerun or replace physical trials.
+See [the independent validation report](docs/navigation/recovery_holdout_delivery.md).

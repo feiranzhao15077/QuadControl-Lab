@@ -184,26 +184,28 @@ def reconstruct_map(manifest, folder, events, estimates):
     return emergency_certificate, scan_event, updates
 
 
-def audit(path, baseline):
-    path, baseline = Path(path), Path(baseline)
+def audit(path, baseline=None):
+    path = Path(path)
     manifest = json.loads(path.read_text(encoding="utf-8"))
-    prior = json.loads(baseline.read_text(encoding="utf-8"))
     folder = path.parent
     protocol = manifest["mission_protocol"]
     task = protocol["recovery_landing_task"]
-    assert manifest["physical_state_authority"] == prior["physical_state_authority"]
-    assert protocol["forest_spec_sha256"] == prior["mission_protocol"]["forest_spec_sha256"]
     assert manifest["status"] == "FAILED" and set(manifest["accepted_controller_sources"]) == {
         "ESTIMATED"
     }
-    values, old = (
-        read_samples(folder / "samples.csv"),
-        read_samples(baseline.parent / "samples.csv"),
-    )
-    assert len(values) == manifest["sample_count"] and len(values) >= 60000
-    prefix_identical = np.array_equal(values[:60000], old[:60000])
-    if not task["blocked_landing"]:
-        assert prefix_identical
+    values = read_samples(folder / "samples.csv")
+    assert len(values) == manifest["sample_count"] and len(values) > 0
+    prefix_identical = None
+    if baseline is not None:
+        baseline = Path(baseline)
+        prior = json.loads(baseline.read_text(encoding="utf-8"))
+        assert manifest["physical_state_authority"] == prior["physical_state_authority"]
+        assert protocol["forest_spec_sha256"] == prior["mission_protocol"]["forest_spec_sha256"]
+        old = read_samples(baseline.parent / "samples.csv")
+        assert len(values) >= 60000 and len(old) >= 60000
+        prefix_identical = np.array_equal(values[:60000], old[:60000])
+        if not task["blocked_landing"]:
+            assert prefix_identical
     clearance = verify_independent_clearance(values, manifest, folder)
     max_speed = float(np.linalg.norm(values[:, 3:6], axis=1).max())
     assert max_speed <= 0.25 + 1e-10
@@ -301,7 +303,7 @@ def audit(path, baseline):
         "physical_status": manifest["status"],
         "physical_landing": manifest["completed_landing"],
         "final_time_s": manifest["mission_physical_final"]["time_s"],
-        "prefix_intervals_compared": 60000,
+        "prefix_intervals_compared": 60000 if baseline is not None else 0,
         "prefix_identical": prefix_identical,
         "full_state_sha256": manifest["state_sha256"],
         "backup_fixes_reconstructed": fixes,

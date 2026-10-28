@@ -274,3 +274,11 @@ during descent. All mission statuses remain FAILED. Unity replay and actual
 rendered video passed; see [protocol](recovery_landing_protocol.md) and
 [delivery](recovery_landing_delivery.md). These are simulated position sensors,
 shared IMU and ideal heading/depth on a known flat support plane.
+
+The subsequent new-forest emergency-landing holdout **failed acceptance**. One
+case has independently verified contact and motor stop; four valid-scene trials
+(including a repeat) did not complete landing, and two scene inputs were invalid.
+The original campaign and post-campaign audit correction remain separately archived.
+See [the frozen protocol](recovery_holdout_protocol.md) and
+[failure analysis and delivery](recovery_holdout_delivery.md). No new Unity acceptance
+or generalized forest-recovery capability is claimed.
