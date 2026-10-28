@@ -151,6 +151,18 @@ def run_scenario(
             raise ValueError("Position recovery requires the explicit delayed-fusion path")
         estimated_protocol["position_recovery"] = dict(mission.protocol["position_recovery"])
         estimated_protocol["experiment_kind"] = "BACKUP_POSITION_STOP_DEVELOPMENT_NOT_G7"
+    if mission and "heading_perturbation" in mission.protocol:
+        if not estimated or measurement_noise is None or fault is not None:
+            raise ValueError("Heading perturbation requires declared noisy estimated sensing")
+        from navigation.heading_perturbation import HeadingPerturbation
+
+        HeadingPerturbation(mission.protocol["heading_perturbation"])
+        estimated_protocol["heading_perturbation"] = dict(mission.protocol["heading_perturbation"])
+        estimated_protocol["experiment_kind"] = "HEADING_NOISE_FIXED_BIAS_DEVELOPMENT_NOT_G7"
+        estimated_protocol["sensor_assumptions"] = (
+            "WHITE_NOISY_IMU_AND_LOCAL_POSITION; SHARED_PERTURBED_HEADING_FIX; "
+            "DECLARED_UNESTIMATED_HEADING_FIX_BIAS; KNOWN_ZERO_IMU_BIASES"
+        )
     params = load_params(ROOT / "configs/quad_params.yaml")
     dt = protocol["dt_physics_s"] if dt_override is None else dt_override
     inner_dt, outer_dt = protocol["dt_inner_s"], protocol["dt_outer_s"]

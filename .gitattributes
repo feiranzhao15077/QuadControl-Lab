@@ -45,3 +45,15 @@ tools/audit_recovery_independent.py -text
 tests/unit/test_recovery_independent.py -text
 docs/navigation/recovery_independent_protocol.md -text
 results/autonomy/recovery_independent_summary.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+configs/autonomy/heading_development_v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+navigation/heading*.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+navigation/benchmark.py -text
+navigation/sensing.py -text
+navigation/measurement_noise.py -text
+navigation/covariance_matching.py -text
+estimation/navigation/filter.py -text
+tools/accept_heading_development.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/audit_heading_development.py -text
+tests/unit/test_heading_perturbation.py -text
+docs/navigation/heading_development_protocol.md -text
+results/autonomy/heading_development_summary.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

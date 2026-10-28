@@ -193,3 +193,11 @@ unchanged. Eighty related tests passed. Actual Unity replay/video passed after o
 same-source retry for an external Unity Connect TLS error; the failed rendering
 attempt is retained. All original fault missions remain FAILED. See
 [the independent recovery delivery](docs/navigation/recovery_independent_delivery.md).
+
+Opt-in heading measurement noise/fixed-bias development passed nine evidence
+cases: eight simulated landings and one common-heading innovation refusal.
+Zero heading error retained the complete legacy physical digest; the new biased
+repeat also matched exactly. Filter/controller/covariance/NIS gates stayed fixed.
+Small declared biases were tolerated but not estimated or removed. Actual Unity
+replay and complete video passed. See
+[the heading-error delivery](docs/navigation/heading_development_delivery.md).

@@ -62,6 +62,14 @@ class EstimatedNavigationStream:
         self.last_integrated_index = -1
         self.gravity_world = np.array([0.0, 0.0, -params.environment.gravity_mps2])
         self.noise = self.noise_trace = None
+        self.heading_perturbation = self.heading_trace = None
+        if "heading_perturbation" in protocol:
+            from navigation.heading_perturbation import HeadingPerturbation
+
+            self.heading_perturbation = HeadingPerturbation(protocol["heading_perturbation"])
+            self.heading_trace = (journal.path / "heading-perturbation.jsonl").open(
+                "x", encoding="utf-8"
+            )
         self.transport = self.transport_trace = None
         if "position_transport" in protocol:
             from navigation.position_transport import PositionTransport
@@ -188,6 +196,12 @@ class EstimatedNavigationStream:
                 }
                 self.noise_trace.write(json.dumps(noise_record) + "\n")
                 self.noise_trace.flush()  # Includes the packet even if the filter rejects it.
+            if self.heading_perturbation is not None:
+                packet, heading_record = self.heading_perturbation.apply(packet)
+                measurement, position, heading = packet.imu, packet.position, packet.heading
+                if heading_record is not None:
+                    self.heading_trace.write(json.dumps(heading_record) + "\n")
+                    self.heading_trace.flush()  # Also retain the rejected heading packet.
             backup_fix = None
             if self.backup_sensor is not None and step.step_index % aiding_stride == 0:
                 backup_fix, backup_record = self.backup_sensor.sample(
@@ -330,6 +344,8 @@ class EstimatedNavigationStream:
 
     def close(self):
         self.trace.close()
+        if self.heading_trace is not None:
+            self.heading_trace.close()
         if self.backup_trace is not None:
             self.backup_trace.close()
             self.journal.manifest["position_recovery_report"] = {

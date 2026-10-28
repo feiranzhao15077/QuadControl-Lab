@@ -1,0 +1,147 @@
+{
+  "protocol_id": "shared-heading-noise-fixed-bias-development-v1",
+  "declared_before_physical_flights": "2026-10-28",
+  "scope": "USED_SCENE_HEADING_MEASUREMENT_CHARACTERIZATION; shared noisy/biased simulated yaw fix, existing white IMU/local-position noise, known-zero IMU biases, ideal depth and known flat ground; not bias estimation, magnetometer model, independent acceptance, G7 or real flight",
+  "dependencies": {
+    "configs/autonomy/recovery_independent_v1.json": "738104ce9ddff819e667bc086586c46b1b3b2caf30e0bcd2f374f50e22bd3248",
+    "results/autonomy/recovery_independent_summary.json": "546c603869b2233f77310c1d3afb683c401395fa7029e3effa7b663367751156",
+    "navigation/recovery_revision.py": "72004f4f99385ea6a904ca7dca14a4a42f6bf32c515a62a70eb592efe02082c5",
+    "navigation/recovery_landing.py": "24b8b70f1b2f16524712a9524fbf764538f88173dcb571ec67f5c1d604ff9563",
+    "navigation/measurement_noise.py": "40830d4415fa713c97d67d04c0fb74431476943ddc42b98c48974e8ae2c14993",
+    "navigation/covariance_matching.py": "143b7a3384f8edfc65750d3c8f2c676341638b955e27e96f0aeb0bb81a33ef50",
+    "estimation/navigation/filter.py": "921b09b8025704e0c2d1cfb421c36257268e3a0e792e5714de8c1b22304ecf81",
+    "estimation/navigation/recovery.py": "3f45b399bd473af1c099f36a19f47a44b5d3b81cc84b5ad70f91d02aaf41bc71"
+  },
+  "profiles": {
+    "zero": {
+      "model": "SEEDED_HEADING_NOISE_FIXED_BIAS_V1",
+      "std_rad": 0.0,
+      "bias_rad": 0.0,
+      "start_s": 0.0
+    },
+    "small": {
+      "model": "SEEDED_HEADING_NOISE_FIXED_BIAS_V1",
+      "std_rad": 0.00025,
+      "bias_rad": 0.0,
+      "start_s": 0.0
+    },
+    "medium": {
+      "model": "SEEDED_HEADING_NOISE_FIXED_BIAS_V1",
+      "std_rad": 0.0005,
+      "bias_rad": 0.0,
+      "start_s": 0.0
+    },
+    "upper": {
+      "model": "SEEDED_HEADING_NOISE_FIXED_BIAS_V1",
+      "std_rad": 0.001,
+      "bias_rad": 0.0,
+      "start_s": 0.0
+    },
+    "combined_positive": {
+      "model": "SEEDED_HEADING_NOISE_FIXED_BIAS_V1",
+      "std_rad": 0.001,
+      "bias_rad": 0.003,
+      "start_s": 0.0
+    },
+    "combined_negative": {
+      "model": "SEEDED_HEADING_NOISE_FIXED_BIAS_V1",
+      "std_rad": 0.001,
+      "bias_rad": -0.003,
+      "start_s": 0.0
+    },
+    "step_excess": {
+      "model": "SEEDED_HEADING_NOISE_FIXED_BIAS_V1",
+      "std_rad": 0.0,
+      "bias_rad": 0.05,
+      "start_s": 20.0
+    }
+  },
+  "tasks": [
+    {
+      "id": "heading_zero",
+      "profile": "zero",
+      "base_case_id": "independent_1_38",
+      "heading_seed": 20261028601,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION"
+    },
+    {
+      "id": "heading_small",
+      "profile": "small",
+      "base_case_id": "independent_1_38",
+      "heading_seed": 20261028601,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION"
+    },
+    {
+      "id": "heading_medium",
+      "profile": "medium",
+      "base_case_id": "independent_1_38",
+      "heading_seed": 20261028601,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION"
+    },
+    {
+      "id": "heading_upper",
+      "profile": "upper",
+      "base_case_id": "independent_1_38",
+      "heading_seed": 20261028601,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION"
+    },
+    {
+      "id": "heading_combined_seed1",
+      "profile": "combined_positive",
+      "base_case_id": "independent_1_38",
+      "heading_seed": 20261028601,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION"
+    },
+    {
+      "id": "heading_combined_seed2",
+      "profile": "combined_negative",
+      "base_case_id": "independent_2_38",
+      "heading_seed": 20261028602,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION"
+    },
+    {
+      "id": "heading_combined_seed3",
+      "profile": "combined_positive",
+      "base_case_id": "independent_3_38",
+      "heading_seed": 20261028603,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION"
+    },
+    {
+      "id": "heading_combined_seed1_repeat",
+      "profile": "combined_positive",
+      "base_case_id": "independent_1_38",
+      "heading_seed": 20261028601,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION",
+      "repeat_of": "heading_combined_seed1"
+    },
+    {
+      "id": "heading_step_reject",
+      "profile": "step_excess",
+      "base_case_id": "independent_1_38",
+      "heading_seed": 20261028601,
+      "expectation": "HEADING_INNOVATION_REFUSAL"
+    }
+  ],
+  "acceptance": {
+    "minimum_surface_clearance_m": 0.25,
+    "maximum_flight_speed_mps": 0.25,
+    "maximum_tracking_error_m": 0.1,
+    "maximum_airborne_acceleration_mps2": 0.5,
+    "maximum_position_estimate_error_m": 0.05,
+    "maximum_stop_displacement_m": 0.5,
+    "maximum_stop_dwell_completion_s": 5.0,
+    "maximum_touchdown_speed_mps": 0.15,
+    "maximum_pad_penetration_m": 0.01,
+    "minimum_physical_contact_pads": 2,
+    "maximum_final_rotor_speed_radps": 1.0,
+    "prior_mission_status": "FAILED",
+    "prefix_comparison_s": 0.0,
+    "policy": "Every task retains FAILED; landing proof requires independent physical contact and motor-stop audit. Refusals must stop before the next control and physics commit, without claiming a landing.",
+    "maximum_attitude_estimation_error_deg": 1.0,
+    "maximum_attitude_estimation_rms_deg": 0.3,
+    "heading_fix_std_rad_unchanged": 0.002,
+    "heading_nis_limit_unchanged": 10.83
+  },
+  "viewer_case_id": "heading_combined_seed1",
+  "policy": "Freeze all nine cases before their first physical run. New independent PCG64 heading stream at the sensor boundary, shared by both filters. Existing IMU/position streams and filter/controller/Q/R/P0/NIS/physical/certificate gates unchanged. Zero component must reproduce the complete accepted baseline state digest; excessive common heading step must reject both filters before the next control/physics commit, without selecting backup. All mission statuses remain FAILED. No trial-based changes or retries; preserve every failure. Positive cases require all existing estimation gates, not only physical contact. Bias is neither estimated nor subtracted in the estimator."
+}

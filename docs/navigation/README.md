@@ -303,3 +303,13 @@ failure and a same-source retry. Original fault missions stay FAILED. See
 [protocol](recovery_independent_protocol.md) and [delivery](recovery_independent_delivery.md).
 This finite same-generator result retains ideal heading/depth, simulated precise
 positions and a known flat support plane; it is not G7 or real-flight evidence.
+
+Subsequent used-scene heading-error development passed all nine frozen evidence
+cases: eight landings and one joint primary/backup refusal on a shared heading
+step. The zero model preserved the complete accepted physical state trace;
+the biased repeat was exact. Heading R/NIS and all physical/estimation gates
+remained unchanged. Fixed bias persisted in absolute heading error and was not
+estimated or subtracted. Unity replay and a 237-frame complete video passed after
+activating the existing Editor window. See [protocol](heading_development_protocol.md)
+and [delivery](heading_development_delivery.md). Depth remains ideal; this is
+scalar heading perturbation, not a magnetometer model or independent acceptance.

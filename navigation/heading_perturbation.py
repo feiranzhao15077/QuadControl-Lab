@@ -1,0 +1,68 @@
+"""Opt-in heading-fix noise and fixed bias at the simulated measurement boundary."""
+
+import math
+from dataclasses import replace
+
+import numpy as np
+
+from core.contracts.navigation_measurement import HeadingFix
+
+MODEL = "SEEDED_HEADING_NOISE_FIXED_BIAS_V1"
+
+
+class HeadingPerturbation:
+    """No plant handle or calibration feedback; one independent RNG per source.
+
+    The same final fix is consumed by primary and shadow position filters.
+    Logged ideal heading is audit-only and never attached to the estimator packet.
+    """
+
+    def __init__(self, config):
+        if (
+            set(config) != {"model", "seed", "std_rad", "bias_rad", "start_s"}
+            or config["model"] != MODEL
+        ):
+            raise ValueError("Unknown heading perturbation model or fields")
+        if type(config["seed"]) is not int or config["seed"] < 0:
+            raise ValueError("Heading seed must be a nonnegative integer")
+        for key in ("std_rad", "bias_rad", "start_s"):
+            v = config[key]
+            if isinstance(v, bool) or not math.isfinite(v) or (key != "bias_rad" and v < 0):
+                raise ValueError(f"Invalid heading perturbation field: {key}")
+        self.config = dict(config)
+        self.rng = np.random.Generator(np.random.PCG64(config["seed"]))
+        self.last_time = None
+
+    def apply(self, packet):
+        if packet.heading is None:
+            return packet, None
+        fix = packet.heading
+        if self.last_time is not None and fix.time_s <= self.last_time:
+            raise ValueError("Heading perturbation requires increasing fix times")
+        self.last_time = fix.time_s
+        active = fix.time_s >= self.config["start_s"] - 1e-12
+        noise = (
+            float(self.rng.standard_normal() * self.config["std_rad"])
+            if active and self.config["std_rad"]
+            else 0.0
+        )
+        bias = self.config["bias_rad"] if active else 0.0
+        # Preserve every historical float bit when this component is zero/inactive.
+        if noise == 0 and bias == 0:
+            result = packet
+        else:
+            angle = fix.yaw_rad + noise + bias
+            heading = HeadingFix(
+                fix.time_s, math.atan2(math.sin(angle), math.cos(angle)), fix.source
+            )
+            result = replace(packet, heading=heading)
+        return result, {
+            "time_s": fix.time_s,
+            "source": fix.source,
+            "active": active,
+            "ideal_heading_audit_only_rad": fix.yaw_rad,
+            "noise_rad": noise,
+            "applied_bias_rad": bias,
+            "heading_fix_rad": result.heading.yaw_rad,
+            "model": MODEL,
+        }
