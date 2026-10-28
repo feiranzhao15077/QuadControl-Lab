@@ -293,3 +293,13 @@ All nine landing tasks remain FAILED missions. Actual Unity replay and a 293-fra
 video passed. See [protocol](recovery_revision_protocol.md),
 [supplement](recovery_obstacle_protocol.md) and [delivery](recovery_revision_delivery.md).
 This used-scene regression does not replace independent acceptance.
+
+The next frozen recovery holdout passed all eleven expected outcomes on three
+unseen layouts, new start/goal pairs, noise seeds and fault timing combinations.
+It verifies nine simulated landings (one exact repeat) and two refusals using the
+unchanged published recovery model. Eighty related tests passed, and actual Unity
+replay plus a 279-frame complete video passed after one retained external TLS
+failure and a same-source retry. Original fault missions stay FAILED. See
+[protocol](recovery_independent_protocol.md) and [delivery](recovery_independent_delivery.md).
+This finite same-generator result retains ideal heading/depth, simulated precise
+positions and a known flat support plane; it is not G7 or real-flight evidence.

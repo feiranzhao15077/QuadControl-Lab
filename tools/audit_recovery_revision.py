@@ -15,11 +15,11 @@ from tools.audit_position_recovery import read_samples
 from tools.audit_recovery_landing import audit as landing_audit
 
 
-def audit(path, baseline_root):
+def audit(path, baseline_root=None, *, configure=configuration, protocol_path=specification_path):
     path = Path(path)
     m = json.loads(path.read_text())
     p = m["mission_protocol"]
-    spec, task, expected, case, _ = configuration(p["recovery_landing_task"]["id"])
+    spec, task, expected, case, _ = configure(p["recovery_landing_task"]["id"])
     assert p == expected
     assert m["physical_state_authority"] == "FORMAL_PYTHON_PLANT"
     assert m["scenario"]["initial_position_m"] == case["start_m"]
@@ -100,7 +100,7 @@ def audit(path, baseline_root):
         independently_measured_position_error_m=measured_error,
         prefix_intervals_compared=compared,
         prefix_identical=True if compared else None,
-        protocol_sha256=hashlib.sha256(specification_path(task["id"]).read_bytes()).hexdigest(),
+        protocol_sha256=hashlib.sha256(protocol_path(task["id"]).read_bytes()).hexdigest(),
         scope=spec["scope"],
     )
     return result

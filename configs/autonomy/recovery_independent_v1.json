@@ -1,0 +1,4894 @@
+{
+  "protocol_id": "unseen-forest-recovery-independent-v1",
+  "declared_before_physical_flights": "2026-10-28",
+  "scope": "FINITE_HELD_OUT_STATIC_FOREST_RECOVERY_ACCEPTANCE; 3 unseen PCG64 layouts, new start-goal pairs, new noise seeds and fault times/combinations. Open route strips, simulated position/shared IMU/ideal heading-depth/known flat support plane. Not G7, reliability estimate or real flight.",
+  "accepted_model_git_commit": "2e7a7fbeb13937e0a5387af983b7123e255e0071",
+  "dependencies": {
+    "navigation/recovery_revision.py": "72004f4f99385ea6a904ca7dca14a4a42f6bf32c515a62a70eb592efe02082c5",
+    "navigation/recovery_landing.py": "24b8b70f1b2f16524712a9524fbf764538f88173dcb571ec67f5c1d604ff9563",
+    "navigation/recovery_development.py": "021ff491e546397c34815f53adab49eb07d40405baaf5cf2951674bf93dab38a",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "navigation/online.py": "473640f4c1a12dd1219ad614ca5ffebf8eb5de016dd1c0f6f21d46278c15436c",
+    "navigation/observed_map.py": "0d911e3282c79a09bb21da64a60c86545614ea56da623bf9c229f384a89db92f",
+    "navigation/world.py": "7b6e9d1e79a662e5edc95044a1d581a24d73461739d80087666b293f30f1c364",
+    "estimation/navigation/recovery.py": "3f45b399bd473af1c099f36a19f47a44b5d3b81cc84b5ad70f91d02aaf41bc71",
+    "configs/autonomy/recovery_revision_v1.json": "591dd7b04374cdd4d457b3343d4b5bd1189b2825d8ecdeac7646efea25ed5a45",
+    "results/autonomy/recovery_revision_summary.json": "867726c0bbf862f06360d96c8a779a61d7cf5492dde83790798e0c69f34d214f"
+  },
+  "generation": {
+    "recipe": "navigation.recovery_holdout.build_scene",
+    "rng": "PCG64",
+    "tree_count": 17,
+    "center_lateral_band_m": [
+      2.15,
+      4.7
+    ],
+    "construction": "Same previously declared generator family, unseen seeds and starts. Open route strips are not given to flight as paths or certificates."
+  },
+  "scenes": [
+    {
+      "id": "unseen-west-east",
+      "protocol_id": "unseen-west-east",
+      "level": 2,
+      "seed": 20261028311,
+      "style": "SOLID_BLOCK_CANOPY",
+      "start_m": [
+        -5.5,
+        1.5,
+        2.5
+      ],
+      "goal_m": [
+        4.5,
+        1.5,
+        2.5
+      ],
+      "world_min_enu_m": [
+        -10.0,
+        -10.0,
+        0.0
+      ],
+      "world_max_enu_m": [
+        10.0,
+        10.0,
+        6.0
+      ],
+      "clearing_radius_m": 1.5,
+      "trees": [
+        {
+          "id": "unseen-west-east-tree-01",
+          "center_xy_m": [
+            -5.79604,
+            4.18473
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-01.trunk",
+            "unseen-west-east-tree-01.canopy-0",
+            "unseen-west-east-tree-01.canopy-1",
+            "unseen-west-east-tree-01.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-02",
+          "center_xy_m": [
+            2.47692,
+            -2.50621
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-02.trunk",
+            "unseen-west-east-tree-02.canopy-0",
+            "unseen-west-east-tree-02.canopy-1",
+            "unseen-west-east-tree-02.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-03",
+          "center_xy_m": [
+            1.83275,
+            5.65702
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-03.trunk",
+            "unseen-west-east-tree-03.canopy-0",
+            "unseen-west-east-tree-03.canopy-1",
+            "unseen-west-east-tree-03.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-04",
+          "center_xy_m": [
+            -1.87332,
+            -1.77038
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-04.trunk",
+            "unseen-west-east-tree-04.canopy-0",
+            "unseen-west-east-tree-04.canopy-1",
+            "unseen-west-east-tree-04.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-05",
+          "center_xy_m": [
+            -5.99009,
+            5.88478
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-05.trunk",
+            "unseen-west-east-tree-05.canopy-0",
+            "unseen-west-east-tree-05.canopy-1",
+            "unseen-west-east-tree-05.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-06",
+          "center_xy_m": [
+            -0.35605,
+            -2.94938
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-06.trunk",
+            "unseen-west-east-tree-06.canopy-0",
+            "unseen-west-east-tree-06.canopy-1",
+            "unseen-west-east-tree-06.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-07",
+          "center_xy_m": [
+            -0.32737,
+            4.90317
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-07.trunk",
+            "unseen-west-east-tree-07.canopy-0",
+            "unseen-west-east-tree-07.canopy-1",
+            "unseen-west-east-tree-07.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-08",
+          "center_xy_m": [
+            4.82599,
+            -3.15661
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-08.trunk",
+            "unseen-west-east-tree-08.canopy-0",
+            "unseen-west-east-tree-08.canopy-1",
+            "unseen-west-east-tree-08.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-09",
+          "center_xy_m": [
+            1.99835,
+            4.51156
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-09.trunk",
+            "unseen-west-east-tree-09.canopy-0",
+            "unseen-west-east-tree-09.canopy-1",
+            "unseen-west-east-tree-09.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-10",
+          "center_xy_m": [
+            1.30563,
+            -2.63481
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-10.trunk",
+            "unseen-west-east-tree-10.canopy-0",
+            "unseen-west-east-tree-10.canopy-1",
+            "unseen-west-east-tree-10.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-11",
+          "center_xy_m": [
+            0.35427,
+            3.94926
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-11.trunk",
+            "unseen-west-east-tree-11.canopy-0",
+            "unseen-west-east-tree-11.canopy-1",
+            "unseen-west-east-tree-11.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-12",
+          "center_xy_m": [
+            -4.8702,
+            -2.82343
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-12.trunk",
+            "unseen-west-east-tree-12.canopy-0",
+            "unseen-west-east-tree-12.canopy-1",
+            "unseen-west-east-tree-12.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-13",
+          "center_xy_m": [
+            2.97266,
+            3.86725
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-13.trunk",
+            "unseen-west-east-tree-13.canopy-0",
+            "unseen-west-east-tree-13.canopy-1",
+            "unseen-west-east-tree-13.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-14",
+          "center_xy_m": [
+            3.62874,
+            -1.27689
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-14.trunk",
+            "unseen-west-east-tree-14.canopy-0",
+            "unseen-west-east-tree-14.canopy-1",
+            "unseen-west-east-tree-14.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-15",
+          "center_xy_m": [
+            -3.52729,
+            5.41935
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-15.trunk",
+            "unseen-west-east-tree-15.canopy-0",
+            "unseen-west-east-tree-15.canopy-1",
+            "unseen-west-east-tree-15.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-16",
+          "center_xy_m": [
+            -2.50646,
+            -0.88678
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-16.trunk",
+            "unseen-west-east-tree-16.canopy-0",
+            "unseen-west-east-tree-16.canopy-1",
+            "unseen-west-east-tree-16.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-17",
+          "center_xy_m": [
+            -3.52728,
+            4.47218
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-west-east-tree-17.trunk",
+            "unseen-west-east-tree-17.canopy-0",
+            "unseen-west-east-tree-17.canopy-1",
+            "unseen-west-east-tree-17.canopy-2"
+          ]
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "unseen-west-east-tree-01.trunk",
+          "min_enu_m": [
+            -5.9766,
+            4.00417,
+            0
+          ],
+          "max_enu_m": [
+            -5.61548,
+            4.36529,
+            4.53094
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-01.canopy-0",
+          "min_enu_m": [
+            -6.67628,
+            3.24424,
+            4.28094
+          ],
+          "max_enu_m": [
+            -4.9158,
+            5.12522,
+            4.88094
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-01.canopy-1",
+          "min_enu_m": [
+            -6.54102,
+            3.4831,
+            4.73094
+          ],
+          "max_enu_m": [
+            -5.05106,
+            4.88636,
+            5.28094
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-01.canopy-2",
+          "min_enu_m": [
+            -6.3883,
+            3.53813,
+            5.18094
+          ],
+          "max_enu_m": [
+            -5.20378,
+            4.83133,
+            5.68094
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-02.trunk",
+          "min_enu_m": [
+            2.31186,
+            -2.67127,
+            0
+          ],
+          "max_enu_m": [
+            2.64198,
+            -2.34115,
+            4.16032
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-02.canopy-0",
+          "min_enu_m": [
+            1.49202,
+            -3.4593,
+            3.91032
+          ],
+          "max_enu_m": [
+            3.46182,
+            -1.55312,
+            4.51032
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-02.canopy-1",
+          "min_enu_m": [
+            1.73668,
+            -3.15451,
+            4.36032
+          ],
+          "max_enu_m": [
+            3.21716,
+            -1.85791,
+            4.91032
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-02.canopy-2",
+          "min_enu_m": [
+            1.97973,
+            -3.04943,
+            4.81032
+          ],
+          "max_enu_m": [
+            2.97411,
+            -1.96299,
+            5.31032
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-03.trunk",
+          "min_enu_m": [
+            1.66066,
+            5.48493,
+            0
+          ],
+          "max_enu_m": [
+            2.00484,
+            5.82911,
+            4.05739
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-03.canopy-0",
+          "min_enu_m": [
+            0.96208,
+            4.81433,
+            3.80739
+          ],
+          "max_enu_m": [
+            2.70342,
+            6.49971,
+            4.40739
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-03.canopy-1",
+          "min_enu_m": [
+            1.10616,
+            4.94874,
+            4.25739
+          ],
+          "max_enu_m": [
+            2.55934,
+            6.3653,
+            4.80739
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-03.canopy-2",
+          "min_enu_m": [
+            1.35497,
+            5.24812,
+            4.70739
+          ],
+          "max_enu_m": [
+            2.31053,
+            6.06592,
+            5.20739
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-04.trunk",
+          "min_enu_m": [
+            -2.07897,
+            -1.97603,
+            0
+          ],
+          "max_enu_m": [
+            -1.66767,
+            -1.56473,
+            4.74194
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-04.canopy-0",
+          "min_enu_m": [
+            -2.77279,
+            -2.57998,
+            4.49194
+          ],
+          "max_enu_m": [
+            -0.97385,
+            -0.96078,
+            5.09194
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-04.canopy-1",
+          "min_enu_m": [
+            -2.48129,
+            -2.43314,
+            4.94194
+          ],
+          "max_enu_m": [
+            -1.26535,
+            -1.10762,
+            5.49194
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-04.canopy-2",
+          "min_enu_m": [
+            -2.45095,
+            -2.26525,
+            5.39194
+          ],
+          "max_enu_m": [
+            -1.29569,
+            -1.27551,
+            5.89194
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-05.trunk",
+          "min_enu_m": [
+            -6.19392,
+            5.68095,
+            0
+          ],
+          "max_enu_m": [
+            -5.78626,
+            6.08861,
+            4.51609
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-05.canopy-0",
+          "min_enu_m": [
+            -6.77524,
+            5.1224,
+            4.26609
+          ],
+          "max_enu_m": [
+            -5.20494,
+            6.64716,
+            4.86609
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-05.canopy-1",
+          "min_enu_m": [
+            -6.76583,
+            5.05202,
+            4.71609
+          ],
+          "max_enu_m": [
+            -5.21435,
+            6.71754,
+            5.26609
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-05.canopy-2",
+          "min_enu_m": [
+            -6.44888,
+            5.41561,
+            5.16609
+          ],
+          "max_enu_m": [
+            -5.5313,
+            6.35395,
+            5.66609
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-06.trunk",
+          "min_enu_m": [
+            -0.55559,
+            -3.14892,
+            0
+          ],
+          "max_enu_m": [
+            -0.15651,
+            -2.74984,
+            4.19813
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-06.canopy-0",
+          "min_enu_m": [
+            -1.30476,
+            -3.84215,
+            3.94813
+          ],
+          "max_enu_m": [
+            0.59266,
+            -2.05661,
+            4.54813
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-06.canopy-1",
+          "min_enu_m": [
+            -1.05499,
+            -3.56601,
+            4.39813
+          ],
+          "max_enu_m": [
+            0.34289,
+            -2.33275,
+            4.94813
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-06.canopy-2",
+          "min_enu_m": [
+            -0.92266,
+            -3.53191,
+            4.84813
+          ],
+          "max_enu_m": [
+            0.21056,
+            -2.36685,
+            5.34813
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-07.trunk",
+          "min_enu_m": [
+            -0.51966,
+            4.71088,
+            0
+          ],
+          "max_enu_m": [
+            -0.13508,
+            5.09546,
+            4.11731
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-07.canopy-0",
+          "min_enu_m": [
+            -1.30072,
+            3.89187,
+            3.86731
+          ],
+          "max_enu_m": [
+            0.64598,
+            5.91447,
+            4.46731
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-07.canopy-1",
+          "min_enu_m": [
+            -0.96251,
+            4.34599,
+            4.31731
+          ],
+          "max_enu_m": [
+            0.30777,
+            5.46035,
+            4.86731
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-07.canopy-2",
+          "min_enu_m": [
+            -0.79382,
+            4.47862,
+            4.76731
+          ],
+          "max_enu_m": [
+            0.13908,
+            5.32772,
+            5.26731
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-08.trunk",
+          "min_enu_m": [
+            4.65563,
+            -3.32697,
+            0
+          ],
+          "max_enu_m": [
+            4.99635,
+            -2.98625,
+            4.21849
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-08.canopy-0",
+          "min_enu_m": [
+            3.97306,
+            -4.08347,
+            3.96849
+          ],
+          "max_enu_m": [
+            5.67892,
+            -2.22975,
+            4.56849
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-08.canopy-1",
+          "min_enu_m": [
+            4.15164,
+            -3.75934,
+            4.41849
+          ],
+          "max_enu_m": [
+            5.50034,
+            -2.55388,
+            4.96849
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-08.canopy-2",
+          "min_enu_m": [
+            4.2733,
+            -3.65147,
+            4.86849
+          ],
+          "max_enu_m": [
+            5.37868,
+            -2.66175,
+            5.36849
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-09.trunk",
+          "min_enu_m": [
+            1.78829,
+            4.3015,
+            0
+          ],
+          "max_enu_m": [
+            2.20841,
+            4.72162,
+            4.18541
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-09.canopy-0",
+          "min_enu_m": [
+            1.03138,
+            3.63953,
+            3.93541
+          ],
+          "max_enu_m": [
+            2.96532,
+            5.38359,
+            4.53541
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-09.canopy-1",
+          "min_enu_m": [
+            1.20905,
+            3.69318,
+            4.38541
+          ],
+          "max_enu_m": [
+            2.78765,
+            5.32994,
+            4.93541
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-09.canopy-2",
+          "min_enu_m": [
+            1.4919,
+            3.96786,
+            4.83541
+          ],
+          "max_enu_m": [
+            2.5048,
+            5.05526,
+            5.33541
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-10.trunk",
+          "min_enu_m": [
+            1.10758,
+            -2.83286,
+            0
+          ],
+          "max_enu_m": [
+            1.50368,
+            -2.43676,
+            4.23741
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-10.canopy-0",
+          "min_enu_m": [
+            0.45765,
+            -3.44829,
+            3.98741
+          ],
+          "max_enu_m": [
+            2.15361,
+            -1.82133,
+            4.58741
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-10.canopy-1",
+          "min_enu_m": [
+            0.6269,
+            -3.31888,
+            4.43741
+          ],
+          "max_enu_m": [
+            1.98436,
+            -1.95074,
+            4.98741
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-10.canopy-2",
+          "min_enu_m": [
+            0.72056,
+            -3.13437,
+            4.88741
+          ],
+          "max_enu_m": [
+            1.8907,
+            -2.13525,
+            5.38741
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-11.trunk",
+          "min_enu_m": [
+            0.15402,
+            3.74901,
+            0
+          ],
+          "max_enu_m": [
+            0.55452,
+            4.14951,
+            4.50653
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-11.canopy-0",
+          "min_enu_m": [
+            -0.51808,
+            3.03688,
+            4.25653
+          ],
+          "max_enu_m": [
+            1.22662,
+            4.86164,
+            4.85653
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-11.canopy-1",
+          "min_enu_m": [
+            -0.28324,
+            3.3762,
+            4.70653
+          ],
+          "max_enu_m": [
+            0.99178,
+            4.52232,
+            5.25653
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-11.canopy-2",
+          "min_enu_m": [
+            -0.21048,
+            3.36494,
+            5.15653
+          ],
+          "max_enu_m": [
+            0.91902,
+            4.53358,
+            5.65653
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-12.trunk",
+          "min_enu_m": [
+            -5.03852,
+            -2.99175,
+            0
+          ],
+          "max_enu_m": [
+            -4.70188,
+            -2.65511,
+            4.73397
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-12.canopy-0",
+          "min_enu_m": [
+            -5.84034,
+            -3.7605,
+            4.48397
+          ],
+          "max_enu_m": [
+            -3.90006,
+            -1.88636,
+            5.08397
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-12.canopy-1",
+          "min_enu_m": [
+            -5.63905,
+            -3.47988,
+            4.93397
+          ],
+          "max_enu_m": [
+            -4.10135,
+            -2.16698,
+            5.48397
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-12.canopy-2",
+          "min_enu_m": [
+            -5.34038,
+            -3.32703,
+            5.38397
+          ],
+          "max_enu_m": [
+            -4.40002,
+            -2.31983,
+            5.88397
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-13.trunk",
+          "min_enu_m": [
+            2.77325,
+            3.66784,
+            0
+          ],
+          "max_enu_m": [
+            3.17207,
+            4.06666,
+            4.70854
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-13.canopy-0",
+          "min_enu_m": [
+            2.15594,
+            3.10944,
+            4.45854
+          ],
+          "max_enu_m": [
+            3.78938,
+            4.62506,
+            5.05854
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-13.canopy-1",
+          "min_enu_m": [
+            2.296,
+            3.17137,
+            4.90854
+          ],
+          "max_enu_m": [
+            3.64932,
+            4.56313,
+            5.45854
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-13.canopy-2",
+          "min_enu_m": [
+            2.39519,
+            3.36983,
+            5.35854
+          ],
+          "max_enu_m": [
+            3.55013,
+            4.36467,
+            5.85854
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-14.trunk",
+          "min_enu_m": [
+            3.44818,
+            -1.45745,
+            0
+          ],
+          "max_enu_m": [
+            3.8093,
+            -1.09633,
+            4.29555
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-14.canopy-0",
+          "min_enu_m": [
+            2.8105,
+            -2.07361,
+            4.04555
+          ],
+          "max_enu_m": [
+            4.44698,
+            -0.48017,
+            4.64555
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-14.canopy-1",
+          "min_enu_m": [
+            2.84755,
+            -2.09562,
+            4.49555
+          ],
+          "max_enu_m": [
+            4.40993,
+            -0.45816,
+            5.04555
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-14.canopy-2",
+          "min_enu_m": [
+            3.14447,
+            -1.78168,
+            4.94555
+          ],
+          "max_enu_m": [
+            4.11301,
+            -0.7721,
+            5.44555
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-15.trunk",
+          "min_enu_m": [
+            -3.75691,
+            5.18973,
+            0
+          ],
+          "max_enu_m": [
+            -3.29767,
+            5.64897,
+            4.30459
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-15.canopy-0",
+          "min_enu_m": [
+            -4.28998,
+            4.61617,
+            4.05459
+          ],
+          "max_enu_m": [
+            -2.7646,
+            6.22253,
+            4.65459
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-15.canopy-1",
+          "min_enu_m": [
+            -4.29224,
+            4.67137,
+            4.50459
+          ],
+          "max_enu_m": [
+            -2.76234,
+            6.16733,
+            5.05459
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-15.canopy-2",
+          "min_enu_m": [
+            -4.12148,
+            4.77409,
+            4.95459
+          ],
+          "max_enu_m": [
+            -2.9331,
+            6.06461,
+            5.45459
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-16.trunk",
+          "min_enu_m": [
+            -2.72356,
+            -1.10388,
+            0
+          ],
+          "max_enu_m": [
+            -2.28936,
+            -0.66968,
+            4.0406
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-16.canopy-0",
+          "min_enu_m": [
+            -3.26844,
+            -1.65554,
+            3.7906
+          ],
+          "max_enu_m": [
+            -1.74448,
+            -0.11802,
+            4.3906
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-16.canopy-1",
+          "min_enu_m": [
+            -3.21229,
+            -1.65949,
+            4.2406
+          ],
+          "max_enu_m": [
+            -1.80063,
+            -0.11407,
+            4.7906
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-16.canopy-2",
+          "min_enu_m": [
+            -3.04276,
+            -1.3502,
+            4.6906
+          ],
+          "max_enu_m": [
+            -1.97016,
+            -0.42336,
+            5.1906
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-17.trunk",
+          "min_enu_m": [
+            -3.76389,
+            4.23557,
+            0
+          ],
+          "max_enu_m": [
+            -3.29067,
+            4.70879,
+            4.03393
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-17.canopy-0",
+          "min_enu_m": [
+            -4.47025,
+            3.48386,
+            3.78393
+          ],
+          "max_enu_m": [
+            -2.58431,
+            5.4605,
+            4.38393
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-17.canopy-1",
+          "min_enu_m": [
+            -4.2428,
+            3.73798,
+            4.23393
+          ],
+          "max_enu_m": [
+            -2.81176,
+            5.20638,
+            4.78393
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-west-east-tree-17.canopy-2",
+          "min_enu_m": [
+            -4.0168,
+            4.05493,
+            4.68393
+          ],
+          "max_enu_m": [
+            -3.03776,
+            4.88943,
+            5.18393
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        }
+      ],
+      "geometry_sha256": "4eab255609e35ccb422f58d82085a5a4e251886330774241bfe90cfe2592d05c"
+    },
+    {
+      "id": "unseen-south-north",
+      "protocol_id": "unseen-south-north",
+      "level": 2,
+      "seed": 20261028312,
+      "style": "SOLID_BLOCK_CANOPY",
+      "start_m": [
+        -1.5,
+        -5.5,
+        2.5
+      ],
+      "goal_m": [
+        -1.5,
+        4.5,
+        2.5
+      ],
+      "world_min_enu_m": [
+        -10.0,
+        -10.0,
+        0.0
+      ],
+      "world_max_enu_m": [
+        10.0,
+        10.0,
+        6.0
+      ],
+      "clearing_radius_m": 1.5,
+      "trees": [
+        {
+          "id": "unseen-south-north-tree-01",
+          "center_xy_m": [
+            -5.71913,
+            3.88648
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-01.trunk",
+            "unseen-south-north-tree-01.canopy-0",
+            "unseen-south-north-tree-01.canopy-1",
+            "unseen-south-north-tree-01.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-02",
+          "center_xy_m": [
+            2.21501,
+            -5.22218
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-02.trunk",
+            "unseen-south-north-tree-02.canopy-0",
+            "unseen-south-north-tree-02.canopy-1",
+            "unseen-south-north-tree-02.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-03",
+          "center_xy_m": [
+            -4.42999,
+            -2.1806
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-03.trunk",
+            "unseen-south-north-tree-03.canopy-0",
+            "unseen-south-north-tree-03.canopy-1",
+            "unseen-south-north-tree-03.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-04",
+          "center_xy_m": [
+            1.0699,
+            -5.77474
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-04.trunk",
+            "unseen-south-north-tree-04.canopy-0",
+            "unseen-south-north-tree-04.canopy-1",
+            "unseen-south-north-tree-04.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-05",
+          "center_xy_m": [
+            -6.16443,
+            1.90703
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-05.trunk",
+            "unseen-south-north-tree-05.canopy-0",
+            "unseen-south-north-tree-05.canopy-1",
+            "unseen-south-north-tree-05.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-06",
+          "center_xy_m": [
+            1.61206,
+            -3.81184
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-06.trunk",
+            "unseen-south-north-tree-06.canopy-0",
+            "unseen-south-north-tree-06.canopy-1",
+            "unseen-south-north-tree-06.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-07",
+          "center_xy_m": [
+            -5.06209,
+            3.06603
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-07.trunk",
+            "unseen-south-north-tree-07.canopy-0",
+            "unseen-south-north-tree-07.canopy-1",
+            "unseen-south-north-tree-07.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-08",
+          "center_xy_m": [
+            1.75384,
+            2.7592
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-08.trunk",
+            "unseen-south-north-tree-08.canopy-0",
+            "unseen-south-north-tree-08.canopy-1",
+            "unseen-south-north-tree-08.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-09",
+          "center_xy_m": [
+            -6.03837,
+            0.44426
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-09.trunk",
+            "unseen-south-north-tree-09.canopy-0",
+            "unseen-south-north-tree-09.canopy-1",
+            "unseen-south-north-tree-09.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-10",
+          "center_xy_m": [
+            2.97724,
+            -1.19556
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-10.trunk",
+            "unseen-south-north-tree-10.canopy-0",
+            "unseen-south-north-tree-10.canopy-1",
+            "unseen-south-north-tree-10.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-11",
+          "center_xy_m": [
+            -4.3038,
+            2.334
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-11.trunk",
+            "unseen-south-north-tree-11.canopy-0",
+            "unseen-south-north-tree-11.canopy-1",
+            "unseen-south-north-tree-11.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-12",
+          "center_xy_m": [
+            2.73221,
+            1.4316
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-12.trunk",
+            "unseen-south-north-tree-12.canopy-0",
+            "unseen-south-north-tree-12.canopy-1",
+            "unseen-south-north-tree-12.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-13",
+          "center_xy_m": [
+            -4.84666,
+            0.43592
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-13.trunk",
+            "unseen-south-north-tree-13.canopy-0",
+            "unseen-south-north-tree-13.canopy-1",
+            "unseen-south-north-tree-13.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-14",
+          "center_xy_m": [
+            1.35636,
+            0.31829
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-14.trunk",
+            "unseen-south-north-tree-14.canopy-0",
+            "unseen-south-north-tree-14.canopy-1",
+            "unseen-south-north-tree-14.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-15",
+          "center_xy_m": [
+            -5.21717,
+            -1.73462
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-15.trunk",
+            "unseen-south-north-tree-15.canopy-0",
+            "unseen-south-north-tree-15.canopy-1",
+            "unseen-south-north-tree-15.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-16",
+          "center_xy_m": [
+            0.87508,
+            -0.79596
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-16.trunk",
+            "unseen-south-north-tree-16.canopy-0",
+            "unseen-south-north-tree-16.canopy-1",
+            "unseen-south-north-tree-16.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-17",
+          "center_xy_m": [
+            -5.5009,
+            -4.31114
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-south-north-tree-17.trunk",
+            "unseen-south-north-tree-17.canopy-0",
+            "unseen-south-north-tree-17.canopy-1",
+            "unseen-south-north-tree-17.canopy-2"
+          ]
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "unseen-south-north-tree-01.trunk",
+          "min_enu_m": [
+            -5.89821,
+            3.7074,
+            0
+          ],
+          "max_enu_m": [
+            -5.54005,
+            4.06556,
+            4.20394
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-01.canopy-0",
+          "min_enu_m": [
+            -6.59871,
+            3.05216,
+            3.95394
+          ],
+          "max_enu_m": [
+            -4.83955,
+            4.7208,
+            4.55394
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-01.canopy-1",
+          "min_enu_m": [
+            -6.50955,
+            3.06917,
+            4.40394
+          ],
+          "max_enu_m": [
+            -4.92871,
+            4.70379,
+            4.95394
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-01.canopy-2",
+          "min_enu_m": [
+            -6.26122,
+            3.31606,
+            4.85394
+          ],
+          "max_enu_m": [
+            -5.17704,
+            4.4569,
+            5.35394
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-02.trunk",
+          "min_enu_m": [
+            1.98576,
+            -5.45143,
+            0
+          ],
+          "max_enu_m": [
+            2.44426,
+            -4.99293,
+            4.72094
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-02.canopy-0",
+          "min_enu_m": [
+            1.3033,
+            -6.15645,
+            4.47094
+          ],
+          "max_enu_m": [
+            3.12672,
+            -4.28791,
+            5.07094
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-02.canopy-1",
+          "min_enu_m": [
+            1.52135,
+            -5.88833,
+            4.92094
+          ],
+          "max_enu_m": [
+            2.90867,
+            -4.55603,
+            5.47094
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-02.canopy-2",
+          "min_enu_m": [
+            1.61966,
+            -5.72856,
+            5.37094
+          ],
+          "max_enu_m": [
+            2.81036,
+            -4.7158,
+            5.87094
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-03.trunk",
+          "min_enu_m": [
+            -4.66942,
+            -2.42003,
+            0
+          ],
+          "max_enu_m": [
+            -4.19056,
+            -1.94117,
+            4.65111
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-03.canopy-0",
+          "min_enu_m": [
+            -5.36498,
+            -3.0154,
+            4.40111
+          ],
+          "max_enu_m": [
+            -3.495,
+            -1.3458,
+            5.00111
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-03.canopy-1",
+          "min_enu_m": [
+            -5.08633,
+            -2.87733,
+            4.85111
+          ],
+          "max_enu_m": [
+            -3.77365,
+            -1.48387,
+            5.40111
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-03.canopy-2",
+          "min_enu_m": [
+            -4.98057,
+            -2.69173,
+            5.30111
+          ],
+          "max_enu_m": [
+            -3.87941,
+            -1.66947,
+            5.80111
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-04.trunk",
+          "min_enu_m": [
+            0.88896,
+            -5.95568,
+            0
+          ],
+          "max_enu_m": [
+            1.25084,
+            -5.5938,
+            4.66113
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-04.canopy-0",
+          "min_enu_m": [
+            0.08078,
+            -6.68699,
+            4.41113
+          ],
+          "max_enu_m": [
+            2.05902,
+            -4.86249,
+            5.01113
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-04.canopy-1",
+          "min_enu_m": [
+            0.36485,
+            -6.46005,
+            4.86113
+          ],
+          "max_enu_m": [
+            1.77495,
+            -5.08943,
+            5.41113
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-04.canopy-2",
+          "min_enu_m": [
+            0.53099,
+            -6.27676,
+            5.31113
+          ],
+          "max_enu_m": [
+            1.60881,
+            -5.27272,
+            5.81113
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-05.trunk",
+          "min_enu_m": [
+            -6.34849,
+            1.72297,
+            0
+          ],
+          "max_enu_m": [
+            -5.98037,
+            2.09109,
+            4.6396
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-05.canopy-0",
+          "min_enu_m": [
+            -7.03988,
+            0.96728,
+            4.3896
+          ],
+          "max_enu_m": [
+            -5.28898,
+            2.84678,
+            4.9896
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-05.canopy-1",
+          "min_enu_m": [
+            -6.84525,
+            1.20316,
+            4.8396
+          ],
+          "max_enu_m": [
+            -5.48361,
+            2.6109,
+            5.3896
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-05.canopy-2",
+          "min_enu_m": [
+            -6.70396,
+            1.42472,
+            5.2896
+          ],
+          "max_enu_m": [
+            -5.6249,
+            2.38934,
+            5.7896
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-06.trunk",
+          "min_enu_m": [
+            1.43526,
+            -3.98864,
+            0
+          ],
+          "max_enu_m": [
+            1.78886,
+            -3.63504,
+            4.06257
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-06.canopy-0",
+          "min_enu_m": [
+            0.83868,
+            -4.51471,
+            3.81257
+          ],
+          "max_enu_m": [
+            2.38544,
+            -3.10897,
+            4.41257
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-06.canopy-1",
+          "min_enu_m": [
+            0.89535,
+            -4.52403,
+            4.26257
+          ],
+          "max_enu_m": [
+            2.32877,
+            -3.09965,
+            4.81257
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-06.canopy-2",
+          "min_enu_m": [
+            1.09603,
+            -4.30602,
+            4.71257
+          ],
+          "max_enu_m": [
+            2.12809,
+            -3.31766,
+            5.21257
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-07.trunk",
+          "min_enu_m": [
+            -5.23881,
+            2.88931,
+            0
+          ],
+          "max_enu_m": [
+            -4.88537,
+            3.24275,
+            4.55333
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-07.canopy-0",
+          "min_enu_m": [
+            -6.05865,
+            1.98307,
+            4.30333
+          ],
+          "max_enu_m": [
+            -4.06553,
+            4.14899,
+            4.90333
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-07.canopy-1",
+          "min_enu_m": [
+            -5.68305,
+            2.50936,
+            4.75333
+          ],
+          "max_enu_m": [
+            -4.44113,
+            3.6227,
+            5.30333
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-07.canopy-2",
+          "min_enu_m": [
+            -5.51434,
+            2.6332,
+            5.20333
+          ],
+          "max_enu_m": [
+            -4.60984,
+            3.49886,
+            5.70333
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-08.trunk",
+          "min_enu_m": [
+            1.5764,
+            2.58176,
+            0
+          ],
+          "max_enu_m": [
+            1.93128,
+            2.93664,
+            4.63233
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-08.canopy-0",
+          "min_enu_m": [
+            0.97605,
+            1.91968,
+            4.38233
+          ],
+          "max_enu_m": [
+            2.53163,
+            3.59872,
+            4.98233
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-08.canopy-1",
+          "min_enu_m": [
+            1.02296,
+            2.02875,
+            4.83233
+          ],
+          "max_enu_m": [
+            2.48472,
+            3.48965,
+            5.38233
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-08.canopy-2",
+          "min_enu_m": [
+            1.19897,
+            2.24902,
+            5.28233
+          ],
+          "max_enu_m": [
+            2.30871,
+            3.26938,
+            5.78233
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-09.trunk",
+          "min_enu_m": [
+            -6.22627,
+            0.25636,
+            0
+          ],
+          "max_enu_m": [
+            -5.85047,
+            0.63216,
+            4.2053
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-09.canopy-0",
+          "min_enu_m": [
+            -6.82293,
+            -0.37902,
+            3.9553
+          ],
+          "max_enu_m": [
+            -5.25381,
+            1.26754,
+            4.5553
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-09.canopy-1",
+          "min_enu_m": [
+            -6.80284,
+            -0.23638,
+            4.4053
+          ],
+          "max_enu_m": [
+            -5.2739,
+            1.1249,
+            4.9553
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-09.canopy-2",
+          "min_enu_m": [
+            -6.50187,
+            0.01962,
+            4.8553
+          ],
+          "max_enu_m": [
+            -5.57487,
+            0.8689,
+            5.3553
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-10.trunk",
+          "min_enu_m": [
+            2.77756,
+            -1.39524,
+            0
+          ],
+          "max_enu_m": [
+            3.17692,
+            -0.99588,
+            4.43832
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-10.canopy-0",
+          "min_enu_m": [
+            2.1772,
+            -1.92837,
+            4.18832
+          ],
+          "max_enu_m": [
+            3.77728,
+            -0.46275,
+            4.78832
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-10.canopy-1",
+          "min_enu_m": [
+            2.32085,
+            -1.75833,
+            4.63832
+          ],
+          "max_enu_m": [
+            3.63363,
+            -0.63279,
+            5.18832
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-10.canopy-2",
+          "min_enu_m": [
+            2.45496,
+            -1.69685,
+            5.08832
+          ],
+          "max_enu_m": [
+            3.49952,
+            -0.69427,
+            5.58832
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-11.trunk",
+          "min_enu_m": [
+            -4.53185,
+            2.10595,
+            0
+          ],
+          "max_enu_m": [
+            -4.07575,
+            2.56205,
+            4.23903
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-11.canopy-0",
+          "min_enu_m": [
+            -5.0957,
+            1.53652,
+            3.98903
+          ],
+          "max_enu_m": [
+            -3.5119,
+            3.13148,
+            4.58903
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-11.canopy-1",
+          "min_enu_m": [
+            -4.95376,
+            1.75228,
+            4.43903
+          ],
+          "max_enu_m": [
+            -3.65384,
+            2.91572,
+            4.98903
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-11.canopy-2",
+          "min_enu_m": [
+            -4.76626,
+            1.88883,
+            4.88903
+          ],
+          "max_enu_m": [
+            -3.84134,
+            2.77917,
+            5.38903
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-12.trunk",
+          "min_enu_m": [
+            2.50099,
+            1.20038,
+            0
+          ],
+          "max_enu_m": [
+            2.96343,
+            1.66282,
+            4.16455
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-12.canopy-0",
+          "min_enu_m": [
+            1.791,
+            0.48006,
+            3.91455
+          ],
+          "max_enu_m": [
+            3.67342,
+            2.38314,
+            4.51455
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-12.canopy-1",
+          "min_enu_m": [
+            2.02086,
+            0.70196,
+            4.36455
+          ],
+          "max_enu_m": [
+            3.44356,
+            2.16124,
+            4.91455
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-12.canopy-2",
+          "min_enu_m": [
+            2.23639,
+            0.90256,
+            4.81455
+          ],
+          "max_enu_m": [
+            3.22803,
+            1.96064,
+            5.31455
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-13.trunk",
+          "min_enu_m": [
+            -5.0825,
+            0.20008,
+            0
+          ],
+          "max_enu_m": [
+            -4.61082,
+            0.67176,
+            4.75718
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-13.canopy-0",
+          "min_enu_m": [
+            -5.6032,
+            -0.26048,
+            4.50718
+          ],
+          "max_enu_m": [
+            -4.09012,
+            1.13232,
+            5.10718
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-13.canopy-1",
+          "min_enu_m": [
+            -5.60357,
+            -0.38895,
+            4.95718
+          ],
+          "max_enu_m": [
+            -4.08975,
+            1.26079,
+            5.50718
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-13.canopy-2",
+          "min_enu_m": [
+            -5.29894,
+            -0.00941,
+            5.40718
+          ],
+          "max_enu_m": [
+            -4.39438,
+            0.88125,
+            5.90718
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-14.trunk",
+          "min_enu_m": [
+            1.14953,
+            0.11146,
+            0
+          ],
+          "max_enu_m": [
+            1.56319,
+            0.52512,
+            4.61528
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-14.canopy-0",
+          "min_enu_m": [
+            0.46335,
+            -0.52593,
+            4.36528
+          ],
+          "max_enu_m": [
+            2.24937,
+            1.16251,
+            4.96528
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-14.canopy-1",
+          "min_enu_m": [
+            0.56604,
+            -0.39162,
+            4.81528
+          ],
+          "max_enu_m": [
+            2.14668,
+            1.0282,
+            5.36528
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-14.canopy-2",
+          "min_enu_m": [
+            0.88794,
+            -0.1535,
+            5.26528
+          ],
+          "max_enu_m": [
+            1.82478,
+            0.79008,
+            5.76528
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-15.trunk",
+          "min_enu_m": [
+            -5.44848,
+            -1.96593,
+            0
+          ],
+          "max_enu_m": [
+            -4.98586,
+            -1.50331,
+            4.13554
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-15.canopy-0",
+          "min_enu_m": [
+            -6.01522,
+            -2.41957,
+            3.88554
+          ],
+          "max_enu_m": [
+            -4.41912,
+            -1.04967,
+            4.48554
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-15.canopy-1",
+          "min_enu_m": [
+            -5.90652,
+            -2.42331,
+            4.33554
+          ],
+          "max_enu_m": [
+            -4.52782,
+            -1.04593,
+            4.88554
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-15.canopy-2",
+          "min_enu_m": [
+            -5.72054,
+            -2.24605,
+            4.78554
+          ],
+          "max_enu_m": [
+            -4.7138,
+            -1.22319,
+            5.28554
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-16.trunk",
+          "min_enu_m": [
+            0.66645,
+            -1.00459,
+            0
+          ],
+          "max_enu_m": [
+            1.08371,
+            -0.58733,
+            4.75222
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-16.canopy-0",
+          "min_enu_m": [
+            0.01932,
+            -1.70797,
+            4.50222
+          ],
+          "max_enu_m": [
+            1.73084,
+            0.11605,
+            5.10222
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-16.canopy-1",
+          "min_enu_m": [
+            0.18792,
+            -1.46955,
+            4.95222
+          ],
+          "max_enu_m": [
+            1.56224,
+            -0.12237,
+            5.50222
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-16.canopy-2",
+          "min_enu_m": [
+            0.38428,
+            -1.27474,
+            5.40222
+          ],
+          "max_enu_m": [
+            1.36588,
+            -0.31718,
+            5.90222
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-17.trunk",
+          "min_enu_m": [
+            -5.71041,
+            -4.52065,
+            0
+          ],
+          "max_enu_m": [
+            -5.29139,
+            -4.10163,
+            4.29577
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-17.canopy-0",
+          "min_enu_m": [
+            -6.38715,
+            -5.26812,
+            4.04577
+          ],
+          "max_enu_m": [
+            -4.61465,
+            -3.35416,
+            4.64577
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-17.canopy-1",
+          "min_enu_m": [
+            -6.22639,
+            -5.09995,
+            4.49577
+          ],
+          "max_enu_m": [
+            -4.77541,
+            -3.52233,
+            5.04577
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-south-north-tree-17.canopy-2",
+          "min_enu_m": [
+            -6.02281,
+            -4.79067,
+            4.94577
+          ],
+          "max_enu_m": [
+            -4.97899,
+            -3.83161,
+            5.44577
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        }
+      ],
+      "geometry_sha256": "1d9ac38320a6ba4981e41ebe08660baf6971b5dc6788bfc1a72ccd0d7a62d67b"
+    },
+    {
+      "id": "unseen-diagonal",
+      "protocol_id": "unseen-diagonal",
+      "level": 2,
+      "seed": 20261028313,
+      "style": "SOLID_BLOCK_CANOPY",
+      "start_m": [
+        5.0,
+        -2.0,
+        2.5
+      ],
+      "goal_m": [
+        -4.0,
+        1.0,
+        2.5
+      ],
+      "world_min_enu_m": [
+        -10.0,
+        -10.0,
+        0.0
+      ],
+      "world_max_enu_m": [
+        10.0,
+        10.0,
+        6.0
+      ],
+      "clearing_radius_m": 1.5,
+      "trees": [
+        {
+          "id": "unseen-diagonal-tree-01",
+          "center_xy_m": [
+            4.31795,
+            -6.05662
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-01.trunk",
+            "unseen-diagonal-tree-01.canopy-0",
+            "unseen-diagonal-tree-01.canopy-1",
+            "unseen-diagonal-tree-01.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-02",
+          "center_xy_m": [
+            2.09172,
+            2.70066
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-02.trunk",
+            "unseen-diagonal-tree-02.canopy-0",
+            "unseen-diagonal-tree-02.canopy-1",
+            "unseen-diagonal-tree-02.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-03",
+          "center_xy_m": [
+            0.39639,
+            -2.75532
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-03.trunk",
+            "unseen-diagonal-tree-03.canopy-0",
+            "unseen-diagonal-tree-03.canopy-1",
+            "unseen-diagonal-tree-03.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-04",
+          "center_xy_m": [
+            4.38447,
+            2.10495
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-04.trunk",
+            "unseen-diagonal-tree-04.canopy-0",
+            "unseen-diagonal-tree-04.canopy-1",
+            "unseen-diagonal-tree-04.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-05",
+          "center_xy_m": [
+            -4.3364,
+            -2.82528
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-05.trunk",
+            "unseen-diagonal-tree-05.canopy-0",
+            "unseen-diagonal-tree-05.canopy-1",
+            "unseen-diagonal-tree-05.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-06",
+          "center_xy_m": [
+            1.09543,
+            1.72358
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-06.trunk",
+            "unseen-diagonal-tree-06.canopy-0",
+            "unseen-diagonal-tree-06.canopy-1",
+            "unseen-diagonal-tree-06.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-07",
+          "center_xy_m": [
+            -1.85811,
+            -3.87226
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-07.trunk",
+            "unseen-diagonal-tree-07.canopy-0",
+            "unseen-diagonal-tree-07.canopy-1",
+            "unseen-diagonal-tree-07.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-08",
+          "center_xy_m": [
+            -1.85348,
+            2.86099
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-08.trunk",
+            "unseen-diagonal-tree-08.canopy-0",
+            "unseen-diagonal-tree-08.canopy-1",
+            "unseen-diagonal-tree-08.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-09",
+          "center_xy_m": [
+            -3.45747,
+            -3.20572
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-09.trunk",
+            "unseen-diagonal-tree-09.canopy-0",
+            "unseen-diagonal-tree-09.canopy-1",
+            "unseen-diagonal-tree-09.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-10",
+          "center_xy_m": [
+            -0.14456,
+            4.48896
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-10.trunk",
+            "unseen-diagonal-tree-10.canopy-0",
+            "unseen-diagonal-tree-10.canopy-1",
+            "unseen-diagonal-tree-10.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-11",
+          "center_xy_m": [
+            -0.22646,
+            -5.0738
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-11.trunk",
+            "unseen-diagonal-tree-11.canopy-0",
+            "unseen-diagonal-tree-11.canopy-1",
+            "unseen-diagonal-tree-11.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-12",
+          "center_xy_m": [
+            6.66542,
+            0.64593
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-12.trunk",
+            "unseen-diagonal-tree-12.canopy-0",
+            "unseen-diagonal-tree-12.canopy-1",
+            "unseen-diagonal-tree-12.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-13",
+          "center_xy_m": [
+            -2.48268,
+            -2.8081
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-13.trunk",
+            "unseen-diagonal-tree-13.canopy-0",
+            "unseen-diagonal-tree-13.canopy-1",
+            "unseen-diagonal-tree-13.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-14",
+          "center_xy_m": [
+            -2.03026,
+            4.55929
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-14.trunk",
+            "unseen-diagonal-tree-14.canopy-0",
+            "unseen-diagonal-tree-14.canopy-1",
+            "unseen-diagonal-tree-14.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-15",
+          "center_xy_m": [
+            1.05217,
+            -3.67882
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-15.trunk",
+            "unseen-diagonal-tree-15.canopy-0",
+            "unseen-diagonal-tree-15.canopy-1",
+            "unseen-diagonal-tree-15.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-16",
+          "center_xy_m": [
+            6.23468,
+            1.53361
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-16.trunk",
+            "unseen-diagonal-tree-16.canopy-0",
+            "unseen-diagonal-tree-16.canopy-1",
+            "unseen-diagonal-tree-16.canopy-2"
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-17",
+          "center_xy_m": [
+            -2.82599,
+            -4.14943
+          ],
+          "cluster": "IRREGULAR",
+          "component_ids": [
+            "unseen-diagonal-tree-17.trunk",
+            "unseen-diagonal-tree-17.canopy-0",
+            "unseen-diagonal-tree-17.canopy-1",
+            "unseen-diagonal-tree-17.canopy-2"
+          ]
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "unseen-diagonal-tree-01.trunk",
+          "min_enu_m": [
+            4.15499,
+            -6.21958,
+            0
+          ],
+          "max_enu_m": [
+            4.48091,
+            -5.89366,
+            4.03674
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-01.canopy-0",
+          "min_enu_m": [
+            3.33905,
+            -7.109,
+            3.78674
+          ],
+          "max_enu_m": [
+            5.29685,
+            -5.00424,
+            4.38674
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-01.canopy-1",
+          "min_enu_m": [
+            3.6379,
+            -6.76791,
+            4.23674
+          ],
+          "max_enu_m": [
+            4.998,
+            -5.34533,
+            4.78674
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-01.canopy-2",
+          "min_enu_m": [
+            3.81722,
+            -6.48912,
+            4.68674
+          ],
+          "max_enu_m": [
+            4.81868,
+            -5.62412,
+            5.18674
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-02.trunk",
+          "min_enu_m": [
+            1.86742,
+            2.47636,
+            0
+          ],
+          "max_enu_m": [
+            2.31602,
+            2.92496,
+            4.06069
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-02.canopy-0",
+          "min_enu_m": [
+            1.21447,
+            1.81662,
+            3.81069
+          ],
+          "max_enu_m": [
+            2.96897,
+            3.5847,
+            4.41069
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-02.canopy-1",
+          "min_enu_m": [
+            1.43183,
+            2.11706,
+            4.26069
+          ],
+          "max_enu_m": [
+            2.75161,
+            3.28426,
+            4.81069
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-02.canopy-2",
+          "min_enu_m": [
+            1.60326,
+            2.17625,
+            4.71069
+          ],
+          "max_enu_m": [
+            2.58018,
+            3.22507,
+            5.21069
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-03.trunk",
+          "min_enu_m": [
+            0.16429,
+            -2.98742,
+            0
+          ],
+          "max_enu_m": [
+            0.62849,
+            -2.52322,
+            4.22103
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-03.canopy-0",
+          "min_enu_m": [
+            -0.49588,
+            -3.6358,
+            3.97103
+          ],
+          "max_enu_m": [
+            1.28866,
+            -1.87484,
+            4.57103
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-03.canopy-1",
+          "min_enu_m": [
+            -0.24233,
+            -3.37355,
+            4.42103
+          ],
+          "max_enu_m": [
+            1.03511,
+            -2.13709,
+            4.97103
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-03.canopy-2",
+          "min_enu_m": [
+            -0.19316,
+            -3.30958,
+            4.87103
+          ],
+          "max_enu_m": [
+            0.98594,
+            -2.20106,
+            5.37103
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-04.trunk",
+          "min_enu_m": [
+            4.22259,
+            1.94307,
+            0
+          ],
+          "max_enu_m": [
+            4.54635,
+            2.26683,
+            4.02963
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-04.canopy-0",
+          "min_enu_m": [
+            3.40321,
+            1.10323,
+            3.77963
+          ],
+          "max_enu_m": [
+            5.36573,
+            3.10667,
+            4.37963
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-04.canopy-1",
+          "min_enu_m": [
+            3.73697,
+            1.54191,
+            4.22963
+          ],
+          "max_enu_m": [
+            5.03197,
+            2.66799,
+            4.77963
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-04.canopy-2",
+          "min_enu_m": [
+            3.83812,
+            1.58121,
+            4.67963
+          ],
+          "max_enu_m": [
+            4.93082,
+            2.62869,
+            5.17963
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-05.trunk",
+          "min_enu_m": [
+            -4.50934,
+            -2.99822,
+            0
+          ],
+          "max_enu_m": [
+            -4.16346,
+            -2.65234,
+            4.21831
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-05.canopy-0",
+          "min_enu_m": [
+            -5.09458,
+            -3.60249,
+            3.96831
+          ],
+          "max_enu_m": [
+            -3.57822,
+            -2.04807,
+            4.56831
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-05.canopy-1",
+          "min_enu_m": [
+            -4.9803,
+            -3.38967,
+            4.41831
+          ],
+          "max_enu_m": [
+            -3.6925,
+            -2.26089,
+            4.96831
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-05.canopy-2",
+          "min_enu_m": [
+            -4.83078,
+            -3.35203,
+            4.86831
+          ],
+          "max_enu_m": [
+            -3.84202,
+            -2.29853,
+            5.36831
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-06.trunk",
+          "min_enu_m": [
+            0.86724,
+            1.49539,
+            0
+          ],
+          "max_enu_m": [
+            1.32362,
+            1.95177,
+            4.73735
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-06.canopy-0",
+          "min_enu_m": [
+            0.10817,
+            0.78485,
+            4.48735
+          ],
+          "max_enu_m": [
+            2.08269,
+            2.66231,
+            5.08735
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-06.canopy-1",
+          "min_enu_m": [
+            0.43135,
+            0.99834,
+            4.93735
+          ],
+          "max_enu_m": [
+            1.75951,
+            2.44882,
+            5.48735
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-06.canopy-2",
+          "min_enu_m": [
+            0.51527,
+            1.23041,
+            5.38735
+          ],
+          "max_enu_m": [
+            1.67559,
+            2.21675,
+            5.88735
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-07.trunk",
+          "min_enu_m": [
+            -2.02097,
+            -4.03512,
+            0
+          ],
+          "max_enu_m": [
+            -1.69525,
+            -3.7094,
+            4.45235
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-07.canopy-0",
+          "min_enu_m": [
+            -2.65291,
+            -4.74376,
+            4.20235
+          ],
+          "max_enu_m": [
+            -1.06331,
+            -3.00076,
+            4.80235
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-07.canopy-1",
+          "min_enu_m": [
+            -2.59472,
+            -4.62663,
+            4.65235
+          ],
+          "max_enu_m": [
+            -1.1215,
+            -3.11789,
+            5.20235
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-07.canopy-2",
+          "min_enu_m": [
+            -2.42093,
+            -4.42721,
+            5.10235
+          ],
+          "max_enu_m": [
+            -1.29529,
+            -3.31731,
+            5.60235
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-08.trunk",
+          "min_enu_m": [
+            -2.09183,
+            2.62264,
+            0
+          ],
+          "max_enu_m": [
+            -1.61513,
+            3.09934,
+            4.52027
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-08.canopy-0",
+          "min_enu_m": [
+            -2.68652,
+            1.94819,
+            4.27027
+          ],
+          "max_enu_m": [
+            -1.02044,
+            3.77379,
+            4.87027
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-08.canopy-1",
+          "min_enu_m": [
+            -2.6447,
+            2.092,
+            4.72027
+          ],
+          "max_enu_m": [
+            -1.06226,
+            3.62998,
+            5.27027
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-08.canopy-2",
+          "min_enu_m": [
+            -2.3946,
+            2.36563,
+            5.17027
+          ],
+          "max_enu_m": [
+            -1.31236,
+            3.35635,
+            5.67027
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-09.trunk",
+          "min_enu_m": [
+            -3.65556,
+            -3.40381,
+            0
+          ],
+          "max_enu_m": [
+            -3.25938,
+            -3.00763,
+            4.63458
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-09.canopy-0",
+          "min_enu_m": [
+            -4.3024,
+            -4.10621,
+            4.38458
+          ],
+          "max_enu_m": [
+            -2.61254,
+            -2.30523,
+            4.98458
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-09.canopy-1",
+          "min_enu_m": [
+            -4.15536,
+            -3.96399,
+            4.83458
+          ],
+          "max_enu_m": [
+            -2.75958,
+            -2.44745,
+            5.38458
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-09.canopy-2",
+          "min_enu_m": [
+            -3.96467,
+            -3.75691,
+            5.28458
+          ],
+          "max_enu_m": [
+            -2.95027,
+            -2.65453,
+            5.78458
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-10.trunk",
+          "min_enu_m": [
+            -0.34661,
+            4.28691,
+            0
+          ],
+          "max_enu_m": [
+            0.05749,
+            4.69101,
+            4.74009
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-10.canopy-0",
+          "min_enu_m": [
+            -0.90458,
+            3.759,
+            4.49009
+          ],
+          "max_enu_m": [
+            0.61546,
+            5.21892,
+            5.09009
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-10.canopy-1",
+          "min_enu_m": [
+            -0.84531,
+            3.79847,
+            4.94009
+          ],
+          "max_enu_m": [
+            0.55619,
+            5.17945,
+            5.49009
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-10.canopy-2",
+          "min_enu_m": [
+            -0.70924,
+            3.96719,
+            5.39009
+          ],
+          "max_enu_m": [
+            0.42012,
+            5.01073,
+            5.89009
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-11.trunk",
+          "min_enu_m": [
+            -0.39066,
+            -5.238,
+            0
+          ],
+          "max_enu_m": [
+            -0.06226,
+            -4.9096,
+            4.33374
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-11.canopy-0",
+          "min_enu_m": [
+            -1.15361,
+            -5.96235,
+            4.08374
+          ],
+          "max_enu_m": [
+            0.70069,
+            -4.18525,
+            4.68374
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-11.canopy-1",
+          "min_enu_m": [
+            -0.93398,
+            -5.77373,
+            4.53374
+          ],
+          "max_enu_m": [
+            0.48106,
+            -4.37387,
+            5.08374
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-11.canopy-2",
+          "min_enu_m": [
+            -0.79175,
+            -5.6691,
+            4.98374
+          ],
+          "max_enu_m": [
+            0.33883,
+            -4.4785,
+            5.48374
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-12.trunk",
+          "min_enu_m": [
+            6.44212,
+            0.42263,
+            0
+          ],
+          "max_enu_m": [
+            6.88872,
+            0.86923,
+            4.31459
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-12.canopy-0",
+          "min_enu_m": [
+            5.73808,
+            -0.3348,
+            4.06459
+          ],
+          "max_enu_m": [
+            7.59276,
+            1.62666,
+            4.66459
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-12.canopy-1",
+          "min_enu_m": [
+            5.95194,
+            -0.03442,
+            4.51459
+          ],
+          "max_enu_m": [
+            7.3789,
+            1.32628,
+            5.06459
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-12.canopy-2",
+          "min_enu_m": [
+            6.19701,
+            0.20831,
+            4.96459
+          ],
+          "max_enu_m": [
+            7.13383,
+            1.08355,
+            5.46459
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-13.trunk",
+          "min_enu_m": [
+            -2.65038,
+            -2.9758,
+            0
+          ],
+          "max_enu_m": [
+            -2.31498,
+            -2.6404,
+            4.16317
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-13.canopy-0",
+          "min_enu_m": [
+            -3.46214,
+            -3.79618,
+            3.91317
+          ],
+          "max_enu_m": [
+            -1.50322,
+            -1.82002,
+            4.51317
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-13.canopy-1",
+          "min_enu_m": [
+            -3.25401,
+            -3.53355,
+            4.36317
+          ],
+          "max_enu_m": [
+            -1.71135,
+            -2.08265,
+            4.91317
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-13.canopy-2",
+          "min_enu_m": [
+            -3.00088,
+            -3.27044,
+            4.81317
+          ],
+          "max_enu_m": [
+            -1.96448,
+            -2.34576,
+            5.31317
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-14.trunk",
+          "min_enu_m": [
+            -2.22459,
+            4.36496,
+            0
+          ],
+          "max_enu_m": [
+            -1.83593,
+            4.75362,
+            4.50599
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-14.canopy-0",
+          "min_enu_m": [
+            -2.992,
+            3.62317,
+            4.25599
+          ],
+          "max_enu_m": [
+            -1.06852,
+            5.49541,
+            4.85599
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-14.canopy-1",
+          "min_enu_m": [
+            -2.79108,
+            3.84556,
+            4.70599
+          ],
+          "max_enu_m": [
+            -1.26944,
+            5.27302,
+            5.25599
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-14.canopy-2",
+          "min_enu_m": [
+            -2.4827,
+            4.08985,
+            5.15599
+          ],
+          "max_enu_m": [
+            -1.57782,
+            5.02873,
+            5.65599
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-15.trunk",
+          "min_enu_m": [
+            0.85955,
+            -3.87144,
+            0
+          ],
+          "max_enu_m": [
+            1.24479,
+            -3.4862,
+            4.11177
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-15.canopy-0",
+          "min_enu_m": [
+            0.12898,
+            -4.53525,
+            3.86177
+          ],
+          "max_enu_m": [
+            1.97536,
+            -2.82239,
+            4.46177
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-15.canopy-1",
+          "min_enu_m": [
+            0.33033,
+            -4.31566,
+            4.31177
+          ],
+          "max_enu_m": [
+            1.77401,
+            -3.04198,
+            4.86177
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-15.canopy-2",
+          "min_enu_m": [
+            0.48236,
+            -4.28745,
+            4.76177
+          ],
+          "max_enu_m": [
+            1.62198,
+            -3.07019,
+            5.26177
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-16.trunk",
+          "min_enu_m": [
+            6.06126,
+            1.36019,
+            0
+          ],
+          "max_enu_m": [
+            6.4081,
+            1.70703,
+            4.52673
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-16.canopy-0",
+          "min_enu_m": [
+            5.23771,
+            0.44176,
+            4.27673
+          ],
+          "max_enu_m": [
+            7.23165,
+            2.62546,
+            4.87673
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-16.canopy-1",
+          "min_enu_m": [
+            5.63351,
+            1.00936,
+            4.72673
+          ],
+          "max_enu_m": [
+            6.83585,
+            2.05786,
+            5.27673
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-16.canopy-2",
+          "min_enu_m": [
+            5.65826,
+            1.01958,
+            5.17673
+          ],
+          "max_enu_m": [
+            6.8111,
+            2.04764,
+            5.67673
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-17.trunk",
+          "min_enu_m": [
+            -3.0187,
+            -4.34214,
+            0
+          ],
+          "max_enu_m": [
+            -2.63328,
+            -3.95672,
+            4.11579
+          ],
+          "role": "TRUNK",
+          "color_rgb": [
+            0.3,
+            0.205,
+            0.12
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-17.canopy-0",
+          "min_enu_m": [
+            -3.76404,
+            -5.02312,
+            3.86579
+          ],
+          "max_enu_m": [
+            -1.88794,
+            -3.27574,
+            4.46579
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-17.canopy-1",
+          "min_enu_m": [
+            -3.53621,
+            -4.83973,
+            4.31579
+          ],
+          "max_enu_m": [
+            -2.11577,
+            -3.45913,
+            4.86579
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        },
+        {
+          "id": "unseen-diagonal-tree-17.canopy-2",
+          "min_enu_m": [
+            -3.40536,
+            -4.6635,
+            4.76579
+          ],
+          "max_enu_m": [
+            -2.24662,
+            -3.63536,
+            5.26579
+          ],
+          "role": "CANOPY",
+          "color_rgb": [
+            0.25,
+            0.43,
+            0.22
+          ]
+        }
+      ],
+      "geometry_sha256": "fdcc4f26382bbad5880dee28002c3388d63b15bfe133937ee2e335a3c27a73a8"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent_1_38",
+      "scene_id": "unseen-west-east",
+      "primary_dropout_start_s": 38.0,
+      "noise_seed": 20261028400,
+      "backup_seed": 20261028500,
+      "backup_dropout_start_s": null,
+      "depth_dropout_start_s": null,
+      "blocked_landing": false,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION",
+      "prior_recovery_start_s": null,
+      "switch_context": "NORMAL_FLIGHT",
+      "baseline_case": null
+    },
+    {
+      "id": "independent_1_53",
+      "scene_id": "unseen-west-east",
+      "primary_dropout_start_s": 53.0,
+      "noise_seed": 20261028401,
+      "backup_seed": 20261028501,
+      "backup_dropout_start_s": null,
+      "depth_dropout_start_s": null,
+      "blocked_landing": false,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION",
+      "prior_recovery_start_s": null,
+      "switch_context": "NORMAL_FLIGHT",
+      "baseline_case": null
+    },
+    {
+      "id": "independent_2_38",
+      "scene_id": "unseen-south-north",
+      "primary_dropout_start_s": 38.0,
+      "noise_seed": 20261028402,
+      "backup_seed": 20261028502,
+      "backup_dropout_start_s": null,
+      "depth_dropout_start_s": null,
+      "blocked_landing": false,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION",
+      "prior_recovery_start_s": null,
+      "switch_context": "NORMAL_FLIGHT",
+      "baseline_case": null
+    },
+    {
+      "id": "independent_2_53",
+      "scene_id": "unseen-south-north",
+      "primary_dropout_start_s": 53.0,
+      "noise_seed": 20261028403,
+      "backup_seed": 20261028503,
+      "backup_dropout_start_s": null,
+      "depth_dropout_start_s": null,
+      "blocked_landing": false,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION",
+      "prior_recovery_start_s": null,
+      "switch_context": "NORMAL_FLIGHT",
+      "baseline_case": null
+    },
+    {
+      "id": "independent_3_38",
+      "scene_id": "unseen-diagonal",
+      "primary_dropout_start_s": 38.0,
+      "noise_seed": 20261028404,
+      "backup_seed": 20261028504,
+      "backup_dropout_start_s": null,
+      "depth_dropout_start_s": null,
+      "blocked_landing": false,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION",
+      "prior_recovery_start_s": null,
+      "switch_context": "NORMAL_FLIGHT",
+      "baseline_case": null
+    },
+    {
+      "id": "independent_3_53",
+      "scene_id": "unseen-diagonal",
+      "primary_dropout_start_s": 53.0,
+      "noise_seed": 20261028405,
+      "backup_seed": 20261028505,
+      "backup_dropout_start_s": null,
+      "depth_dropout_start_s": null,
+      "blocked_landing": false,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION",
+      "prior_recovery_start_s": null,
+      "switch_context": "NORMAL_FLIGHT",
+      "baseline_case": null
+    },
+    {
+      "id": "independent_1_38_repeat",
+      "scene_id": "unseen-west-east",
+      "primary_dropout_start_s": 38.0,
+      "noise_seed": 20261028400,
+      "backup_seed": 20261028500,
+      "backup_dropout_start_s": null,
+      "depth_dropout_start_s": null,
+      "blocked_landing": false,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION",
+      "prior_recovery_start_s": null,
+      "switch_context": "NORMAL_FLIGHT",
+      "baseline_case": null,
+      "repeat_of": "independent_1_38"
+    },
+    {
+      "id": "independent_secondary_hover",
+      "scene_id": "unseen-west-east",
+      "primary_dropout_start_s": 37.8,
+      "noise_seed": 20261028410,
+      "backup_seed": 20261028510,
+      "backup_dropout_start_s": null,
+      "depth_dropout_start_s": null,
+      "blocked_landing": false,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION",
+      "prior_recovery_start_s": 35.0,
+      "switch_context": "HOVER",
+      "baseline_case": null
+    },
+    {
+      "id": "independent_secondary_land",
+      "scene_id": "unseen-diagonal",
+      "primary_dropout_start_s": 44.7,
+      "noise_seed": 20261028411,
+      "backup_seed": 20261028511,
+      "backup_dropout_start_s": null,
+      "depth_dropout_start_s": null,
+      "blocked_landing": false,
+      "expectation": "CERTIFIED_LAND_FAILED_MISSION",
+      "prior_recovery_start_s": 35.5,
+      "switch_context": "LAND",
+      "baseline_case": null
+    },
+    {
+      "id": "independent_depth_loss",
+      "scene_id": "unseen-south-north",
+      "primary_dropout_start_s": 38.0,
+      "noise_seed": 20261028412,
+      "backup_seed": 20261028512,
+      "backup_dropout_start_s": null,
+      "depth_dropout_start_s": 42.0,
+      "blocked_landing": false,
+      "expectation": "STALE_DEPTH_REFUSAL",
+      "prior_recovery_start_s": null,
+      "switch_context": "NORMAL_FLIGHT",
+      "baseline_case": null
+    },
+    {
+      "id": "independent_backup_loss",
+      "scene_id": "unseen-diagonal",
+      "primary_dropout_start_s": 38.0,
+      "noise_seed": 20261028413,
+      "backup_seed": 20261028513,
+      "backup_dropout_start_s": 49.0,
+      "depth_dropout_start_s": null,
+      "blocked_landing": false,
+      "expectation": "BACKUP_LOSS_REFUSAL_DURING_LAND",
+      "prior_recovery_start_s": null,
+      "switch_context": "NORMAL_FLIGHT",
+      "baseline_case": null
+    }
+  ],
+  "acceptance": {
+    "minimum_surface_clearance_m": 0.25,
+    "maximum_flight_speed_mps": 0.25,
+    "maximum_tracking_error_m": 0.1,
+    "maximum_airborne_acceleration_mps2": 0.5,
+    "maximum_position_estimate_error_m": 0.05,
+    "maximum_stop_displacement_m": 0.5,
+    "maximum_stop_dwell_completion_s": 5.0,
+    "maximum_touchdown_speed_mps": 0.15,
+    "maximum_pad_penetration_m": 0.01,
+    "minimum_physical_contact_pads": 2,
+    "maximum_final_rotor_speed_radps": 1.0,
+    "prior_mission_status": "FAILED",
+    "prefix_comparison_s": 0.0,
+    "policy": "Every task retains FAILED; landing proof requires independent physical contact and motor-stop audit. Refusals must stop before the next control and physics commit, without claiming a landing."
+  },
+  "viewer_case_id": "independent_3_53",
+  "policy": "Freeze every task, scene, seed, fault time and unchanged numerical gates before the first physical run. Input preflight only checks declared geometry/lattice and measured static takeoff. No trial flights, scene selection, retries, model edits or gate changes based on results. All original missions remain FAILED. Run all eleven attempts even if one fails. Preserve every failed audit and flight. If any case fails, the independent campaign fails; used cases become regression data. Exact repeat is checked from raw state hashes even if expectation audits fail. No historical prefix comparison across different scenes."
+}

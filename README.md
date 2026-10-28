@@ -185,3 +185,11 @@ expected refusals. Thirteen attempts include one retained misconfigured descent
 fixture that refused takeoff; the original campaign remains FAILED and its
 single-case supplement is archived separately. Unity replay/video passed.
 See [the correction delivery](docs/navigation/recovery_revision_delivery.md).
+
+The subsequent frozen held-out recovery acceptance passed all eleven cases across
+three unseen layouts and new fault combinations: nine simulated landings (including
+an exact repeat) and two expected refusals, with the published physical model
+unchanged. Eighty related tests passed. Actual Unity replay/video passed after one
+same-source retry for an external Unity Connect TLS error; the failed rendering
+attempt is retained. All original fault missions remain FAILED. See
+[the independent recovery delivery](docs/navigation/recovery_independent_delivery.md).
