@@ -1,0 +1,38 @@
+{
+  "protocol_id": "sensor-only-local-heading-offset-observability-v1",
+  "scope": "OFFLINE_USED_LOG_ANALYSIS_AND_ANALYTIC_SENSOR_FIXTURES; known-zero IMU biases; no online correction or new vehicle flight",
+  "calibration": {
+    "gravity_mps2": 9.80665,
+    "accel_density": 0.001,
+    "gyro_density": 0.00005,
+    "position_std_m": 0.005,
+    "heading_std_rad": 0.002,
+    "sample_period_s": 1.0,
+    "linearization_iterations": 3,
+    "svd_rcond": 1e-12,
+    "relative_information_floor": 1e-12,
+    "maximum_linearization_correction_rad": 0.02,
+    "maximum_local_95_halfwidth_rad": 0.0015
+  },
+  "target_bias_magnitude_rad": 0.003,
+  "prefix_duration_s": 10.0,
+  "cases": ["heading_zero", "heading_upper", "heading_combined_seed1", "heading_combined_seed2", "heading_combined_seed3", "heading_combined_seed1_repeat"],
+  "fixtures": {
+    "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+    "duration_s": 20.0,
+    "interval_s": 0.005,
+    "true_initial_yaw_rad": 0.3,
+    "horizontal_acceleration_amplitudes_mps2": {"weak": 0.02, "strong": 2.0},
+    "angular_frequencies_radps": [1.0, 1.4],
+    "seeds": [20261028701, 20261028702, 20261028703, 20261028704, 20261028705, 20261028706, 20261028707, 20261028708],
+    "injected_heading_std_rad": 0.002,
+    "bias_rad": 0.003,
+    "validation": {
+      "maximum_abs_mean_standardized_error": 1.5,
+      "maximum_rms_standardized_error": 2.0,
+      "minimum_strong_precision_passes": 8,
+      "maximum_weak_precision_passes": 0
+    }
+  },
+  "policy": "Freeze code/config/tests before loading retained flight measurements. No priors on initial p/v/attitude or heading bias; no truth, estimate states, innovation records or injected error metadata enter identify. Full temporal and position-heading cross covariance. All cases and outcomes retained; local information is not online correction, independent acceptance or calibrated real-world coverage. No threshold tuning or flight reruns."
+}

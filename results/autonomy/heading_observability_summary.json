@@ -1,0 +1,587 @@
+{
+  "status": "OFFLINE_FULLRATE_METHOD_PASS",
+  "protocol": {
+    "protocol_id": "sensor-only-local-heading-offset-observability-fullrate-v1",
+    "scope": "OFFLINE_USED_LOG_ANALYSIS_AND_ANALYTIC_SENSOR_FIXTURES; known-zero IMU biases; no online correction or new vehicle flight",
+    "calibration": {
+      "gravity_mps2": 9.80665,
+      "accel_density": 0.001,
+      "gyro_density": 5e-05,
+      "position_std_m": 0.005,
+      "heading_std_rad": 0.002,
+      "sample_period_s": 0.05,
+      "linearization_iterations": 3,
+      "svd_rcond": 1e-12,
+      "relative_information_floor": 1e-12,
+      "maximum_linearization_correction_rad": 0.02,
+      "maximum_local_95_halfwidth_rad": 0.0015
+    },
+    "target_bias_magnitude_rad": 0.003,
+    "prefix_duration_s": 10.0,
+    "cases": [
+      "heading_zero",
+      "heading_upper",
+      "heading_combined_seed1",
+      "heading_combined_seed2",
+      "heading_combined_seed3",
+      "heading_combined_seed1_repeat"
+    ],
+    "fixtures": {
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "duration_s": 20.0,
+      "interval_s": 0.005,
+      "true_initial_yaw_rad": 0.3,
+      "horizontal_acceleration_amplitudes_mps2": {
+        "weak": 0.02,
+        "strong": 2.0
+      },
+      "angular_frequencies_radps": [
+        1.0,
+        1.4
+      ],
+      "seeds": [
+        20261028701,
+        20261028702,
+        20261028703,
+        20261028704,
+        20261028705,
+        20261028706,
+        20261028707,
+        20261028708
+      ],
+      "injected_heading_std_rad": 0.002,
+      "bias_rad": 0.003,
+      "validation": {
+        "maximum_abs_mean_standardized_error": 1.5,
+        "maximum_rms_standardized_error": 2.0,
+        "minimum_strong_precision_passes": 8,
+        "maximum_weak_precision_passes": 0
+      }
+    },
+    "policy": "Freeze code/config/tests before loading retained flight measurements. No priors on initial p/v/attitude or heading bias; no truth, estimate states, innovation records or injected error metadata enter identify. Full temporal and position-heading cross covariance. All cases and outcomes retained; local information is not online correction, independent acceptance or calibrated real-world coverage. No threshold tuning or flight reruns. FULLRATE EXTENSION: retain failed 1 Hz study; only use all existing 20 Hz aiding and equivalent Markov whitening, without changing calibration, scenes, seeds, duration or precision gates."
+  },
+  "source_sha256": {
+    "navigation/heading_observability.py": "9f78a7f8bbb6c5e6aee01a2ad3b333a8cf4a14ad2081dab53d444586ce8606db",
+    "tools/study_heading_observability.py": "f436f5a0e650ac54ea70c47da43150a5bf5fbc336ae09495f8ee22e9571ef06c",
+    "tests/unit/test_heading_observability.py": "288d2d4edd3ded385e8649492416698628ad96a7eb3a7c505f999711a1375b9d",
+    "configs/autonomy/heading_observability_v1.json": "683a8f05ea796b7b227083d7a7710ab5816556738aae24e66012e79e263d6886",
+    "docs/navigation/heading_observability_protocol.md": "a6506aca776c51530d02d9446d8a5fa8270cb414912f145d63584a52494093ae",
+    "estimation/navigation/filter.py": "921b09b8025704e0c2d1cfb421c36257268e3a0e792e5714de8c1b22304ecf81",
+    "estimation/navigation/noise_covariance.py": "633a1d3338800a7455ceb9c3056da78298f89880209f4fc91a0c31a15192917d",
+    "core/state/quaternion.py": "97df6e59fc4b15fb6628d8e1007f4b52ebbf7e9e0ac3e9a0cf87f671e2c0652f",
+    "core/state/__init__.py": "97dacd8ef5702c87c3320ce5efde612d5e163233df1b780724266b1f654080a6",
+    "results/autonomy/heading_development_summary.json": "2e7550e0cb5286264097b4ce3bb48d5a175f4e9133098c9eeff58508b9fad785",
+    "configs/autonomy/heading_development_v1.json": "117e658893c7f2d2ac4950af57baaf7919ec3dc28d3ebf784ce0a9b4ab83be25",
+    "configs/autonomy/position_recovery_v1.json": "d940aa099f620a942312bd949191295a6cd9244baa3c54d7032dbaa67bf7c286",
+    "configs/autonomy/sensor_noise_v1.json": "d0077c464a5de6ff2582bada0eda361201e1b517b0b5585f9ed7ff25982ae312",
+    "configs/quad_params.yaml": "8999c46f08e5486e04227fd2f5f31fd72367b62c6ffaa62b1f49b20bc1cf00ce",
+    "core/state/state.py": "c774d5422769292c2d89a574cd99f55ad9c5516ca8cb06471af1a5c26af5432e",
+    "core/state/errors.py": "95bd648390d159a3f3f810565837839f87b9cf3efaa093ae5d6aef5757a8f862",
+    "requirements-autonomy.lock.txt": "4114933499dd6c3e62e675676a52511c1372f8c11ba0be4841c1116dc2473c89",
+    "navigation/heading_observability_fullrate.py": "4bd682a10fcca3e7ad174cee90444bd3bc86711be1c3948449176ba411af5f26",
+    "tools/study_heading_observability_fullrate.py": "0b8929e89e0556e4bbe740cefc74ae4d7627b16226c5f3226ca97c8a5666ca33",
+    "tests/unit/test_heading_observability_fullrate.py": "9916b8571d89655ec9d9583090ef10298a26007372fcfaab105166ac3177e2b7",
+    "configs/autonomy/heading_observability_fullrate_v1.json": "570abed27ac1e069d28ef859c5711afa0925889bf168947a29c58c651e9ec24d",
+    "docs/navigation/heading_observability_fullrate_protocol.md": "53524f8823386aa62c36c9b12922de600a19070f48d8cbbaee4b883c15784884",
+    "results/autonomy/heading_observability_1hz_summary.json": "67cd17e980897b62b2b0847a93d92bd9270420548f955407b0a656093e80fc8c"
+  },
+  "source_archive_sha256": "a17de8c02313d54f1786e9f72227c9f27f08481f1de9eb25fe2a9391bd239e53",
+  "baseline_manifest_sha256": "f2ea9273ecfc4a78c0116f5a90de5960360dc288d6b096c967559af6810ee2f8",
+  "baseline_root": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-development\\campaign-91847c1aea164ba092a917d9cf48ff79",
+  "numpy_version": "2.4.6",
+  "fixtures": [
+    {
+      "status": "INSUFFICIENT_INFORMATION",
+      "bias_rad": -0.013679735336103177,
+      "local_std_rad": 0.022767185301253556,
+      "local_95_halfwidth_rad": 0.04462368319045697,
+      "information_rad_minus2": 1929.2180450488559,
+      "selected_samples": 401,
+      "end_s": 20.0,
+      "total_linearization_correction_rad": 0.012141660700338931,
+      "whitened_residual_rms": 1.0067213406931725,
+      "strength": "weak",
+      "seed": 20261028701,
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "audit_only_injected_bias_rad": 0.003,
+      "audit_only_standardized_error": -0.7326217587021965
+    },
+    {
+      "status": "INSUFFICIENT_INFORMATION",
+      "bias_rad": 0.019226234528702278,
+      "local_std_rad": 0.02257307510557399,
+      "local_95_halfwidth_rad": 0.044243227206925015,
+      "information_rad_minus2": 1962.5401340356302,
+      "selected_samples": 401,
+      "end_s": 20.0,
+      "total_linearization_correction_rad": 0.018166514356734106,
+      "whitened_residual_rms": 1.008139405860321,
+      "strength": "weak",
+      "seed": 20261028702,
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "audit_only_injected_bias_rad": 0.003,
+      "audit_only_standardized_error": 0.7188313711274332
+    },
+    {
+      "status": "INSUFFICIENT_INFORMATION",
+      "bias_rad": -0.001791071590507689,
+      "local_std_rad": 0.022819323574346937,
+      "local_95_halfwidth_rad": 0.044725874205719995,
+      "information_rad_minus2": 1920.412246235394,
+      "selected_samples": 401,
+      "end_s": 20.0,
+      "total_linearization_correction_rad": 0.005226269174408257,
+      "whitened_residual_rms": 1.0032744800091546,
+      "strength": "weak",
+      "seed": 20261028703,
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "audit_only_injected_bias_rad": 0.003,
+      "audit_only_standardized_error": -0.20995677522596345
+    },
+    {
+      "status": "INSUFFICIENT_INFORMATION",
+      "bias_rad": -0.018469406181616844,
+      "local_std_rad": 0.02254610380919858,
+      "local_95_halfwidth_rad": 0.04419036346602922,
+      "information_rad_minus2": 1967.2384103112088,
+      "selected_samples": 401,
+      "end_s": 20.0,
+      "total_linearization_correction_rad": 0.017856015842305905,
+      "whitened_residual_rms": 1.0052202113536928,
+      "strength": "weak",
+      "seed": 20261028704,
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "audit_only_injected_bias_rad": 0.003,
+      "audit_only_standardized_error": -0.9522446256482481
+    },
+    {
+      "status": "INSUFFICIENT_INFORMATION",
+      "bias_rad": -0.006017217944951362,
+      "local_std_rad": 0.022881489819769636,
+      "local_95_halfwidth_rad": 0.04484772004674849,
+      "information_rad_minus2": 1909.9913651755357,
+      "selected_samples": 401,
+      "end_s": 20.0,
+      "total_linearization_correction_rad": 0.006939364346674396,
+      "whitened_residual_rms": 0.9825600934467617,
+      "strength": "weak",
+      "seed": 20261028705,
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "audit_only_injected_bias_rad": 0.003,
+      "audit_only_standardized_error": -0.39408351536447916
+    },
+    {
+      "status": "INSUFFICIENT_INFORMATION",
+      "bias_rad": 0.013387667225237215,
+      "local_std_rad": 0.022040591220704665,
+      "local_95_halfwidth_rad": 0.04319955879258114,
+      "information_rad_minus2": 2058.5125550618573,
+      "selected_samples": 401,
+      "end_s": 20.0,
+      "total_linearization_correction_rad": 0.014577049226673145,
+      "whitened_residual_rms": 0.9944509465469101,
+      "strength": "weak",
+      "seed": 20261028706,
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "audit_only_injected_bias_rad": 0.003,
+      "audit_only_standardized_error": 0.4712971227141659
+    },
+    {
+      "status": "INSUFFICIENT_INFORMATION",
+      "bias_rad": 0.004787875262229762,
+      "local_std_rad": 0.02258407460879229,
+      "local_95_halfwidth_rad": 0.044264786233232885,
+      "information_rad_minus2": 1960.628901455876,
+      "selected_samples": 401,
+      "end_s": 20.0,
+      "total_linearization_correction_rad": 0.006981587218488986,
+      "whitened_residual_rms": 1.0036648817185787,
+      "strength": "weak",
+      "seed": 20261028707,
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "audit_only_injected_bias_rad": 0.003,
+      "audit_only_standardized_error": 0.07916530976804856
+    },
+    {
+      "status": "INSUFFICIENT_INFORMATION",
+      "bias_rad": -0.006100768131980905,
+      "local_std_rad": 0.022505146752463543,
+      "local_95_halfwidth_rad": 0.04411008763482854,
+      "information_rad_minus2": 1974.40526976095,
+      "selected_samples": 401,
+      "end_s": 20.0,
+      "total_linearization_correction_rad": 0.00996609100669216,
+      "whitened_residual_rms": 1.0229289699368087,
+      "strength": "weak",
+      "seed": 20261028708,
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "audit_only_injected_bias_rad": 0.003,
+      "audit_only_standardized_error": -0.4043860825295299
+    },
+    {
+      "status": "SUFFICIENT_LOCAL_INFORMATION",
+      "bias_rad": 0.0029398737485274223,
+      "local_std_rad": 0.0002489147392204501,
+      "local_95_halfwidth_rad": 0.00048787288887208215,
+      "information_rad_minus2": 16139823.187347343,
+      "selected_samples": 401,
+      "end_s": 20.0,
+      "total_linearization_correction_rad": 0.005012181076339296,
+      "whitened_residual_rms": 1.006893551157177,
+      "strength": "strong",
+      "seed": 20261028701,
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "audit_only_injected_bias_rad": 0.003,
+      "audit_only_standardized_error": -0.24155360048537444
+    },
+    {
+      "status": "SUFFICIENT_LOCAL_INFORMATION",
+      "bias_rad": 0.0031054247073491665,
+      "local_std_rad": 0.00024889639212718085,
+      "local_95_halfwidth_rad": 0.00048783692856927443,
+      "information_rad_minus2": 16142202.72971721,
+      "selected_samples": 401,
+      "end_s": 20.0,
+      "total_linearization_correction_rad": 0.002162628558760889,
+      "whitened_residual_rms": 1.0086321409701295,
+      "strength": "strong",
+      "seed": 20261028702,
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "audit_only_injected_bias_rad": 0.003,
+      "audit_only_standardized_error": 0.42356864415815487
+    },
+    {
+      "status": "SUFFICIENT_LOCAL_INFORMATION",
+      "bias_rad": 0.0029432344101918764,
+      "local_std_rad": 0.00024892107295780753,
+      "local_95_halfwidth_rad": 0.0004878853029973027,
+      "information_rad_minus2": 16139001.849890465,
+      "selected_samples": 401,
+      "end_s": 20.0,
+      "total_linearization_correction_rad": 0.0011907189388764775,
+      "whitened_residual_rms": 1.0033719289800138,
+      "strength": "strong",
+      "seed": 20261028703,
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "audit_only_injected_bias_rad": 0.003,
+      "audit_only_standardized_error": -0.22804654155474205
+    },
+    {
+      "status": "SUFFICIENT_LOCAL_INFORMATION",
+      "bias_rad": 0.002745287032482248,
+      "local_std_rad": 0.0002488979142751397,
+      "local_95_halfwidth_rad": 0.0004878399119792738,
+      "information_rad_minus2": 16142005.293383718,
+      "selected_samples": 401,
+      "end_s": 20.0,
+      "total_linearization_correction_rad": 0.003729377358020549,
+      "whitened_residual_rms": 1.0054463666116182,
+      "strength": "strong",
+      "seed": 20261028704,
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "audit_only_injected_bias_rad": 0.003,
+      "audit_only_standardized_error": -1.0233632059936995
+    },
+    {
+      "status": "SUFFICIENT_LOCAL_INFORMATION",
+      "bias_rad": 0.002796213340122374,
+      "local_std_rad": 0.00024892854852870215,
+      "local_95_halfwidth_rad": 0.00048789995511625624,
+      "information_rad_minus2": 16138032.524020713,
+      "selected_samples": 401,
+      "end_s": 20.0,
+      "total_linearization_correction_rad": 0.004582128545948168,
+      "whitened_residual_rms": 0.9825557959429971,
+      "strength": "strong",
+      "seed": 20261028705,
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "audit_only_injected_bias_rad": 0.003,
+      "audit_only_standardized_error": -0.8186552369429373
+    },
+    {
+      "status": "SUFFICIENT_LOCAL_INFORMATION",
+      "bias_rad": 0.003088073889568437,
+      "local_std_rad": 0.0002488487190931187,
+      "local_95_halfwidth_rad": 0.0004877434894225126,
+      "information_rad_minus2": 16148388.186457261,
+      "selected_samples": 401,
+      "end_s": 20.0,
+      "total_linearization_correction_rad": 0.004408795507101476,
+      "whitened_residual_rms": 0.9945859109649969,
+      "strength": "strong",
+      "seed": 20261028706,
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "audit_only_injected_bias_rad": 0.003,
+      "audit_only_standardized_error": 0.3539254286275019
+    },
+    {
+      "status": "SUFFICIENT_LOCAL_INFORMATION",
+      "bias_rad": 0.0029835970106886016,
+      "local_std_rad": 0.00024890518566295973,
+      "local_95_halfwidth_rad": 0.00048785416389940107,
+      "information_rad_minus2": 16141062.178712118,
+      "selected_samples": 401,
+      "end_s": 20.0,
+      "total_linearization_correction_rad": 0.0051739655601792936,
+      "whitened_residual_rms": 1.0033745855368834,
+      "strength": "strong",
+      "seed": 20261028707,
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "audit_only_injected_bias_rad": 0.003,
+      "audit_only_standardized_error": -0.06590055272536413
+    },
+    {
+      "status": "SUFFICIENT_LOCAL_INFORMATION",
+      "bias_rad": 0.003007065847930872,
+      "local_std_rad": 0.00024889605676310005,
+      "local_95_halfwidth_rad": 0.0004878362712556761,
+      "information_rad_minus2": 16142246.229953395,
+      "selected_samples": 401,
+      "end_s": 20.0,
+      "total_linearization_correction_rad": 0.0032965442547601164,
+      "whitened_residual_rms": 1.0228478807307548,
+      "strength": "strong",
+      "seed": 20261028708,
+      "label": "ANALYTIC_SENSOR_FIXTURE_NON_VEHICLE",
+      "audit_only_injected_bias_rad": 0.003,
+      "audit_only_standardized_error": 0.028388749997743785
+    }
+  ],
+  "cases": [
+    {
+      "id": "heading_zero",
+      "input_folder": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-development\\campaign-91847c1aea164ba092a917d9cf48ff79\\heading_zero\\heading-case-12c0e16a0e1e4b7b96885ec414996604\\flight\\estimated-nav-9022a456fb4e441a9f7431db4924fc30",
+      "sensor_inputs_sha256": {
+        "estimation.jsonl": "23a935917d66b7340b4512aa20261dfbe88176fc7db7a68bc6cb17fdb0940fcc",
+        "backup-position.jsonl": "d7e273eed0a93432219bfc1b6bf746613ee643b529d8ee099a444d911ba22a30"
+      },
+      "windows": [
+        {
+          "status": "OUTSIDE_LOCAL_ENVELOPE",
+          "bias_rad": -0.970591200808274,
+          "local_std_rad": 0.41749644677444786,
+          "local_95_halfwidth_rad": 0.8182930356779178,
+          "information_rad_minus2": 5.73712658987885,
+          "selected_samples": 201,
+          "end_s": 10.0,
+          "total_linearization_correction_rad": 1.8611793176121743,
+          "whitened_residual_rms": 0.8484790026205614,
+          "audit_only_injected_bias_rad": 0.0,
+          "audit_only_error_rad": -0.970591200808274
+        },
+        {
+          "status": "INSUFFICIENT_INFORMATION",
+          "bias_rad": 0.008569921223509682,
+          "local_std_rad": 0.008894142046220854,
+          "local_95_halfwidth_rad": 0.017432518410592873,
+          "information_rad_minus2": 12641.304064124262,
+          "selected_samples": 1378,
+          "end_s": 68.85000000000001,
+          "total_linearization_correction_rad": 0.009488431164967837,
+          "whitened_residual_rms": 0.8723463011019253,
+          "audit_only_injected_bias_rad": 0.0,
+          "audit_only_error_rad": 0.008569921223509682
+        }
+      ]
+    },
+    {
+      "id": "heading_upper",
+      "input_folder": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-development\\campaign-91847c1aea164ba092a917d9cf48ff79\\heading_upper\\heading-case-4ebe365416d4476fad4824fecc013123\\flight\\estimated-nav-ca9c9911261245ca933fabc6ecbd01f2",
+      "sensor_inputs_sha256": {
+        "estimation.jsonl": "50bec9f79e1b301b714de15ae69de58c00aa7bc5e1329cca0fe62ac805b0a287",
+        "backup-position.jsonl": "b0a6658d7d7f58049488528fc36aed5ed37872c3d35d0c1e39c5d82e58634923"
+      },
+      "windows": [
+        {
+          "status": "OUTSIDE_LOCAL_ENVELOPE",
+          "bias_rad": -0.971431895757529,
+          "local_std_rad": 0.41800364828867653,
+          "local_95_halfwidth_rad": 0.819287150645806,
+          "information_rad_minus2": 5.723212290823513,
+          "selected_samples": 201,
+          "end_s": 10.0,
+          "total_linearization_correction_rad": 1.8631735150497222,
+          "whitened_residual_rms": 0.8854628690387767,
+          "audit_only_injected_bias_rad": 0.0,
+          "audit_only_error_rad": -0.971431895757529
+        },
+        {
+          "status": "INSUFFICIENT_INFORMATION",
+          "bias_rad": 0.008580345443283621,
+          "local_std_rad": 0.008894166917683173,
+          "local_95_halfwidth_rad": 0.01743256715865902,
+          "information_rad_minus2": 12641.23336446661,
+          "selected_samples": 1378,
+          "end_s": 68.85000000000001,
+          "total_linearization_correction_rad": 0.010411520209530276,
+          "whitened_residual_rms": 0.9065447842005528,
+          "audit_only_injected_bias_rad": 0.0,
+          "audit_only_error_rad": 0.008580345443283621
+        }
+      ]
+    },
+    {
+      "id": "heading_combined_seed1",
+      "input_folder": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-development\\campaign-91847c1aea164ba092a917d9cf48ff79\\heading_combined_seed1\\heading-case-e5f5fedbb4864c5da89d2b9e79cb0200\\flight\\estimated-nav-260397d29ccd47d298beecfb01ac968a",
+      "sensor_inputs_sha256": {
+        "estimation.jsonl": "b0945854f6372f21c92b76849309e42abe9d2430d00ba118ccff0d78b581e4f3",
+        "backup-position.jsonl": "efa260991af5625147471e01e7313f4fcb193dced5543d4e07da41f41f340c45"
+      },
+      "windows": [
+        {
+          "status": "OUTSIDE_LOCAL_ENVELOPE",
+          "bias_rad": -0.9690012918748613,
+          "local_std_rad": 0.4178276725348024,
+          "local_95_halfwidth_rad": 0.8189422381682127,
+          "information_rad_minus2": 5.7280341767481,
+          "selected_samples": 201,
+          "end_s": 10.0,
+          "total_linearization_correction_rad": 1.857351729392024,
+          "whitened_residual_rms": 0.8854607904783127,
+          "audit_only_injected_bias_rad": 0.003,
+          "audit_only_error_rad": -0.9720012918748613
+        },
+        {
+          "status": "INSUFFICIENT_INFORMATION",
+          "bias_rad": 0.011570797723486792,
+          "local_std_rad": 0.008891719378549092,
+          "local_95_halfwidth_rad": 0.01742776998195622,
+          "information_rad_minus2": 12648.193586739315,
+          "selected_samples": 1378,
+          "end_s": 68.85000000000001,
+          "total_linearization_correction_rad": 0.013227615529602025,
+          "whitened_residual_rms": 0.9065479882338642,
+          "audit_only_injected_bias_rad": 0.003,
+          "audit_only_error_rad": 0.008570797723486793
+        }
+      ]
+    },
+    {
+      "id": "heading_combined_seed2",
+      "input_folder": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-development\\campaign-91847c1aea164ba092a917d9cf48ff79\\heading_combined_seed2\\heading-case-98a762e5822547eab97096e1a9b949de\\flight\\estimated-nav-d427f23ad3ca4aa5a6f0792201aa0e37",
+      "sensor_inputs_sha256": {
+        "estimation.jsonl": "452d0880b6baa5b0f5701a6fa88c95aa01fc4b672f06202632efcc47d358ca35",
+        "backup-position.jsonl": "146ad8794caf942b9b8dc94cbd8c602b029ab17866024016a1011a20025a5016"
+      },
+      "windows": [
+        {
+          "status": "OUTSIDE_LOCAL_ENVELOPE",
+          "bias_rad": 0.04384944333624398,
+          "local_std_rad": 0.36004414434877585,
+          "local_95_halfwidth_rad": 0.7056865229236007,
+          "information_rad_minus2": 7.71415739752993,
+          "selected_samples": 201,
+          "end_s": 10.0,
+          "total_linearization_correction_rad": 0.05977060471493836,
+          "whitened_residual_rms": 0.8987195812570943,
+          "audit_only_injected_bias_rad": -0.003,
+          "audit_only_error_rad": 0.04684944333624398
+        },
+        {
+          "status": "INSUFFICIENT_INFORMATION",
+          "bias_rad": -0.013204844758725274,
+          "local_std_rad": 0.009109788767066756,
+          "local_95_halfwidth_rad": 0.01785518598345084,
+          "information_rad_minus2": 12049.898429768115,
+          "selected_samples": 1366,
+          "end_s": 68.25,
+          "total_linearization_correction_rad": 0.013077665555438456,
+          "whitened_residual_rms": 0.8977283175571844,
+          "audit_only_injected_bias_rad": -0.003,
+          "audit_only_error_rad": -0.010204844758725275
+        }
+      ]
+    },
+    {
+      "id": "heading_combined_seed3",
+      "input_folder": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-development\\campaign-91847c1aea164ba092a917d9cf48ff79\\heading_combined_seed3\\heading-case-f82ab95cbe544b1cb1bdea5a14bbb07b\\flight\\estimated-nav-6bc880c0c3914934a31afa72e9734c2c",
+      "sensor_inputs_sha256": {
+        "estimation.jsonl": "a4f8e7f8c2e495dcdceb2e81c099498e56abca6220913e23ed56b508e74a0e8f",
+        "backup-position.jsonl": "68f7432e9b22a7710522887b6b47b42e6fc1329b83da0085669aa48475396658"
+      },
+      "windows": [
+        {
+          "status": "OUTSIDE_LOCAL_ENVELOPE",
+          "bias_rad": -0.028679372936186207,
+          "local_std_rad": 0.32502172016173353,
+          "local_95_halfwidth_rad": 0.6370425715169977,
+          "information_rad_minus2": 9.466190304040863,
+          "selected_samples": 201,
+          "end_s": 10.0,
+          "total_linearization_correction_rad": 0.0279247936019973,
+          "whitened_residual_rms": 0.8704996779367105,
+          "audit_only_injected_bias_rad": 0.003,
+          "audit_only_error_rad": -0.03167937293618621
+        },
+        {
+          "status": "INSUFFICIENT_INFORMATION",
+          "bias_rad": -0.00016087110604454184,
+          "local_std_rad": 0.008993532325755524,
+          "local_95_halfwidth_rad": 0.017627323358480825,
+          "information_rad_minus2": 12363.442119979069,
+          "selected_samples": 1326,
+          "end_s": 66.25,
+          "total_linearization_correction_rad": 0.002413037401626351,
+          "whitened_residual_rms": 0.8984601147915001,
+          "audit_only_injected_bias_rad": 0.003,
+          "audit_only_error_rad": -0.003160871106044542
+        }
+      ]
+    },
+    {
+      "id": "heading_combined_seed1_repeat",
+      "input_folder": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-development\\campaign-91847c1aea164ba092a917d9cf48ff79\\heading_combined_seed1_repeat\\heading-case-2419b2e5c21948c485d78602b47fe497\\flight\\estimated-nav-659071f57ea345a98376f939a0643bef",
+      "sensor_inputs_sha256": {
+        "estimation.jsonl": "b0945854f6372f21c92b76849309e42abe9d2430d00ba118ccff0d78b581e4f3",
+        "backup-position.jsonl": "efa260991af5625147471e01e7313f4fcb193dced5543d4e07da41f41f340c45"
+      },
+      "windows": [
+        {
+          "status": "OUTSIDE_LOCAL_ENVELOPE",
+          "bias_rad": -0.9690012918748613,
+          "local_std_rad": 0.4178276725348024,
+          "local_95_halfwidth_rad": 0.8189422381682127,
+          "information_rad_minus2": 5.7280341767481,
+          "selected_samples": 201,
+          "end_s": 10.0,
+          "total_linearization_correction_rad": 1.857351729392024,
+          "whitened_residual_rms": 0.8854607904783127,
+          "audit_only_injected_bias_rad": 0.003,
+          "audit_only_error_rad": -0.9720012918748613
+        },
+        {
+          "status": "INSUFFICIENT_INFORMATION",
+          "bias_rad": 0.011570797723486792,
+          "local_std_rad": 0.008891719378549092,
+          "local_95_halfwidth_rad": 0.01742776998195622,
+          "information_rad_minus2": 12648.193586739315,
+          "selected_samples": 1378,
+          "end_s": 68.85000000000001,
+          "total_linearization_correction_rad": 0.013227615529602025,
+          "whitened_residual_rms": 0.9065479882338642,
+          "audit_only_injected_bias_rad": 0.003,
+          "audit_only_error_rad": 0.008570797723486793
+        }
+      ]
+    }
+  ],
+  "fixture_validation": [
+    {
+      "strength": "weak",
+      "mean_standardized_error": -0.17799986923259617,
+      "rms_standardized_error": 0.5647480523378358,
+      "precision_passes": 0,
+      "passed": true
+    },
+    {
+      "strength": "strong",
+      "mean_standardized_error": -0.19645453936483964,
+      "rms_standardized_error": 0.5169192906897323,
+      "precision_passes": 8,
+      "passed": true
+    }
+  ],
+  "repeat_identical": true,
+  "source_unchanged": true,
+  "flight_precision_ready": false
+}
