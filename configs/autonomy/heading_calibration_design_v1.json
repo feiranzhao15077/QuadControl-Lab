@@ -1,0 +1,24 @@
+{
+  "protocol_id": "bounded-heading-calibration-reference-design-v1",
+  "declared_before_design_results": "2026-10-29",
+  "scope": "OFFLINE_KNOWN_MAP_REFERENCE_FISHER_PREDICTION_AND_ONE_AIRBORNE_SINGLE_CYCLE_ESTIMATED_TRACKING_PROBE; not full calibration, observed-map forest acceptance, online bias correction or real flight",
+  "base_case_id": "independent_1_38",
+  "excursions_m": [0.15, 0.35, 0.7],
+  "cycles": [4, 12, 24],
+  "hold_s": 2.0,
+  "reference_limits": {"speed_mps": 0.18, "acceleration_mps2": 0.15, "jerk_mps3": 0.3},
+  "reference_dt_s": 0.05,
+  "imu_dt_s": 0.005,
+  "minimum_surface_clearance_m": 0.25,
+  "probe_gates": {
+    "maximum_speed_mps": 0.25,
+    "maximum_airborne_acceleration_mps2": 0.5,
+    "maximum_tracking_error_m": 0.1,
+    "maximum_position_estimate_error_m": 0.05,
+    "maximum_attitude_estimation_error_deg": 1.0,
+    "maximum_attitude_estimation_rms_deg": 0.3
+  },
+  "measurement_noise": {"model": "INDEPENDENT_GAUSSIAN_WHITE_V1", "seed": 20261029101, "position_std_m": 0.005, "accel_density": 0.001, "gyro_density": 0.00005},
+  "heading_perturbation": {"model": "SEEDED_HEADING_NOISE_FIXED_BIAS_V1", "seed": 20261029102, "std_rad": 0.001, "bias_rad": 0.003, "start_s": 0.0},
+  "policy": "Freeze all nine candidates and one probe before results. No threshold relaxation, physical retry, truth feedback or online correction. Prediction reuses full-rate calibration and precision gate unchanged. Use the shortest passing candidate; if all fail retain all failures and probe only the best-information candidate for mechanical tracking, without claiming full calibration. Flatness mean is not plant dynamics. Probe uses existing RK4/rotor/mixer/controllers and noisy estimated observations, one cycle from an explicit airborne initial condition; ends airborne and proves no takeoff, landing or full-duration endurance. Full known geometry is offline design audit and known-map probe only, never an observed-map certificate."
+}
