@@ -1,0 +1,76 @@
+{
+  "protocol_id": "independent-prior-heading-failure-v1",
+  "declared_before_physical_trials": "2026-10-30",
+  "scope": "RESEARCH_ONLY_FRESH_INITIALIZATION_FIXED_PRIOR_FAILURE_CHARACTERIZATION; no hot switching, backup composition, live source identity/epoch monitoring, drift detection guarantee, safe stop or real flight",
+  "dependencies": {
+    "results/autonomy/heading_bias_application_summary.json": "0f88f53d2c3caadc2d25746b1565c467e307614ce8053353261b94db4d3dad2a",
+    "configs/autonomy/heading_bias_application_v1.json": "a6e1e2399c46dbf453b9b3e200131379d8be705de49d4db74d9308c3833404a5"
+  },
+  "noise_seed": 20261030411,
+  "heading_seed": 20261030412,
+  "physical_design": {
+    "distance_m": 0.35,
+    "cycles": 1,
+    "segment_duration_s": 4.15,
+    "hold_s": 5.0
+  },
+  "preflight": [
+    {
+      "id": "tampered_mean",
+      "certificate_field": true,
+      "field": "mean_rad",
+      "value": -0.003,
+      "expected_error": "digest mismatch"
+    },
+    {
+      "id": "epoch_mismatch",
+      "field": "sensor_epoch",
+      "value": "NEW_UNCALIBRATED_SOURCE",
+      "expected_error": "epoch mismatch"
+    },
+    {
+      "id": "same_record",
+      "field": "application_session",
+      "value": "$CALIBRATION",
+      "expected_error": "Same-record"
+    },
+    {
+      "id": "hot_initialization",
+      "field": "initialization",
+      "value": "IN_FLIGHT",
+      "expected_error": "fresh independent"
+    },
+    {
+      "id": "missing_trace",
+      "certificate_field": true,
+      "field": "trace_sha256",
+      "value": "",
+      "recompute_digest": true,
+      "expected_error": "raw calibration trace"
+    },
+    {
+      "id": "incomplete_record",
+      "certificate_field": true,
+      "field": "record_complete",
+      "value": false,
+      "recompute_digest": true,
+      "expected_decision": "INFORMATION_REFUSED_KEEP_LEGACY"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "nominal"
+    },
+    {
+      "id": "positive_change",
+      "change_s": 10.0,
+      "bias_change_rad": 0.05
+    },
+    {
+      "id": "negative_change",
+      "change_s": 10.0,
+      "bias_change_rad": -0.05
+    }
+  ],
+  "policy": "Freeze before all three single physical attempts. One positive certificate from an independent old 798.8s calibration; baseline bias +.003 rad, ongoing white heading noise .001 rad, old white heading R=.002^2 and NIS=10.83 unchanged. All tasks use identical new IMU/position/heading seeds. Steps +/- .05 rad at t=10.0 must cause one heading NIS refusal and INVALID before any control or physics after the committed t=10.0 state. Require exact nominal prefixes for full physical CSV, estimate JSONL and controls JSONL. All original physical, covariance and accepted-prefix estimation gates still apply, with only expected runner_status failure. Nominal completes 26.6s and attitude RMS<=.08deg. Factory-only preflight checks perform zero physical trials. Incomplete calibration keeps legacy, not calibrated acceptance. A sensor-only 20s slow-drift fixture documents inability of fixed prior/NIS to guarantee drift detection. No post-result thresholds/retries; preserve failed missions, no airborne safe-stop claim. Source epoch is checked preflight only; packets carry no epoch, and a rehashed certificate is not authenticated."
+}

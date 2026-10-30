@@ -367,6 +367,12 @@ class EstimatedNavigationStream:
 
     def close(self):
         self.trace.close()
+        if self.heading_bias_application_report is not None:
+            self.journal.manifest["heading_bias_application_terminal"] = {
+                "estimator_status": self.filter.status.value,
+                "rejected_at_s": self.rejection_time,
+                "heading_time_s": self.filter.heading_time,
+            }
         if self.heading_trace is not None:
             self.heading_trace.close()
         if self.backup_trace is not None:
