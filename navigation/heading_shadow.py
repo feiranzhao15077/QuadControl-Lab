@@ -13,6 +13,25 @@ from navigation.heading_reference_sensor import SOURCE, HeadingReference, Simula
 MODEL = "ALARM_ONLY_HEADING_SHADOW_V1"
 
 
+def compute_heading_window(config, samples, reference_samples, start):
+    """Pure sensor-only calculation; also the independent worker entry point."""
+    rebased = tuple(
+        replace(
+            s,
+            time_s=round(s.time_s - start, 9),
+            interval_s=0.0 if index == 0 else s.interval_s,
+            delta_velocity=None if index == 0 else s.delta_velocity,
+            delta_angle=None if index == 0 else s.delta_angle,
+        )
+        for index, s in enumerate(samples)
+    )
+    references = {round(time - start, 9): yaw for time, yaw in reference_samples}
+    started = perf_counter()
+    blocks = preintegrate_gyro(rebased, config["window_s"], config["calibration"])
+    fit = identify_gyro(blocks, config["calibration"], config["decision"], references)
+    return fit, perf_counter() - started
+
+
 class HeadingShadow:
     def __init__(self, config):
         fields = {
@@ -158,21 +177,13 @@ class HeadingShadow:
                 else None
             )
         self.next_evaluation += self.config["evaluation_period_s"]
-        rebased = tuple(
-            replace(
-                s,
-                time_s=round(s.time_s - start, 9),
-                interval_s=0.0 if index == 0 else s.interval_s,
-                delta_velocity=None if index == 0 else s.delta_velocity,
-                delta_angle=None if index == 0 else s.delta_angle,
-            )
-            for index, s in enumerate(self.samples)
-        )
-        references = {round(time - start, 9): yaw for time, yaw in self.references}
-        started = perf_counter()
-        blocks = preintegrate_gyro(rebased, self.config["window_s"], self.config["calibration"])
-        fit = identify_gyro(blocks, self.config["calibration"], self.config["decision"], references)
-        elapsed = perf_counter() - started
+        return self.evaluate_window(t, start, tuple(self.samples), tuple(self.references))
+
+    def evaluate_window(self, t, start, samples, references):
+        fit, elapsed = compute_heading_window(self.config, samples, references, start)
+        return self.accept_window(t, start, fit, elapsed)
+
+    def accept_window(self, t, start, fit, elapsed):
         self.maximum_evaluation_wall_s = max(self.maximum_evaluation_wall_s, elapsed)
         self.last_fit, self.evaluations = fit, self.evaluations + 1
         self.available = fit["status"] in {
@@ -211,8 +222,8 @@ class HeadingShadow:
         }
 
 
-def validate_shadow(config):
-    if set(config) != {"sensor", "monitor"}:
+def validate_shadow(config, *, activate=False):
+    if set(config) not in ({"sensor", "monitor"}, {"sensor", "monitor", "execution"}):
         raise ValueError("Shadow configuration requires sensor and monitor only")
     sensor, monitor = SimulatedHeadingReference(config["sensor"]), HeadingShadow(config["monitor"])
     if sensor.config["sensor_epoch"] != monitor.config["reference_epoch"]:
@@ -228,4 +239,10 @@ def validate_shadow(config):
     for value in (monitor.config["window_s"], monitor.config["evaluation_period_s"]):
         if abs(value / period - round(value / period)) > 1e-8:
             raise ValueError("Shadow evaluation windows must align with reference epochs")
+    if "execution" in config:
+        from navigation.heading_shadow_async import AsyncHeadingShadow, validate_execution
+
+        validate_execution(config["execution"])
+        if activate:
+            monitor = AsyncHeadingShadow(config["monitor"], config["execution"])
     return sensor, monitor

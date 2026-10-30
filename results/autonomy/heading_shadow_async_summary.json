@@ -1,0 +1,2448 @@
+{
+  "status": "ASYNC_HEADING_SHADOW_FAIL",
+  "protocol": {
+    "protocol_id": "async-bounded-alarm-only-heading-shadow-v1",
+    "declared_before_physical_trials": "2026-10-30",
+    "scope": "SIMULATION_DEVELOPMENT_ONLY; bounded async worker, causal expiry, no control/certificate authority or hard-realtime proof",
+    "dependencies": {
+      "results/autonomy/heading_shadow_summary.json": "3230bf38b6ee4d9ad791067c1477c9596c297e0f14c60bf8fa8f3c77c5df5853",
+      "configs/autonomy/heading_shadow_v1.json": "d308779fb7aecd5a7587f30cb306ea8fac581a4e8b36f5bfad35676f6e4927d9"
+    },
+    "noise_seed": 20261030411,
+    "heading_seed": 20261030412,
+    "physical_design": {
+      "distance_m": 0.35,
+      "cycles": 1,
+      "segment_duration_s": 4.15,
+      "hold_s": 5.0
+    },
+    "historical_state_sha256": "e5a358b121b2e727b9304d0bbd054aad827161e63132abe82d30a3f2aab14510",
+    "tasks": [
+      {
+        "id": "nominal_baseline",
+        "bound_epoch": true,
+        "heading_source": {
+          "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+          "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "changes": []
+        }
+      },
+      {
+        "id": "async_nominal",
+        "bound_epoch": true,
+        "heading_source": {
+          "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+          "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "changes": []
+        },
+        "heading_shadow": {
+          "sensor": {
+            "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+            "seed": 20261030512,
+            "period_s": 0.2,
+            "std_rad": 0.001,
+            "constant_offset_rad": 0.001,
+            "bias_rate_radps": 0.0,
+            "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+            "fault": null
+          },
+          "monitor": {
+            "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+            "window_s": 20.0,
+            "evaluation_period_s": 5.0,
+            "maximum_reference_age_s": 0.25,
+            "imu_period_s": 0.005,
+            "calibration": {
+              "gravity_mps2": 9.80665,
+              "accel_density": 0.001,
+              "gyro_density": 5e-05,
+              "position_std_m": 0.005,
+              "heading_std_rad": 0.002,
+              "sample_period_s": 0.05,
+              "linearization_iterations": 3,
+              "svd_rcond": 1e-12,
+              "relative_information_floor": 1e-12,
+              "maximum_linearization_correction_rad": 0.02,
+              "maximum_local_95_halfwidth_rad": 0.0015,
+              "reference_std_rad": 0.001
+            },
+            "decision": {
+              "decision_sigma": 3.5,
+              "maximum_whitened_residual_rms": 2.0
+            }
+          },
+          "execution": {
+            "model": "ASYNC_HEADING_SHADOW_V1",
+            "maximum_result_age_s": 4.0,
+            "worker_timeout_wall_s": 10.0,
+            "shutdown_timeout_s": 0.2,
+            "worker_fault": null
+          }
+        },
+        "paired_baseline": "nominal_baseline",
+        "expectation": "NORMAL"
+      },
+      {
+        "id": "primary_drift_baseline",
+        "bound_epoch": true,
+        "heading_source": {
+          "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+          "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "changes": []
+        },
+        "bias_rate_radps": 0.00015,
+        "drift_characterization": true
+      },
+      {
+        "id": "async_drift",
+        "bound_epoch": true,
+        "heading_source": {
+          "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+          "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "changes": []
+        },
+        "bias_rate_radps": 0.00015,
+        "drift_characterization": true,
+        "heading_shadow": {
+          "sensor": {
+            "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+            "seed": 20261030512,
+            "period_s": 0.2,
+            "std_rad": 0.001,
+            "constant_offset_rad": 0.001,
+            "bias_rate_radps": 0.0,
+            "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+            "fault": null
+          },
+          "monitor": {
+            "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+            "window_s": 20.0,
+            "evaluation_period_s": 5.0,
+            "maximum_reference_age_s": 0.25,
+            "imu_period_s": 0.005,
+            "calibration": {
+              "gravity_mps2": 9.80665,
+              "accel_density": 0.001,
+              "gyro_density": 5e-05,
+              "position_std_m": 0.005,
+              "heading_std_rad": 0.002,
+              "sample_period_s": 0.05,
+              "linearization_iterations": 3,
+              "svd_rcond": 1e-12,
+              "relative_information_floor": 1e-12,
+              "maximum_linearization_correction_rad": 0.02,
+              "maximum_local_95_halfwidth_rad": 0.0015,
+              "reference_std_rad": 0.001
+            },
+            "decision": {
+              "decision_sigma": 3.5,
+              "maximum_whitened_residual_rms": 2.0
+            }
+          },
+          "execution": {
+            "model": "ASYNC_HEADING_SHADOW_V1",
+            "maximum_result_age_s": 4.0,
+            "worker_timeout_wall_s": 10.0,
+            "shutdown_timeout_s": 0.2,
+            "worker_fault": null
+          }
+        },
+        "paired_baseline": "primary_drift_baseline",
+        "expectation": "DRIFT"
+      },
+      {
+        "id": "async_delayed",
+        "bound_epoch": true,
+        "heading_source": {
+          "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+          "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "changes": []
+        },
+        "heading_shadow": {
+          "sensor": {
+            "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+            "seed": 20261030512,
+            "period_s": 0.2,
+            "std_rad": 0.001,
+            "constant_offset_rad": 0.001,
+            "bias_rate_radps": 0.0,
+            "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+            "fault": null
+          },
+          "monitor": {
+            "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+            "window_s": 20.0,
+            "evaluation_period_s": 5.0,
+            "maximum_reference_age_s": 0.25,
+            "imu_period_s": 0.005,
+            "calibration": {
+              "gravity_mps2": 9.80665,
+              "accel_density": 0.001,
+              "gyro_density": 5e-05,
+              "position_std_m": 0.005,
+              "heading_std_rad": 0.002,
+              "sample_period_s": 0.05,
+              "linearization_iterations": 3,
+              "svd_rcond": 1e-12,
+              "relative_information_floor": 1e-12,
+              "maximum_linearization_correction_rad": 0.02,
+              "maximum_local_95_halfwidth_rad": 0.0015,
+              "reference_std_rad": 0.001
+            },
+            "decision": {
+              "decision_sigma": 3.5,
+              "maximum_whitened_residual_rms": 2.0
+            }
+          },
+          "execution": {
+            "model": "ASYNC_HEADING_SHADOW_V1",
+            "maximum_result_age_s": 4.0,
+            "worker_timeout_wall_s": 10.0,
+            "shutdown_timeout_s": 0.2,
+            "worker_fault": {
+              "kind": "DELAY",
+              "seconds": 30.0
+            }
+          }
+        },
+        "paired_baseline": "nominal_baseline",
+        "expectation": "DELAY"
+      },
+      {
+        "id": "async_late_result",
+        "bound_epoch": true,
+        "heading_source": {
+          "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+          "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "changes": []
+        },
+        "heading_shadow": {
+          "sensor": {
+            "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+            "seed": 20261030512,
+            "period_s": 0.2,
+            "std_rad": 0.001,
+            "constant_offset_rad": 0.001,
+            "bias_rate_radps": 0.0,
+            "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+            "fault": null
+          },
+          "monitor": {
+            "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+            "window_s": 20.0,
+            "evaluation_period_s": 5.0,
+            "maximum_reference_age_s": 0.25,
+            "imu_period_s": 0.005,
+            "calibration": {
+              "gravity_mps2": 9.80665,
+              "accel_density": 0.001,
+              "gyro_density": 5e-05,
+              "position_std_m": 0.005,
+              "heading_std_rad": 0.002,
+              "sample_period_s": 0.05,
+              "linearization_iterations": 3,
+              "svd_rcond": 1e-12,
+              "relative_information_floor": 1e-12,
+              "maximum_linearization_correction_rad": 0.02,
+              "maximum_local_95_halfwidth_rad": 0.0015,
+              "reference_std_rad": 0.001
+            },
+            "decision": {
+              "decision_sigma": 3.5,
+              "maximum_whitened_residual_rms": 2.0
+            }
+          },
+          "execution": {
+            "model": "ASYNC_HEADING_SHADOW_V1",
+            "maximum_result_age_s": 0.01,
+            "worker_timeout_wall_s": 10.0,
+            "shutdown_timeout_s": 0.2,
+            "worker_fault": {
+              "kind": "DELAY",
+              "seconds": 1.0
+            }
+          }
+        },
+        "paired_baseline": "nominal_baseline",
+        "expectation": "LATE_RESULT"
+      },
+      {
+        "id": "async_crash",
+        "bound_epoch": true,
+        "heading_source": {
+          "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+          "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "changes": []
+        },
+        "heading_shadow": {
+          "sensor": {
+            "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+            "seed": 20261030512,
+            "period_s": 0.2,
+            "std_rad": 0.001,
+            "constant_offset_rad": 0.001,
+            "bias_rate_radps": 0.0,
+            "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+            "fault": null
+          },
+          "monitor": {
+            "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+            "window_s": 20.0,
+            "evaluation_period_s": 5.0,
+            "maximum_reference_age_s": 0.25,
+            "imu_period_s": 0.005,
+            "calibration": {
+              "gravity_mps2": 9.80665,
+              "accel_density": 0.001,
+              "gyro_density": 5e-05,
+              "position_std_m": 0.005,
+              "heading_std_rad": 0.002,
+              "sample_period_s": 0.05,
+              "linearization_iterations": 3,
+              "svd_rcond": 1e-12,
+              "relative_information_floor": 1e-12,
+              "maximum_linearization_correction_rad": 0.02,
+              "maximum_local_95_halfwidth_rad": 0.0015,
+              "reference_std_rad": 0.001
+            },
+            "decision": {
+              "decision_sigma": 3.5,
+              "maximum_whitened_residual_rms": 2.0
+            }
+          },
+          "execution": {
+            "model": "ASYNC_HEADING_SHADOW_V1",
+            "maximum_result_age_s": 4.0,
+            "worker_timeout_wall_s": 10.0,
+            "shutdown_timeout_s": 0.2,
+            "worker_fault": {
+              "kind": "CRASH"
+            }
+          }
+        },
+        "paired_baseline": "nominal_baseline",
+        "expectation": "CRASH"
+      },
+      {
+        "id": "async_reference_epoch",
+        "bound_epoch": true,
+        "heading_source": {
+          "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+          "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "changes": []
+        },
+        "heading_shadow": {
+          "sensor": {
+            "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+            "seed": 20261030512,
+            "period_s": 0.2,
+            "std_rad": 0.001,
+            "constant_offset_rad": 0.001,
+            "bias_rate_radps": 0.0,
+            "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+            "fault": {
+              "kind": "EPOCH_CHANGE",
+              "start_s": 22.0
+            }
+          },
+          "monitor": {
+            "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+            "window_s": 20.0,
+            "evaluation_period_s": 5.0,
+            "maximum_reference_age_s": 0.25,
+            "imu_period_s": 0.005,
+            "calibration": {
+              "gravity_mps2": 9.80665,
+              "accel_density": 0.001,
+              "gyro_density": 5e-05,
+              "position_std_m": 0.005,
+              "heading_std_rad": 0.002,
+              "sample_period_s": 0.05,
+              "linearization_iterations": 3,
+              "svd_rcond": 1e-12,
+              "relative_information_floor": 1e-12,
+              "maximum_linearization_correction_rad": 0.02,
+              "maximum_local_95_halfwidth_rad": 0.0015,
+              "reference_std_rad": 0.001
+            },
+            "decision": {
+              "decision_sigma": 3.5,
+              "maximum_whitened_residual_rms": 2.0
+            }
+          },
+          "execution": {
+            "model": "ASYNC_HEADING_SHADOW_V1",
+            "maximum_result_age_s": 4.0,
+            "worker_timeout_wall_s": 10.0,
+            "shutdown_timeout_s": 0.2,
+            "worker_fault": null
+          }
+        },
+        "paired_baseline": "nominal_baseline",
+        "expectation": "REFERENCE_CHANGE"
+      }
+    ],
+    "policy": "Freeze eight one-time physical attempts. Same detector, hypothetical independent reference and original gates; only execution changes. Own spawn worker, capacity-one input/local-result slot, one running plus one latest pending snapshot. Raw health checked before returned results. Normal result age<=4sim seconds from window endpoint, dispatch wall budget10s including completed late returns. Late-result stress intentionally uses age .01sim and worker delay1wall; long-delay stress30wall; only owned worker crash/termination. Background receiver owns framed IPC reads, callback never waits for compute or IPC completion. Require at least one fresh normal/drift result, expiring old conclusion, actual stale response discard, long-delay backpressure, crash and source invalidation without primary impact. Six full physical/control/estimate/primary-heading byte-identity pairs and historical nominal digest. Worker and receiver reaped at close, measured close<=2s; never drain post-flight results into current availability. No result-time cherry-picking, walltime nondeterminism acknowledged, no hard-realtime timing target; measure callback walltime separately. No post-result gate changes or physical reruns. Same common-drift/accelerometer-bias/reference stability limits; no automatic control or calibration."
+  },
+  "source_sha256": {
+    "configs/autonomy/bootstrap_noise_v1.json": "2e0ede12fa54714dc638481a1cd9ee4d2ff37e0729834cba324911466a52076b",
+    "configs/autonomy/covariance_matching_v1.json": "9b9fea57c9e1d1e1059dbbf08499947152f9a3364f95e99f732a9c8839f47e40",
+    "configs/autonomy/delayed_position_v1.json": "2d6444a5f8fa292eff9a2d1d2162f479d2ab230f02f9098a47bb42d19d3b7eef",
+    "configs/autonomy/forest_level1.json": "17cd5dc2b843231fbbdb1932c6f7b7134fb99dd5577ddf9f237a07d256fd6284",
+    "configs/autonomy/forest_level2.json": "eb5119ef5f84ac940a6f4c7ba09d1654688471a138925c8e73d13aef1189535e",
+    "configs/autonomy/forest_level2_v1.json": "93de1200e79f4947c54b8c2440ef326bcfca2dd9a3793e9d9ba2e93a8ce7a8f1",
+    "configs/autonomy/forest_level3.json": "2f5c18b33fcf660edad1a7c5f3cc53a4fc070a39c541df9a025e41fb9616c692",
+    "configs/autonomy/forest_level4.json": "68da2b08913b07f08b9dd8fe9d028b2b6cbc91e649913a8463ff382b87af8eda",
+    "configs/autonomy/guarded_covariance_v1.json": "8104ddf89a9106ce9773fd902edd99ea77f3d78f3c02caa56e24f1727b5c07ad",
+    "configs/autonomy/guarded_forest_l2_v1.json": "1a44f58eab59a47a2bdd79a70f3f5a922f265d6b3e7433f54379c2f082d49a62",
+    "configs/autonomy/guarded_forest_speed_v1.json": "186b4e8fbf666246529a11fd291551d50386d64a50432f7ad86d0ea1e1656dc7",
+    "configs/autonomy/guarded_forest_v1.json": "3913ee4ec3579c8a71be6717613fc168775495b3b15b23b5a81a39d3405f8db9",
+    "configs/autonomy/heading_bias_application_v1.json": "a6e1e2399c46dbf453b9b3e200131379d8be705de49d4db74d9308c3833404a5",
+    "configs/autonomy/heading_bias_failure_v1.json": "634ecbefe590a5e660b88483e841004324dda66bc405fb5ec8a82b7c505e7ea0",
+    "configs/autonomy/heading_calibration_design_v1.json": "04892b223e5e56500b6f0041405d7e08aadf2125f4bb6e7491637c70bb677f81",
+    "configs/autonomy/heading_calibration_endurance_v1.json": "b83b1784613e3851736b37376454e91574aff67b8d737765d94f735f8c0b8315",
+    "configs/autonomy/heading_calibration_validation_v1.json": "f3abaac53ab001f6f573b6cb6b7c0326841754cfd658012eec94e96a3a600e6e",
+    "configs/autonomy/heading_development_v1.json": "117e658893c7f2d2ac4950af57baaf7919ec3dc28d3ebf784ce0a9b4ab83be25",
+    "configs/autonomy/heading_drift_study_v1.json": "41872f4ac50c859e6f0e5b0627f9dfc873575d4c9e799b6aa76511194531ce5d",
+    "configs/autonomy/heading_gyro_constraint_v1.json": "0a96a36c58e24219b84eec5224b95e553e48d4011057109a449ed37b2d5eb676",
+    "configs/autonomy/heading_observability_fullrate_v1.json": "570abed27ac1e069d28ef859c5711afa0925889bf168947a29c58c651e9ec24d",
+    "configs/autonomy/heading_observability_v1.json": "683a8f05ea796b7b227083d7a7710ab5816556738aae24e66012e79e263d6886",
+    "configs/autonomy/heading_shadow_async_v1.json": "3a61dbb86d7dd01f634b5c34af89f85d57c51302b7e8557b3f59d7c0b966549c",
+    "configs/autonomy/heading_shadow_v1.json": "d308779fb7aecd5a7587f30cb306ea8fac581a4e8b36f5bfad35676f6e4927d9",
+    "configs/autonomy/heading_source_epoch_v1.json": "2fa26197124e007d30726045a97618dad8c793c74171c9cf9f438e891dd5c460",
+    "configs/autonomy/phase1_viewer.json": "e0921cf8fedf4565e87917df9495a60ea850311a838e9a0c120fec3d93ff97e9",
+    "configs/autonomy/phase2_contact_validation.json": "007f70a07cdd4a61fe4461a5fcb577eac6f1c703e1748f3658e2772fbeb291b6",
+    "configs/autonomy/phase2_truth_navigation.json": "ba7d684486ce91898cd951a1d531cc2b6f4e975227b13e4ded142b9953692de7",
+    "configs/autonomy/phase3_estimated_navigation.json": "164a8cccde357dc1177a8a97da88297215a187cf56f752fe34a393e0708e4e71",
+    "configs/autonomy/phase3_estimated_navigation_v1.json": "d59fc7ccbf47d593b72f70648a931fdf064706ac3e17b14a505c3ea82cbfbd94",
+    "configs/autonomy/phase4_known_map.json": "dcbf1acafb9a14498f64bbb87a94b581a5f5285a7ed14a94201c808b57c0a062",
+    "configs/autonomy/phase4_known_map_v1.json": "92a55f29ba1dc902d5f7ba5d1d9afc02e4180010a4944aec74f3080c9414b2af",
+    "configs/autonomy/phase4_known_map_v2.json": "525812b8ddcc12b48da6b436d109ab43593d4d706e332fafaab348ce462adc96",
+    "configs/autonomy/phase5_observed_map.json": "21eab8a5ff5ba1506818b9fc4c2dbf5239661474a54e298c4f3cd8dfb79aae91",
+    "configs/autonomy/phase5_observed_map_v1.json": "9e60bdebf1a98268ee562a93016e79a7f8c843d83ce2df36767184934f60bd70",
+    "configs/autonomy/phase5_observed_map_v2.json": "4d762fa967b4d8975a01697c958505625813aaf1af9e90007fe68569ea2667d0",
+    "configs/autonomy/phase6_mission.json": "0a2e94876ad2dc3d2c5d5978747c142a49f53688e68650e36dcb449f72dfc32c",
+    "configs/autonomy/phase6_mission_v1.json": "9ca9cdc0f5e0433ce0e1ac0a0b1ab046ea8fe324b55d736d05e9709f69cff0a6",
+    "configs/autonomy/phase7_acceptance.json": "759418b5881be41cf2e2de62aa6ad15f4bfa88509dc91693f59ab909921d5ca0",
+    "configs/autonomy/phase7_acceptance_v2.json": "a611b4994a791d1b27a48c37f0864b4379034969139948782e9d07adcf231be4",
+    "configs/autonomy/phase7_certificate_development.json": "79fa48aa63c4ea1ccceed710650669c8f12e49c56aa2de2821fe972666c0f3f4",
+    "configs/autonomy/position_recovery_v1.json": "d940aa099f620a942312bd949191295a6cd9244baa3c54d7032dbaa67bf7c286",
+    "configs/autonomy/position_transport_v1.json": "117436b31ab661793e9209aaff13be2a6ffbf3989fa36ef868ecb6ff00605855",
+    "configs/autonomy/recovery_holdout_v1.json": "f8abbeb08cb344dbdd13af35c13b8b1529c48dfa41d27ff07683fdbe5c9c7733",
+    "configs/autonomy/recovery_independent_v1.json": "738104ce9ddff819e667bc086586c46b1b3b2caf30e0bcd2f374f50e22bd3248",
+    "configs/autonomy/recovery_landing_v1.json": "018385aec5a204399ab9df9fdb6f4151f92bf94854a6acdac5edcc5a3f990d91",
+    "configs/autonomy/recovery_revision_obstacle_v1.json": "cce83936a0e12b347242984d53b27b2805a5cc3a5eb1ab7b1c3265f14d05f518",
+    "configs/autonomy/recovery_revision_v1.json": "591dd7b04374cdd4d457b3343d4b5bd1189b2825d8ecdeac7646efea25ed5a45",
+    "configs/autonomy/sensor_noise_v1.json": "d0077c464a5de6ff2582bada0eda361201e1b517b0b5585f9ed7ff25982ae312",
+    "configs/autonomy/takeoff_startup_v1.json": "eb25176eb2e7aee9107cc9934246307ad85bcfeda3e883eeb53c60dc68d0d739",
+    "configs/autonomy/takeoff_startup_v2.json": "8a6029bc50f28f3a496407a717aee89728f4f131cc9dff2a0e41784a029f13e3",
+    "configs/quad_params.yaml": "8999c46f08e5486e04227fd2f5f31fd72367b62c6ffaa62b1f49b20bc1cf00ce",
+    "configs/simulation_params.yaml": "d560629018bd6847ac544d0e25f20660ebc7cb73c2ad2ced7392d6cd2eb50992",
+    "controllers/__init__.py": "1589969d1d6c60fd26dbb472052554eeabe1bf77f411d7c7f7dd6fbe50258835",
+    "controllers/attitude/__init__.py": "c96ce9ac86d3f66feae0b1d6fd6be28e82f3479110f531bbee37b8b895dc6a28",
+    "controllers/attitude/controller.py": "ff8e73c082b9283729233616e787d44f6a6ccb8ca8a0be7eb5982a71b769d995",
+    "controllers/pipeline.py": "54ae16f93ab7698cc12e7e5a13c76452d43514a934a4eb0a05be25215799904b",
+    "controllers/position/__init__.py": "44ac154b342d54bc2903b9897dba065bf7baf2eee3e17a4369b37480cb28a1f5",
+    "controllers/position/altitude.py": "975b61e8db3a0bd8234b4737e47225d9e678a399cdeaa48b45cf4717a611b4a6",
+    "controllers/position/channels.py": "4e789ef9a9e1f5952b9c5a5a7eb64edfa676b238f43f23da1e5e86b6d7a45c34",
+    "controllers/position/controller.py": "59280902aa7650f1de9d72a0c18d3357d9a913eacbe450cf8de28e051abcca75",
+    "controllers/position/orientation.py": "88d30de0b67f143f1926d68c95a9b0be6d290b62486c9a21ffe8fb8ae7b77a11",
+    "controllers/rate/__init__.py": "bced77540406f4dbe1425f6ae59516192fa6721f6f967afacfd0305b94d894e8",
+    "controllers/rate/config.py": "8e1d3e9d7a29b2abf37b69562bf0f1bc47baa1c545e998fe10a053af45886c0c",
+    "controllers/rate/controller.py": "5f5625e9a643b85b0d2671e960af2c51dcb7b83daff27c517aaa73037ea571b6",
+    "controllers/reference.py": "2f9f1c2074eeaf7c85303d085fa0adc51933c6384fd8d5cec23610c37e01e06a",
+    "core/__init__.py": "b269cdd61fbe39e8b5d80d2fed1cd20a55bec14ba017586c0cc4757378346bc3",
+    "core/contracts/__init__.py": "b0c404fa1efe9be03feb5ae89f131535069e0d10019cc07769b8b085a6797f0d",
+    "core/contracts/actuator.py": "98520ebb76a8130b63d0673d341320f1f4afe3fcfd71d8de129572a2eb33bde9",
+    "core/contracts/actuator_policy.py": "26da5e481b803ef5abab5a3226387b4754a04fb8165c079e8821acbaea7c92ad",
+    "core/contracts/consumer_observation_adapter.py": "381cfe24448074dd33692683294e7afdd2eb98102b2473a8aa329c08ac77c680",
+    "core/contracts/depth_measurement.py": "ab335881ff0c3d4b233d7bd2aa5b76925b04a730c67983695a1f53ca36754e75",
+    "core/contracts/measurement.py": "ab198490d53a1e03ff99d529c8ff8ad5bfc82e50b4e812d30b39449709c3d210",
+    "core/contracts/navigation_measurement.py": "91abc87ad20a1c7a76bbf75b39ba81b000f66d0ddf8298def944fea1600e6bed",
+    "core/contracts/observation.py": "87debd045f17617d10c9bd42cf757b243e0c9c0706fe50d7ef9332c52c75ff8b",
+    "core/contracts/observation_adapter.py": "7817f0746a7fc49c27bc3a6eb8b7b85ff59c691bbcee2da940a0a9967eec3764",
+    "core/dynamics/__init__.py": "0e67ca283f187bb14a6f4871472989eb94ed6c1920c327383ee172192bdd90fe",
+    "core/dynamics/rigid_body.py": "339aa9b7a6de08e1ae8c322f7220761b13e93ab7e00998d4ac6d398385de4f69",
+    "core/mixer/__init__.py": "d65688065ffb94a3ce2cea4b319440ba2b40aa459898e847e94834dc432cc995",
+    "core/mixer/allocation.py": "633470e800d5f1c25e42cad31b3b0d292c437279854d149a5cfec843a0199d59",
+    "core/mixer/geometry.py": "9afbde64460012a893fca1774a2b7ebc2a3431b3fbe0a5e8d4be5fe09202e5d4",
+    "core/motor/__init__.py": "89f505ab830dd9b297f3e34c9a0f56882552780a1910354d62ab57a287580be9",
+    "core/motor/errors.py": "7c89f021cd26294e46d2c6e26e051f173775584e07a380505c168a2ef87cf233",
+    "core/motor/propeller.py": "effd7f46ca54c09e1c0ea1efd4d6fb92bd0250aa46ac24cde26bec1d8d80b693",
+    "core/params/__init__.py": "fc60f4d35342101c5a390994482ef857c413839b0aa79c136b6b469c09cc825d",
+    "core/params/loader.py": "707913ad42c9a429d19e5814431323c38bb8caa143510c0191b12306ad961e7e",
+    "core/params/schema.py": "6f3ab7be4b5108be8249d2cc6c56c25b123bc4836f048ccbfa5b338743bb9d19",
+    "core/state/__init__.py": "97dacd8ef5702c87c3320ce5efde612d5e163233df1b780724266b1f654080a6",
+    "core/state/errors.py": "95bd648390d159a3f3f810565837839f87b9cf3efaa093ae5d6aef5757a8f862",
+    "core/state/quaternion.py": "97df6e59fc4b15fb6628d8e1007f4b52ebbf7e9e0ac3e9a0cf87f671e2c0652f",
+    "core/state/state.py": "c774d5422769292c2d89a574cd99f55ad9c5516ca8cb06471af1a5c26af5432e",
+    "docs/navigation/heading_shadow_async_protocol.md": "90cd1dc38e30a7203000f6b9a3ca097441622d0bd1976ddd15f6dd31eb274618",
+    "estimation/__init__.py": "069ee02ecb27a2b70789ac2d674290dcc8f3ef22485548cb48a909d07f862ef1",
+    "estimation/attitude/__init__.py": "c6c9e5bee4820983c2c3948040051e6eb68f6d1e9c334d193c907593a1caa0c0",
+    "estimation/attitude/diagnostic.py": "2be20c506c36b6c3406e48b4ca3b59e10b41249df56dc8775077e7ec018e9f91",
+    "estimation/attitude/estimator.py": "bcd22371dc01f3d606d511d9f4db22bd33d304d140e0fcb00df8f33edee43aad",
+    "estimation/model.py": "d9358b5c3c8138d436082e671c8da585f8b52c7694dc7f5eafc5363e64665c38",
+    "estimation/navigation/__init__.py": "e11c7b392556c540a9d5980d59589e28abf28c850ee7fb52fa9c955debad847b",
+    "estimation/navigation/delayed.py": "d4c5c3c3338ed6515f673356e167718d265d248de39dae27149fb27936c94260",
+    "estimation/navigation/filter.py": "921b09b8025704e0c2d1cfb421c36257268e3a0e792e5714de8c1b22304ecf81",
+    "estimation/navigation/gate.py": "055b38f7ee419b2eff772066ab53827810ef62918c7aeace1d53a1eff04e9fcd",
+    "estimation/navigation/heading_consider.py": "bd6301283dd17ced9473d69de09d0a1a42154ca71a5c9d699ed415938c1dd66d",
+    "estimation/navigation/noise_covariance.py": "633a1d3338800a7455ceb9c3056da78298f89880209f4fc91a0c31a15192917d",
+    "estimation/navigation/recovery.py": "3f45b399bd473af1c099f36a19f47a44b5d3b81cc84b5ad70f91d02aaf41bc71",
+    "estimation/provider_composition.py": "34685d769e9e2d066a07c74df46dd261f1507c50dc12bb584fae918d052138a2",
+    "navigation/__init__.py": "38bb6a4bb7627725259891f2619586fd9b333c9c10d691ef4789187db3c9f241",
+    "navigation/__main__.py": "7efb6d4589a8481c721620444f9f27da9607bda54d8d892b8e57bdba98e7aa6f",
+    "navigation/acceptance.py": "5531aa00a6b65714ecdd5c420fb39e57228ce8ceecc392e5d5ebf6dca04c432d",
+    "navigation/acceptance_v2.py": "75ebc9a00203efe4fda5bd8e2d3696e3b510904b9c72cd21d346ea05ad9709e5",
+    "navigation/beam_volume.py": "babb2ab10a492072e887b99dae5e1683636e637235c903505dc359db87f05f8e",
+    "navigation/benchmark.py": "9757c83850d62d4fcd01e9ab92256ff680a8fcdfa8723613a7e96383aedb1513",
+    "navigation/bootstrap_development.py": "aa96c2b730fb9b0ec94863696ddfdb57c7284aa5a7178d5890ebdb8d55ac91de",
+    "navigation/certificate_development.py": "174c7c77430815e5a78c5a3f0cded1fd88ba29f2256828a8c5ca41469cdafd50",
+    "navigation/covariance_development.py": "145a1d4fbe448bd72ae309453987b2a46ed17471a999ec935f0f214eee915048",
+    "navigation/covariance_matching.py": "143b7a3384f8edfc65750d3c8f2c676341638b955e27e96f0aeb0bb81a33ef50",
+    "navigation/depth.py": "9332f31f89b4c748b3e4f8ed63340aa5fd882ab0808251f5c013345f56265bc8",
+    "navigation/forest.py": "bc39fa9b150b6d50c1f9f7d6899b5b2f3bfe3fd07c5c242cb97a50de7a106e0d",
+    "navigation/forest_challenge.py": "c29fb95caef5f15fd042da38d6dccd316fe3b0de1dc5335ffce0054ab7ac3d50",
+    "navigation/free_volume.py": "61a10be3d78051fb61baa22c14326fdf0a96af78f79c9fbb269b04af5b154de2",
+    "navigation/full_mission.py": "b488b91091a8f671a01656ae59be49e8a008868218866d39417f15a68f0dd27e",
+    "navigation/ground.py": "e55229ceb27a758afd6917a70b2184467c72efe66b2771d1837b389b9147ee06",
+    "navigation/guarded_covariance_development.py": "537f831f64efefbd5115ba592e2fec05a8d7600360ee042d62d0b808093ed9c4",
+    "navigation/guarded_forest_development.py": "63ad385ff92316adf44d7c5067110a975c79cae204569a925406096398f4fe20",
+    "navigation/heading_bias_application.py": "0e7003fc83c1e8305cc5e07dc0881b7d37042d00c560d4bb0d67bc285222cb52",
+    "navigation/heading_calibration_design.py": "e70129872b926c2f5f9ec0789a1122647447e36157a8467da9a44f9365f06b13",
+    "navigation/heading_calibration_endurance.py": "e576fe8aea806ab9b5bf73ce842c517d3558e27d04a38609d5bc730bdc0389ae",
+    "navigation/heading_calibration_validation.py": "d2affd23a93511b5178eb74bff4dfb3adc593954d0542349c3217e8989f5aa66",
+    "navigation/heading_development.py": "89cfb655038a20b565418059a4b6e833c0395f436d21ef908eccfa8d77097fa7",
+    "navigation/heading_drift.py": "79c41ee8340e08329532f05107457bde2dfeefc719e0078955891252a2d3e4d7",
+    "navigation/heading_gyro_constraint.py": "c9462f21c3710baac27b9b314e4278be1c91adbd255d2906d8be7153200cae9e",
+    "navigation/heading_observability.py": "9f78a7f8bbb6c5e6aee01a2ad3b333a8cf4a14ad2081dab53d444586ce8606db",
+    "navigation/heading_observability_fullrate.py": "5c3290ee2ec0934158701348f9e710bbe78647ac043656a7622258e747dc958a",
+    "navigation/heading_perturbation.py": "c6a5e5eb6e7c2ef7aeeefc74be6a3a34326993939f197dd5b6aee09ab212e93f",
+    "navigation/heading_reference_sensor.py": "bbae005df21b1e7e22b8c9d49bb51ae43f6dbed4a58b2d11c72fe9245218ddc8",
+    "navigation/heading_shadow.py": "6f2ea2b579370b0953a5e4773ab1094feb30ad8b1a32993eb070100d7653d8bb",
+    "navigation/heading_shadow_async.py": "8941c46ae893f1c39327e2fa2c2d186570f7bfe5c9416e89464321b2fbcae78b",
+    "navigation/heading_shadow_worker.py": "168a6377d208b245ac7d6d5b68252db316d1e0d9fb60b9642f31b05e83ba3b70",
+    "navigation/heading_source.py": "7f964d7621dbfab89d6fc0b1d5e200016e87c39acfff1d1ad3068339bc3e8210",
+    "navigation/known_map.py": "e602b8a8a09a0948b5c4fd133555500251b7aa954422105c05252bdfee72170e",
+    "navigation/measurement_noise.py": "40830d4415fa713c97d67d04c0fb74431476943ddc42b98c48974e8ae2c14993",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "navigation/noise_development.py": "184ed15f1cd1b101d651026c1d60212206648d77b6e4199220ae234a2b86486d",
+    "navigation/observed_map.py": "0d911e3282c79a09bb21da64a60c86545614ea56da623bf9c229f384a89db92f",
+    "navigation/online.py": "473640f4c1a12dd1219ad614ca5ffebf8eb5de016dd1c0f6f21d46278c15436c",
+    "navigation/patrol.py": "54bbee0d538243c04d7e7e4ca4245a49f21cb82e1ef1089e42360c4539e30adc",
+    "navigation/planner.py": "1ae3c8702ff4d1ba8439be41f3db1a77f4784be97b1123bf2e9152983b61968a",
+    "navigation/position_transport.py": "e91f91661d1a21d9907934035dfea029622da3f22f693b7a2b7e09d478bec81c",
+    "navigation/recovery_development.py": "021ff491e546397c34815f53adab49eb07d40405baaf5cf2951674bf93dab38a",
+    "navigation/recovery_holdout.py": "5fca916fbf3464650911bc93611c7cefebab0606e11076ac2aea8df3ecc26c8e",
+    "navigation/recovery_independent.py": "3e6e32ba4ed339183b63cd307fade489758fed6e568fa03980e24065386b93e3",
+    "navigation/recovery_landing.py": "24b8b70f1b2f16524712a9524fbf764538f88173dcb571ec67f5c1d604ff9563",
+    "navigation/recovery_revision.py": "72004f4f99385ea6a904ca7dca14a4a42f6bf32c515a62a70eb592efe02082c5",
+    "navigation/recovery_sensor.py": "6eae5b4ae00753c582c0b8ce609a804f8139a488493c4a57f865f5f3079156ca",
+    "navigation/reference.py": "d5888986c87f1a37d2af7a5ec4c3a95a0c9217bb9cfb74a07dd830927aa463b2",
+    "navigation/sensing.py": "042ef4e77a1a399a5171873cbd2a6ec4338fae5feb49d7281c19df4df7c32822",
+    "navigation/takeoff.py": "5ce2144acf96e516c9711ce72150677ace80a725790e63f5919fc64c6448c5e3",
+    "navigation/takeoff_development.py": "d138bbb047f8cc6f0e23c34ad99bb0b0799f3f43c7b89bea101d869bef929fb5",
+    "navigation/unknown.py": "599f292287a8447a4b69a6ab2fbed890b95856d455dd815fb137f18c69e8b9b0",
+    "navigation/world.py": "7b6e9d1e79a662e5edc95044a1d581a24d73461739d80087666b293f30f1c364",
+    "requirements-autonomy.lock.txt": "4114933499dd6c3e62e675676a52511c1372f8c11ba0be4841c1116dc2473c89",
+    "simulation/__init__.py": "bbb17f21e6b64d688f878e9db27e34b67240fdbdb347c657e4184f9b5d3e0b59",
+    "simulation/clock.py": "f70db8f68725e1b15b9d085951ede927a41b8a126d634fb620b24beee08856ab",
+    "simulation/dynamics/__init__.py": "0b9f4d47bb7923984d0bdda02aa32fa4203a9771442960c54bcd52826ce8eac9",
+    "simulation/dynamics/model.py": "b5704f92da04534fb2bcac61779ad4cbb74b35c1fb539193f7658c72c8a5c8b1",
+    "simulation/environment/__init__.py": "a57eb2cd41bfcc0ee2bfb04811127d1ea24d07d3d77d5e3303bdf4a36e3ff618",
+    "simulation/environment/model.py": "dc218926363e73473bd8f217746a78502f80fdd23a85951334e88be0d78a5646",
+    "simulation/integrator/__init__.py": "0128894e13488a9d8e816b6e2ab06b978beabf7c6601f51a9188ec381a54fcf6",
+    "simulation/integrator/model.py": "a0f3d07cfc272485abba33b964002f96d3ce78674027e1e5e719c17c2337facb",
+    "simulation/motors/__init__.py": "c05140eca9f70714b37dbdf722d95b75af7ce631148f5e7e20946648f7e04f35",
+    "simulation/motors/model.py": "0fdfc2a3a180e79730d0b3ccc2582fdf091c41138e67d3e4d39823517ac13e08",
+    "simulation/runner/__init__.py": "bae602937eeea40cbe181974892bf02b35ec84b30f19615a1750d04279af7129",
+    "simulation/runner/assembly.py": "9488a0845f98bc14452eb17d0a6f84c9a2f1d37bab9beba0fd1c8a3b3f5b501d",
+    "simulation/runner/closed_loop.py": "4d223d6a8bc7c4b994ff21fdf90fc61f96a68b7895650d522883159141a7594b",
+    "simulation/runner/model.py": "aa2865e7d21e51ef925746abe0de216e7995eaa2a0143f72a588dd9f05613602",
+    "simulation/runner/sensor_context.py": "d9b8bb19c06988dae191eaf0b73c12678af0289de8742d811359f288607c23f2",
+    "simulation/scheduler/__init__.py": "0cf9694123d09e928a1a366dd6f195329569fbe2c93fca5afdfd797678d0329a",
+    "simulation/scheduler/model.py": "3f18ae4d2a68779677862998eac5c886fde56986b1a6e8905918ac13d6ab68df",
+    "simulation/sensors/__init__.py": "90bf98f41a1fb7fc3026f50c43e81be927acea2db526040d7058c9772f173770",
+    "simulation/sensors/model.py": "f458b131823db98b952bb731a0080d58314aaea08f1ea6cac193d424d6f218c5",
+    "tests/unit/test_heading_shadow.py": "0a422ad090dfc0766f6c16adf7138048ad2c5661a31ee649b3db4045b9e2243f",
+    "tests/unit/test_heading_shadow_async.py": "f289cfd0c2e51487106251a6219e0f89dd8ca1f5ab0af24b994ddf910405a10d",
+    "tools/accept_bootstrap.py": "c33c9e780c4bfeab30743ac55c858cc42cbdb66a08d04d19958c58e97f63e9e9",
+    "tools/accept_certificate_development.py": "59c2367264bdfa201f60ded2b739f2a875a94b4317251e3a58a766a75b16d5ef",
+    "tools/accept_covariance.py": "992f7f8185a6566e99dffdb4b9f61d1b5233a3ef603a3bf1630bdfe55e1d0706",
+    "tools/accept_estimated_navigation.py": "118c0d931654a30c42194eb4bee139c01910e09c36ea9bbd34f746a343d2df74",
+    "tools/accept_forest.py": "a49ef3099473d7815fbb9087d29a248e5789dae43f00b6a3ac9891e07f418756",
+    "tools/accept_forest_challenge.py": "38914a5ad0fee258ab35cf5bdf29b1ede05fdddcedb1500af3f2296a6fdb749e",
+    "tools/accept_guarded_covariance.py": "32f55349df399d0de2ed382682f8f46311848e7182d4d4bd109328bc9cfcf4be",
+    "tools/accept_heading_bias_application.py": "1130718b16b2badb9ca99fe60e77102f26747b15fadd1aa4ca046d931c30052f",
+    "tools/accept_heading_bias_failure.py": "a4e27245bd7b72fa15adfc0a0ba0852c5536c5ab1d326c817b7a176ea9b06477",
+    "tools/accept_heading_calibration_endurance.py": "94a2edf22ad665c116f46e042d6078f02c0ac378d23fa5a4a5017aa228574398",
+    "tools/accept_heading_calibration_validation.py": "b29fb2f514b88e51937f84da3874810025103a94e4fb2897eeca4c0e4a2959e3",
+    "tools/accept_heading_development.py": "af509ab2bf42684d29627691ac4792069ee37fa9b4ecc5e76bad6622e36104ce",
+    "tools/accept_heading_shadow.py": "8b1cfeaee16bcc49f826879d3dc9a3551c0a05b750b86615995e141692b25c95",
+    "tools/accept_heading_shadow_async.py": "82b1219ed73d6d52131980be17bbe2d1a1e7a7219cf3f3e4dee4ba6a28ffa2b1",
+    "tools/accept_heading_source_epoch.py": "890ddd078b91a55aa3889f0db6e17d2953019ecc74131f96e5cb5ceaed6de002",
+    "tools/accept_independent.py": "d16e7b3a4bb23f6e771720ae8616316b3c7d0827b1c6f6a8040fdaa9b890d1ff",
+    "tools/accept_known_map.py": "976df697b62961f40ac76a0a5832e2d9381c04e641dc76d73907263720818e15",
+    "tools/accept_mission.py": "48062c6d3cae750ca2285a6ca52ddecfcf3874d19ac86286080e2e681b4df4a3",
+    "tools/accept_navigation.py": "435040c91d225a8834ab429404b3024461498b26c7a4d79bba3d6c90dcc356bc",
+    "tools/accept_observed_map.py": "ef18225ba47fdad90450095cd45f039361a1d7456e5cd959fbadf3110e86aaf2",
+    "tools/accept_patrol.py": "bb2dc099fbfa05d117c9d42aca1a9350c954c087417549e3f53ef4d6ee7f26d3",
+    "tools/accept_position_recovery.py": "a32ff39d021079920dd6e77cdd168d6c2c4ab3e8dc6756d459262945ef88e4b5",
+    "tools/accept_recovery_holdout.py": "7732073518affabdec7248b604a5e2ae49e38612f19f616cdb56f0f870251c22",
+    "tools/accept_recovery_independent.py": "6f15c9d66f0c50ff89d563af5e4db3351b8b95b1ad8bebe98567e3afd3e0da64",
+    "tools/accept_recovery_landing.py": "42e0aafa8c072a9c49cfcc603cbefdb491fa1688ef7aaeee533b23365ae74018",
+    "tools/accept_recovery_obstacle.py": "68de6530478cd93168b605662fb6e631300f7ecc2f842c86c5834511daddd8e2",
+    "tools/accept_recovery_revision.py": "7b5e17d2fcb95d5b88115bf49f1ccef3b9ec33e4fa35b60f0f8d70eefefd867a",
+    "tools/accept_sensor_noise.py": "f3d49ffdfda681d6237deb24d6be549858195c19eddd2a5912ef2d6db9098667",
+    "tools/accept_takeoff.py": "4779efcfda93432e899c296ff4c1d9e28e14f1829772188ecfe90971c0c6ed13",
+    "tools/accept_viewer.py": "2da13808f41030b65d7b769bdd35787f29dbe537bf8ad6b44fdd9b614af95663",
+    "tools/audit_acceptance.py": "530d74332a9eee528d1331ef49b95a96f454878832498c769e4d694d9ff74d01",
+    "tools/audit_bootstrap.py": "f61a8eafe1afe8cb12b75b549afe0727bca1baf010b36d49042d53b58b5691ca",
+    "tools/audit_forest_speed.py": "7636d7d8ded90924d80e9c81e517b15cc2b3bfb6fd6ed1c0e1f500e1c514a0bd",
+    "tools/audit_heading_bias_failure.py": "9ea5ea85e90ce8d56e0b9ab154d9ca6c9b00e014ea36a7e1c304b7f60f557967",
+    "tools/audit_heading_development.py": "3cc784c4c8f2ab6970004f66c39968c666dd40fd36948f5872035dc0b31c357f",
+    "tools/audit_heading_source_epoch.py": "61e99c089e2451ae279b94ada953a47e5c079a8ebe723910ad2892e6d72c8759",
+    "tools/audit_mission.py": "a00f4c71aa2d86ace84f625273d366ea676741d733959c88739d630926efdb9c",
+    "tools/audit_noise.py": "9b9f616d43ae82c93e52491d02e90e03df21f75396361b03e7c1b0be26b809eb",
+    "tools/audit_observed_run.py": "40a13bf74a34a71cf7cc6831a03447e0d0ad486ffdf5ac9ef8a73861eff046bc",
+    "tools/audit_patrol.py": "269d8ed874e672f3a68b7f52c5016035862e57ea8daa030bfb28a33066ba7396",
+    "tools/audit_position_recovery.py": "4c65fda6f15bde935035482bc88e56fa0c8b44c4aa49dda9c88208919a27e55d",
+    "tools/audit_position_transport.py": "4d846024e58f1fd1fa216e173062aeadc23872974f13f7e3c7b6801e94498ab2",
+    "tools/audit_recovery_holdout.py": "cd3e763863e40f5b5fc1202c785889e58e0c56dbdc1f36c107004c089ddf54e2",
+    "tools/audit_recovery_independent.py": "edb36145a1bdfad0b7ffeccd237bc677ddd33c57cff9bd4878c4916111244fa0",
+    "tools/audit_recovery_landing.py": "04ad3ea779d6182a82c4d50aa270cd90f341f7b56c501fa8d50dd5ce8ccf877c",
+    "tools/audit_recovery_revision.py": "5a69f58cfe6b14a2aa7a505cab6be43299ce1a1dede2878c87d3348e32c07d1d",
+    "tools/audit_takeoff.py": "07aa01a910ba4059db40502c113cbb9f735a63489d67e3190c6d844e4bda1bae",
+    "tools/characterize_covariance.py": "839ee61765708ecaaed6b6e8e323c437fb52fa49466014c4c1b4740161cbffa7",
+    "tools/delayed_position_reference.py": "108bd227bdbdea6a8f434f5a5f5607a0359688b370cf631b653de9059b5f6a47",
+    "tools/design_heading_calibration.py": "d68bbcbb9ddc3670ddb1a4f0c38cf09eb719bc48f026cfd65a2ecbf3acb32638",
+    "tools/encode_viewer_video.py": "50961450e1c2bfec68ab554423ca9ef1839e75e778643aa0e9cd9c934f6061f5",
+    "tools/plot_forest_challenge.py": "3eae764f7b4f4f9f6ff8d4285cd961ddf0e92ae10241bc038a23acb1044836ab",
+    "tools/plot_independent.py": "2b7bf5c810c6333cd8f07256c3da6203fc669b88c37dcf2b75156801c5d2cc7a",
+    "tools/plot_patrol.py": "d545b26c3befa31c576e6526bc53fa9c348a362d6a69752616b2c4955b615517",
+    "tools/position_transport_reference.py": "a5efced0c5583e41b7cc91d0e5d83b9cf24371d18576f73e81fb8c9856167f75",
+    "tools/probe_scan_coverage.py": "5a66eed1a2e801cc02ea3a46be27ac23f08fec664e4a8a99096bc7626d8cc726",
+    "tools/replay_certificate_regressions.py": "6ef58d4d50e9893fe6f1a47ea0ca11f66740be8a698ff73aea995ae3f90ccd8f",
+    "tools/review_recovery_holdout.py": "0614890d50a65e37b28feac783042bcf3d105da8228ce0dea983dd8411986b3f",
+    "tools/study_heading_drift.py": "e2c9440413d011b942b93fea2a73da6064bd841ecb50c724352faedb4447b026",
+    "tools/study_heading_gyro_constraint.py": "46c1c06158f80c01113f841ec97e6469d56f27058dc9b4b68b2b726f03be9c61",
+    "tools/study_heading_observability.py": "f436f5a0e650ac54ea70c47da43150a5bf5fbc336ae09495f8ee22e9571ef06c",
+    "tools/study_heading_observability_fullrate.py": "0b8929e89e0556e4bbe740cefc74ae4d7627b16226c5f3226ca97c8a5666ca33"
+  },
+  "source_archive_sha256": "c941bd572fba4c1f6b02104c96d6038fb662d1a4da6c59c5fddb85f3648f1ef7",
+  "results": [
+    {
+      "id": "primary_drift_baseline",
+      "physical_trial_count": 1,
+      "status": "CASE_PASS",
+      "physical_exception": null,
+      "physical_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-shadow-async\\async-f77cff5443e549b88b4360708f605d3b\\primary_drift_baseline\\flight\\estimated-nav-2171ef162597427c962c02a2195cb61d\\manifest.json",
+      "independent_numeric_cutoff": null,
+      "physical_audit": {
+        "status": "PROBE_AUDIT_PASS",
+        "failures": [],
+        "maximum_speed_mps": 0.2056689600022445,
+        "maximum_airborne_acceleration_mps2": 0.16616648065111395,
+        "maximum_tracking_error_m": 0.0751807976897093,
+        "maximum_position_estimate_error_m": 0.01236558298033769,
+        "maximum_attitude_estimation_error_deg": 0.1829162772416098,
+        "maximum_attitude_estimation_rms_deg": 0.08806549625940856,
+        "minimum_surface_clearance_lower_bound_m": 1.7517142537734256,
+        "physical_state_sha256": "d042662c056dfb9ba6b2e0b403474b6e503e272caf828c82baf717108d2cb6d5",
+        "scope": "AIRBORNE_INITIAL_STATE_SINGLE_CYCLE_KNOWN_MAP_TRACKING; not takeoff, landing, full calibration or observed-map mission"
+      },
+      "covariance_audit": {
+        "passed": true,
+        "active_rows": 5320,
+        "minimum_covariance_eigenvalue": 0.0,
+        "maximum_shared_variance_change_rad2": 0.0,
+        "raw_heading_unchanged": true
+      },
+      "terminal": {
+        "estimator_status": "READY",
+        "rejected_at_s": null,
+        "heading_time_s": 26.55
+      },
+      "physical_files_sha256": {
+        "clearance.csv": "424344d296180272c10b4453ce611280925c1a24f612c6177ac13c4d837d6376",
+        "controls.jsonl": "49a8a7c9ccb921313b6036fdd2240fecc5d11484a319a840ae2cd76d793780b2",
+        "estimation.jsonl": "45400abae30b4a2ce96532832a5a2df927750ccb448d93dde4b0e0b57a2b3875",
+        "events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "heading-perturbation.jsonl": "de3660f63bef9ab9403cf1511567939cf16f3493fd41fa0db92f3810cb158ef3",
+        "heading-source.jsonl": "0d77850c08f811f51779ad358ce502ff98d62bfbc6c04efbf86a2ea75439e73d",
+        "manifest.json": "df40c8c8d4ba073222605fc87463be4eba186ecf897c213b5ed15f83eecb1ebe",
+        "measurement-noise.jsonl": "d3b0fa7d95a6107f517cd8cdadf8a3bf17a27129c8cbb67b51ab7cf65a92fa37",
+        "samples.csv": "8db5f90a371237bf04916b3bb97b768a05fc5e1195c46c817f20da5c08683783",
+        "source.zip": "18ad9237aa06559d3ac0ab9cfbcbbb79a0690c96585558cf43d4a19373bff267",
+        "trajectory.csv": "13d43d6dadb2666f4b2c89a5435478cd64780deb054ae446a5d0b1089b7f8a04",
+        "world.json": "ef99633bdc914aeae5385df479f38efdf4d94434c6a965e60e0130038f0131ed"
+      },
+      "async_audit": {
+        "passed": true,
+        "checks": {
+          "original_physical_and_estimation_gates": true,
+          "primary_ready_completed": true,
+          "formal_plant_estimated_only": true,
+          "unrequested_service_absent": true
+        }
+      }
+    },
+    {
+      "id": "async_nominal",
+      "physical_trial_count": 1,
+      "status": "CASE_PASS",
+      "physical_exception": null,
+      "physical_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-shadow-async\\async-f77cff5443e549b88b4360708f605d3b\\async_nominal\\flight\\estimated-nav-1490c79530494ab0a7d070e39ed92f58\\manifest.json",
+      "independent_numeric_cutoff": null,
+      "physical_audit": {
+        "status": "PROBE_AUDIT_PASS",
+        "failures": [],
+        "maximum_speed_mps": 0.20569528387091465,
+        "maximum_airborne_acceleration_mps2": 0.16619362451956024,
+        "maximum_tracking_error_m": 0.07533386501828837,
+        "maximum_position_estimate_error_m": 0.01236558298033769,
+        "maximum_attitude_estimation_error_deg": 0.182986245504591,
+        "maximum_attitude_estimation_rms_deg": 0.026926176036088687,
+        "minimum_surface_clearance_lower_bound_m": 1.7514757120159876,
+        "physical_state_sha256": "e5a358b121b2e727b9304d0bbd054aad827161e63132abe82d30a3f2aab14510",
+        "scope": "AIRBORNE_INITIAL_STATE_SINGLE_CYCLE_KNOWN_MAP_TRACKING; not takeoff, landing, full calibration or observed-map mission"
+      },
+      "covariance_audit": {
+        "passed": true,
+        "active_rows": 5320,
+        "minimum_covariance_eigenvalue": 0.0,
+        "maximum_shared_variance_change_rad2": 0.0,
+        "raw_heading_unchanged": true
+      },
+      "terminal": {
+        "estimator_status": "READY",
+        "rejected_at_s": null,
+        "heading_time_s": 26.55
+      },
+      "physical_files_sha256": {
+        "clearance.csv": "a060d974b2f5f12d35505b986d2b926d688fd6c3b29a355c644bf03e0cb836d1",
+        "controls.jsonl": "87a4edf05af62be856a47f58ec9467c8ecd1d42f51106f939868d4997e816e77",
+        "estimation.jsonl": "a0841cb88808d969072c6d708a5745932a2b110cae0164cd15edef415715bbff",
+        "events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "heading-perturbation.jsonl": "0245ee426a84cd03f824fde4c47f4d16a9185c7000007d0d2f5f73e307413a00",
+        "heading-reference.jsonl": "03c7ab82876697bac660be11013bbd5500b7a2a2c49a7029388fc8607ea237a2",
+        "heading-shadow.jsonl": "10dae8e4076bcfb087b7f17a1b2d44f1c10305de16187737c8fed13a635c7e03",
+        "heading-source.jsonl": "0d77850c08f811f51779ad358ce502ff98d62bfbc6c04efbf86a2ea75439e73d",
+        "manifest.json": "6dc2d2742e4973d9df4590fdec67db85d2582e100ac850d4dd1fe95d832be28e",
+        "measurement-noise.jsonl": "6bd5f0849a948111f4895e39495c6d70d17580d4f65555fb10df373c6ddd491d",
+        "samples.csv": "01f4d7050d7f59a40ce5670ea6081486186d611c1b144b378accda4a07b6d03d",
+        "source.zip": "18ad9237aa06559d3ac0ab9cfbcbbb79a0690c96585558cf43d4a19373bff267",
+        "trajectory.csv": "31dcef07f1680e6628b6e79e3ae05ab079b903ecd14cee46f2f66065e3e6e130",
+        "world.json": "ef99633bdc914aeae5385df479f38efdf4d94434c6a965e60e0130038f0131ed"
+      },
+      "reference_audit": {
+        "passed": true,
+        "reference_samples": 133,
+        "scope": "RECONSTRUCTED_FROM_COMMITTED_PHYSICAL_CSV_AND_SEPARATE_RNG"
+      },
+      "monitor_events": [
+        {
+          "time_s": 0.0,
+          "status": "WARMUP",
+          "available": false,
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 20.0,
+          "event": "WINDOW_SUBMITTED",
+          "status": "PENDING_RESULT",
+          "available": false,
+          "metadata": {
+            "actor_pid": 26628,
+            "job_id": 1,
+            "generation": 0,
+            "window_start_s": 0.0,
+            "window_end_s": 20.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 20.84,
+          "window_start_s": 0.0,
+          "status": "NO_CHANGE_EVIDENCE",
+          "available": true,
+          "identification": {
+            "end_s": 20.0,
+            "selected_samples": 401,
+            "reference_samples": 101,
+            "free_reference_drift": false,
+            "information_rad_minus2": 4244965.475530754,
+            "parameters": 15,
+            "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+            "status": "NO_DRIFT_EVIDENCE_IN_THIS_RECORD",
+            "end_change_rad": -0.00020030478880511587,
+            "local_std_rad": 0.0004853588118252939,
+            "standardized_change": -0.4126942458339791,
+            "local_decision_halfwidth_rad": 0.0016987558413885287,
+            "estimated_gyro_bias_radps": [
+              3.7124905620136045e-06,
+              5.780806859941841e-06,
+              1.3746821114684718e-05
+            ],
+            "local_correction_envelope_rad": 0.0038560487074834927,
+            "whitened_residual_rms": 0.9025696317365323,
+            "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+          },
+          "evaluation_wall_s": 1.9824762999778613,
+          "interpretation": "RELATIVE_HEADING_CHANGE_REVIEW_BOTH_SOURCES",
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+          "event": "RESULT_ACCEPTED",
+          "metadata": {
+            "actor_pid": 26628,
+            "job_id": 1,
+            "generation": 0,
+            "window_start_s": 0.0,
+            "window_end_s": 20.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "result_age_s": 0.8399999999999999,
+          "worker_pid": 13076
+        },
+        {
+          "time_s": 24.005,
+          "event": "CONCLUSION_EXPIRED",
+          "status": "UNAVAILABLE_RESULT_AGE",
+          "available": false,
+          "metadata": {
+            "actor_pid": 26628,
+            "job_id": 1,
+            "generation": 0,
+            "window_start_s": 0.0,
+            "window_end_s": 20.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 25.0,
+          "event": "WINDOW_SUBMITTED",
+          "status": "PENDING_RESULT",
+          "available": false,
+          "metadata": {
+            "actor_pid": 26628,
+            "job_id": 2,
+            "generation": 0,
+            "window_start_s": 5.0,
+            "window_end_s": 25.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 25.885,
+          "window_start_s": 5.0,
+          "status": "NO_CHANGE_EVIDENCE",
+          "available": true,
+          "identification": {
+            "end_s": 20.0,
+            "selected_samples": 401,
+            "reference_samples": 101,
+            "free_reference_drift": false,
+            "information_rad_minus2": 4245410.100291267,
+            "parameters": 15,
+            "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+            "status": "NO_DRIFT_EVIDENCE_IN_THIS_RECORD",
+            "end_change_rad": -0.0005528239401634527,
+            "local_std_rad": 0.0004853333951763771,
+            "standardized_change": -1.1390601711274133,
+            "local_decision_halfwidth_rad": 0.0016986668831173199,
+            "estimated_gyro_bias_radps": [
+              -1.600632405234451e-05,
+              6.78196501974008e-06,
+              -8.376484478800096e-06
+            ],
+            "local_correction_envelope_rad": 0.003768748076771154,
+            "whitened_residual_rms": 0.8828483216660052,
+            "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+          },
+          "evaluation_wall_s": 2.0212593999458477,
+          "interpretation": "RELATIVE_HEADING_CHANGE_REVIEW_BOTH_SOURCES",
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+          "event": "RESULT_ACCEPTED",
+          "metadata": {
+            "actor_pid": 26628,
+            "job_id": 2,
+            "generation": 0,
+            "window_start_s": 5.0,
+            "window_end_s": 25.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "result_age_s": 0.8850000000000016,
+          "worker_pid": 13076
+        },
+        {
+          "time_s": 26.595,
+          "event": "WORKER_CLOSED",
+          "status": "STOPPED",
+          "available": false,
+          "metadata": null,
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+          "cleanup": {
+            "worker_reaped": true,
+            "receiver_reaped": true,
+            "receiver_error": null,
+            "close_wall_s": 0.005348799983039498
+          }
+        }
+      ],
+      "monitor_report": {
+        "status": "STOPPED",
+        "available": false,
+        "latched": false,
+        "evaluations": 2,
+        "alarms": 0,
+        "maximum_buffered_samples": 4001,
+        "maximum_evaluation_wall_s": 2.0212593999458477,
+        "last_failure": null,
+        "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+        "execution_model": "ASYNC_HEADING_SHADOW_V1",
+        "generation": 1,
+        "submissions": 2,
+        "dispatches": 2,
+        "completed": 2,
+        "discarded_results": 0,
+        "deadlines_missed": 0,
+        "expired_conclusions": 1,
+        "pending_replacements": 0,
+        "maximum_pending_jobs": 0,
+        "maximum_inflight_jobs": 1,
+        "maximum_callback_wall_s": 0.000659800018183887,
+        "accepted_metadata": {
+          "actor_pid": 26628,
+          "job_id": 2,
+          "generation": 0,
+          "window_start_s": 5.0,
+          "window_end_s": 25.0,
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+        },
+        "closed": true,
+        "owned_worker_pid": 13076,
+        "cleanup": {
+          "worker_reaped": true,
+          "receiver_reaped": true,
+          "receiver_error": null,
+          "close_wall_s": 0.005348799983039498
+        },
+        "cancelled_at_close": {
+          "running": null,
+          "pending": null
+        },
+        "last_sim_status": "NO_CHANGE_EVIDENCE",
+        "last_sim_available": true,
+        "maximum_stream_callback_wall_s": 0.05770110001321882
+      },
+      "async_audit": {
+        "passed": true,
+        "checks": {
+          "original_physical_and_estimation_gates": true,
+          "primary_ready_completed": true,
+          "formal_plant_estimated_only": true,
+          "bounded_backlog": true,
+          "bounded_raw_buffer": true,
+          "worker_reaped_at_close": true,
+          "stopped_not_currently_available": true,
+          "causal_fresh_result_identity": true,
+          "alarm_only_authority": true,
+          "fresh_expected_evidence": true,
+          "old_conclusion_expires": true,
+          "no_unexpected_latched_failure": true,
+          "independent_reference_reconstructed": true
+        }
+      }
+    },
+    {
+      "id": "nominal_baseline",
+      "physical_trial_count": 1,
+      "status": "CASE_PASS",
+      "physical_exception": null,
+      "physical_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-shadow-async\\async-f77cff5443e549b88b4360708f605d3b\\nominal_baseline\\flight\\estimated-nav-030ee9cbfaf94019a4a20bb72f24c1b0\\manifest.json",
+      "independent_numeric_cutoff": null,
+      "physical_audit": {
+        "status": "PROBE_AUDIT_PASS",
+        "failures": [],
+        "maximum_speed_mps": 0.20569528387091465,
+        "maximum_airborne_acceleration_mps2": 0.16619362451956024,
+        "maximum_tracking_error_m": 0.07533386501828837,
+        "maximum_position_estimate_error_m": 0.01236558298033769,
+        "maximum_attitude_estimation_error_deg": 0.182986245504591,
+        "maximum_attitude_estimation_rms_deg": 0.026926176036088687,
+        "minimum_surface_clearance_lower_bound_m": 1.7514757120159876,
+        "physical_state_sha256": "e5a358b121b2e727b9304d0bbd054aad827161e63132abe82d30a3f2aab14510",
+        "scope": "AIRBORNE_INITIAL_STATE_SINGLE_CYCLE_KNOWN_MAP_TRACKING; not takeoff, landing, full calibration or observed-map mission"
+      },
+      "covariance_audit": {
+        "passed": true,
+        "active_rows": 5320,
+        "minimum_covariance_eigenvalue": 0.0,
+        "maximum_shared_variance_change_rad2": 0.0,
+        "raw_heading_unchanged": true
+      },
+      "terminal": {
+        "estimator_status": "READY",
+        "rejected_at_s": null,
+        "heading_time_s": 26.55
+      },
+      "physical_files_sha256": {
+        "clearance.csv": "a060d974b2f5f12d35505b986d2b926d688fd6c3b29a355c644bf03e0cb836d1",
+        "controls.jsonl": "87a4edf05af62be856a47f58ec9467c8ecd1d42f51106f939868d4997e816e77",
+        "estimation.jsonl": "a0841cb88808d969072c6d708a5745932a2b110cae0164cd15edef415715bbff",
+        "events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "heading-perturbation.jsonl": "0245ee426a84cd03f824fde4c47f4d16a9185c7000007d0d2f5f73e307413a00",
+        "heading-source.jsonl": "0d77850c08f811f51779ad358ce502ff98d62bfbc6c04efbf86a2ea75439e73d",
+        "manifest.json": "aa4950a0d2677442135e4b088bfd1b5e7f93fade0dd90278a700977482406634",
+        "measurement-noise.jsonl": "6bd5f0849a948111f4895e39495c6d70d17580d4f65555fb10df373c6ddd491d",
+        "samples.csv": "01f4d7050d7f59a40ce5670ea6081486186d611c1b144b378accda4a07b6d03d",
+        "source.zip": "18ad9237aa06559d3ac0ab9cfbcbbb79a0690c96585558cf43d4a19373bff267",
+        "trajectory.csv": "64a941537411f1eed95c4aa5ef5125da6f2164c1243a30911c8fd2c87ccfbc10",
+        "world.json": "ef99633bdc914aeae5385df479f38efdf4d94434c6a965e60e0130038f0131ed"
+      },
+      "async_audit": {
+        "passed": true,
+        "checks": {
+          "original_physical_and_estimation_gates": true,
+          "primary_ready_completed": true,
+          "formal_plant_estimated_only": true,
+          "unrequested_service_absent": true
+        }
+      }
+    },
+    {
+      "id": "async_drift",
+      "physical_trial_count": 1,
+      "status": "CASE_PASS",
+      "physical_exception": null,
+      "physical_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-shadow-async\\async-f77cff5443e549b88b4360708f605d3b\\async_drift\\flight\\estimated-nav-ae9c5dc92e3e47d9922b19c60c07c4a5\\manifest.json",
+      "independent_numeric_cutoff": null,
+      "physical_audit": {
+        "status": "PROBE_AUDIT_PASS",
+        "failures": [],
+        "maximum_speed_mps": 0.2056689600022445,
+        "maximum_airborne_acceleration_mps2": 0.16616648065111395,
+        "maximum_tracking_error_m": 0.0751807976897093,
+        "maximum_position_estimate_error_m": 0.01236558298033769,
+        "maximum_attitude_estimation_error_deg": 0.1829162772416098,
+        "maximum_attitude_estimation_rms_deg": 0.08806549625940856,
+        "minimum_surface_clearance_lower_bound_m": 1.7517142537734256,
+        "physical_state_sha256": "d042662c056dfb9ba6b2e0b403474b6e503e272caf828c82baf717108d2cb6d5",
+        "scope": "AIRBORNE_INITIAL_STATE_SINGLE_CYCLE_KNOWN_MAP_TRACKING; not takeoff, landing, full calibration or observed-map mission"
+      },
+      "covariance_audit": {
+        "passed": true,
+        "active_rows": 5320,
+        "minimum_covariance_eigenvalue": 0.0,
+        "maximum_shared_variance_change_rad2": 0.0,
+        "raw_heading_unchanged": true
+      },
+      "terminal": {
+        "estimator_status": "READY",
+        "rejected_at_s": null,
+        "heading_time_s": 26.55
+      },
+      "physical_files_sha256": {
+        "clearance.csv": "424344d296180272c10b4453ce611280925c1a24f612c6177ac13c4d837d6376",
+        "controls.jsonl": "49a8a7c9ccb921313b6036fdd2240fecc5d11484a319a840ae2cd76d793780b2",
+        "estimation.jsonl": "45400abae30b4a2ce96532832a5a2df927750ccb448d93dde4b0e0b57a2b3875",
+        "events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "heading-perturbation.jsonl": "de3660f63bef9ab9403cf1511567939cf16f3493fd41fa0db92f3810cb158ef3",
+        "heading-reference.jsonl": "6fb9c030e0c706faa7af07b7f0afd1eb20957de11df78be6b1ce91861e59f795",
+        "heading-shadow.jsonl": "251fd8145687029430ab2e2f1a579235604c749d35abf3df21e9915f2382b7c6",
+        "heading-source.jsonl": "0d77850c08f811f51779ad358ce502ff98d62bfbc6c04efbf86a2ea75439e73d",
+        "manifest.json": "fbade06bc6543d7acee93545f6c8437a12f39841ef1147436b06f6217a5f6050",
+        "measurement-noise.jsonl": "d3b0fa7d95a6107f517cd8cdadf8a3bf17a27129c8cbb67b51ab7cf65a92fa37",
+        "samples.csv": "8db5f90a371237bf04916b3bb97b768a05fc5e1195c46c817f20da5c08683783",
+        "source.zip": "a5a4fb10b556fa6299cac5746ca4cda8336724bc6fd2a87d4c0a397f360cd727",
+        "trajectory.csv": "e20c8cb0f4152d236369e9a384f37f02c84fc1a91982ec3fdd6c9ef258a7f9c9",
+        "world.json": "ef99633bdc914aeae5385df479f38efdf4d94434c6a965e60e0130038f0131ed"
+      },
+      "reference_audit": {
+        "passed": true,
+        "reference_samples": 133,
+        "scope": "RECONSTRUCTED_FROM_COMMITTED_PHYSICAL_CSV_AND_SEPARATE_RNG"
+      },
+      "monitor_events": [
+        {
+          "time_s": 0.0,
+          "status": "WARMUP",
+          "available": false,
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 20.0,
+          "event": "WINDOW_SUBMITTED",
+          "status": "PENDING_RESULT",
+          "available": false,
+          "metadata": {
+            "actor_pid": 38840,
+            "job_id": 1,
+            "generation": 0,
+            "window_start_s": 0.0,
+            "window_end_s": 20.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 20.85,
+          "window_start_s": 0.0,
+          "status": "HEADING_DISAGREEMENT",
+          "available": true,
+          "identification": {
+            "end_s": 20.0,
+            "selected_samples": 401,
+            "reference_samples": 101,
+            "free_reference_drift": false,
+            "information_rad_minus2": 4244966.0213398915,
+            "parameters": 15,
+            "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+            "status": "LOCAL_LINEAR_DRIFT_EVIDENCE",
+            "end_change_rad": 0.002799700336094683,
+            "local_std_rad": 0.00048535878062206625,
+            "standardized_change": 5.768310882325878,
+            "local_decision_halfwidth_rad": 0.001698755732177232,
+            "estimated_gyro_bias_radps": [
+              3.7089105437250136e-06,
+              5.770768406638128e-06,
+              1.3747066839596167e-05
+            ],
+            "local_correction_envelope_rad": 0.0038476268699474815,
+            "whitened_residual_rms": 0.9025715247557007,
+            "action": "REVIEW_SOURCES_BEFORE_NEW_INDEPENDENT_CALIBRATION"
+          },
+          "evaluation_wall_s": 2.1031533999484964,
+          "interpretation": "RELATIVE_HEADING_CHANGE_REVIEW_BOTH_SOURCES",
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+          "event": "RESULT_ACCEPTED",
+          "metadata": {
+            "actor_pid": 38840,
+            "job_id": 1,
+            "generation": 0,
+            "window_start_s": 0.0,
+            "window_end_s": 20.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "result_age_s": 0.8500000000000014,
+          "worker_pid": 41152
+        },
+        {
+          "time_s": 24.005,
+          "event": "CONCLUSION_EXPIRED",
+          "status": "UNAVAILABLE_RESULT_AGE",
+          "available": false,
+          "metadata": {
+            "actor_pid": 38840,
+            "job_id": 1,
+            "generation": 0,
+            "window_start_s": 0.0,
+            "window_end_s": 20.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 25.0,
+          "event": "WINDOW_SUBMITTED",
+          "status": "PENDING_RESULT",
+          "available": false,
+          "metadata": {
+            "actor_pid": 38840,
+            "job_id": 2,
+            "generation": 0,
+            "window_start_s": 5.0,
+            "window_end_s": 25.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 25.88,
+          "window_start_s": 5.0,
+          "status": "HEADING_DISAGREEMENT",
+          "available": true,
+          "identification": {
+            "end_s": 20.0,
+            "selected_samples": 401,
+            "reference_samples": 101,
+            "free_reference_drift": false,
+            "information_rad_minus2": 4245410.218478024,
+            "parameters": 15,
+            "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+            "status": "LOCAL_LINEAR_DRIFT_EVIDENCE",
+            "end_change_rad": 0.002447143675727873,
+            "local_std_rad": 0.00048533338842084845,
+            "standardized_change": 5.0421910672378365,
+            "local_decision_halfwidth_rad": 0.0016986668594729695,
+            "estimated_gyro_bias_radps": [
+              -1.5997757421527973e-05,
+              6.7939203223008315e-06,
+              -8.37832361270152e-06
+            ],
+            "local_correction_envelope_rad": 0.004257570932689342,
+            "whitened_residual_rms": 0.882849732611516,
+            "action": "REVIEW_SOURCES_BEFORE_NEW_INDEPENDENT_CALIBRATION"
+          },
+          "evaluation_wall_s": 2.0241184999467805,
+          "interpretation": "RELATIVE_HEADING_CHANGE_REVIEW_BOTH_SOURCES",
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+          "event": "RESULT_ACCEPTED",
+          "metadata": {
+            "actor_pid": 38840,
+            "job_id": 2,
+            "generation": 0,
+            "window_start_s": 5.0,
+            "window_end_s": 25.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "result_age_s": 0.879999999999999,
+          "worker_pid": 41152
+        },
+        {
+          "time_s": 26.595,
+          "event": "WORKER_CLOSED",
+          "status": "STOPPED",
+          "available": false,
+          "metadata": null,
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+          "cleanup": {
+            "worker_reaped": true,
+            "receiver_reaped": true,
+            "receiver_error": null,
+            "close_wall_s": 0.006453100009821355
+          }
+        }
+      ],
+      "monitor_report": {
+        "status": "STOPPED",
+        "available": false,
+        "latched": false,
+        "evaluations": 2,
+        "alarms": 2,
+        "maximum_buffered_samples": 4001,
+        "maximum_evaluation_wall_s": 2.1031533999484964,
+        "last_failure": null,
+        "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+        "execution_model": "ASYNC_HEADING_SHADOW_V1",
+        "generation": 1,
+        "submissions": 2,
+        "dispatches": 2,
+        "completed": 2,
+        "discarded_results": 0,
+        "deadlines_missed": 0,
+        "expired_conclusions": 1,
+        "pending_replacements": 0,
+        "maximum_pending_jobs": 0,
+        "maximum_inflight_jobs": 1,
+        "maximum_callback_wall_s": 0.00038110004970803857,
+        "accepted_metadata": {
+          "actor_pid": 38840,
+          "job_id": 2,
+          "generation": 0,
+          "window_start_s": 5.0,
+          "window_end_s": 25.0,
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+        },
+        "closed": true,
+        "owned_worker_pid": 41152,
+        "cleanup": {
+          "worker_reaped": true,
+          "receiver_reaped": true,
+          "receiver_error": null,
+          "close_wall_s": 0.006453100009821355
+        },
+        "cancelled_at_close": {
+          "running": null,
+          "pending": null
+        },
+        "last_sim_status": "HEADING_DISAGREEMENT",
+        "last_sim_available": true,
+        "maximum_stream_callback_wall_s": 0.06180979998316616
+      },
+      "async_audit": {
+        "passed": true,
+        "checks": {
+          "original_physical_and_estimation_gates": true,
+          "primary_ready_completed": true,
+          "formal_plant_estimated_only": true,
+          "bounded_backlog": true,
+          "bounded_raw_buffer": true,
+          "worker_reaped_at_close": true,
+          "stopped_not_currently_available": true,
+          "causal_fresh_result_identity": true,
+          "alarm_only_authority": true,
+          "fresh_expected_evidence": true,
+          "old_conclusion_expires": true,
+          "no_unexpected_latched_failure": true,
+          "independent_reference_reconstructed": true
+        }
+      }
+    },
+    {
+      "id": "async_delayed",
+      "physical_trial_count": 1,
+      "status": "CASE_FAIL",
+      "physical_exception": null,
+      "physical_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-shadow-async\\async-f77cff5443e549b88b4360708f605d3b\\async_delayed\\flight\\estimated-nav-40240ca859e14750814f645362e463a9\\manifest.json",
+      "independent_numeric_cutoff": null,
+      "physical_audit": {
+        "status": "PROBE_AUDIT_PASS",
+        "failures": [],
+        "maximum_speed_mps": 0.20569528387091465,
+        "maximum_airborne_acceleration_mps2": 0.16619362451956024,
+        "maximum_tracking_error_m": 0.07533386501828837,
+        "maximum_position_estimate_error_m": 0.01236558298033769,
+        "maximum_attitude_estimation_error_deg": 0.182986245504591,
+        "maximum_attitude_estimation_rms_deg": 0.026926176036088687,
+        "minimum_surface_clearance_lower_bound_m": 1.7514757120159876,
+        "physical_state_sha256": "e5a358b121b2e727b9304d0bbd054aad827161e63132abe82d30a3f2aab14510",
+        "scope": "AIRBORNE_INITIAL_STATE_SINGLE_CYCLE_KNOWN_MAP_TRACKING; not takeoff, landing, full calibration or observed-map mission"
+      },
+      "covariance_audit": {
+        "passed": true,
+        "active_rows": 5320,
+        "minimum_covariance_eigenvalue": 0.0,
+        "maximum_shared_variance_change_rad2": 0.0,
+        "raw_heading_unchanged": true
+      },
+      "terminal": {
+        "estimator_status": "READY",
+        "rejected_at_s": null,
+        "heading_time_s": 26.55
+      },
+      "physical_files_sha256": {
+        "clearance.csv": "a060d974b2f5f12d35505b986d2b926d688fd6c3b29a355c644bf03e0cb836d1",
+        "controls.jsonl": "87a4edf05af62be856a47f58ec9467c8ecd1d42f51106f939868d4997e816e77",
+        "estimation.jsonl": "a0841cb88808d969072c6d708a5745932a2b110cae0164cd15edef415715bbff",
+        "events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "heading-perturbation.jsonl": "0245ee426a84cd03f824fde4c47f4d16a9185c7000007d0d2f5f73e307413a00",
+        "heading-reference.jsonl": "03c7ab82876697bac660be11013bbd5500b7a2a2c49a7029388fc8607ea237a2",
+        "heading-shadow.jsonl": "a0204b5e2a4f3d0b63e5c51aa500b17673b334260e8e3dcceafef0a6cad3e22b",
+        "heading-source.jsonl": "0d77850c08f811f51779ad358ce502ff98d62bfbc6c04efbf86a2ea75439e73d",
+        "manifest.json": "0c254604b77244e41b2b8453e33a1ddab81d1708e06ccf67d00a2ecefd590fde",
+        "measurement-noise.jsonl": "6bd5f0849a948111f4895e39495c6d70d17580d4f65555fb10df373c6ddd491d",
+        "samples.csv": "01f4d7050d7f59a40ce5670ea6081486186d611c1b144b378accda4a07b6d03d",
+        "source.zip": "a5a4fb10b556fa6299cac5746ca4cda8336724bc6fd2a87d4c0a397f360cd727",
+        "trajectory.csv": "2fe58de965a5ddc11ad35650b6b06d65cf911ed7f23076f367ca7000b80c039b",
+        "world.json": "ef99633bdc914aeae5385df479f38efdf4d94434c6a965e60e0130038f0131ed"
+      },
+      "reference_audit": {
+        "passed": true,
+        "reference_samples": 133,
+        "scope": "RECONSTRUCTED_FROM_COMMITTED_PHYSICAL_CSV_AND_SEPARATE_RNG"
+      },
+      "monitor_events": [
+        {
+          "time_s": 0.0,
+          "status": "WARMUP",
+          "available": false,
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 20.0,
+          "event": "WINDOW_SUBMITTED",
+          "status": "PENDING_RESULT",
+          "available": false,
+          "metadata": {
+            "actor_pid": 26628,
+            "job_id": 1,
+            "generation": 0,
+            "window_start_s": 0.0,
+            "window_end_s": 20.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 24.005,
+          "event": "WINDOW_RESULT_DEADLINE",
+          "status": "UNAVAILABLE_RESULT_AGE",
+          "available": false,
+          "metadata": {
+            "actor_pid": 26628,
+            "job_id": 1,
+            "generation": 0,
+            "window_start_s": 0.0,
+            "window_end_s": 20.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 24.2,
+          "status": "UNAVAILABLE_WORKER_TIMEOUT",
+          "available": false,
+          "reason": "Shadow worker exceeded wall-time budget",
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 26.595,
+          "event": "WORKER_CLOSED",
+          "status": "UNAVAILABLE_WORKER_TIMEOUT",
+          "available": false,
+          "metadata": null,
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+          "cleanup": {
+            "worker_reaped": true,
+            "receiver_reaped": true,
+            "receiver_error": null,
+            "close_wall_s": 0.0055114999995566905
+          }
+        }
+      ],
+      "monitor_report": {
+        "status": "UNAVAILABLE_WORKER_TIMEOUT",
+        "available": false,
+        "latched": true,
+        "evaluations": 0,
+        "alarms": 0,
+        "maximum_buffered_samples": 4001,
+        "maximum_evaluation_wall_s": 0.0,
+        "last_failure": {
+          "time_s": 24.2,
+          "status": "UNAVAILABLE_WORKER_TIMEOUT",
+          "available": false,
+          "reason": "Shadow worker exceeded wall-time budget",
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+        "execution_model": "ASYNC_HEADING_SHADOW_V1",
+        "generation": 2,
+        "submissions": 1,
+        "dispatches": 1,
+        "completed": 0,
+        "discarded_results": 0,
+        "deadlines_missed": 1,
+        "expired_conclusions": 0,
+        "pending_replacements": 0,
+        "maximum_pending_jobs": 0,
+        "maximum_inflight_jobs": 1,
+        "maximum_callback_wall_s": 0.00047689996426925063,
+        "accepted_metadata": null,
+        "closed": true,
+        "owned_worker_pid": 42396,
+        "cleanup": {
+          "worker_reaped": true,
+          "receiver_reaped": true,
+          "receiver_error": null,
+          "close_wall_s": 0.0055114999995566905
+        },
+        "cancelled_at_close": {
+          "running": {
+            "actor_pid": 26628,
+            "job_id": 1,
+            "generation": 0,
+            "window_start_s": 0.0,
+            "window_end_s": 20.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "pending": null
+        },
+        "last_sim_status": "UNAVAILABLE_WORKER_TIMEOUT",
+        "last_sim_available": false,
+        "maximum_stream_callback_wall_s": 0.062456099956762046
+      },
+      "async_audit": {
+        "passed": false,
+        "checks": {
+          "original_physical_and_estimation_gates": true,
+          "primary_ready_completed": true,
+          "formal_plant_estimated_only": true,
+          "bounded_backlog": true,
+          "bounded_raw_buffer": true,
+          "worker_reaped_at_close": true,
+          "stopped_not_currently_available": true,
+          "causal_fresh_result_identity": true,
+          "alarm_only_authority": true,
+          "delayed_worker_never_becomes_current": true,
+          "delayed_worker_backpressure": false,
+          "independent_reference_reconstructed": true
+        }
+      }
+    },
+    {
+      "id": "async_late_result",
+      "physical_trial_count": 1,
+      "status": "CASE_PASS",
+      "physical_exception": null,
+      "physical_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-shadow-async\\async-f77cff5443e549b88b4360708f605d3b\\async_late_result\\flight\\estimated-nav-941e9be441fd44318158bd0db1c72616\\manifest.json",
+      "independent_numeric_cutoff": null,
+      "physical_audit": {
+        "status": "PROBE_AUDIT_PASS",
+        "failures": [],
+        "maximum_speed_mps": 0.20569528387091465,
+        "maximum_airborne_acceleration_mps2": 0.16619362451956024,
+        "maximum_tracking_error_m": 0.07533386501828837,
+        "maximum_position_estimate_error_m": 0.01236558298033769,
+        "maximum_attitude_estimation_error_deg": 0.182986245504591,
+        "maximum_attitude_estimation_rms_deg": 0.026926176036088687,
+        "minimum_surface_clearance_lower_bound_m": 1.7514757120159876,
+        "physical_state_sha256": "e5a358b121b2e727b9304d0bbd054aad827161e63132abe82d30a3f2aab14510",
+        "scope": "AIRBORNE_INITIAL_STATE_SINGLE_CYCLE_KNOWN_MAP_TRACKING; not takeoff, landing, full calibration or observed-map mission"
+      },
+      "covariance_audit": {
+        "passed": true,
+        "active_rows": 5320,
+        "minimum_covariance_eigenvalue": 0.0,
+        "maximum_shared_variance_change_rad2": 0.0,
+        "raw_heading_unchanged": true
+      },
+      "terminal": {
+        "estimator_status": "READY",
+        "rejected_at_s": null,
+        "heading_time_s": 26.55
+      },
+      "physical_files_sha256": {
+        "clearance.csv": "a060d974b2f5f12d35505b986d2b926d688fd6c3b29a355c644bf03e0cb836d1",
+        "controls.jsonl": "87a4edf05af62be856a47f58ec9467c8ecd1d42f51106f939868d4997e816e77",
+        "estimation.jsonl": "a0841cb88808d969072c6d708a5745932a2b110cae0164cd15edef415715bbff",
+        "events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "heading-perturbation.jsonl": "0245ee426a84cd03f824fde4c47f4d16a9185c7000007d0d2f5f73e307413a00",
+        "heading-reference.jsonl": "03c7ab82876697bac660be11013bbd5500b7a2a2c49a7029388fc8607ea237a2",
+        "heading-shadow.jsonl": "13fd9f5c0b404943a73149f1a1ef36030dd5421af8c3ddcb2c9a6c15f74b4030",
+        "heading-source.jsonl": "0d77850c08f811f51779ad358ce502ff98d62bfbc6c04efbf86a2ea75439e73d",
+        "manifest.json": "cad63afdb5a2012759c9b66ec09183d8b69d9dd0493868518d1b6d54af87e7c5",
+        "measurement-noise.jsonl": "6bd5f0849a948111f4895e39495c6d70d17580d4f65555fb10df373c6ddd491d",
+        "samples.csv": "01f4d7050d7f59a40ce5670ea6081486186d611c1b144b378accda4a07b6d03d",
+        "source.zip": "a5a4fb10b556fa6299cac5746ca4cda8336724bc6fd2a87d4c0a397f360cd727",
+        "trajectory.csv": "1061a568e5773c82b1b91ee7a570169b516532323be8a58807db804cffb9ff1f",
+        "world.json": "ef99633bdc914aeae5385df479f38efdf4d94434c6a965e60e0130038f0131ed"
+      },
+      "reference_audit": {
+        "passed": true,
+        "reference_samples": 133,
+        "scope": "RECONSTRUCTED_FROM_COMMITTED_PHYSICAL_CSV_AND_SEPARATE_RNG"
+      },
+      "monitor_events": [
+        {
+          "time_s": 0.0,
+          "status": "WARMUP",
+          "available": false,
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 20.0,
+          "event": "WINDOW_SUBMITTED",
+          "status": "PENDING_RESULT",
+          "available": false,
+          "metadata": {
+            "actor_pid": 35512,
+            "job_id": 1,
+            "generation": 0,
+            "window_start_s": 0.0,
+            "window_end_s": 20.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 20.015,
+          "event": "WINDOW_RESULT_DEADLINE",
+          "status": "UNAVAILABLE_RESULT_AGE",
+          "available": false,
+          "metadata": {
+            "actor_pid": 35512,
+            "job_id": 1,
+            "generation": 0,
+            "window_start_s": 0.0,
+            "window_end_s": 20.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 21.285,
+          "event": "RESULT_DISCARDED_AGE",
+          "status": "UNAVAILABLE_RESULT_AGE",
+          "available": false,
+          "metadata": {
+            "actor_pid": 35512,
+            "job_id": 1,
+            "generation": 0,
+            "window_start_s": 0.0,
+            "window_end_s": 20.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 25.0,
+          "event": "WINDOW_SUBMITTED",
+          "status": "PENDING_RESULT",
+          "available": false,
+          "metadata": {
+            "actor_pid": 35512,
+            "job_id": 2,
+            "generation": 0,
+            "window_start_s": 5.0,
+            "window_end_s": 25.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 25.015,
+          "event": "WINDOW_RESULT_DEADLINE",
+          "status": "UNAVAILABLE_RESULT_AGE",
+          "available": false,
+          "metadata": {
+            "actor_pid": 35512,
+            "job_id": 2,
+            "generation": 0,
+            "window_start_s": 5.0,
+            "window_end_s": 25.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 26.26,
+          "event": "RESULT_DISCARDED_AGE",
+          "status": "UNAVAILABLE_RESULT_AGE",
+          "available": false,
+          "metadata": {
+            "actor_pid": 35512,
+            "job_id": 2,
+            "generation": 0,
+            "window_start_s": 5.0,
+            "window_end_s": 25.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 26.595,
+          "event": "WORKER_CLOSED",
+          "status": "STOPPED",
+          "available": false,
+          "metadata": null,
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+          "cleanup": {
+            "worker_reaped": true,
+            "receiver_reaped": true,
+            "receiver_error": null,
+            "close_wall_s": 0.005980300018563867
+          }
+        }
+      ],
+      "monitor_report": {
+        "status": "STOPPED",
+        "available": false,
+        "latched": false,
+        "evaluations": 0,
+        "alarms": 0,
+        "maximum_buffered_samples": 4001,
+        "maximum_evaluation_wall_s": 0.0,
+        "last_failure": null,
+        "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+        "execution_model": "ASYNC_HEADING_SHADOW_V1",
+        "generation": 1,
+        "submissions": 2,
+        "dispatches": 2,
+        "completed": 2,
+        "discarded_results": 2,
+        "deadlines_missed": 2,
+        "expired_conclusions": 0,
+        "pending_replacements": 0,
+        "maximum_pending_jobs": 0,
+        "maximum_inflight_jobs": 1,
+        "maximum_callback_wall_s": 0.0004189999890513718,
+        "accepted_metadata": null,
+        "closed": true,
+        "owned_worker_pid": 37488,
+        "cleanup": {
+          "worker_reaped": true,
+          "receiver_reaped": true,
+          "receiver_error": null,
+          "close_wall_s": 0.005980300018563867
+        },
+        "cancelled_at_close": {
+          "running": null,
+          "pending": null
+        },
+        "last_sim_status": "UNAVAILABLE_RESULT_AGE",
+        "last_sim_available": false,
+        "maximum_stream_callback_wall_s": 0.060898999974597245
+      },
+      "async_audit": {
+        "passed": true,
+        "checks": {
+          "original_physical_and_estimation_gates": true,
+          "primary_ready_completed": true,
+          "formal_plant_estimated_only": true,
+          "bounded_backlog": true,
+          "bounded_raw_buffer": true,
+          "worker_reaped_at_close": true,
+          "stopped_not_currently_available": true,
+          "causal_fresh_result_identity": true,
+          "alarm_only_authority": true,
+          "actual_late_result_discarded": true,
+          "age_not_rebased_on_arrival": true,
+          "independent_reference_reconstructed": true
+        }
+      }
+    },
+    {
+      "id": "async_crash",
+      "physical_trial_count": 1,
+      "status": "CASE_PASS",
+      "physical_exception": null,
+      "physical_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-shadow-async\\async-f77cff5443e549b88b4360708f605d3b\\async_crash\\flight\\estimated-nav-5a2def59024a4dab8b6a152e070b12ac\\manifest.json",
+      "independent_numeric_cutoff": null,
+      "physical_audit": {
+        "status": "PROBE_AUDIT_PASS",
+        "failures": [],
+        "maximum_speed_mps": 0.20569528387091465,
+        "maximum_airborne_acceleration_mps2": 0.16619362451956024,
+        "maximum_tracking_error_m": 0.07533386501828837,
+        "maximum_position_estimate_error_m": 0.01236558298033769,
+        "maximum_attitude_estimation_error_deg": 0.182986245504591,
+        "maximum_attitude_estimation_rms_deg": 0.026926176036088687,
+        "minimum_surface_clearance_lower_bound_m": 1.7514757120159876,
+        "physical_state_sha256": "e5a358b121b2e727b9304d0bbd054aad827161e63132abe82d30a3f2aab14510",
+        "scope": "AIRBORNE_INITIAL_STATE_SINGLE_CYCLE_KNOWN_MAP_TRACKING; not takeoff, landing, full calibration or observed-map mission"
+      },
+      "covariance_audit": {
+        "passed": true,
+        "active_rows": 5320,
+        "minimum_covariance_eigenvalue": 0.0,
+        "maximum_shared_variance_change_rad2": 0.0,
+        "raw_heading_unchanged": true
+      },
+      "terminal": {
+        "estimator_status": "READY",
+        "rejected_at_s": null,
+        "heading_time_s": 26.55
+      },
+      "physical_files_sha256": {
+        "clearance.csv": "a060d974b2f5f12d35505b986d2b926d688fd6c3b29a355c644bf03e0cb836d1",
+        "controls.jsonl": "87a4edf05af62be856a47f58ec9467c8ecd1d42f51106f939868d4997e816e77",
+        "estimation.jsonl": "a0841cb88808d969072c6d708a5745932a2b110cae0164cd15edef415715bbff",
+        "events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "heading-perturbation.jsonl": "0245ee426a84cd03f824fde4c47f4d16a9185c7000007d0d2f5f73e307413a00",
+        "heading-reference.jsonl": "03c7ab82876697bac660be11013bbd5500b7a2a2c49a7029388fc8607ea237a2",
+        "heading-shadow.jsonl": "8c383085ba44d3c4b24e000e1542e4bf8710315732eb49186123f0b5108a4511",
+        "heading-source.jsonl": "0d77850c08f811f51779ad358ce502ff98d62bfbc6c04efbf86a2ea75439e73d",
+        "manifest.json": "934fb5eff8db76113080d19c3114eee6d0d64024ad9a5f2034fbfbb2d09bf26b",
+        "measurement-noise.jsonl": "6bd5f0849a948111f4895e39495c6d70d17580d4f65555fb10df373c6ddd491d",
+        "samples.csv": "01f4d7050d7f59a40ce5670ea6081486186d611c1b144b378accda4a07b6d03d",
+        "source.zip": "4f4cb847961447d89d1efc75d5fa08a178d8cfc4bf3b6c22dd83398e9c991ec9",
+        "trajectory.csv": "4aaf114a262c4f5c662d635e5c737b34b3f44d398c6537859af0405e4907d048",
+        "world.json": "ef99633bdc914aeae5385df479f38efdf4d94434c6a965e60e0130038f0131ed"
+      },
+      "reference_audit": {
+        "passed": true,
+        "reference_samples": 133,
+        "scope": "RECONSTRUCTED_FROM_COMMITTED_PHYSICAL_CSV_AND_SEPARATE_RNG"
+      },
+      "monitor_events": [
+        {
+          "time_s": 0.0,
+          "status": "WARMUP",
+          "available": false,
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 20.0,
+          "event": "WINDOW_SUBMITTED",
+          "status": "PENDING_RESULT",
+          "available": false,
+          "metadata": {
+            "actor_pid": 38840,
+            "job_id": 1,
+            "generation": 0,
+            "window_start_s": 0.0,
+            "window_end_s": 20.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 20.015,
+          "status": "UNAVAILABLE_WORKER_EXIT",
+          "available": false,
+          "reason": "Owned worker exited: 23",
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 26.595,
+          "event": "WORKER_CLOSED",
+          "status": "UNAVAILABLE_WORKER_EXIT",
+          "available": false,
+          "metadata": null,
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+          "cleanup": {
+            "worker_reaped": true,
+            "receiver_reaped": true,
+            "receiver_error": null,
+            "close_wall_s": 0.0004104999825358391
+          }
+        }
+      ],
+      "monitor_report": {
+        "status": "UNAVAILABLE_WORKER_EXIT",
+        "available": false,
+        "latched": true,
+        "evaluations": 0,
+        "alarms": 0,
+        "maximum_buffered_samples": 4001,
+        "maximum_evaluation_wall_s": 0.0,
+        "last_failure": {
+          "time_s": 20.015,
+          "status": "UNAVAILABLE_WORKER_EXIT",
+          "available": false,
+          "reason": "Owned worker exited: 23",
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+        "execution_model": "ASYNC_HEADING_SHADOW_V1",
+        "generation": 2,
+        "submissions": 1,
+        "dispatches": 1,
+        "completed": 0,
+        "discarded_results": 0,
+        "deadlines_missed": 0,
+        "expired_conclusions": 0,
+        "pending_replacements": 0,
+        "maximum_pending_jobs": 0,
+        "maximum_inflight_jobs": 1,
+        "maximum_callback_wall_s": 0.00042400002712383866,
+        "accepted_metadata": null,
+        "closed": true,
+        "owned_worker_pid": 48456,
+        "cleanup": {
+          "worker_reaped": true,
+          "receiver_reaped": true,
+          "receiver_error": null,
+          "close_wall_s": 0.0004104999825358391
+        },
+        "cancelled_at_close": {
+          "running": {
+            "actor_pid": 38840,
+            "job_id": 1,
+            "generation": 0,
+            "window_start_s": 0.0,
+            "window_end_s": 20.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "pending": null
+        },
+        "last_sim_status": "UNAVAILABLE_WORKER_EXIT",
+        "last_sim_available": false,
+        "maximum_stream_callback_wall_s": 0.05436139996163547
+      },
+      "async_audit": {
+        "passed": true,
+        "checks": {
+          "original_physical_and_estimation_gates": true,
+          "primary_ready_completed": true,
+          "formal_plant_estimated_only": true,
+          "bounded_backlog": true,
+          "bounded_raw_buffer": true,
+          "worker_reaped_at_close": true,
+          "stopped_not_currently_available": true,
+          "causal_fresh_result_identity": true,
+          "alarm_only_authority": true,
+          "worker_crash_isolated": true,
+          "independent_reference_reconstructed": true
+        }
+      }
+    },
+    {
+      "id": "async_reference_epoch",
+      "physical_trial_count": 1,
+      "status": "CASE_PASS",
+      "physical_exception": null,
+      "physical_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-shadow-async\\async-f77cff5443e549b88b4360708f605d3b\\async_reference_epoch\\flight\\estimated-nav-a544815185ff46c790a3a68bea26c9cd\\manifest.json",
+      "independent_numeric_cutoff": null,
+      "physical_audit": {
+        "status": "PROBE_AUDIT_PASS",
+        "failures": [],
+        "maximum_speed_mps": 0.20569528387091465,
+        "maximum_airborne_acceleration_mps2": 0.16619362451956024,
+        "maximum_tracking_error_m": 0.07533386501828837,
+        "maximum_position_estimate_error_m": 0.01236558298033769,
+        "maximum_attitude_estimation_error_deg": 0.182986245504591,
+        "maximum_attitude_estimation_rms_deg": 0.026926176036088687,
+        "minimum_surface_clearance_lower_bound_m": 1.7514757120159876,
+        "physical_state_sha256": "e5a358b121b2e727b9304d0bbd054aad827161e63132abe82d30a3f2aab14510",
+        "scope": "AIRBORNE_INITIAL_STATE_SINGLE_CYCLE_KNOWN_MAP_TRACKING; not takeoff, landing, full calibration or observed-map mission"
+      },
+      "covariance_audit": {
+        "passed": true,
+        "active_rows": 5320,
+        "minimum_covariance_eigenvalue": 0.0,
+        "maximum_shared_variance_change_rad2": 0.0,
+        "raw_heading_unchanged": true
+      },
+      "terminal": {
+        "estimator_status": "READY",
+        "rejected_at_s": null,
+        "heading_time_s": 26.55
+      },
+      "physical_files_sha256": {
+        "clearance.csv": "a060d974b2f5f12d35505b986d2b926d688fd6c3b29a355c644bf03e0cb836d1",
+        "controls.jsonl": "87a4edf05af62be856a47f58ec9467c8ecd1d42f51106f939868d4997e816e77",
+        "estimation.jsonl": "a0841cb88808d969072c6d708a5745932a2b110cae0164cd15edef415715bbff",
+        "events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "heading-perturbation.jsonl": "0245ee426a84cd03f824fde4c47f4d16a9185c7000007d0d2f5f73e307413a00",
+        "heading-reference.jsonl": "7db07794783d1c12612f56e5e377efea6810b07df617d6ee0cc5c022d1ef1987",
+        "heading-shadow.jsonl": "2ae08f40d06150e3510b759b71dadfb946e9835b9c4785265abdf27c876eff84",
+        "heading-source.jsonl": "0d77850c08f811f51779ad358ce502ff98d62bfbc6c04efbf86a2ea75439e73d",
+        "manifest.json": "cc69293c367c6d8d23260394869243a9da830051f2d2f9271464bafef4b01083",
+        "measurement-noise.jsonl": "6bd5f0849a948111f4895e39495c6d70d17580d4f65555fb10df373c6ddd491d",
+        "samples.csv": "01f4d7050d7f59a40ce5670ea6081486186d611c1b144b378accda4a07b6d03d",
+        "source.zip": "9a4fe67506b954a4fcfa359f234713e87cc05fe3346ca8715f4e9094aad47fff",
+        "trajectory.csv": "aa70d285f1a2ab144379ec956162b569e6bf7b13bb72cf4de03267fa498c553a",
+        "world.json": "ef99633bdc914aeae5385df479f38efdf4d94434c6a965e60e0130038f0131ed"
+      },
+      "reference_audit": {
+        "passed": true,
+        "reference_samples": 133,
+        "scope": "RECONSTRUCTED_FROM_COMMITTED_PHYSICAL_CSV_AND_SEPARATE_RNG"
+      },
+      "monitor_events": [
+        {
+          "time_s": 0.0,
+          "status": "WARMUP",
+          "available": false,
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 20.0,
+          "event": "WINDOW_SUBMITTED",
+          "status": "PENDING_RESULT",
+          "available": false,
+          "metadata": {
+            "actor_pid": 26628,
+            "job_id": 1,
+            "generation": 0,
+            "window_start_s": 0.0,
+            "window_end_s": 20.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 20.855,
+          "window_start_s": 0.0,
+          "status": "NO_CHANGE_EVIDENCE",
+          "available": true,
+          "identification": {
+            "end_s": 20.0,
+            "selected_samples": 401,
+            "reference_samples": 101,
+            "free_reference_drift": false,
+            "information_rad_minus2": 4244965.475530754,
+            "parameters": 15,
+            "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+            "status": "NO_DRIFT_EVIDENCE_IN_THIS_RECORD",
+            "end_change_rad": -0.00020030478880511587,
+            "local_std_rad": 0.0004853588118252939,
+            "standardized_change": -0.4126942458339791,
+            "local_decision_halfwidth_rad": 0.0016987558413885287,
+            "estimated_gyro_bias_radps": [
+              3.7124905620136045e-06,
+              5.780806859941841e-06,
+              1.3746821114684718e-05
+            ],
+            "local_correction_envelope_rad": 0.0038560487074834927,
+            "whitened_residual_rms": 0.9025696317365323,
+            "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+          },
+          "evaluation_wall_s": 1.9240836000535637,
+          "interpretation": "RELATIVE_HEADING_CHANGE_REVIEW_BOTH_SOURCES",
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+          "event": "RESULT_ACCEPTED",
+          "metadata": {
+            "actor_pid": 26628,
+            "job_id": 1,
+            "generation": 0,
+            "window_start_s": 0.0,
+            "window_end_s": 20.0,
+            "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+            "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+          },
+          "result_age_s": 0.8550000000000004,
+          "worker_pid": 38532
+        },
+        {
+          "time_s": 22.0,
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "available": false,
+          "reason": "Reference source or epoch changed",
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        {
+          "time_s": 26.595,
+          "event": "WORKER_CLOSED",
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "available": false,
+          "metadata": null,
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+          "cleanup": {
+            "worker_reaped": true,
+            "receiver_reaped": true,
+            "receiver_error": null,
+            "close_wall_s": 0.005043300043325871
+          }
+        }
+      ],
+      "monitor_report": {
+        "status": "UNAVAILABLE_REFERENCE_SOURCE",
+        "available": false,
+        "latched": true,
+        "evaluations": 1,
+        "alarms": 0,
+        "maximum_buffered_samples": 4001,
+        "maximum_evaluation_wall_s": 1.9240836000535637,
+        "last_failure": {
+          "time_s": 22.0,
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "available": false,
+          "reason": "Reference source or epoch changed",
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+        "execution_model": "ASYNC_HEADING_SHADOW_V1",
+        "generation": 2,
+        "submissions": 1,
+        "dispatches": 1,
+        "completed": 1,
+        "discarded_results": 0,
+        "deadlines_missed": 0,
+        "expired_conclusions": 0,
+        "pending_replacements": 0,
+        "maximum_pending_jobs": 0,
+        "maximum_inflight_jobs": 1,
+        "maximum_callback_wall_s": 0.0003923000185750425,
+        "accepted_metadata": {
+          "actor_pid": 26628,
+          "job_id": 1,
+          "generation": 0,
+          "window_start_s": 0.0,
+          "window_end_s": 20.0,
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+        },
+        "closed": true,
+        "owned_worker_pid": 38532,
+        "cleanup": {
+          "worker_reaped": true,
+          "receiver_reaped": true,
+          "receiver_error": null,
+          "close_wall_s": 0.005043300043325871
+        },
+        "cancelled_at_close": {
+          "running": null,
+          "pending": null
+        },
+        "last_sim_status": "UNAVAILABLE_REFERENCE_SOURCE",
+        "last_sim_available": false,
+        "maximum_stream_callback_wall_s": 0.05372610001359135
+      },
+      "async_audit": {
+        "passed": true,
+        "checks": {
+          "original_physical_and_estimation_gates": true,
+          "primary_ready_completed": true,
+          "formal_plant_estimated_only": true,
+          "bounded_backlog": true,
+          "bounded_raw_buffer": true,
+          "worker_reaped_at_close": true,
+          "stopped_not_currently_available": true,
+          "causal_fresh_result_identity": true,
+          "alarm_only_authority": true,
+          "reference_health_precedes_completion": true,
+          "no_old_result_resurrects_source": true,
+          "independent_reference_reconstructed": true
+        }
+      }
+    }
+  ],
+  "paired_no_control_authority_checks": [
+    {
+      "case": "async_nominal",
+      "baseline": "nominal_baseline",
+      "files_bit_identical": {
+        "samples.csv": true,
+        "controls.jsonl": true,
+        "estimation.jsonl": true,
+        "heading-perturbation.jsonl": true
+      },
+      "passed": true
+    },
+    {
+      "case": "async_drift",
+      "baseline": "primary_drift_baseline",
+      "files_bit_identical": {
+        "samples.csv": true,
+        "controls.jsonl": true,
+        "estimation.jsonl": true,
+        "heading-perturbation.jsonl": true
+      },
+      "passed": true
+    },
+    {
+      "case": "async_delayed",
+      "baseline": "nominal_baseline",
+      "files_bit_identical": {
+        "samples.csv": true,
+        "controls.jsonl": true,
+        "estimation.jsonl": true,
+        "heading-perturbation.jsonl": true
+      },
+      "passed": true
+    },
+    {
+      "case": "async_late_result",
+      "baseline": "nominal_baseline",
+      "files_bit_identical": {
+        "samples.csv": true,
+        "controls.jsonl": true,
+        "estimation.jsonl": true,
+        "heading-perturbation.jsonl": true
+      },
+      "passed": true
+    },
+    {
+      "case": "async_crash",
+      "baseline": "nominal_baseline",
+      "files_bit_identical": {
+        "samples.csv": true,
+        "controls.jsonl": true,
+        "estimation.jsonl": true,
+        "heading-perturbation.jsonl": true
+      },
+      "passed": true
+    },
+    {
+      "case": "async_reference_epoch",
+      "baseline": "nominal_baseline",
+      "files_bit_identical": {
+        "samples.csv": true,
+        "controls.jsonl": true,
+        "estimation.jsonl": true,
+        "heading-perturbation.jsonl": true
+      },
+      "passed": true
+    }
+  ],
+  "historical_state_identical": true,
+  "source_unchanged": true,
+  "physical_trial_count": 8,
+  "supplemental_backpressure_replay": {
+    "status": "SUPPLEMENTAL_ASYNC_BACKPRESSURE_REPLAY_PASS",
+    "scope": "ADDITIONAL_REAL_PROCESS_SENSOR_REPLAY_NO_PHYSICS",
+    "original_campaign": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-shadow-async\\async-f77cff5443e549b88b4360708f605d3b\\manifest.json",
+    "original_campaign_sha256": "58c37d643b296197a6044833222aef86d749cf65d3ff3e03baf23096801eafb5",
+    "original_acceptance_status": "ASYNC_HEADING_SHADOW_FAIL",
+    "physical_trial_count": 0,
+    "physical_retries": 0,
+    "original_gate_changes": 0,
+    "same_original_settings": {
+      "sensor": {
+        "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+        "seed": 20261030512,
+        "period_s": 0.2,
+        "std_rad": 0.001,
+        "constant_offset_rad": 0.001,
+        "bias_rate_radps": 0.0,
+        "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+        "fault": null
+      },
+      "monitor": {
+        "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+        "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+        "window_s": 20.0,
+        "evaluation_period_s": 5.0,
+        "maximum_reference_age_s": 0.25,
+        "imu_period_s": 0.005,
+        "calibration": {
+          "gravity_mps2": 9.80665,
+          "accel_density": 0.001,
+          "gyro_density": 5e-05,
+          "position_std_m": 0.005,
+          "heading_std_rad": 0.002,
+          "sample_period_s": 0.05,
+          "linearization_iterations": 3,
+          "svd_rcond": 1e-12,
+          "relative_information_floor": 1e-12,
+          "maximum_linearization_correction_rad": 0.02,
+          "maximum_local_95_halfwidth_rad": 0.0015,
+          "reference_std_rad": 0.001
+        },
+        "decision": {
+          "decision_sigma": 3.5,
+          "maximum_whitened_residual_rms": 2.0
+        }
+      },
+      "execution": {
+        "model": "ASYNC_HEADING_SHADOW_V1",
+        "maximum_result_age_s": 4.0,
+        "worker_timeout_wall_s": 10.0,
+        "shutdown_timeout_s": 0.2,
+        "worker_fault": {
+          "kind": "DELAY",
+          "seconds": 30.0
+        }
+      }
+    },
+    "inputs_sha256": {
+      "estimation.jsonl": "a0841cb88808d969072c6d708a5745932a2b110cae0164cd15edef415715bbff",
+      "heading-reference.jsonl": "03c7ab82876697bac660be11013bbd5500b7a2a2c49a7029388fc8607ea237a2"
+    },
+    "replay_source_sha256": "7ef069f692ab87a5367b1503f2f593ed7586a5fdb6dfd4bb870a5a40286a02f6",
+    "worker_busy_confirmed": true,
+    "tail_ingest_wall_s": 0.0410490000504069,
+    "pending_before_close": {
+      "actor_pid": 22464,
+      "job_id": 2,
+      "generation": 0,
+      "window_start_s": 5.0,
+      "window_end_s": 25.0,
+      "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+      "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+    },
+    "report_before_close": {
+      "status": "PENDING_RESULT",
+      "available": false,
+      "latched": false,
+      "evaluations": 0,
+      "alarms": 0,
+      "maximum_buffered_samples": 4001,
+      "maximum_evaluation_wall_s": 0.0,
+      "last_failure": null,
+      "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+      "execution_model": "ASYNC_HEADING_SHADOW_V1",
+      "generation": 0,
+      "submissions": 2,
+      "dispatches": 1,
+      "completed": 0,
+      "discarded_results": 0,
+      "deadlines_missed": 1,
+      "expired_conclusions": 0,
+      "pending_replacements": 0,
+      "maximum_pending_jobs": 1,
+      "maximum_inflight_jobs": 1,
+      "maximum_callback_wall_s": 0.009934999980032444,
+      "accepted_metadata": null,
+      "closed": false,
+      "owned_worker_pid": 15812,
+      "cleanup": null,
+      "cancelled_at_close": null,
+      "last_sim_status": "PENDING_RESULT",
+      "last_sim_available": false
+    },
+    "checks": {
+      "same_fault_real_worker_exercised": true,
+      "one_running_one_pending": true,
+      "latest_pending_is_25s": true,
+      "no_wait_for_30_second_worker": true,
+      "expired_result_never_accepted": true,
+      "owned_resources_reaped": true,
+      "original_evidence_unchanged": true,
+      "original_runtime_unchanged": true
+    },
+    "monitor_report": {
+      "status": "STOPPED",
+      "available": false,
+      "latched": false,
+      "evaluations": 0,
+      "alarms": 0,
+      "maximum_buffered_samples": 4001,
+      "maximum_evaluation_wall_s": 0.0,
+      "last_failure": null,
+      "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+      "execution_model": "ASYNC_HEADING_SHADOW_V1",
+      "generation": 1,
+      "submissions": 2,
+      "dispatches": 1,
+      "completed": 0,
+      "discarded_results": 0,
+      "deadlines_missed": 1,
+      "expired_conclusions": 0,
+      "pending_replacements": 0,
+      "maximum_pending_jobs": 1,
+      "maximum_inflight_jobs": 1,
+      "maximum_callback_wall_s": 0.009934999980032444,
+      "accepted_metadata": null,
+      "closed": true,
+      "owned_worker_pid": 15812,
+      "cleanup": {
+        "worker_reaped": true,
+        "receiver_reaped": true,
+        "receiver_error": null,
+        "close_wall_s": 0.00488929997663945
+      },
+      "cancelled_at_close": {
+        "running": {
+          "actor_pid": 22464,
+          "job_id": 1,
+          "generation": 0,
+          "window_start_s": 0.0,
+          "window_end_s": 20.0,
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+        },
+        "pending": {
+          "actor_pid": 22464,
+          "job_id": 2,
+          "generation": 0,
+          "window_start_s": 5.0,
+          "window_end_s": 25.0,
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+        }
+      },
+      "last_sim_status": "PENDING_RESULT",
+      "last_sim_available": false
+    },
+    "events": [
+      {
+        "time_s": 0.0,
+        "status": "WARMUP",
+        "available": false,
+        "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+      },
+      {
+        "time_s": 20.0,
+        "event": "WINDOW_SUBMITTED",
+        "status": "PENDING_RESULT",
+        "available": false,
+        "metadata": {
+          "actor_pid": 22464,
+          "job_id": 1,
+          "generation": 0,
+          "window_start_s": 0.0,
+          "window_end_s": 20.0,
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+        },
+        "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+      },
+      {
+        "time_s": 24.005,
+        "event": "WINDOW_RESULT_DEADLINE",
+        "status": "UNAVAILABLE_RESULT_AGE",
+        "available": false,
+        "metadata": {
+          "actor_pid": 22464,
+          "job_id": 1,
+          "generation": 0,
+          "window_start_s": 0.0,
+          "window_end_s": 20.0,
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+        },
+        "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+      },
+      {
+        "time_s": 25.0,
+        "event": "WINDOW_PENDING_LATEST",
+        "status": "PENDING_RESULT",
+        "available": false,
+        "metadata": {
+          "actor_pid": 22464,
+          "job_id": 2,
+          "generation": 0,
+          "window_start_s": 5.0,
+          "window_end_s": 25.0,
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+        },
+        "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+        "replaced": null
+      },
+      {
+        "time_s": 26.595,
+        "event": "WORKER_CLOSED",
+        "status": "STOPPED",
+        "available": false,
+        "metadata": null,
+        "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+        "cleanup": {
+          "worker_reaped": true,
+          "receiver_reaped": true,
+          "receiver_error": null,
+          "close_wall_s": 0.00488929997663945
+        }
+      }
+    ]
+  },
+  "publication_source_sha256": {
+    "navigation/heading_shadow.py": "6f2ea2b579370b0953a5e4773ab1094feb30ad8b1a32993eb070100d7653d8bb",
+    "navigation/heading_shadow_async.py": "8941c46ae893f1c39327e2fa2c2d186570f7bfe5c9416e89464321b2fbcae78b",
+    "navigation/heading_shadow_worker.py": "168a6377d208b245ac7d6d5b68252db316d1e0d9fb60b9642f31b05e83ba3b70",
+    "navigation/sensing.py": "042ef4e77a1a399a5171873cbd2a6ec4338fae5feb49d7281c19df4df7c32822",
+    "tests/unit/test_heading_shadow_async.py": "f289cfd0c2e51487106251a6219e0f89dd8ca1f5ab0af24b994ddf910405a10d",
+    "tools/accept_heading_shadow_async.py": "82b1219ed73d6d52131980be17bbe2d1a1e7a7219cf3f3e4dee4ba6a28ffa2b1",
+    "tools/replay_heading_shadow_async_backpressure.py": "7ef069f692ab87a5367b1503f2f593ed7586a5fdb6dfd4bb870a5a40286a02f6",
+    "configs/autonomy/heading_shadow_async_v1.json": "3a61dbb86d7dd01f634b5c34af89f85d57c51302b7e8557b3f59d7c0b966549c",
+    "docs/navigation/heading_shadow_async_protocol.md": "90cd1dc38e30a7203000f6b9a3ca097441622d0bd1976ddd15f6dd31eb274618",
+    "docs/navigation/heading_shadow_async_delivery.md": "afeb9f8f9a87eeab5163404f0c678f03606f135bec43fb4644e62afd3f5e8d03"
+  },
+  "raw_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-shadow-async\\async-f77cff5443e549b88b4360708f605d3b\\manifest.json",
+  "raw_manifest_sha256": "58c37d643b296197a6044833222aef86d749cf65d3ff3e03baf23096801eafb5",
+  "supplemental_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-shadow-async\\pressure-caffed97133a4d05be9badb21b57d915\\manifest.json",
+  "supplemental_manifest_sha256": "f4ff6a4f675177db8189a651a1e4a97c7f2ee22303a2beaee209f50329c24506",
+  "delivery_status": "IMPLEMENTED_FROZEN_PHYSICAL_COVERAGE_TARGET_INCOMPLETE",
+  "validation": {
+    "unique_related_tests_passed": 26,
+    "failed_tests": 0,
+    "initial_command": ".venv\\Scripts\\python.exe -m pytest tests/unit/test_heading_shadow_async.py tests/unit/test_heading_shadow.py -q (24 original tests)",
+    "additional_coverage": [
+      "completed result wall timeout",
+      "receiver transport error"
+    ],
+    "backend_reverification": "three real-worker tests rerun after separating framed IPC receiver",
+    "ruff": "PASS, seven touched Python paths",
+    "physical_trial_count": 8,
+    "physical_acceptance_cases_passed": 7,
+    "physical_acceptance_cases_failed": 1,
+    "physical_retries": 0,
+    "original_gate_changes": 0,
+    "supplemental_replay_physical_trials": 0,
+    "hard_realtime_verified": false
+  }
+}

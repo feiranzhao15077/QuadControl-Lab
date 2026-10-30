@@ -1,0 +1,396 @@
+{
+  "protocol_id": "async-bounded-alarm-only-heading-shadow-v1",
+  "declared_before_physical_trials": "2026-10-30",
+  "scope": "SIMULATION_DEVELOPMENT_ONLY; bounded async worker, causal expiry, no control/certificate authority or hard-realtime proof",
+  "dependencies": {
+    "results/autonomy/heading_shadow_summary.json": "3230bf38b6ee4d9ad791067c1477c9596c297e0f14c60bf8fa8f3c77c5df5853",
+    "configs/autonomy/heading_shadow_v1.json": "d308779fb7aecd5a7587f30cb306ea8fac581a4e8b36f5bfad35676f6e4927d9"
+  },
+  "noise_seed": 20261030411,
+  "heading_seed": 20261030412,
+  "physical_design": {
+    "distance_m": 0.35,
+    "cycles": 1,
+    "segment_duration_s": 4.15,
+    "hold_s": 5.0
+  },
+  "historical_state_sha256": "e5a358b121b2e727b9304d0bbd054aad827161e63132abe82d30a3f2aab14510",
+  "tasks": [
+    {
+      "id": "nominal_baseline",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      }
+    },
+    {
+      "id": "async_nominal",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_V1",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "nominal_baseline",
+      "expectation": "NORMAL"
+    },
+    {
+      "id": "primary_drift_baseline",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "bias_rate_radps": 0.00015,
+      "drift_characterization": true
+    },
+    {
+      "id": "async_drift",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "bias_rate_radps": 0.00015,
+      "drift_characterization": true,
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_V1",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "primary_drift_baseline",
+      "expectation": "DRIFT"
+    },
+    {
+      "id": "async_delayed",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_V1",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": {
+            "kind": "DELAY",
+            "seconds": 30.0
+          }
+        }
+      },
+      "paired_baseline": "nominal_baseline",
+      "expectation": "DELAY"
+    },
+    {
+      "id": "async_late_result",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_V1",
+          "maximum_result_age_s": 0.01,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": {
+            "kind": "DELAY",
+            "seconds": 1.0
+          }
+        }
+      },
+      "paired_baseline": "nominal_baseline",
+      "expectation": "LATE_RESULT"
+    },
+    {
+      "id": "async_crash",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_V1",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": {
+            "kind": "CRASH"
+          }
+        }
+      },
+      "paired_baseline": "nominal_baseline",
+      "expectation": "CRASH"
+    },
+    {
+      "id": "async_reference_epoch",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": {
+            "kind": "EPOCH_CHANGE",
+            "start_s": 22.0
+          }
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_V1",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "nominal_baseline",
+      "expectation": "REFERENCE_CHANGE"
+    }
+  ],
+  "policy": "Freeze eight one-time physical attempts. Same detector, hypothetical independent reference and original gates; only execution changes. Own spawn worker, capacity-one input/local-result slot, one running plus one latest pending snapshot. Raw health checked before returned results. Normal result age<=4sim seconds from window endpoint, dispatch wall budget10s including completed late returns. Late-result stress intentionally uses age .01sim and worker delay1wall; long-delay stress30wall; only owned worker crash/termination. Background receiver owns framed IPC reads, callback never waits for compute or IPC completion. Require at least one fresh normal/drift result, expiring old conclusion, actual stale response discard, long-delay backpressure, crash and source invalidation without primary impact. Six full physical/control/estimate/primary-heading byte-identity pairs and historical nominal digest. Worker and receiver reaped at close, measured close<=2s; never drain post-flight results into current availability. No result-time cherry-picking, walltime nondeterminism acknowledged, no hard-realtime timing target; measure callback walltime separately. No post-result gate changes or physical reruns. Same common-drift/accelerometer-bias/reference stability limits; no automatic control or calibration."
+}
