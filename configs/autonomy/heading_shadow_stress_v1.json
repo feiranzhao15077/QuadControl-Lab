@@ -1,0 +1,122 @@
+{
+  "protocol_id": "paced-shadow-stress-v1",
+  "declared_before_run": "2026-10-30",
+  "scope": "SYNTHETIC_SENSOR_ALGEBRA_NO_PHYSICAL_TRIAL_NO_CONTROL_AUTHORITY",
+  "dependencies": {
+    "results/autonomy/heading_shadow_allocation_summary.json": "5f0b101fc9a672befe0a8facd9abd5bca113438a1c9e82e97d69a102cd63c192",
+    "configs/autonomy/heading_shadow_allocation_v1.json": "ccb9b6a6633e92bccdea31f4e82ca7eac90d3c7fe36d627d38c91cb103116fa6"
+  },
+  "duration_s": 600.0,
+  "fixture": {
+    "seed": 20261030601,
+    "imu_period_s": 0.005,
+    "amplitude_mps2": 0.8,
+    "angular_frequencies_radps": [
+      1.0,
+      1.4
+    ],
+    "primary_bias_rad": 0.003,
+    "primary_white_std_rad": 0.001
+  },
+  "source_fault_s": 540.0,
+  "shadow": {
+    "sensor": {
+      "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+      "seed": 20261030512,
+      "period_s": 0.2,
+      "std_rad": 0.001,
+      "constant_offset_rad": 0.001,
+      "bias_rate_radps": 0.0,
+      "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+      "fault": {
+        "kind": "EPOCH_CHANGE",
+        "start_s": 540.0
+      }
+    },
+    "monitor": {
+      "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+      "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+      "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+      "window_s": 20.0,
+      "evaluation_period_s": 5.0,
+      "maximum_reference_age_s": 0.25,
+      "imu_period_s": 0.005,
+      "calibration": {
+        "gravity_mps2": 9.80665,
+        "accel_density": 0.001,
+        "gyro_density": 5e-05,
+        "position_std_m": 0.005,
+        "heading_std_rad": 0.002,
+        "sample_period_s": 0.05,
+        "linearization_iterations": 3,
+        "svd_rcond": 1e-12,
+        "relative_information_floor": 1e-12,
+        "maximum_linearization_correction_rad": 0.02,
+        "maximum_local_95_halfwidth_rad": 0.0015,
+        "reference_std_rad": 0.001
+      },
+      "decision": {
+        "decision_sigma": 3.5,
+        "maximum_whitened_residual_rms": 2.0
+      }
+    },
+    "execution": {
+      "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+      "maximum_result_age_s": 4.0,
+      "worker_timeout_wall_s": 10.0,
+      "shutdown_timeout_s": 0.2,
+      "worker_fault": null
+    }
+  },
+  "services": [
+    {
+      "id": "normal",
+      "worker_fault": null
+    },
+    {
+      "id": "delayed",
+      "worker_fault": {
+        "kind": "DELAY",
+        "seconds": 7.0
+      }
+    }
+  ],
+  "allocation_load": {
+    "start_s": 300.0,
+    "end_s": 540.0,
+    "batch_size": 128,
+    "period_s": 0.05,
+    "minimum_batches": 4000
+  },
+  "phases": [
+    {
+      "id": "concurrent",
+      "start_s": 0.0,
+      "end_s": 300.0
+    },
+    {
+      "id": "allocation_load",
+      "start_s": 300.0,
+      "end_s": 540.0
+    },
+    {
+      "id": "source_fault",
+      "start_s": 540.0,
+      "end_s": 600.005
+    }
+  ],
+  "gc_interval_capacity": 20000,
+  "memory_period_s": 5.0,
+  "progress_period_s": 30.0,
+  "memory_baseline_s": 120.0,
+  "memory_peak_growth_limits_mib": [
+    32,
+    32,
+    128,
+    128,
+    128,
+    128
+  ],
+  "minimum_normal_accepted": 40,
+  "maximum_callback_target_ms": 5.0
+}

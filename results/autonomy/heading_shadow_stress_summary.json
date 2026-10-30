@@ -1,0 +1,3823 @@
+{
+  "status": "LONG_SHADOW_STRESS_FAIL",
+  "protocol": {
+    "protocol_id": "paced-shadow-stress-v1",
+    "declared_before_run": "2026-10-30",
+    "scope": "SYNTHETIC_SENSOR_ALGEBRA_NO_PHYSICAL_TRIAL_NO_CONTROL_AUTHORITY",
+    "dependencies": {
+      "results/autonomy/heading_shadow_allocation_summary.json": "5f0b101fc9a672befe0a8facd9abd5bca113438a1c9e82e97d69a102cd63c192",
+      "configs/autonomy/heading_shadow_allocation_v1.json": "ccb9b6a6633e92bccdea31f4e82ca7eac90d3c7fe36d627d38c91cb103116fa6"
+    },
+    "duration_s": 600.0,
+    "fixture": {
+      "seed": 20261030601,
+      "imu_period_s": 0.005,
+      "amplitude_mps2": 0.8,
+      "angular_frequencies_radps": [
+        1.0,
+        1.4
+      ],
+      "primary_bias_rad": 0.003,
+      "primary_white_std_rad": 0.001
+    },
+    "source_fault_s": 540.0,
+    "shadow": {
+      "sensor": {
+        "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+        "seed": 20261030512,
+        "period_s": 0.2,
+        "std_rad": 0.001,
+        "constant_offset_rad": 0.001,
+        "bias_rate_radps": 0.0,
+        "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+        "fault": {
+          "kind": "EPOCH_CHANGE",
+          "start_s": 540.0
+        }
+      },
+      "monitor": {
+        "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+        "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+        "window_s": 20.0,
+        "evaluation_period_s": 5.0,
+        "maximum_reference_age_s": 0.25,
+        "imu_period_s": 0.005,
+        "calibration": {
+          "gravity_mps2": 9.80665,
+          "accel_density": 0.001,
+          "gyro_density": 5e-05,
+          "position_std_m": 0.005,
+          "heading_std_rad": 0.002,
+          "sample_period_s": 0.05,
+          "linearization_iterations": 3,
+          "svd_rcond": 1e-12,
+          "relative_information_floor": 1e-12,
+          "maximum_linearization_correction_rad": 0.02,
+          "maximum_local_95_halfwidth_rad": 0.0015,
+          "reference_std_rad": 0.001
+        },
+        "decision": {
+          "decision_sigma": 3.5,
+          "maximum_whitened_residual_rms": 2.0
+        }
+      },
+      "execution": {
+        "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+        "maximum_result_age_s": 4.0,
+        "worker_timeout_wall_s": 10.0,
+        "shutdown_timeout_s": 0.2,
+        "worker_fault": null
+      }
+    },
+    "services": [
+      {
+        "id": "normal",
+        "worker_fault": null
+      },
+      {
+        "id": "delayed",
+        "worker_fault": {
+          "kind": "DELAY",
+          "seconds": 7.0
+        }
+      }
+    ],
+    "allocation_load": {
+      "start_s": 300.0,
+      "end_s": 540.0,
+      "batch_size": 128,
+      "period_s": 0.05,
+      "minimum_batches": 4000
+    },
+    "phases": [
+      {
+        "id": "concurrent",
+        "start_s": 0.0,
+        "end_s": 300.0
+      },
+      {
+        "id": "allocation_load",
+        "start_s": 300.0,
+        "end_s": 540.0
+      },
+      {
+        "id": "source_fault",
+        "start_s": 540.0,
+        "end_s": 600.005
+      }
+    ],
+    "gc_interval_capacity": 20000,
+    "memory_period_s": 5.0,
+    "progress_period_s": 30.0,
+    "memory_baseline_s": 120.0,
+    "memory_peak_growth_limits_mib": [
+      32,
+      32,
+      128,
+      128,
+      128,
+      128
+    ],
+    "minimum_normal_accepted": 40,
+    "maximum_callback_target_ms": 5.0
+  },
+  "source_sha256": {
+    "configs/autonomy/heading_shadow_allocation_v1.json": "ccb9b6a6633e92bccdea31f4e82ca7eac90d3c7fe36d627d38c91cb103116fa6",
+    "configs/autonomy/heading_shadow_stress_v1.json": "ae45ff9c4a2ce5df758ada571aee761eaba0035e365a3239501208234f319665",
+    "core/__init__.py": "b269cdd61fbe39e8b5d80d2fed1cd20a55bec14ba017586c0cc4757378346bc3",
+    "core/contracts/__init__.py": "b0c404fa1efe9be03feb5ae89f131535069e0d10019cc07769b8b085a6797f0d",
+    "core/contracts/actuator.py": "98520ebb76a8130b63d0673d341320f1f4afe3fcfd71d8de129572a2eb33bde9",
+    "core/contracts/actuator_policy.py": "26da5e481b803ef5abab5a3226387b4754a04fb8165c079e8821acbaea7c92ad",
+    "core/contracts/consumer_observation_adapter.py": "381cfe24448074dd33692683294e7afdd2eb98102b2473a8aa329c08ac77c680",
+    "core/contracts/depth_measurement.py": "ab335881ff0c3d4b233d7bd2aa5b76925b04a730c67983695a1f53ca36754e75",
+    "core/contracts/measurement.py": "ab198490d53a1e03ff99d529c8ff8ad5bfc82e50b4e812d30b39449709c3d210",
+    "core/contracts/navigation_measurement.py": "91abc87ad20a1c7a76bbf75b39ba81b000f66d0ddf8298def944fea1600e6bed",
+    "core/contracts/observation.py": "87debd045f17617d10c9bd42cf757b243e0c9c0706fe50d7ef9332c52c75ff8b",
+    "core/contracts/observation_adapter.py": "7817f0746a7fc49c27bc3a6eb8b7b85ff59c691bbcee2da940a0a9967eec3764",
+    "core/dynamics/__init__.py": "0e67ca283f187bb14a6f4871472989eb94ed6c1920c327383ee172192bdd90fe",
+    "core/dynamics/rigid_body.py": "339aa9b7a6de08e1ae8c322f7220761b13e93ab7e00998d4ac6d398385de4f69",
+    "core/mixer/__init__.py": "d65688065ffb94a3ce2cea4b319440ba2b40aa459898e847e94834dc432cc995",
+    "core/mixer/allocation.py": "633470e800d5f1c25e42cad31b3b0d292c437279854d149a5cfec843a0199d59",
+    "core/mixer/geometry.py": "9afbde64460012a893fca1774a2b7ebc2a3431b3fbe0a5e8d4be5fe09202e5d4",
+    "core/motor/__init__.py": "89f505ab830dd9b297f3e34c9a0f56882552780a1910354d62ab57a287580be9",
+    "core/motor/errors.py": "7c89f021cd26294e46d2c6e26e051f173775584e07a380505c168a2ef87cf233",
+    "core/motor/propeller.py": "effd7f46ca54c09e1c0ea1efd4d6fb92bd0250aa46ac24cde26bec1d8d80b693",
+    "core/params/__init__.py": "fc60f4d35342101c5a390994482ef857c413839b0aa79c136b6b469c09cc825d",
+    "core/params/loader.py": "707913ad42c9a429d19e5814431323c38bb8caa143510c0191b12306ad961e7e",
+    "core/params/schema.py": "6f3ab7be4b5108be8249d2cc6c56c25b123bc4836f048ccbfa5b338743bb9d19",
+    "core/state/__init__.py": "97dacd8ef5702c87c3320ce5efde612d5e163233df1b780724266b1f654080a6",
+    "core/state/errors.py": "95bd648390d159a3f3f810565837839f87b9cf3efaa093ae5d6aef5757a8f862",
+    "core/state/quaternion.py": "97df6e59fc4b15fb6628d8e1007f4b52ebbf7e9e0ac3e9a0cf87f671e2c0652f",
+    "core/state/state.py": "c774d5422769292c2d89a574cd99f55ad9c5516ca8cb06471af1a5c26af5432e",
+    "docs/navigation/heading_shadow_stress_protocol.md": "df782774a5f40e981766b68e4164c38c1ffddba2a3365f8d6c81b1d10dc32062",
+    "estimation/__init__.py": "069ee02ecb27a2b70789ac2d674290dcc8f3ef22485548cb48a909d07f862ef1",
+    "estimation/attitude/__init__.py": "c6c9e5bee4820983c2c3948040051e6eb68f6d1e9c334d193c907593a1caa0c0",
+    "estimation/attitude/diagnostic.py": "2be20c506c36b6c3406e48b4ca3b59e10b41249df56dc8775077e7ec018e9f91",
+    "estimation/attitude/estimator.py": "bcd22371dc01f3d606d511d9f4db22bd33d304d140e0fcb00df8f33edee43aad",
+    "estimation/model.py": "d9358b5c3c8138d436082e671c8da585f8b52c7694dc7f5eafc5363e64665c38",
+    "estimation/navigation/__init__.py": "e11c7b392556c540a9d5980d59589e28abf28c850ee7fb52fa9c955debad847b",
+    "estimation/navigation/delayed.py": "d4c5c3c3338ed6515f673356e167718d265d248de39dae27149fb27936c94260",
+    "estimation/navigation/filter.py": "921b09b8025704e0c2d1cfb421c36257268e3a0e792e5714de8c1b22304ecf81",
+    "estimation/navigation/gate.py": "055b38f7ee419b2eff772066ab53827810ef62918c7aeace1d53a1eff04e9fcd",
+    "estimation/navigation/heading_consider.py": "bd6301283dd17ced9473d69de09d0a1a42154ca71a5c9d699ed415938c1dd66d",
+    "estimation/navigation/noise_covariance.py": "633a1d3338800a7455ceb9c3056da78298f89880209f4fc91a0c31a15192917d",
+    "estimation/navigation/recovery.py": "3f45b399bd473af1c099f36a19f47a44b5d3b81cc84b5ad70f91d02aaf41bc71",
+    "estimation/provider_composition.py": "34685d769e9e2d066a07c74df46dd261f1507c50dc12bb584fae918d052138a2",
+    "navigation/__init__.py": "38bb6a4bb7627725259891f2619586fd9b333c9c10d691ef4789187db3c9f241",
+    "navigation/__main__.py": "7efb6d4589a8481c721620444f9f27da9607bda54d8d892b8e57bdba98e7aa6f",
+    "navigation/acceptance.py": "5531aa00a6b65714ecdd5c420fb39e57228ce8ceecc392e5d5ebf6dca04c432d",
+    "navigation/acceptance_v2.py": "75ebc9a00203efe4fda5bd8e2d3696e3b510904b9c72cd21d346ea05ad9709e5",
+    "navigation/beam_volume.py": "babb2ab10a492072e887b99dae5e1683636e637235c903505dc359db87f05f8e",
+    "navigation/benchmark.py": "9757c83850d62d4fcd01e9ab92256ff680a8fcdfa8723613a7e96383aedb1513",
+    "navigation/bootstrap_development.py": "aa96c2b730fb9b0ec94863696ddfdb57c7284aa5a7178d5890ebdb8d55ac91de",
+    "navigation/certificate_development.py": "174c7c77430815e5a78c5a3f0cded1fd88ba29f2256828a8c5ca41469cdafd50",
+    "navigation/covariance_development.py": "145a1d4fbe448bd72ae309453987b2a46ed17471a999ec935f0f214eee915048",
+    "navigation/covariance_matching.py": "143b7a3384f8edfc65750d3c8f2c676341638b955e27e96f0aeb0bb81a33ef50",
+    "navigation/depth.py": "9332f31f89b4c748b3e4f8ed63340aa5fd882ab0808251f5c013345f56265bc8",
+    "navigation/forest.py": "bc39fa9b150b6d50c1f9f7d6899b5b2f3bfe3fd07c5c242cb97a50de7a106e0d",
+    "navigation/forest_challenge.py": "c29fb95caef5f15fd042da38d6dccd316fe3b0de1dc5335ffce0054ab7ac3d50",
+    "navigation/free_volume.py": "61a10be3d78051fb61baa22c14326fdf0a96af78f79c9fbb269b04af5b154de2",
+    "navigation/full_mission.py": "b488b91091a8f671a01656ae59be49e8a008868218866d39417f15a68f0dd27e",
+    "navigation/ground.py": "e55229ceb27a758afd6917a70b2184467c72efe66b2771d1837b389b9147ee06",
+    "navigation/guarded_covariance_development.py": "537f831f64efefbd5115ba592e2fec05a8d7600360ee042d62d0b808093ed9c4",
+    "navigation/guarded_forest_development.py": "63ad385ff92316adf44d7c5067110a975c79cae204569a925406096398f4fe20",
+    "navigation/heading_bias_application.py": "0e7003fc83c1e8305cc5e07dc0881b7d37042d00c560d4bb0d67bc285222cb52",
+    "navigation/heading_calibration_design.py": "e70129872b926c2f5f9ec0789a1122647447e36157a8467da9a44f9365f06b13",
+    "navigation/heading_calibration_endurance.py": "e576fe8aea806ab9b5bf73ce842c517d3558e27d04a38609d5bc730bdc0389ae",
+    "navigation/heading_calibration_validation.py": "d2affd23a93511b5178eb74bff4dfb3adc593954d0542349c3217e8989f5aa66",
+    "navigation/heading_development.py": "89cfb655038a20b565418059a4b6e833c0395f436d21ef908eccfa8d77097fa7",
+    "navigation/heading_drift.py": "79c41ee8340e08329532f05107457bde2dfeefc719e0078955891252a2d3e4d7",
+    "navigation/heading_gyro_constraint.py": "c9462f21c3710baac27b9b314e4278be1c91adbd255d2906d8be7153200cae9e",
+    "navigation/heading_observability.py": "9f78a7f8bbb6c5e6aee01a2ad3b333a8cf4a14ad2081dab53d444586ce8606db",
+    "navigation/heading_observability_fullrate.py": "5c3290ee2ec0934158701348f9e710bbe78647ac043656a7622258e747dc958a",
+    "navigation/heading_perturbation.py": "c6a5e5eb6e7c2ef7aeeefc74be6a3a34326993939f197dd5b6aee09ab212e93f",
+    "navigation/heading_reference_sensor.py": "bbae005df21b1e7e22b8c9d49bb51ae43f6dbed4a58b2d11c72fe9245218ddc8",
+    "navigation/heading_shadow.py": "7fea4d3a24826b2606b042beed760c76e8efaf5cb1c4f7112efbf39127b21011",
+    "navigation/heading_shadow_async.py": "d3ae404b011005f46c7638f23799f328605e6fd04aaf44f693916042d8a5e5e6",
+    "navigation/heading_shadow_transport.py": "5de220bbdafdd30f92afd5a1817cf4427cef1f507b4c7bca7f4f70e0f007484e",
+    "navigation/heading_shadow_worker.py": "1b544901c146a0570ffaa18ffda0a4332d98d0bd5a33f1384dbe5972d1e8cb9b",
+    "navigation/heading_source.py": "7f964d7621dbfab89d6fc0b1d5e200016e87c39acfff1d1ad3068339bc3e8210",
+    "navigation/known_map.py": "e602b8a8a09a0948b5c4fd133555500251b7aa954422105c05252bdfee72170e",
+    "navigation/measurement_noise.py": "40830d4415fa713c97d67d04c0fb74431476943ddc42b98c48974e8ae2c14993",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "navigation/noise_development.py": "184ed15f1cd1b101d651026c1d60212206648d77b6e4199220ae234a2b86486d",
+    "navigation/observed_map.py": "0d911e3282c79a09bb21da64a60c86545614ea56da623bf9c229f384a89db92f",
+    "navigation/online.py": "473640f4c1a12dd1219ad614ca5ffebf8eb5de016dd1c0f6f21d46278c15436c",
+    "navigation/patrol.py": "54bbee0d538243c04d7e7e4ca4245a49f21cb82e1ef1089e42360c4539e30adc",
+    "navigation/planner.py": "1ae3c8702ff4d1ba8439be41f3db1a77f4784be97b1123bf2e9152983b61968a",
+    "navigation/position_transport.py": "e91f91661d1a21d9907934035dfea029622da3f22f693b7a2b7e09d478bec81c",
+    "navigation/recovery_development.py": "021ff491e546397c34815f53adab49eb07d40405baaf5cf2951674bf93dab38a",
+    "navigation/recovery_holdout.py": "5fca916fbf3464650911bc93611c7cefebab0606e11076ac2aea8df3ecc26c8e",
+    "navigation/recovery_independent.py": "3e6e32ba4ed339183b63cd307fade489758fed6e568fa03980e24065386b93e3",
+    "navigation/recovery_landing.py": "24b8b70f1b2f16524712a9524fbf764538f88173dcb571ec67f5c1d604ff9563",
+    "navigation/recovery_revision.py": "72004f4f99385ea6a904ca7dca14a4a42f6bf32c515a62a70eb592efe02082c5",
+    "navigation/recovery_sensor.py": "6eae5b4ae00753c582c0b8ce609a804f8139a488493c4a57f865f5f3079156ca",
+    "navigation/reference.py": "d5888986c87f1a37d2af7a5ec4c3a95a0c9217bb9cfb74a07dd830927aa463b2",
+    "navigation/sensing.py": "042ef4e77a1a399a5171873cbd2a6ec4338fae5feb49d7281c19df4df7c32822",
+    "navigation/takeoff.py": "5ce2144acf96e516c9711ce72150677ace80a725790e63f5919fc64c6448c5e3",
+    "navigation/takeoff_development.py": "d138bbb047f8cc6f0e23c34ad99bb0b0799f3f43c7b89bea101d869bef929fb5",
+    "navigation/unknown.py": "599f292287a8447a4b69a6ab2fbed890b95856d455dd815fb137f18c69e8b9b0",
+    "navigation/world.py": "7b6e9d1e79a662e5edc95044a1d581a24d73461739d80087666b293f30f1c364",
+    "requirements-autonomy.lock.txt": "4114933499dd6c3e62e675676a52511c1372f8c11ba0be4841c1116dc2473c89",
+    "tests/unit/test_heading_shadow_stress.py": "e43bc721489e64821d280810cd8c8d87b212e9880c5e96f512df3ecd8725a4fd",
+    "tools/accept_bootstrap.py": "c33c9e780c4bfeab30743ac55c858cc42cbdb66a08d04d19958c58e97f63e9e9",
+    "tools/accept_certificate_development.py": "59c2367264bdfa201f60ded2b739f2a875a94b4317251e3a58a766a75b16d5ef",
+    "tools/accept_covariance.py": "992f7f8185a6566e99dffdb4b9f61d1b5233a3ef603a3bf1630bdfe55e1d0706",
+    "tools/accept_estimated_navigation.py": "118c0d931654a30c42194eb4bee139c01910e09c36ea9bbd34f746a343d2df74",
+    "tools/accept_forest.py": "a49ef3099473d7815fbb9087d29a248e5789dae43f00b6a3ac9891e07f418756",
+    "tools/accept_forest_challenge.py": "38914a5ad0fee258ab35cf5bdf29b1ede05fdddcedb1500af3f2296a6fdb749e",
+    "tools/accept_guarded_covariance.py": "32f55349df399d0de2ed382682f8f46311848e7182d4d4bd109328bc9cfcf4be",
+    "tools/accept_heading_bias_application.py": "1130718b16b2badb9ca99fe60e77102f26747b15fadd1aa4ca046d931c30052f",
+    "tools/accept_heading_bias_failure.py": "a4e27245bd7b72fa15adfc0a0ba0852c5536c5ab1d326c817b7a176ea9b06477",
+    "tools/accept_heading_calibration_endurance.py": "94a2edf22ad665c116f46e042d6078f02c0ac378d23fa5a4a5017aa228574398",
+    "tools/accept_heading_calibration_validation.py": "b29fb2f514b88e51937f84da3874810025103a94e4fb2897eeca4c0e4a2959e3",
+    "tools/accept_heading_development.py": "af509ab2bf42684d29627691ac4792069ee37fa9b4ecc5e76bad6622e36104ce",
+    "tools/accept_heading_shadow.py": "8b1cfeaee16bcc49f826879d3dc9a3551c0a05b750b86615995e141692b25c95",
+    "tools/accept_heading_shadow_allocation.py": "7fa76e19ceabf5a90e9b028c5fa55a751484c3c5afe9952ec3e18ce430bc88df",
+    "tools/accept_heading_shadow_async.py": "82b1219ed73d6d52131980be17bbe2d1a1e7a7219cf3f3e4dee4ba6a28ffa2b1",
+    "tools/accept_heading_shadow_latency.py": "2d2b6ed17aabdaf7917ad6ac15a852ed4a3aba1acaa60097c29dbcaf4e039cb8",
+    "tools/accept_heading_shadow_stress.py": "88c61cdc167e94d7c12dc23ad647059b813268d7c93b99bf6d56054a2e6cbbd5",
+    "tools/accept_heading_source_epoch.py": "890ddd078b91a55aa3889f0db6e17d2953019ecc74131f96e5cb5ceaed6de002",
+    "tools/accept_independent.py": "d16e7b3a4bb23f6e771720ae8616316b3c7d0827b1c6f6a8040fdaa9b890d1ff",
+    "tools/accept_known_map.py": "976df697b62961f40ac76a0a5832e2d9381c04e641dc76d73907263720818e15",
+    "tools/accept_mission.py": "48062c6d3cae750ca2285a6ca52ddecfcf3874d19ac86286080e2e681b4df4a3",
+    "tools/accept_navigation.py": "435040c91d225a8834ab429404b3024461498b26c7a4d79bba3d6c90dcc356bc",
+    "tools/accept_observed_map.py": "ef18225ba47fdad90450095cd45f039361a1d7456e5cd959fbadf3110e86aaf2",
+    "tools/accept_patrol.py": "bb2dc099fbfa05d117c9d42aca1a9350c954c087417549e3f53ef4d6ee7f26d3",
+    "tools/accept_position_recovery.py": "a32ff39d021079920dd6e77cdd168d6c2c4ab3e8dc6756d459262945ef88e4b5",
+    "tools/accept_recovery_holdout.py": "7732073518affabdec7248b604a5e2ae49e38612f19f616cdb56f0f870251c22",
+    "tools/accept_recovery_independent.py": "6f15c9d66f0c50ff89d563af5e4db3351b8b95b1ad8bebe98567e3afd3e0da64",
+    "tools/accept_recovery_landing.py": "42e0aafa8c072a9c49cfcc603cbefdb491fa1688ef7aaeee533b23365ae74018",
+    "tools/accept_recovery_obstacle.py": "68de6530478cd93168b605662fb6e631300f7ecc2f842c86c5834511daddd8e2",
+    "tools/accept_recovery_revision.py": "7b5e17d2fcb95d5b88115bf49f1ccef3b9ec33e4fa35b60f0f8d70eefefd867a",
+    "tools/accept_sensor_noise.py": "f3d49ffdfda681d6237deb24d6be549858195c19eddd2a5912ef2d6db9098667",
+    "tools/accept_takeoff.py": "4779efcfda93432e899c296ff4c1d9e28e14f1829772188ecfe90971c0c6ed13",
+    "tools/accept_viewer.py": "2da13808f41030b65d7b769bdd35787f29dbe537bf8ad6b44fdd9b614af95663",
+    "tools/audit_acceptance.py": "530d74332a9eee528d1331ef49b95a96f454878832498c769e4d694d9ff74d01",
+    "tools/audit_bootstrap.py": "f61a8eafe1afe8cb12b75b549afe0727bca1baf010b36d49042d53b58b5691ca",
+    "tools/audit_forest_speed.py": "7636d7d8ded90924d80e9c81e517b15cc2b3bfb6fd6ed1c0e1f500e1c514a0bd",
+    "tools/audit_heading_bias_failure.py": "9ea5ea85e90ce8d56e0b9ab154d9ca6c9b00e014ea36a7e1c304b7f60f557967",
+    "tools/audit_heading_development.py": "3cc784c4c8f2ab6970004f66c39968c666dd40fd36948f5872035dc0b31c357f",
+    "tools/audit_heading_source_epoch.py": "61e99c089e2451ae279b94ada953a47e5c079a8ebe723910ad2892e6d72c8759",
+    "tools/audit_mission.py": "a00f4c71aa2d86ace84f625273d366ea676741d733959c88739d630926efdb9c",
+    "tools/audit_noise.py": "9b9f616d43ae82c93e52491d02e90e03df21f75396361b03e7c1b0be26b809eb",
+    "tools/audit_observed_run.py": "40a13bf74a34a71cf7cc6831a03447e0d0ad486ffdf5ac9ef8a73861eff046bc",
+    "tools/audit_patrol.py": "269d8ed874e672f3a68b7f52c5016035862e57ea8daa030bfb28a33066ba7396",
+    "tools/audit_position_recovery.py": "4c65fda6f15bde935035482bc88e56fa0c8b44c4aa49dda9c88208919a27e55d",
+    "tools/audit_position_transport.py": "4d846024e58f1fd1fa216e173062aeadc23872974f13f7e3c7b6801e94498ab2",
+    "tools/audit_recovery_holdout.py": "cd3e763863e40f5b5fc1202c785889e58e0c56dbdc1f36c107004c089ddf54e2",
+    "tools/audit_recovery_independent.py": "edb36145a1bdfad0b7ffeccd237bc677ddd33c57cff9bd4878c4916111244fa0",
+    "tools/audit_recovery_landing.py": "04ad3ea779d6182a82c4d50aa270cd90f341f7b56c501fa8d50dd5ce8ccf877c",
+    "tools/audit_recovery_revision.py": "5a69f58cfe6b14a2aa7a505cab6be43299ce1a1dede2878c87d3348e32c07d1d",
+    "tools/audit_takeoff.py": "07aa01a910ba4059db40502c113cbb9f735a63489d67e3190c6d844e4bda1bae",
+    "tools/characterize_covariance.py": "839ee61765708ecaaed6b6e8e323c437fb52fa49466014c4c1b4740161cbffa7",
+    "tools/delayed_position_reference.py": "108bd227bdbdea6a8f434f5a5f5607a0359688b370cf631b653de9059b5f6a47",
+    "tools/design_heading_calibration.py": "d68bbcbb9ddc3670ddb1a4f0c38cf09eb719bc48f026cfd65a2ecbf3acb32638",
+    "tools/diagnose_heading_shadow_gc.py": "42aaf9314f54e8709f0411ab5bcd6b3bd4b7c4039dbe3a1736511b032b0ac212",
+    "tools/encode_viewer_video.py": "50961450e1c2bfec68ab554423ca9ef1839e75e778643aa0e9cd9c934f6061f5",
+    "tools/heading_shadow_stress_support.py": "1fe81408df9e892aceb0394b54dfdac169fccb46a214c6a5f54ea10bc6e30065",
+    "tools/heading_shadow_timing.py": "b56c43ecc87c45131a69b5b6b98c8bbba4523cd227d6872921433f2814c4915a",
+    "tools/plot_forest_challenge.py": "3eae764f7b4f4f9f6ff8d4285cd961ddf0e92ae10241bc038a23acb1044836ab",
+    "tools/plot_independent.py": "2b7bf5c810c6333cd8f07256c3da6203fc669b88c37dcf2b75156801c5d2cc7a",
+    "tools/plot_patrol.py": "d545b26c3befa31c576e6526bc53fa9c348a362d6a69752616b2c4955b615517",
+    "tools/position_transport_reference.py": "a5efced0c5583e41b7cc91d0e5d83b9cf24371d18576f73e81fb8c9856167f75",
+    "tools/probe_scan_coverage.py": "5a66eed1a2e801cc02ea3a46be27ac23f08fec664e4a8a99096bc7626d8cc726",
+    "tools/profile_heading_shadow_latency.py": "0a830c3113b4924ec6b622b866969ab1763213e700ccbf69370724251a2faa7d",
+    "tools/replay_certificate_regressions.py": "6ef58d4d50e9893fe6f1a47ea0ca11f66740be8a698ff73aea995ae3f90ccd8f",
+    "tools/replay_heading_shadow_async_backpressure.py": "7ef069f692ab87a5367b1503f2f593ed7586a5fdb6dfd4bb870a5a40286a02f6",
+    "tools/review_recovery_holdout.py": "0614890d50a65e37b28feac783042bcf3d105da8228ce0dea983dd8411986b3f",
+    "tools/study_heading_drift.py": "e2c9440413d011b942b93fea2a73da6064bd841ecb50c724352faedb4447b026",
+    "tools/study_heading_gyro_constraint.py": "46c1c06158f80c01113f841ec97e6469d56f27058dc9b4b68b2b726f03be9c61",
+    "tools/study_heading_observability.py": "f436f5a0e650ac54ea70c47da43150a5bf5fbc336ae09495f8ee22e9571ef06c",
+    "tools/study_heading_observability_fullrate.py": "0b8929e89e0556e4bbe740cefc74ae4d7627b16226c5f3226ca97c8a5666ca33"
+  },
+  "source_archive_sha256": "64c12b70b1e6f05568f6892e1f99ce01439b1d7f18051f1844363308c624450d",
+  "physical_trial_count": 0,
+  "attempt_count": 1,
+  "hard_realtime_verified": false,
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "numpy_version": "2.4.6",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "parent_pid": 18088,
+  "elapsed_wall_s": 600.0013279999839,
+  "packet_count": 120001,
+  "load_thread_reaped": true,
+  "allocation_batches": 3864,
+  "raw_packet_stream_sha256": "8022e223c337271cb6be4bcb55057c61fe89ab25710e3270829b32f60c0dd2c7",
+  "gc_enabled_and_thresholds_unchanged": true,
+  "gc_capture_overflow": false,
+  "gc_stats_delta": [
+    {
+      "collections": 594,
+      "collected": 451156,
+      "uncollectable": 0
+    },
+    {
+      "collections": 54,
+      "collected": 42005,
+      "uncollectable": 0
+    },
+    {
+      "collections": 1,
+      "collected": 794,
+      "uncollectable": 0
+    }
+  ],
+  "gc_maximum_ms_by_generation": {
+    "0": 0.3506,
+    "1": 0.6872,
+    "2": 5.749
+  },
+  "release_lag": {
+    "maximum_ms": 2.8620000113619426,
+    "p99_ms": 0.7158000091749273,
+    "over_imu_period_count": 0
+  },
+  "telemetry": [
+    {
+      "time_s": 0.0,
+      "wall_s": 0.0010332000092603266,
+      "memory_bytes": [
+        54087680,
+        546390016,
+        9379840,
+        4288512,
+        3461120,
+        491520
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "WARMUP",
+          "evaluations": 0,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "WARMUP",
+          "evaluations": 0,
+          "pending_replacements": 0
+        }
+      }
+    },
+    {
+      "time_s": 5.0,
+      "wall_s": 5.000660599966068,
+      "memory_bytes": [
+        54411264,
+        546390016,
+        39657472,
+        533245952,
+        39555072,
+        533159936
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "WARMUP",
+          "evaluations": 0,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "WARMUP",
+          "evaluations": 0,
+          "pending_replacements": 0
+        }
+      }
+    },
+    {
+      "time_s": 10.0,
+      "wall_s": 10.000883499975316,
+      "memory_bytes": [
+        54685696,
+        546390016,
+        39657472,
+        533245952,
+        39555072,
+        533159936
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "WARMUP",
+          "evaluations": 0,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "WARMUP",
+          "evaluations": 0,
+          "pending_replacements": 0
+        }
+      }
+    },
+    {
+      "time_s": 15.0,
+      "wall_s": 15.00037019996671,
+      "memory_bytes": [
+        54956032,
+        546390016,
+        39657472,
+        533245952,
+        39555072,
+        533159936
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "WARMUP",
+          "evaluations": 0,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "WARMUP",
+          "evaluations": 0,
+          "pending_replacements": 0
+        }
+      }
+    },
+    {
+      "time_s": 20.0,
+      "wall_s": 20.00271909998264,
+      "memory_bytes": [
+        56365056,
+        547700736,
+        40869888,
+        534278144,
+        39555072,
+        533159936
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 0
+        }
+      }
+    },
+    {
+      "time_s": 25.0,
+      "wall_s": 25.00147299998207,
+      "memory_bytes": [
+        56922112,
+        548212736,
+        46428160,
+        573898752,
+        40591360,
+        534192128
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 1,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 0
+        }
+      }
+    },
+    {
+      "time_s": 30.0,
+      "wall_s": 30.001992199977394,
+      "memory_bytes": [
+        56942592,
+        549273600,
+        48689152,
+        575262720,
+        45158400,
+        572338176
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 2,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 0
+        }
+      }
+    },
+    {
+      "time_s": 35.0,
+      "wall_s": 35.00152839999646,
+      "memory_bytes": [
+        57409536,
+        549900288,
+        48906240,
+        576479232,
+        45158400,
+        572338176
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 3,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 1
+        }
+      }
+    },
+    {
+      "time_s": 40.0,
+      "wall_s": 40.00154169998132,
+      "memory_bytes": [
+        56934400,
+        549289984,
+        49315840,
+        575500288,
+        47284224,
+        573755392
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 4,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 1
+        }
+      }
+    },
+    {
+      "time_s": 45.0,
+      "wall_s": 45.00170570000773,
+      "memory_bytes": [
+        57446400,
+        549867520,
+        49954816,
+        576458752,
+        47611904,
+        575033344
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 5,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 2
+        }
+      }
+    },
+    {
+      "time_s": 50.0,
+      "wall_s": 50.00122579996241,
+      "memory_bytes": [
+        56905728,
+        549289984,
+        49455104,
+        576331776,
+        47419392,
+        574214144
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 6,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 2
+        }
+      }
+    },
+    {
+      "time_s": 55.0,
+      "wall_s": 55.0017538999673,
+      "memory_bytes": [
+        57421824,
+        549863424,
+        49831936,
+        576540672,
+        48885760,
+        574836736
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 7,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 3
+        }
+      }
+    },
+    {
+      "time_s": 60.0,
+      "wall_s": 60.00161360000493,
+      "memory_bytes": [
+        56872960,
+        549171200,
+        49729536,
+        576237568,
+        48406528,
+        574275584
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 8,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 3
+        }
+      }
+    },
+    {
+      "time_s": 65.0,
+      "wall_s": 65.0023005999974,
+      "memory_bytes": [
+        56352768,
+        548663296,
+        48541696,
+        574443520,
+        48914432,
+        575418368
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 9,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 3
+        }
+      }
+    },
+    {
+      "time_s": 70.0,
+      "wall_s": 70.00203009997495,
+      "memory_bytes": [
+        56864768,
+        549171200,
+        49557504,
+        576008192,
+        48848896,
+        574877696
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 10,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 3
+        }
+      }
+    },
+    {
+      "time_s": 75.0,
+      "wall_s": 75.00163720001001,
+      "memory_bytes": [
+        56868864,
+        549171200,
+        49397760,
+        575741952,
+        48394240,
+        574210048
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 11,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 3
+        }
+      }
+    },
+    {
+      "time_s": 80.0,
+      "wall_s": 80.00142310000956,
+      "memory_bytes": [
+        57380864,
+        549679104,
+        49303552,
+        575578112,
+        48394240,
+        574210048
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 12,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 4
+        }
+      }
+    },
+    {
+      "time_s": 85.0,
+      "wall_s": 85.00156349997269,
+      "memory_bytes": [
+        56856576,
+        549171200,
+        49422336,
+        576073728,
+        48463872,
+        574251008
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 13,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 4
+        }
+      }
+    },
+    {
+      "time_s": 90.0,
+      "wall_s": 90.00195329997223,
+      "memory_bytes": [
+        57364480,
+        549679104,
+        49782784,
+        576462848,
+        48705536,
+        574877696
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 14,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 5
+        }
+      }
+    },
+    {
+      "time_s": 95.0,
+      "wall_s": 95.00172050000401,
+      "memory_bytes": [
+        56872960,
+        549171200,
+        49647616,
+        576393216,
+        48410624,
+        574734336
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 15,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 5
+        }
+      }
+    },
+    {
+      "time_s": 100.0,
+      "wall_s": 100.00186139997095,
+      "memory_bytes": [
+        57380864,
+        549679104,
+        49856512,
+        575799296,
+        48812032,
+        575250432
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 16,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 6
+        }
+      }
+    },
+    {
+      "time_s": 105.0,
+      "wall_s": 105.0020247999928,
+      "memory_bytes": [
+        56860672,
+        549171200,
+        49770496,
+        576233472,
+        48541696,
+        574332928
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 17,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 6
+        }
+      }
+    },
+    {
+      "time_s": 110.0,
+      "wall_s": 110.0022874000133,
+      "memory_bytes": [
+        56369152,
+        548663296,
+        48324608,
+        574144512,
+        48910336,
+        576155648
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 18,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 6
+        }
+      }
+    },
+    {
+      "time_s": 115.0,
+      "wall_s": 115.00156679999782,
+      "memory_bytes": [
+        56881152,
+        549171200,
+        49889280,
+        576471040,
+        48238592,
+        574550016
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 19,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 6
+        }
+      }
+    },
+    {
+      "time_s": 120.0,
+      "wall_s": 120.00142990000313,
+      "memory_bytes": [
+        56881152,
+        549171200,
+        49352704,
+        575729664,
+        48553984,
+        574398464
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 20,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 6
+        }
+      }
+    },
+    {
+      "time_s": 125.0,
+      "wall_s": 125.00161979999393,
+      "memory_bytes": [
+        57389056,
+        549679104,
+        49930240,
+        576544768,
+        48553984,
+        574398464
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 21,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 7
+        }
+      }
+    },
+    {
+      "time_s": 130.0,
+      "wall_s": 130.002024299989,
+      "memory_bytes": [
+        56864768,
+        549171200,
+        49868800,
+        576217088,
+        48340992,
+        574119936
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 22,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 7
+        }
+      }
+    },
+    {
+      "time_s": 135.0,
+      "wall_s": 135.00157879997278,
+      "memory_bytes": [
+        57372672,
+        549679104,
+        49688576,
+        576319488,
+        48500736,
+        575139840
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 23,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 8
+        }
+      }
+    },
+    {
+      "time_s": 140.0,
+      "wall_s": 140.00161139998818,
+      "memory_bytes": [
+        56881152,
+        549171200,
+        49348608,
+        575492096,
+        48824320,
+        575258624
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 24,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 8
+        }
+      }
+    },
+    {
+      "time_s": 145.0,
+      "wall_s": 145.0020710999961,
+      "memory_bytes": [
+        57389056,
+        549679104,
+        49438720,
+        575672320,
+        48881664,
+        574754816
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 25,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 9
+        }
+      }
+    },
+    {
+      "time_s": 150.0,
+      "wall_s": 150.00209909997648,
+      "memory_bytes": [
+        56872960,
+        549171200,
+        49864704,
+        576237568,
+        48381952,
+        574189568
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 26,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 9
+        }
+      }
+    },
+    {
+      "time_s": 155.0,
+      "wall_s": 155.00207340001361,
+      "memory_bytes": [
+        56881152,
+        549171200,
+        49893376,
+        576454656,
+        48832512,
+        574865408
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 27,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 9
+        }
+      }
+    },
+    {
+      "time_s": 160.0,
+      "wall_s": 160.0016164999688,
+      "memory_bytes": [
+        56893440,
+        549171200,
+        49872896,
+        576237568,
+        48521216,
+        574877696
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 28,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 9
+        }
+      }
+    },
+    {
+      "time_s": 165.0,
+      "wall_s": 165.00156409997726,
+      "memory_bytes": [
+        56893440,
+        549171200,
+        49541120,
+        576483328,
+        48320512,
+        574099456
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 29,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 9
+        }
+      }
+    },
+    {
+      "time_s": 170.0,
+      "wall_s": 170.00174939999124,
+      "memory_bytes": [
+        57401344,
+        549679104,
+        49569792,
+        576323584,
+        48320512,
+        574099456
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 30,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 10
+        }
+      }
+    },
+    {
+      "time_s": 175.0,
+      "wall_s": 175.00139419996412,
+      "memory_bytes": [
+        56877056,
+        549171200,
+        49893376,
+        576352256,
+        48508928,
+        574353408
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 31,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 10
+        }
+      }
+    },
+    {
+      "time_s": 180.0,
+      "wall_s": 180.00165340001695,
+      "memory_bytes": [
+        57384960,
+        549679104,
+        49860608,
+        576409600,
+        48689152,
+        574533632
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 32,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 11
+        }
+      }
+    },
+    {
+      "time_s": 185.0,
+      "wall_s": 185.00171340000816,
+      "memory_bytes": [
+        56893440,
+        549171200,
+        49889280,
+        576499712,
+        48427008,
+        574205952
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 33,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 11
+        }
+      }
+    },
+    {
+      "time_s": 190.0,
+      "wall_s": 190.00115329999244,
+      "memory_bytes": [
+        57405440,
+        549679104,
+        49442816,
+        576237568,
+        48754688,
+        574689280
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 34,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 12
+        }
+      }
+    },
+    {
+      "time_s": 195.0,
+      "wall_s": 195.00159050000366,
+      "memory_bytes": [
+        56889344,
+        549171200,
+        49680384,
+        576434176,
+        48566272,
+        574394368
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 35,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 12
+        }
+      }
+    },
+    {
+      "time_s": 200.0,
+      "wall_s": 200.00230509997346,
+      "memory_bytes": [
+        56393728,
+        548663296,
+        49897472,
+        576393216,
+        49016832,
+        575578112
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 36,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 12
+        }
+      }
+    },
+    {
+      "time_s": 205.0,
+      "wall_s": 205.00219739996828,
+      "memory_bytes": [
+        56901632,
+        549171200,
+        49930240,
+        576212992,
+        49983488,
+        576090112
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 37,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 12
+        }
+      }
+    },
+    {
+      "time_s": 210.0,
+      "wall_s": 210.00190510001266,
+      "memory_bytes": [
+        56901632,
+        549171200,
+        49938432,
+        576405504,
+        48492544,
+        574844928
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 38,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 12
+        }
+      }
+    },
+    {
+      "time_s": 215.0,
+      "wall_s": 215.00157989998115,
+      "memory_bytes": [
+        57409536,
+        549679104,
+        49909760,
+        576528384,
+        48492544,
+        574844928
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 39,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 13
+        }
+      }
+    },
+    {
+      "time_s": 220.0,
+      "wall_s": 220.00168539996957,
+      "memory_bytes": [
+        56885248,
+        549171200,
+        49881088,
+        576270336,
+        49360896,
+        575729664
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 40,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 13
+        }
+      }
+    },
+    {
+      "time_s": 225.0,
+      "wall_s": 225.00178059999598,
+      "memory_bytes": [
+        57393152,
+        549679104,
+        49934336,
+        576950272,
+        49475584,
+        575856640
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 41,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 14
+        }
+      }
+    },
+    {
+      "time_s": 230.0,
+      "wall_s": 230.00131929997588,
+      "memory_bytes": [
+        56905728,
+        549171200,
+        49913856,
+        576749568,
+        48578560,
+        574885888
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 42,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 14
+        }
+      }
+    },
+    {
+      "time_s": 235.0,
+      "wall_s": 235.00180699996417,
+      "memory_bytes": [
+        57421824,
+        549679104,
+        49946624,
+        576380928,
+        48959488,
+        575266816
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 43,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 15
+        }
+      }
+    },
+    {
+      "time_s": 240.0,
+      "wall_s": 240.0022314999951,
+      "memory_bytes": [
+        56913920,
+        549171200,
+        49958912,
+        576172032,
+        48316416,
+        574095360
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 44,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 15
+        }
+      }
+    },
+    {
+      "time_s": 245.0,
+      "wall_s": 245.0023549000034,
+      "memory_bytes": [
+        56406016,
+        548663296,
+        48566272,
+        574472192,
+        48877568,
+        575803392
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 45,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 15
+        }
+      }
+    },
+    {
+      "time_s": 250.0,
+      "wall_s": 250.00190440000733,
+      "memory_bytes": [
+        56913920,
+        549171200,
+        50040832,
+        576983040,
+        49852416,
+        576319488
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 46,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 15
+        }
+      }
+    },
+    {
+      "time_s": 255.0,
+      "wall_s": 255.0014198999852,
+      "memory_bytes": [
+        57425920,
+        549683200,
+        49934336,
+        576077824,
+        48549888,
+        574455808
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 47,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 15
+        }
+      }
+    },
+    {
+      "time_s": 260.0,
+      "wall_s": 260.0014948999742,
+      "memory_bytes": [
+        57421824,
+        549679104,
+        50032640,
+        576876544,
+        48549888,
+        574455808
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 48,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 16
+        }
+      }
+    },
+    {
+      "time_s": 265.0,
+      "wall_s": 265.0013507999829,
+      "memory_bytes": [
+        56897536,
+        549171200,
+        49496064,
+        576204800,
+        48590848,
+        574947328
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 49,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 16
+        }
+      }
+    },
+    {
+      "time_s": 270.0,
+      "wall_s": 270.0015901000006,
+      "memory_bytes": [
+        57409536,
+        549679104,
+        49508352,
+        576688128,
+        48754688,
+        575115264
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 50,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 17
+        }
+      }
+    },
+    {
+      "time_s": 275.0,
+      "wall_s": 275.0017901000101,
+      "memory_bytes": [
+        56922112,
+        549171200,
+        50053120,
+        576389120,
+        49487872,
+        575578112
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 51,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 17
+        }
+      }
+    },
+    {
+      "time_s": 280.0,
+      "wall_s": 280.0018973000115,
+      "memory_bytes": [
+        57950208,
+        550297600,
+        49643520,
+        576049152,
+        48586752,
+        574390272
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 52,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 18
+        }
+      }
+    },
+    {
+      "time_s": 285.0,
+      "wall_s": 285.0014798999764,
+      "memory_bytes": [
+        57937920,
+        550297600,
+        49733632,
+        576192512,
+        49930240,
+        576458752
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 53,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 18
+        }
+      }
+    },
+    {
+      "time_s": 290.0,
+      "wall_s": 290.00245229998836,
+      "memory_bytes": [
+        56414208,
+        548663296,
+        48721920,
+        575033344,
+        48758784,
+        575586304
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 54,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 18
+        }
+      }
+    },
+    {
+      "time_s": 295.0,
+      "wall_s": 295.001424499962,
+      "memory_bytes": [
+        57434112,
+        549683200,
+        49876992,
+        576249856,
+        48508928,
+        574287872
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 55,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 18
+        }
+      }
+    },
+    {
+      "time_s": 300.0,
+      "wall_s": 300.0012478000135,
+      "memory_bytes": [
+        57655296,
+        550371328,
+        49913856,
+        577003520,
+        48386048,
+        574234624
+      ],
+      "allocation_batches": 0,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 56,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 18
+        }
+      }
+    },
+    {
+      "time_s": 305.0,
+      "wall_s": 305.00151450000703,
+      "memory_bytes": [
+        57757696,
+        549847040,
+        50208768,
+        576598016,
+        48549888,
+        574345216
+      ],
+      "allocation_batches": 80,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 57,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 19
+        }
+      }
+    },
+    {
+      "time_s": 310.0,
+      "wall_s": 310.0017540999688,
+      "memory_bytes": [
+        57225216,
+        549367808,
+        49508352,
+        575746048,
+        48599040,
+        574922752
+      ],
+      "allocation_batches": 161,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 58,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 19
+        }
+      }
+    },
+    {
+      "time_s": 315.0,
+      "wall_s": 315.0015687000123,
+      "memory_bytes": [
+        57761792,
+        549847040,
+        50200576,
+        576225280,
+        48799744,
+        575287296
+      ],
+      "allocation_batches": 241,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 59,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 20
+        }
+      }
+    },
+    {
+      "time_s": 320.0,
+      "wall_s": 320.0011117999675,
+      "memory_bytes": [
+        57765888,
+        549855232,
+        49889280,
+        576401408,
+        48844800,
+        575205376
+      ],
+      "allocation_batches": 322,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 60,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 20
+        }
+      }
+    },
+    {
+      "time_s": 325.0,
+      "wall_s": 325.0016164999688,
+      "memory_bytes": [
+        57229312,
+        549367808,
+        50196480,
+        576446464,
+        49102848,
+        575492096
+      ],
+      "allocation_batches": 402,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 61,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 21
+        }
+      }
+    },
+    {
+      "time_s": 330.0,
+      "wall_s": 330.00169790000655,
+      "memory_bytes": [
+        57733120,
+        549883904,
+        49909760,
+        576344064,
+        48607232,
+        574935040
+      ],
+      "allocation_batches": 483,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 62,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 21
+        }
+      }
+    },
+    {
+      "time_s": 335.0,
+      "wall_s": 335.0019463999779,
+      "memory_bytes": [
+        56705024,
+        548888576,
+        48955392,
+        574722048,
+        49086464,
+        575655936
+      ],
+      "allocation_batches": 563,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 63,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 21
+        }
+      }
+    },
+    {
+      "time_s": 340.0,
+      "wall_s": 340.00208289996954,
+      "memory_bytes": [
+        57245696,
+        549441536,
+        49446912,
+        575565824,
+        48807936,
+        574603264
+      ],
+      "allocation_batches": 644,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 64,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 21
+        }
+      }
+    },
+    {
+      "time_s": 345.0,
+      "wall_s": 345.00173199997516,
+      "memory_bytes": [
+        57212928,
+        549400576,
+        50221056,
+        576294912,
+        49963008,
+        576200704
+      ],
+      "allocation_batches": 724,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 65,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 21
+        }
+      }
+    },
+    {
+      "time_s": 350.0,
+      "wall_s": 350.0015468999627,
+      "memory_bytes": [
+        58781696,
+        551084032,
+        49946624,
+        576102400,
+        49963008,
+        576200704
+      ],
+      "allocation_batches": 805,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 66,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 22
+        }
+      }
+    },
+    {
+      "time_s": 355.0,
+      "wall_s": 355.0014083000133,
+      "memory_bytes": [
+        57266176,
+        549339136,
+        50196480,
+        576667648,
+        50147328,
+        576385024
+      ],
+      "allocation_batches": 885,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 67,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 22
+        }
+      }
+    },
+    {
+      "time_s": 360.0,
+      "wall_s": 360.0017877999926,
+      "memory_bytes": [
+        57245696,
+        549433344,
+        50241536,
+        576249856,
+        50208768,
+        576446464
+      ],
+      "allocation_batches": 966,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 68,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 23
+        }
+      }
+    },
+    {
+      "time_s": 365.0,
+      "wall_s": 365.00179409998236,
+      "memory_bytes": [
+        57253888,
+        549441536,
+        49786880,
+        575905792,
+        48619520,
+        574345216
+      ],
+      "allocation_batches": 1046,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 69,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 23
+        }
+      }
+    },
+    {
+      "time_s": 370.0,
+      "wall_s": 370.00178089999827,
+      "memory_bytes": [
+        57241600,
+        549339136,
+        50167808,
+        576552960,
+        49029120,
+        574758912
+      ],
+      "allocation_batches": 1127,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 70,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 24
+        }
+      }
+    },
+    {
+      "time_s": 375.0,
+      "wall_s": 375.00240709999343,
+      "memory_bytes": [
+        57225216,
+        549367808,
+        49766400,
+        576483328,
+        48832512,
+        574623744
+      ],
+      "allocation_batches": 1207,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 71,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 24
+        }
+      }
+    },
+    {
+      "time_s": 380.0,
+      "wall_s": 380.0018257999909,
+      "memory_bytes": [
+        57778176,
+        550469632,
+        50188288,
+        577069056,
+        48992256,
+        574881792
+      ],
+      "allocation_batches": 1288,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 72,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 24
+        }
+      }
+    },
+    {
+      "time_s": 385.0,
+      "wall_s": 385.00126479996834,
+      "memory_bytes": [
+        57741312,
+        550502400,
+        50081792,
+        576155648,
+        48705536,
+        574431232
+      ],
+      "allocation_batches": 1368,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 73,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 24
+        }
+      }
+    },
+    {
+      "time_s": 390.0,
+      "wall_s": 390.0012866000179,
+      "memory_bytes": [
+        57253888,
+        549404672,
+        49676288,
+        575610880,
+        50098176,
+        576323584
+      ],
+      "allocation_batches": 1449,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 74,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 24
+        }
+      }
+    },
+    {
+      "time_s": 395.0,
+      "wall_s": 395.001701399975,
+      "memory_bytes": [
+        57765888,
+        549949440,
+        50274304,
+        576917504,
+        50098176,
+        576323584
+      ],
+      "allocation_batches": 1529,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 75,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 25
+        }
+      }
+    },
+    {
+      "time_s": 400.0,
+      "wall_s": 400.00138560001506,
+      "memory_bytes": [
+        57282560,
+        549339136,
+        50167808,
+        577208320,
+        49143808,
+        575533056
+      ],
+      "allocation_batches": 1609,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 76,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 25
+        }
+      }
+    },
+    {
+      "time_s": 405.0,
+      "wall_s": 405.00145539996447,
+      "memory_bytes": [
+        57671680,
+        549683200,
+        50184192,
+        576692224,
+        48558080,
+        574398464
+      ],
+      "allocation_batches": 1690,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 77,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 26
+        }
+      }
+    },
+    {
+      "time_s": 410.0,
+      "wall_s": 410.0018956999993,
+      "memory_bytes": [
+        57634816,
+        549711872,
+        49897472,
+        575696896,
+        48693248,
+        574464000
+      ],
+      "allocation_batches": 1770,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 78,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 26
+        }
+      }
+    },
+    {
+      "time_s": 415.0,
+      "wall_s": 415.0018351000035,
+      "memory_bytes": [
+        57634816,
+        549679104,
+        50139136,
+        576495616,
+        49012736,
+        574779392
+      ],
+      "allocation_batches": 1851,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 79,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 27
+        }
+      }
+    },
+    {
+      "time_s": 420.0,
+      "wall_s": 420.00114060001215,
+      "memory_bytes": [
+        57659392,
+        550842368,
+        49602560,
+        576020480,
+        48865280,
+        574726144
+      ],
+      "allocation_batches": 1932,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 80,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 27
+        }
+      }
+    },
+    {
+      "time_s": 425.0,
+      "wall_s": 425.00181280000834,
+      "memory_bytes": [
+        56623104,
+        548663296,
+        48824320,
+        574627840,
+        49029120,
+        575143936
+      ],
+      "allocation_batches": 2012,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 81,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 27
+        }
+      }
+    },
+    {
+      "time_s": 430.0,
+      "wall_s": 430.001730399963,
+      "memory_bytes": [
+        58159104,
+        550297600,
+        49963008,
+        576532480,
+        48488448,
+        574255104
+      ],
+      "allocation_batches": 2093,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 82,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 27
+        }
+      }
+    },
+    {
+      "time_s": 435.0,
+      "wall_s": 435.00175639998633,
+      "memory_bytes": [
+        57131008,
+        549171200,
+        49483776,
+        575778816,
+        48521216,
+        574218240
+      ],
+      "allocation_batches": 2173,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 83,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 27
+        }
+      }
+    },
+    {
+      "time_s": 440.0,
+      "wall_s": 440.0016638999805,
+      "memory_bytes": [
+        58163200,
+        550297600,
+        50114560,
+        576491520,
+        48521216,
+        574218240
+      ],
+      "allocation_batches": 2253,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 84,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 28
+        }
+      }
+    },
+    {
+      "time_s": 445.0,
+      "wall_s": 445.00120240001706,
+      "memory_bytes": [
+        57634816,
+        549789696,
+        49676288,
+        576323584,
+        48705536,
+        574464000
+      ],
+      "allocation_batches": 2334,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 85,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 28
+        }
+      }
+    },
+    {
+      "time_s": 450.0,
+      "wall_s": 450.0015140000032,
+      "memory_bytes": [
+        58142720,
+        550297600,
+        49467392,
+        576421888,
+        48914432,
+        574771200
+      ],
+      "allocation_batches": 2415,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 86,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 29
+        }
+      }
+    },
+    {
+      "time_s": 455.0,
+      "wall_s": 455.00144560000626,
+      "memory_bytes": [
+        58163200,
+        550297600,
+        49491968,
+        575721472,
+        48902144,
+        574980096
+      ],
+      "allocation_batches": 2495,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 87,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 29
+        }
+      }
+    },
+    {
+      "time_s": 460.0,
+      "wall_s": 460.0016050999984,
+      "memory_bytes": [
+        57643008,
+        549679104,
+        49864704,
+        575705088,
+        49025024,
+        575074304
+      ],
+      "allocation_batches": 2576,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 88,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 30
+        }
+      }
+    },
+    {
+      "time_s": 465.0,
+      "wall_s": 465.00167309999233,
+      "memory_bytes": [
+        57126912,
+        549171200,
+        49647616,
+        575909888,
+        48697344,
+        574455808
+      ],
+      "allocation_batches": 2656,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 89,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 30
+        }
+      }
+    },
+    {
+      "time_s": 470.0,
+      "wall_s": 470.0019372999668,
+      "memory_bytes": [
+        56631296,
+        548663296,
+        49676288,
+        575684608,
+        49061888,
+        575447040
+      ],
+      "allocation_batches": 2737,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 90,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 30
+        }
+      }
+    },
+    {
+      "time_s": 475.0,
+      "wall_s": 475.00146040000254,
+      "memory_bytes": [
+        57139200,
+        549171200,
+        49561600,
+        576274432,
+        49049600,
+        574926848
+      ],
+      "allocation_batches": 2817,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 91,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 30
+        }
+      }
+    },
+    {
+      "time_s": 480.0,
+      "wall_s": 480.0018524999614,
+      "memory_bytes": [
+        57659392,
+        549683200,
+        49459200,
+        575856640,
+        50020352,
+        576352256
+      ],
+      "allocation_batches": 2898,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 92,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 30
+        }
+      }
+    },
+    {
+      "time_s": 485.0,
+      "wall_s": 485.0014986000024,
+      "memory_bytes": [
+        57671680,
+        549711872,
+        49958912,
+        576339968,
+        50020352,
+        576352256
+      ],
+      "allocation_batches": 2978,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 93,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 31
+        }
+      }
+    },
+    {
+      "time_s": 490.0,
+      "wall_s": 490.00170019996585,
+      "memory_bytes": [
+        57147392,
+        549187584,
+        49909760,
+        576462848,
+        49041408,
+        575004672
+      ],
+      "allocation_batches": 3059,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 94,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 31
+        }
+      }
+    },
+    {
+      "time_s": 495.0,
+      "wall_s": 495.00157530000433,
+      "memory_bytes": [
+        58175488,
+        550313984,
+        49680384,
+        576266240,
+        49098752,
+        575057920
+      ],
+      "allocation_batches": 3140,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 95,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 32
+        }
+      }
+    },
+    {
+      "time_s": 500.0,
+      "wall_s": 500.0019345000037,
+      "memory_bytes": [
+        57167872,
+        549187584,
+        49946624,
+        576380928,
+        48717824,
+        574439424
+      ],
+      "allocation_batches": 3220,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 96,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 32
+        }
+      }
+    },
+    {
+      "time_s": 505.0,
+      "wall_s": 505.00184480001917,
+      "memory_bytes": [
+        58195968,
+        550313984,
+        49958912,
+        576253952,
+        49016832,
+        574742528
+      ],
+      "allocation_batches": 3301,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 97,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 33
+        }
+      }
+    },
+    {
+      "time_s": 510.0,
+      "wall_s": 510.0016627999721,
+      "memory_bytes": [
+        57667584,
+        549699584,
+        49770496,
+        576385024,
+        49065984,
+        575098880
+      ],
+      "allocation_batches": 3381,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 98,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 33
+        }
+      }
+    },
+    {
+      "time_s": 515.0,
+      "wall_s": 515.002336399979,
+      "memory_bytes": [
+        56659968,
+        548679680,
+        50114560,
+        576454656,
+        49016832,
+        575750144
+      ],
+      "allocation_batches": 3462,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 99,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 33
+        }
+      }
+    },
+    {
+      "time_s": 520.0,
+      "wall_s": 520.0020447999705,
+      "memory_bytes": [
+        57171968,
+        549187584,
+        49979392,
+        576286720,
+        48709632,
+        574476288
+      ],
+      "allocation_batches": 3542,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 100,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 33
+        }
+      }
+    },
+    {
+      "time_s": 525.0,
+      "wall_s": 525.0016654999927,
+      "memory_bytes": [
+        57683968,
+        549699584,
+        49643520,
+        575963136,
+        50106368,
+        576520192
+      ],
+      "allocation_batches": 3623,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 101,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 33
+        }
+      }
+    },
+    {
+      "time_s": 530.0,
+      "wall_s": 530.001331300009,
+      "memory_bytes": [
+        57683968,
+        549695488,
+        49491968,
+        575647744,
+        50106368,
+        576520192
+      ],
+      "allocation_batches": 3704,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 102,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 34
+        }
+      }
+    },
+    {
+      "time_s": 535.0,
+      "wall_s": 535.0017544999719,
+      "memory_bytes": [
+        57159680,
+        549187584,
+        50155520,
+        576663552,
+        48730112,
+        574431232
+      ],
+      "allocation_batches": 3784,
+      "services": {
+        "normal": {
+          "status": "PENDING_RESULT",
+          "evaluations": 103,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "PENDING_RESULT",
+          "evaluations": 0,
+          "pending_replacements": 34
+        }
+      }
+    },
+    {
+      "time_s": 540.0,
+      "wall_s": 540.0005689999671,
+      "memory_bytes": [
+        57163776,
+        549187584,
+        48939008,
+        575279104,
+        48934912,
+        574685184
+      ],
+      "allocation_batches": 3864,
+      "services": {
+        "normal": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 104,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 0,
+          "pending_replacements": 34
+        }
+      }
+    },
+    {
+      "time_s": 545.0,
+      "wall_s": 545.000410299981,
+      "memory_bytes": [
+        57163776,
+        549187584,
+        48939008,
+        575279104,
+        49119232,
+        575430656
+      ],
+      "allocation_batches": 3864,
+      "services": {
+        "normal": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 104,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 0,
+          "pending_replacements": 34
+        }
+      }
+    },
+    {
+      "time_s": 550.0,
+      "wall_s": 550.0005132000078,
+      "memory_bytes": [
+        57163776,
+        549187584,
+        48939008,
+        575279104,
+        49119232,
+        575430656
+      ],
+      "allocation_batches": 3864,
+      "services": {
+        "normal": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 104,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 0,
+          "pending_replacements": 34
+        }
+      }
+    },
+    {
+      "time_s": 555.0,
+      "wall_s": 555.0008459999808,
+      "memory_bytes": [
+        57163776,
+        549187584,
+        48939008,
+        575279104,
+        49119232,
+        575430656
+      ],
+      "allocation_batches": 3864,
+      "services": {
+        "normal": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 104,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 0,
+          "pending_replacements": 34
+        }
+      }
+    },
+    {
+      "time_s": 560.0,
+      "wall_s": 560.0003280999954,
+      "memory_bytes": [
+        57167872,
+        549187584,
+        48939008,
+        575279104,
+        49119232,
+        575430656
+      ],
+      "allocation_batches": 3864,
+      "services": {
+        "normal": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 104,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 0,
+          "pending_replacements": 34
+        }
+      }
+    },
+    {
+      "time_s": 565.0,
+      "wall_s": 565.0007461999776,
+      "memory_bytes": [
+        57167872,
+        549187584,
+        48939008,
+        575279104,
+        49119232,
+        575430656
+      ],
+      "allocation_batches": 3864,
+      "services": {
+        "normal": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 104,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 0,
+          "pending_replacements": 34
+        }
+      }
+    },
+    {
+      "time_s": 570.0,
+      "wall_s": 570.0003826000029,
+      "memory_bytes": [
+        57167872,
+        549187584,
+        48939008,
+        575279104,
+        49119232,
+        575430656
+      ],
+      "allocation_batches": 3864,
+      "services": {
+        "normal": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 104,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 0,
+          "pending_replacements": 34
+        }
+      }
+    },
+    {
+      "time_s": 575.0,
+      "wall_s": 575.0007361000171,
+      "memory_bytes": [
+        57167872,
+        549187584,
+        48939008,
+        575279104,
+        49119232,
+        575430656
+      ],
+      "allocation_batches": 3864,
+      "services": {
+        "normal": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 104,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 0,
+          "pending_replacements": 34
+        }
+      }
+    },
+    {
+      "time_s": 580.0,
+      "wall_s": 580.0003104999778,
+      "memory_bytes": [
+        57167872,
+        549187584,
+        48939008,
+        575279104,
+        49119232,
+        575430656
+      ],
+      "allocation_batches": 3864,
+      "services": {
+        "normal": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 104,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 0,
+          "pending_replacements": 34
+        }
+      }
+    },
+    {
+      "time_s": 585.0,
+      "wall_s": 585.000491600018,
+      "memory_bytes": [
+        57167872,
+        549187584,
+        48939008,
+        575279104,
+        49119232,
+        575430656
+      ],
+      "allocation_batches": 3864,
+      "services": {
+        "normal": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 104,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 0,
+          "pending_replacements": 34
+        }
+      }
+    },
+    {
+      "time_s": 590.0,
+      "wall_s": 590.0005423999974,
+      "memory_bytes": [
+        57167872,
+        549187584,
+        48939008,
+        575279104,
+        49119232,
+        575430656
+      ],
+      "allocation_batches": 3864,
+      "services": {
+        "normal": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 104,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 0,
+          "pending_replacements": 34
+        }
+      }
+    },
+    {
+      "time_s": 595.0,
+      "wall_s": 595.0004093999742,
+      "memory_bytes": [
+        57167872,
+        549187584,
+        48939008,
+        575279104,
+        49119232,
+        575430656
+      ],
+      "allocation_batches": 3864,
+      "services": {
+        "normal": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 104,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 0,
+          "pending_replacements": 34
+        }
+      }
+    },
+    {
+      "time_s": 600.0,
+      "wall_s": 600.0008147999761,
+      "memory_bytes": [
+        57192448,
+        549224448,
+        48939008,
+        575279104,
+        49119232,
+        575430656
+      ],
+      "allocation_batches": 3864,
+      "services": {
+        "normal": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 104,
+          "pending_replacements": 0
+        },
+        "delayed": {
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "evaluations": 0,
+          "pending_replacements": 34
+        }
+      }
+    }
+  ],
+  "services": {
+    "normal": {
+      "report": {
+        "status": "UNAVAILABLE_REFERENCE_SOURCE",
+        "available": false,
+        "latched": true,
+        "evaluations": 104,
+        "alarms": 0,
+        "maximum_buffered_samples": 4001,
+        "maximum_evaluation_wall_s": 1.8770948999444954,
+        "last_failure": {
+          "time_s": 540.0,
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "available": false,
+          "reason": "Reference source or epoch changed",
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+        "execution_model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+        "numeric_ring_capacity": 4001,
+        "retained_python_sensor_samples": 0,
+        "generation": 2,
+        "submissions": 104,
+        "dispatches": 104,
+        "completed": 104,
+        "discarded_results": 0,
+        "deadlines_missed": 0,
+        "expired_conclusions": 3,
+        "pending_replacements": 0,
+        "maximum_pending_jobs": 0,
+        "maximum_inflight_jobs": 1,
+        "maximum_callback_wall_s": 0.005790300027001649,
+        "accepted_metadata": {
+          "actor_pid": 18088,
+          "job_id": 104,
+          "generation": 0,
+          "window_start_s": 515.0,
+          "window_end_s": 535.0,
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+        },
+        "closed": true,
+        "owned_worker_pid": 46028,
+        "cleanup": {
+          "worker_reaped": true,
+          "receiver_reaped": true,
+          "receiver_error": null,
+          "close_wall_s": 0.005086500023026019
+        },
+        "cancelled_at_close": {
+          "running": null,
+          "pending": null
+        },
+        "last_sim_status": "UNAVAILABLE_REFERENCE_SOURCE",
+        "last_sim_available": false
+      },
+      "audit": {
+        "accepted_count": 104,
+        "accepted_status_counts": {
+          "NO_CHANGE_EVIDENCE": 3,
+          "UNAVAILABLE_LOCAL_MODEL": 101
+        },
+        "fresh_identity": true,
+        "no_acceptance_after_source_fault": true,
+        "source_failure_at_declared_time": true,
+        "alarm_only": true,
+        "expired_conclusions": 3,
+        "discarded_late_results": 0,
+        "discarded_source_invalid_results": 0
+      },
+      "stages": {
+        "complete_callback": {
+          "count": 120001,
+          "p50_ms": 0.0989,
+          "p99_ms": 0.2218,
+          "maximum_ms": 5.8599,
+          "maximum_cpu_ms": 15.625
+        }
+      },
+      "top_callbacks": [
+        {
+          "time_s": 315.34,
+          "stage": "complete_callback",
+          "started_ns": 343018723887400,
+          "elapsed_ns": 5859900,
+          "cpu_ns": 0,
+          "overlapping_gc": [
+            {
+              "started_ns": 343018723978000,
+              "ended_ns": 343018729727000,
+              "generation": 2,
+              "collected": 794,
+              "duration_ms": 5.749
+            }
+          ]
+        },
+        {
+          "time_s": 105.0,
+          "stage": "complete_callback",
+          "started_ns": 342808383662200,
+          "elapsed_ns": 1528700,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 70.0,
+          "stage": "complete_callback",
+          "started_ns": 342773383672100,
+          "elapsed_ns": 1489700,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 334.09,
+          "stage": "complete_callback",
+          "started_ns": 343037474133000,
+          "elapsed_ns": 1484900,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 375.0,
+          "stage": "complete_callback",
+          "started_ns": 343078384183100,
+          "elapsed_ns": 1418000,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 20.0,
+          "stage": "complete_callback",
+          "started_ns": 342723383667400,
+          "elapsed_ns": 1381400,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 30.0,
+          "stage": "complete_callback",
+          "started_ns": 342733383682500,
+          "elapsed_ns": 1301000,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 435.0,
+          "stage": "complete_callback",
+          "started_ns": 343138383784500,
+          "elapsed_ns": 1295000,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 365.0,
+          "stage": "complete_callback",
+          "started_ns": 343068383691000,
+          "elapsed_ns": 1289200,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 75.0,
+          "stage": "complete_callback",
+          "started_ns": 342778383670300,
+          "elapsed_ns": 1277000,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        }
+      ],
+      "phases": {
+        "concurrent": {
+          "count": 60000,
+          "p50_ms": 0.0993,
+          "p99_ms": 0.2068010000000002,
+          "maximum_ms": 1.5287,
+          "over_target_count": 0
+        },
+        "allocation_load": {
+          "count": 48000,
+          "p50_ms": 0.1005,
+          "p99_ms": 0.2469,
+          "maximum_ms": 5.8599,
+          "over_target_count": 1
+        },
+        "source_fault": {
+          "count": 12001,
+          "p50_ms": 0.0807,
+          "p99_ms": 0.1832,
+          "maximum_ms": 0.3326,
+          "over_target_count": 0
+        }
+      },
+      "timing_count": 120001
+    },
+    "delayed": {
+      "report": {
+        "status": "UNAVAILABLE_REFERENCE_SOURCE",
+        "available": false,
+        "latched": true,
+        "evaluations": 0,
+        "alarms": 0,
+        "maximum_buffered_samples": 4001,
+        "maximum_evaluation_wall_s": 0.0,
+        "last_failure": {
+          "time_s": 540.0,
+          "status": "UNAVAILABLE_REFERENCE_SOURCE",
+          "available": false,
+          "reason": "Reference source or epoch changed",
+          "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+        },
+        "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+        "execution_model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+        "numeric_ring_capacity": 4001,
+        "retained_python_sensor_samples": 0,
+        "generation": 2,
+        "submissions": 104,
+        "dispatches": 58,
+        "completed": 58,
+        "discarded_results": 58,
+        "deadlines_missed": 69,
+        "expired_conclusions": 0,
+        "pending_replacements": 34,
+        "maximum_pending_jobs": 1,
+        "maximum_inflight_jobs": 1,
+        "maximum_callback_wall_s": 0.0005152999656274915,
+        "accepted_metadata": null,
+        "closed": true,
+        "owned_worker_pid": 17368,
+        "cleanup": {
+          "worker_reaped": true,
+          "receiver_reaped": true,
+          "receiver_error": null,
+          "close_wall_s": 0.0055389999761246145
+        },
+        "cancelled_at_close": {
+          "running": null,
+          "pending": null
+        },
+        "last_sim_status": "UNAVAILABLE_REFERENCE_SOURCE",
+        "last_sim_available": false
+      },
+      "audit": {
+        "accepted_count": 0,
+        "accepted_status_counts": {},
+        "fresh_identity": true,
+        "no_acceptance_after_source_fault": true,
+        "source_failure_at_declared_time": true,
+        "alarm_only": true,
+        "expired_conclusions": 0,
+        "discarded_late_results": 57,
+        "discarded_source_invalid_results": 1
+      },
+      "stages": {
+        "complete_callback": {
+          "count": 120001,
+          "p50_ms": 0.0615,
+          "p99_ms": 0.1259,
+          "maximum_ms": 1.6577,
+          "maximum_cpu_ms": 15.625
+        }
+      },
+      "top_callbacks": [
+        {
+          "time_s": 24.005,
+          "stage": "complete_callback",
+          "started_ns": 342727389289600,
+          "elapsed_ns": 1657700,
+          "cpu_ns": 15625000,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 20.0,
+          "stage": "complete_callback",
+          "started_ns": 342723385058600,
+          "elapsed_ns": 1259300,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 65.0,
+          "stage": "complete_callback",
+          "started_ns": 342768384694400,
+          "elapsed_ns": 1211800,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 515.0,
+          "stage": "complete_callback",
+          "started_ns": 343218384754900,
+          "elapsed_ns": 1163800,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 200.0,
+          "stage": "complete_callback",
+          "started_ns": 342903384741800,
+          "elapsed_ns": 1149500,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 245.0,
+          "stage": "complete_callback",
+          "started_ns": 342948384833100,
+          "elapsed_ns": 1114600,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 91.48,
+          "stage": "complete_callback",
+          "started_ns": 342794863832700,
+          "elapsed_ns": 1055900,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 110.0,
+          "stage": "complete_callback",
+          "started_ns": 342813384869800,
+          "elapsed_ns": 1018300,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 470.0,
+          "stage": "complete_callback",
+          "started_ns": 343173384527300,
+          "elapsed_ns": 1013200,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        },
+        {
+          "time_s": 37.625,
+          "stage": "complete_callback",
+          "started_ns": 342741008783600,
+          "elapsed_ns": 1009000,
+          "cpu_ns": 0,
+          "overlapping_gc": []
+        }
+      ],
+      "phases": {
+        "concurrent": {
+          "count": 60000,
+          "p50_ms": 0.0619,
+          "p99_ms": 0.1265,
+          "maximum_ms": 1.6577,
+          "over_target_count": 0
+        },
+        "allocation_load": {
+          "count": 48000,
+          "p50_ms": 0.0633,
+          "p99_ms": 0.1276,
+          "maximum_ms": 1.1638,
+          "over_target_count": 0
+        },
+        "source_fault": {
+          "count": 12001,
+          "p50_ms": 0.0443,
+          "p99_ms": 0.1025,
+          "maximum_ms": 0.2116,
+          "over_target_count": 0
+        }
+      },
+      "timing_count": 120001
+    }
+  },
+  "memory_peak_growth_bytes": [
+    1900544,
+    1912832,
+    921600,
+    1478656,
+    1654784,
+    2121728
+  ],
+  "functional_checks": {
+    "complete_run": true,
+    "gc_unchanged_and_capture_bounded": true,
+    "load_exercised_and_reaped": false,
+    "memory_samples_complete": true,
+    "memory_growth_bounded": true,
+    "normal_lifecycle": true,
+    "normal_bounded": true,
+    "normal_source_and_identity": true,
+    "delayed_lifecycle": true,
+    "delayed_bounded": true,
+    "delayed_source_and_identity": true,
+    "normal_real_computation_and_expiry": true,
+    "delayed_backpressure_and_refusal": true,
+    "both_declared_services": true,
+    "source_unchanged": true
+  },
+  "functional_checks_passed": false,
+  "finite_latency_targets_met": false,
+  "artifact_sha256": {
+    "delayed-reference.jsonl": "38abe78f36b67c97a8ef180c6ec2da7e99523655df56cba18dd2c01dda703b6d",
+    "delayed-shadow.jsonl": "3af1909cf5e70daa53947415463405c3ee7b2121a1b565244122f950c9af3cb7",
+    "delayed-timings.npy": "d0ae7ad55e9f30a629c91bd3a05afeea438a9c9d3ee819cf68ddea97a0227b7e",
+    "gc-intervals.npy": "9141d906c03b4c693bf67afac83bb439a8b3fa5431677a2fbed47c76a287f226",
+    "normal-reference.jsonl": "38abe78f36b67c97a8ef180c6ec2da7e99523655df56cba18dd2c01dda703b6d",
+    "normal-shadow.jsonl": "319f4e737673f11a26b3da4897e2de7e631a1f41658f25f12fc95b37a6107cc5",
+    "normal-timings.npy": "6bf1fa69df210db3fe26d036368b83da56926457233467dccc5431ad9742074c",
+    "packets.f64": "8022e223c337271cb6be4bcb55057c61fe89ab25710e3270829b32f60c0dd2c7",
+    "release-lag.npy": "f9bee577c2fea766c9db42d7222a60881692bc2034c91ff97f604398c65d2767",
+    "source.zip": "64c12b70b1e6f05568f6892e1f99ce01439b1d7f18051f1844363308c624450d",
+    "telemetry.jsonl": "a891fd614147c31b3b70286c4b6eb4b26c8a44806adbcc5a1a12a90fc0c01223"
+  },
+  "raw_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-shadow-stress\\stress-7c849b1026ca4f719b77a97a11fb9e56\\manifest.json",
+  "raw_manifest_sha256": "efb0c58151b7050397a490e574e09b22e7c98dffda21240fa045e791b746cc91",
+  "source_unchanged_through_frozen_campaign": true,
+  "publication_source_matches_measured_source": false,
+  "post_campaign_changes": [
+    "tests/unit/test_heading_shadow_stress.py",
+    "tools/accept_heading_shadow_stress.py",
+    "tools/heading_shadow_stress_support.py"
+  ],
+  "production_runtime_unchanged_since_campaign": true,
+  "raw_packet_file_matches_stream_hash": true,
+  "validation": {
+    "pre_campaign_related_tests_passed": 11,
+    "post_campaign_unique_related_tests_passed": 13,
+    "failed_tests": 0,
+    "ruff": "PASS, three added or modified Python files",
+    "physical_trials": 0,
+    "formal_attempts": 1,
+    "formal_retries": 0,
+    "post_result_threshold_changes": 0,
+    "corrected_load_long_run_completed": false,
+    "corrected_load_short_test": "1.1 s, >=20 batches; PASS",
+    "hard_realtime_verified": false
+  },
+  "post_campaign_load_fix": {
+    "new_opt_in_schedule": "ABSOLUTE_SLEEP_V2",
+    "historical_default": "RELATIVE_EVENT_WAIT_V1",
+    "full_stress_acceptance": "NOT_YET_RUN",
+    "meaning": "Short cadence verification does not replace or reclassify the failed campaign."
+  },
+  "prior_campaigns_unchanged": {
+    "numeric_only_short_latency": "NUMERIC_ONLY_SHADOW_LATENCY_PASS",
+    "packed_latency": "PACKED_SHADOW_LATENCY_TARGET_NOT_MET",
+    "async": "ASYNC_HEADING_SHADOW_FAIL (7/8)"
+  },
+  "publication_source_sha256": {
+    ".gitattributes": "4de4b2b8f350e17b14f13a33e5855652997796b6845d49c93a150f730652f3d7",
+    "tools/heading_shadow_stress_support.py": "7179ed5ee2da9ccb9baf29ea06203a34b3cc32d04953a4f7478924b0cae34543",
+    "tools/accept_heading_shadow_stress.py": "cd11c36509a2819e8f91cc74d621420b308a6a7050eab463031ef9a680f1ebba",
+    "tests/unit/test_heading_shadow_stress.py": "30be5d65a45b329c7260ec42494e8a64fd3d0830478bc12596ae6835dd5626b1",
+    "configs/autonomy/heading_shadow_stress_v1.json": "ae45ff9c4a2ce5df758ada571aee761eaba0035e365a3239501208234f319665",
+    "docs/navigation/heading_shadow_stress_protocol.md": "df782774a5f40e981766b68e4164c38c1ffddba2a3365f8d6c81b1d10dc32062",
+    "docs/navigation/heading_shadow_stress_delivery.md": "4e2cd58f31270e21806c2c7426e16f11d15f9d9a9cbbfea3835a35fa723b167a",
+    "docs/navigation/README.md": "f668225e721ca07c8f878568e24ba965d4075fe47a2c9ec8717bbbd3f5c04c63"
+  },
+  "publication_source_hash_basis": "GIT_INDEX_BYTES; original measured source preserved in raw source archive",
+  "publication_line_ending_normalization": [
+    ".gitattributes",
+    "docs/navigation/README.md"
+  ]
+}

@@ -321,3 +321,13 @@ met. Earlier packed-latency and async failures remain unchanged. This does not
 establish long-duration or hard real-time behavior. See the
 [allocation protocol](heading_shadow_allocation_protocol.md) and
 [delivery](heading_shadow_allocation_delivery.md).
+
+The following single ten-minute paced synthetic stress run **failed**: one
+5.860 ms callback overlapped a 5.749 ms generation-2 GC interval, and the
+allocation load produced 3864 batches against the declared minimum of 4000.
+Memory growth, bounded queues and source refusal checks passed. Only three of
+104 normal-worker results were locally usable; 101 refused the local envelope.
+An absolute load schedule was added and short-tested after measurement; no
+corrected long run or new physical acceptance is claimed. See the
+[stress protocol](heading_shadow_stress_protocol.md) and
+[failure analysis](heading_shadow_stress_delivery.md).
