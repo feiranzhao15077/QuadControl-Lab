@@ -1,0 +1,26 @@
+{
+  "protocol_id": "independent-prior-heading-consider-application-v1",
+  "declared_before_physical_trials": "2026-10-30",
+  "scope": "RESEARCH_ONLY_PRECALIBRATED_HEADING_ONLINE_FUSION_AT_FRESH_INDEPENDENT_STATIONARY_INITIALIZATION; known-zero IMU biases, simulated source epochs and 5 mm local position. Not in-flight calibration/hot handoff, delayed fusion/backup support, hardware identity proof, independent scene acceptance, real flight, takeoff or landing.",
+  "dependencies": {
+    "results/autonomy/heading_calibration_validation_summary.json": "4a935acad61a336a67fff69fe5fbf39949ebe24668b4bb236fc6d3a24479929c",
+    "results/autonomy/heading_observability_summary.json": "55390b6992fecbc3dece4456e55049264569d76cd08f2bbbc61100cc5608f0a7",
+    "results/autonomy/heading_calibration_design_summary.json": "95f77da9bd8494805fc8b1499528028646ef80c4febb95379a2b07f81e4efcf5"
+  },
+  "epochs": {"positive": "SIM_STATIC_HEADING_POSITIVE_EPOCH", "negative": "SIM_STATIC_HEADING_NEGATIVE_EPOCH", "zero": "SIM_STATIC_HEADING_ZERO_EPOCH"},
+  "physical_design": {"distance_m": 0.35, "cycles": 1, "segment_duration_s": 4.15, "hold_s": 5.0},
+  "maximum_corrected_rms_deg": 0.08,
+  "maximum_rms_ratio": 0.5,
+  "historical_state_sha256": "7ac4aed88876dc49dc992bd5f1dca1ae0ea5eb4cd159daf3961de52ddd8848c9",
+  "tasks": [
+    {"id": "positive_baseline", "bias_rad": 0.003, "noise_seed": 20261030311, "heading_seed": 20261030312, "expected_admission": "LEGACY_BASELINE"},
+    {"id": "positive_enabled", "bias_rad": 0.003, "noise_seed": 20261030311, "heading_seed": 20261030312, "certificate": "positive", "epoch": "positive", "expected_admission": "ACTIVATE_SHARED_BIAS_CONSIDER"},
+    {"id": "negative_baseline", "bias_rad": -0.003, "noise_seed": 20261030321, "heading_seed": 20261030322, "expected_admission": "LEGACY_BASELINE"},
+    {"id": "negative_enabled", "bias_rad": -0.003, "noise_seed": 20261030321, "heading_seed": 20261030322, "certificate": "negative", "epoch": "negative", "expected_admission": "ACTIVATE_SHARED_BIAS_CONSIDER"},
+    {"id": "zero_baseline", "bias_rad": 0.0, "noise_seed": 20261030331, "heading_seed": 20261030332, "expected_admission": "LEGACY_BASELINE"},
+    {"id": "zero_guarded", "bias_rad": 0.0, "noise_seed": 20261030331, "heading_seed": 20261030332, "certificate": "zero", "epoch": "zero", "expected_admission": "ZERO_COMPATIBLE_KEEP_LEGACY"},
+    {"id": "weak_guarded", "bias_rad": 0.003, "noise_seed": 20261030311, "heading_seed": 20261030312, "certificate": "weak", "epoch": "positive", "expected_admission": "INFORMATION_REFUSED_KEEP_LEGACY"},
+    {"id": "historical_legacy", "historical": true}
+  ],
+  "policy": "Freeze all eight attempts before data. Each pair uses common random streams for comparison, independent of older calibration records. No same-record certificate reuse; source epoch is explicitly bound research configuration, not hardware authentication. A 10-error-state Schmidt-style filter holds calibration mean/variance fixed, propagating state/bias cross covariance. Raw heading and original white R stay unchanged; calibration uncertainty is not added as independent per-packet white noise. Initialize cross covariance from corrected initial heading and independent white initial measurement. Require original physical/estimation/NIS/freshness gates and corrected attitude RMS <=0.08 deg and <=half its paired baseline. Zero and information-poor cases must retain complete physical and estimate trace bit identity. Historical legacy must reproduce old complete state digest. Exactly one attempt per task; retain all failures, no retries or post-result threshold changes. No hot switching, no delayed fusion or backup composition in this version. No automatic general deployment or reliability claim."
+}

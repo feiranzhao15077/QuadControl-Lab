@@ -34,6 +34,20 @@ class EstimatedNavigationStream:
         self.filter = navigation_estimator(
             protocol["estimator"], gravity_mps2=params.environment.gravity_mps2
         )
+        self.heading_bias_application_report = None
+        if "heading_bias_application" in protocol:
+            if (
+                "position_recovery" in protocol
+                or "delayed_position_fusion" in protocol["estimator"]
+            ):
+                raise ValueError("Calibrated heading does not support delayed fusion/recovery")
+            from navigation.heading_bias_application import create_estimator
+
+            self.filter, self.heading_bias_application_report = create_estimator(
+                protocol["estimator"], protocol["heading_bias_application"],
+                gravity_mps2=params.environment.gravity_mps2,
+            )
+            self.journal.manifest["heading_bias_application"] = self.heading_bias_application_report
         self.recovery = self.backup_sensor = self.backup_trace = None
         if "position_recovery" in protocol:
             from estimation.navigation.recovery import PositionFailover
@@ -288,6 +302,15 @@ class EstimatedNavigationStream:
                         ),
                         "heading_fix": heading.yaw_rad if heading else None,
                         "estimate_state": estimate.as_vector().tolist(),
+                        **({
+                            "shared_heading_bias_mean_rad": self.filter.bias_mean_rad,
+                            "shared_heading_bias_variance_rad2": self.filter.bias_variance_rad2,
+                            "state_heading_bias_cross_covariance": (
+                                self.filter.covariance[:9, 9].tolist()
+                            ),
+                            "heading_consider_covariance": self.filter.covariance.tolist(),
+                        } if self.heading_bias_application_report is not None
+                           and self.heading_bias_application_report["active"] else {}),
                         "truth_state_audit_only": context.state.as_vector().tolist(),
                         "errors_p_v_att_omega": errors.tolist(),
                         "minimum_covariance_eigenvalue": active_filter.minimum_eigenvalue,

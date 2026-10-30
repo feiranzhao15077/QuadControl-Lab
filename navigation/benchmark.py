@@ -163,6 +163,19 @@ def run_scenario(
             "WHITE_NOISY_IMU_AND_LOCAL_POSITION; SHARED_PERTURBED_HEADING_FIX; "
             "DECLARED_UNESTIMATED_HEADING_FIX_BIAS; KNOWN_ZERO_IMU_BIASES"
         )
+    if mission and "heading_bias_application" in mission.protocol:
+        if not estimated or measurement_noise is None or fault is not None:
+            raise ValueError("Calibrated heading requires declared noisy estimated sensing")
+        if "position_recovery" in mission.protocol or "delayed_position_fusion" in mission.protocol:
+            raise ValueError("Calibrated heading with delayed fusion/recovery is unsupported")
+        estimated_protocol["heading_bias_application"] = dict(
+            mission.protocol["heading_bias_application"]
+        )
+        estimated_protocol["experiment_kind"] = "PRIOR_HEADING_CONSIDER_DEVELOPMENT_NOT_G7"
+        estimated_protocol["sensor_assumptions"] = (
+            "WHITE_NOISY_IMU_AND_LOCAL_POSITION; RAW_SCALAR_HEADING_FIX; "
+            "INDEPENDENT_PRIOR_SHARED_HEADING_BIAS_UNCERTAINTY; KNOWN_ZERO_IMU_BIASES"
+        )
     params = load_params(ROOT / "configs/quad_params.yaml")
     dt = protocol["dt_physics_s"] if dt_override is None else dt_override
     inner_dt, outer_dt = protocol["dt_inner_s"], protocol["dt_outer_s"]
