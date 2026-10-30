@@ -367,3 +367,13 @@ All 40005 live callbacks were <=0.894 ms. Common drift stayed a blind spot;
 this is neither a new physical-flight acceptance nor real-sensor evidence.
 See the [holdout protocol](heading_shadow_holdout_protocol.md) and
 [delivery](heading_shadow_holdout_delivery.md).
+
+The optional position-seed/numeric/process-log stack then passed eight formal
+plant integration runs in the established known scene: nominal/drift positives,
+reference identity/loss invalidation, and correctly unavailable hover controls.
+All five monitored/base pairs had identical complete main CSV/control/estimate/
+heading traces; the largest shadow callback was 0.8071 ms. Ten new audit tests
+passed. These are airborne finite regressions, without new forest holdout,
+takeoff/landing, real flight or automatic default activation. See the
+[physical protocol](heading_position_physical_protocol.md) and
+[delivery](heading_position_physical_delivery.md).
