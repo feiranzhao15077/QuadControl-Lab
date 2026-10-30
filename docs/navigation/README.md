@@ -358,3 +358,12 @@ runtime tests and the previous physical pair were not counted as rerun. This
 reused synthetic input does not resolve same-process primary GC or establish
 hard realtime. See the [endurance protocol](heading_shadow_isolated_endurance_protocol.md)
 and [delivery](heading_shadow_isolated_endurance_delivery.md).
+
+The unchanged monitor then passed fresh synthetic kinematic input holdout:
+285 prescribed window outcomes, five live fault-combination cases, and eight
+new generator/audit tests. New turning/tilted/3D motion and noise seeds included
+45 correct inconsistent-position refusals and 15 weak-excitation refusals.
+All 40005 live callbacks were <=0.894 ms. Common drift stayed a blind spot;
+this is neither a new physical-flight acceptance nor real-sensor evidence.
+See the [holdout protocol](heading_shadow_holdout_protocol.md) and
+[delivery](heading_shadow_holdout_delivery.md).

@@ -1,0 +1,1033 @@
+{
+  "protocol_id": "fresh-synthetic-shadow-holdout-v1",
+  "declared_before_input_generation_and_scoring": "2026-10-30",
+  "scope": "FRESH_SYNTHETIC_KINEMATIC_INPUTS_NOT_INDEPENDENT_PLANT_OR_PHYSICAL_FLIGHT",
+  "dependencies": {
+    "results/autonomy/heading_shadow_isolated_endurance_summary.json": "78d9ff79e19dfa60d2c5ba2d606284f3e7902b731d7dad31c1a8d9ec87dbcfc9",
+    "configs/autonomy/heading_shadow_isolated_endurance_v1.json": "91664df1277490c70538de89ceaf0b95a690aa491c6483b197ac3d69c6c1ab27"
+  },
+  "fresh_seeds_verified_against_preexisting_configs": true,
+  "record_duration_s": 40.0,
+  "live_duration_s": 40.0,
+  "shadow": {
+    "sensor": {
+      "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+      "seed": 20261030512,
+      "period_s": 0.2,
+      "std_rad": 0.001,
+      "constant_offset_rad": 0.001,
+      "bias_rate_radps": 0.0,
+      "sensor_epoch": "SIM_HOLDOUT_REFERENCE_EPOCH_1",
+      "fault": null
+    },
+    "monitor": {
+      "model": "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2",
+      "primary_epoch": "SIM_HOLDOUT_PRIMARY_EPOCH_1",
+      "reference_epoch": "SIM_HOLDOUT_REFERENCE_EPOCH_1",
+      "window_s": 20.0,
+      "evaluation_period_s": 5.0,
+      "maximum_reference_age_s": 0.25,
+      "imu_period_s": 0.005,
+      "calibration": {
+        "gravity_mps2": 9.80665,
+        "accel_density": 0.001,
+        "gyro_density": 5e-05,
+        "position_std_m": 0.005,
+        "heading_std_rad": 0.002,
+        "sample_period_s": 0.05,
+        "linearization_iterations": 3,
+        "svd_rcond": 1e-12,
+        "relative_information_floor": 1e-12,
+        "maximum_linearization_correction_rad": 0.02,
+        "maximum_local_95_halfwidth_rad": 0.0015,
+        "reference_std_rad": 0.001
+      },
+      "decision": {
+        "decision_sigma": 3.5,
+        "maximum_whitened_residual_rms": 2.0
+      }
+    },
+    "execution": {
+      "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+      "maximum_result_age_s": 4.0,
+      "worker_timeout_wall_s": 10.0,
+      "shutdown_timeout_s": 0.2,
+      "worker_fault": null
+    }
+  },
+  "logging": {
+    "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+    "capacity": 64,
+    "maximum_record_bytes": 65536,
+    "close_timeout_s": 0.5,
+    "worker_fault": null
+  },
+  "bases": [
+    {
+      "id": "turn_s0",
+      "weak": false,
+      "seed": 20261030711,
+      "reference_seed": 20261030781,
+      "motion": {
+        "position_offset": [
+          1.0,
+          -2.0,
+          2.7
+        ],
+        "velocity": [
+          0.06,
+          -0.04,
+          0.01
+        ],
+        "position_terms": [
+          [
+            0,
+            1.35,
+            0.73,
+            0.35
+          ],
+          [
+            1,
+            1.05,
+            0.61,
+            1.25
+          ],
+          [
+            2,
+            0.3,
+            0.37,
+            -0.2
+          ]
+        ],
+        "euler_offset": [
+          0.04,
+          -0.05,
+          0.45
+        ],
+        "euler_rates": [
+          0.0,
+          0.0,
+          0.035
+        ],
+        "euler_terms": [
+          [
+            0,
+            0.1,
+            0.31,
+            0.2
+          ],
+          [
+            1,
+            0.08,
+            0.27,
+            -0.4
+          ],
+          [
+            2,
+            0.1,
+            0.17,
+            0.1
+          ]
+        ]
+      },
+      "imu_period_s": 0.005,
+      "primary_bias_rad": 0.003,
+      "primary_white_std_rad": 0.001
+    },
+    {
+      "id": "turn_s1",
+      "weak": false,
+      "seed": 20261030723,
+      "reference_seed": 20261030783,
+      "motion": {
+        "position_offset": [
+          1.0,
+          -2.0,
+          2.7
+        ],
+        "velocity": [
+          0.06,
+          -0.04,
+          0.01
+        ],
+        "position_terms": [
+          [
+            0,
+            1.35,
+            0.73,
+            0.35
+          ],
+          [
+            1,
+            1.05,
+            0.61,
+            1.25
+          ],
+          [
+            2,
+            0.3,
+            0.37,
+            -0.2
+          ]
+        ],
+        "euler_offset": [
+          0.04,
+          -0.05,
+          0.45
+        ],
+        "euler_rates": [
+          0.0,
+          0.0,
+          0.035
+        ],
+        "euler_terms": [
+          [
+            0,
+            0.1,
+            0.31,
+            0.2
+          ],
+          [
+            1,
+            0.08,
+            0.27,
+            -0.4
+          ],
+          [
+            2,
+            0.1,
+            0.17,
+            0.1
+          ]
+        ]
+      },
+      "imu_period_s": 0.005,
+      "primary_bias_rad": 0.003,
+      "primary_white_std_rad": 0.001
+    },
+    {
+      "id": "turn_s2",
+      "weak": false,
+      "seed": 20261030737,
+      "reference_seed": 20261030789,
+      "motion": {
+        "position_offset": [
+          1.0,
+          -2.0,
+          2.7
+        ],
+        "velocity": [
+          0.06,
+          -0.04,
+          0.01
+        ],
+        "position_terms": [
+          [
+            0,
+            1.35,
+            0.73,
+            0.35
+          ],
+          [
+            1,
+            1.05,
+            0.61,
+            1.25
+          ],
+          [
+            2,
+            0.3,
+            0.37,
+            -0.2
+          ]
+        ],
+        "euler_offset": [
+          0.04,
+          -0.05,
+          0.45
+        ],
+        "euler_rates": [
+          0.0,
+          0.0,
+          0.035
+        ],
+        "euler_terms": [
+          [
+            0,
+            0.1,
+            0.31,
+            0.2
+          ],
+          [
+            1,
+            0.08,
+            0.27,
+            -0.4
+          ],
+          [
+            2,
+            0.1,
+            0.17,
+            0.1
+          ]
+        ]
+      },
+      "imu_period_s": 0.005,
+      "primary_bias_rad": 0.003,
+      "primary_white_std_rad": 0.001
+    },
+    {
+      "id": "weave_s0",
+      "weak": false,
+      "seed": 20261030711,
+      "reference_seed": 20261030781,
+      "motion": {
+        "position_offset": [
+          -3.0,
+          2.5,
+          3.0
+        ],
+        "velocity": [
+          -0.03,
+          0.05,
+          0.02
+        ],
+        "position_terms": [
+          [
+            0,
+            1.0,
+            0.91,
+            -0.2
+          ],
+          [
+            0,
+            0.25,
+            1.17,
+            0.3
+          ],
+          [
+            1,
+            0.85,
+            0.53,
+            0.8
+          ],
+          [
+            1,
+            0.18,
+            1.07,
+            -0.5
+          ],
+          [
+            2,
+            0.45,
+            0.29,
+            1.0
+          ]
+        ],
+        "euler_offset": [
+          -0.07,
+          0.06,
+          2.6
+        ],
+        "euler_rates": [
+          0.0,
+          0.0,
+          0.045
+        ],
+        "euler_terms": [
+          [
+            0,
+            0.08,
+            0.33,
+            0.2
+          ],
+          [
+            1,
+            0.1,
+            0.41,
+            -0.2
+          ],
+          [
+            2,
+            0.13,
+            0.21,
+            -0.5
+          ]
+        ]
+      },
+      "imu_period_s": 0.005,
+      "primary_bias_rad": 0.003,
+      "primary_white_std_rad": 0.001
+    },
+    {
+      "id": "weave_s1",
+      "weak": false,
+      "seed": 20261030723,
+      "reference_seed": 20261030783,
+      "motion": {
+        "position_offset": [
+          -3.0,
+          2.5,
+          3.0
+        ],
+        "velocity": [
+          -0.03,
+          0.05,
+          0.02
+        ],
+        "position_terms": [
+          [
+            0,
+            1.0,
+            0.91,
+            -0.2
+          ],
+          [
+            0,
+            0.25,
+            1.17,
+            0.3
+          ],
+          [
+            1,
+            0.85,
+            0.53,
+            0.8
+          ],
+          [
+            1,
+            0.18,
+            1.07,
+            -0.5
+          ],
+          [
+            2,
+            0.45,
+            0.29,
+            1.0
+          ]
+        ],
+        "euler_offset": [
+          -0.07,
+          0.06,
+          2.6
+        ],
+        "euler_rates": [
+          0.0,
+          0.0,
+          0.045
+        ],
+        "euler_terms": [
+          [
+            0,
+            0.08,
+            0.33,
+            0.2
+          ],
+          [
+            1,
+            0.1,
+            0.41,
+            -0.2
+          ],
+          [
+            2,
+            0.13,
+            0.21,
+            -0.5
+          ]
+        ]
+      },
+      "imu_period_s": 0.005,
+      "primary_bias_rad": 0.003,
+      "primary_white_std_rad": 0.001
+    },
+    {
+      "id": "weave_s2",
+      "weak": false,
+      "seed": 20261030737,
+      "reference_seed": 20261030789,
+      "motion": {
+        "position_offset": [
+          -3.0,
+          2.5,
+          3.0
+        ],
+        "velocity": [
+          -0.03,
+          0.05,
+          0.02
+        ],
+        "position_terms": [
+          [
+            0,
+            1.0,
+            0.91,
+            -0.2
+          ],
+          [
+            0,
+            0.25,
+            1.17,
+            0.3
+          ],
+          [
+            1,
+            0.85,
+            0.53,
+            0.8
+          ],
+          [
+            1,
+            0.18,
+            1.07,
+            -0.5
+          ],
+          [
+            2,
+            0.45,
+            0.29,
+            1.0
+          ]
+        ],
+        "euler_offset": [
+          -0.07,
+          0.06,
+          2.6
+        ],
+        "euler_rates": [
+          0.0,
+          0.0,
+          0.045
+        ],
+        "euler_terms": [
+          [
+            0,
+            0.08,
+            0.33,
+            0.2
+          ],
+          [
+            1,
+            0.1,
+            0.41,
+            -0.2
+          ],
+          [
+            2,
+            0.13,
+            0.21,
+            -0.5
+          ]
+        ]
+      },
+      "imu_period_s": 0.005,
+      "primary_bias_rad": 0.003,
+      "primary_white_std_rad": 0.001
+    },
+    {
+      "id": "tilt_s0",
+      "weak": false,
+      "seed": 20261030711,
+      "reference_seed": 20261030781,
+      "motion": {
+        "position_offset": [
+          2.0,
+          -4.0,
+          2.8
+        ],
+        "velocity": [
+          0.04,
+          0.02,
+          -0.01
+        ],
+        "position_terms": [
+          [
+            0,
+            1.15,
+            0.67,
+            1.2
+          ],
+          [
+            1,
+            1.45,
+            0.79,
+            -0.7
+          ],
+          [
+            2,
+            0.2,
+            0.43,
+            0.3
+          ]
+        ],
+        "euler_offset": [
+          0.18,
+          -0.14,
+          -2.7
+        ],
+        "euler_rates": [
+          0.0,
+          0.0,
+          -0.04
+        ],
+        "euler_terms": [
+          [
+            0,
+            0.035,
+            0.47,
+            0.1
+          ],
+          [
+            1,
+            0.04,
+            0.39,
+            -0.3
+          ],
+          [
+            2,
+            0.12,
+            0.19,
+            0.7
+          ]
+        ]
+      },
+      "imu_period_s": 0.005,
+      "primary_bias_rad": 0.003,
+      "primary_white_std_rad": 0.001
+    },
+    {
+      "id": "tilt_s1",
+      "weak": false,
+      "seed": 20261030723,
+      "reference_seed": 20261030783,
+      "motion": {
+        "position_offset": [
+          2.0,
+          -4.0,
+          2.8
+        ],
+        "velocity": [
+          0.04,
+          0.02,
+          -0.01
+        ],
+        "position_terms": [
+          [
+            0,
+            1.15,
+            0.67,
+            1.2
+          ],
+          [
+            1,
+            1.45,
+            0.79,
+            -0.7
+          ],
+          [
+            2,
+            0.2,
+            0.43,
+            0.3
+          ]
+        ],
+        "euler_offset": [
+          0.18,
+          -0.14,
+          -2.7
+        ],
+        "euler_rates": [
+          0.0,
+          0.0,
+          -0.04
+        ],
+        "euler_terms": [
+          [
+            0,
+            0.035,
+            0.47,
+            0.1
+          ],
+          [
+            1,
+            0.04,
+            0.39,
+            -0.3
+          ],
+          [
+            2,
+            0.12,
+            0.19,
+            0.7
+          ]
+        ]
+      },
+      "imu_period_s": 0.005,
+      "primary_bias_rad": 0.003,
+      "primary_white_std_rad": 0.001
+    },
+    {
+      "id": "tilt_s2",
+      "weak": false,
+      "seed": 20261030737,
+      "reference_seed": 20261030789,
+      "motion": {
+        "position_offset": [
+          2.0,
+          -4.0,
+          2.8
+        ],
+        "velocity": [
+          0.04,
+          0.02,
+          -0.01
+        ],
+        "position_terms": [
+          [
+            0,
+            1.15,
+            0.67,
+            1.2
+          ],
+          [
+            1,
+            1.45,
+            0.79,
+            -0.7
+          ],
+          [
+            2,
+            0.2,
+            0.43,
+            0.3
+          ]
+        ],
+        "euler_offset": [
+          0.18,
+          -0.14,
+          -2.7
+        ],
+        "euler_rates": [
+          0.0,
+          0.0,
+          -0.04
+        ],
+        "euler_terms": [
+          [
+            0,
+            0.035,
+            0.47,
+            0.1
+          ],
+          [
+            1,
+            0.04,
+            0.39,
+            -0.3
+          ],
+          [
+            2,
+            0.12,
+            0.19,
+            0.7
+          ]
+        ]
+      },
+      "imu_period_s": 0.005,
+      "primary_bias_rad": 0.003,
+      "primary_white_std_rad": 0.001
+    },
+    {
+      "id": "weak_s0",
+      "weak": true,
+      "seed": 20261030751,
+      "reference_seed": 20261030811,
+      "motion": {
+        "position_offset": [
+          3.0,
+          4.0,
+          2.5
+        ],
+        "velocity": [
+          0.13,
+          -0.08,
+          0.015
+        ],
+        "position_terms": [],
+        "euler_offset": [
+          0.1,
+          -0.08,
+          0.6
+        ],
+        "euler_rates": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "euler_terms": []
+      },
+      "imu_period_s": 0.005,
+      "primary_bias_rad": 0.003,
+      "primary_white_std_rad": 0.001
+    },
+    {
+      "id": "weak_s1",
+      "weak": true,
+      "seed": 20261030753,
+      "reference_seed": 20261030813,
+      "motion": {
+        "position_offset": [
+          3.0,
+          4.0,
+          2.5
+        ],
+        "velocity": [
+          0.13,
+          -0.08,
+          0.015
+        ],
+        "position_terms": [],
+        "euler_offset": [
+          0.1,
+          -0.08,
+          0.6
+        ],
+        "euler_rates": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "euler_terms": []
+      },
+      "imu_period_s": 0.005,
+      "primary_bias_rad": 0.003,
+      "primary_white_std_rad": 0.001
+    },
+    {
+      "id": "weak_s2",
+      "weak": true,
+      "seed": 20261030759,
+      "reference_seed": 20261030819,
+      "motion": {
+        "position_offset": [
+          3.0,
+          4.0,
+          2.5
+        ],
+        "velocity": [
+          0.13,
+          -0.08,
+          0.015
+        ],
+        "position_terms": [],
+        "euler_offset": [
+          0.1,
+          -0.08,
+          0.6
+        ],
+        "euler_rates": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "euler_terms": []
+      },
+      "imu_period_s": 0.005,
+      "primary_bias_rad": 0.003,
+      "primary_white_std_rad": 0.001
+    }
+  ],
+  "variants": [
+    {
+      "id": "NOMINAL",
+      "expected_statuses": [
+        "NO_DRIFT_EVIDENCE_IN_THIS_RECORD"
+      ]
+    },
+    {
+      "id": "PRIMARY_DRIFT",
+      "rate_radps": 0.00025,
+      "expected_statuses": [
+        "LOCAL_LINEAR_DRIFT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "REFERENCE_DRIFT",
+      "rate_radps": 0.00025,
+      "expected_statuses": [
+        "LOCAL_LINEAR_DRIFT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "COMMON_DRIFT",
+      "rate_radps": 0.00025,
+      "expected_statuses": [
+        "NO_DRIFT_EVIDENCE_IN_THIS_RECORD",
+        "OUTSIDE_LOCAL_ENVELOPE",
+        "MODEL_RESIDUAL_REFUSED"
+      ]
+    },
+    {
+      "id": "GYRO_BIAS",
+      "beta_radps": [
+        5e-05,
+        -4e-05,
+        8e-05
+      ],
+      "expected_statuses": [
+        "NO_DRIFT_EVIDENCE_IN_THIS_RECORD"
+      ]
+    },
+    {
+      "id": "BAD_POSITION",
+      "amplitude_m": 0.15,
+      "expected_statuses": [
+        "OUTSIDE_LOCAL_ENVELOPE",
+        "MODEL_RESIDUAL_REFUSED",
+        "UNAVAILABLE_SENSOR_INITIALIZATION"
+      ]
+    }
+  ],
+  "window_ends_s": [
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0
+  ],
+  "expected_offline_cases": 285,
+  "live_cases": [
+    {
+      "id": "nominal_turn",
+      "base_id": "turn_s0",
+      "primary_rate_radps": 0.0,
+      "reference_rate_radps": 0.0,
+      "gyro_bias_radps": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_fault": null,
+      "primary_epoch_change_s": null,
+      "expected_failure_status": null,
+      "expected_failure_s": null,
+      "expected_accepted_status": "NO_CHANGE_EVIDENCE",
+      "required_window_ends_s": [
+        20.0,
+        25.0,
+        30.0,
+        35.0
+      ],
+      "required_expired_ends_s": [
+        20.0,
+        25.0,
+        30.0,
+        35.0
+      ]
+    },
+    {
+      "id": "primary_drift_reference_dropout",
+      "base_id": "weave_s1",
+      "primary_rate_radps": 0.00025,
+      "reference_rate_radps": 0.0,
+      "gyro_bias_radps": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_fault": {
+        "kind": "DROPOUT",
+        "start_s": 32.6
+      },
+      "primary_epoch_change_s": null,
+      "expected_failure_status": "UNAVAILABLE_REFERENCE_AGE",
+      "expected_failure_s": 32.655,
+      "expected_accepted_status": "HEADING_DISAGREEMENT",
+      "required_window_ends_s": [
+        20.0,
+        25.0
+      ],
+      "required_expired_ends_s": [
+        20.0,
+        25.0
+      ]
+    },
+    {
+      "id": "reference_drift_primary_epoch",
+      "base_id": "tilt_s2",
+      "primary_rate_radps": 0.0,
+      "reference_rate_radps": 0.00025,
+      "gyro_bias_radps": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_fault": null,
+      "primary_epoch_change_s": 32.6,
+      "expected_failure_status": "UNAVAILABLE_PRIMARY_SOURCE",
+      "expected_failure_s": 32.6,
+      "expected_accepted_status": "HEADING_DISAGREEMENT",
+      "required_window_ends_s": [
+        20.0,
+        25.0
+      ],
+      "required_expired_ends_s": [
+        20.0,
+        25.0
+      ]
+    },
+    {
+      "id": "gyro_bias_stale_reference",
+      "base_id": "turn_s1",
+      "primary_rate_radps": 0.0,
+      "reference_rate_radps": 0.0,
+      "gyro_bias_radps": [
+        5e-05,
+        -4e-05,
+        8e-05
+      ],
+      "reference_fault": {
+        "kind": "STALE",
+        "start_s": 32.6
+      },
+      "primary_epoch_change_s": null,
+      "expected_failure_status": "UNAVAILABLE_REFERENCE_TIMESTAMP",
+      "expected_failure_s": 32.6,
+      "expected_accepted_status": "NO_CHANGE_EVIDENCE",
+      "required_window_ends_s": [
+        20.0,
+        25.0
+      ],
+      "required_expired_ends_s": [
+        20.0,
+        25.0
+      ]
+    },
+    {
+      "id": "weak_reference_epoch",
+      "base_id": "weak_s0",
+      "primary_rate_radps": 0.0,
+      "reference_rate_radps": 0.0,
+      "gyro_bias_radps": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_fault": {
+        "kind": "EPOCH_CHANGE",
+        "start_s": 32.6
+      },
+      "primary_epoch_change_s": null,
+      "expected_failure_status": "UNAVAILABLE_REFERENCE_SOURCE",
+      "expected_failure_s": 32.6,
+      "expected_accepted_status": "UNAVAILABLE_LOCAL_MODEL",
+      "required_window_ends_s": [
+        20.0,
+        25.0
+      ],
+      "required_expired_ends_s": []
+    }
+  ],
+  "maximum_callback_target_ms": 5.0
+}
