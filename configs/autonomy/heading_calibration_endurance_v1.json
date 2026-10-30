@@ -1,0 +1,28 @@
+{
+  "protocol_id": "heading-calibration-duration-precision-full-pilot-v1",
+  "declared_before_results": "2026-10-30",
+  "scope": "KNOWN_MAP_AIRBORNE_FULL_DURATION_OFFLINE_BIAS_IDENTIFICATION_PILOT; known-zero IMU biases and simulated local position; not online correction, independent acceptance, takeoff, landing or real flight",
+  "base_case_id": "independent_1_38",
+  "distance_m": 0.35,
+  "cycles": [24, 48, 72],
+  "hold_s": 2.0,
+  "reference_limits": {"speed_mps": 0.18, "acceleration_mps2": 0.15, "jerk_mps3": 0.3},
+  "position_profiles": [
+    {"id": "current", "position_std_m": 0.005},
+    {"id": "hypothetical_half", "position_std_m": 0.0025},
+    {"id": "hypothetical_fifth", "position_std_m": 0.001}
+  ],
+  "maximum_offline_bias_error_rad": 0.0015,
+  "minimum_surface_clearance_m": 0.25,
+  "probe_gates": {
+    "maximum_speed_mps": 0.25,
+    "maximum_airborne_acceleration_mps2": 0.5,
+    "maximum_tracking_error_m": 0.1,
+    "maximum_position_estimate_error_m": 0.05,
+    "maximum_attitude_estimation_error_deg": 1.0,
+    "maximum_attitude_estimation_rms_deg": 0.3
+  },
+  "measurement_noise": {"model": "INDEPENDENT_GAUSSIAN_WHITE_V1", "seed": 20261030101, "position_std_m": 0.005, "accel_density": 0.001, "gyro_density": 0.00005},
+  "heading_perturbation": {"model": "SEEDED_HEADING_NOISE_FIXED_BIAS_V1", "seed": 20261030102, "std_rad": 0.001, "bias_rad": 0.003, "start_s": 0.0},
+  "policy": "Freeze all 9 predictions and at most one physical trial before results. Reuse existing full-rate calibration and 0.0015 rad information halfwidth gate, no bias or initial-attitude prior. Hypothetical position precision is prediction only, never substituted into the current-sensor pilot. Select the shortest passing CURRENT candidate or skip flight if none. Physical pilot uses the existing accepted bounded single-position-rejection policy and noise matching; unchanged NIS and freshness gates. Independent physical truth audit can stop the numerical experiment after the first committed speed/accel/tracking limit violation; it provides no control, correction or truth fallback. A cutoff is airborne numerical refusal, not safe flight/landing. Require complete sensor record, raw-state audit PASS, actual sensor-only information PASS and absolute post-audit bias error <=0.0015 rad. One pilot, no retries or result-based changes; preserve failures. Ends airborne with motors running. No online bias correction or reliability claim."
+}
