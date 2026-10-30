@@ -1,0 +1,407 @@
+{
+  "protocol_id": "alarm-only-independent-heading-shadow-v1",
+  "declared_before_physical_trials": "2026-10-30",
+  "scope": "OPT_IN_SIMULATION_TIME_RAW_SENSOR_OBSERVER; hypothetical stable independent yaw, no control/certificate authority or hard realtime guarantee",
+  "dependencies": {
+    "results/autonomy/heading_gyro_constraint_summary.json": "ac7e77292426c60fe7237302c8cf8e3af843a8dc8a14ba022940cb42cda4d16f",
+    "results/autonomy/heading_source_epoch_summary.json": "91770c6b774ba49087c16727d4291ccb72797d369eea805c7569266d01f6d3a8"
+  },
+  "noise_seed": 20261030411,
+  "heading_seed": 20261030412,
+  "physical_design": {
+    "distance_m": 0.35,
+    "cycles": 1,
+    "segment_duration_s": 4.15,
+    "hold_s": 5.0
+  },
+  "historical_state_sha256": "e5a358b121b2e727b9304d0bbd054aad827161e63132abe82d30a3f2aab14510",
+  "tasks": [
+    {
+      "id": "nominal_baseline",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      }
+    },
+    {
+      "id": "nominal_shadow",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        }
+      },
+      "expected_monitor": "NO_CHANGE_EVIDENCE",
+      "paired_baseline": "nominal_baseline"
+    },
+    {
+      "id": "primary_drift_baseline",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "bias_rate_radps": 0.00015,
+      "drift_characterization": true
+    },
+    {
+      "id": "primary_drift_shadow",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "bias_rate_radps": 0.00015,
+      "drift_characterization": true,
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        }
+      },
+      "expected_monitor": "HEADING_DISAGREEMENT",
+      "paired_baseline": "primary_drift_baseline"
+    },
+    {
+      "id": "reference_dropout",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": {
+            "kind": "DROPOUT",
+            "start_s": 22.0
+          }
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        }
+      },
+      "expected_monitor": "UNAVAILABLE_REFERENCE_AGE",
+      "expected_unavailable_s": 22.055,
+      "paired_baseline": "nominal_baseline"
+    },
+    {
+      "id": "reference_stale",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": {
+            "kind": "STALE",
+            "start_s": 22.0
+          }
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        }
+      },
+      "expected_monitor": "UNAVAILABLE_REFERENCE_TIMESTAMP",
+      "expected_unavailable_s": 22.0,
+      "paired_baseline": "nominal_baseline"
+    },
+    {
+      "id": "reference_epoch",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": {
+            "kind": "EPOCH_CHANGE",
+            "start_s": 22.0
+          }
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        }
+      },
+      "expected_monitor": "UNAVAILABLE_REFERENCE_SOURCE",
+      "expected_unavailable_s": 22.0,
+      "paired_baseline": "nominal_baseline"
+    },
+    {
+      "id": "reference_drift",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.00015,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        }
+      },
+      "expected_monitor": "HEADING_DISAGREEMENT",
+      "paired_baseline": "nominal_baseline"
+    },
+    {
+      "id": "common_drift",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "bias_rate_radps": 0.00015,
+      "drift_characterization": true,
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.00015,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        }
+      },
+      "expected_monitor": "NO_CHANGE_EVIDENCE",
+      "paired_baseline": "primary_drift_baseline"
+    }
+  ],
+  "policy": "Freeze nine single physical attempts. Same historical streams; primary drift rate .00015rad/s new measurement model, no physical state injection. Original probe gates including RMS<=.3deg apply to drift characterization; extra precalibrated fixed-bias RMS<=.08deg retained for fixed-bias tasks. Shadow is bounded raw-sensor-only, causal windows [0,20] and [5,25], reports relative disagreement only. Separate reference source is truth-derived simulation with hypothetical sigma .001rad at5Hz, own RNG and epoch, not hardware capability. Main physical/estimate/control/primary-heading files must be exactly identical to matching no-monitor baseline for seven observer cases; historical nominal state digest reproduced. Permanent reference faults at22s invalidate prior20s conclusion; dropout age>.25s at22.055, stale or changedepoch at22. No monitor recovery after latched identity/time errors, no current healthy certificate inference, no automatic primary bias correction/recalibration/source switch. Common-mode drift remains a blind spot. Capture observer exceptions without primary filter failure. Record walltime, no hard realtime assertion. All original flight and covariance gates, no post-result thresholds, preserve failures, no retries."
+}

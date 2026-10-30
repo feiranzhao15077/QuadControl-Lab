@@ -183,6 +183,21 @@ def run_scenario(
 
         SimulatedHeadingSource(mission.protocol["heading_source"])
         estimated_protocol["heading_source"] = dict(mission.protocol["heading_source"])
+    if mission and "heading_shadow" in mission.protocol:
+        from navigation.heading_bias_application import BOUND_MODEL
+        from navigation.heading_shadow import validate_shadow
+
+        if mission.protocol.get("heading_bias_application", {}).get("model") != BOUND_MODEL:
+            raise ValueError("Heading shadow requires explicit epoch-bound primary sensing")
+        settings = mission.protocol["heading_shadow"]
+        validate_shadow(settings)
+        if settings["monitor"]["primary_epoch"] != mission.protocol.get("heading_source", {}).get(
+            "initial_epoch"
+        ):
+            raise ValueError("Heading shadow primary source mismatch")
+        if settings["sensor"]["seed"] == mission.protocol["heading_perturbation"]["seed"]:
+            raise ValueError("Independent heading sources must declare separate RNG streams")
+        estimated_protocol["heading_shadow"] = settings
     params = load_params(ROOT / "configs/quad_params.yaml")
     dt = protocol["dt_physics_s"] if dt_override is None else dt_override
     inner_dt, outer_dt = protocol["dt_inner_s"], protocol["dt_outer_s"]

@@ -7,6 +7,7 @@ import numpy as np
 
 MODEL = "SEEDED_HEADING_NOISE_FIXED_BIAS_V1"
 STEP_MODEL = "SEEDED_HEADING_NOISE_BIAS_CHANGE_V1"
+RAMP_MODEL = "SEEDED_HEADING_NOISE_LINEAR_BIAS_V1"
 
 
 class HeadingPerturbation:
@@ -20,7 +21,9 @@ class HeadingPerturbation:
         fields = {"model", "seed", "std_rad", "bias_rad", "start_s"}
         if config.get("model") == STEP_MODEL:
             fields |= {"change_s", "bias_change_rad"}
-        if set(config) != fields or config["model"] not in (MODEL, STEP_MODEL):
+        if config.get("model") == RAMP_MODEL:
+            fields |= {"bias_rate_radps"}
+        if set(config) != fields or config["model"] not in (MODEL, STEP_MODEL, RAMP_MODEL):
             raise ValueError("Unknown heading perturbation model or fields")
         if type(config["seed"]) is not int or config["seed"] < 0:
             raise ValueError("Heading seed must be a nonnegative integer")
@@ -35,6 +38,10 @@ class HeadingPerturbation:
                     raise ValueError(f"Invalid heading perturbation field: {key}")
             if config["change_s"] <= config["start_s"]:
                 raise ValueError("Heading bias change must follow source start")
+        if config["model"] == RAMP_MODEL:
+            value = config["bias_rate_radps"]
+            if type(value) not in (int, float) or not math.isfinite(value):
+                raise ValueError("Invalid heading bias rate")
         self.config = dict(config)
         self.rng = np.random.Generator(np.random.PCG64(config["seed"]))
         self.last_time = None
@@ -53,6 +60,8 @@ class HeadingPerturbation:
             else 0.0
         )
         bias = self.config["bias_rad"] if active else 0.0
+        if active and self.config["model"] == RAMP_MODEL:
+            bias += self.config["bias_rate_radps"] * (fix.time_s-self.config["start_s"])
         changed = (
             self.config["model"] == STEP_MODEL
             and fix.time_s >= self.config["change_s"] - 1e-12

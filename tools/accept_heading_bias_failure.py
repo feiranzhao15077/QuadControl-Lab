@@ -191,6 +191,10 @@ def run_case(task, spec, certificate, folder):
                     change_s=task["change_s"],
                     bias_change_rad=task["bias_change_rad"],
                 )
+            if "bias_rate_radps" in task:
+                from navigation.heading_perturbation import RAMP_MODEL
+
+                heading.update(model=RAMP_MODEL, bias_rate_radps=task["bias_rate_radps"])
             protocol = {
                 k: inherited[k]
                 for k in (
@@ -219,6 +223,8 @@ def run_case(task, spec, certificate, folder):
             )
             if "heading_source" in task:
                 protocol["heading_source"] = task["heading_source"]
+            if "heading_shadow" in task:
+                protocol["heading_shadow"] = task["heading_shadow"]
             if task.get("bound_epoch"):
                 from navigation.heading_bias_application import BOUND_MODEL
 
@@ -294,7 +300,8 @@ def run_case(task, spec, certificate, folder):
             )
             if not refusing:
                 passed = passed and result["terminal"]["estimator_status"] == "READY"
-                passed = passed and physical["maximum_attitude_estimation_rms_deg"] <= 0.08
+                if not task.get("drift_characterization"):
+                    passed = passed and physical["maximum_attitude_estimation_rms_deg"] <= 0.08
             result["status"] = "PREFIX_PASS_PENDING_REFUSAL_AUDIT" if passed else "CASE_FAIL"
         except Exception as error:
             result.update(status="CASE_ERROR", error=repr(error))

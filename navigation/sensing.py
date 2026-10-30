@@ -107,6 +107,42 @@ class EstimatedNavigationStream:
             self.noise_trace = (journal.path / "measurement-noise.jsonl").open(
                 "x", encoding="utf-8"
             )
+        self.shadow_sensor = self.heading_shadow = None
+        self.reference_trace = self.shadow_trace = None
+        if "heading_shadow" in protocol:
+            from navigation.heading_shadow import validate_shadow
+
+            self.shadow_sensor, self.heading_shadow = validate_shadow(protocol["heading_shadow"])
+            self.reference_trace = (journal.path / "heading-reference.jsonl").open(
+                "x", encoding="utf-8"
+            )
+            self.shadow_trace = (journal.path / "heading-shadow.jsonl").open("x", encoding="utf-8")
+
+    def _observe_heading_shadow(self, packet, context):
+        """Best-effort observer errors cannot invalidate the primary estimator."""
+        if self.heading_shadow is None:
+            return
+        try:
+            fix, record = self.shadow_sensor.sample(
+                context.time_s, euler_zyx_from_quaternion(context.state.attitude_wb)[2]
+            )
+            if record is not None:
+                self.reference_trace.write(json.dumps(record) + "\n")
+                self.reference_trace.flush()
+            event = self.heading_shadow.observe(packet, fix)
+            if event is not None:
+                self.shadow_trace.write(json.dumps(event) + "\n")
+                self.shadow_trace.flush()
+        except Exception as error:
+            event = self.heading_shadow.fail(
+                context.time_s, "UNAVAILABLE_PROCESSING_ERROR", repr(error)
+            )
+            if event is not None:
+                try:
+                    self.shadow_trace.write(json.dumps(event) + "\n")
+                    self.shadow_trace.flush()
+                except Exception:
+                    pass  # Failure remains in the terminal monitor report.
 
     def dynamics(self, step, stage_state, plant_input):
         """Observe existing RK4 force quadrature without changing its derivative/state.
@@ -228,6 +264,7 @@ class EstimatedNavigationStream:
                 if heading_record is not None:
                     self.heading_trace.write(json.dumps(heading_record) + "\n")
                     self.heading_trace.flush()  # Also retain the rejected heading packet.
+            self._observe_heading_shadow(packet, context)
             backup_fix = None
             if self.backup_sensor is not None and step.step_index % aiding_stride == 0:
                 backup_fix, backup_record = self.backup_sensor.sample(
@@ -384,6 +421,14 @@ class EstimatedNavigationStream:
 
     def close(self):
         self.trace.close()
+        if self.heading_shadow is not None:
+            for stream in (self.reference_trace, self.shadow_trace):
+                try:
+                    stream.close()
+                except Exception as error:
+                    self.heading_shadow.fail(self.heading_shadow.last_time or 0.0,
+                                             "UNAVAILABLE_PROCESSING_ERROR", repr(error))
+            self.journal.manifest["heading_shadow_report"] = self.heading_shadow.report()
         if self.heading_source_trace is not None:
             self.heading_source_trace.close()
         if self.heading_bias_application_report is not None:
