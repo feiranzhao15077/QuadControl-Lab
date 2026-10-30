@@ -349,3 +349,12 @@ the child. The physical peak was 0.566 ms and all four main traces were byte
 identical. Same-process GC is still unresolved; the old ten-minute FAIL remains.
 See the [boundary protocol](heading_shadow_gc_isolation_protocol.md) and
 [conditional delivery](heading_shadow_gc_isolation_delivery.md).
+
+The declared isolated-workload configuration then passed one ten-minute paced
+endurance run: all 120001 callbacks <=0.920 ms, all 104 windows usable and expired,
+3316/3316 logs acknowledged, 14 natural logger generation-2 collections, and
+sampled memory growth within frozen limits. Ten new audit tests passed; unchanged
+runtime tests and the previous physical pair were not counted as rerun. This
+reused synthetic input does not resolve same-process primary GC or establish
+hard realtime. See the [endurance protocol](heading_shadow_isolated_endurance_protocol.md)
+and [delivery](heading_shadow_isolated_endurance_delivery.md).

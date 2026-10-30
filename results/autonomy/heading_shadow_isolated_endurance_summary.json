@@ -1,0 +1,2586 @@
+{
+  "status": "ISOLATED_SHADOW_ENDURANCE_PASS",
+  "scope": "ONE_ACTOR_ISOLATED_NONCRITICAL_WORK_SYNTHETIC_ENDURANCE_NO_NEW_PHYSICS",
+  "protocol": {
+    "fixture": {
+      "seed": 20261030601,
+      "imu_period_s": 0.005,
+      "amplitude_mps2": 0.8,
+      "angular_frequencies_radps": [
+        1.0,
+        1.4
+      ],
+      "primary_bias_rad": 0.003,
+      "primary_white_std_rad": 0.001
+    },
+    "shadow": {
+      "sensor": {
+        "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+        "seed": 20261030512,
+        "period_s": 0.2,
+        "std_rad": 0.001,
+        "constant_offset_rad": 0.001,
+        "bias_rate_radps": 0.0,
+        "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+        "fault": {
+          "kind": "EPOCH_CHANGE",
+          "start_s": 540.0
+        }
+      },
+      "monitor": {
+        "model": "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2",
+        "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+        "window_s": 20.0,
+        "evaluation_period_s": 5.0,
+        "maximum_reference_age_s": 0.25,
+        "imu_period_s": 0.005,
+        "calibration": {
+          "gravity_mps2": 9.80665,
+          "accel_density": 0.001,
+          "gyro_density": 5e-05,
+          "position_std_m": 0.005,
+          "heading_std_rad": 0.002,
+          "sample_period_s": 0.05,
+          "linearization_iterations": 3,
+          "svd_rcond": 1e-12,
+          "relative_information_floor": 1e-12,
+          "maximum_linearization_correction_rad": 0.02,
+          "maximum_local_95_halfwidth_rad": 0.0015,
+          "reference_std_rad": 0.001
+        },
+        "decision": {
+          "decision_sigma": 3.5,
+          "maximum_whitened_residual_rms": 2.0
+        }
+      },
+      "execution": {
+        "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+        "maximum_result_age_s": 4.0,
+        "worker_timeout_wall_s": 10.0,
+        "shutdown_timeout_s": 0.2,
+        "worker_fault": null
+      }
+    },
+    "logging": {
+      "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+      "capacity": 64,
+      "maximum_record_bytes": 65536,
+      "close_timeout_s": 0.5,
+      "worker_fault": null
+    },
+    "pressure": {
+      "start_s": 20.0,
+      "end_s": 540.0,
+      "period_s": 0.05,
+      "batch_size": 128,
+      "retained_cycles": 16384,
+      "gc_capacity": 20000,
+      "minimum_batches": 10000
+    },
+    "memory_period_s": 5.0,
+    "memory_limits_mib": [
+      32,
+      32,
+      128,
+      128,
+      64,
+      64
+    ],
+    "maximum_callback_target_ms": 5.0,
+    "protocol_id": "isolated-shadow-ten-minute-endurance-v1",
+    "declared_before_run": "2026-10-30",
+    "scope": "ONE_ACTOR_ISOLATED_NONCRITICAL_WORK_SYNTHETIC_ENDURANCE_NO_NEW_PHYSICS",
+    "duration_s": 600.0,
+    "source_fault_s": 540.0,
+    "memory_baseline_s": 120.0,
+    "minimum_usable_results": 104,
+    "arm": {
+      "id": "isolated_endurance",
+      "logging": "PROCESS",
+      "pressure_owner": "LOGGER"
+    },
+    "expected_window_ends_s": [
+      20.0,
+      25.0,
+      30.0,
+      35.0,
+      40.0,
+      45.0,
+      50.0,
+      55.0,
+      60.0,
+      65.0,
+      70.0,
+      75.0,
+      80.0,
+      85.0,
+      90.0,
+      95.0,
+      100.0,
+      105.0,
+      110.0,
+      115.0,
+      120.0,
+      125.0,
+      130.0,
+      135.0,
+      140.0,
+      145.0,
+      150.0,
+      155.0,
+      160.0,
+      165.0,
+      170.0,
+      175.0,
+      180.0,
+      185.0,
+      190.0,
+      195.0,
+      200.0,
+      205.0,
+      210.0,
+      215.0,
+      220.0,
+      225.0,
+      230.0,
+      235.0,
+      240.0,
+      245.0,
+      250.0,
+      255.0,
+      260.0,
+      265.0,
+      270.0,
+      275.0,
+      280.0,
+      285.0,
+      290.0,
+      295.0,
+      300.0,
+      305.0,
+      310.0,
+      315.0,
+      320.0,
+      325.0,
+      330.0,
+      335.0,
+      340.0,
+      345.0,
+      350.0,
+      355.0,
+      360.0,
+      365.0,
+      370.0,
+      375.0,
+      380.0,
+      385.0,
+      390.0,
+      395.0,
+      400.0,
+      405.0,
+      410.0,
+      415.0,
+      420.0,
+      425.0,
+      430.0,
+      435.0,
+      440.0,
+      445.0,
+      450.0,
+      455.0,
+      460.0,
+      465.0,
+      470.0,
+      475.0,
+      480.0,
+      485.0,
+      490.0,
+      495.0,
+      500.0,
+      505.0,
+      510.0,
+      515.0,
+      520.0,
+      525.0,
+      530.0,
+      535.0
+    ],
+    "dependencies": {
+      "results/autonomy/heading_shadow_gc_isolation_summary.json": "2bacb69c436f1d8d7938b49aeb92c1a25de206a8dc29b4de9c166aed442c366c",
+      "configs/autonomy/heading_shadow_gc_isolation_v1.json": "9e3ae955b997e3e3026bc2a4c3423095dd76e1e6dcabe7df9f0cbcbb16d22410"
+    },
+    "retained_input_folder": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-shadow-stress\\stress-7c849b1026ca4f719b77a97a11fb9e56",
+    "retained_input_sha256": {
+      "manifest.json": "efb0c58151b7050397a490e574e09b22e7c98dffda21240fa045e791b746cc91",
+      "packets.f64": "8022e223c337271cb6be4bcb55057c61fe89ab25710e3270829b32f60c0dd2c7",
+      "normal-reference.jsonl": "38abe78f36b67c97a8ef180c6ec2da7e99523655df56cba18dd2c01dda703b6d"
+    },
+    "expected_packet_sha256": "8022e223c337271cb6be4bcb55057c61fe89ab25710e3270829b32f60c0dd2c7",
+    "expected_reference_sha256": "38abe78f36b67c97a8ef180c6ec2da7e99523655df56cba18dd2c01dda703b6d",
+    "phases": [
+      {
+        "id": "warmup",
+        "start_s": 0.0,
+        "end_s": 20.0
+      },
+      {
+        "id": "isolated_pressure",
+        "start_s": 20.0,
+        "end_s": 540.0
+      },
+      {
+        "id": "source_fault",
+        "start_s": 540.0,
+        "end_s": 600.005
+      }
+    ]
+  },
+  "source_sha256": {
+    "configs/autonomy/bootstrap_noise_v1.json": "2e0ede12fa54714dc638481a1cd9ee4d2ff37e0729834cba324911466a52076b",
+    "configs/autonomy/covariance_matching_v1.json": "9b9fea57c9e1d1e1059dbbf08499947152f9a3364f95e99f732a9c8839f47e40",
+    "configs/autonomy/delayed_position_v1.json": "2d6444a5f8fa292eff9a2d1d2162f479d2ab230f02f9098a47bb42d19d3b7eef",
+    "configs/autonomy/forest_level1.json": "17cd5dc2b843231fbbdb1932c6f7b7134fb99dd5577ddf9f237a07d256fd6284",
+    "configs/autonomy/forest_level2.json": "eb5119ef5f84ac940a6f4c7ba09d1654688471a138925c8e73d13aef1189535e",
+    "configs/autonomy/forest_level2_v1.json": "93de1200e79f4947c54b8c2440ef326bcfca2dd9a3793e9d9ba2e93a8ce7a8f1",
+    "configs/autonomy/forest_level3.json": "2f5c18b33fcf660edad1a7c5f3cc53a4fc070a39c541df9a025e41fb9616c692",
+    "configs/autonomy/forest_level4.json": "68da2b08913b07f08b9dd8fe9d028b2b6cbc91e649913a8463ff382b87af8eda",
+    "configs/autonomy/guarded_covariance_v1.json": "8104ddf89a9106ce9773fd902edd99ea77f3d78f3c02caa56e24f1727b5c07ad",
+    "configs/autonomy/guarded_forest_l2_v1.json": "1a44f58eab59a47a2bdd79a70f3f5a922f265d6b3e7433f54379c2f082d49a62",
+    "configs/autonomy/guarded_forest_speed_v1.json": "186b4e8fbf666246529a11fd291551d50386d64a50432f7ad86d0ea1e1656dc7",
+    "configs/autonomy/guarded_forest_v1.json": "3913ee4ec3579c8a71be6717613fc168775495b3b15b23b5a81a39d3405f8db9",
+    "configs/autonomy/heading_bias_application_v1.json": "a6e1e2399c46dbf453b9b3e200131379d8be705de49d4db74d9308c3833404a5",
+    "configs/autonomy/heading_bias_failure_v1.json": "634ecbefe590a5e660b88483e841004324dda66bc405fb5ec8a82b7c505e7ea0",
+    "configs/autonomy/heading_calibration_design_v1.json": "04892b223e5e56500b6f0041405d7e08aadf2125f4bb6e7491637c70bb677f81",
+    "configs/autonomy/heading_calibration_endurance_v1.json": "b83b1784613e3851736b37376454e91574aff67b8d737765d94f735f8c0b8315",
+    "configs/autonomy/heading_calibration_validation_v1.json": "f3abaac53ab001f6f573b6cb6b7c0326841754cfd658012eec94e96a3a600e6e",
+    "configs/autonomy/heading_development_v1.json": "117e658893c7f2d2ac4950af57baaf7919ec3dc28d3ebf784ce0a9b4ab83be25",
+    "configs/autonomy/heading_drift_study_v1.json": "41872f4ac50c859e6f0e5b0627f9dfc873575d4c9e799b6aa76511194531ce5d",
+    "configs/autonomy/heading_gyro_constraint_v1.json": "0a96a36c58e24219b84eec5224b95e553e48d4011057109a449ed37b2d5eb676",
+    "configs/autonomy/heading_observability_fullrate_v1.json": "570abed27ac1e069d28ef859c5711afa0925889bf168947a29c58c651e9ec24d",
+    "configs/autonomy/heading_observability_v1.json": "683a8f05ea796b7b227083d7a7710ab5816556738aae24e66012e79e263d6886",
+    "configs/autonomy/heading_position_seed_v1.json": "d8f87dd3a2a33db9b0e639d30eb32c49bdcfdb21d5e182a5880347abcf99a92f",
+    "configs/autonomy/heading_shadow_allocation_v1.json": "ccb9b6a6633e92bccdea31f4e82ca7eac90d3c7fe36d627d38c91cb103116fa6",
+    "configs/autonomy/heading_shadow_async_v1.json": "3a61dbb86d7dd01f634b5c34af89f85d57c51302b7e8557b3f59d7c0b966549c",
+    "configs/autonomy/heading_shadow_gc_isolation_v1.json": "9e3ae955b997e3e3026bc2a4c3423095dd76e1e6dcabe7df9f0cbcbb16d22410",
+    "configs/autonomy/heading_shadow_isolated_endurance_v1.json": "91664df1277490c70538de89ceaf0b95a690aa491c6483b197ac3d69c6c1ab27",
+    "configs/autonomy/heading_shadow_latency_v1.json": "54430346d68649a1e5bd638822cfaf28b435b88e9718b8122b664fccecb4aa5d",
+    "configs/autonomy/heading_shadow_stress_v1.json": "ae45ff9c4a2ce5df758ada571aee761eaba0035e365a3239501208234f319665",
+    "configs/autonomy/heading_shadow_v1.json": "d308779fb7aecd5a7587f30cb306ea8fac581a4e8b36f5bfad35676f6e4927d9",
+    "configs/autonomy/heading_source_epoch_v1.json": "2fa26197124e007d30726045a97618dad8c793c74171c9cf9f438e891dd5c460",
+    "configs/autonomy/phase1_viewer.json": "e0921cf8fedf4565e87917df9495a60ea850311a838e9a0c120fec3d93ff97e9",
+    "configs/autonomy/phase2_contact_validation.json": "007f70a07cdd4a61fe4461a5fcb577eac6f1c703e1748f3658e2772fbeb291b6",
+    "configs/autonomy/phase2_truth_navigation.json": "ba7d684486ce91898cd951a1d531cc2b6f4e975227b13e4ded142b9953692de7",
+    "configs/autonomy/phase3_estimated_navigation.json": "164a8cccde357dc1177a8a97da88297215a187cf56f752fe34a393e0708e4e71",
+    "configs/autonomy/phase3_estimated_navigation_v1.json": "d59fc7ccbf47d593b72f70648a931fdf064706ac3e17b14a505c3ea82cbfbd94",
+    "configs/autonomy/phase4_known_map.json": "dcbf1acafb9a14498f64bbb87a94b581a5f5285a7ed14a94201c808b57c0a062",
+    "configs/autonomy/phase4_known_map_v1.json": "92a55f29ba1dc902d5f7ba5d1d9afc02e4180010a4944aec74f3080c9414b2af",
+    "configs/autonomy/phase4_known_map_v2.json": "525812b8ddcc12b48da6b436d109ab43593d4d706e332fafaab348ce462adc96",
+    "configs/autonomy/phase5_observed_map.json": "21eab8a5ff5ba1506818b9fc4c2dbf5239661474a54e298c4f3cd8dfb79aae91",
+    "configs/autonomy/phase5_observed_map_v1.json": "9e60bdebf1a98268ee562a93016e79a7f8c843d83ce2df36767184934f60bd70",
+    "configs/autonomy/phase5_observed_map_v2.json": "4d762fa967b4d8975a01697c958505625813aaf1af9e90007fe68569ea2667d0",
+    "configs/autonomy/phase6_mission.json": "0a2e94876ad2dc3d2c5d5978747c142a49f53688e68650e36dcb449f72dfc32c",
+    "configs/autonomy/phase6_mission_v1.json": "9ca9cdc0f5e0433ce0e1ac0a0b1ab046ea8fe324b55d736d05e9709f69cff0a6",
+    "configs/autonomy/phase7_acceptance.json": "759418b5881be41cf2e2de62aa6ad15f4bfa88509dc91693f59ab909921d5ca0",
+    "configs/autonomy/phase7_acceptance_v2.json": "a611b4994a791d1b27a48c37f0864b4379034969139948782e9d07adcf231be4",
+    "configs/autonomy/phase7_certificate_development.json": "79fa48aa63c4ea1ccceed710650669c8f12e49c56aa2de2821fe972666c0f3f4",
+    "configs/autonomy/position_recovery_v1.json": "d940aa099f620a942312bd949191295a6cd9244baa3c54d7032dbaa67bf7c286",
+    "configs/autonomy/position_transport_v1.json": "117436b31ab661793e9209aaff13be2a6ffbf3989fa36ef868ecb6ff00605855",
+    "configs/autonomy/recovery_holdout_v1.json": "f8abbeb08cb344dbdd13af35c13b8b1529c48dfa41d27ff07683fdbe5c9c7733",
+    "configs/autonomy/recovery_independent_v1.json": "738104ce9ddff819e667bc086586c46b1b3b2caf30e0bcd2f374f50e22bd3248",
+    "configs/autonomy/recovery_landing_v1.json": "018385aec5a204399ab9df9fdb6f4151f92bf94854a6acdac5edcc5a3f990d91",
+    "configs/autonomy/recovery_revision_obstacle_v1.json": "cce83936a0e12b347242984d53b27b2805a5cc3a5eb1ab7b1c3265f14d05f518",
+    "configs/autonomy/recovery_revision_v1.json": "591dd7b04374cdd4d457b3343d4b5bd1189b2825d8ecdeac7646efea25ed5a45",
+    "configs/autonomy/sensor_noise_v1.json": "d0077c464a5de6ff2582bada0eda361201e1b517b0b5585f9ed7ff25982ae312",
+    "configs/autonomy/takeoff_startup_v1.json": "eb25176eb2e7aee9107cc9934246307ad85bcfeda3e883eeb53c60dc68d0d739",
+    "configs/autonomy/takeoff_startup_v2.json": "8a6029bc50f28f3a496407a717aee89728f4f131cc9dff2a0e41784a029f13e3",
+    "configs/quad_params.yaml": "8999c46f08e5486e04227fd2f5f31fd72367b62c6ffaa62b1f49b20bc1cf00ce",
+    "configs/simulation_params.yaml": "d560629018bd6847ac544d0e25f20660ebc7cb73c2ad2ced7392d6cd2eb50992",
+    "controllers/__init__.py": "1589969d1d6c60fd26dbb472052554eeabe1bf77f411d7c7f7dd6fbe50258835",
+    "controllers/attitude/__init__.py": "c96ce9ac86d3f66feae0b1d6fd6be28e82f3479110f531bbee37b8b895dc6a28",
+    "controllers/attitude/controller.py": "ff8e73c082b9283729233616e787d44f6a6ccb8ca8a0be7eb5982a71b769d995",
+    "controllers/pipeline.py": "54ae16f93ab7698cc12e7e5a13c76452d43514a934a4eb0a05be25215799904b",
+    "controllers/position/__init__.py": "44ac154b342d54bc2903b9897dba065bf7baf2eee3e17a4369b37480cb28a1f5",
+    "controllers/position/altitude.py": "975b61e8db3a0bd8234b4737e47225d9e678a399cdeaa48b45cf4717a611b4a6",
+    "controllers/position/channels.py": "4e789ef9a9e1f5952b9c5a5a7eb64edfa676b238f43f23da1e5e86b6d7a45c34",
+    "controllers/position/controller.py": "59280902aa7650f1de9d72a0c18d3357d9a913eacbe450cf8de28e051abcca75",
+    "controllers/position/orientation.py": "88d30de0b67f143f1926d68c95a9b0be6d290b62486c9a21ffe8fb8ae7b77a11",
+    "controllers/rate/__init__.py": "bced77540406f4dbe1425f6ae59516192fa6721f6f967afacfd0305b94d894e8",
+    "controllers/rate/config.py": "8e1d3e9d7a29b2abf37b69562bf0f1bc47baa1c545e998fe10a053af45886c0c",
+    "controllers/rate/controller.py": "5f5625e9a643b85b0d2671e960af2c51dcb7b83daff27c517aaa73037ea571b6",
+    "controllers/reference.py": "2f9f1c2074eeaf7c85303d085fa0adc51933c6384fd8d5cec23610c37e01e06a",
+    "core/__init__.py": "b269cdd61fbe39e8b5d80d2fed1cd20a55bec14ba017586c0cc4757378346bc3",
+    "core/contracts/__init__.py": "b0c404fa1efe9be03feb5ae89f131535069e0d10019cc07769b8b085a6797f0d",
+    "core/contracts/actuator.py": "98520ebb76a8130b63d0673d341320f1f4afe3fcfd71d8de129572a2eb33bde9",
+    "core/contracts/actuator_policy.py": "26da5e481b803ef5abab5a3226387b4754a04fb8165c079e8821acbaea7c92ad",
+    "core/contracts/consumer_observation_adapter.py": "381cfe24448074dd33692683294e7afdd2eb98102b2473a8aa329c08ac77c680",
+    "core/contracts/depth_measurement.py": "ab335881ff0c3d4b233d7bd2aa5b76925b04a730c67983695a1f53ca36754e75",
+    "core/contracts/measurement.py": "ab198490d53a1e03ff99d529c8ff8ad5bfc82e50b4e812d30b39449709c3d210",
+    "core/contracts/navigation_measurement.py": "91abc87ad20a1c7a76bbf75b39ba81b000f66d0ddf8298def944fea1600e6bed",
+    "core/contracts/observation.py": "87debd045f17617d10c9bd42cf757b243e0c9c0706fe50d7ef9332c52c75ff8b",
+    "core/contracts/observation_adapter.py": "7817f0746a7fc49c27bc3a6eb8b7b85ff59c691bbcee2da940a0a9967eec3764",
+    "core/dynamics/__init__.py": "0e67ca283f187bb14a6f4871472989eb94ed6c1920c327383ee172192bdd90fe",
+    "core/dynamics/rigid_body.py": "339aa9b7a6de08e1ae8c322f7220761b13e93ab7e00998d4ac6d398385de4f69",
+    "core/mixer/__init__.py": "d65688065ffb94a3ce2cea4b319440ba2b40aa459898e847e94834dc432cc995",
+    "core/mixer/allocation.py": "633470e800d5f1c25e42cad31b3b0d292c437279854d149a5cfec843a0199d59",
+    "core/mixer/geometry.py": "9afbde64460012a893fca1774a2b7ebc2a3431b3fbe0a5e8d4be5fe09202e5d4",
+    "core/motor/__init__.py": "89f505ab830dd9b297f3e34c9a0f56882552780a1910354d62ab57a287580be9",
+    "core/motor/errors.py": "7c89f021cd26294e46d2c6e26e051f173775584e07a380505c168a2ef87cf233",
+    "core/motor/propeller.py": "effd7f46ca54c09e1c0ea1efd4d6fb92bd0250aa46ac24cde26bec1d8d80b693",
+    "core/params/__init__.py": "fc60f4d35342101c5a390994482ef857c413839b0aa79c136b6b469c09cc825d",
+    "core/params/loader.py": "707913ad42c9a429d19e5814431323c38bb8caa143510c0191b12306ad961e7e",
+    "core/params/schema.py": "6f3ab7be4b5108be8249d2cc6c56c25b123bc4836f048ccbfa5b338743bb9d19",
+    "core/state/__init__.py": "97dacd8ef5702c87c3320ce5efde612d5e163233df1b780724266b1f654080a6",
+    "core/state/errors.py": "95bd648390d159a3f3f810565837839f87b9cf3efaa093ae5d6aef5757a8f862",
+    "core/state/quaternion.py": "97df6e59fc4b15fb6628d8e1007f4b52ebbf7e9e0ac3e9a0cf87f671e2c0652f",
+    "core/state/state.py": "c774d5422769292c2d89a574cd99f55ad9c5516ca8cb06471af1a5c26af5432e",
+    "docs/navigation/heading_shadow_isolated_endurance_protocol.md": "53f4bdbea6e4addffbf4c6f91fa60f791e31bef506841db0d5aa5c14ea129f15",
+    "estimation/__init__.py": "069ee02ecb27a2b70789ac2d674290dcc8f3ef22485548cb48a909d07f862ef1",
+    "estimation/attitude/__init__.py": "c6c9e5bee4820983c2c3948040051e6eb68f6d1e9c334d193c907593a1caa0c0",
+    "estimation/attitude/diagnostic.py": "2be20c506c36b6c3406e48b4ca3b59e10b41249df56dc8775077e7ec018e9f91",
+    "estimation/attitude/estimator.py": "bcd22371dc01f3d606d511d9f4db22bd33d304d140e0fcb00df8f33edee43aad",
+    "estimation/model.py": "d9358b5c3c8138d436082e671c8da585f8b52c7694dc7f5eafc5363e64665c38",
+    "estimation/navigation/__init__.py": "e11c7b392556c540a9d5980d59589e28abf28c850ee7fb52fa9c955debad847b",
+    "estimation/navigation/delayed.py": "d4c5c3c3338ed6515f673356e167718d265d248de39dae27149fb27936c94260",
+    "estimation/navigation/filter.py": "921b09b8025704e0c2d1cfb421c36257268e3a0e792e5714de8c1b22304ecf81",
+    "estimation/navigation/gate.py": "055b38f7ee419b2eff772066ab53827810ef62918c7aeace1d53a1eff04e9fcd",
+    "estimation/navigation/heading_consider.py": "bd6301283dd17ced9473d69de09d0a1a42154ca71a5c9d699ed415938c1dd66d",
+    "estimation/navigation/noise_covariance.py": "633a1d3338800a7455ceb9c3056da78298f89880209f4fc91a0c31a15192917d",
+    "estimation/navigation/recovery.py": "3f45b399bd473af1c099f36a19f47a44b5d3b81cc84b5ad70f91d02aaf41bc71",
+    "estimation/provider_composition.py": "34685d769e9e2d066a07c74df46dd261f1507c50dc12bb584fae918d052138a2",
+    "navigation/__init__.py": "38bb6a4bb7627725259891f2619586fd9b333c9c10d691ef4789187db3c9f241",
+    "navigation/__main__.py": "7efb6d4589a8481c721620444f9f27da9607bda54d8d892b8e57bdba98e7aa6f",
+    "navigation/acceptance.py": "5531aa00a6b65714ecdd5c420fb39e57228ce8ceecc392e5d5ebf6dca04c432d",
+    "navigation/acceptance_v2.py": "75ebc9a00203efe4fda5bd8e2d3696e3b510904b9c72cd21d346ea05ad9709e5",
+    "navigation/beam_volume.py": "babb2ab10a492072e887b99dae5e1683636e637235c903505dc359db87f05f8e",
+    "navigation/benchmark.py": "9757c83850d62d4fcd01e9ab92256ff680a8fcdfa8723613a7e96383aedb1513",
+    "navigation/bootstrap_development.py": "aa96c2b730fb9b0ec94863696ddfdb57c7284aa5a7178d5890ebdb8d55ac91de",
+    "navigation/certificate_development.py": "174c7c77430815e5a78c5a3f0cded1fd88ba29f2256828a8c5ca41469cdafd50",
+    "navigation/covariance_development.py": "145a1d4fbe448bd72ae309453987b2a46ed17471a999ec935f0f214eee915048",
+    "navigation/covariance_matching.py": "143b7a3384f8edfc65750d3c8f2c676341638b955e27e96f0aeb0bb81a33ef50",
+    "navigation/depth.py": "9332f31f89b4c748b3e4f8ed63340aa5fd882ab0808251f5c013345f56265bc8",
+    "navigation/forest.py": "bc39fa9b150b6d50c1f9f7d6899b5b2f3bfe3fd07c5c242cb97a50de7a106e0d",
+    "navigation/forest_challenge.py": "c29fb95caef5f15fd042da38d6dccd316fe3b0de1dc5335ffce0054ab7ac3d50",
+    "navigation/free_volume.py": "61a10be3d78051fb61baa22c14326fdf0a96af78f79c9fbb269b04af5b154de2",
+    "navigation/full_mission.py": "b488b91091a8f671a01656ae59be49e8a008868218866d39417f15a68f0dd27e",
+    "navigation/ground.py": "e55229ceb27a758afd6917a70b2184467c72efe66b2771d1837b389b9147ee06",
+    "navigation/guarded_covariance_development.py": "537f831f64efefbd5115ba592e2fec05a8d7600360ee042d62d0b808093ed9c4",
+    "navigation/guarded_forest_development.py": "63ad385ff92316adf44d7c5067110a975c79cae204569a925406096398f4fe20",
+    "navigation/heading_bias_application.py": "0e7003fc83c1e8305cc5e07dc0881b7d37042d00c560d4bb0d67bc285222cb52",
+    "navigation/heading_calibration_design.py": "e70129872b926c2f5f9ec0789a1122647447e36157a8467da9a44f9365f06b13",
+    "navigation/heading_calibration_endurance.py": "e576fe8aea806ab9b5bf73ce842c517d3558e27d04a38609d5bc730bdc0389ae",
+    "navigation/heading_calibration_validation.py": "d2affd23a93511b5178eb74bff4dfb3adc593954d0542349c3217e8989f5aa66",
+    "navigation/heading_development.py": "89cfb655038a20b565418059a4b6e833c0395f436d21ef908eccfa8d77097fa7",
+    "navigation/heading_drift.py": "79c41ee8340e08329532f05107457bde2dfeefc719e0078955891252a2d3e4d7",
+    "navigation/heading_gyro_constraint.py": "183409b1f4cc66d5c7bac03102851fa5388635a27290a48386dc7f54affcbbcb",
+    "navigation/heading_observability.py": "9f78a7f8bbb6c5e6aee01a2ad3b333a8cf4a14ad2081dab53d444586ce8606db",
+    "navigation/heading_observability_fullrate.py": "5c3290ee2ec0934158701348f9e710bbe78647ac043656a7622258e747dc958a",
+    "navigation/heading_perturbation.py": "c6a5e5eb6e7c2ef7aeeefc74be6a3a34326993939f197dd5b6aee09ab212e93f",
+    "navigation/heading_position_seed.py": "5be4721ed56a896aa4e0c297866a5faab918f1062278de3ee48da01804ce59d2",
+    "navigation/heading_reference_sensor.py": "bbae005df21b1e7e22b8c9d49bb51ae43f6dbed4a58b2d11c72fe9245218ddc8",
+    "navigation/heading_shadow.py": "abed65c6c518ecfd6104158fb5d16f71013d2f2b7c2f28362befa7b339a75806",
+    "navigation/heading_shadow_async.py": "d3ae404b011005f46c7638f23799f328605e6fd04aaf44f693916042d8a5e5e6",
+    "navigation/heading_shadow_log.py": "7231ef1685cc282e81ae88e191199c2872e4e2a88a77f45247e84b5b5afba75c",
+    "navigation/heading_shadow_transport.py": "5de220bbdafdd30f92afd5a1817cf4427cef1f507b4c7bca7f4f70e0f007484e",
+    "navigation/heading_shadow_worker.py": "1b544901c146a0570ffaa18ffda0a4332d98d0bd5a33f1384dbe5972d1e8cb9b",
+    "navigation/heading_source.py": "7f964d7621dbfab89d6fc0b1d5e200016e87c39acfff1d1ad3068339bc3e8210",
+    "navigation/known_map.py": "e602b8a8a09a0948b5c4fd133555500251b7aa954422105c05252bdfee72170e",
+    "navigation/measurement_noise.py": "40830d4415fa713c97d67d04c0fb74431476943ddc42b98c48974e8ae2c14993",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "navigation/noise_development.py": "184ed15f1cd1b101d651026c1d60212206648d77b6e4199220ae234a2b86486d",
+    "navigation/observed_map.py": "0d911e3282c79a09bb21da64a60c86545614ea56da623bf9c229f384a89db92f",
+    "navigation/online.py": "473640f4c1a12dd1219ad614ca5ffebf8eb5de016dd1c0f6f21d46278c15436c",
+    "navigation/patrol.py": "54bbee0d538243c04d7e7e4ca4245a49f21cb82e1ef1089e42360c4539e30adc",
+    "navigation/planner.py": "1ae3c8702ff4d1ba8439be41f3db1a77f4784be97b1123bf2e9152983b61968a",
+    "navigation/position_transport.py": "e91f91661d1a21d9907934035dfea029622da3f22f693b7a2b7e09d478bec81c",
+    "navigation/recovery_development.py": "021ff491e546397c34815f53adab49eb07d40405baaf5cf2951674bf93dab38a",
+    "navigation/recovery_holdout.py": "5fca916fbf3464650911bc93611c7cefebab0606e11076ac2aea8df3ecc26c8e",
+    "navigation/recovery_independent.py": "3e6e32ba4ed339183b63cd307fade489758fed6e568fa03980e24065386b93e3",
+    "navigation/recovery_landing.py": "24b8b70f1b2f16524712a9524fbf764538f88173dcb571ec67f5c1d604ff9563",
+    "navigation/recovery_revision.py": "72004f4f99385ea6a904ca7dca14a4a42f6bf32c515a62a70eb592efe02082c5",
+    "navigation/recovery_sensor.py": "6eae5b4ae00753c582c0b8ce609a804f8139a488493c4a57f865f5f3079156ca",
+    "navigation/reference.py": "d5888986c87f1a37d2af7a5ec4c3a95a0c9217bb9cfb74a07dd830927aa463b2",
+    "navigation/sensing.py": "24a81e4f764a5d5bae05c3a2ba650b90fc76b230f99ae9cab133f97274e158e9",
+    "navigation/takeoff.py": "5ce2144acf96e516c9711ce72150677ace80a725790e63f5919fc64c6448c5e3",
+    "navigation/takeoff_development.py": "d138bbb047f8cc6f0e23c34ad99bb0b0799f3f43c7b89bea101d869bef929fb5",
+    "navigation/unknown.py": "599f292287a8447a4b69a6ab2fbed890b95856d455dd815fb137f18c69e8b9b0",
+    "navigation/world.py": "7b6e9d1e79a662e5edc95044a1d581a24d73461739d80087666b293f30f1c364",
+    "requirements-autonomy.lock.txt": "4114933499dd6c3e62e675676a52511c1372f8c11ba0be4841c1116dc2473c89",
+    "simulation/__init__.py": "bbb17f21e6b64d688f878e9db27e34b67240fdbdb347c657e4184f9b5d3e0b59",
+    "simulation/clock.py": "f70db8f68725e1b15b9d085951ede927a41b8a126d634fb620b24beee08856ab",
+    "simulation/dynamics/__init__.py": "0b9f4d47bb7923984d0bdda02aa32fa4203a9771442960c54bcd52826ce8eac9",
+    "simulation/dynamics/model.py": "b5704f92da04534fb2bcac61779ad4cbb74b35c1fb539193f7658c72c8a5c8b1",
+    "simulation/environment/__init__.py": "a57eb2cd41bfcc0ee2bfb04811127d1ea24d07d3d77d5e3303bdf4a36e3ff618",
+    "simulation/environment/model.py": "dc218926363e73473bd8f217746a78502f80fdd23a85951334e88be0d78a5646",
+    "simulation/integrator/__init__.py": "0128894e13488a9d8e816b6e2ab06b978beabf7c6601f51a9188ec381a54fcf6",
+    "simulation/integrator/model.py": "a0f3d07cfc272485abba33b964002f96d3ce78674027e1e5e719c17c2337facb",
+    "simulation/motors/__init__.py": "c05140eca9f70714b37dbdf722d95b75af7ce631148f5e7e20946648f7e04f35",
+    "simulation/motors/model.py": "0fdfc2a3a180e79730d0b3ccc2582fdf091c41138e67d3e4d39823517ac13e08",
+    "simulation/runner/__init__.py": "bae602937eeea40cbe181974892bf02b35ec84b30f19615a1750d04279af7129",
+    "simulation/runner/assembly.py": "9488a0845f98bc14452eb17d0a6f84c9a2f1d37bab9beba0fd1c8a3b3f5b501d",
+    "simulation/runner/closed_loop.py": "4d223d6a8bc7c4b994ff21fdf90fc61f96a68b7895650d522883159141a7594b",
+    "simulation/runner/model.py": "aa2865e7d21e51ef925746abe0de216e7995eaa2a0143f72a588dd9f05613602",
+    "simulation/runner/sensor_context.py": "d9b8bb19c06988dae191eaf0b73c12678af0289de8742d811359f288607c23f2",
+    "simulation/scheduler/__init__.py": "0cf9694123d09e928a1a366dd6f195329569fbe2c93fca5afdfd797678d0329a",
+    "simulation/scheduler/model.py": "3f18ae4d2a68779677862998eac5c886fde56986b1a6e8905918ac13d6ab68df",
+    "simulation/sensors/__init__.py": "90bf98f41a1fb7fc3026f50c43e81be927acea2db526040d7058c9772f173770",
+    "simulation/sensors/model.py": "f458b131823db98b952bb731a0080d58314aaea08f1ea6cac193d424d6f218c5",
+    "tests/unit/test_heading_shadow_gc_pressure.py": "ac45880d7a632eaf96e4e1f368e54bd8a4696ea4b3c409a5d56a81d35f8ef2b5",
+    "tests/unit/test_heading_shadow_isolated_endurance.py": "5f9dd73f8925fa0639e80396be53841c9df72be0c462215cd577446540b2f267",
+    "tests/unit/test_heading_shadow_log.py": "88ecd57fecf1455fa19add1f17cd7ac9a5a274aec3ca21385139f965016012e8",
+    "tools/accept_bootstrap.py": "c33c9e780c4bfeab30743ac55c858cc42cbdb66a08d04d19958c58e97f63e9e9",
+    "tools/accept_certificate_development.py": "59c2367264bdfa201f60ded2b739f2a875a94b4317251e3a58a766a75b16d5ef",
+    "tools/accept_covariance.py": "992f7f8185a6566e99dffdb4b9f61d1b5233a3ef603a3bf1630bdfe55e1d0706",
+    "tools/accept_estimated_navigation.py": "118c0d931654a30c42194eb4bee139c01910e09c36ea9bbd34f746a343d2df74",
+    "tools/accept_forest.py": "a49ef3099473d7815fbb9087d29a248e5789dae43f00b6a3ac9891e07f418756",
+    "tools/accept_forest_challenge.py": "38914a5ad0fee258ab35cf5bdf29b1ede05fdddcedb1500af3f2296a6fdb749e",
+    "tools/accept_guarded_covariance.py": "32f55349df399d0de2ed382682f8f46311848e7182d4d4bd109328bc9cfcf4be",
+    "tools/accept_heading_bias_application.py": "1130718b16b2badb9ca99fe60e77102f26747b15fadd1aa4ca046d931c30052f",
+    "tools/accept_heading_bias_failure.py": "a4e27245bd7b72fa15adfc0a0ba0852c5536c5ab1d326c817b7a176ea9b06477",
+    "tools/accept_heading_calibration_endurance.py": "94a2edf22ad665c116f46e042d6078f02c0ac378d23fa5a4a5017aa228574398",
+    "tools/accept_heading_calibration_validation.py": "b29fb2f514b88e51937f84da3874810025103a94e4fb2897eeca4c0e4a2959e3",
+    "tools/accept_heading_development.py": "af509ab2bf42684d29627691ac4792069ee37fa9b4ecc5e76bad6622e36104ce",
+    "tools/accept_heading_shadow.py": "8b1cfeaee16bcc49f826879d3dc9a3551c0a05b750b86615995e141692b25c95",
+    "tools/accept_heading_shadow_allocation.py": "7fa76e19ceabf5a90e9b028c5fa55a751484c3c5afe9952ec3e18ce430bc88df",
+    "tools/accept_heading_shadow_async.py": "82b1219ed73d6d52131980be17bbe2d1a1e7a7219cf3f3e4dee4ba6a28ffa2b1",
+    "tools/accept_heading_shadow_isolated_endurance.py": "65a9058f1cce61f0c2dd0d1431a24e40955353a2adf3134e8dde0cee5714facd",
+    "tools/accept_heading_shadow_latency.py": "2d2b6ed17aabdaf7917ad6ac15a852ed4a3aba1acaa60097c29dbcaf4e039cb8",
+    "tools/accept_heading_shadow_stress.py": "cd11c36509a2819e8f91cc74d621420b308a6a7050eab463031ef9a680f1ebba",
+    "tools/accept_heading_source_epoch.py": "890ddd078b91a55aa3889f0db6e17d2953019ecc74131f96e5cb5ceaed6de002",
+    "tools/accept_independent.py": "d16e7b3a4bb23f6e771720ae8616316b3c7d0827b1c6f6a8040fdaa9b890d1ff",
+    "tools/accept_known_map.py": "976df697b62961f40ac76a0a5832e2d9381c04e641dc76d73907263720818e15",
+    "tools/accept_mission.py": "48062c6d3cae750ca2285a6ca52ddecfcf3874d19ac86286080e2e681b4df4a3",
+    "tools/accept_navigation.py": "435040c91d225a8834ab429404b3024461498b26c7a4d79bba3d6c90dcc356bc",
+    "tools/accept_observed_map.py": "ef18225ba47fdad90450095cd45f039361a1d7456e5cd959fbadf3110e86aaf2",
+    "tools/accept_patrol.py": "bb2dc099fbfa05d117c9d42aca1a9350c954c087417549e3f53ef4d6ee7f26d3",
+    "tools/accept_position_recovery.py": "a32ff39d021079920dd6e77cdd168d6c2c4ab3e8dc6756d459262945ef88e4b5",
+    "tools/accept_recovery_holdout.py": "7732073518affabdec7248b604a5e2ae49e38612f19f616cdb56f0f870251c22",
+    "tools/accept_recovery_independent.py": "6f15c9d66f0c50ff89d563af5e4db3351b8b95b1ad8bebe98567e3afd3e0da64",
+    "tools/accept_recovery_landing.py": "42e0aafa8c072a9c49cfcc603cbefdb491fa1688ef7aaeee533b23365ae74018",
+    "tools/accept_recovery_obstacle.py": "68de6530478cd93168b605662fb6e631300f7ecc2f842c86c5834511daddd8e2",
+    "tools/accept_recovery_revision.py": "7b5e17d2fcb95d5b88115bf49f1ccef3b9ec33e4fa35b60f0f8d70eefefd867a",
+    "tools/accept_sensor_noise.py": "f3d49ffdfda681d6237deb24d6be549858195c19eddd2a5912ef2d6db9098667",
+    "tools/accept_takeoff.py": "4779efcfda93432e899c296ff4c1d9e28e14f1829772188ecfe90971c0c6ed13",
+    "tools/accept_viewer.py": "2da13808f41030b65d7b769bdd35787f29dbe537bf8ad6b44fdd9b614af95663",
+    "tools/audit_acceptance.py": "530d74332a9eee528d1331ef49b95a96f454878832498c769e4d694d9ff74d01",
+    "tools/audit_bootstrap.py": "f61a8eafe1afe8cb12b75b549afe0727bca1baf010b36d49042d53b58b5691ca",
+    "tools/audit_forest_speed.py": "7636d7d8ded90924d80e9c81e517b15cc2b3bfb6fd6ed1c0e1f500e1c514a0bd",
+    "tools/audit_heading_bias_failure.py": "9ea5ea85e90ce8d56e0b9ab154d9ca6c9b00e014ea36a7e1c304b7f60f557967",
+    "tools/audit_heading_development.py": "3cc784c4c8f2ab6970004f66c39968c666dd40fd36948f5872035dc0b31c357f",
+    "tools/audit_heading_source_epoch.py": "61e99c089e2451ae279b94ada953a47e5c079a8ebe723910ad2892e6d72c8759",
+    "tools/audit_mission.py": "a00f4c71aa2d86ace84f625273d366ea676741d733959c88739d630926efdb9c",
+    "tools/audit_noise.py": "9b9f616d43ae82c93e52491d02e90e03df21f75396361b03e7c1b0be26b809eb",
+    "tools/audit_observed_run.py": "40a13bf74a34a71cf7cc6831a03447e0d0ad486ffdf5ac9ef8a73861eff046bc",
+    "tools/audit_patrol.py": "269d8ed874e672f3a68b7f52c5016035862e57ea8daa030bfb28a33066ba7396",
+    "tools/audit_position_recovery.py": "4c65fda6f15bde935035482bc88e56fa0c8b44c4aa49dda9c88208919a27e55d",
+    "tools/audit_position_transport.py": "4d846024e58f1fd1fa216e173062aeadc23872974f13f7e3c7b6801e94498ab2",
+    "tools/audit_recovery_holdout.py": "cd3e763863e40f5b5fc1202c785889e58e0c56dbdc1f36c107004c089ddf54e2",
+    "tools/audit_recovery_independent.py": "edb36145a1bdfad0b7ffeccd237bc677ddd33c57cff9bd4878c4916111244fa0",
+    "tools/audit_recovery_landing.py": "04ad3ea779d6182a82c4d50aa270cd90f341f7b56c501fa8d50dd5ce8ccf877c",
+    "tools/audit_recovery_revision.py": "5a69f58cfe6b14a2aa7a505cab6be43299ce1a1dede2878c87d3348e32c07d1d",
+    "tools/audit_takeoff.py": "07aa01a910ba4059db40502c113cbb9f735a63489d67e3190c6d844e4bda1bae",
+    "tools/characterize_covariance.py": "839ee61765708ecaaed6b6e8e323c437fb52fa49466014c4c1b4740161cbffa7",
+    "tools/delayed_position_reference.py": "108bd227bdbdea6a8f434f5a5f5607a0359688b370cf631b653de9059b5f6a47",
+    "tools/design_heading_calibration.py": "d68bbcbb9ddc3670ddb1a4f0c38cf09eb719bc48f026cfd65a2ecbf3acb32638",
+    "tools/diagnose_heading_shadow_gc.py": "42aaf9314f54e8709f0411ab5bcd6b3bd4b7c4039dbe3a1736511b032b0ac212",
+    "tools/encode_viewer_video.py": "50961450e1c2bfec68ab554423ca9ef1839e75e778643aa0e9cd9c934f6061f5",
+    "tools/heading_shadow_gc_pressure.py": "3dd8231a57b6392363f7e207d840978edc0bbf38576ee68802fad6069215a0f5",
+    "tools/heading_shadow_stress_support.py": "7179ed5ee2da9ccb9baf29ea06203a34b3cc32d04953a4f7478924b0cae34543",
+    "tools/heading_shadow_timing.py": "b56c43ecc87c45131a69b5b6b98c8bbba4523cd227d6872921433f2814c4915a",
+    "tools/plot_forest_challenge.py": "3eae764f7b4f4f9f6ff8d4285cd961ddf0e92ae10241bc038a23acb1044836ab",
+    "tools/plot_independent.py": "2b7bf5c810c6333cd8f07256c3da6203fc669b88c37dcf2b75156801c5d2cc7a",
+    "tools/plot_patrol.py": "d545b26c3befa31c576e6526bc53fa9c348a362d6a69752616b2c4955b615517",
+    "tools/position_transport_reference.py": "a5efced0c5583e41b7cc91d0e5d83b9cf24371d18576f73e81fb8c9856167f75",
+    "tools/probe_scan_coverage.py": "5a66eed1a2e801cc02ea3a46be27ac23f08fec664e4a8a99096bc7626d8cc726",
+    "tools/profile_heading_shadow_latency.py": "0a830c3113b4924ec6b622b866969ab1763213e700ccbf69370724251a2faa7d",
+    "tools/replay_certificate_regressions.py": "6ef58d4d50e9893fe6f1a47ea0ca11f66740be8a698ff73aea995ae3f90ccd8f",
+    "tools/replay_heading_shadow_async_backpressure.py": "7ef069f692ab87a5367b1503f2f593ed7586a5fdb6dfd4bb870a5a40286a02f6",
+    "tools/review_recovery_holdout.py": "0614890d50a65e37b28feac783042bcf3d105da8228ce0dea983dd8411986b3f",
+    "tools/study_heading_drift.py": "e2c9440413d011b942b93fea2a73da6064bd841ecb50c724352faedb4447b026",
+    "tools/study_heading_gyro_constraint.py": "46c1c06158f80c01113f841ec97e6469d56f27058dc9b4b68b2b726f03be9c61",
+    "tools/study_heading_observability.py": "f436f5a0e650ac54ea70c47da43150a5bf5fbc336ae09495f8ee22e9571ef06c",
+    "tools/study_heading_observability_fullrate.py": "0b8929e89e0556e4bbe740cefc74ae4d7627b16226c5f3226ca97c8a5666ca33",
+    "tools/validate_heading_position_seed.py": "f0a1bdbc614eefda807ea31398de2e5226017701dc0d55ea73a74644e4fe37c6",
+    "tools/validate_heading_shadow_gc_isolation.py": "4aee294668e6bfcfc3571046bb2282a17513d51ab073ca7a1235022b44397381"
+  },
+  "source_archive_sha256": "3b7a0d26c622b77f2318e522316055ed60ffbc2c62c5e0dbfc312376132db5bb",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "numpy_version": "2.4.6",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "formal_attempt_count": 1,
+  "physical_trial_count": 0,
+  "hard_realtime_verified": false,
+  "global_same_process_gc_fixed": false,
+  "report": {
+    "arm": {
+      "id": "isolated_endurance",
+      "logging": "PROCESS",
+      "pressure_owner": "LOGGER"
+    },
+    "status": "ARM_FUNCTIONAL_PASS",
+    "telemetry": [
+      {
+        "time_s": 0.0,
+        "wall_s": 0.0006873999955132604,
+        "memory_bytes": [
+          49324032,
+          541065216,
+          39923712,
+          533331968,
+          40628224,
+          533946368
+        ],
+        "evaluations": 0,
+        "status": "WARMUP"
+      },
+      {
+        "time_s": 5.0,
+        "wall_s": 5.00042699999176,
+        "memory_bytes": [
+          49549312,
+          541065216,
+          39923712,
+          533331968,
+          40640512,
+          533946368
+        ],
+        "evaluations": 0,
+        "status": "WARMUP"
+      },
+      {
+        "time_s": 10.0,
+        "wall_s": 10.000516999978572,
+        "memory_bytes": [
+          49692672,
+          541065216,
+          39923712,
+          533331968,
+          40640512,
+          533946368
+        ],
+        "evaluations": 0,
+        "status": "WARMUP"
+      },
+      {
+        "time_s": 15.0,
+        "wall_s": 15.000795200001448,
+        "memory_bytes": [
+          49836032,
+          542117888,
+          39923712,
+          533331968,
+          40640512,
+          533946368
+        ],
+        "evaluations": 0,
+        "status": "WARMUP"
+      },
+      {
+        "time_s": 20.0,
+        "wall_s": 20.00104200001806,
+        "memory_bytes": [
+          50450432,
+          542691328,
+          39923712,
+          533331968,
+          40640512,
+          533946368
+        ],
+        "evaluations": 0,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 25.0,
+        "wall_s": 25.000830599979963,
+        "memory_bytes": [
+          50864128,
+          543113216,
+          46317568,
+          572788736,
+          41955328,
+          535031808
+        ],
+        "evaluations": 1,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 30.0,
+        "wall_s": 30.000738199974876,
+        "memory_bytes": [
+          50884608,
+          544145408,
+          48095232,
+          573976576,
+          43216896,
+          536121344
+        ],
+        "evaluations": 2,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 35.0,
+        "wall_s": 35.00085179996677,
+        "memory_bytes": [
+          50819072,
+          543563776,
+          49111040,
+          575340544,
+          43839488,
+          537169920
+        ],
+        "evaluations": 3,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 40.0,
+        "wall_s": 40.00063719996251,
+        "memory_bytes": [
+          50831360,
+          543510528,
+          49176576,
+          575860736,
+          44408832,
+          537169920
+        ],
+        "evaluations": 4,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 45.0,
+        "wall_s": 45.00042100000428,
+        "memory_bytes": [
+          50876416,
+          544145408,
+          49135616,
+          576659456,
+          45506560,
+          539271168
+        ],
+        "evaluations": 5,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 50.0,
+        "wall_s": 50.00077899999451,
+        "memory_bytes": [
+          50872320,
+          543117312,
+          49233920,
+          575836160,
+          46739456,
+          540323840
+        ],
+        "evaluations": 6,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 55.0,
+        "wall_s": 55.00042539997958,
+        "memory_bytes": [
+          50827264,
+          543571968,
+          49205248,
+          575242240,
+          47968256,
+          541372416
+        ],
+        "evaluations": 7,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 60.0,
+        "wall_s": 60.000805599964224,
+        "memory_bytes": [
+          50778112,
+          543412224,
+          49197056,
+          575369216,
+          49197056,
+          542314496
+        ],
+        "evaluations": 8,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 65.0,
+        "wall_s": 65.0010599999805,
+        "memory_bytes": [
+          50831360,
+          543481856,
+          49156096,
+          575242240,
+          50380800,
+          543363072
+        ],
+        "evaluations": 9,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 70.0,
+        "wall_s": 70.0006392999785,
+        "memory_bytes": [
+          50794496,
+          543248384,
+          49197056,
+          575193088,
+          47267840,
+          540233728
+        ],
+        "evaluations": 10,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 75.0,
+        "wall_s": 75.00088169996161,
+        "memory_bytes": [
+          50794496,
+          543105024,
+          49152000,
+          575512576,
+          47513600,
+          540237824
+        ],
+        "evaluations": 11,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 80.0,
+        "wall_s": 80.00091389997397,
+        "memory_bytes": [
+          50798592,
+          543105024,
+          49192960,
+          575168512,
+          47513600,
+          540237824
+        ],
+        "evaluations": 12,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 85.0,
+        "wall_s": 85.00083969999105,
+        "memory_bytes": [
+          50794496,
+          543105024,
+          49164288,
+          575324160,
+          47513600,
+          540237824
+        ],
+        "evaluations": 13,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 90.0,
+        "wall_s": 90.00051949999761,
+        "memory_bytes": [
+          50798592,
+          543105024,
+          49192960,
+          575250432,
+          47644672,
+          541290496
+        ],
+        "evaluations": 14,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 95.0,
+        "wall_s": 95.00058849999914,
+        "memory_bytes": [
+          50794496,
+          543105024,
+          49156096,
+          575426560,
+          48828416,
+          542339072
+        ],
+        "evaluations": 15,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 100.0,
+        "wall_s": 100.00050099997316,
+        "memory_bytes": [
+          50798592,
+          543105024,
+          49184768,
+          575385600,
+          50053120,
+          543391744
+        ],
+        "evaluations": 16,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 105.0,
+        "wall_s": 105.00074609997682,
+        "memory_bytes": [
+          50806784,
+          543105024,
+          49156096,
+          575365120,
+          47063040,
+          540237824
+        ],
+        "evaluations": 17,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 110.0,
+        "wall_s": 110.00077069998952,
+        "memory_bytes": [
+          50802688,
+          543105024,
+          49197056,
+          575381504,
+          47513600,
+          540237824
+        ],
+        "evaluations": 18,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 115.0,
+        "wall_s": 115.00073159998283,
+        "memory_bytes": [
+          50806784,
+          543105024,
+          49160192,
+          575356928,
+          47513600,
+          540237824
+        ],
+        "evaluations": 19,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 120.0,
+        "wall_s": 120.00050500000361,
+        "memory_bytes": [
+          50802688,
+          543105024,
+          49205248,
+          575393792,
+          47513600,
+          540237824
+        ],
+        "evaluations": 20,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 125.0,
+        "wall_s": 125.00095219997456,
+        "memory_bytes": [
+          50806784,
+          543105024,
+          49139712,
+          575217664,
+          47513600,
+          540237824
+        ],
+        "evaluations": 21,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 130.0,
+        "wall_s": 130.00084789999528,
+        "memory_bytes": [
+          50802688,
+          543105024,
+          49184768,
+          575229952,
+          48476160,
+          541290496
+        ],
+        "evaluations": 22,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 135.0,
+        "wall_s": 135.00082209997345,
+        "memory_bytes": [
+          50806784,
+          543105024,
+          49139712,
+          575340544,
+          49709056,
+          543387648
+        ],
+        "evaluations": 23,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 140.0,
+        "wall_s": 140.0006992999697,
+        "memory_bytes": [
+          50802688,
+          543105024,
+          49184768,
+          575434752,
+          50987008,
+          544440320
+        ],
+        "evaluations": 24,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 145.0,
+        "wall_s": 145.00080450001406,
+        "memory_bytes": [
+          50806784,
+          543105024,
+          49192960,
+          575107072,
+          49610752,
+          542343168
+        ],
+        "evaluations": 25,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 150.0,
+        "wall_s": 150.00099420000333,
+        "memory_bytes": [
+          50806784,
+          543105024,
+          49201152,
+          575455232,
+          49610752,
+          542343168
+        ],
+        "evaluations": 26,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 155.0,
+        "wall_s": 155.00069449999137,
+        "memory_bytes": [
+          50810880,
+          543105024,
+          49152000,
+          575320064,
+          49610752,
+          542343168
+        ],
+        "evaluations": 27,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 160.0,
+        "wall_s": 160.0010709000053,
+        "memory_bytes": [
+          50806784,
+          543105024,
+          49229824,
+          575381504,
+          49610752,
+          542343168
+        ],
+        "evaluations": 28,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 165.0,
+        "wall_s": 165.00092239998048,
+        "memory_bytes": [
+          50810880,
+          543105024,
+          49152000,
+          575217664,
+          49610752,
+          542343168
+        ],
+        "evaluations": 29,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 170.0,
+        "wall_s": 170.00053829996614,
+        "memory_bytes": [
+          50806784,
+          543105024,
+          49197056,
+          575180800,
+          49610752,
+          542343168
+        ],
+        "evaluations": 30,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 175.0,
+        "wall_s": 175.00056939997012,
+        "memory_bytes": [
+          50806784,
+          543105024,
+          49139712,
+          575262720,
+          50597888,
+          543391744
+        ],
+        "evaluations": 31,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 180.0,
+        "wall_s": 180.00094080000417,
+        "memory_bytes": [
+          50814976,
+          543105024,
+          49168384,
+          575385600,
+          49545216,
+          542339072
+        ],
+        "evaluations": 32,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 185.0,
+        "wall_s": 185.00047359999735,
+        "memory_bytes": [
+          50810880,
+          543105024,
+          49135616,
+          575336448,
+          49610752,
+          542339072
+        ],
+        "evaluations": 33,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 190.0,
+        "wall_s": 190.0007070999709,
+        "memory_bytes": [
+          50810880,
+          543105024,
+          49131520,
+          575369216,
+          49610752,
+          542339072
+        ],
+        "evaluations": 34,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 195.0,
+        "wall_s": 195.00088800000958,
+        "memory_bytes": [
+          50814976,
+          543105024,
+          49254400,
+          575279104,
+          49610752,
+          542339072
+        ],
+        "evaluations": 35,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 200.0,
+        "wall_s": 200.00094970001373,
+        "memory_bytes": [
+          50810880,
+          543105024,
+          49197056,
+          575246336,
+          49610752,
+          542339072
+        ],
+        "evaluations": 36,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 205.0,
+        "wall_s": 205.0006113999989,
+        "memory_bytes": [
+          50819072,
+          543105024,
+          49033216,
+          575025152,
+          49610752,
+          542339072
+        ],
+        "evaluations": 37,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 210.0,
+        "wall_s": 210.00082570000086,
+        "memory_bytes": [
+          50814976,
+          543105024,
+          49270784,
+          575234048,
+          50249728,
+          543387648
+        ],
+        "evaluations": 38,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 215.0,
+        "wall_s": 215.00052870000945,
+        "memory_bytes": [
+          50819072,
+          543105024,
+          49332224,
+          576323584,
+          48230400,
+          541294592
+        ],
+        "evaluations": 39,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 220.0,
+        "wall_s": 220.00054340000497,
+        "memory_bytes": [
+          50814976,
+          543105024,
+          49238016,
+          575184896,
+          48562176,
+          541294592
+        ],
+        "evaluations": 40,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 225.0,
+        "wall_s": 225.00097320001805,
+        "memory_bytes": [
+          50819072,
+          543105024,
+          49266688,
+          576114688,
+          48562176,
+          541294592
+        ],
+        "evaluations": 41,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 230.0,
+        "wall_s": 230.00072640000144,
+        "memory_bytes": [
+          50814976,
+          543105024,
+          49135616,
+          575438848,
+          48562176,
+          541294592
+        ],
+        "evaluations": 42,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 235.0,
+        "wall_s": 235.00063919997774,
+        "memory_bytes": [
+          50823168,
+          543105024,
+          49254400,
+          575262720,
+          48562176,
+          541294592
+        ],
+        "evaluations": 43,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 240.0,
+        "wall_s": 240.00132099998882,
+        "memory_bytes": [
+          50819072,
+          543105024,
+          49147904,
+          575422464,
+          48672768,
+          542343168
+        ],
+        "evaluations": 44,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 245.0,
+        "wall_s": 245.00050520000514,
+        "memory_bytes": [
+          50819072,
+          543105024,
+          49270784,
+          575619072,
+          49905664,
+          543391744
+        ],
+        "evaluations": 45,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 250.0,
+        "wall_s": 250.00076229998376,
+        "memory_bytes": [
+          50823168,
+          543105024,
+          49147904,
+          576065536,
+          51183616,
+          544440320
+        ],
+        "evaluations": 46,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 255.0,
+        "wall_s": 255.00101840001298,
+        "memory_bytes": [
+          50819072,
+          543105024,
+          49188864,
+          575827968,
+          50663424,
+          543391744
+        ],
+        "evaluations": 47,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 260.0,
+        "wall_s": 260.0009045000188,
+        "memory_bytes": [
+          50823168,
+          543105024,
+          49188864,
+          575275008,
+          50663424,
+          543391744
+        ],
+        "evaluations": 48,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 265.0,
+        "wall_s": 265.00111650000326,
+        "memory_bytes": [
+          50302976,
+          542507008,
+          49274880,
+          575455232,
+          50663424,
+          543391744
+        ],
+        "evaluations": 49,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 270.0,
+        "wall_s": 270.0010425999644,
+        "memory_bytes": [
+          50823168,
+          543105024,
+          49156096,
+          575713280,
+          50663424,
+          543391744
+        ],
+        "evaluations": 50,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 275.0,
+        "wall_s": 275.00069690000964,
+        "memory_bytes": [
+          50827264,
+          543105024,
+          49197056,
+          575332352,
+          50663424,
+          543391744
+        ],
+        "evaluations": 51,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 280.0,
+        "wall_s": 280.00080139999045,
+        "memory_bytes": [
+          50823168,
+          543105024,
+          49172480,
+          575737856,
+          50663424,
+          543391744
+        ],
+        "evaluations": 52,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 285.0,
+        "wall_s": 285.0006972000119,
+        "memory_bytes": [
+          50827264,
+          543105024,
+          49250304,
+          575442944,
+          50802688,
+          544440320
+        ],
+        "evaluations": 53,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 290.0,
+        "wall_s": 290.000787099998,
+        "memory_bytes": [
+          50823168,
+          543105024,
+          49156096,
+          575258624,
+          51712000,
+          544440320
+        ],
+        "evaluations": 54,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 295.0,
+        "wall_s": 295.00056099996436,
+        "memory_bytes": [
+          50827264,
+          543105024,
+          49233920,
+          575180800,
+          51712000,
+          544440320
+        ],
+        "evaluations": 55,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 300.0,
+        "wall_s": 300.00097549997736,
+        "memory_bytes": [
+          51048448,
+          543322112,
+          49311744,
+          575844352,
+          51867648,
+          544526336
+        ],
+        "evaluations": 56,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 305.0,
+        "wall_s": 305.0008630999946,
+        "memory_bytes": [
+          51048448,
+          543268864,
+          49385472,
+          575651840,
+          51867648,
+          544526336
+        ],
+        "evaluations": 57,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 310.0,
+        "wall_s": 310.000543400005,
+        "memory_bytes": [
+          51048448,
+          543268864,
+          49336320,
+          575291392,
+          51867648,
+          544526336
+        ],
+        "evaluations": 58,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 315.0,
+        "wall_s": 315.0007206000155,
+        "memory_bytes": [
+          51052544,
+          543268864,
+          49405952,
+          575528960,
+          51867648,
+          544526336
+        ],
+        "evaluations": 59,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 320.0,
+        "wall_s": 320.00104459997965,
+        "memory_bytes": [
+          51056640,
+          543322112,
+          49348608,
+          575414272,
+          51867648,
+          544526336
+        ],
+        "evaluations": 60,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 325.0,
+        "wall_s": 325.0006502000033,
+        "memory_bytes": [
+          51052544,
+          543268864,
+          49393664,
+          575782912,
+          47673344,
+          540327936
+        ],
+        "evaluations": 61,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 330.0,
+        "wall_s": 330.0010976999765,
+        "memory_bytes": [
+          51056640,
+          543322112,
+          49385472,
+          575344640,
+          47673344,
+          540327936
+        ],
+        "evaluations": 62,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 335.0,
+        "wall_s": 335.0007848999812,
+        "memory_bytes": [
+          51052544,
+          543268864,
+          49532928,
+          575311872,
+          47673344,
+          540327936
+        ],
+        "evaluations": 63,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 340.0,
+        "wall_s": 340.0006775999791,
+        "memory_bytes": [
+          51056640,
+          543268864,
+          49491968,
+          575418368,
+          47673344,
+          540327936
+        ],
+        "evaluations": 64,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 345.0,
+        "wall_s": 345.0007937999908,
+        "memory_bytes": [
+          51056640,
+          543318016,
+          49553408,
+          575356928,
+          47808512,
+          541376512
+        ],
+        "evaluations": 65,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 350.0,
+        "wall_s": 350.0005341999931,
+        "memory_bytes": [
+          51056640,
+          543318016,
+          49561600,
+          575463424,
+          49033216,
+          542425088
+        ],
+        "evaluations": 66,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 355.0,
+        "wall_s": 355.00075429998105,
+        "memory_bytes": [
+          51056640,
+          543318016,
+          49422336,
+          575852544,
+          50270208,
+          543473664
+        ],
+        "evaluations": 67,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 360.0,
+        "wall_s": 360.00063299998874,
+        "memory_bytes": [
+          51056640,
+          543318016,
+          49487872,
+          576032768,
+          48271360,
+          541380608
+        ],
+        "evaluations": 68,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 365.0,
+        "wall_s": 365.00069969997276,
+        "memory_bytes": [
+          51056640,
+          543318016,
+          49373184,
+          575131648,
+          48721920,
+          541380608
+        ],
+        "evaluations": 69,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 370.0,
+        "wall_s": 370.00074889999814,
+        "memory_bytes": [
+          51056640,
+          543318016,
+          49553408,
+          575942656,
+          48721920,
+          541380608
+        ],
+        "evaluations": 70,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 375.0,
+        "wall_s": 375.00082109996583,
+        "memory_bytes": [
+          51056640,
+          543318016,
+          49422336,
+          575119360,
+          48721920,
+          541380608
+        ],
+        "evaluations": 71,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 380.0,
+        "wall_s": 380.0007463999791,
+        "memory_bytes": [
+          51056640,
+          543318016,
+          49332224,
+          576036864,
+          48721920,
+          541380608
+        ],
+        "evaluations": 72,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 385.0,
+        "wall_s": 385.00083219999215,
+        "memory_bytes": [
+          51056640,
+          543318016,
+          49377280,
+          575438848,
+          48721920,
+          541380608
+        ],
+        "evaluations": 73,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 390.0,
+        "wall_s": 390.000972800015,
+        "memory_bytes": [
+          51056640,
+          543318016,
+          49336320,
+          575164416,
+          49967104,
+          543477760
+        ],
+        "evaluations": 74,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 395.0,
+        "wall_s": 395.00105049996637,
+        "memory_bytes": [
+          51060736,
+          543318016,
+          49569792,
+          575311872,
+          51154944,
+          544526336
+        ],
+        "evaluations": 75,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 400.0,
+        "wall_s": 400.00120729999617,
+        "memory_bytes": [
+          51060736,
+          543318016,
+          49557504,
+          576069632,
+          49770496,
+          542429184
+        ],
+        "evaluations": 76,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 405.0,
+        "wall_s": 405.0004973000032,
+        "memory_bytes": [
+          51032064,
+          543244288,
+          49475584,
+          575217664,
+          49762304,
+          542392320
+        ],
+        "evaluations": 77,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 410.0,
+        "wall_s": 410.0009510999662,
+        "memory_bytes": [
+          50941952,
+          543244288,
+          49270784,
+          575156224,
+          49762304,
+          542392320
+        ],
+        "evaluations": 78,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 415.0,
+        "wall_s": 415.000653999974,
+        "memory_bytes": [
+          50941952,
+          543244288,
+          49528832,
+          576770048,
+          49762304,
+          542392320
+        ],
+        "evaluations": 79,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 420.0,
+        "wall_s": 420.0006965000066,
+        "memory_bytes": [
+          50946048,
+          543244288,
+          49524736,
+          575709184,
+          49762304,
+          542392320
+        ],
+        "evaluations": 80,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 425.0,
+        "wall_s": 425.00102859997423,
+        "memory_bytes": [
+          50946048,
+          543244288,
+          49373184,
+          575913984,
+          49762304,
+          542392320
+        ],
+        "evaluations": 81,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 430.0,
+        "wall_s": 430.0011116999667,
+        "memory_bytes": [
+          50946048,
+          543244288,
+          49418240,
+          575512576,
+          50806784,
+          544489472
+        ],
+        "evaluations": 82,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 435.0,
+        "wall_s": 435.0009227999835,
+        "memory_bytes": [
+          50946048,
+          543244288,
+          49369088,
+          575508480,
+          50741248,
+          543440896
+        ],
+        "evaluations": 83,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 440.0,
+        "wall_s": 440.00114860001486,
+        "memory_bytes": [
+          50946048,
+          543244288,
+          49295360,
+          575086592,
+          50810880,
+          543440896
+        ],
+        "evaluations": 84,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 445.0,
+        "wall_s": 445.0008499000105,
+        "memory_bytes": [
+          50946048,
+          543244288,
+          49356800,
+          575041536,
+          50810880,
+          543440896
+        ],
+        "evaluations": 85,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 450.0,
+        "wall_s": 450.00103380001383,
+        "memory_bytes": [
+          50946048,
+          543244288,
+          49491968,
+          575479808,
+          50810880,
+          543440896
+        ],
+        "evaluations": 86,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 455.0,
+        "wall_s": 455.00052070000675,
+        "memory_bytes": [
+          50946048,
+          543244288,
+          49356800,
+          575184896,
+          50810880,
+          543440896
+        ],
+        "evaluations": 87,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 460.0,
+        "wall_s": 460.00067179999314,
+        "memory_bytes": [
+          50946048,
+          543244288,
+          49311744,
+          575037440,
+          50810880,
+          543440896
+        ],
+        "evaluations": 88,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 465.0,
+        "wall_s": 465.00073879997944,
+        "memory_bytes": [
+          50950144,
+          543244288,
+          49360896,
+          575152128,
+          50810880,
+          543440896
+        ],
+        "evaluations": 89,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 470.0,
+        "wall_s": 470.0008211999666,
+        "memory_bytes": [
+          50950144,
+          543244288,
+          49295360,
+          575111168,
+          48381952,
+          541343744
+        ],
+        "evaluations": 90,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 475.0,
+        "wall_s": 475.0009580000187,
+        "memory_bytes": [
+          50950144,
+          543244288,
+          49496064,
+          575123456,
+          48713728,
+          541343744
+        ],
+        "evaluations": 91,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 480.0,
+        "wall_s": 480.0009606999811,
+        "memory_bytes": [
+          50950144,
+          543244288,
+          49274880,
+          574988288,
+          48713728,
+          541343744
+        ],
+        "evaluations": 92,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 485.0,
+        "wall_s": 485.00076540000737,
+        "memory_bytes": [
+          50950144,
+          543244288,
+          49487872,
+          575135744,
+          48713728,
+          541343744
+        ],
+        "evaluations": 93,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 490.0,
+        "wall_s": 490.00093959999504,
+        "memory_bytes": [
+          50950144,
+          543244288,
+          49369088,
+          575156224,
+          48713728,
+          541343744
+        ],
+        "evaluations": 94,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 495.0,
+        "wall_s": 495.0009787000017,
+        "memory_bytes": [
+          50954240,
+          543244288,
+          49528832,
+          575135744,
+          48885760,
+          542392320
+        ],
+        "evaluations": 95,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 500.0,
+        "wall_s": 500.00073339999653,
+        "memory_bytes": [
+          50958336,
+          543244288,
+          49287168,
+          575049728,
+          50155520,
+          543440896
+        ],
+        "evaluations": 96,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 505.0,
+        "wall_s": 505.00093719997676,
+        "memory_bytes": [
+          50958336,
+          543244288,
+          49385472,
+          575008768,
+          51347456,
+          544489472
+        ],
+        "evaluations": 97,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 510.0,
+        "wall_s": 510.00081409997074,
+        "memory_bytes": [
+          50958336,
+          543244288,
+          49283072,
+          575135744,
+          49762304,
+          542388224
+        ],
+        "evaluations": 98,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 515.0,
+        "wall_s": 515.000641199993,
+        "memory_bytes": [
+          50958336,
+          543244288,
+          51425280,
+          577466368,
+          49762304,
+          542388224
+        ],
+        "evaluations": 99,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 520.0,
+        "wall_s": 520.0006294999621,
+        "memory_bytes": [
+          50958336,
+          543244288,
+          49414144,
+          575049728,
+          49762304,
+          542388224
+        ],
+        "evaluations": 100,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 525.0,
+        "wall_s": 525.0009715000051,
+        "memory_bytes": [
+          50958336,
+          543244288,
+          49422336,
+          575033344,
+          49762304,
+          542388224
+        ],
+        "evaluations": 101,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 530.0,
+        "wall_s": 530.0010764999897,
+        "memory_bytes": [
+          50442240,
+          542519296,
+          49442816,
+          575979520,
+          49762304,
+          542388224
+        ],
+        "evaluations": 102,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 535.0,
+        "wall_s": 535.0010016000015,
+        "memory_bytes": [
+          50958336,
+          543244288,
+          51245056,
+          577884160,
+          49770496,
+          543436800
+        ],
+        "evaluations": 103,
+        "status": "PENDING_RESULT"
+      },
+      {
+        "time_s": 540.0,
+        "wall_s": 540.00041410001,
+        "memory_bytes": [
+          50446336,
+          542662656,
+          49520640,
+          575520768,
+          51003392,
+          544489472
+        ],
+        "evaluations": 104,
+        "status": "UNAVAILABLE_REFERENCE_SOURCE"
+      },
+      {
+        "time_s": 545.0,
+        "wall_s": 545.0005592000089,
+        "memory_bytes": [
+          50446336,
+          542662656,
+          49520640,
+          575520768,
+          51003392,
+          544489472
+        ],
+        "evaluations": 104,
+        "status": "UNAVAILABLE_REFERENCE_SOURCE"
+      },
+      {
+        "time_s": 550.0,
+        "wall_s": 550.0005038999952,
+        "memory_bytes": [
+          50446336,
+          542662656,
+          49520640,
+          575520768,
+          51003392,
+          544489472
+        ],
+        "evaluations": 104,
+        "status": "UNAVAILABLE_REFERENCE_SOURCE"
+      },
+      {
+        "time_s": 555.0,
+        "wall_s": 555.0006329999887,
+        "memory_bytes": [
+          50446336,
+          542662656,
+          49520640,
+          575520768,
+          51003392,
+          544489472
+        ],
+        "evaluations": 104,
+        "status": "UNAVAILABLE_REFERENCE_SOURCE"
+      },
+      {
+        "time_s": 560.0,
+        "wall_s": 560.0002589999931,
+        "memory_bytes": [
+          50446336,
+          542662656,
+          49520640,
+          575520768,
+          51003392,
+          544489472
+        ],
+        "evaluations": 104,
+        "status": "UNAVAILABLE_REFERENCE_SOURCE"
+      },
+      {
+        "time_s": 565.0,
+        "wall_s": 565.0004932999727,
+        "memory_bytes": [
+          50446336,
+          542662656,
+          49520640,
+          575520768,
+          51003392,
+          544489472
+        ],
+        "evaluations": 104,
+        "status": "UNAVAILABLE_REFERENCE_SOURCE"
+      },
+      {
+        "time_s": 570.0,
+        "wall_s": 570.0004906000104,
+        "memory_bytes": [
+          50446336,
+          542662656,
+          49520640,
+          575520768,
+          51003392,
+          544489472
+        ],
+        "evaluations": 104,
+        "status": "UNAVAILABLE_REFERENCE_SOURCE"
+      },
+      {
+        "time_s": 575.0,
+        "wall_s": 575.0004994999617,
+        "memory_bytes": [
+          50446336,
+          542662656,
+          49520640,
+          575520768,
+          51003392,
+          544489472
+        ],
+        "evaluations": 104,
+        "status": "UNAVAILABLE_REFERENCE_SOURCE"
+      },
+      {
+        "time_s": 580.0,
+        "wall_s": 580.0004820000031,
+        "memory_bytes": [
+          50446336,
+          542662656,
+          49520640,
+          575520768,
+          51003392,
+          544489472
+        ],
+        "evaluations": 104,
+        "status": "UNAVAILABLE_REFERENCE_SOURCE"
+      },
+      {
+        "time_s": 585.0,
+        "wall_s": 585.000557899999,
+        "memory_bytes": [
+          50446336,
+          542662656,
+          49520640,
+          575520768,
+          51003392,
+          544489472
+        ],
+        "evaluations": 104,
+        "status": "UNAVAILABLE_REFERENCE_SOURCE"
+      },
+      {
+        "time_s": 590.0,
+        "wall_s": 590.0004497999907,
+        "memory_bytes": [
+          50446336,
+          542662656,
+          49520640,
+          575520768,
+          51003392,
+          544489472
+        ],
+        "evaluations": 104,
+        "status": "UNAVAILABLE_REFERENCE_SOURCE"
+      },
+      {
+        "time_s": 595.0,
+        "wall_s": 595.0004983000108,
+        "memory_bytes": [
+          50446336,
+          542662656,
+          49520640,
+          575520768,
+          51003392,
+          544489472
+        ],
+        "evaluations": 104,
+        "status": "UNAVAILABLE_REFERENCE_SOURCE"
+      },
+      {
+        "time_s": 600.0,
+        "wall_s": 600.0004860999761,
+        "memory_bytes": [
+          50507776,
+          542699520,
+          49594368,
+          575639552,
+          51023872,
+          544526336
+        ],
+        "evaluations": 104,
+        "status": "UNAVAILABLE_REFERENCE_SOURCE"
+      }
+    ],
+    "pids": [
+      10144,
+      43496,
+      41068
+    ],
+    "packet_count": 120001,
+    "elapsed_wall_s": 600.001371899969,
+    "parent_gc_unchanged": true,
+    "logging_report": {
+      "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+      "logger_pid": 41068,
+      "actor_pid": 10144,
+      "submitted": 3316,
+      "written": 3316,
+      "maximum_pending_records": 2,
+      "capacity": 64,
+      "worker_reaped": true,
+      "sender_reaped": true,
+      "terminated": false,
+      "exitcode": 0,
+      "sender_error": null,
+      "worker_error": false,
+      "drained": true,
+      "close_wall_s": 0.08045550005044788
+    },
+    "pressure": {
+      "batches": 10400,
+      "skipped_ticks": 0,
+      "retained_cycles": 16384,
+      "thread_reaped": true,
+      "gc_enabled": true,
+      "gc_thresholds_unchanged": true,
+      "gc_overflow": false,
+      "gc_stats_before": [
+        {
+          "collections": 81,
+          "collected": 433,
+          "uncollectable": 0
+        },
+        {
+          "collections": 7,
+          "collected": 85,
+          "uncollectable": 0
+        },
+        {
+          "collections": 0,
+          "collected": 0,
+          "uncollectable": 0
+        }
+      ],
+      "gc_stats_after": [
+        {
+          "collections": 1810,
+          "collected": 433,
+          "uncollectable": 0
+        },
+        {
+          "collections": 164,
+          "collected": 85,
+          "uncollectable": 0
+        },
+        {
+          "collections": 14,
+          "collected": 1225873,
+          "uncollectable": 0
+        }
+      ]
+    },
+    "monitor_report": {
+      "status": "UNAVAILABLE_REFERENCE_SOURCE",
+      "available": false,
+      "latched": true,
+      "evaluations": 104,
+      "alarms": 0,
+      "maximum_buffered_samples": 4001,
+      "maximum_evaluation_wall_s": 1.8044926000293344,
+      "last_failure": {
+        "time_s": 540.0,
+        "status": "UNAVAILABLE_REFERENCE_SOURCE",
+        "available": false,
+        "reason": "Reference source or epoch changed",
+        "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+      },
+      "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
+      "execution_model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+      "numeric_ring_capacity": 4001,
+      "retained_python_sensor_samples": 0,
+      "generation": 2,
+      "submissions": 104,
+      "dispatches": 104,
+      "completed": 104,
+      "discarded_results": 0,
+      "deadlines_missed": 0,
+      "expired_conclusions": 104,
+      "pending_replacements": 0,
+      "maximum_pending_jobs": 0,
+      "maximum_inflight_jobs": 1,
+      "maximum_callback_wall_s": 0.0008060000254772604,
+      "accepted_metadata": {
+        "actor_pid": 10144,
+        "job_id": 104,
+        "generation": 0,
+        "window_start_s": 515.0,
+        "window_end_s": 535.0,
+        "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1"
+      },
+      "closed": true,
+      "owned_worker_pid": 43496,
+      "cleanup": {
+        "worker_reaped": true,
+        "receiver_reaped": true,
+        "receiver_error": null,
+        "close_wall_s": 0.0056717999977990985
+      },
+      "cancelled_at_close": {
+        "running": null,
+        "pending": null
+      },
+      "last_sim_status": "UNAVAILABLE_REFERENCE_SOURCE",
+      "last_sim_available": false
+    },
+    "audit": {
+      "accepted_count": 104,
+      "accepted_status_counts": {
+        "NO_CHANGE_EVIDENCE": 104
+      },
+      "fresh_identity": true,
+      "no_acceptance_after_source_fault": true,
+      "source_failure_at_declared_time": true,
+      "alarm_only": true,
+      "expired_conclusions": 104,
+      "discarded_late_results": 0,
+      "discarded_source_invalid_results": 0
+    },
+    "stages": {
+      "complete_callback": {
+        "count": 120001,
+        "p50_ms": 0.1099,
+        "p99_ms": 0.2168,
+        "maximum_ms": 0.9199,
+        "maximum_cpu_ms": 15.625
+      }
+    },
+    "raw_packet_stream_sha256": "8022e223c337271cb6be4bcb55057c61fe89ab25710e3270829b32f60c0dd2c7",
+    "parent_gc_overflow": false,
+    "parent_gc_count": 0,
+    "parent_gc_gen2_count": 0,
+    "phases": {
+      "warmup": {
+        "count": 4000,
+        "p50_ms": 0.11,
+        "p99_ms": 0.21881999999999951,
+        "maximum_ms": 0.4109,
+        "over_target_count": 0
+      },
+      "isolated_pressure": {
+        "count": 104000,
+        "p50_ms": 0.1109,
+        "p99_ms": 0.2185,
+        "maximum_ms": 0.9199,
+        "over_target_count": 0
+      },
+      "source_fault": {
+        "count": 12001,
+        "p50_ms": 0.094,
+        "p99_ms": 0.1918,
+        "maximum_ms": 0.4188,
+        "over_target_count": 0
+      }
+    },
+    "top_callbacks": [
+      {
+        "time_s": 355.73,
+        "stage": "complete_callback",
+        "started_ns": 347389475614800,
+        "elapsed_ns": 919900,
+        "cpu_ns": 0,
+        "overlapping_parent_gc": []
+      },
+      {
+        "time_s": 51.105,
+        "stage": "complete_callback",
+        "started_ns": 347084851201800,
+        "elapsed_ns": 849600,
+        "cpu_ns": 0,
+        "overlapping_parent_gc": []
+      },
+      {
+        "time_s": 240.0,
+        "stage": "complete_callback",
+        "started_ns": 347273745688700,
+        "elapsed_ns": 816200,
+        "cpu_ns": 0,
+        "overlapping_parent_gc": []
+      },
+      {
+        "time_s": 20.0,
+        "stage": "complete_callback",
+        "started_ns": 347053745409900,
+        "elapsed_ns": 812500,
+        "cpu_ns": 0,
+        "overlapping_parent_gc": []
+      },
+      {
+        "time_s": 160.265,
+        "stage": "complete_callback",
+        "started_ns": 347194010519400,
+        "elapsed_ns": 694900,
+        "cpu_ns": 0,
+        "overlapping_parent_gc": []
+      },
+      {
+        "time_s": 260.0,
+        "stage": "complete_callback",
+        "started_ns": 347293745421900,
+        "elapsed_ns": 664100,
+        "cpu_ns": 0,
+        "overlapping_parent_gc": []
+      },
+      {
+        "time_s": 35.0,
+        "stage": "complete_callback",
+        "started_ns": 347068745401400,
+        "elapsed_ns": 629100,
+        "cpu_ns": 0,
+        "overlapping_parent_gc": []
+      },
+      {
+        "time_s": 255.0,
+        "stage": "complete_callback",
+        "started_ns": 347288745579100,
+        "elapsed_ns": 614000,
+        "cpu_ns": 0,
+        "overlapping_parent_gc": []
+      },
+      {
+        "time_s": 320.0,
+        "stage": "complete_callback",
+        "started_ns": 347353745614800,
+        "elapsed_ns": 608000,
+        "cpu_ns": 0,
+        "overlapping_parent_gc": []
+      },
+      {
+        "time_s": 330.0,
+        "stage": "complete_callback",
+        "started_ns": 347363745668700,
+        "elapsed_ns": 605400,
+        "cpu_ns": 0,
+        "overlapping_parent_gc": []
+      }
+    ],
+    "release_lag": {
+      "maximum_ms": 2.013900019221637,
+      "p99_ms": 0.5927000148204797,
+      "over_imu_period_count": 0
+    },
+    "memory_peak_growth_bytes": [
+      258048,
+      217088,
+      2220032,
+      2490368,
+      4354048,
+      4288512
+    ],
+    "logger_gc_gen2_count": 14,
+    "logger_gc_maximum_ms": 15.1694,
+    "functional_checks": {
+      "complete": true,
+      "parent_gc_enabled_unchanged_bounded": true,
+      "pressure_exercised": true,
+      "natural_gen2_observed_in_pressure_owner": true,
+      "usable_results_and_expiry": true,
+      "source_and_identity": true,
+      "bounded_observer": true,
+      "observer_reaped": true,
+      "memory_samples": true,
+      "memory_growth": true,
+      "bounded_drained_logger": true,
+      "child_gc_unchanged_bounded": true
+    },
+    "functional_checks_passed": true,
+    "finite_latency_target_met": true,
+    "artifact_sha256": {
+      "callback-timings.npy": "7ea10ba49e13d0934460ca189960901db7df40aa53ac5f7e9611c785704dbca2",
+      "heading-reference.jsonl": "38abe78f36b67c97a8ef180c6ec2da7e99523655df56cba18dd2c01dda703b6d",
+      "heading-shadow.jsonl": "e191aafded1f034c9af7d1717719b61d9f13cb5bc2b8ff1e17a35f3a1fb574cf",
+      "logger-gc.npy": "c5f3dcc81047118fac6f8883e687675a76a1dbeccbdb16e4d7198940bc1437c1",
+      "logger-pressure.json": "b59b9cf51b3cec0700d8aa73cf9ce7ce9eeef48d478c6e48fb36ae3bb6bdaebe",
+      "packets.f64": "8022e223c337271cb6be4bcb55057c61fe89ab25710e3270829b32f60c0dd2c7",
+      "parent-gc.npy": "608d4efa1235f6bde0cbc16d1ab2cd4cef2a33b9a12e4947f51e198c314ea271",
+      "release-lag.npy": "fe517e9e485e546e8f1daf33dc2b07d26527431364a5f8e8e90cc8dc02410662",
+      "telemetry.jsonl": "4f90837254c5354daf7ca94705e842a3ea11c1315372d22314bf13b81bab94ba"
+    }
+  },
+  "endurance_checks": {
+    "reused_runtime_functional_checks": true,
+    "full_wall_duration_and_packet_count": true,
+    "all_expected_windows_usable_once": true,
+    "every_usable_conclusion_expires": true,
+    "acknowledged_logs_match_files": true,
+    "reference_cadence_complete": true,
+    "raw_packet_bytes_reproduce_retained_input": true,
+    "reference_bytes_reproduce_retained_input": true
+  },
+  "finite_latency_target_met": true,
+  "source_unchanged": true,
+  "retained_input_unchanged": true,
+  "functional_checks_passed": true,
+  "artifact_sha256": {
+    "isolated/callback-timings.npy": "7ea10ba49e13d0934460ca189960901db7df40aa53ac5f7e9611c785704dbca2",
+    "isolated/heading-reference.jsonl": "38abe78f36b67c97a8ef180c6ec2da7e99523655df56cba18dd2c01dda703b6d",
+    "isolated/heading-shadow.jsonl": "e191aafded1f034c9af7d1717719b61d9f13cb5bc2b8ff1e17a35f3a1fb574cf",
+    "isolated/logger-gc.npy": "c5f3dcc81047118fac6f8883e687675a76a1dbeccbdb16e4d7198940bc1437c1",
+    "isolated/logger-pressure.json": "b59b9cf51b3cec0700d8aa73cf9ce7ce9eeef48d478c6e48fb36ae3bb6bdaebe",
+    "isolated/manifest.json": "6b6bc270103a56897c6dd360680c03174fe9d4253908f76e11964a3ed5b54cfb",
+    "isolated/packets.f64": "8022e223c337271cb6be4bcb55057c61fe89ab25710e3270829b32f60c0dd2c7",
+    "isolated/parent-gc.npy": "608d4efa1235f6bde0cbc16d1ab2cd4cef2a33b9a12e4947f51e198c314ea271",
+    "isolated/release-lag.npy": "fe517e9e485e546e8f1daf33dc2b07d26527431364a5f8e8e90cc8dc02410662",
+    "isolated/telemetry.jsonl": "4f90837254c5354daf7ca94705e842a3ea11c1315372d22314bf13b81bab94ba",
+    "source.zip": "3b7a0d26c622b77f2318e522316055ed60ffbc2c62c5e0dbfc312376132db5bb"
+  },
+  "raw_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-shadow-isolated-endurance\\isolated-endurance-8bd5648ab39f490ea728e8a6aee02334\\manifest.json",
+  "raw_manifest_sha256": "831bcc02a24334294558be871b935f3ab913a6a388b3082e226cc3a8ca6aa0c1",
+  "validation": {
+    "new_audit_tests_passed": 10,
+    "failed_tests": 0,
+    "ruff": "PASS, two new Python files",
+    "unchanged_production_runtime_regression_tests_rerun": false,
+    "previous_runtime_regression_reference": "be7f7ba47775cd09fc568bb13d4c390ab2011acd (70 tests at that increment)",
+    "production_runtime_changed": false,
+    "formal_attempts": 1,
+    "formal_retries": 0,
+    "physical_trials": 0,
+    "post_result_threshold_changes": 0,
+    "new_mode_activated_in_original_flight_defaults": false,
+    "hard_realtime_verified": false,
+    "global_same_process_gc_fixed": false
+  },
+  "prior_campaigns_unchanged": {
+    "original_long_stress": "LONG_SHADOW_STRESS_FAIL",
+    "gc_boundary_study": "GC_PROCESS_BOUNDARY_STUDY_PASS (conditional configuration only)",
+    "position_seed": "POSITION_SEED_DEVELOPMENT_PASS",
+    "numeric_only_short_latency": "NUMERIC_ONLY_SHADOW_LATENCY_PASS",
+    "packed_latency": "PACKED_SHADOW_LATENCY_TARGET_NOT_MET",
+    "async": "ASYNC_HEADING_SHADOW_FAIL (7/8)"
+  },
+  "scope_constraints": [
+    "One normal actor, real matrix worker, JSONL process, and noncritical cyclic-cache pressure in the logger process.",
+    "Reused synthetic input; no new independent seed or physical flight.",
+    "Parent/main estimator and control GC, I/O and OS scheduling remain outside this conditional finite target.",
+    "Snapshot/transport are inside the callback timer; source generation, raw writing/digest, pacing and telemetry are outside.",
+    "Asynchronous log flush acknowledgement is not fsync or power-loss durability."
+  ],
+  "publication_source_sha256": {
+    ".gitattributes": "ec247ba1320925d2926ade47534246aa016eb4994ce47e2a60f28e635a66818b",
+    "tools/accept_heading_shadow_isolated_endurance.py": "65a9058f1cce61f0c2dd0d1431a24e40955353a2adf3134e8dde0cee5714facd",
+    "tests/unit/test_heading_shadow_isolated_endurance.py": "5f9dd73f8925fa0639e80396be53841c9df72be0c462215cd577446540b2f267",
+    "configs/autonomy/heading_shadow_isolated_endurance_v1.json": "91664df1277490c70538de89ceaf0b95a690aa491c6483b197ac3d69c6c1ab27",
+    "docs/navigation/heading_shadow_isolated_endurance_protocol.md": "53f4bdbea6e4addffbf4c6f91fa60f791e31bef506841db0d5aa5c14ea129f15",
+    "docs/navigation/heading_shadow_isolated_endurance_delivery.md": "1ea1d6394cdef61239092580b1597aedb4014b9eeaa792e178ca7ff14d66e84c",
+    "docs/navigation/README.md": "a30ba43b6c6e80f5ca5848db9df467410b1fca93bcf75452c48872dc8731586b"
+  },
+  "publication_source_hash_basis": "GIT_INDEX_BYTES; measured source/config/test/protocol bytes match frozen archive",
+  "publication_line_ending_normalization": [
+    ".gitattributes",
+    "docs/navigation/README.md"
+  ]
+}
