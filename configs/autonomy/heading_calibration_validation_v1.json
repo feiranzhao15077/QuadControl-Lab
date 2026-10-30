@@ -1,0 +1,23 @@
+{
+  "protocol_id": "independent-seed-heading-calibration-signed-zero-v1",
+  "declared_before_trials": "2026-10-30",
+  "scope": "THREE_NEW_SEEDS_SIGNED_ZERO_OFFLINE_DEVELOPMENT_VALIDATION; known-map static forest, known-zero IMU biases, simulated 5 mm local position. Not independent scene acceptance, probability/coverage validation, online correction, real flight, takeoff or landing.",
+  "accepted_model_commit": "8194f2a9261cc333ef3aeb9577357bcad9c4d230",
+  "dependencies": {
+    "results/autonomy/heading_calibration_endurance_summary.json": "09fc6e596b00b8693caceae080184c09377c3133ff5b9f856369df3e7793e137",
+    "navigation/heading_observability_fullrate.py": "4bd682a10fcca3e7ad174cee90444bd3bc86711be1c3948449176ba411af5f26",
+    "estimation/navigation/filter.py": "921b09b8025704e0c2d1cfb421c36257268e3a0e792e5714de8c1b22304ecf81",
+    "estimation/navigation/noise_covariance.py": "633a1d3338800a7455ceb9c3056da78298f89880209f4fc91a0c31a15192917d",
+    "navigation/heading_calibration_endurance.py": "e576fe8aea806ab9b5bf73ce842c517d3558e27d04a38609d5bc730bdc0389ae",
+    "tools/accept_heading_calibration_endurance.py": "94a2edf22ad665c116f46e042d6078f02c0ac378d23fa5a4a5017aa228574398"
+  },
+  "base_case_id": "independent_1_38",
+  "physical_design": {"distance_m": 0.35, "cycles": 48, "segment_duration_s": 4.15, "hold_s": 2.0},
+  "information_end_s": 798.8,
+  "tasks": [
+    {"id": "positive_new_seed", "bias_rad": 0.003, "noise_seed": 20261030211, "heading_seed": 20261030212, "expected_decision": "POSITIVE_OFFSET"},
+    {"id": "negative_new_seed", "bias_rad": -0.003, "noise_seed": 20261030221, "heading_seed": 20261030222, "expected_decision": "NEGATIVE_OFFSET"},
+    {"id": "zero_new_seed", "bias_rad": 0.0, "noise_seed": 20261030231, "heading_seed": 20261030232, "expected_decision": "ZERO_COMPATIBLE"}
+  ],
+  "policy": "Freeze all three tasks before any new data. Same 800.8 s reference, estimator/controller/plant/noise magnitude/gates as accepted pilot; only new independent seeds and specified scalar heading biases. Exactly one attempt per task, three independent simulation processes; complete remaining predeclared tasks even if one fails, no retries or threshold tuning. Same physical CSV and continuous-clearance audit, independent numeric cutoff, sensor-only GLS and complete record condition. Actual local halfwidth <=0.0015 rad, abs post-audit point error <=0.0015 rad. Signed cases must exclude zero with correct sign using local +/-1.96 sigma interval; zero case must include zero and is ZERO_COMPATIBLE, never proof of exact zero. Metadata enters audits only after fit. No online correction. Preserve all failures. Three finite cases do not estimate false-positive probability, coverage or flight reliability."
+}
