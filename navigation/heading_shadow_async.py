@@ -5,7 +5,10 @@ import math
 import os
 from time import perf_counter
 
+import numpy as np
+
 from navigation.heading_shadow import HeadingShadow
+from navigation.heading_shadow_transport import PACKED_MODEL, NumericWindow
 from navigation.heading_shadow_worker import ProcessWorker
 
 MODEL = "ASYNC_HEADING_SHADOW_V1"
@@ -13,17 +16,13 @@ AUTHORITY = "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
 
 
 def validate_execution(config):
-    if (
-        set(config)
-        != {
-            "model",
-            "maximum_result_age_s",
-            "worker_timeout_wall_s",
-            "shutdown_timeout_s",
-            "worker_fault",
-        }
-        or config["model"] != MODEL
-    ):
+    if set(config) != {
+        "model",
+        "maximum_result_age_s",
+        "worker_timeout_wall_s",
+        "shutdown_timeout_s",
+        "worker_fault",
+    } or config["model"] not in (MODEL, PACKED_MODEL):
         raise ValueError("Unknown async shadow execution fields")
     for name in ("maximum_result_age_s", "worker_timeout_wall_s", "shutdown_timeout_s"):
         if (
@@ -54,6 +53,12 @@ class AsyncHeadingShadow(HeadingShadow):
         validate_execution(execution)
         super().__init__(config)
         self.execution = copy.deepcopy(execution)
+        self.numeric_window = None
+        if execution["model"] == PACKED_MODEL:
+            intervals = config["window_s"] / config["imu_period_s"]
+            if abs(intervals - round(intervals)) > 1e-8:
+                raise ValueError("Packed ring must align with raw IMU intervals")
+            self.numeric_window = NumericWindow(round(intervals) + 1)
         self.clock = clock
         self.worker = worker if worker is not None else ProcessWorker(self.config, self.execution)
         self.running = self.pending = self.accepted_metadata = None
@@ -101,6 +106,21 @@ class AsyncHeadingShadow(HeadingShadow):
             "reference_epoch": self.config["reference_epoch"],
         }
         job = {"metadata": metadata, "samples": samples, "references": references}
+        if self.numeric_window is not None:
+            packed = self.numeric_window.snapshot()
+            if (
+                len(packed) != len(samples)
+                or packed[0, 0] != samples[0].time_s
+                or packed[-1, 0] != samples[-1].time_s
+            ):
+                raise ValueError("Numeric ring and raw window diverged")
+            packed_references = np.asarray(references, dtype=np.float64).reshape(-1, 2)
+            packed_references.setflags(write=False)
+            job = {
+                "metadata": metadata,
+                "packed_samples": packed,
+                "packed_references": packed_references,
+            }
         self.submissions += 1
         if not self.available:
             self.status = "PENDING_RESULT"
@@ -113,6 +133,11 @@ class AsyncHeadingShadow(HeadingShadow):
         self.pending = job
         self.maximum_pending_jobs = 1
         return self.event(t, "WINDOW_PENDING_LATEST", metadata, replaced=replaced)
+
+    def record_sample(self, sample):
+        super().record_sample(sample)
+        if self.numeric_window is not None:
+            self.numeric_window.append(sample)
 
     def dispatch(self, job):
         self.worker.submit(job)
@@ -261,7 +286,10 @@ class AsyncHeadingShadow(HeadingShadow):
     def report(self):
         return {
             **super().report(),
-            "execution_model": MODEL,
+            "execution_model": self.execution["model"],
+            "numeric_ring_capacity": len(self.numeric_window.data)
+            if self.numeric_window is not None
+            else 0,
             "generation": self.generation,
             "submissions": self.submissions,
             "dispatches": self.dispatches,

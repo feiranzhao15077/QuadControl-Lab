@@ -7,6 +7,7 @@ import threading
 import time
 
 from navigation.heading_shadow import compute_heading_window
+from navigation.heading_shadow_transport import unpack_window
 
 
 def worker_loop(inputs, outputs, config, fault, busy):
@@ -19,8 +20,12 @@ def worker_loop(inputs, outputs, config, fault, busy):
             time.sleep(fault["seconds"])
         metadata = job["metadata"]
         try:
+            if "packed_samples" in job:
+                samples, references = unpack_window(job["packed_samples"], job["packed_references"])
+            else:
+                samples, references = job["samples"], job["references"]
             fit, elapsed = compute_heading_window(
-                config, job["samples"], job["references"], metadata["window_start_s"]
+                config, samples, references, metadata["window_start_s"]
             )
             result = {
                 "metadata": metadata,

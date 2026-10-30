@@ -146,7 +146,7 @@ class HeadingShadow:
             > self.config["maximum_reference_age_s"] + 1e-9
         ):
             return self.fail(t, "UNAVAILABLE_REFERENCE_AGE", "Reference missing beyond maximum age")
-        self.samples.append(
+        self.record_sample(
             SensorSample(
                 t,
                 tuple(packet.imu.specific_force_body_mps2),
@@ -178,6 +178,9 @@ class HeadingShadow:
             )
         self.next_evaluation += self.config["evaluation_period_s"]
         return self.evaluate_window(t, start, tuple(self.samples), tuple(self.references))
+
+    def record_sample(self, sample):
+        self.samples.append(sample)
 
     def evaluate_window(self, t, start, samples, references):
         fit, elapsed = compute_heading_window(self.config, samples, references, start)
