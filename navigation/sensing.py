@@ -77,6 +77,14 @@ class EstimatedNavigationStream:
         self.gravity_world = np.array([0.0, 0.0, -params.environment.gravity_mps2])
         self.noise = self.noise_trace = None
         self.heading_perturbation = self.heading_trace = None
+        self.heading_source = self.heading_source_trace = None
+        if "heading_source" in protocol:
+            from navigation.heading_source import SimulatedHeadingSource
+
+            self.heading_source = SimulatedHeadingSource(protocol["heading_source"])
+            self.heading_source_trace = (journal.path / "heading-source.jsonl").open(
+                "x", encoding="utf-8"
+            )
         if "heading_perturbation" in protocol:
             from navigation.heading_perturbation import HeadingPerturbation
 
@@ -172,6 +180,10 @@ class EstimatedNavigationStream:
                 heading = HeadingFix(
                     context.time_s, euler_zyx_from_quaternion(context.state.attitude_wb)[2]
                 )
+                if self.heading_source is not None:
+                    heading, source_record = self.heading_source.apply(heading)
+                    self.heading_source_trace.write(json.dumps(source_record) + "\n")
+                    self.heading_source_trace.flush()
                 self.aiding_count += 1
             if injected and self.fault == "stale_imu":
                 measurement = ImuMeasurement(
@@ -301,6 +313,8 @@ class EstimatedNavigationStream:
                             else {}
                         ),
                         "heading_fix": heading.yaw_rad if heading else None,
+                        **({"heading_sensor_epoch": heading.sensor_epoch if heading else None}
+                           if self.heading_source is not None else {}),
                         "estimate_state": estimate.as_vector().tolist(),
                         **({
                             "shared_heading_bias_mean_rad": self.filter.bias_mean_rad,
@@ -348,6 +362,9 @@ class EstimatedNavigationStream:
                     if packet and packet.position
                     else None,
                     "heading_fix": packet.heading.yaw_rad if packet and packet.heading else None,
+                    **({"heading_sensor_epoch": packet.heading.sensor_epoch
+                        if packet and packet.heading else None}
+                       if self.heading_source is not None else {}),
                 }
             )
             raise
@@ -367,6 +384,8 @@ class EstimatedNavigationStream:
 
     def close(self):
         self.trace.close()
+        if self.heading_source_trace is not None:
+            self.heading_source_trace.close()
         if self.heading_bias_application_report is not None:
             self.journal.manifest["heading_bias_application_terminal"] = {
                 "estimator_status": self.filter.status.value,

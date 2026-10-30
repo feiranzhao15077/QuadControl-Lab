@@ -11,7 +11,6 @@ from dataclasses import replace
 import numpy as np
 
 from core.contracts import ObservationProviderStatus
-from core.contracts.navigation_measurement import HeadingFix
 from core.state import quaternion_multiply, rotation_from_quaternion, skew_symmetric
 from estimation.navigation.filter import (
     AidedInertialEstimator,
@@ -35,6 +34,11 @@ class HeadingConsiderEstimator(AidedInertialEstimator):
             )
         self.bias_mean_rad = float(admission["mean_rad"])
         self.bias_variance_rad2 = float(admission["std_rad"]) ** 2
+        self.expected_heading_epoch = (
+            admission["sensor_epoch"]
+            if admission["model"] == "INDEPENDENT_PRIOR_HEADING_EPOCH_CONSIDER_V2"
+            else None
+        )
         self._initialized_once = False
         super().__init__(config, gravity_mps2=gravity_mps2)
 
@@ -49,7 +53,7 @@ class HeadingConsiderEstimator(AidedInertialEstimator):
         fix = packet.heading
         corrected = replace(
             packet,
-            heading=HeadingFix(fix.time_s, wrap(fix.yaw_rad - self.bias_mean_rad), fix.source),
+            heading=replace(fix, yaw_rad=wrap(fix.yaw_rad - self.bias_mean_rad)),
         )
         try:
             super().initialize(corrected, stationary_prior=stationary_prior)
@@ -69,6 +73,15 @@ class HeadingConsiderEstimator(AidedInertialEstimator):
         except Exception:
             self.status = ObservationProviderStatus.INVALID
             raise
+
+    def _validate_packet(self, packet):
+        super()._validate_packet(packet)
+        if (
+            self.expected_heading_epoch is not None
+            and packet.heading is not None
+            and packet.heading.sensor_epoch != self.expected_heading_epoch
+        ):
+            raise NavigationEstimateRejected("Heading sensor epoch missing or mismatched")
 
     def _correct(self, residual, jacobian, variance, limit, *, kind=None):
         noise = np.eye(len(residual)) * variance

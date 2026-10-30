@@ -176,6 +176,13 @@ def run_scenario(
             "WHITE_NOISY_IMU_AND_LOCAL_POSITION; RAW_SCALAR_HEADING_FIX; "
             "INDEPENDENT_PRIOR_SHARED_HEADING_BIAS_UNCERTAINTY; KNOWN_ZERO_IMU_BIASES"
         )
+    if mission and "heading_source" in mission.protocol:
+        if not estimated or "heading_bias_application" not in mission.protocol:
+            raise ValueError("Heading source metadata requires explicit calibrated sensing")
+        from navigation.heading_source import SimulatedHeadingSource
+
+        SimulatedHeadingSource(mission.protocol["heading_source"])
+        estimated_protocol["heading_source"] = dict(mission.protocol["heading_source"])
     params = load_params(ROOT / "configs/quad_params.yaml")
     dt = protocol["dt_physics_s"] if dt_override is None else dt_override
     inner_dt, outer_dt = protocol["dt_inner_s"], protocol["dt_outer_s"]

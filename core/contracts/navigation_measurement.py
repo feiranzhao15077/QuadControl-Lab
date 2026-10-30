@@ -35,11 +35,16 @@ class HeadingFix:
     time_s: float
     yaw_rad: float
     source: str = "SIMULATED_HEADING_FIX"
+    sensor_epoch: str | None = None
 
     def __post_init__(self):
         object.__setattr__(self, "time_s", timestamp(self.time_s))
         if not math.isfinite(self.yaw_rad):
             raise ValueError("Heading fix must be finite")
+        if self.sensor_epoch is not None and (
+            not isinstance(self.sensor_epoch, str) or not self.sensor_epoch.strip()
+        ):
+            raise ValueError("Heading sensor epoch must be a nonempty string or None")
 
 
 @dataclass(frozen=True, slots=True)

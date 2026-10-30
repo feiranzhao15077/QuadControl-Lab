@@ -1,0 +1,62 @@
+{
+  "protocol_id": "per-fix-heading-source-epoch-v1",
+  "declared_before_physical_trials": "2026-10-30",
+  "scope": "OPT_IN_V2_PER_FIX_SOURCE_METADATA_BINDING; not hardware authentication, drift detection, hot switching or safe landing",
+  "dependencies": {
+    "results/autonomy/heading_bias_failure_summary.json": "e5c5f7b0bfe22d73699c91d5f2eb393722b88ccf90670cba593a1ac21857ccf2",
+    "results/autonomy/heading_bias_application_summary.json": "0f88f53d2c3caadc2d25746b1565c467e307614ce8053353261b94db4d3dad2a"
+  },
+  "noise_seed": 20261030411,
+  "heading_seed": 20261030412,
+  "physical_design": {
+    "distance_m": 0.35,
+    "cycles": 1,
+    "segment_duration_s": 4.15,
+    "hold_s": 5.0
+  },
+  "tasks": [
+    {
+      "id": "legacy_nominal"
+    },
+    {
+      "id": "bound_nominal",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      }
+    },
+    {
+      "id": "epoch_replaced",
+      "bound_epoch": true,
+      "refusal_s": 10.0,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": [
+          {
+            "time_s": 10.0,
+            "epoch": "SIM_REPLACEMENT_UNCALIBRATED_EPOCH"
+          }
+        ]
+      }
+    },
+    {
+      "id": "epoch_missing",
+      "bound_epoch": true,
+      "refusal_s": 10.0,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": [
+          {
+            "time_s": 10.0,
+            "epoch": null
+          }
+        ]
+      }
+    }
+  ],
+  "policy": "Freeze four single attempts before results. Existing physical and accepted-prefix estimation/covariance gates unchanged. Reuse old normal seeds for strict historical state digest reproduction. Binding changes metadata only. V2 nominal must equal V1 physical/controls/raw heading bytes and estimation bytes after removal of only epoch metadata. Changed/missing epoch must reject at 10.0 before propagation/correction, with INVALID terminal, stale accepted heading time, no estimate/control at 10.0 and no physics after committed 10.0. Compare complete physical/control/raw-heading prefixes to V1 and estimate prefix to V2 nominal. Both refusals remain FAILED airborne; no safe-stop claim. No physical retries, threshold changes, automatic legacy downgrade, truth fallback or source auto-relabeling from certificate. Epoch is asserted transport metadata and does not detect spoofed identity or slow drift."
+}

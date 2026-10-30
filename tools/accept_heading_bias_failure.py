@@ -217,6 +217,12 @@ def run_case(task, spec, certificate, folder):
                 heading_perturbation=heading,
                 heading_bias_application=application(certificate, task["id"]),
             )
+            if "heading_source" in task:
+                protocol["heading_source"] = task["heading_source"]
+            if task.get("bound_epoch"):
+                from navigation.heading_bias_application import BOUND_MODEL
+
+                protocol["heading_bias_application"]["model"] = BOUND_MODEL
             design = spec["physical_design"]
             plan = CalibrationPlan(
                 case["start_m"],
@@ -270,7 +276,8 @@ def run_case(task, spec, certificate, folder):
             # The generic audit must report only the expected runner_status failure
             # for injected refusal; all physical and estimation gates still apply.
             physical = audit_probe(path.parent, manifest, plan, base)
-            expected_failures = ["runner_status"] if "change_s" in task else []
+            refusing = "change_s" in task or "refusal_s" in task
+            expected_failures = ["runner_status"] if refusing else []
             covariance = covariance_audit(path.parent, True, certificate)
             result.update(
                 physical_audit=physical,
@@ -285,7 +292,7 @@ def run_case(task, spec, certificate, folder):
                 and covariance["passed"]
                 and cutoff.violation is None
             )
-            if "change_s" not in task:
+            if not refusing:
                 passed = passed and result["terminal"]["estimator_status"] == "READY"
                 passed = passed and physical["maximum_attitude_estimation_rms_deg"] <= 0.08
             result["status"] = "PREFIX_PASS_PENDING_REFUSAL_AUDIT" if passed else "CASE_FAIL"

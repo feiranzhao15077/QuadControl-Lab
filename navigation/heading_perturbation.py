@@ -5,8 +5,6 @@ from dataclasses import replace
 
 import numpy as np
 
-from core.contracts.navigation_measurement import HeadingFix
-
 MODEL = "SEEDED_HEADING_NOISE_FIXED_BIAS_V1"
 STEP_MODEL = "SEEDED_HEADING_NOISE_BIAS_CHANGE_V1"
 
@@ -66,9 +64,7 @@ class HeadingPerturbation:
             result = packet
         else:
             angle = fix.yaw_rad + noise + bias
-            heading = HeadingFix(
-                fix.time_s, math.atan2(math.sin(angle), math.cos(angle)), fix.source
-            )
+            heading = replace(fix, yaw_rad=math.atan2(math.sin(angle), math.cos(angle)))
             result = replace(packet, heading=heading)
         return result, {
             "time_s": fix.time_s,

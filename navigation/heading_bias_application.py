@@ -9,6 +9,7 @@ import json
 import math
 
 MODEL = "INDEPENDENT_PRIOR_HEADING_CONSIDER_V1"
+BOUND_MODEL = "INDEPENDENT_PRIOR_HEADING_EPOCH_CONSIDER_V2"
 CERTIFICATE_FIELDS = {
     "sensor_epoch",
     "calibration_session",
@@ -53,7 +54,7 @@ def admit(application):
     }:
         raise ValueError("Unknown heading calibration application fields")
     if (
-        application["model"] != MODEL
+        application["model"] not in (MODEL, BOUND_MODEL)
         or application["initialization"] != "INDEPENDENT_STATIONARY_RECORD"
     ):
         raise ValueError("Heading calibration requires a fresh independent stationary record")
@@ -94,7 +95,7 @@ def admit(application):
     usable = all(type(v) in (int, float) and math.isfinite(v) for v in numeric)
     report = {
         "active": False,
-        "model": MODEL,
+        "model": application["model"],
         "certificate_id": certificate["certificate_id"],
         "sensor_epoch": application["sensor_epoch"],
         "mean_rad": certificate["mean_rad"],
@@ -122,6 +123,8 @@ def create_estimator(config, application, *, gravity_mps2):
 
     report = admit(application)
     if not report["active"]:
+        if application["model"] == BOUND_MODEL:
+            raise ValueError("Epoch-bound calibration requires an active signed prior")
         return navigation_estimator(config, gravity_mps2=gravity_mps2), report
     if config.get("delayed_position_fusion"):
         raise ValueError("Calibrated heading with delayed fusion is not implemented")
