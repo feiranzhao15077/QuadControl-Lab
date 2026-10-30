@@ -1,0 +1,236 @@
+{
+  "noise_seed": 20261030411,
+  "heading_seed": 20261030412,
+  "physical_design": {
+    "distance_m": 0.35,
+    "cycles": 1,
+    "segment_duration_s": 4.15,
+    "hold_s": 5.0
+  },
+  "historical_state_sha256": "e5a358b121b2e727b9304d0bbd054aad827161e63132abe82d30a3f2aab14510",
+  "profile_campaign": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-shadow-async\\async-f77cff5443e549b88b4360708f605d3b\\manifest.json",
+  "profile_repeats": 5,
+  "maximum_callback_target_ms": 5.0,
+  "protocol_id": "numeric-only-shadow-allocation-v1",
+  "declared_before_formal_profiles_and_physics": "2026-10-30",
+  "scope": "FINITE_LOCAL_ALLOCATION_LATENCY_PROFILE_AND_SIMULATION_NO_HARD_REALTIME",
+  "dependencies": {
+    "results/autonomy/heading_shadow_latency_summary.json": "2979f28a64f46e6467950eb2259739fe4e66c3920406a2b3bdef04aa8e0edf73",
+    "configs/autonomy/heading_shadow_async_v1.json": "3a61dbb86d7dd01f634b5c34af89f85d57c51302b7e8557b3f59d7c0b966549c"
+  },
+  "profile_arms": [
+    {
+      "id": "v2_numeric_capture",
+      "model": "ASYNC_HEADING_SHADOW_PACKED_V2",
+      "capture_mode": "NUMERIC"
+    },
+    {
+      "id": "v3_numeric_capture",
+      "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+      "capture_mode": "NUMERIC"
+    },
+    {
+      "id": "v3_object_capture_diagnostic",
+      "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+      "capture_mode": "OBJECT_ROWS"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "nominal_baseline",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      }
+    },
+    {
+      "id": "async_nominal",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "nominal_baseline",
+      "expectation": "NORMAL"
+    },
+    {
+      "id": "primary_drift_baseline",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "bias_rate_radps": 0.00015,
+      "drift_characterization": true
+    },
+    {
+      "id": "async_drift",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "bias_rate_radps": 0.00015,
+      "drift_characterization": true,
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "primary_drift_baseline",
+      "expectation": "DRIFT"
+    },
+    {
+      "id": "async_reference_epoch",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": {
+            "kind": "EPOCH_CHANGE",
+            "start_s": 22.0
+          }
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "nominal_baseline",
+      "expectation": "REFERENCE_CHANGE"
+    }
+  ]
+}

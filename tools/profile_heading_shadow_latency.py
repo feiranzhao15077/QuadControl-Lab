@@ -3,6 +3,7 @@
 import argparse
 import csv
 import functools
+import gc
 import json
 import multiprocessing.reduction as reduction
 import sys
@@ -23,7 +24,7 @@ from navigation.heading_shadow import validate_shadow
 from navigation.sensing import EstimatedNavigationStream
 from tools.accept_heading_calibration_validation import save
 from tools.design_heading_calibration import digest
-from tools.heading_shadow_timing import TimedWeakCall
+from tools.heading_shadow_timing import GCTimings, NumericTimings, TimedWeakCall
 from tools.study_heading_drift import load_metadata
 
 
@@ -47,6 +48,19 @@ class Timings:
                     "cpu_ns": time.thread_time_ns() - cpu,
                 }
             )
+
+    def summary(self):
+        return {
+            name: quantiles([r for r in self.rows if r["stage"] == name])
+            for name in sorted({r["stage"] for r in self.rows})
+        }
+
+    def top_callbacks(self):
+        return sorted(
+            (r for r in self.rows if r["stage"] == "complete_callback"),
+            key=lambda r: r["elapsed_ns"],
+            reverse=True,
+        )[:10]
 
 
 class MeasuredLog:
@@ -76,7 +90,16 @@ def quantiles(rows):
     }
 
 
-def run(campaign, output_root, repeats, model, *, weak_instrumentation=False):
+def run(
+    campaign,
+    output_root,
+    repeats,
+    model,
+    *,
+    weak_instrumentation=False,
+    capture_mode="OBJECT_ROWS",
+    capture_gc=False,
+):
     """Historical frozen callers retain strong wrappers; new CLI defaults to weak."""
     original = json.loads(campaign.read_text())
     task = next(r for r in original["protocol"]["tasks"] if r["id"] == "async_nominal")
@@ -95,6 +118,8 @@ def run(campaign, output_root, repeats, model, *, weak_instrumentation=False):
         "input_sha256": hashes,
         "repeats_declared_before_run": repeats,
         "execution_model": model,
+        "capture_mode": capture_mode,
+        "capture_gc": capture_gc,
         "timing_wrapper": "WEAK_METHOD_WRAPPERS"
         if weak_instrumentation
         else "ORIGINAL_STRONG_WRAPPERS",
@@ -130,7 +155,10 @@ def run(campaign, output_root, repeats, model, *, weak_instrumentation=False):
     config["execution"]["model"] = model
     config["execution"]["worker_fault"] = {"kind": "DELAY", "seconds": 30.0}
     for index in range(repeats):
-        timings = Timings()
+        if capture_mode not in {"OBJECT_ROWS", "NUMERIC"}:
+            raise ValueError("Unknown timing capture mode")
+        timings = NumericTimings(len(samples) * 7 + 64) if capture_mode == "NUMERIC" else Timings()
+        gc_timing = GCTimings(max(64, len(samples) // 10))
         stream = EstimatedNavigationStream.__new__(EstimatedNavigationStream)
         stream.shadow_sensor, stream.heading_shadow = validate_shadow(config, activate=True)
         stream.shadow_callback_max_wall_s = 0.0
@@ -161,6 +189,10 @@ def run(campaign, output_root, repeats, model, *, weak_instrumentation=False):
             return dumped
 
         try:
+            before_gc = gc.get_stats()
+            gc_enabled, gc_thresholds = gc.isenabled(), gc.get_threshold()
+            if capture_gc:
+                gc.callbacks.append(gc_timing.callback)
             with patch.object(reduction.ForkingPickler, "dumps", new=staticmethod(measured_pickle)):
                 for sample in samples:
                     t = sample.time_s
@@ -185,24 +217,26 @@ def run(campaign, output_root, repeats, model, *, weak_instrumentation=False):
                     )
                 busy = stream.heading_shadow.worker.busy_event.wait(5.0)
         finally:
+            after_gc = gc.get_stats()
+            if capture_gc:
+                gc.callbacks.remove(gc_timing.callback)
             stream.heading_shadow.close()
             stream.reference_trace.close()
             stream.shadow_trace.close()
-        stages = {
-            name: quantiles([r for r in timings.rows if r["stage"] == name])
-            for name in sorted({r["stage"] for r in timings.rows})
-        }
-        top = sorted(
-            (r for r in timings.rows if r["stage"] == "complete_callback"),
-            key=lambda r: r["elapsed_ns"],
-            reverse=True,
-        )[:10]
+        stages = timings.summary()
+        top = timings.top_callbacks()
         for row in top:
             row["overlaps_pickle"] = any(
                 row["started_ns"] < p["started_ns"] + p["elapsed_ns"]
                 and p["started_ns"] < row["started_ns"] + row["elapsed_ns"]
                 for p in timings.pickles
             )
+            row["overlapping_gc"] = [
+                interval
+                for interval in gc_timing.intervals()
+                if row["started_ns"] < interval["ended_ns"]
+                and interval["started_ns"] < row["started_ns"] + row["elapsed_ns"]
+            ]
         entry = {
             "index": index,
             "stages": stages,
@@ -210,6 +244,16 @@ def run(campaign, output_root, repeats, model, *, weak_instrumentation=False):
             "top_callbacks": top,
             "worker_busy_confirmed": busy,
             "monitor_report": stream.heading_shadow.report(),
+            "gc_intervals": gc_timing.intervals(),
+            "gc_enabled_through_run": gc_enabled and gc.isenabled(),
+            "gc_thresholds_unchanged": gc_thresholds == gc.get_threshold(),
+            "gc_capture_overflow": gc_timing.overflow,
+            "gc_stats_delta": [
+                {key: after_gc[i][key] - before_gc[i][key] for key in before_gc[i]}
+                for i in range(len(before_gc))
+            ],
+            "timing_capacity": len(timings.data) if capture_mode == "NUMERIC" else None,
+            "timing_rows": timings.count if capture_mode == "NUMERIC" else len(timings.rows),
         }
         result["runs"].append(entry)
         save(folder / "manifest.json", result)
@@ -236,6 +280,8 @@ if __name__ == "__main__":
     parser.add_argument("--repeats", type=int, default=5)
     parser.add_argument("--model", default="ASYNC_HEADING_SHADOW_V1")
     parser.add_argument("--historical-strong-wrappers", action="store_true")
+    parser.add_argument("--historical-object-timings", action="store_true")
+    parser.add_argument("--capture-gc", action="store_true")
     args = parser.parse_args()
     run(
         args.campaign,
@@ -243,4 +289,6 @@ if __name__ == "__main__":
         args.repeats,
         args.model,
         weak_instrumentation=not args.historical_strong_wrappers,
+        capture_mode="OBJECT_ROWS" if args.historical_object_timings else "NUMERIC",
+        capture_gc=args.capture_gc,
     )

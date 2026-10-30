@@ -5,6 +5,7 @@ import numpy as np
 from navigation.heading_observability import SensorSample
 
 PACKED_MODEL = "ASYNC_HEADING_SHADOW_PACKED_V2"
+NUMERIC_ONLY_MODEL = "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3"
 
 
 class NumericWindow:
@@ -17,23 +18,42 @@ class NumericWindow:
         self.next = self.count = 0
 
     def append(self, sample):
+        self._write(
+            sample.time_s,
+            sample.force,
+            sample.delta_velocity,
+            sample.delta_angle,
+            sample.interval_s,
+            sample.position,
+            sample.heading,
+        )
+
+    def append_packet(self, packet):
+        self._write(
+            packet.imu.time_s,
+            packet.imu.specific_force_body_mps2,
+            packet.delta_velocity_body_mps,
+            packet.delta_angle_body_rad,
+            packet.integrated_dt_s,
+            packet.position.position_enu_m if packet.position else None,
+            packet.heading.yaw_rad if packet.heading else None,
+        )
+
+    def _write(self, time_s, force, velocity, angle, interval, position, heading):
         row = self.data[self.next]
-        row[0] = sample.time_s
-        row[1:4] = sample.force
-        row[10] = sample.interval_s
-        mask = 0
-        for bit, section, value in (
-            (1, slice(4, 7), sample.delta_velocity),
-            (2, slice(7, 10), sample.delta_angle),
-            (4, slice(11, 14), sample.position),
-        ):
-            row[section] = value if value is not None else 0.0
-            if value is not None:
-                mask |= bit
-        row[14] = sample.heading if sample.heading is not None else 0.0
-        if sample.heading is not None:
-            mask |= 8
-        row[15] = mask
+        row[0] = time_s
+        row[1:4] = force
+        row[4:7] = velocity if velocity is not None else 0.0
+        row[7:10] = angle if angle is not None else 0.0
+        row[10] = interval
+        row[11:14] = position if position is not None else 0.0
+        row[14] = heading if heading is not None else 0.0
+        row[15] = (
+            (velocity is not None)
+            + 2 * (angle is not None)
+            + 4 * (position is not None)
+            + 8 * (heading is not None)
+        )
         self.next = (self.next + 1) % len(self.data)
         self.count = min(self.count + 1, len(self.data))
 

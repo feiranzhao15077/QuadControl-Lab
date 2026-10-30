@@ -9,11 +9,16 @@ import numpy as np
 import pytest
 
 from navigation.heading_observability import SensorSample
-from navigation.heading_reference_sensor import SimulatedHeadingReference
+from navigation.heading_reference_sensor import HeadingReference, SimulatedHeadingReference
 from navigation.heading_shadow import compute_heading_window
 from navigation.heading_shadow_async import AsyncHeadingShadow
-from navigation.heading_shadow_transport import PACKED_MODEL, NumericWindow, unpack_window
-from tests.unit.test_heading_shadow import settings
+from navigation.heading_shadow_transport import (
+    NUMERIC_ONLY_MODEL,
+    PACKED_MODEL,
+    NumericWindow,
+    unpack_window,
+)
+from tests.unit.test_heading_shadow import raw, settings
 from tests.unit.test_heading_shadow_async import FakeWorker, advance, configuration
 from tools.study_heading_observability import analytic_fixture
 
@@ -130,9 +135,10 @@ def test_async_packed_queued_snapshot_survives_ring_overwrites():
     monitor.close()
 
 
-def test_real_packed_worker_reconstructs_sensors_and_keeps_identity():
+@pytest.mark.parametrize("model", [PACKED_MODEL, NUMERIC_ONLY_MODEL])
+def test_real_packed_worker_reconstructs_sensors_and_keeps_identity(model):
     cfg, execution = configuration()
-    execution["model"] = PACKED_MODEL
+    execution["model"] = model
     monitor = AsyncHeadingShadow(cfg["monitor"], execution)
     sensor = SimulatedHeadingReference(cfg["sensor"])
     try:
@@ -149,3 +155,84 @@ def test_real_packed_worker_reconstructs_sensors_and_keeps_identity():
     finally:
         monitor.close()
     assert monitor.cleanup["worker_reaped"] and monitor.cleanup["receiver_reaped"]
+
+
+def test_numeric_only_direct_packets_match_v2_including_wrapped_pending_windows():
+    cfg, execution = configuration()
+    monitors = []
+    for model in (PACKED_MODEL, NUMERIC_ONLY_MODEL):
+        execution["model"] = model
+        monitor = AsyncHeadingShadow(cfg["monitor"], execution, worker=FakeWorker())
+        advance(monitor, SimulatedHeadingReference(cfg["sensor"]), 0, 240)
+        monitors.append(monitor)
+    a, b = monitors
+    for original, direct in ((a.worker.jobs[0], b.worker.jobs[0]), (a.pending, b.pending)):
+        for key in ("packed_samples", "packed_references"):
+            assert original[key].tobytes() == direct[key].tobytes()
+    assert len(a.samples) == 121 and len(b.samples) == 0
+    assert b.pending["metadata"]["window_start_s"] == pytest.approx(0.6)
+    for monitor in monitors:
+        monitor.close()
+
+
+def test_numeric_only_10001_packets_never_construct_or_retain_parent_sensor_samples(monkeypatch):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Parent constructed a SensorSample")
+
+    monkeypatch.setattr("navigation.heading_shadow.SensorSample", forbidden)
+    cfg, execution = configuration()
+    cfg["monitor"].update(window_s=20.0, evaluation_period_s=5.0)
+    execution["model"] = NUMERIC_ONLY_MODEL
+    monitor = AsyncHeadingShadow(cfg["monitor"], execution, worker=FakeWorker(), clock=lambda: 0)
+    advance(monitor, SimulatedHeadingReference(cfg["sensor"]), 0, 10000)
+    report = monitor.report()
+    assert not report["latched"] and report["retained_python_sensor_samples"] == 0
+    assert report["maximum_buffered_samples"] == report["numeric_ring_capacity"] == 4001
+    assert len(monitor.worker.jobs) == 1 and monitor.pending_replacements == 5
+    assert monitor.pending["metadata"]["window_end_s"] == 50.0
+    assert len(monitor.references) <= 101
+    assert monitor.numeric_window.snapshot()[:, 0].tolist() == [
+        i * 0.005 for i in range(6000, 10001)
+    ]
+    monitor.close()
+
+
+@pytest.mark.parametrize("fault", ["reference", "primary", "timeline", "result_age", "identity"])
+def test_numeric_only_preserves_source_and_result_refusal(fault):
+    from dataclasses import replace
+
+    cfg, execution = configuration()
+    execution["model"] = NUMERIC_ONLY_MODEL
+    worker = FakeWorker()
+    monitor = AsyncHeadingShadow(cfg["monitor"], execution, worker=worker)
+    sensor = SimulatedHeadingReference(cfg["sensor"])
+    advance(monitor, sensor, 0, 120)
+    packet, reference = raw(0.605), None
+    expected = {
+        "reference": "UNAVAILABLE_REFERENCE_SOURCE",
+        "primary": "UNAVAILABLE_PRIMARY_SOURCE",
+        "timeline": "UNAVAILABLE_RAW_TIMELINE",
+        "result_age": "UNAVAILABLE_RESULT_AGE",
+        "identity": "UNAVAILABLE_RESULT_IDENTITY",
+    }[fault]
+    if fault == "reference":
+        reference = HeadingReference(0.605, 0.0, "changed-reference")
+    elif fault == "primary":
+        packet = raw(0.65)
+        packet = replace(packet, heading=replace(packet.heading, sensor_epoch="changed"))
+        advance(monitor, sensor, 121, 129)
+    elif fault == "timeline":
+        packet = raw(0.61)
+    elif fault == "result_age":
+        advance(monitor, sensor, 121, 151)
+        packet = raw(0.76)
+    if fault == "identity":
+        metadata = dict(worker.jobs[0]["metadata"], job_id=999)
+        worker.complete(metadata=metadata)
+    else:
+        worker.complete()
+    events = monitor.observe(packet, reference)
+    assert monitor.status == expected and monitor.evaluations == 0
+    if fault in {"reference", "primary", "timeline"}:
+        assert events[-1]["event"] == "RESULT_DISCARDED_SOURCE_INVALID"
+    monitor.close()

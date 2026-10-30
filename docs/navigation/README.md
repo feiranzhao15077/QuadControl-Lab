@@ -313,3 +313,11 @@ estimated or subtracted. Unity replay and a 237-frame complete video passed afte
 activating the existing Editor window. See [protocol](heading_development_protocol.md)
 and [delivery](heading_development_delivery.md). Depth remains ideal; this is
 scalar heading perturbation, not a magnetometer model or independent acceptance.
+
+The numeric-only heading shadow now removes the parent raw-object deque and uses
+bounded numeric timing capture. All 51 related tests and five single-attempt
+physical checks passed; the new finite <=5 ms replay/physical callback target was
+met. Earlier packed-latency and async failures remain unchanged. This does not
+establish long-duration or hard real-time behavior. See the
+[allocation protocol](heading_shadow_allocation_protocol.md) and
+[delivery](heading_shadow_allocation_delivery.md).

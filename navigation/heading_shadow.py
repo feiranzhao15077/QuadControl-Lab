@@ -146,25 +146,15 @@ class HeadingShadow:
             > self.config["maximum_reference_age_s"] + 1e-9
         ):
             return self.fail(t, "UNAVAILABLE_REFERENCE_AGE", "Reference missing beyond maximum age")
-        self.record_sample(
-            SensorSample(
-                t,
-                tuple(packet.imu.specific_force_body_mps2),
-                None
-                if packet.delta_velocity_body_mps is None
-                else tuple(packet.delta_velocity_body_mps),
-                None if packet.delta_angle_body_rad is None else tuple(packet.delta_angle_body_rad),
-                packet.integrated_dt_s,
-                tuple(packet.position.position_enu_m) if packet.position else None,
-                packet.heading.yaw_rad if packet.heading else None,
-            )
-        )
+        self.record_packet(packet)
         start = t - self.config["window_s"]
         while self.samples and self.samples[0].time_s < start - 1e-9:
             self.samples.popleft()
         while self.references and self.references[0][0] < start - 1e-9:
             self.references.popleft()
-        self.maximum_buffered_samples = max(self.maximum_buffered_samples, len(self.samples))
+        self.maximum_buffered_samples = max(
+            self.maximum_buffered_samples, self.buffered_samples_count()
+        )
         if t < self.next_evaluation - 1e-9:
             return (
                 {
@@ -178,6 +168,24 @@ class HeadingShadow:
             )
         self.next_evaluation += self.config["evaluation_period_s"]
         return self.evaluate_window(t, start, tuple(self.samples), tuple(self.references))
+
+    def record_packet(self, packet):
+        self.record_sample(
+            SensorSample(
+                packet.imu.time_s,
+                tuple(packet.imu.specific_force_body_mps2),
+                None
+                if packet.delta_velocity_body_mps is None
+                else tuple(packet.delta_velocity_body_mps),
+                None if packet.delta_angle_body_rad is None else tuple(packet.delta_angle_body_rad),
+                packet.integrated_dt_s,
+                tuple(packet.position.position_enu_m) if packet.position else None,
+                packet.heading.yaw_rad if packet.heading else None,
+            )
+        )
+
+    def buffered_samples_count(self):
+        return len(self.samples)
 
     def record_sample(self, sample):
         self.samples.append(sample)
