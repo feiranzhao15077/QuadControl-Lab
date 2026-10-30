@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 from navigation.benchmark import ROOT
-from navigation.heading_shadow import POSITION_MODEL
+from navigation.heading_shadow import CORRELATED_POSITION_MODEL, POSITION_MODEL
 from navigation.heading_shadow_transport import NUMERIC_ONLY_MODEL
 from tools.accept_heading_bias_application import certificates
 from tools.accept_heading_bias_failure import records, run_case
@@ -34,16 +34,26 @@ def monitor_checks(events, report, log, task, reference_count):
     weak = task["expectation"] == "WEAK_REFUSAL"
     expected = task["expected_accepted_status"]
     failure = task.get("expected_failure")
+    seed_model = (
+        "POSITION_IMU_CORRELATED_GLS_SEED_V2"
+        if cfg["monitor"]["model"] == CORRELATED_POSITION_MODEL
+        else "POSITION_IMU_CURVATURE_SEED_V1"
+    )
+    envelope_origin = (
+        "CORRELATED_POSITION_IMU_SEED_NOT_COARSE_ALIGNMENT"
+        if cfg["monitor"]["model"] == CORRELATED_POSITION_MODEL
+        else "POSITION_IMU_SEED_NOT_FIRST_PACKET_ACCELEROMETER"
+    )
     checks = {
-        "explicit_position_seed_numeric_model": cfg["monitor"]["model"] == POSITION_MODEL
+        "explicit_position_seed_numeric_model": cfg["monitor"]["model"]
+        in (POSITION_MODEL, CORRELATED_POSITION_MODEL)
         and report["execution_model"] == NUMERIC_ONLY_MODEL,
         "required_windows_exactly_once": ends == task["required_window_ends_s"]
         and len({e["metadata"]["job_id"] for e in accepted}) == len(accepted),
         "truthful_expected_results": bool(accepted)
         and all(e["status"] == expected and e["available"] == (not weak) for e in accepted),
         "sensor_seed_actually_used": all(
-            e["identification"].get("initialization", {}).get("model")
-            == "POSITION_IMU_CURVATURE_SEED_V1"
+            e["identification"].get("initialization", {}).get("model") == seed_model
             for e in accepted
         ),
         "fresh_owned_identity": all(
@@ -92,14 +102,24 @@ def monitor_checks(events, report, log, task, reference_count):
     else:
         checks["final_local_gates_unchanged"] = all(
             e["identification"]["initialization"]["status"] == "SEEDED"
-            and e["identification"]["local_envelope_origin"]
-            == "POSITION_IMU_SEED_NOT_FIRST_PACKET_ACCELEROMETER"
+            and e["identification"]["local_envelope_origin"] == envelope_origin
             and e["identification"].get("local_correction_envelope_rad", float("inf"))
             <= cfg["monitor"]["calibration"]["maximum_linearization_correction_rad"]
             and e["identification"].get("whitened_residual_rms", float("inf"))
             <= cfg["monitor"]["decision"]["maximum_whitened_residual_rms"]
             for e in accepted
         )
+        if cfg["monitor"]["model"] == CORRELATED_POSITION_MODEL:
+            checks["correlated_seed_explicit_origin_and_convergence"] = all(
+                e["identification"]["local_envelope_origin"]
+                == "CORRELATED_POSITION_IMU_SEED_NOT_COARSE_ALIGNMENT"
+                and not e["identification"]["initialization"]["heading_inputs_used"]
+                and e["identification"]["initialization"]["gyro_bias_convention"]
+                == "ZERO_STARTING_POINT_ONLY_FREE_BIAS_IN_FINAL_FIT"
+                and 0 < len(e["identification"]["initialization"]["iterations"]) <= 6
+                and e["identification"]["initialization"]["iterations"][-1]["step_rad"] <= 1e-7
+                for e in accepted
+            )
     if failure:
         failures = [e for e in events if e["status"] == failure["status"]]
         checks["source_fault_latched_no_resurrection"] = bool(failures) and report["latched"]

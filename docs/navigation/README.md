@@ -387,3 +387,18 @@ and the largest sidecar callback was 0.7923 ms. No retries or threshold changes.
 These are local calibration runs in two new known maps, not forest traversal or
 automatic default activation. See the [holdout protocol](heading_position_holdout_protocol.md)
 and [failure analysis](heading_position_holdout_delivery.md).
+
+An explicitly optional correlated position/IMU initializer now refines the V1
+rotation using position-only Markov GLS without heading/truth inputs or a fixed
+final gyro bias. Retained-data development passed 40 computations; 78 related
+unique tests passed. In 20 new physical runs all required windows, main flights
+and 11 complete main-trace pairs passed; largest final correction was 0.001951 rad
+and sidecar callback 0.7461 ms. The original formal manifest remains FAIL because
+the adapted audit required contradictory old/new center labels. A separate
+read-only post-audit fixes only that label assertion and passes, with original
+files/source archives intact and no physical retry or numerical threshold change.
+Both earlier V1 failures and the unsuccessful free-bias seed prototype remain.
+No default activation, new long-pressure certification or forest traversal claim.
+See the [algorithm/protocol](heading_position_gls_protocol.md),
+[post-audit rationale](heading_position_gls_reaudit.md) and
+[delivery](heading_position_gls_delivery.md).

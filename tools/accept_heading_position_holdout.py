@@ -113,8 +113,8 @@ def final_checks(result, spec):
     }
 
 
-def run(output_root):
-    spec = json.loads(SPEC.read_text())
+def run(output_root, *, spec_path=None):
+    spec = json.loads((SPEC if spec_path is None else spec_path).read_text())
     environment = {name: os.environ.get(name) for name in spec["environment"]}
     if environment != spec["environment"]:
         raise ValueError("Declared numerical thread environment is not active")
@@ -140,6 +140,7 @@ def run(output_root):
             "requirements-autonomy.lock.txt",
         )
     ]
+    paths += [ROOT / name for name in spec.get("additional_freeze_files", [])]
     frozen = {p.relative_to(ROOT).as_posix(): digest(p) for p in sorted(set(paths))}
     with zipfile.ZipFile(folder / "source.zip", "x", zipfile.ZIP_DEFLATED) as archive:
         for name in frozen:

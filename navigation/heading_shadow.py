@@ -12,6 +12,7 @@ from navigation.heading_reference_sensor import SOURCE, HeadingReference, Simula
 
 MODEL = "ALARM_ONLY_HEADING_SHADOW_V1"
 POSITION_MODEL = "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2"
+CORRELATED_POSITION_MODEL = "ALARM_ONLY_HEADING_SHADOW_CORRELATED_POSITION_SEED_V3"
 
 
 def compute_heading_window(config, samples, reference_samples, start):
@@ -29,7 +30,13 @@ def compute_heading_window(config, samples, reference_samples, start):
     references = {round(time - start, 9): yaw for time, yaw in reference_samples}
     started = perf_counter()
     blocks = preintegrate_gyro(rebased, config["window_s"], config["calibration"])
-    if config["model"] == POSITION_MODEL:
+    if config["model"] == CORRELATED_POSITION_MODEL:
+        from navigation.heading_position_gls_seed import identify_correlated_seeded
+
+        fit = identify_correlated_seeded(
+            blocks, config["calibration"], config["decision"], references
+        )
+    elif config["model"] == POSITION_MODEL:
         from navigation.heading_position_seed import identify_seeded
 
         fit = identify_seeded(blocks, config["calibration"], config["decision"], references)
@@ -51,7 +58,11 @@ class HeadingShadow:
             "calibration",
             "decision",
         }
-        if set(config) != fields or config["model"] not in (MODEL, POSITION_MODEL):
+        if set(config) != fields or config["model"] not in (
+            MODEL,
+            POSITION_MODEL,
+            CORRELATED_POSITION_MODEL,
+        ):
             raise ValueError("Unknown alarm-only shadow configuration")
         for name in ("primary_epoch", "reference_epoch"):
             if not isinstance(config[name], str) or not config[name].strip():

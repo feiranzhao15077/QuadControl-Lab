@@ -1,0 +1,53 @@
+{
+  "declared": "2026-10-31",
+  "scope": "RETAINED_RECORDS_ALREADY_USED_FOR_DEVELOPMENT_NOT_FRESH_HOLDOUT",
+  "retained_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-position-holdout\\position-holdout-88e61cc336ca461cbcc341b9cc0d95f1\\manifest.json",
+  "retained_manifest_sha256": "b647ab0cf60a0f30c806264bddea72c6a5deaffbf018b3655c2c997537fe0095",
+  "dependencies": {
+    "results/autonomy/heading_position_holdout_summary.json": "71b48691a0ce9ac7f97fc12c0dae739f64cc4037d0251f73051ac3b97d014aa3"
+  },
+  "calibration": {
+    "gravity_mps2": 9.80665,
+    "accel_density": 0.001,
+    "gyro_density": 5e-05,
+    "position_std_m": 0.005,
+    "heading_std_rad": 0.002,
+    "sample_period_s": 0.05,
+    "linearization_iterations": 3,
+    "svd_rcond": 1e-12,
+    "relative_information_floor": 1e-12,
+    "maximum_linearization_correction_rad": 0.02,
+    "maximum_local_95_halfwidth_rad": 0.0015,
+    "reference_std_rad": 0.001
+  },
+  "decision": {
+    "decision_sigma": 3.5,
+    "maximum_whitened_residual_rms": 2.0
+  },
+  "expected_windows": 40,
+  "counterfactual_records": [
+    "s1_n1_nominal",
+    "s1_n2_nominal",
+    "s2_n1_nominal",
+    "s2_n2_nominal"
+  ],
+  "counterfactuals": {
+    "PRIMARY_DRIFT": [
+      "LOCAL_LINEAR_DRIFT_EVIDENCE"
+    ],
+    "REFERENCE_DRIFT": [
+      "LOCAL_LINEAR_DRIFT_EVIDENCE"
+    ],
+    "COMMON_DRIFT": [
+      "NO_DRIFT_EVIDENCE_IN_THIS_RECORD"
+    ],
+    "GYRO_BIAS": [
+      "NO_DRIFT_EVIDENCE_IN_THIS_RECORD"
+    ],
+    "BAD_POSITION": [
+      "MODEL_RESIDUAL_REFUSED",
+      "OUTSIDE_LOCAL_ENVELOPE",
+      "UNAVAILABLE_SENSOR_INITIALIZATION"
+    ]
+  }
+}
