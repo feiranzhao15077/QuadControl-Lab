@@ -340,3 +340,12 @@ curvature. This is used-data development, without new physics, long-stress or
 latency acceptance. The GC issue remains. See the
 [initialization protocol](heading_position_seed_protocol.md) and
 [development delivery](heading_position_seed_delivery.md).
+
+An opt-in bounded JSONL process passed a conditional GC boundary study: three
+single-attempt 180 s arms, 70 related tests, and a physical logging/base pair.
+Callback peaks were 15.259 ms inline with parent pressure, 6.708 ms with process
+logging but parent pressure, and 0.782 ms with logging/noncritical pressure in
+the child. The physical peak was 0.566 ms and all four main traces were byte
+identical. Same-process GC is still unresolved; the old ten-minute FAIL remains.
+See the [boundary protocol](heading_shadow_gc_isolation_protocol.md) and
+[conditional delivery](heading_shadow_gc_isolation_delivery.md).

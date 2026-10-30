@@ -1,0 +1,217 @@
+{
+  "noise_seed": 20261030411,
+  "heading_seed": 20261030412,
+  "physical_design": {
+    "distance_m": 0.35,
+    "cycles": 1,
+    "segment_duration_s": 4.15,
+    "hold_s": 5.0
+  },
+  "historical_state_sha256": "e5a358b121b2e727b9304d0bbd054aad827161e63132abe82d30a3f2aab14510",
+  "protocol_id": "gc-process-boundary-study-v1",
+  "declared_before_run": "2026-10-30",
+  "scope": "CONDITIONAL_NONCRITICAL_WORK_ISOLATION_NOT_GLOBAL_GC_FIX",
+  "dependencies": {
+    "results/autonomy/heading_position_seed_summary.json": "951cec5847d07e26a2878f00e845cba330990e756838621e0acb7ce304ebff01",
+    "results/autonomy/heading_shadow_stress_summary.json": "54986e879ca9baf94a0f64eb43e0acdd61b51631c7760be7c20ae94eac6fdc78"
+  },
+  "duration_s": 180.0,
+  "fixture": {
+    "seed": 20261030601,
+    "imu_period_s": 0.005,
+    "amplitude_mps2": 0.8,
+    "angular_frequencies_radps": [
+      1.0,
+      1.4
+    ],
+    "primary_bias_rad": 0.003,
+    "primary_white_std_rad": 0.001
+  },
+  "shadow": {
+    "sensor": {
+      "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+      "seed": 20261030512,
+      "period_s": 0.2,
+      "std_rad": 0.001,
+      "constant_offset_rad": 0.001,
+      "bias_rate_radps": 0.0,
+      "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+      "fault": {
+        "kind": "EPOCH_CHANGE",
+        "start_s": 160.0
+      }
+    },
+    "monitor": {
+      "model": "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2",
+      "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+      "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+      "window_s": 20.0,
+      "evaluation_period_s": 5.0,
+      "maximum_reference_age_s": 0.25,
+      "imu_period_s": 0.005,
+      "calibration": {
+        "gravity_mps2": 9.80665,
+        "accel_density": 0.001,
+        "gyro_density": 5e-05,
+        "position_std_m": 0.005,
+        "heading_std_rad": 0.002,
+        "sample_period_s": 0.05,
+        "linearization_iterations": 3,
+        "svd_rcond": 1e-12,
+        "relative_information_floor": 1e-12,
+        "maximum_linearization_correction_rad": 0.02,
+        "maximum_local_95_halfwidth_rad": 0.0015,
+        "reference_std_rad": 0.001
+      },
+      "decision": {
+        "decision_sigma": 3.5,
+        "maximum_whitened_residual_rms": 2.0
+      }
+    },
+    "execution": {
+      "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+      "maximum_result_age_s": 4.0,
+      "worker_timeout_wall_s": 10.0,
+      "shutdown_timeout_s": 0.2,
+      "worker_fault": null
+    }
+  },
+  "logging": {
+    "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+    "capacity": 64,
+    "maximum_record_bytes": 65536,
+    "close_timeout_s": 0.5,
+    "worker_fault": null
+  },
+  "source_fault_s": 160.0,
+  "pressure": {
+    "start_s": 20.0,
+    "end_s": 160.0,
+    "period_s": 0.05,
+    "batch_size": 128,
+    "retained_cycles": 16384,
+    "gc_capacity": 20000,
+    "minimum_batches": 2500
+  },
+  "arms": [
+    {
+      "id": "inline_parent_pressure",
+      "logging": "INLINE",
+      "pressure_owner": "PARENT"
+    },
+    {
+      "id": "process_log_parent_pressure",
+      "logging": "PROCESS",
+      "pressure_owner": "PARENT"
+    },
+    {
+      "id": "process_log_child_pressure",
+      "logging": "PROCESS",
+      "pressure_owner": "LOGGER"
+    }
+  ],
+  "phases": [
+    {
+      "id": "warmup",
+      "start_s": 0.0,
+      "end_s": 20.0
+    },
+    {
+      "id": "pressure",
+      "start_s": 20.0,
+      "end_s": 160.0
+    },
+    {
+      "id": "source_fault",
+      "start_s": 160.0,
+      "end_s": 180.005
+    }
+  ],
+  "memory_period_s": 5.0,
+  "memory_baseline_s": 30.0,
+  "memory_limits_mib": [
+    32,
+    32,
+    128,
+    128,
+    64,
+    64
+  ],
+  "minimum_usable_results": 20,
+  "maximum_callback_target_ms": 5.0,
+  "tasks": [
+    {
+      "id": "nominal_baseline",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      }
+    },
+    {
+      "id": "process_log_nominal",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030512,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_V1",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        },
+        "logging": {
+          "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+          "capacity": 64,
+          "maximum_record_bytes": 65536,
+          "close_timeout_s": 0.5,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "nominal_baseline",
+      "expectation": "NORMAL"
+    }
+  ]
+}

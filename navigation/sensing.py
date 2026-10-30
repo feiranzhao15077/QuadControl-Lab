@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+from contextlib import suppress
 from dataclasses import replace
 from time import perf_counter
 
@@ -15,6 +16,7 @@ from core.contracts.navigation_measurement import HeadingFix, NavigationMeasurem
 from core.state import QuadState, euler_zyx_from_quaternion
 from estimation.navigation.delayed import navigation_estimator
 from navigation.ground import CompliantGround
+from navigation.heading_shadow_log import write_record as write_shadow_record
 from simulation.runner import SensorContext
 from simulation.sensors import IdealImu
 
@@ -110,6 +112,7 @@ class EstimatedNavigationStream:
             )
         self.shadow_sensor = self.heading_shadow = None
         self.reference_trace = self.shadow_trace = None
+        self.shadow_log = None
         self.shadow_callback_max_wall_s = 0.0
         if "heading_shadow" in protocol:
             from navigation.heading_shadow import validate_shadow
@@ -117,10 +120,27 @@ class EstimatedNavigationStream:
             self.shadow_sensor, self.heading_shadow = validate_shadow(
                 protocol["heading_shadow"], activate=True
             )
-            self.reference_trace = (journal.path / "heading-reference.jsonl").open(
-                "x", encoding="utf-8"
-            )
-            self.shadow_trace = (journal.path / "heading-shadow.jsonl").open("x", encoding="utf-8")
+            if "logging" in protocol["heading_shadow"]:
+                from navigation.heading_shadow_log import ProcessShadowLog
+
+                try:
+                    self.shadow_log = ProcessShadowLog(
+                        journal.path, protocol["heading_shadow"]["logging"]
+                    )
+                except Exception:
+                    if hasattr(self.heading_shadow,"close"):
+                        self.heading_shadow.close()
+                    raise
+                self.reference_trace, self.shadow_trace = (
+                    self.shadow_log.reference, self.shadow_log.shadow
+                )
+            else:
+                self.reference_trace = (journal.path / "heading-reference.jsonl").open(
+                    "x", encoding="utf-8"
+                )
+                self.shadow_trace = (journal.path / "heading-shadow.jsonl").open(
+                    "x", encoding="utf-8"
+                )
 
     def _observe_heading_shadow(self, packet, context):
         """Best-effort observer errors cannot invalidate the primary estimator."""
@@ -128,27 +148,24 @@ class EstimatedNavigationStream:
             return
         started = perf_counter()
         try:
+            if getattr(self,"shadow_log",None) is not None:
+                self.shadow_log.check()
             fix, record = self.shadow_sensor.sample(
                 context.time_s, euler_zyx_from_quaternion(context.state.attitude_wb)[2]
             )
             if record is not None:
-                self.reference_trace.write(json.dumps(record) + "\n")
-                self.reference_trace.flush()
+                write_shadow_record(self.reference_trace,record)
             event = self.heading_shadow.observe(packet, fix)
             if event is not None:
                 for item in event if isinstance(event, list) else [event]:
-                    self.shadow_trace.write(json.dumps(item) + "\n")
-                    self.shadow_trace.flush()
+                    write_shadow_record(self.shadow_trace,item)
         except Exception as error:
             event = self.heading_shadow.fail(
                 context.time_s, "UNAVAILABLE_PROCESSING_ERROR", repr(error)
             )
             if event is not None:
-                try:
-                    self.shadow_trace.write(json.dumps(event) + "\n")
-                    self.shadow_trace.flush()
-                except Exception:
-                    pass  # Failure remains in the terminal monitor report.
+                with suppress(Exception):
+                    write_shadow_record(self.shadow_trace,event)
         finally:
             self.shadow_callback_max_wall_s = max(
                 getattr(self, "shadow_callback_max_wall_s", 0.0), perf_counter()-started
@@ -436,7 +453,7 @@ class EstimatedNavigationStream:
                 try:
                     event = self.heading_shadow.close()
                     if event is not None:
-                        self.shadow_trace.write(json.dumps(event)+"\n")
+                        write_shadow_record(self.shadow_trace,event)
                 except Exception as error:
                     self.heading_shadow.fail(self.heading_shadow.last_time or 0.0,
                                              "UNAVAILABLE_PROCESSING_ERROR", repr(error))
@@ -446,6 +463,13 @@ class EstimatedNavigationStream:
                 except Exception as error:
                     self.heading_shadow.fail(self.heading_shadow.last_time or 0.0,
                                              "UNAVAILABLE_PROCESSING_ERROR", repr(error))
+            if getattr(self,"shadow_log",None) is not None:
+                logging_report = self.shadow_log.close()
+                self.journal.manifest["heading_shadow_logging_report"] = logging_report
+                if not logging_report["drained"]:
+                    self.heading_shadow.fail(self.heading_shadow.last_time or 0.0,
+                                             "UNAVAILABLE_PROCESSING_ERROR",
+                                             "Shadow log did not drain")
             self.journal.manifest["heading_shadow_report"] = self.heading_shadow.report()
             self.journal.manifest["heading_shadow_report"]["maximum_stream_callback_wall_s"] = (
                 self.shadow_callback_max_wall_s

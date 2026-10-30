@@ -240,8 +240,17 @@ class HeadingShadow:
 
 
 def validate_shadow(config, *, activate=False):
-    if set(config) not in ({"sensor", "monitor"}, {"sensor", "monitor", "execution"}):
+    if not {"sensor", "monitor"} <= set(config) or set(config) - {
+        "sensor",
+        "monitor",
+        "execution",
+        "logging",
+    }:
         raise ValueError("Shadow configuration requires sensor and monitor only")
+    if "logging" in config:
+        from navigation.heading_shadow_log import validate_logging
+
+        validate_logging(config["logging"])
     sensor, monitor = SimulatedHeadingReference(config["sensor"]), HeadingShadow(config["monitor"])
     if sensor.config["sensor_epoch"] != monitor.config["reference_epoch"]:
         raise ValueError("Reference sensor/observer epoch mismatch")
