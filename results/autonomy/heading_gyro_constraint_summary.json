@@ -1,0 +1,1484 @@
+{
+  "status": "GYRO_REFERENCE_LOCAL_STUDY_COMPLETE",
+  "protocol": {
+    "protocol_id": "three-gyro-bias-independent-heading-local-v1",
+    "declared_before_record_analysis": "2026-10-30",
+    "scope": "OFFLINE_FIRST_ORDER_SENSOR_COUNTERFACTUALS; unknown constant gyro XYZ biases, known-zero accelerometer biases, synthetic independent yaw only",
+    "dependencies": {
+      "results/autonomy/heading_drift_summary.json": "b91845f9bb676f307df26737eb466985912e4a595d1635fba675fdbbf1e141d6",
+      "results/autonomy/heading_source_epoch_summary.json": "91770c6b774ba49087c16727d4291ccb72797d369eea805c7569266d01f6d3a8",
+      "results/autonomy/heading_calibration_validation_summary.json": "4a935acad61a336a67fff69fe5fbf39949ebe24668b4bb236fc6d3a24479929c"
+    },
+    "calibration": {
+      "gravity_mps2": 9.80665,
+      "accel_density": 0.001,
+      "gyro_density": 5e-05,
+      "position_std_m": 0.005,
+      "heading_std_rad": 0.002,
+      "sample_period_s": 0.05,
+      "linearization_iterations": 3,
+      "svd_rcond": 1e-12,
+      "relative_information_floor": 1e-12,
+      "maximum_linearization_correction_rad": 0.02,
+      "maximum_local_95_halfwidth_rad": 0.0015
+    },
+    "decision": {
+      "decision_sigma": 3.5,
+      "maximum_whitened_residual_rms": 2.0
+    },
+    "declared_initial_physical_yaw_rad": 0.0,
+    "reference_profiles": [
+      {
+        "id": "none"
+      },
+      {
+        "id": "coarse",
+        "std_rad": 0.02,
+        "rate_hz": 1.0,
+        "constant_offset_rad": 0.001
+      },
+      {
+        "id": "fine",
+        "std_rad": 0.001,
+        "rate_hz": 5.0,
+        "constant_offset_rad": 0.001
+      },
+      {
+        "id": "fine_free_drift",
+        "source_profile": "fine",
+        "free_drift": true
+      }
+    ],
+    "inputs": [
+      {
+        "id": "bound_short",
+        "summary": "results/autonomy/heading_source_epoch_summary.json",
+        "case": "bound_nominal",
+        "duration_s": 20.0,
+        "reference_seeds": {
+          "coarse": 20261030511,
+          "fine": 20261030512
+        },
+        "variants": [
+          {
+            "id": "no_added_gyro",
+            "gyro_end_rad": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "primary_end_changes_rad": [
+              0.0,
+              0.003,
+              -0.003
+            ]
+          },
+          {
+            "id": "added_gyro_z",
+            "gyro_end_rad": [
+              0.0,
+              0.0,
+              0.002
+            ],
+            "primary_end_changes_rad": [
+              0.0,
+              0.003
+            ]
+          }
+        ]
+      },
+      {
+        "id": "independent_zero_long",
+        "summary": "results/autonomy/heading_calibration_validation_summary.json",
+        "case": "zero_new_seed",
+        "duration_s": 798.8,
+        "reference_seeds": {
+          "coarse": 20261030521,
+          "fine": 20261030522
+        },
+        "variants": [
+          {
+            "id": "no_added_gyro",
+            "gyro_end_rad": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "primary_end_changes_rad": [
+              0.0,
+              0.003,
+              -0.003
+            ]
+          }
+        ]
+      }
+    ],
+    "expected_case_count": 32,
+    "policy": "Freeze before retained-record analysis. No online dynamics or control changes; synthetic reference generation may read hashed physical CSV only at explicit sensor boundary, never estimator states or primary heading as independent truth. Reference RNG independent, constant offset unconstrained. Preserve shared IMU errors jointly across both yaw channels; unknown gyro bias is one constant design parameter, not repeated white noise. Single first-order local fit, correction envelope norm(phi0)+norm(beta*T)<=.02 rad, original 3.5 sigma and residual RMS<=2. Compare coarse/fine assumed references, and same fine data with free reference drift. Retain all failures; no thresholds changed after data. Completion separate from finite fine-reference detection targets. Reference addition must not decrease information, free reference drift must not increase information. Zero/gyro-only controls not drift, signed primary variants target matching evidence. No real reference measurement exists; no hardware precision, coverage, reliability, automatic calibration or safe flight claim."
+  },
+  "source_sha256": {
+    "configs/autonomy/heading_gyro_constraint_v1.json": "0a96a36c58e24219b84eec5224b95e553e48d4011057109a449ed37b2d5eb676",
+    "core/__init__.py": "b269cdd61fbe39e8b5d80d2fed1cd20a55bec14ba017586c0cc4757378346bc3",
+    "core/contracts/__init__.py": "b0c404fa1efe9be03feb5ae89f131535069e0d10019cc07769b8b085a6797f0d",
+    "core/contracts/actuator.py": "98520ebb76a8130b63d0673d341320f1f4afe3fcfd71d8de129572a2eb33bde9",
+    "core/contracts/actuator_policy.py": "26da5e481b803ef5abab5a3226387b4754a04fb8165c079e8821acbaea7c92ad",
+    "core/contracts/consumer_observation_adapter.py": "381cfe24448074dd33692683294e7afdd2eb98102b2473a8aa329c08ac77c680",
+    "core/contracts/depth_measurement.py": "ab335881ff0c3d4b233d7bd2aa5b76925b04a730c67983695a1f53ca36754e75",
+    "core/contracts/measurement.py": "ab198490d53a1e03ff99d529c8ff8ad5bfc82e50b4e812d30b39449709c3d210",
+    "core/contracts/navigation_measurement.py": "91abc87ad20a1c7a76bbf75b39ba81b000f66d0ddf8298def944fea1600e6bed",
+    "core/contracts/observation.py": "87debd045f17617d10c9bd42cf757b243e0c9c0706fe50d7ef9332c52c75ff8b",
+    "core/contracts/observation_adapter.py": "7817f0746a7fc49c27bc3a6eb8b7b85ff59c691bbcee2da940a0a9967eec3764",
+    "core/dynamics/__init__.py": "0e67ca283f187bb14a6f4871472989eb94ed6c1920c327383ee172192bdd90fe",
+    "core/dynamics/rigid_body.py": "339aa9b7a6de08e1ae8c322f7220761b13e93ab7e00998d4ac6d398385de4f69",
+    "core/mixer/__init__.py": "d65688065ffb94a3ce2cea4b319440ba2b40aa459898e847e94834dc432cc995",
+    "core/mixer/allocation.py": "633470e800d5f1c25e42cad31b3b0d292c437279854d149a5cfec843a0199d59",
+    "core/mixer/geometry.py": "9afbde64460012a893fca1774a2b7ebc2a3431b3fbe0a5e8d4be5fe09202e5d4",
+    "core/motor/__init__.py": "89f505ab830dd9b297f3e34c9a0f56882552780a1910354d62ab57a287580be9",
+    "core/motor/errors.py": "7c89f021cd26294e46d2c6e26e051f173775584e07a380505c168a2ef87cf233",
+    "core/motor/propeller.py": "effd7f46ca54c09e1c0ea1efd4d6fb92bd0250aa46ac24cde26bec1d8d80b693",
+    "core/params/__init__.py": "fc60f4d35342101c5a390994482ef857c413839b0aa79c136b6b469c09cc825d",
+    "core/params/loader.py": "707913ad42c9a429d19e5814431323c38bb8caa143510c0191b12306ad961e7e",
+    "core/params/schema.py": "6f3ab7be4b5108be8249d2cc6c56c25b123bc4836f048ccbfa5b338743bb9d19",
+    "core/state/__init__.py": "97dacd8ef5702c87c3320ce5efde612d5e163233df1b780724266b1f654080a6",
+    "core/state/errors.py": "95bd648390d159a3f3f810565837839f87b9cf3efaa093ae5d6aef5757a8f862",
+    "core/state/quaternion.py": "97df6e59fc4b15fb6628d8e1007f4b52ebbf7e9e0ac3e9a0cf87f671e2c0652f",
+    "core/state/state.py": "c774d5422769292c2d89a574cd99f55ad9c5516ca8cb06471af1a5c26af5432e",
+    "docs/navigation/heading_gyro_constraint_protocol.md": "ac8c0ea108b42b31109bb6aec58bd69b0c3d7ed7fe2a3be7793aa8e59dd4401f",
+    "estimation/__init__.py": "069ee02ecb27a2b70789ac2d674290dcc8f3ef22485548cb48a909d07f862ef1",
+    "estimation/attitude/__init__.py": "c6c9e5bee4820983c2c3948040051e6eb68f6d1e9c334d193c907593a1caa0c0",
+    "estimation/attitude/diagnostic.py": "2be20c506c36b6c3406e48b4ca3b59e10b41249df56dc8775077e7ec018e9f91",
+    "estimation/attitude/estimator.py": "bcd22371dc01f3d606d511d9f4db22bd33d304d140e0fcb00df8f33edee43aad",
+    "estimation/model.py": "d9358b5c3c8138d436082e671c8da585f8b52c7694dc7f5eafc5363e64665c38",
+    "estimation/navigation/__init__.py": "e11c7b392556c540a9d5980d59589e28abf28c850ee7fb52fa9c955debad847b",
+    "estimation/navigation/delayed.py": "d4c5c3c3338ed6515f673356e167718d265d248de39dae27149fb27936c94260",
+    "estimation/navigation/filter.py": "921b09b8025704e0c2d1cfb421c36257268e3a0e792e5714de8c1b22304ecf81",
+    "estimation/navigation/gate.py": "055b38f7ee419b2eff772066ab53827810ef62918c7aeace1d53a1eff04e9fcd",
+    "estimation/navigation/heading_consider.py": "bd6301283dd17ced9473d69de09d0a1a42154ca71a5c9d699ed415938c1dd66d",
+    "estimation/navigation/noise_covariance.py": "633a1d3338800a7455ceb9c3056da78298f89880209f4fc91a0c31a15192917d",
+    "estimation/navigation/recovery.py": "3f45b399bd473af1c099f36a19f47a44b5d3b81cc84b5ad70f91d02aaf41bc71",
+    "estimation/provider_composition.py": "34685d769e9e2d066a07c74df46dd261f1507c50dc12bb584fae918d052138a2",
+    "navigation/__init__.py": "38bb6a4bb7627725259891f2619586fd9b333c9c10d691ef4789187db3c9f241",
+    "navigation/__main__.py": "7efb6d4589a8481c721620444f9f27da9607bda54d8d892b8e57bdba98e7aa6f",
+    "navigation/acceptance.py": "5531aa00a6b65714ecdd5c420fb39e57228ce8ceecc392e5d5ebf6dca04c432d",
+    "navigation/acceptance_v2.py": "75ebc9a00203efe4fda5bd8e2d3696e3b510904b9c72cd21d346ea05ad9709e5",
+    "navigation/beam_volume.py": "babb2ab10a492072e887b99dae5e1683636e637235c903505dc359db87f05f8e",
+    "navigation/benchmark.py": "a07d41d0b6b075a097dd2fcdafbb5b62de894507543df3753c25224148a6c7fd",
+    "navigation/bootstrap_development.py": "aa96c2b730fb9b0ec94863696ddfdb57c7284aa5a7178d5890ebdb8d55ac91de",
+    "navigation/certificate_development.py": "174c7c77430815e5a78c5a3f0cded1fd88ba29f2256828a8c5ca41469cdafd50",
+    "navigation/covariance_development.py": "145a1d4fbe448bd72ae309453987b2a46ed17471a999ec935f0f214eee915048",
+    "navigation/covariance_matching.py": "143b7a3384f8edfc65750d3c8f2c676341638b955e27e96f0aeb0bb81a33ef50",
+    "navigation/depth.py": "9332f31f89b4c748b3e4f8ed63340aa5fd882ab0808251f5c013345f56265bc8",
+    "navigation/forest.py": "bc39fa9b150b6d50c1f9f7d6899b5b2f3bfe3fd07c5c242cb97a50de7a106e0d",
+    "navigation/forest_challenge.py": "c29fb95caef5f15fd042da38d6dccd316fe3b0de1dc5335ffce0054ab7ac3d50",
+    "navigation/free_volume.py": "61a10be3d78051fb61baa22c14326fdf0a96af78f79c9fbb269b04af5b154de2",
+    "navigation/full_mission.py": "b488b91091a8f671a01656ae59be49e8a008868218866d39417f15a68f0dd27e",
+    "navigation/ground.py": "e55229ceb27a758afd6917a70b2184467c72efe66b2771d1837b389b9147ee06",
+    "navigation/guarded_covariance_development.py": "537f831f64efefbd5115ba592e2fec05a8d7600360ee042d62d0b808093ed9c4",
+    "navigation/guarded_forest_development.py": "63ad385ff92316adf44d7c5067110a975c79cae204569a925406096398f4fe20",
+    "navigation/heading_bias_application.py": "0e7003fc83c1e8305cc5e07dc0881b7d37042d00c560d4bb0d67bc285222cb52",
+    "navigation/heading_calibration_design.py": "e70129872b926c2f5f9ec0789a1122647447e36157a8467da9a44f9365f06b13",
+    "navigation/heading_calibration_endurance.py": "e576fe8aea806ab9b5bf73ce842c517d3558e27d04a38609d5bc730bdc0389ae",
+    "navigation/heading_calibration_validation.py": "d2affd23a93511b5178eb74bff4dfb3adc593954d0542349c3217e8989f5aa66",
+    "navigation/heading_development.py": "89cfb655038a20b565418059a4b6e833c0395f436d21ef908eccfa8d77097fa7",
+    "navigation/heading_drift.py": "79c41ee8340e08329532f05107457bde2dfeefc719e0078955891252a2d3e4d7",
+    "navigation/heading_gyro_constraint.py": "c9462f21c3710baac27b9b314e4278be1c91adbd255d2906d8be7153200cae9e",
+    "navigation/heading_observability.py": "9f78a7f8bbb6c5e6aee01a2ad3b333a8cf4a14ad2081dab53d444586ce8606db",
+    "navigation/heading_observability_fullrate.py": "5c3290ee2ec0934158701348f9e710bbe78647ac043656a7622258e747dc958a",
+    "navigation/heading_perturbation.py": "efc0da96cc49e4cf72707338f35324b8adf873c8c79e45a95eaec475c295df35",
+    "navigation/heading_source.py": "7f964d7621dbfab89d6fc0b1d5e200016e87c39acfff1d1ad3068339bc3e8210",
+    "navigation/known_map.py": "e602b8a8a09a0948b5c4fd133555500251b7aa954422105c05252bdfee72170e",
+    "navigation/measurement_noise.py": "40830d4415fa713c97d67d04c0fb74431476943ddc42b98c48974e8ae2c14993",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "navigation/noise_development.py": "184ed15f1cd1b101d651026c1d60212206648d77b6e4199220ae234a2b86486d",
+    "navigation/observed_map.py": "0d911e3282c79a09bb21da64a60c86545614ea56da623bf9c229f384a89db92f",
+    "navigation/online.py": "473640f4c1a12dd1219ad614ca5ffebf8eb5de016dd1c0f6f21d46278c15436c",
+    "navigation/patrol.py": "54bbee0d538243c04d7e7e4ca4245a49f21cb82e1ef1089e42360c4539e30adc",
+    "navigation/planner.py": "1ae3c8702ff4d1ba8439be41f3db1a77f4784be97b1123bf2e9152983b61968a",
+    "navigation/position_transport.py": "e91f91661d1a21d9907934035dfea029622da3f22f693b7a2b7e09d478bec81c",
+    "navigation/recovery_development.py": "021ff491e546397c34815f53adab49eb07d40405baaf5cf2951674bf93dab38a",
+    "navigation/recovery_holdout.py": "5fca916fbf3464650911bc93611c7cefebab0606e11076ac2aea8df3ecc26c8e",
+    "navigation/recovery_independent.py": "3e6e32ba4ed339183b63cd307fade489758fed6e568fa03980e24065386b93e3",
+    "navigation/recovery_landing.py": "24b8b70f1b2f16524712a9524fbf764538f88173dcb571ec67f5c1d604ff9563",
+    "navigation/recovery_revision.py": "72004f4f99385ea6a904ca7dca14a4a42f6bf32c515a62a70eb592efe02082c5",
+    "navigation/recovery_sensor.py": "6eae5b4ae00753c582c0b8ce609a804f8139a488493c4a57f865f5f3079156ca",
+    "navigation/reference.py": "d5888986c87f1a37d2af7a5ec4c3a95a0c9217bb9cfb74a07dd830927aa463b2",
+    "navigation/sensing.py": "a293a1b14d544e614db65a5e4a3cd84ca29c58f0fcb220617617578a63d7dd9c",
+    "navigation/takeoff.py": "5ce2144acf96e516c9711ce72150677ace80a725790e63f5919fc64c6448c5e3",
+    "navigation/takeoff_development.py": "d138bbb047f8cc6f0e23c34ad99bb0b0799f3f43c7b89bea101d869bef929fb5",
+    "navigation/unknown.py": "599f292287a8447a4b69a6ab2fbed890b95856d455dd815fb137f18c69e8b9b0",
+    "navigation/world.py": "7b6e9d1e79a662e5edc95044a1d581a24d73461739d80087666b293f30f1c364",
+    "requirements-autonomy.lock.txt": "4114933499dd6c3e62e675676a52511c1372f8c11ba0be4841c1116dc2473c89",
+    "tests/unit/test_heading_gyro_constraint.py": "1bb51e0c4bef45590a4aee6682b1d7d4d78dd7502cd833ac9e387ff63269272b",
+    "tools/accept_bootstrap.py": "c33c9e780c4bfeab30743ac55c858cc42cbdb66a08d04d19958c58e97f63e9e9",
+    "tools/accept_certificate_development.py": "59c2367264bdfa201f60ded2b739f2a875a94b4317251e3a58a766a75b16d5ef",
+    "tools/accept_covariance.py": "992f7f8185a6566e99dffdb4b9f61d1b5233a3ef603a3bf1630bdfe55e1d0706",
+    "tools/accept_estimated_navigation.py": "118c0d931654a30c42194eb4bee139c01910e09c36ea9bbd34f746a343d2df74",
+    "tools/accept_forest.py": "a49ef3099473d7815fbb9087d29a248e5789dae43f00b6a3ac9891e07f418756",
+    "tools/accept_forest_challenge.py": "38914a5ad0fee258ab35cf5bdf29b1ede05fdddcedb1500af3f2296a6fdb749e",
+    "tools/accept_guarded_covariance.py": "32f55349df399d0de2ed382682f8f46311848e7182d4d4bd109328bc9cfcf4be",
+    "tools/accept_heading_bias_application.py": "1130718b16b2badb9ca99fe60e77102f26747b15fadd1aa4ca046d931c30052f",
+    "tools/accept_heading_bias_failure.py": "81e63102efe850fda62e4a666e276df62675390e45dfd5c370b5c12e38308ffe",
+    "tools/accept_heading_calibration_endurance.py": "94a2edf22ad665c116f46e042d6078f02c0ac378d23fa5a4a5017aa228574398",
+    "tools/accept_heading_calibration_validation.py": "b29fb2f514b88e51937f84da3874810025103a94e4fb2897eeca4c0e4a2959e3",
+    "tools/accept_heading_development.py": "af509ab2bf42684d29627691ac4792069ee37fa9b4ecc5e76bad6622e36104ce",
+    "tools/accept_heading_source_epoch.py": "890ddd078b91a55aa3889f0db6e17d2953019ecc74131f96e5cb5ceaed6de002",
+    "tools/accept_independent.py": "d16e7b3a4bb23f6e771720ae8616316b3c7d0827b1c6f6a8040fdaa9b890d1ff",
+    "tools/accept_known_map.py": "976df697b62961f40ac76a0a5832e2d9381c04e641dc76d73907263720818e15",
+    "tools/accept_mission.py": "48062c6d3cae750ca2285a6ca52ddecfcf3874d19ac86286080e2e681b4df4a3",
+    "tools/accept_navigation.py": "435040c91d225a8834ab429404b3024461498b26c7a4d79bba3d6c90dcc356bc",
+    "tools/accept_observed_map.py": "ef18225ba47fdad90450095cd45f039361a1d7456e5cd959fbadf3110e86aaf2",
+    "tools/accept_patrol.py": "bb2dc099fbfa05d117c9d42aca1a9350c954c087417549e3f53ef4d6ee7f26d3",
+    "tools/accept_position_recovery.py": "a32ff39d021079920dd6e77cdd168d6c2c4ab3e8dc6756d459262945ef88e4b5",
+    "tools/accept_recovery_holdout.py": "7732073518affabdec7248b604a5e2ae49e38612f19f616cdb56f0f870251c22",
+    "tools/accept_recovery_independent.py": "6f15c9d66f0c50ff89d563af5e4db3351b8b95b1ad8bebe98567e3afd3e0da64",
+    "tools/accept_recovery_landing.py": "42e0aafa8c072a9c49cfcc603cbefdb491fa1688ef7aaeee533b23365ae74018",
+    "tools/accept_recovery_obstacle.py": "68de6530478cd93168b605662fb6e631300f7ecc2f842c86c5834511daddd8e2",
+    "tools/accept_recovery_revision.py": "7b5e17d2fcb95d5b88115bf49f1ccef3b9ec33e4fa35b60f0f8d70eefefd867a",
+    "tools/accept_sensor_noise.py": "f3d49ffdfda681d6237deb24d6be549858195c19eddd2a5912ef2d6db9098667",
+    "tools/accept_takeoff.py": "4779efcfda93432e899c296ff4c1d9e28e14f1829772188ecfe90971c0c6ed13",
+    "tools/accept_viewer.py": "2da13808f41030b65d7b769bdd35787f29dbe537bf8ad6b44fdd9b614af95663",
+    "tools/audit_acceptance.py": "530d74332a9eee528d1331ef49b95a96f454878832498c769e4d694d9ff74d01",
+    "tools/audit_bootstrap.py": "f61a8eafe1afe8cb12b75b549afe0727bca1baf010b36d49042d53b58b5691ca",
+    "tools/audit_forest_speed.py": "7636d7d8ded90924d80e9c81e517b15cc2b3bfb6fd6ed1c0e1f500e1c514a0bd",
+    "tools/audit_heading_bias_failure.py": "9ea5ea85e90ce8d56e0b9ab154d9ca6c9b00e014ea36a7e1c304b7f60f557967",
+    "tools/audit_heading_development.py": "3cc784c4c8f2ab6970004f66c39968c666dd40fd36948f5872035dc0b31c357f",
+    "tools/audit_heading_source_epoch.py": "61e99c089e2451ae279b94ada953a47e5c079a8ebe723910ad2892e6d72c8759",
+    "tools/audit_mission.py": "a00f4c71aa2d86ace84f625273d366ea676741d733959c88739d630926efdb9c",
+    "tools/audit_noise.py": "9b9f616d43ae82c93e52491d02e90e03df21f75396361b03e7c1b0be26b809eb",
+    "tools/audit_observed_run.py": "40a13bf74a34a71cf7cc6831a03447e0d0ad486ffdf5ac9ef8a73861eff046bc",
+    "tools/audit_patrol.py": "269d8ed874e672f3a68b7f52c5016035862e57ea8daa030bfb28a33066ba7396",
+    "tools/audit_position_recovery.py": "4c65fda6f15bde935035482bc88e56fa0c8b44c4aa49dda9c88208919a27e55d",
+    "tools/audit_position_transport.py": "4d846024e58f1fd1fa216e173062aeadc23872974f13f7e3c7b6801e94498ab2",
+    "tools/audit_recovery_holdout.py": "cd3e763863e40f5b5fc1202c785889e58e0c56dbdc1f36c107004c089ddf54e2",
+    "tools/audit_recovery_independent.py": "edb36145a1bdfad0b7ffeccd237bc677ddd33c57cff9bd4878c4916111244fa0",
+    "tools/audit_recovery_landing.py": "04ad3ea779d6182a82c4d50aa270cd90f341f7b56c501fa8d50dd5ce8ccf877c",
+    "tools/audit_recovery_revision.py": "5a69f58cfe6b14a2aa7a505cab6be43299ce1a1dede2878c87d3348e32c07d1d",
+    "tools/audit_takeoff.py": "07aa01a910ba4059db40502c113cbb9f735a63489d67e3190c6d844e4bda1bae",
+    "tools/characterize_covariance.py": "839ee61765708ecaaed6b6e8e323c437fb52fa49466014c4c1b4740161cbffa7",
+    "tools/delayed_position_reference.py": "108bd227bdbdea6a8f434f5a5f5607a0359688b370cf631b653de9059b5f6a47",
+    "tools/design_heading_calibration.py": "d68bbcbb9ddc3670ddb1a4f0c38cf09eb719bc48f026cfd65a2ecbf3acb32638",
+    "tools/encode_viewer_video.py": "50961450e1c2bfec68ab554423ca9ef1839e75e778643aa0e9cd9c934f6061f5",
+    "tools/plot_forest_challenge.py": "3eae764f7b4f4f9f6ff8d4285cd961ddf0e92ae10241bc038a23acb1044836ab",
+    "tools/plot_independent.py": "2b7bf5c810c6333cd8f07256c3da6203fc669b88c37dcf2b75156801c5d2cc7a",
+    "tools/plot_patrol.py": "d545b26c3befa31c576e6526bc53fa9c348a362d6a69752616b2c4955b615517",
+    "tools/position_transport_reference.py": "a5efced0c5583e41b7cc91d0e5d83b9cf24371d18576f73e81fb8c9856167f75",
+    "tools/probe_scan_coverage.py": "5a66eed1a2e801cc02ea3a46be27ac23f08fec664e4a8a99096bc7626d8cc726",
+    "tools/replay_certificate_regressions.py": "6ef58d4d50e9893fe6f1a47ea0ca11f66740be8a698ff73aea995ae3f90ccd8f",
+    "tools/review_recovery_holdout.py": "0614890d50a65e37b28feac783042bcf3d105da8228ce0dea983dd8411986b3f",
+    "tools/study_heading_drift.py": "e2c9440413d011b942b93fea2a73da6064bd841ecb50c724352faedb4447b026",
+    "tools/study_heading_gyro_constraint.py": "46c1c06158f80c01113f841ec97e6469d56f27058dc9b4b68b2b726f03be9c61",
+    "tools/study_heading_observability.py": "f436f5a0e650ac54ea70c47da43150a5bf5fbc336ae09495f8ee22e9571ef06c",
+    "tools/study_heading_observability_fullrate.py": "0b8929e89e0556e4bbe740cefc74ae4d7627b16226c5f3226ca97c8a5666ca33"
+  },
+  "source_archive_sha256": "72cd99fb2ab5063846f06b893da30c164d0ff8b0bada54beeb5bb6f2b56e563e",
+  "inputs": [
+    {
+      "id": "bound_short",
+      "folder": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-source-epoch\\epoch-f26c1fb69668422a8ef2fca05e5b97bd\\bound_nominal\\flight\\estimated-nav-ad5d34ce66b4450abe8ff26720040e07",
+      "sha256": {
+        "estimation.jsonl": "a0841cb88808d969072c6d708a5745932a2b110cae0164cd15edef415715bbff",
+        "samples.csv": "01f4d7050d7f59a40ce5670ea6081486186d611c1b144b378accda4a07b6d03d"
+      }
+    },
+    {
+      "id": "independent_zero_long",
+      "folder": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-calibration-validation\\validation-d209bfd130c4425980a2c975564a6f87\\zero_new_seed\\flight\\estimated-nav-21b5124965e648e49941964b4d6931f4",
+      "sha256": {
+        "estimation.jsonl": "939c344ba2faf90a216de8b0c5e9caf14907e3a35a5404f3a0c271363d8614c4",
+        "samples.csv": "295f5a457d292eef247465aabf1011ef821059d487d4f385fc589c3ad5e1a9ec"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "input": "bound_short",
+      "variant": "no_added_gyro",
+      "reference": "none",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.0,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 0,
+        "free_reference_drift": false,
+        "information_rad_minus2": 1717.2896988220125,
+        "parameters": 14,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "OUTSIDE_LOCAL_ENVELOPE",
+        "end_change_rad": 0.01147980950438399,
+        "local_std_rad": 0.02413116102106392,
+        "standardized_change": 0.4757255357238446,
+        "local_decision_halfwidth_rad": 0.08445906357372372,
+        "estimated_gyro_bias_radps": [
+          3.910889541192455e-06,
+          3.909075666708486e-06,
+          0.0005985400562346773
+        ],
+        "local_correction_envelope_rad": 0.021033375492780226,
+        "whitened_residual_rms": 0.9029715405346677,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "no_added_gyro",
+      "reference": "coarse",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.0,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 21,
+        "free_reference_drift": false,
+        "information_rad_minus2": 6525.075311935536,
+        "parameters": 15,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "OUTSIDE_LOCAL_ENVELOPE",
+        "end_change_rad": 0.012410998019661565,
+        "local_std_rad": 0.01237961776886973,
+        "standardized_change": 1.0025348319615122,
+        "local_decision_halfwidth_rad": 0.04332866219104406,
+        "estimated_gyro_bias_radps": [
+          3.926524902715557e-06,
+          3.7597071503714096e-06,
+          0.0006451266009640891
+        ],
+        "local_correction_envelope_rad": 0.02248330200232542,
+        "whitened_residual_rms": 0.9019785305126591,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "no_added_gyro",
+      "reference": "fine",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.0,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 101,
+        "free_reference_drift": false,
+        "information_rad_minus2": 4244965.475530754,
+        "parameters": 15,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "NO_DRIFT_EVIDENCE_IN_THIS_RECORD",
+        "end_change_rad": -0.00020030478880490144,
+        "local_std_rad": 0.0004853588118252939,
+        "standardized_change": -0.41269424583353737,
+        "local_decision_halfwidth_rad": 0.0016987558413885287,
+        "estimated_gyro_bias_radps": [
+          3.712490562063031e-06,
+          5.7808068599575405e-06,
+          1.3746821114701918e-05
+        ],
+        "local_correction_envelope_rad": 0.0038560487074809475,
+        "whitened_residual_rms": 0.9025696317370421,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "no_added_gyro",
+      "reference": "fine_free_drift",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.0,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 101,
+        "free_reference_drift": true,
+        "information_rad_minus2": 1717.2954903728235,
+        "parameters": 16,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "OUTSIDE_LOCAL_ENVELOPE",
+        "end_change_rad": 0.011449277033038163,
+        "local_std_rad": 0.024131120330057685,
+        "standardized_change": 0.47446106423732687,
+        "local_decision_halfwidth_rad": 0.0844589211552019,
+        "estimated_gyro_bias_radps": [
+          3.909390930270489e-06,
+          3.909524624487143e-06,
+          0.0005962460941347348
+        ],
+        "local_correction_envelope_rad": 0.020967018991400528,
+        "whitened_residual_rms": 0.9024938744242889,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "no_added_gyro",
+      "reference": "none",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 0,
+        "free_reference_drift": false,
+        "information_rad_minus2": 1717.2896988220125,
+        "parameters": 14,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "OUTSIDE_LOCAL_ENVELOPE",
+        "end_change_rad": 0.014479809504425623,
+        "local_std_rad": 0.02413116102106392,
+        "standardized_change": 0.600046118451835,
+        "local_decision_halfwidth_rad": 0.08445906357372372,
+        "estimated_gyro_bias_radps": [
+          3.910889541178548e-06,
+          3.909075666655822e-06,
+          0.0005985400562367655
+        ],
+        "local_correction_envelope_rad": 0.021033375492840806,
+        "whitened_residual_rms": 0.9029715405346657,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "no_added_gyro",
+      "reference": "coarse",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 21,
+        "free_reference_drift": false,
+        "information_rad_minus2": 6525.075311935536,
+        "parameters": 15,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "OUTSIDE_LOCAL_ENVELOPE",
+        "end_change_rad": 0.015410998019671295,
+        "local_std_rad": 0.01237961776886973,
+        "standardized_change": 1.244868646786849,
+        "local_decision_halfwidth_rad": 0.04332866219104406,
+        "estimated_gyro_bias_radps": [
+          3.926524902723422e-06,
+          3.7597071503590057e-06,
+          0.0006451266009645914
+        ],
+        "local_correction_envelope_rad": 0.022483302002337294,
+        "whitened_residual_rms": 0.9019785305126634,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "no_added_gyro",
+      "reference": "fine",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 101,
+        "free_reference_drift": false,
+        "information_rad_minus2": 4244965.475530754,
+        "parameters": 15,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "LOCAL_LINEAR_DRIFT_EVIDENCE",
+        "end_change_rad": 0.0027996952111950133,
+        "local_std_rad": 0.0004853588118252939,
+        "standardized_change": 5.7682999524952905,
+        "local_decision_halfwidth_rad": 0.0016987558413885287,
+        "estimated_gyro_bias_radps": [
+          3.712490562055986e-06,
+          5.780806860021642e-06,
+          1.3746821114698633e-05
+        ],
+        "local_correction_envelope_rad": 0.0038560487074840014,
+        "whitened_residual_rms": 0.9025696317370544,
+        "action": "REVIEW_SOURCES_BEFORE_NEW_INDEPENDENT_CALIBRATION"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "no_added_gyro",
+      "reference": "fine_free_drift",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 101,
+        "free_reference_drift": true,
+        "information_rad_minus2": 1717.2954903728235,
+        "parameters": 16,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "OUTSIDE_LOCAL_ENVELOPE",
+        "end_change_rad": 0.014449277032994683,
+        "local_std_rad": 0.024131120330057685,
+        "standardized_change": 0.5987818565968811,
+        "local_decision_halfwidth_rad": 0.0844589211552019,
+        "estimated_gyro_bias_radps": [
+          3.909390930288533e-06,
+          3.9095246244846265e-06,
+          0.0005962460941325816
+        ],
+        "local_correction_envelope_rad": 0.020967018991340056,
+        "whitened_residual_rms": 0.9024938744243005,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "no_added_gyro",
+      "reference": "none",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": -0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 0,
+        "free_reference_drift": false,
+        "information_rad_minus2": 1717.2896988220125,
+        "parameters": 14,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "OUTSIDE_LOCAL_ENVELOPE",
+        "end_change_rad": 0.008479809504430526,
+        "local_std_rad": 0.02413116102106392,
+        "standardized_change": 0.351404952999508,
+        "local_decision_halfwidth_rad": 0.08445906357372372,
+        "estimated_gyro_bias_radps": [
+          3.910889541208357e-06,
+          3.909075666700113e-06,
+          0.0005985400562370021
+        ],
+        "local_correction_envelope_rad": 0.02103337549284768,
+        "whitened_residual_rms": 0.9029715405346648,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "no_added_gyro",
+      "reference": "coarse",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": -0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 21,
+        "free_reference_drift": false,
+        "information_rad_minus2": 6525.075311935536,
+        "parameters": 15,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "OUTSIDE_LOCAL_ENVELOPE",
+        "end_change_rad": 0.009410998019681151,
+        "local_std_rad": 0.01237961776886973,
+        "standardized_change": 0.7602010171385432,
+        "local_decision_halfwidth_rad": 0.04332866219104406,
+        "estimated_gyro_bias_radps": [
+          3.926524902726622e-06,
+          3.759707150350519e-06,
+          0.0006451266009650699
+        ],
+        "local_correction_envelope_rad": 0.02248330200234643,
+        "whitened_residual_rms": 0.9019785305126596,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "no_added_gyro",
+      "reference": "fine",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": -0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 101,
+        "free_reference_drift": false,
+        "information_rad_minus2": 4244965.475530754,
+        "parameters": 15,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "LOCAL_LINEAR_DRIFT_EVIDENCE",
+        "end_change_rad": -0.003200304788804949,
+        "local_std_rad": 0.0004853588118252939,
+        "standardized_change": -6.593688444162638,
+        "local_decision_halfwidth_rad": 0.0016987558413885287,
+        "estimated_gyro_bias_radps": [
+          3.7124905620430364e-06,
+          5.7808068599933555e-06,
+          1.3746821114706722e-05
+        ],
+        "local_correction_envelope_rad": 0.0038560487074787543,
+        "whitened_residual_rms": 0.9025696317370427,
+        "action": "REVIEW_SOURCES_BEFORE_NEW_INDEPENDENT_CALIBRATION"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "no_added_gyro",
+      "reference": "fine_free_drift",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": -0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 101,
+        "free_reference_drift": true,
+        "information_rad_minus2": 1717.2954903728235,
+        "parameters": 16,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "OUTSIDE_LOCAL_ENVELOPE",
+        "end_change_rad": 0.00844927703306215,
+        "local_std_rad": 0.024131120330057685,
+        "standardized_change": 0.3501402718769648,
+        "local_decision_halfwidth_rad": 0.0844589211552019,
+        "estimated_gyro_bias_radps": [
+          3.90939093026988e-06,
+          3.909524624461895e-06,
+          0.0005962460941359299
+        ],
+        "local_correction_envelope_rad": 0.02096701899143337,
+        "whitened_residual_rms": 0.9024938744242876,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "added_gyro_z",
+      "reference": "none",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.0,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.002
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 0,
+        "free_reference_drift": false,
+        "information_rad_minus2": 1717.1851184862683,
+        "parameters": 14,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "OUTSIDE_LOCAL_ENVELOPE",
+        "end_change_rad": 0.011447855946751528,
+        "local_std_rad": 0.024131895830162724,
+        "standardized_change": 0.4743869287071398,
+        "local_decision_halfwidth_rad": 0.08446163540556953,
+        "estimated_gyro_bias_radps": [
+          3.914305472853853e-06,
+          3.921856778055034e-06,
+          0.0006969420853388723
+        ],
+        "local_correction_envelope_rad": 0.022998773479647072,
+        "whitened_residual_rms": 0.9029722683916938,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "added_gyro_z",
+      "reference": "coarse",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.0,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.002
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 21,
+        "free_reference_drift": false,
+        "information_rad_minus2": 6524.970840077029,
+        "parameters": 15,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "OUTSIDE_LOCAL_ENVELOPE",
+        "end_change_rad": 0.01240260799109394,
+        "local_std_rad": 0.012379716874025202,
+        "standardized_change": 1.0018490824387727,
+        "local_decision_halfwidth_rad": 0.04332900905908821,
+        "estimated_gyro_bias_radps": [
+          3.9303563706805414e-06,
+          3.7687007075461932e-06,
+          0.0007447068501989766
+        ],
+        "local_correction_envelope_rad": 0.024485410313461166,
+        "whitened_residual_rms": 0.9019792853670245,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "added_gyro_z",
+      "reference": "fine",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.0,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.002
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 101,
+        "free_reference_drift": false,
+        "information_rad_minus2": 4244965.44912698,
+        "parameters": 15,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "NO_DRIFT_EVIDENCE_IN_THIS_RECORD",
+        "end_change_rad": -0.00020031138814591518,
+        "local_std_rad": 0.0004853588133347649,
+        "standardized_change": -0.4127078413795179,
+        "local_decision_halfwidth_rad": 0.0016987558466716771,
+        "estimated_gyro_bias_radps": [
+          3.7162357294936876e-06,
+          5.7884864656020685e-06,
+          0.00011374625896310533
+        ],
+        "local_correction_envelope_rad": 0.00583494801603686,
+        "whitened_residual_rms": 0.9025697844583456,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "added_gyro_z",
+      "reference": "fine_free_drift",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.0,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.002
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 101,
+        "free_reference_drift": true,
+        "information_rad_minus2": 1717.1909107291563,
+        "parameters": 16,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "OUTSIDE_LOCAL_ENVELOPE",
+        "end_change_rad": 0.011417348627610813,
+        "local_std_rad": 0.024131855130576266,
+        "standardized_change": 0.4731235359168248,
+        "local_decision_halfwidth_rad": 0.08446149295701694,
+        "estimated_gyro_bias_radps": [
+          3.9128071385290164e-06,
+          3.922298502575338e-06,
+          0.0006946493884458324
+        ],
+        "local_correction_envelope_rad": 0.022932452305056812,
+        "whitened_residual_rms": 0.9024944463725397,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "added_gyro_z",
+      "reference": "none",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.002
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 0,
+        "free_reference_drift": false,
+        "information_rad_minus2": 1717.1851184862683,
+        "parameters": 14,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "OUTSIDE_LOCAL_ENVELOPE",
+        "end_change_rad": 0.014447855946761349,
+        "local_std_rad": 0.024131895830162724,
+        "standardized_change": 0.5987037259087955,
+        "local_decision_halfwidth_rad": 0.08446163540556953,
+        "estimated_gyro_bias_radps": [
+          3.914305472849479e-06,
+          3.921856778038828e-06,
+          0.0006969420853393442
+        ],
+        "local_correction_envelope_rad": 0.02299877347965958,
+        "whitened_residual_rms": 0.9029722683916938,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "added_gyro_z",
+      "reference": "coarse",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.002
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 21,
+        "free_reference_drift": false,
+        "information_rad_minus2": 6524.970840077029,
+        "parameters": 15,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "OUTSIDE_LOCAL_ENVELOPE",
+        "end_change_rad": 0.0154026079910948,
+        "local_std_rad": 0.012379716874025202,
+        "standardized_change": 1.2441809572731142,
+        "local_decision_halfwidth_rad": 0.04332900905908821,
+        "estimated_gyro_bias_radps": [
+          3.930356370687283e-06,
+          3.768700707575725e-06,
+          0.0007447068501990054
+        ],
+        "local_correction_envelope_rad": 0.02448541031346498,
+        "whitened_residual_rms": 0.901979285367017,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "added_gyro_z",
+      "reference": "fine",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.002
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 101,
+        "free_reference_drift": false,
+        "information_rad_minus2": 4244965.44912698,
+        "parameters": 15,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "LOCAL_LINEAR_DRIFT_EVIDENCE",
+        "end_change_rad": 0.0027996886118535035,
+        "local_std_rad": 0.0004853588133347649,
+        "standardized_change": 5.768286337725331,
+        "local_decision_halfwidth_rad": 0.0016987558466716771,
+        "estimated_gyro_bias_radps": [
+          3.7162357294988634e-06,
+          5.78848646558169e-06,
+          0.00011374625896309456
+        ],
+        "local_correction_envelope_rad": 0.005834948016038745,
+        "whitened_residual_rms": 0.9025697844583498,
+        "action": "REVIEW_SOURCES_BEFORE_NEW_INDEPENDENT_CALIBRATION"
+      }
+    },
+    {
+      "input": "bound_short",
+      "variant": "added_gyro_z",
+      "reference": "fine_free_drift",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.002
+      ],
+      "identification": {
+        "end_s": 20.0,
+        "selected_samples": 401,
+        "reference_samples": 101,
+        "free_reference_drift": true,
+        "information_rad_minus2": 1717.1909107291563,
+        "parameters": 16,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "OUTSIDE_LOCAL_ENVELOPE",
+        "end_change_rad": 0.014417348627550855,
+        "local_std_rad": 0.024131855130576266,
+        "standardized_change": 0.5974405427821152,
+        "local_decision_halfwidth_rad": 0.08446149295701694,
+        "estimated_gyro_bias_radps": [
+          3.912807138525542e-06,
+          3.922298502571611e-06,
+          0.0006946493884427828
+        ],
+        "local_correction_envelope_rad": 0.022932452304969722,
+        "whitened_residual_rms": 0.9024944463725446,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "independent_zero_long",
+      "variant": "no_added_gyro",
+      "reference": "none",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.0,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 798.8000000000001,
+        "selected_samples": 15977,
+        "reference_samples": 0,
+        "free_reference_drift": false,
+        "information_rad_minus2": 287697.0831163353,
+        "parameters": 14,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "NO_DRIFT_EVIDENCE_IN_THIS_RECORD",
+        "end_change_rad": -0.0018006742022878446,
+        "local_std_rad": 0.0018643707068448981,
+        "standardized_change": -0.9658348501597903,
+        "local_decision_halfwidth_rad": 0.006525297473957144,
+        "estimated_gyro_bias_radps": [
+          2.643282154318109e-07,
+          -9.86050790906367e-07,
+          -6.212113879753197e-08
+        ],
+        "local_correction_envelope_rad": 0.002926774943314804,
+        "whitened_residual_rms": 0.8997391696873821,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "independent_zero_long",
+      "variant": "no_added_gyro",
+      "reference": "coarse",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.0,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 798.8000000000001,
+        "selected_samples": 15977,
+        "reference_samples": 799,
+        "free_reference_drift": false,
+        "information_rad_minus2": 453867.68730276224,
+        "parameters": 15,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "NO_DRIFT_EVIDENCE_IN_THIS_RECORD",
+        "end_change_rad": -0.001565829264807057,
+        "local_std_rad": 0.0014843467560223457,
+        "standardized_change": -1.0548945241090855,
+        "local_decision_halfwidth_rad": 0.00519521364607821,
+        "estimated_gyro_bias_radps": [
+          2.6460585847411086e-07,
+          -9.868012446804458e-07,
+          2.3498334052872762e-07
+        ],
+        "local_correction_envelope_rad": 0.0028695045896959793,
+        "whitened_residual_rms": 0.9011202768849113,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "independent_zero_long",
+      "variant": "no_added_gyro",
+      "reference": "fine",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.0,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 798.8000000000001,
+        "selected_samples": 15977,
+        "reference_samples": 3995,
+        "free_reference_drift": false,
+        "information_rad_minus2": 166563202.42884147,
+        "parameters": 15,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "NO_DRIFT_EVIDENCE_IN_THIS_RECORD",
+        "end_change_rad": -6.270323502523307e-05,
+        "local_std_rad": 7.748372104026294e-05,
+        "standardized_change": -0.8092439829090103,
+        "local_decision_halfwidth_rad": 0.0002711930236409203,
+        "estimated_gyro_bias_radps": [
+          2.678277232033032e-07,
+          -9.890470043990247e-07,
+          2.2130238201978824e-06
+        ],
+        "local_correction_envelope_rad": 0.0035711176717471713,
+        "whitened_residual_rms": 0.9054564081482621,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "independent_zero_long",
+      "variant": "no_added_gyro",
+      "reference": "fine_free_drift",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.0,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 798.8000000000001,
+        "selected_samples": 15977,
+        "reference_samples": 3995,
+        "free_reference_drift": true,
+        "information_rad_minus2": 287697.6454968079,
+        "parameters": 16,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "NO_DRIFT_EVIDENCE_IN_THIS_RECORD",
+        "end_change_rad": -0.001797374399747323,
+        "local_std_rad": 0.0018643688846433477,
+        "standardized_change": -0.9640658640852394,
+        "local_decision_halfwidth_rad": 0.006525291096251717,
+        "estimated_gyro_bias_radps": [
+          2.657265643781122e-07,
+          -9.833448496614386e-07,
+          4.1032597813915535e-08
+        ],
+        "local_correction_envelope_rad": 0.0028584781074599145,
+        "whitened_residual_rms": 0.9054493557537092,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "independent_zero_long",
+      "variant": "no_added_gyro",
+      "reference": "none",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 798.8000000000001,
+        "selected_samples": 15977,
+        "reference_samples": 0,
+        "free_reference_drift": false,
+        "information_rad_minus2": 287697.0831163353,
+        "parameters": 14,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "NO_DRIFT_EVIDENCE_IN_THIS_RECORD",
+        "end_change_rad": 0.0011993258003804121,
+        "local_std_rad": 0.0018643707068448981,
+        "standardized_change": 0.6432871938918461,
+        "local_decision_halfwidth_rad": 0.006525297473957144,
+        "estimated_gyro_bias_radps": [
+          2.6432821547377493e-07,
+          -9.860507909146158e-07,
+          -6.212113545709554e-08
+        ],
+        "local_correction_envelope_rad": 0.0029267749427621436,
+        "whitened_residual_rms": 0.899739169686958,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "independent_zero_long",
+      "variant": "no_added_gyro",
+      "reference": "coarse",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 798.8000000000001,
+        "selected_samples": 15977,
+        "reference_samples": 799,
+        "free_reference_drift": false,
+        "information_rad_minus2": 453867.68730276224,
+        "parameters": 15,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "NO_DRIFT_EVIDENCE_IN_THIS_RECORD",
+        "end_change_rad": 0.0014341707350863223,
+        "local_std_rad": 0.0014843467560223457,
+        "standardized_change": 0.9661965637527434,
+        "local_decision_halfwidth_rad": 0.00519521364607821,
+        "estimated_gyro_bias_radps": [
+          2.646058583554209e-07,
+          -9.868012447256911e-07,
+          2.349833403974037e-07
+        ],
+        "local_correction_envelope_rad": 0.0028695045896366075,
+        "whitened_residual_rms": 0.9011202768846148,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "independent_zero_long",
+      "variant": "no_added_gyro",
+      "reference": "fine",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 798.8000000000001,
+        "selected_samples": 15977,
+        "reference_samples": 3995,
+        "free_reference_drift": false,
+        "information_rad_minus2": 166563202.42884147,
+        "parameters": 15,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "LOCAL_LINEAR_DRIFT_EVIDENCE",
+        "end_change_rad": 0.0029372967649726298,
+        "local_std_rad": 7.748372104026294e-05,
+        "standardized_change": 37.90856615477101,
+        "local_decision_halfwidth_rad": 0.0002711930236409203,
+        "estimated_gyro_bias_radps": [
+          2.6782772331496897e-07,
+          -9.890470044294087e-07,
+          2.2130238201915928e-06
+        ],
+        "local_correction_envelope_rad": 0.003571117671639479,
+        "whitened_residual_rms": 0.9054564081470675,
+        "action": "REVIEW_SOURCES_BEFORE_NEW_INDEPENDENT_CALIBRATION"
+      }
+    },
+    {
+      "input": "independent_zero_long",
+      "variant": "no_added_gyro",
+      "reference": "fine_free_drift",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": 0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 798.8000000000001,
+        "selected_samples": 15977,
+        "reference_samples": 3995,
+        "free_reference_drift": true,
+        "information_rad_minus2": 287697.6454968079,
+        "parameters": 16,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "NO_DRIFT_EVIDENCE_IN_THIS_RECORD",
+        "end_change_rad": 0.0012026255980867808,
+        "local_std_rad": 0.0018643688846433477,
+        "standardized_change": 0.6450577501012318,
+        "local_decision_halfwidth_rad": 0.006525291096251717,
+        "estimated_gyro_bias_radps": [
+          2.6572656448581073e-07,
+          -9.833448496480767e-07,
+          4.1032595097700024e-08
+        ],
+        "local_correction_envelope_rad": 0.002858478107774565,
+        "whitened_residual_rms": 0.9054493557526108,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "independent_zero_long",
+      "variant": "no_added_gyro",
+      "reference": "none",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": -0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 798.8000000000001,
+        "selected_samples": 15977,
+        "reference_samples": 0,
+        "free_reference_drift": false,
+        "information_rad_minus2": 287697.0831163353,
+        "parameters": 14,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "NO_DRIFT_EVIDENCE_IN_THIS_RECORD",
+        "end_change_rad": -0.004800674203211705,
+        "local_std_rad": 0.0018643707068448981,
+        "standardized_change": -2.574956893275778,
+        "local_decision_halfwidth_rad": 0.006525297473957144,
+        "estimated_gyro_bias_radps": [
+          2.643282153660525e-07,
+          -9.860507908892533e-07,
+          -6.212113994138039e-08
+        ],
+        "local_correction_envelope_rad": 0.002926774943614871,
+        "whitened_residual_rms": 0.8997391696874323,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "independent_zero_long",
+      "variant": "no_added_gyro",
+      "reference": "coarse",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": -0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 798.8000000000001,
+        "selected_samples": 15977,
+        "reference_samples": 799,
+        "free_reference_drift": false,
+        "information_rad_minus2": 453867.68730276224,
+        "parameters": 15,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "NO_DRIFT_EVIDENCE_IN_THIS_RECORD",
+        "end_change_rad": -0.004565829264943298,
+        "local_std_rad": 0.0014843467560223457,
+        "standardized_change": -3.075985612134529,
+        "local_decision_halfwidth_rad": 0.00519521364607821,
+        "estimated_gyro_bias_radps": [
+          2.646058582883284e-07,
+          -9.868012447684104e-07,
+          2.3498334036258608e-07
+        ],
+        "local_correction_envelope_rad": 0.0028695045896515482,
+        "whitened_residual_rms": 0.901120276885207,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    },
+    {
+      "input": "independent_zero_long",
+      "variant": "no_added_gyro",
+      "reference": "fine",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": -0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 798.8000000000001,
+        "selected_samples": 15977,
+        "reference_samples": 3995,
+        "free_reference_drift": false,
+        "information_rad_minus2": 166563202.42884147,
+        "parameters": 15,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "LOCAL_LINEAR_DRIFT_EVIDENCE",
+        "end_change_rad": -0.003062703235024872,
+        "local_std_rad": 7.748372104026294e-05,
+        "standardized_change": -39.52705412061195,
+        "local_decision_halfwidth_rad": 0.0002711930236409203,
+        "estimated_gyro_bias_radps": [
+          2.678277233184681e-07,
+          -9.890470045370661e-07,
+          2.213023820206819e-06
+        ],
+        "local_correction_envelope_rad": 0.0035711176718870043,
+        "whitened_residual_rms": 0.905456408147976,
+        "action": "REVIEW_SOURCES_BEFORE_NEW_INDEPENDENT_CALIBRATION"
+      }
+    },
+    {
+      "input": "independent_zero_long",
+      "variant": "no_added_gyro",
+      "reference": "fine_free_drift",
+      "label": "LOCAL_SENSOR_COUNTERFACTUAL_NOT_CLOSED_LOOP_FLIGHT",
+      "audit_only_primary_end_change_rad": -0.003,
+      "audit_only_gyro_end_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "identification": {
+        "end_s": 798.8000000000001,
+        "selected_samples": 15977,
+        "reference_samples": 3995,
+        "free_reference_drift": true,
+        "information_rad_minus2": 287697.6454968079,
+        "parameters": 16,
+        "scope": "OFFLINE_FIRST_ORDER_LOCAL_THREE_GYRO_BIASES; KNOWN_ZERO_ACCEL_BIAS",
+        "status": "NO_DRIFT_EVIDENCE_IN_THIS_RECORD",
+        "end_change_rad": -0.004797374398798102,
+        "local_std_rad": 0.0018643688846433477,
+        "standardized_change": -2.5731894789243044,
+        "local_decision_halfwidth_rad": 0.006525291096251717,
+        "estimated_gyro_bias_radps": [
+          2.65726564496931e-07,
+          -9.833448498077714e-07,
+          4.103259901266941e-08
+        ],
+        "local_correction_envelope_rad": 0.002858478107542068,
+        "whitened_residual_rms": 0.9054493557535097,
+        "action": "UNRESOLVED_NO_CERTIFICATE_RENEWAL"
+      }
+    }
+  ],
+  "new_physical_trials": 0,
+  "real_independent_reference_records": 0,
+  "online_control_changes": 0,
+  "ready_for_online_use": false,
+  "comparisons": [
+    {
+      "input": "bound_short",
+      "variant": "no_added_gyro",
+      "added_primary_change_rad": 0.0,
+      "fine_reference_detection_target_met": true,
+      "added_reference_information_nondecreasing": true,
+      "free_reference_drift_information_nonincreasing": true
+    },
+    {
+      "input": "bound_short",
+      "variant": "no_added_gyro",
+      "added_primary_change_rad": 0.003,
+      "fine_reference_detection_target_met": true,
+      "added_reference_information_nondecreasing": true,
+      "free_reference_drift_information_nonincreasing": true
+    },
+    {
+      "input": "bound_short",
+      "variant": "no_added_gyro",
+      "added_primary_change_rad": -0.003,
+      "fine_reference_detection_target_met": true,
+      "added_reference_information_nondecreasing": true,
+      "free_reference_drift_information_nonincreasing": true
+    },
+    {
+      "input": "bound_short",
+      "variant": "added_gyro_z",
+      "added_primary_change_rad": 0.0,
+      "fine_reference_detection_target_met": true,
+      "added_reference_information_nondecreasing": true,
+      "free_reference_drift_information_nonincreasing": true
+    },
+    {
+      "input": "bound_short",
+      "variant": "added_gyro_z",
+      "added_primary_change_rad": 0.003,
+      "fine_reference_detection_target_met": true,
+      "added_reference_information_nondecreasing": true,
+      "free_reference_drift_information_nonincreasing": true
+    },
+    {
+      "input": "independent_zero_long",
+      "variant": "no_added_gyro",
+      "added_primary_change_rad": 0.0,
+      "fine_reference_detection_target_met": true,
+      "added_reference_information_nondecreasing": true,
+      "free_reference_drift_information_nonincreasing": true
+    },
+    {
+      "input": "independent_zero_long",
+      "variant": "no_added_gyro",
+      "added_primary_change_rad": 0.003,
+      "fine_reference_detection_target_met": true,
+      "added_reference_information_nondecreasing": true,
+      "free_reference_drift_information_nonincreasing": true
+    },
+    {
+      "input": "independent_zero_long",
+      "variant": "no_added_gyro",
+      "added_primary_change_rad": -0.003,
+      "fine_reference_detection_target_met": true,
+      "added_reference_information_nondecreasing": true,
+      "free_reference_drift_information_nonincreasing": true
+    }
+  ],
+  "fine_reference_targets_met": true,
+  "source_unchanged": true,
+  "inputs_unchanged": true,
+  "publication_source_sha256": {
+    "navigation/heading_gyro_constraint.py": "c9462f21c3710baac27b9b314e4278be1c91adbd255d2906d8be7153200cae9e",
+    "tools/study_heading_gyro_constraint.py": "46c1c06158f80c01113f841ec97e6469d56f27058dc9b4b68b2b726f03be9c61",
+    "tests/unit/test_heading_gyro_constraint.py": "1bb51e0c4bef45590a4aee6682b1d7d4d78dd7502cd833ac9e387ff63269272b",
+    "configs/autonomy/heading_gyro_constraint_v1.json": "0a96a36c58e24219b84eec5224b95e553e48d4011057109a449ed37b2d5eb676",
+    "docs/navigation/heading_gyro_constraint_protocol.md": "ac8c0ea108b42b31109bb6aec58bd69b0c3d7ed7fe2a3be7793aa8e59dd4401f",
+    "docs/navigation/heading_gyro_constraint_delivery.md": "eadd65095879b37184e8286ed21a575e3791a593aca3e446c4e9e630892ac1c7"
+  },
+  "raw_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-heading-gyro-constraint\\gyro-9469431914e84c2fbd584006a02cee66\\manifest.json",
+  "raw_manifest_sha256": "1ff52a0d18e8b1222915f904f98fdaea03b091ccfd2f88d16980135a064dee74",
+  "synthetic_reference_files_sha256": {
+    "bound_short-coarse-synthetic-reference.json": "24506bc843ce900b806e570b890267e6aaa3aede16e0df8423d6d8891a8d8ac0",
+    "bound_short-fine-synthetic-reference.json": "c5536149478dd851f02fbf5998180ab802961bfda2b5a2985b909dd3fe0ba68d",
+    "independent_zero_long-coarse-synthetic-reference.json": "ea7308b67ba8712b11ccc854ac841eda105c6f601a32c9d77fac7706787053d4",
+    "independent_zero_long-fine-synthetic-reference.json": "7659fd22b2c5b5baf6b8ba0d063e6db0e973542067508c9c19d608650d418cf1"
+  },
+  "validation": {
+    "unique_related_tests_passed": 16,
+    "failed_tests": 0,
+    "commands": [
+      ".venv\\Scripts\\python.exe -m pytest tests/unit/test_heading_gyro_constraint.py -q (initial eight tests)",
+      ".venv\\Scripts\\python.exe -m pytest tests/unit/test_heading_gyro_constraint.py -k \"yaw or malformed or initial_interval\" -q (eight additional cases)"
+    ],
+    "ruff": "PASS, three new Python paths",
+    "new_physical_trials": 0,
+    "real_independent_reference_records": 0,
+    "threshold_changes_after_results": 0,
+    "automatic_recalibration_ready": false
+  }
+}

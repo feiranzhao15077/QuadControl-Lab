@@ -1,0 +1,116 @@
+{
+  "protocol_id": "three-gyro-bias-independent-heading-local-v1",
+  "declared_before_record_analysis": "2026-10-30",
+  "scope": "OFFLINE_FIRST_ORDER_SENSOR_COUNTERFACTUALS; unknown constant gyro XYZ biases, known-zero accelerometer biases, synthetic independent yaw only",
+  "dependencies": {
+    "results/autonomy/heading_drift_summary.json": "b91845f9bb676f307df26737eb466985912e4a595d1635fba675fdbbf1e141d6",
+    "results/autonomy/heading_source_epoch_summary.json": "91770c6b774ba49087c16727d4291ccb72797d369eea805c7569266d01f6d3a8",
+    "results/autonomy/heading_calibration_validation_summary.json": "4a935acad61a336a67fff69fe5fbf39949ebe24668b4bb236fc6d3a24479929c"
+  },
+  "calibration": {
+    "gravity_mps2": 9.80665,
+    "accel_density": 0.001,
+    "gyro_density": 5e-05,
+    "position_std_m": 0.005,
+    "heading_std_rad": 0.002,
+    "sample_period_s": 0.05,
+    "linearization_iterations": 3,
+    "svd_rcond": 1e-12,
+    "relative_information_floor": 1e-12,
+    "maximum_linearization_correction_rad": 0.02,
+    "maximum_local_95_halfwidth_rad": 0.0015
+  },
+  "decision": {
+    "decision_sigma": 3.5,
+    "maximum_whitened_residual_rms": 2.0
+  },
+  "declared_initial_physical_yaw_rad": 0.0,
+  "reference_profiles": [
+    {
+      "id": "none"
+    },
+    {
+      "id": "coarse",
+      "std_rad": 0.02,
+      "rate_hz": 1.0,
+      "constant_offset_rad": 0.001
+    },
+    {
+      "id": "fine",
+      "std_rad": 0.001,
+      "rate_hz": 5.0,
+      "constant_offset_rad": 0.001
+    },
+    {
+      "id": "fine_free_drift",
+      "source_profile": "fine",
+      "free_drift": true
+    }
+  ],
+  "inputs": [
+    {
+      "id": "bound_short",
+      "summary": "results/autonomy/heading_source_epoch_summary.json",
+      "case": "bound_nominal",
+      "duration_s": 20.0,
+      "reference_seeds": {
+        "coarse": 20261030511,
+        "fine": 20261030512
+      },
+      "variants": [
+        {
+          "id": "no_added_gyro",
+          "gyro_end_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "primary_end_changes_rad": [
+            0.0,
+            0.003,
+            -0.003
+          ]
+        },
+        {
+          "id": "added_gyro_z",
+          "gyro_end_rad": [
+            0.0,
+            0.0,
+            0.002
+          ],
+          "primary_end_changes_rad": [
+            0.0,
+            0.003
+          ]
+        }
+      ]
+    },
+    {
+      "id": "independent_zero_long",
+      "summary": "results/autonomy/heading_calibration_validation_summary.json",
+      "case": "zero_new_seed",
+      "duration_s": 798.8,
+      "reference_seeds": {
+        "coarse": 20261030521,
+        "fine": 20261030522
+      },
+      "variants": [
+        {
+          "id": "no_added_gyro",
+          "gyro_end_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "primary_end_changes_rad": [
+            0.0,
+            0.003,
+            -0.003
+          ]
+        }
+      ]
+    }
+  ],
+  "expected_case_count": 32,
+  "policy": "Freeze before retained-record analysis. No online dynamics or control changes; synthetic reference generation may read hashed physical CSV only at explicit sensor boundary, never estimator states or primary heading as independent truth. Reference RNG independent, constant offset unconstrained. Preserve shared IMU errors jointly across both yaw channels; unknown gyro bias is one constant design parameter, not repeated white noise. Single first-order local fit, correction envelope norm(phi0)+norm(beta*T)<=.02 rad, original 3.5 sigma and residual RMS<=2. Compare coarse/fine assumed references, and same fine data with free reference drift. Retain all failures; no thresholds changed after data. Completion separate from finite fine-reference detection targets. Reference addition must not decrease information, free reference drift must not increase information. Zero/gyro-only controls not drift, signed primary variants target matching evidence. No real reference measurement exists; no hardware precision, coverage, reliability, automatic calibration or safe flight claim."
+}
