@@ -61,7 +61,7 @@ def preintegrate_gyro(samples, duration, cfg):
     return result
 
 
-def linear_rows(blocks, cfg, references=None, *, free_reference_drift=False):
+def linear_rows(blocks, cfg, references=None, *, free_reference_drift=False, initial_q=None):
     """Raw observation rows and process blocks for dense/Markov factorization.
 
     Parameters: p0/v0/world-angle (9), primary b0 (1), primary endpoint drift
@@ -91,10 +91,14 @@ def linear_rows(blocks, cfg, references=None, *, free_reference_drift=False):
         raise ValueError("Reference record needs at least four finite-noise measurements")
     first = blocks[0][0]
     force = np.asarray(first.force)
-    q0 = quaternion_from_euler_zyx(
-        math.atan2(force[1], force[2]),
-        math.atan2(-force[0], math.hypot(force[1], force[2])),
-        first.heading,
+    q0 = (
+        quaternion_from_euler_zyx(
+            math.atan2(force[1], force[2]),
+            math.atan2(-force[0], math.hypot(force[1], force[2])),
+            first.heading,
+        )
+        if initial_q is None
+        else initial_q
     )
     rotation0 = rotation_from_quaternion(q0)
     columns = 14 + bool(references) + bool(free_reference_drift)
@@ -154,9 +158,13 @@ def whiten_rows(rows):
     return result[:, :columns], result[:, columns]
 
 
-def identify_gyro(blocks, cfg, policy, references=None, *, free_reference_drift=False):
+def identify_gyro(
+    blocks, cfg, policy, references=None, *, free_reference_drift=False, initial_q=None
+):
     a, y = whiten_rows(
-        linear_rows(blocks, cfg, references, free_reference_drift=free_reference_drift)
+        linear_rows(
+            blocks, cfg, references, free_reference_drift=free_reference_drift, initial_q=initial_q
+        )
     )
     nuisance = np.delete(a, 10, axis=1)
     information = marginal_information(a[:, 10], nuisance, cfg)

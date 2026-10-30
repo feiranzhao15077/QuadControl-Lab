@@ -331,3 +331,12 @@ An absolute load schedule was added and short-tested after measurement; no
 corrected long run or new physical acceptance is claimed. See the
 [stress protocol](heading_shadow_stress_protocol.md) and
 [failure analysis](heading_shadow_stress_delivery.md).
+
+Opt-in position/IMU curvature initialization then recovered all 104 usable
+nominal windows in the retained stress record (legacy: 3 usable, 101 local
+refusals). All 20 counterfactuals and 74 related tests passed. Its local envelope
+is centered on the new seed; it requires excitation and refuses static/weak
+curvature. This is used-data development, without new physics, long-stress or
+latency acceptance. The GC issue remains. See the
+[initialization protocol](heading_position_seed_protocol.md) and
+[development delivery](heading_position_seed_delivery.md).

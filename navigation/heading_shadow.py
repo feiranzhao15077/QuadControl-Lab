@@ -11,6 +11,7 @@ from navigation.heading_observability import SensorSample
 from navigation.heading_reference_sensor import SOURCE, HeadingReference, SimulatedHeadingReference
 
 MODEL = "ALARM_ONLY_HEADING_SHADOW_V1"
+POSITION_MODEL = "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2"
 
 
 def compute_heading_window(config, samples, reference_samples, start):
@@ -28,7 +29,12 @@ def compute_heading_window(config, samples, reference_samples, start):
     references = {round(time - start, 9): yaw for time, yaw in reference_samples}
     started = perf_counter()
     blocks = preintegrate_gyro(rebased, config["window_s"], config["calibration"])
-    fit = identify_gyro(blocks, config["calibration"], config["decision"], references)
+    if config["model"] == POSITION_MODEL:
+        from navigation.heading_position_seed import identify_seeded
+
+        fit = identify_seeded(blocks, config["calibration"], config["decision"], references)
+    else:
+        fit = identify_gyro(blocks, config["calibration"], config["decision"], references)
     return fit, perf_counter() - started
 
 
@@ -45,7 +51,7 @@ class HeadingShadow:
             "calibration",
             "decision",
         }
-        if set(config) != fields or config["model"] != MODEL:
+        if set(config) != fields or config["model"] not in (MODEL, POSITION_MODEL):
             raise ValueError("Unknown alarm-only shadow configuration")
         for name in ("primary_epoch", "reference_epoch"):
             if not isinstance(config[name], str) or not config[name].strip():
