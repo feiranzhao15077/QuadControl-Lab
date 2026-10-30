@@ -1,0 +1,57 @@
+{
+  "protocol_id": "same-source-linear-heading-drift-offline-v1",
+  "declared_before_sensor_analysis": "2026-10-30",
+  "scope": "OFFLINE_USED_LOG_COUNTERFACTUALS; known-zero IMU biases, no physical drift flight, real-world detection coverage or online control changes",
+  "dependencies": {
+    "results/autonomy/heading_source_epoch_summary.json": "91770c6b774ba49087c16727d4291ccb72797d369eea805c7569266d01f6d3a8",
+    "results/autonomy/heading_calibration_validation_summary.json": "4a935acad61a336a67fff69fe5fbf39949ebe24668b4bb236fc6d3a24479929c"
+  },
+  "calibration": {
+    "gravity_mps2": 9.80665,
+    "accel_density": 0.001,
+    "gyro_density": 5e-05,
+    "position_std_m": 0.005,
+    "heading_std_rad": 0.002,
+    "sample_period_s": 0.05,
+    "linearization_iterations": 3,
+    "svd_rcond": 1e-12,
+    "relative_information_floor": 1e-12,
+    "maximum_linearization_correction_rad": 0.02,
+    "maximum_local_95_halfwidth_rad": 0.0015
+  },
+  "decision": {
+    "decision_sigma": 3.5,
+    "maximum_whitened_residual_rms": 2.0
+  },
+  "counterfactual_end_changes_rad": [
+    0.0,
+    0.003,
+    -0.003
+  ],
+  "inputs": [
+    {
+      "id": "bound_short",
+      "summary": "results/autonomy/heading_source_epoch_summary.json",
+      "case": "bound_nominal",
+      "windows_s": [
+        20.0
+      ],
+      "epoch_required": true,
+      "shadow_replay": true
+    },
+    {
+      "id": "independent_zero_long",
+      "summary": "results/autonomy/heading_calibration_validation_summary.json",
+      "case": "zero_new_seed",
+      "windows_s": [
+        20.0,
+        120.0,
+        798.8
+      ],
+      "epoch_required": false,
+      "shadow_replay": false
+    }
+  ],
+  "expected_case_count": 12,
+  "policy": "Freeze code/config/tests before retained sensor analysis. No truth/estimate/innovation/injection labels or previous bias certificate enter drift identification. Joint temporal and position-heading IMU covariance; marginalize nine initial-state nuisance columns and constant heading bias, test normalized endpoint drift t/T. Keep original local .02 rad total rotation gate, use fixed local 3.5 sigma and residual RMS<=2; no statistical coverage or false-alarm guarantee. Compare zero/no-drift-evidence and both signed .003 rad endpoint drifts separately from computation completion. Local refusals count as detection targets NOT met. No post-result thresholds/retries. Short current record uses raw per-fix epoch; historical long record has no per-fix epoch and is explicitly unbound. Shadow replays use actual instantaneous gyro and interval deltas, no plant/control. No new certificate or automatic renewal, no online action; all outcomes retained and online readiness remains false."
+}

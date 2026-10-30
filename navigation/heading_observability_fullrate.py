@@ -66,14 +66,20 @@ def preintegrate_blocks(samples, duration_s, cfg):
     return selected
 
 
-def whiten_system(selected, q0, cfg):
+def whiten_system(selected, q0, cfg, *, drift_duration_s=None):
     """Block Kalman innovations factor the dense joint covariance exactly.
 
-    Eleven simultaneous RHS: ten design columns and one observed residual.
+    Default: eleven RHS (ten design columns and one observed residual).
+    An opt-in offline drift column adds t/T for endpoint heading change.
     Zero initial process error is a preintegration identity, not an attitude prior;
     unknown initial attitude remains three unconstrained design columns.
     """
-    covariance, conditional = np.zeros((9, 9)), np.zeros((9, 11))
+    if drift_duration_s is not None and (
+        not math.isfinite(drift_duration_s) or drift_duration_s <= 0
+    ):
+        raise ValueError("Drift normalization duration must be positive and finite")
+    columns = 10 if drift_duration_s is None else 11
+    covariance, conditional = np.zeros((9, 9)), np.zeros((9, columns + 1))
     r = np.diag([cfg["position_std_m"] ** 2] * 3 + [cfg["heading_std_rad"] ** 2])
     rotation0 = rotation_from_quaternion(q0)
     whitened = []
@@ -84,18 +90,20 @@ def whiten_system(selected, q0, cfg):
         yaw, h = heading_jacobian(q)
         rotation = rotation_from_quaternion(q)
         d, t = rotation0 @ displacement, sample.time_s
-        rhs = np.zeros((4, 11))
+        rhs = np.zeros((4, columns + 1))
         rhs[:3, :3] = np.eye(3)
         rhs[:3, 3:6] = t * np.eye(3)
         rhs[:3, 6:9] = -skew_symmetric(d)
         rhs[3, 6:9] = h[0, 6:9] @ rotation.T
         rhs[3, 9] = 1.0
-        rhs[:3, 10] = (
+        if drift_duration_s is not None:
+            rhs[3, 10] = t / drift_duration_s
+        rhs[:3, columns] = (
             np.asarray(sample.position)
             - d
             + np.array([0.0, 0.0, 0.5 * cfg["gravity_mps2"] * t * t])
         )
-        rhs[3, 10] = wrap(sample.heading - yaw)
+        rhs[3, columns] = wrap(sample.heading - yaw)
         g = np.zeros((4, 9))
         g[:3, :3], g[3, 6:9] = rotation0, h[0, 6:9]
         innovation = rhs - g @ conditional
@@ -108,7 +116,7 @@ def whiten_system(selected, q0, cfg):
         covariance = update @ covariance @ update.T + gain @ r @ gain.T
         covariance = (covariance + covariance.T) / 2
     result = np.vstack(whitened)
-    return result[:, :10], result[:, 10]
+    return result[:, :columns], result[:, columns]
 
 
 def identify_fullrate(samples, cfg, *, duration_s):
