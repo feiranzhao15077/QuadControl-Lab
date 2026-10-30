@@ -1,0 +1,2079 @@
+{
+  "physical_design": {
+    "distance_m": 0.35,
+    "cycles": 1,
+    "segment_duration_s": 4.15,
+    "hold_s": 5.0
+  },
+  "maximum_callback_target_ms": 5.0,
+  "protocol_id": "position-seed-fresh-map-noise-formal-plant-holdout-v1",
+  "declared_before_physical_attempts": "2026-10-30",
+  "scope": "NEW_KNOWN_MAP_LOCAL_CALIBRATION_REGRESSIONS_NOT_FOREST_TRAVERSAL_OR_REAL_FLIGHT",
+  "expected_physical_attempts": 20,
+  "parallel_physical_workers": 3,
+  "dependencies": {
+    "results/autonomy/heading_position_physical_summary.json": "6f5a7e82debe29849ee0a762f9e6e0445c616b2f134de3cff466eb80a0d01e50",
+    "configs/autonomy/heading_position_physical_v1.json": "efec39e331af13265ca2dbefa3f27fd2252f71b9218a10c2efa5488dec374e0c",
+    "configs/autonomy/heading_bias_application_v1.json": "a6e1e2399c46dbf453b9b3e200131379d8be705de49d4db74d9308c3833404a5"
+  },
+  "scenes": [
+    {
+      "case": {
+        "id": "position-fresh-irregular-1",
+        "start_m": [
+          -3.5,
+          -2.0,
+          2.0
+        ],
+        "goal_m": [
+          -3.5,
+          -2.0,
+          2.0
+        ],
+        "obstacles": [
+          {
+            "id": "holdout-1-tree-00",
+            "min_enu_m": [
+              4.507928,
+              -4.785397,
+              0.0
+            ],
+            "max_enu_m": [
+              5.065068,
+              -4.281689,
+              4.640886
+            ]
+          },
+          {
+            "id": "holdout-1-tree-01",
+            "min_enu_m": [
+              6.715534,
+              -0.952525,
+              0.0
+            ],
+            "max_enu_m": [
+              7.132465,
+              -0.313608,
+              3.756469
+            ]
+          },
+          {
+            "id": "holdout-1-tree-02",
+            "min_enu_m": [
+              1.755733,
+              -8.514558,
+              0.0
+            ],
+            "max_enu_m": [
+              2.318645,
+              -7.899544,
+              3.002433
+            ]
+          },
+          {
+            "id": "holdout-1-tree-03",
+            "min_enu_m": [
+              -6.851251,
+              -6.477585,
+              0.0
+            ],
+            "max_enu_m": [
+              -6.08418,
+              -5.80933,
+              5.257901
+            ]
+          },
+          {
+            "id": "holdout-1-tree-04",
+            "min_enu_m": [
+              0.696457,
+              5.57123,
+              0.0
+            ],
+            "max_enu_m": [
+              1.284312,
+              6.157873,
+              3.26646
+            ]
+          },
+          {
+            "id": "holdout-1-tree-05",
+            "min_enu_m": [
+              4.486423,
+              5.869152,
+              0.0
+            ],
+            "max_enu_m": [
+              4.854516,
+              6.685399,
+              5.211181
+            ]
+          },
+          {
+            "id": "holdout-1-tree-06",
+            "min_enu_m": [
+              5.382007,
+              -4.209785,
+              0.0
+            ],
+            "max_enu_m": [
+              6.081316,
+              -3.401603,
+              4.397115
+            ]
+          },
+          {
+            "id": "holdout-1-tree-07",
+            "min_enu_m": [
+              -6.348255,
+              -2.623775,
+              0.0
+            ],
+            "max_enu_m": [
+              -5.953874,
+              -2.182785,
+              5.138659
+            ]
+          },
+          {
+            "id": "holdout-1-tree-08",
+            "min_enu_m": [
+              -7.813027,
+              7.023411,
+              0.0
+            ],
+            "max_enu_m": [
+              -7.504977,
+              7.622751,
+              4.708884
+            ]
+          },
+          {
+            "id": "holdout-1-tree-09",
+            "min_enu_m": [
+              7.479717,
+              -7.247713,
+              0.0
+            ],
+            "max_enu_m": [
+              7.905361,
+              -6.719775,
+              5.197988
+            ]
+          },
+          {
+            "id": "holdout-1-tree-10",
+            "min_enu_m": [
+              1.843309,
+              -4.286633,
+              0.0
+            ],
+            "max_enu_m": [
+              2.319329,
+              -3.66194,
+              4.713642
+            ]
+          },
+          {
+            "id": "holdout-1-tree-11",
+            "min_enu_m": [
+              -6.457796,
+              -8.927825,
+              0.0
+            ],
+            "max_enu_m": [
+              -5.861782,
+              -8.205612,
+              5.193983
+            ]
+          },
+          {
+            "id": "holdout-1-tree-12",
+            "min_enu_m": [
+              6.480554,
+              -8.077493,
+              0.0
+            ],
+            "max_enu_m": [
+              7.008991,
+              -7.492391,
+              4.124326
+            ]
+          },
+          {
+            "id": "holdout-1-tree-13",
+            "min_enu_m": [
+              1.571604,
+              -2.884411,
+              0.0
+            ],
+            "max_enu_m": [
+              2.208931,
+              -2.163088,
+              3.909694
+            ]
+          },
+          {
+            "id": "holdout-1-tree-14",
+            "min_enu_m": [
+              6.005438,
+              -6.406716,
+              0.0
+            ],
+            "max_enu_m": [
+              6.363791,
+              -5.694642,
+              3.957711
+            ]
+          },
+          {
+            "id": "holdout-1-tree-15",
+            "min_enu_m": [
+              -7.944036,
+              -1.026706,
+              0.0
+            ],
+            "max_enu_m": [
+              -7.331112,
+              -0.246983,
+              5.217073
+            ]
+          },
+          {
+            "id": "holdout-1-tree-16",
+            "min_enu_m": [
+              -6.835012,
+              5.486483,
+              0.0
+            ],
+            "max_enu_m": [
+              -6.300934,
+              5.963293,
+              5.400135
+            ]
+          },
+          {
+            "id": "holdout-1-tree-17",
+            "min_enu_m": [
+              3.554039,
+              5.033521,
+              0.0
+            ],
+            "max_enu_m": [
+              4.134467,
+              5.875599,
+              3.921135
+            ]
+          },
+          {
+            "id": "holdout-1-tree-18",
+            "min_enu_m": [
+              2.995411,
+              -2.01785,
+              0.0
+            ],
+            "max_enu_m": [
+              3.759028,
+              -1.338437,
+              2.503191
+            ]
+          },
+          {
+            "id": "holdout-1-tree-19",
+            "min_enu_m": [
+              -4.663654,
+              -6.44837,
+              0.0
+            ],
+            "max_enu_m": [
+              -3.843262,
+              -6.033181,
+              5.054445
+            ]
+          },
+          {
+            "id": "holdout-1-tree-20",
+            "min_enu_m": [
+              -0.963115,
+              8.403244,
+              0.0
+            ],
+            "max_enu_m": [
+              -0.311537,
+              8.748474,
+              3.609984
+            ]
+          },
+          {
+            "id": "holdout-1-tree-21",
+            "min_enu_m": [
+              -0.327463,
+              6.262802,
+              0.0
+            ],
+            "max_enu_m": [
+              0.061584,
+              7.052199,
+              4.749572
+            ]
+          },
+          {
+            "id": "holdout-1-tree-22",
+            "min_enu_m": [
+              4.87046,
+              -6.150649,
+              0.0
+            ],
+            "max_enu_m": [
+              5.279977,
+              -5.773448,
+              5.656954
+            ]
+          },
+          {
+            "id": "holdout-1-tree-23",
+            "min_enu_m": [
+              3.748245,
+              -0.217504,
+              0.0
+            ],
+            "max_enu_m": [
+              4.504585,
+              0.366488,
+              4.154861
+            ]
+          },
+          {
+            "id": "holdout-1-tree-24",
+            "min_enu_m": [
+              0.505669,
+              -8.662023,
+              0.0
+            ],
+            "max_enu_m": [
+              0.966831,
+              -8.078762,
+              3.670336
+            ]
+          },
+          {
+            "id": "holdout-1-tree-25",
+            "min_enu_m": [
+              7.096357,
+              0.118911,
+              0.0
+            ],
+            "max_enu_m": [
+              7.733806,
+              0.910841,
+              5.025941
+            ]
+          },
+          {
+            "id": "holdout-1-tree-26",
+            "min_enu_m": [
+              -3.446347,
+              3.96185,
+              0.0
+            ],
+            "max_enu_m": [
+              -2.971171,
+              4.323078,
+              4.453393
+            ]
+          },
+          {
+            "id": "holdout-1-tree-27",
+            "min_enu_m": [
+              5.727224,
+              -8.941343,
+              0.0
+            ],
+            "max_enu_m": [
+              6.148328,
+              -8.4514,
+              5.239543
+            ]
+          },
+          {
+            "id": "holdout-1-tree-28",
+            "min_enu_m": [
+              3.202146,
+              1.667163,
+              0.0
+            ],
+            "max_enu_m": [
+              3.667919,
+              2.222646,
+              2.847086
+            ]
+          },
+          {
+            "id": "holdout-1-tree-29",
+            "min_enu_m": [
+              6.001288,
+              7.749339,
+              0.0
+            ],
+            "max_enu_m": [
+              6.455894,
+              8.46345,
+              3.793553
+            ]
+          },
+          {
+            "id": "holdout-1-tree-30",
+            "min_enu_m": [
+              0.627562,
+              2.259727,
+              0.0
+            ],
+            "max_enu_m": [
+              1.371627,
+              2.697609,
+              3.372906
+            ]
+          },
+          {
+            "id": "holdout-1-tree-31",
+            "min_enu_m": [
+              -7.404958,
+              -4.153741,
+              0.0
+            ],
+            "max_enu_m": [
+              -6.681016,
+              -3.548982,
+              4.886516
+            ]
+          },
+          {
+            "id": "holdout-1-tree-32",
+            "min_enu_m": [
+              7.048466,
+              -2.123594,
+              0.0
+            ],
+            "max_enu_m": [
+              7.89482,
+              -1.469708,
+              4.727832
+            ]
+          },
+          {
+            "id": "holdout-1-tree-33",
+            "min_enu_m": [
+              -1.152306,
+              5.464938,
+              0.0
+            ],
+            "max_enu_m": [
+              -0.80205,
+              6.011728,
+              4.007395
+            ]
+          },
+          {
+            "id": "holdout-1-tree-34",
+            "min_enu_m": [
+              6.077136,
+              4.533943,
+              0.0
+            ],
+            "max_enu_m": [
+              6.530009,
+              5.189728,
+              3.557948
+            ]
+          },
+          {
+            "id": "holdout-1-tree-35",
+            "min_enu_m": [
+              -5.436477,
+              -4.346395,
+              0.0
+            ],
+            "max_enu_m": [
+              -5.085533,
+              -4.03705,
+              5.34179
+            ]
+          },
+          {
+            "id": "holdout-1-tree-36",
+            "min_enu_m": [
+              -0.020974,
+              0.669218,
+              0.0
+            ],
+            "max_enu_m": [
+              0.619195,
+              1.033666,
+              4.900014
+            ]
+          },
+          {
+            "id": "holdout-1-tree-37",
+            "min_enu_m": [
+              2.984141,
+              0.507779,
+              0.0
+            ],
+            "max_enu_m": [
+              3.433762,
+              1.127907,
+              4.605841
+            ]
+          },
+          {
+            "id": "holdout-1-tree-38",
+            "min_enu_m": [
+              0.459658,
+              -1.436094,
+              0.0
+            ],
+            "max_enu_m": [
+              0.775412,
+              -0.665846,
+              4.351436
+            ]
+          },
+          {
+            "id": "holdout-1-tree-39",
+            "min_enu_m": [
+              3.278414,
+              8.071392,
+              0.0
+            ],
+            "max_enu_m": [
+              3.806316,
+              8.380566,
+              3.110727
+            ]
+          }
+        ]
+      },
+      "case_sha256": "c773bbb58df13a95eff1ede68d8776790486e37b9351146f8be23ee718f586fb",
+      "generator": "PCG64_UNIFORM_REJECTION_GEOMETRY_ONLY_V1",
+      "geometry_seed": 20261030881,
+      "draws": 53,
+      "keepout_radius_m": 2.4,
+      "minimum_center_spacing_m": 1.0,
+      "obstacle_count": 40
+    },
+    {
+      "case": {
+        "id": "position-fresh-irregular-2",
+        "start_m": [
+          3.0,
+          2.5,
+          3.25
+        ],
+        "goal_m": [
+          3.0,
+          2.5,
+          3.25
+        ],
+        "obstacles": [
+          {
+            "id": "holdout-2-tree-00",
+            "min_enu_m": [
+              6.872692,
+              1.095108,
+              0.0
+            ],
+            "max_enu_m": [
+              7.43161,
+              1.529718,
+              2.978949
+            ]
+          },
+          {
+            "id": "holdout-2-tree-01",
+            "min_enu_m": [
+              -4.455764,
+              -8.470683,
+              0.0
+            ],
+            "max_enu_m": [
+              -3.980506,
+              -8.161894,
+              2.611214
+            ]
+          },
+          {
+            "id": "holdout-2-tree-02",
+            "min_enu_m": [
+              -4.058904,
+              3.433268,
+              0.0
+            ],
+            "max_enu_m": [
+              -3.692704,
+              3.860395,
+              2.650337
+            ]
+          },
+          {
+            "id": "holdout-2-tree-03",
+            "min_enu_m": [
+              -1.181794,
+              -6.918767,
+              0.0
+            ],
+            "max_enu_m": [
+              -0.764962,
+              -6.589302,
+              5.169024
+            ]
+          },
+          {
+            "id": "holdout-2-tree-04",
+            "min_enu_m": [
+              -1.974505,
+              7.455252,
+              0.0
+            ],
+            "max_enu_m": [
+              -1.40296,
+              8.221428,
+              4.479301
+            ]
+          },
+          {
+            "id": "holdout-2-tree-05",
+            "min_enu_m": [
+              -6.634111,
+              2.959478,
+              0.0
+            ],
+            "max_enu_m": [
+              -5.88003,
+              3.786314,
+              2.846757
+            ]
+          },
+          {
+            "id": "holdout-2-tree-06",
+            "min_enu_m": [
+              5.643494,
+              7.303648,
+              0.0
+            ],
+            "max_enu_m": [
+              6.468848,
+              7.877485,
+              4.219603
+            ]
+          },
+          {
+            "id": "holdout-2-tree-07",
+            "min_enu_m": [
+              1.267691,
+              5.478727,
+              0.0
+            ],
+            "max_enu_m": [
+              1.902498,
+              6.146089,
+              3.181645
+            ]
+          },
+          {
+            "id": "holdout-2-tree-08",
+            "min_enu_m": [
+              -4.317247,
+              5.862145,
+              0.0
+            ],
+            "max_enu_m": [
+              -3.950017,
+              6.563483,
+              5.294375
+            ]
+          },
+          {
+            "id": "holdout-2-tree-09",
+            "min_enu_m": [
+              6.136833,
+              4.270919,
+              0.0
+            ],
+            "max_enu_m": [
+              6.458437,
+              4.960259,
+              3.1039
+            ]
+          },
+          {
+            "id": "holdout-2-tree-10",
+            "min_enu_m": [
+              -2.25047,
+              -4.866922,
+              0.0
+            ],
+            "max_enu_m": [
+              -1.492747,
+              -4.492731,
+              3.132155
+            ]
+          },
+          {
+            "id": "holdout-2-tree-11",
+            "min_enu_m": [
+              -8.48035,
+              3.689966,
+              0.0
+            ],
+            "max_enu_m": [
+              -7.965738,
+              4.343715,
+              5.022213
+            ]
+          },
+          {
+            "id": "holdout-2-tree-12",
+            "min_enu_m": [
+              -3.888616,
+              -6.154123,
+              0.0
+            ],
+            "max_enu_m": [
+              -3.466935,
+              -5.30443,
+              4.452459
+            ]
+          },
+          {
+            "id": "holdout-2-tree-13",
+            "min_enu_m": [
+              -1.197123,
+              2.61979,
+              0.0
+            ],
+            "max_enu_m": [
+              -0.667872,
+              3.150257,
+              2.546897
+            ]
+          },
+          {
+            "id": "holdout-2-tree-14",
+            "min_enu_m": [
+              -8.508555,
+              5.003481,
+              0.0
+            ],
+            "max_enu_m": [
+              -8.195987,
+              5.34072,
+              4.893051
+            ]
+          },
+          {
+            "id": "holdout-2-tree-15",
+            "min_enu_m": [
+              7.577283,
+              -3.746596,
+              0.0
+            ],
+            "max_enu_m": [
+              7.914726,
+              -3.422039,
+              2.862459
+            ]
+          },
+          {
+            "id": "holdout-2-tree-16",
+            "min_enu_m": [
+              7.203201,
+              4.43638,
+              0.0
+            ],
+            "max_enu_m": [
+              7.549523,
+              4.760082,
+              4.209039
+            ]
+          },
+          {
+            "id": "holdout-2-tree-17",
+            "min_enu_m": [
+              -0.319787,
+              0.764594,
+              0.0
+            ],
+            "max_enu_m": [
+              0.511835,
+              1.231572,
+              2.92571
+            ]
+          },
+          {
+            "id": "holdout-2-tree-18",
+            "min_enu_m": [
+              -2.504448,
+              -6.312657,
+              0.0
+            ],
+            "max_enu_m": [
+              -2.023441,
+              -5.497816,
+              3.530971
+            ]
+          },
+          {
+            "id": "holdout-2-tree-19",
+            "min_enu_m": [
+              0.827666,
+              -4.203103,
+              0.0
+            ],
+            "max_enu_m": [
+              1.523891,
+              -3.409239,
+              3.147599
+            ]
+          },
+          {
+            "id": "holdout-2-tree-20",
+            "min_enu_m": [
+              -8.893667,
+              -5.267875,
+              0.0
+            ],
+            "max_enu_m": [
+              -8.384454,
+              -4.720205,
+              4.083713
+            ]
+          },
+          {
+            "id": "holdout-2-tree-21",
+            "min_enu_m": [
+              -8.728975,
+              -3.867544,
+              0.0
+            ],
+            "max_enu_m": [
+              -8.338248,
+              -3.100317,
+              3.021656
+            ]
+          },
+          {
+            "id": "holdout-2-tree-22",
+            "min_enu_m": [
+              5.879814,
+              -2.687917,
+              0.0
+            ],
+            "max_enu_m": [
+              6.637627,
+              -2.184103,
+              4.407651
+            ]
+          },
+          {
+            "id": "holdout-2-tree-23",
+            "min_enu_m": [
+              6.577743,
+              5.873631,
+              0.0
+            ],
+            "max_enu_m": [
+              7.119576,
+              6.2218,
+              5.487041
+            ]
+          },
+          {
+            "id": "holdout-2-tree-24",
+            "min_enu_m": [
+              6.124631,
+              -7.291569,
+              0.0
+            ],
+            "max_enu_m": [
+              6.641057,
+              -6.546846,
+              2.613664
+            ]
+          },
+          {
+            "id": "holdout-2-tree-25",
+            "min_enu_m": [
+              4.595194,
+              -7.402365,
+              0.0
+            ],
+            "max_enu_m": [
+              5.27047,
+              -6.751332,
+              3.956185
+            ]
+          },
+          {
+            "id": "holdout-2-tree-26",
+            "min_enu_m": [
+              -6.411094,
+              -2.56576,
+              0.0
+            ],
+            "max_enu_m": [
+              -5.812269,
+              -1.904556,
+              3.537879
+            ]
+          },
+          {
+            "id": "holdout-2-tree-27",
+            "min_enu_m": [
+              -1.691126,
+              0.955534,
+              0.0
+            ],
+            "max_enu_m": [
+              -1.28422,
+              1.759114,
+              3.015353
+            ]
+          },
+          {
+            "id": "holdout-2-tree-28",
+            "min_enu_m": [
+              2.373883,
+              -1.533864,
+              0.0
+            ],
+            "max_enu_m": [
+              2.833926,
+              -1.089985,
+              4.619745
+            ]
+          },
+          {
+            "id": "holdout-2-tree-29",
+            "min_enu_m": [
+              2.929341,
+              7.624404,
+              0.0
+            ],
+            "max_enu_m": [
+              3.605366,
+              8.255709,
+              4.239749
+            ]
+          },
+          {
+            "id": "holdout-2-tree-30",
+            "min_enu_m": [
+              -2.549237,
+              -8.126857,
+              0.0
+            ],
+            "max_enu_m": [
+              -1.947941,
+              -7.486168,
+              5.317619
+            ]
+          },
+          {
+            "id": "holdout-2-tree-31",
+            "min_enu_m": [
+              3.273962,
+              -4.155613,
+              0.0
+            ],
+            "max_enu_m": [
+              4.050917,
+              -3.839291,
+              4.546109
+            ]
+          },
+          {
+            "id": "holdout-2-tree-32",
+            "min_enu_m": [
+              5.905037,
+              -0.134367,
+              0.0
+            ],
+            "max_enu_m": [
+              6.51306,
+              0.250202,
+              3.500161
+            ]
+          },
+          {
+            "id": "holdout-2-tree-33",
+            "min_enu_m": [
+              0.811985,
+              -6.792163,
+              0.0
+            ],
+            "max_enu_m": [
+              1.498532,
+              -6.117708,
+              3.864383
+            ]
+          },
+          {
+            "id": "holdout-2-tree-34",
+            "min_enu_m": [
+              -6.172302,
+              -5.766013,
+              0.0
+            ],
+            "max_enu_m": [
+              -5.438754,
+              -5.219147,
+              3.290716
+            ]
+          },
+          {
+            "id": "holdout-2-tree-35",
+            "min_enu_m": [
+              3.333427,
+              -2.316448,
+              0.0
+            ],
+            "max_enu_m": [
+              3.697203,
+              -1.895676,
+              3.402545
+            ]
+          },
+          {
+            "id": "holdout-2-tree-36",
+            "min_enu_m": [
+              -6.488392,
+              5.719209,
+              0.0
+            ],
+            "max_enu_m": [
+              -5.970131,
+              6.440827,
+              4.376762
+            ]
+          },
+          {
+            "id": "holdout-2-tree-37",
+            "min_enu_m": [
+              5.246536,
+              -4.982688,
+              0.0
+            ],
+            "max_enu_m": [
+              6.001796,
+              -4.383389,
+              4.718012
+            ]
+          },
+          {
+            "id": "holdout-2-tree-38",
+            "min_enu_m": [
+              -8.77987,
+              -2.221974,
+              0.0
+            ],
+            "max_enu_m": [
+              -7.966168,
+              -1.703793,
+              4.737002
+            ]
+          },
+          {
+            "id": "holdout-2-tree-39",
+            "min_enu_m": [
+              -3.810634,
+              6.980261,
+              0.0
+            ],
+            "max_enu_m": [
+              -3.363969,
+              7.289205,
+              3.203865
+            ]
+          }
+        ]
+      },
+      "case_sha256": "20128da7a94823a73f1aa0b3cdd65a10f5e25396db0521ef2a4a21be9886678a",
+      "generator": "PCG64_UNIFORM_REJECTION_GEOMETRY_ONLY_V1",
+      "geometry_seed": 20261030882,
+      "draws": 48,
+      "keepout_radius_m": 2.4,
+      "minimum_center_spacing_m": 1.0,
+      "obstacle_count": 40
+    }
+  ],
+  "tasks": [
+    {
+      "id": "s1_n1_nominal_base",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "scene_id": "position-fresh-irregular-1",
+      "noise_seed": 20261030901,
+      "heading_seed": 20261030902
+    },
+    {
+      "id": "s1_n1_nominal",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030903,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        },
+        "logging": {
+          "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+          "capacity": 64,
+          "maximum_record_bytes": 65536,
+          "close_timeout_s": 0.5,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "s1_n1_nominal_base",
+      "expectation": "NORMAL",
+      "expected_accepted_status": "NO_CHANGE_EVIDENCE",
+      "required_window_ends_s": [
+        20.0,
+        25.0
+      ],
+      "required_expired_ends_s": [
+        20.0
+      ],
+      "scene_id": "position-fresh-irregular-1",
+      "noise_seed": 20261030901,
+      "heading_seed": 20261030902
+    },
+    {
+      "id": "s1_n1_drift_base",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "bias_rate_radps": 0.00015,
+      "drift_characterization": true,
+      "scene_id": "position-fresh-irregular-1",
+      "noise_seed": 20261030901,
+      "heading_seed": 20261030902
+    },
+    {
+      "id": "s1_n1_drift",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "bias_rate_radps": 0.00015,
+      "drift_characterization": true,
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030903,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        },
+        "logging": {
+          "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+          "capacity": 64,
+          "maximum_record_bytes": 65536,
+          "close_timeout_s": 0.5,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "s1_n1_drift_base",
+      "expectation": "DRIFT",
+      "expected_accepted_status": "HEADING_DISAGREEMENT",
+      "required_window_ends_s": [
+        20.0,
+        25.0
+      ],
+      "required_expired_ends_s": [
+        20.0
+      ],
+      "scene_id": "position-fresh-irregular-1",
+      "noise_seed": 20261030901,
+      "heading_seed": 20261030902
+    },
+    {
+      "id": "s1_n2_nominal_base",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "scene_id": "position-fresh-irregular-1",
+      "noise_seed": 20261030911,
+      "heading_seed": 20261030912
+    },
+    {
+      "id": "s1_n2_nominal",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030913,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        },
+        "logging": {
+          "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+          "capacity": 64,
+          "maximum_record_bytes": 65536,
+          "close_timeout_s": 0.5,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "s1_n2_nominal_base",
+      "expectation": "NORMAL",
+      "expected_accepted_status": "NO_CHANGE_EVIDENCE",
+      "required_window_ends_s": [
+        20.0,
+        25.0
+      ],
+      "required_expired_ends_s": [
+        20.0
+      ],
+      "scene_id": "position-fresh-irregular-1",
+      "noise_seed": 20261030911,
+      "heading_seed": 20261030912
+    },
+    {
+      "id": "s1_n2_drift_base",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "bias_rate_radps": 0.00015,
+      "drift_characterization": true,
+      "scene_id": "position-fresh-irregular-1",
+      "noise_seed": 20261030911,
+      "heading_seed": 20261030912
+    },
+    {
+      "id": "s1_n2_drift",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "bias_rate_radps": 0.00015,
+      "drift_characterization": true,
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030913,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        },
+        "logging": {
+          "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+          "capacity": 64,
+          "maximum_record_bytes": 65536,
+          "close_timeout_s": 0.5,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "s1_n2_drift_base",
+      "expectation": "DRIFT",
+      "expected_accepted_status": "HEADING_DISAGREEMENT",
+      "required_window_ends_s": [
+        20.0,
+        25.0
+      ],
+      "required_expired_ends_s": [
+        20.0
+      ],
+      "scene_id": "position-fresh-irregular-1",
+      "noise_seed": 20261030911,
+      "heading_seed": 20261030912
+    },
+    {
+      "id": "s2_n1_nominal_base",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "scene_id": "position-fresh-irregular-2",
+      "noise_seed": 20261030921,
+      "heading_seed": 20261030922
+    },
+    {
+      "id": "s2_n1_nominal",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030923,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        },
+        "logging": {
+          "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+          "capacity": 64,
+          "maximum_record_bytes": 65536,
+          "close_timeout_s": 0.5,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "s2_n1_nominal_base",
+      "expectation": "NORMAL",
+      "expected_accepted_status": "NO_CHANGE_EVIDENCE",
+      "required_window_ends_s": [
+        20.0,
+        25.0
+      ],
+      "required_expired_ends_s": [
+        20.0
+      ],
+      "scene_id": "position-fresh-irregular-2",
+      "noise_seed": 20261030921,
+      "heading_seed": 20261030922
+    },
+    {
+      "id": "s2_n1_drift_base",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "bias_rate_radps": 0.00015,
+      "drift_characterization": true,
+      "scene_id": "position-fresh-irregular-2",
+      "noise_seed": 20261030921,
+      "heading_seed": 20261030922
+    },
+    {
+      "id": "s2_n1_drift",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "bias_rate_radps": 0.00015,
+      "drift_characterization": true,
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030923,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        },
+        "logging": {
+          "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+          "capacity": 64,
+          "maximum_record_bytes": 65536,
+          "close_timeout_s": 0.5,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "s2_n1_drift_base",
+      "expectation": "DRIFT",
+      "expected_accepted_status": "HEADING_DISAGREEMENT",
+      "required_window_ends_s": [
+        20.0,
+        25.0
+      ],
+      "required_expired_ends_s": [
+        20.0
+      ],
+      "scene_id": "position-fresh-irregular-2",
+      "noise_seed": 20261030921,
+      "heading_seed": 20261030922
+    },
+    {
+      "id": "s2_n2_nominal_base",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "scene_id": "position-fresh-irregular-2",
+      "noise_seed": 20261030931,
+      "heading_seed": 20261030932
+    },
+    {
+      "id": "s2_n2_nominal",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030933,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        },
+        "logging": {
+          "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+          "capacity": 64,
+          "maximum_record_bytes": 65536,
+          "close_timeout_s": 0.5,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "s2_n2_nominal_base",
+      "expectation": "NORMAL",
+      "expected_accepted_status": "NO_CHANGE_EVIDENCE",
+      "required_window_ends_s": [
+        20.0,
+        25.0
+      ],
+      "required_expired_ends_s": [
+        20.0
+      ],
+      "scene_id": "position-fresh-irregular-2",
+      "noise_seed": 20261030931,
+      "heading_seed": 20261030932
+    },
+    {
+      "id": "s2_n2_drift_base",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "bias_rate_radps": 0.00015,
+      "drift_characterization": true,
+      "scene_id": "position-fresh-irregular-2",
+      "noise_seed": 20261030931,
+      "heading_seed": 20261030932
+    },
+    {
+      "id": "s2_n2_drift",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "bias_rate_radps": 0.00015,
+      "drift_characterization": true,
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030933,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        },
+        "logging": {
+          "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+          "capacity": 64,
+          "maximum_record_bytes": 65536,
+          "close_timeout_s": 0.5,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "s2_n2_drift_base",
+      "expectation": "DRIFT",
+      "expected_accepted_status": "HEADING_DISAGREEMENT",
+      "required_window_ends_s": [
+        20.0,
+        25.0
+      ],
+      "required_expired_ends_s": [
+        20.0
+      ],
+      "scene_id": "position-fresh-irregular-2",
+      "noise_seed": 20261030931,
+      "heading_seed": 20261030932
+    },
+    {
+      "id": "s1_n1_reference_epoch",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030903,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": {
+            "kind": "EPOCH_CHANGE",
+            "start_s": 22.0
+          }
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        },
+        "logging": {
+          "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+          "capacity": 64,
+          "maximum_record_bytes": 65536,
+          "close_timeout_s": 0.5,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "s1_n1_nominal_base",
+      "expectation": "NORMAL",
+      "expected_accepted_status": "NO_CHANGE_EVIDENCE",
+      "required_window_ends_s": [
+        20.0
+      ],
+      "required_expired_ends_s": [],
+      "expected_failure": {
+        "status": "UNAVAILABLE_REFERENCE_SOURCE",
+        "time_s": 22.0
+      },
+      "scene_id": "position-fresh-irregular-1",
+      "noise_seed": 20261030901,
+      "heading_seed": 20261030902
+    },
+    {
+      "id": "s2_n2_reference_dropout",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "bias_rate_radps": 0.00015,
+      "drift_characterization": true,
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030933,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": {
+            "kind": "DROPOUT",
+            "start_s": 22.0
+          }
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        },
+        "logging": {
+          "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+          "capacity": 64,
+          "maximum_record_bytes": 65536,
+          "close_timeout_s": 0.5,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "s2_n2_drift_base",
+      "expectation": "DRIFT_REFERENCE_LOSS",
+      "expected_accepted_status": "HEADING_DISAGREEMENT",
+      "required_window_ends_s": [
+        20.0
+      ],
+      "required_expired_ends_s": [],
+      "expected_failure": {
+        "status": "UNAVAILABLE_REFERENCE_AGE",
+        "time_s": 22.055
+      },
+      "scene_id": "position-fresh-irregular-2",
+      "noise_seed": 20261030931,
+      "heading_seed": 20261030932
+    },
+    {
+      "id": "s2_n1_hover_base",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "physical_design_override": {
+        "distance_m": 0.0
+      },
+      "scene_id": "position-fresh-irregular-2",
+      "noise_seed": 20261030921,
+      "heading_seed": 20261030922
+    },
+    {
+      "id": "s2_n1_hover",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "physical_design_override": {
+        "distance_m": 0.0
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261030923,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        },
+        "logging": {
+          "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+          "capacity": 64,
+          "maximum_record_bytes": 65536,
+          "close_timeout_s": 0.5,
+          "worker_fault": null
+        }
+      },
+      "paired_baseline": "s2_n1_hover_base",
+      "expectation": "WEAK_REFUSAL",
+      "expected_accepted_status": "UNAVAILABLE_LOCAL_MODEL",
+      "required_window_ends_s": [
+        20.0,
+        25.0
+      ],
+      "required_expired_ends_s": [],
+      "scene_id": "position-fresh-irregular-2",
+      "noise_seed": 20261030921,
+      "heading_seed": 20261030922
+    }
+  ],
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

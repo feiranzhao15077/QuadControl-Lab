@@ -169,7 +169,7 @@ def refusal_audit(folder, manifest, task, nominal_folder):
     }
 
 
-def run_case(task, spec, certificate, folder):
+def run_case(task, spec, certificate, folder, *, physical_case=None):
     folder = Path(folder)
     folder.mkdir()
     result = {"id": task["id"], "physical_trial_count": 1, "status": "STARTED"}
@@ -177,6 +177,9 @@ def run_case(task, spec, certificate, folder):
     with (folder / "run.log").open("x", encoding="utf-8") as log, contextlib.redirect_stdout(log):
         try:
             _, _, inherited, case, _ = configuration("independent_1_38")
+            if physical_case is not None:
+                # Explicit frozen harness input; the historical default is unchanged.
+                case = copy.deepcopy(physical_case)
             base = json.loads(
                 (ROOT / "configs/autonomy/heading_calibration_endurance_v1.json").read_text()
             )

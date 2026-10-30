@@ -377,3 +377,13 @@ passed. These are airborne finite regressions, without new forest holdout,
 takeoff/landing, real flight or automatic default activation. See the
 [physical protocol](heading_position_physical_protocol.md) and
 [delivery](heading_position_physical_delivery.md).
+
+The subsequent fresh-map/noise formal-plant campaign is **FAIL**, retained as such:
+20 main flights completed, and all 11 full main-trace pairs were byte-identical,
+but two of four scene/noise combinations exceeded the unchanged 0.02 rad local
+correction limit in the first window. Six cases failed their availability target;
+14 passed. Source faults and weak hover were refused correctly, all logs drained,
+and the largest sidecar callback was 0.7923 ms. No retries or threshold changes.
+These are local calibration runs in two new known maps, not forest traversal or
+automatic default activation. See the [holdout protocol](heading_position_holdout_protocol.md)
+and [failure analysis](heading_position_holdout_delivery.md).
