@@ -457,3 +457,12 @@ same-case wall time decreased from 1068.985 to 727.156 s, without changing fligh
 speed or physical gates. The isolated geometry benchmark improved 10.36x over
 four alternating rounds; whole-run timing is a limited historical comparison.
 53 unique related tests passed. See the [performance delivery](flight_performance_delivery.md).
+
+The live Viewer also accepts 1–4 ordered prestart waypoints on the existing flight
+plane/grid. One actual Editor attempt passed invalid upload, matched new-run
+application, server locking after Play, two ordered goals, and complete landing.
+All 102241 physical pose rows match the Viewer journal; 5145 actual display frames
+were independently paired. Original nested physical/estimation/planning gates
+match exactly. 39 unique related Python tests and managed contracts passed.
+This is a known-scene task-interface check, with no reachability guarantee from
+sanity admission. See [task instructions and scope](operator_task_delivery.md).

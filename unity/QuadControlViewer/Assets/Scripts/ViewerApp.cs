@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -24,6 +25,8 @@ namespace QuadControl.Viewer
         private long lastTrailIndex = -1;
         private string localRun;
         private GameObject referenceGrid;
+        private bool taskDraftDirty;
+        private string taskShownRun, taskShownSha, taskLocalError = "";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
@@ -53,6 +56,11 @@ namespace QuadControl.Viewer
             ui.Q<Button>("layers").clicked += () => worldDisplay.SetDebugVisible(!worldDisplay.DebugVisible);
             ui.Q<Button>("rebuildMonitor").clicked += RequestMonitorRebuild;
             ui.Q<Button>("rebuildMonitor").SetEnabled(false);
+            ui.Q<Button>("applyMission").clicked += ApplyMission;
+            ui.Q<Button>("discardTaskDraft").clicked += RestoreTaskDraft;
+            ui.Q<TextField>("taskWaypoints").RegisterValueChangedCallback(_ => {
+                taskDraftDirty = true; taskLocalError = "";
+            });
             CreateWorld();
             LoadRecording();
         }
@@ -180,6 +188,9 @@ namespace QuadControl.Viewer
         {
             if (online)
             {
+                if (action == "play" && current != null && current.mission_task_valid
+                    && ((current.mission_task.editable && taskDraftDirty) || connection.TaskPending))
+                { taskLocalError = "Apply or discard the draft before starting."; return; }
                 connection.Send(action, current?.run_id ?? connection.LastRunId);
                 return;  // The local viewer cannot change the authoritative live clock.
             }
@@ -263,6 +274,7 @@ namespace QuadControl.Viewer
         private void RefreshLabels()
         {
             RefreshMonitor();
+            RefreshMissionTask();
             if (current == null)
             { Set("status", connection.Status); return; }
             double age = online ? Time.realtimeSinceStartupAsDouble - lastReceive : 0;
@@ -333,6 +345,80 @@ namespace QuadControl.Viewer
                 && current.playback_state == "RUNNING" && current.heading_monitor_valid && current.heading_monitor != null
                 && current.heading_monitor.rebuild_allowed
                 && current.heading_monitor.operation_mode != "RECORDED_LOG";
+        }
+
+        private bool CanEditMission()
+        {
+            return online && connection.Connected && current != null && current.mission_task_valid
+                && current.mode == "LIVE_ESTIMATED_AUTONOMY" && current.mission_task.editable
+                && current.playback_state == "PAUSED" && current.state_index == 1
+                && Time.realtimeSinceStartupAsDouble - lastReceive < .2 && !connection.TaskPending;
+        }
+
+        private void RestoreTaskDraft()
+        {
+            if (current == null || !current.mission_task_valid) return;
+            var lines = new List<string>();
+            foreach (var point in current.mission_task.waypoints)
+            {
+                var p = point.position_enu_m;
+                lines.Add(string.Join(" ", Array.ConvertAll(p, x => x.ToString("0.###", CultureInfo.InvariantCulture))));
+            }
+            ui.Q<TextField>("taskWaypoints").SetValueWithoutNotify(string.Join("\n", lines));
+            taskDraftDirty = false; taskLocalError = "";
+        }
+
+        private void ApplyMission()
+        {
+            if (!CanEditMission()) return;
+            var lines = ui.Q<TextField>("taskWaypoints").value.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            if (lines.Length < 1 || lines.Length > 4)
+            { taskLocalError = "Provide 1 to 4 lines of east north up coordinates."; return; }
+            var points = new List<MissionWaypoint>();
+            foreach (string line in lines)
+            {
+                var parts = line.Split(new[] { ' ', '\t', ',', '\r' }, StringSplitOptions.RemoveEmptyEntries);
+                var values = new double[3];
+                if (parts.Length != 3)
+                { taskLocalError = "Each waypoint needs three ENU coordinates."; return; }
+                for (int i = 0; i < 3; i++)
+                    if (!double.TryParse(parts[i], NumberStyles.Float, CultureInfo.InvariantCulture, out values[i])
+                        || !DisplayContract.Finite(values[i]))
+                    { taskLocalError = "Coordinates must be finite numbers with a decimal point."; return; }
+                points.Add(new MissionWaypoint { position_enu_m = values });
+            }
+            taskLocalError = "";
+            connection.SendMission(new MissionTaskRequest { waypoints = points.ToArray() },
+                current.run_id, current.mission_task.sha256);
+        }
+
+        private void RefreshMissionTask()
+        {
+            bool live = current != null && current.mode == "LIVE_ESTIMATED_AUTONOMY";
+            var task = current != null && current.mission_task_valid ? current.mission_task : null;
+            ui.Q("taskPanel").EnableInClassList("hidden", !live || task == null);
+            ui.Q("monitorPanel").EnableInClassList("hidden", live && !current.heading_monitor_valid);
+            bool editable = CanEditMission();
+            ui.Q<TextField>("taskWaypoints").SetEnabled(editable);
+            ui.Q<Button>("applyMission").SetEnabled(editable);
+            ui.Q<Button>("discardTaskDraft").SetEnabled(editable && taskDraftDirty);
+            ui.Q<Button>("play").SetEnabled(!live || (!connection.TaskPending
+                && !(task != null && task.editable && taskDraftDirty)));
+            ui.Q<Button>("reset").SetEnabled(!live || !connection.TaskPending);
+            if (task == null) return;
+            if (taskShownRun != current.run_id || taskShownSha != task.sha256)
+            {
+                taskShownRun = current.run_id; taskShownSha = task.sha256;
+                RestoreTaskDraft();
+            }
+            Set("taskActive", $"Active {(task.source == "DEFAULT_PRESET" ? "preset" : "operator task")}: {task.sha256.Substring(0, 12)} / {task.completed_count} of {task.waypoints.Length} reached");
+            string hint = taskLocalError != "" ? taskLocalError
+                : connection.TaskPending ? connection.TaskReply
+                : connection.TaskReply != "" ? connection.TaskReply
+                : taskDraftDirty ? "Draft only. Apply creates a new paused run; nothing flies yet."
+                : editable ? "Sanity checks only. Takeoff, route and landing require observed-space certification."
+                : "Task locked. Reset to a fresh paused run before editing.";
+            Set("taskHint", hint);
         }
 
         private void RequestMonitorRebuild()

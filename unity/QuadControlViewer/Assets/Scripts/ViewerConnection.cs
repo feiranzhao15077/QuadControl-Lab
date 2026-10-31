@@ -24,6 +24,10 @@ namespace QuadControl.Viewer
         private string rebuildRequestId, rebuildRunId;
         public bool RebuildPending => rebuildPending;
         public string RebuildReply { get; private set; } = "";
+        private volatile bool taskPending;
+        private string taskRequestId, taskRequestRun;
+        public bool TaskPending => taskPending;
+        public string TaskReply { get; private set; } = "";
 
         public void Connect(int port)
         {
@@ -57,6 +61,33 @@ namespace QuadControl.Viewer
             }
             outgoing.Enqueue(Encoding.UTF8.GetBytes(JsonUtility.ToJson(command)));
             LastReply = "Waiting for " + action + " acknowledgment";
+        }
+
+        public void SendMission(MissionTaskRequest mission, string runId, string expectedTaskSha)
+        {
+            if (!Connected || string.IsNullOrEmpty(runId) || outgoing.Count >= 16 || taskPending) return;
+            taskRequestId = Guid.NewGuid().ToString("N");
+            taskRequestRun = runId;
+            taskPending = true;
+            TaskReply = "Uploading task; awaiting server checks";
+            var command = new ViewerCommand {
+                action = "set_mission", run_id = runId, request_id = taskRequestId,
+                expected_task_sha256 = expectedTaskSha, mission = mission,
+            };
+            outgoing.Enqueue(Encoding.UTF8.GetBytes(JsonUtility.ToJson(command)));
+            LastReply = "Waiting for task acknowledgment";
+        }
+
+        private void ObserveTask(DisplayFrame frame)
+        {
+            if (!taskPending || !frame.mission_task_valid
+                || !DisplayContract.ValidMissionTask(frame.mission_task)) return;
+            if (frame.run_id != taskRequestRun && frame.mission_task.source_request_id == taskRequestId)
+            {
+                taskPending = false;
+                TaskReply = frame.playback_state == "FAILED" ? "New task run failed: " + frame.reason
+                    : "Task applied to new paused run; takeoff and route still require certification";
+            }
         }
 
         private static void ReadExact(NetworkStream stream, byte[] buffer)
@@ -109,6 +140,12 @@ namespace QuadControl.Viewer
                         if (frame.kind == "ack")
                         {
                             LastReply = frame.accepted ? "Command accepted" : "Rejected: " + frame.reason;
+                            if (taskPending && frame.request_id == taskRequestId && frame.run_id == taskRequestRun)
+                            {
+                                taskPending = frame.accepted;
+                                TaskReply = frame.accepted ? "Task queued; waiting for new paused run"
+                                    : "Task rejected: " + frame.reason;
+                            }
                             if (frame.request_id == rebuildRequestId && frame.run_id == rebuildRunId)
                             {
                                 rebuildPending = frame.accepted;
@@ -124,11 +161,13 @@ namespace QuadControl.Viewer
                             LastRunId = frame.run_id;
                             Status = "Flight failed before first commit: " + frame.reason;
                             LastReply = Status;
+                            ObserveTask(frame);
                         }
                         else if (DisplayContract.Validate(frame))
                             lock (gate)
                             {
                                 LastRunId = frame.run_id;
+                                ObserveTask(frame);
                                 latest = frame;
                                 var m = frame.heading_monitor_valid ? frame.heading_monitor : null;
                                 if (frame.run_id != rebuildRunId && rebuildPending)
@@ -165,6 +204,9 @@ namespace QuadControl.Viewer
             rebuildPending = false;
             rebuildRequestId = rebuildRunId = null;
             RebuildReply = "";
+            taskPending = false;
+            taskRequestId = taskRequestRun = null;
+            TaskReply = "";
             while (outgoing.TryDequeue(out _)) { }
             lock (gate) latest = null;
         }

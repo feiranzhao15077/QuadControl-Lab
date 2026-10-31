@@ -22,7 +22,9 @@ def sample(index):
 
 def fake_config(monkeypatch):
     protocol = {"measurement_noise": {"seed": 123}, "mutable": []}
-    monkeypatch.setattr(live, "configuration", lambda _: ({}, {}, protocol, {"id": "test"}))
+    monkeypatch.setattr(live, "configuration", lambda _: ({}, {}, protocol, {
+        "id": "test", "start_m": [-5, 0, 2.5], "goal_m": [5, 0, 2.5]
+    }))
     return protocol
 
 
@@ -88,12 +90,17 @@ def test_live_session_starts_with_real_commit_and_reports_actual_terminal_status
 ):
     frames = []
     server = SimpleNamespace(commands=queue.Queue(), publish=lambda frame: frames.append(frame))
+    real_task_display = live.LiveAutonomyFlight.task_display
 
     class Flight:
         configuration_sha256 = "a" * 64
 
         def __init__(self, _):
-            pass
+            self.task = live.MissionTask(((5.0, 0.0, 2.5),))
+            self.source_request_id = ""
+            self.operator_task = self.mission = None
+
+        task_display = real_task_display
 
         def run(self, *, on_sample, output_folder):
             assert frames == []  # No guessed plant pose before the real first commit.

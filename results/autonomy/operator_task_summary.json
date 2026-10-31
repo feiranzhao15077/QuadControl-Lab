@@ -1,0 +1,264 @@
+{
+  "status": "OPERATOR_PRESTART_TASK_PASS",
+  "scope": "USED_L2_SCENE_ORDERED_TASK_AND_ACTUAL_EDITOR_INTEGRATION_NOT_INDEPENDENT_AUTONOMY_HOLDOUT",
+  "output": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-operator-task\\operator-task-c5113066940444ce8484bcaaea574351",
+  "physical_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-operator-task\\operator-task-c5113066940444ce8484bcaaea574351\\runs\\viewer-31995dbdec024d90b2b442a235056134\\flight\\estimated-nav-c6258d1bd4554980be2d2096e9c9e2c5\\manifest.json",
+  "state_sha256": "0023e2f5bb68eadd52b7b5809878c3f683e6263b526d530bceb1feb7e241e0a1",
+  "physical_samples": 102241,
+  "physical_final": {
+    "time_s": 102.241,
+    "maximum_rotor_speed_radps": 0.016639915797193046,
+    "contact_pad_count": 4,
+    "speed_mps": 3.4790122617367806e-06
+  },
+  "task": {
+    "admission": "SANITY_ONLY_OBSTACLES_AND_REACHABILITY_UNASSESSED",
+    "geometry_source_spec_sha256": "eb5119ef5f84ac940a6f4c7ba09d1654688471a138925c8e73d13aef1189535e",
+    "schema": "quadcontrol.mission-task.v1",
+    "sha256": "82089eac483d982d579212ec780acdeaea5d237475d9ee055b564f89eb3a0cf7",
+    "source_request_id": "e26a6bdd254d4bee8fd406aad60f1f48",
+    "waypoints": [
+      {
+        "position_enu_m": [
+          -4.0,
+          0.0,
+          2.5
+        ]
+      },
+      {
+        "position_enu_m": [
+          -5.0,
+          0.0,
+          2.5
+        ]
+      }
+    ]
+  },
+  "waypoints_reached": [
+    {
+      "kind": "operator_waypoint_reached",
+      "time_s": 51.75,
+      "index": 0,
+      "target_enu_m": [
+        -4.0,
+        0.0,
+        2.5
+      ],
+      "source": "ESTIMATED",
+      "position_used_enu_m": [
+        -4.015314552135662,
+        -0.003625222944862371,
+        2.5022892982695324
+      ],
+      "velocity_used_enu_mps": [
+        0.007856702453343113,
+        -0.0016040741339281605,
+        -0.00039564339726048606
+      ],
+      "task_sha256": "82089eac483d982d579212ec780acdeaea5d237475d9ee055b564f89eb3a0cf7"
+    },
+    {
+      "kind": "operator_waypoint_reached",
+      "time_s": 70.25,
+      "index": 1,
+      "target_enu_m": [
+        -5.0,
+        0.0,
+        2.5
+      ],
+      "source": "ESTIMATED",
+      "position_used_enu_m": [
+        -4.99035383011614,
+        0.0037008574025145253,
+        2.5019819662215093
+      ],
+      "velocity_used_enu_mps": [
+        -0.003107710894808459,
+        -0.0032117648333003642,
+        0.0008618174332643265
+      ],
+      "task_sha256": "82089eac483d982d579212ec780acdeaea5d237475d9ee055b564f89eb3a0cf7"
+    }
+  ],
+  "unity": {
+    "status": "PASS",
+    "unity_version": "6000.3.15f1",
+    "checks": [
+      "Server rejects finite out-of-geofence task; dirty draft blocks Play and run stays unchanged",
+      "ACK followed by matching request in a new paused actual plant run applies ordered task",
+      "Python rejects task replacement after first Play even when paused; actual UI also locks editing",
+      "Both ordered goals reached with live progress, followed by certified landing and completion"
+    ],
+    "errors": [],
+    "phases": [
+      "READY",
+      "TAKEOFF",
+      "HOVER",
+      "NAVIGATE",
+      "LAND",
+      "COMPLETED"
+    ]
+  },
+  "display_samples": 5145,
+  "unique_unity_frames": 5145,
+  "maximum_display_position_error_m": 2.6363126995298394e-07,
+  "maximum_display_attitude_error_rad": 6.972884147468237e-10,
+  "maximum_timestamp_serialization_error_s": 1.4210854715202004e-14,
+  "all_viewer_and_physical_pose_rows_identical": true,
+  "runtime_sources_unchanged": true,
+  "protocol_sha256": "0ab84426b6396846ddcb18563ff95c48414fb7b796db23ae908df52a5174f3a6",
+  "physical_evidence_replay": {
+    "mission": {
+      "status": "PASS",
+      "source_manifest_sha256": "e0fb213c494b61eed4ab63b717db0aefbc776af03f04263ddf0d06f98ef32edb",
+      "source": "ESTIMATED",
+      "response": "LANDING_CONTACT_AND_MOTOR_STOP",
+      "states": [
+        "COMPLETED",
+        "HOVER",
+        "LAND",
+        "NAVIGATE",
+        "READY",
+        "REPLAN",
+        "TAKEOFF"
+      ],
+      "map_updates_reconstructed": 2045,
+      "occupied_voxels_reconstructed": 417,
+      "continuous_interval_count": 102241,
+      "minimum_clearance_m": 1.8123865216747055,
+      "stop_displacement_m": null,
+      "stop_dwell_completed_at_s": null,
+      "no_truth_geometry_in_packets": true
+    },
+    "takeoff": {
+      "status": "PASS",
+      "source_manifest_sha256": "e0fb213c494b61eed4ab63b717db0aefbc776af03f04263ddf0d06f98ef32edb",
+      "startup_control_samples": 200,
+      "maximum_airborne_acceleration_mps2": 0.045848840767896595,
+      "peak_time_s": 39.246,
+      "force_based_airborne_definition_unchanged": true
+    },
+    "bootstrap": {
+      "status": "PASS",
+      "source_manifest_sha256": "e0fb213c494b61eed4ab63b717db0aefbc776af03f04263ddf0d06f98ef32edb",
+      "proofs_reconstructed": 10,
+      "accepted_proofs": [
+        {
+          "kind": "bootstrap_certificate",
+          "time_s": 1.45,
+          "source": "ESTIMATED",
+          "wall_s": 0.0011273999698460102,
+          "model": "POSE_BOUNDED_SIX_CONE_V1",
+          "accepted": true,
+          "frame_sequences": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "reason": "POSE_BOUNDED_CONE_COVERAGE",
+          "zero_roll_sequences": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "center_enu_m": [
+            -5.000767168823429,
+            0.004855009700446631,
+            0.11908895991821361
+          ],
+          "origin_spread_m": 0.00370626057860395,
+          "attitude_spread_deg": 0.032610623539500075,
+          "inner_prior_radius_m": 0.2906261283945404,
+          "initial_prior_center_enu_m": [
+            -4.991634690555807,
+            0.0027425213734640253,
+            0.11915753568225662
+          ],
+          "prior_center_shift_m": 0.009373871605459595,
+          "position_budget_m": 0.05,
+          "attitude_budget_deg": 1.0,
+          "angular_inset_deg": 12.20000404181321,
+          "angular_limit_deg": 12.000000000000002,
+          "required_angle_deg": 11.681792352298507,
+          "radius_m": 1.5
+        }
+      ],
+      "first_takeoff_s": 1.45,
+      "measurement_and_pose_only": true,
+      "full_vertical_capsule_still_required": true
+    }
+  },
+  "screenshots": {
+    "00-rejected.png": "b4b23fc0a08cf41f4ee4b7acc9cab881be19206fe707ec70520e82916ff1e1bc",
+    "01-applied.png": "368d1539bc8a2d7339d3835953a3d0220a6d7db4a26a811108f939df30140128",
+    "02-started-locked.png": "07c1ef3d2253c2fbb29323e21403197b72084ce3b187ae28935101bbf7d24d33",
+    "03-first-waypoint.png": "966d0b9cc1680ffcb71742ba0c2b17e7a9246eaf601bb786ed6036e294d2655f",
+    "04-completed.png": "dd72aa49759b108f91351f757bc945949c8327a59eb837c3c16ba2a85d8a2315"
+  },
+  "verification_date": "2026-10-31",
+  "python_tests": {
+    "unique_related_passes": 39,
+    "new_operator_task_unit_cases": 24,
+    "new_actual_first_commit_integration_cases": 2
+  },
+  "managed_contract": {
+    "status": "PASS",
+    "recorded_frames": 501,
+    "axis_cases": 6
+  },
+  "actual_editor_attempts": 1,
+  "physical_attempts": [
+    {
+      "role": "original_paused_prestart_replacement",
+      "status": "INTERRUPTED",
+      "samples": 1
+    },
+    {
+      "role": "two_waypoint_out_and_back",
+      "status": "COMPLETED",
+      "samples": 102241
+    }
+  ],
+  "original_gate_review": {
+    "status": "PASS_UNCHANGED_ORIGINAL_PHYSICAL_ESTIMATION_AND_PLANNING_GATES",
+    "changed_protocol_keys": [
+      "clearance_audit_execution",
+      "forest_spec_sha256",
+      "operator_task",
+      "protocol_id",
+      "reachable"
+    ],
+    "physical_manifest_sha256": "e0fb213c494b61eed4ab63b717db0aefbc776af03f04263ddf0d06f98ef32edb",
+    "known_original_protocol_configuration_source": "navigation.guarded_forest_development.configuration(forest_l2_medium)",
+    "note": "Only task identity/target metadata and optional exact-clearance execution selection differ; original nested physical/estimation/planning/mission gate objects match exactly."
+  },
+  "limitations": [
+    "Known L2 forest and existing noise seed; no independent holdout.",
+    "Fixed height/grid and prestart-only editing; sanity acceptance does not certify reachability.",
+    "No hardware, wind, dynamic obstacle or real-time validation."
+  ]
+}

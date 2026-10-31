@@ -1,0 +1,60 @@
+{
+  "protocol_id": "operator-prestart-task-development-v1",
+  "declared_before_full_flight": "2026-10-31",
+  "scope": "USED_L2_SCENE_ORDERED_TASK_AND_ACTUAL_EDITOR_INTEGRATION_NOT_INDEPENDENT_AUTONOMY_HOLDOUT",
+  "case_id": "forest_l2_medium",
+  "waypoints_enu_m": [
+    [
+      -4,
+      0,
+      2.5
+    ],
+    [
+      -5,
+      0,
+      2.5
+    ]
+  ],
+  "task_admission": "SANITY_ONLY_OBSTACLES_AND_REACHABILITY_UNASSESSED",
+  "limits": {
+    "count": [
+      1,
+      4
+    ],
+    "east_north_m": [
+      -8,
+      8
+    ],
+    "height_m": 2.5,
+    "grid_m": 0.5,
+    "straight_line_route_lower_bound_m": [
+      2,
+      20
+    ]
+  },
+  "maximum_display_position_error_m": 0.0001,
+  "maximum_display_attitude_error_rad": 0.0001,
+  "maximum_timestamp_serialization_error_s": 1e-12,
+  "minimum_display_samples": 100,
+  "editor_wall_timeout_s": 960,
+  "dependencies": {
+    "navigation/world.py": "7b6e9d1e79a662e5edc95044a1d581a24d73461739d80087666b293f30f1c364"
+  },
+  "acceptance": [
+    "Actual UI rejects finite out-of-geofence upload without changing paused run; unapplied draft blocks Play.",
+    "Accepted task creates a new paused run whose source request matches; ACK alone is not application.",
+    "First Play permanently locks task for that run; bypassed UI request while paused is rejected by Python.",
+    "Both waypoints are reached in order using accepted estimated state, retaining observed map and cumulative flight budgets.",
+    "Original physical, estimation, clearance, certification, landing and motor-stop gates remain unchanged.",
+    "Viewer and physical complete pose CSV bytes match; displayed poses/time are committed states and Unity frames advance.",
+    "Runtime source archives match the working tree at audit; all attempts and interrupted original run are retained."
+  ],
+  "failure_policy": "Keep every raw attempt. Diagnose development failures with new attempt identities; no physical gate relaxation, seed replacement, fake completion or replay substitution. Auditor-only defects are repaired against retained raw records without re-flying successful physical data.",
+  "limitations": [
+    "Fixed 2.5 m plane and 0.5 m grid; no runtime edits.",
+    "Admission does not inspect obstacle truth or certify reachability; individual flights may fail safely.",
+    "Landing marker is a requested position, not certified free space.",
+    "Same known forest/noise; no real sensor, dynamic obstacle, hardware or real-time guarantee.",
+    "Custom 2 m route retains runtime minimum planning gates; it is not the original 10 m forest benchmark."
+  ]
+}

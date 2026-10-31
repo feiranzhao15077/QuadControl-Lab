@@ -59,3 +59,19 @@ Button:active { background-color: rgb(38, 115, 116); }
 .monitor-unknown { color: rgb(165, 184, 194); }
 .monitor-rebuild { margin-top: 9px; background-color: rgb(34, 105, 106); }
 .monitor-rebuild:disabled { background-color: rgb(38, 52, 61); color: rgb(142, 158, 166); }
+.hidden { display: none; }
+.task-panel {
+    margin-top: 8px;
+    padding: 10px;
+    border-width: 1px;
+    border-color: rgb(48, 77, 86);
+    border-radius: 4px;
+    background-color: rgb(20, 34, 44);
+}
+.task-detail { font-size: 12px; color: rgb(184, 200, 207); white-space: normal; margin-top: 5px; }
+.task-input { height: 88px; margin-top: 8px; }
+.task-input .unity-text-field__input {
+    background-color: rgb(30, 45, 58);
+    color: rgb(230, 237, 241);
+    white-space: normal;
+}

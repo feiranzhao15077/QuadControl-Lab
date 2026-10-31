@@ -36,6 +36,24 @@ namespace QuadControl.Viewer
         public string run_reason;
         public HeadingMonitorDisplay heading_monitor;
         public bool heading_monitor_valid;
+        public MissionTaskDisplay mission_task;
+        public bool mission_task_valid;
+        public string task_sha256;
+    }
+
+    [Serializable] public sealed class MissionWaypoint
+    { public double[] position_enu_m; }
+    [Serializable] public sealed class MissionTaskRequest
+    {
+        public string schema = "quadcontrol.mission-task.v1";
+        public MissionWaypoint[] waypoints;
+    }
+    [Serializable] public sealed class MissionTaskDisplay
+    {
+        public string schema, authority, sha256, source, source_request_id, admission;
+        public MissionWaypoint[] waypoints;
+        public bool editable;
+        public int target_index, completed_count;
     }
 
     [Serializable]
@@ -58,6 +76,8 @@ namespace QuadControl.Viewer
         public string action;
         public string expected_record_id;
         public string reason;
+        public string expected_task_sha256;
+        public MissionTaskRequest mission;
     }
 
     // Pure managed contract: also exercised without an Editor or graphics device.
@@ -96,6 +116,10 @@ namespace QuadControl.Viewer
             if (!ValidWorldIdentity(frame.world_json, frame.world_sha256)) return false;
             if (frame.heading_monitor_valid && (frame.heading_monitor == null
                 || !ValidMonitor(frame.heading_monitor, frame.sim_time_s))) return false;
+            if (frame.mission_task_valid && (!ValidMissionTask(frame.mission_task)
+                || frame.mode != "LIVE_ESTIMATED_AUTONOMY"
+                || (frame.mission_task.editable && (frame.playback_state != "PAUSED"
+                    || frame.state_index != 1 || frame.mission_state != "READY")))) return false;
             double norm = 0;
             foreach (double value in frame.attitude_wxyz) norm += value * value;
             return Math.Abs(Math.Sqrt(norm) - 1) <= 1e-6;
@@ -122,6 +146,30 @@ namespace QuadControl.Viewer
                 || now - m.window_end_s > m.maximum_result_age_s + 1e-9)) return false;
             if (m.rebuild_allowed && (m.operation_mode == "RECORDED_LOG" || !m.latched
                 || m.status != "UNAVAILABLE_POSITION_AID")) return false;
+            return true;
+        }
+
+        public static bool ValidMissionTask(MissionTaskDisplay task)
+        {
+            if (task == null || task.schema != "quadcontrol.mission-task-display.v1"
+                || task.authority != "PRESTART_TASK_SELECTION_ONLY"
+                || task.sha256 == null || task.sha256.Length != 64
+                || (task.source != "DEFAULT_PRESET" && task.source != "OPERATOR_PRESTART")
+                || task.source_request_id == null || task.source_request_id.Length > 80
+                || task.waypoints == null || task.waypoints.Length < 1 || task.waypoints.Length > 4
+                || task.target_index < 0 || task.target_index >= task.waypoints.Length
+                || task.completed_count < 0 || task.completed_count > task.waypoints.Length) return false;
+            foreach (char c in task.sha256)
+                if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) return false;
+            foreach (var waypoint in task.waypoints)
+            {
+                if (waypoint == null || !Vector(waypoint.position_enu_m, 3, true)) return false;
+                var p = waypoint.position_enu_m;
+                if (Math.Abs(p[2] - 2.5) > 1e-12 || Math.Abs(p[0]) > 8 || Math.Abs(p[1]) > 8)
+                    return false;
+                foreach (double value in p)
+                    if (Math.Abs(value / .5 - Math.Round(value / .5)) > 1e-12) return false;
+            }
             return true;
         }
 

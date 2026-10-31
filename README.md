@@ -8,6 +8,11 @@ Python/Unity flight laboratory: live mission execution, explicit task admission,
 then bounded disturbance robustness. See the
 [current direction](docs/navigation/development_direction.md).
 
+The live Viewer now accepts 1–4 ordered waypoints before first Play, with explicit
+sanity rejection, a new paused run on application, and server-enforced locking
+after start. One actual Editor out-and-back flight completed both goals and
+landing. See [task controls and acceptance scope](docs/navigation/operator_task_delivery.md).
+
 The first optional compute optimization preserves complete flight records while
 reducing observed same-task wall time by about 32% on this machine. Enable it with
 `tools/run_live_mission_viewer.ps1 -ScreenedClearance`; see the

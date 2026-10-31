@@ -259,3 +259,21 @@ tests/unit/test_world_identity_cache.py -text whitespace=blank-at-eol,blank-at-e
 configs/autonomy/flight_performance_v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 docs/navigation/flight_performance_delivery.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 results/autonomy/flight_performance_summary.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Prestart ordered mission tasks and actual Editor evidence.
+navigation/operator_task.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/unit/test_operator_task.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/integration/test_operator_mission.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/accept_operator_task.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+configs/autonomy/operator_task_v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+unity/QuadControlViewer/Assets/Editor/ViewerTaskAcceptance.cs -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+unity/QuadControlViewer/Assets/Editor/ViewerTaskAcceptance.cs.meta -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+unity/QuadControlViewer/Assets/Scripts/DisplayContract.cs -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+unity/QuadControlViewer/Assets/Scripts/ViewerApp.cs -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+unity/QuadControlViewer/Assets/Scripts/ViewerConnection.cs -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+unity/QuadControlViewer/Assets/Resources/Viewer/Viewer.uxml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+unity/QuadControlViewer/Assets/Resources/Viewer/Viewer.uss -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/ViewerContractCheck.cs -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+visualization/__main__.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/navigation/operator_task_delivery.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+results/autonomy/operator_task_summary.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

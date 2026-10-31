@@ -48,6 +48,8 @@ class ViewerSession:
         if self.screened_clearance and not self.live_case:
             raise ValueError("Screened clearance requires an explicit live mission")
         self.live_flight = None
+        self._pending_flight = None
+        self._mission_started = False
         self.terminal_state = "COMPLETED"
         self.terminal_reason = ""
         if self.live_case and (self.source or self.recompute_enabled or args.attitude_step):
@@ -62,11 +64,15 @@ class ViewerSession:
     def publish(self) -> None:
         if self.current is None:
             if self.completed and self.live_case:
-                self.server.publish({
+                message = {
                     "schema": SCHEMA, "kind": "run_status", "run_id": self.run_id,
                     "mode": "LIVE_ESTIMATED_AUTONOMY", "playback_state": "FAILED",
                     "reason": self.terminal_reason[:1000],
-                })
+                }
+                if self.live_flight is not None:
+                    message.update(mission_task=self.live_flight.task_display(False),
+                                   mission_task_valid=True)
+                self.server.publish(message)
                 self._heartbeat = time.monotonic()
             return
         self.sequence += 1
@@ -96,8 +102,18 @@ class ViewerSession:
             message["heading_monitor"] = self.source.monitor.at(self.current.sim_time_s)
         if "heading_monitor" in message:
             message["heading_monitor_valid"] = message["heading_monitor"] is not None
+        if self.live_flight is not None:
+            message.update(mission_task=self.live_flight.task_display(self.can_edit_task()),
+                           mission_task_valid=True)
         self.server.publish(message)
         self._heartbeat = time.monotonic()
+
+    def can_edit_task(self):
+        return bool(
+            self.live_case and self.live_flight is not None and self.current is not None
+            and self.current.state_index == 1 and self.current.mission_state == "READY"
+            and self.paused and not self.completed and not self._mission_started
+        )
 
     def commands(self) -> None:
         for _ in range(32):
@@ -114,7 +130,7 @@ class ViewerSession:
                 and message.get("kind") == "command"
                 and message.get("run_id") == self.run_id
                 and 0 < len(request_id) <= 80
-                and action in ("play", "pause", "reset", "rebuild_monitor")
+                and action in ("play", "pause", "reset", "rebuild_monitor", "set_mission")
             )
             ack: dict[str, object] = {
                 "schema": SCHEMA,
@@ -133,12 +149,34 @@ class ViewerSession:
                 ack.update(accepted=False, reason="completed run requires reset")
             elif valid and action == "play":
                 self.paused = False
+                if getattr(self, "live_case", None):
+                    self._mission_started = True
                 self._origin = (
                     time.monotonic()
                     - (self.current.sim_time_s if self.current else 0) / self.playback_rate
                 )
             elif valid and action == "pause":
                 self.paused = True
+            elif valid and action == "set_mission":
+                if not self.can_edit_task():
+                    ack.update(
+                        accepted=False, reason="TASK_LOCKED: reset to a fresh paused run first"
+                    )
+                elif message.get("expected_task_sha256") != self.live_flight.task.sha256:
+                    ack.update(accepted=False, reason="TASK_CHANGED: refresh the active task")
+                else:
+                    try:
+                        from visualization.live_autonomy import LiveAutonomyFlight
+
+                        task = self.live_flight.validate_task(message.get("mission"))
+                        self._pending_flight = LiveAutonomyFlight(
+                            self.live_case, screened_clearance=self.screened_clearance,
+                            mission_task=task, source_request_id=request_id,
+                        )
+                        ack.update(outcome="QUEUED_NEW_PRESTART_RUN", task_sha256=task.sha256,
+                                   reason="Task selected; awaiting the new paused physical run")
+                    except (ValueError, TypeError) as error:
+                        ack.update(accepted=False, reason=str(error))
             elif valid and action == "rebuild_monitor":
                 if self.monitor_replay is None:
                     ack.update(
@@ -161,16 +199,27 @@ class ViewerSession:
                     self._seen.pop(next(iter(self._seen)))
                 self._seen[request_id] = ack
             if self.journal is not None:
+                submitted = {}
+                if action == "set_mission":
+                    raw_task = json.dumps(message.get("mission"), sort_keys=True, allow_nan=True)
+                    submitted = {
+                        "submitted_task_json": raw_task[:4096],
+                        "submitted_task_sha256": hashlib.sha256(raw_task.encode()).hexdigest(),
+                    }
                 self.journal.event(
                     {
                         "sim_time_s": self.current.sim_time_s if self.current else 0,
                         "action": action,
+                        **submitted,
                         **ack,
                     }
                 )
             if valid and action == "reset":
                 self.paused = True
                 raise ResetRun("explicit Viewer reset ended the numerical run")
+            if valid and action == "set_mission" and ack["accepted"]:
+                self.paused = True
+                raise ResetRun("prestart operator task replacement ended this run")
             self.publish()
 
     def wait_boundary(self, target_time: float) -> None:
@@ -218,6 +267,10 @@ class ViewerSession:
             self.sequence, self._next_display = 0, 0.0
             self._seen.clear()
             self.completed = False
+            self._mission_started = not self.paused
+            if self.live_flight is not None:
+                self._configuration_hash = self.live_flight.configuration_sha256
+                self.live_flight.mission = None
             self.terminal_state, self.terminal_reason = "COMPLETED", ""
             self.current = (
                 self.source.samples[0]
@@ -260,6 +313,7 @@ class ViewerSession:
                     simulation_clock_authority="FORMAL_PYTHON_PLANT",
                     pause_semantics="HOLD_AT_COMMITTED_BOUNDARY_NO_WALL_TIME_SENSOR_AGING",
                     reset_semantics="INTERRUPT_NUMERICAL_RUN_AND_CREATE_FRESH_PAUSED_RUN",
+                    mission_task=self.live_flight.task_display(False),
                 )
             try:
                 if self.recompute_enabled:
@@ -318,9 +372,12 @@ class ViewerSession:
                     self.commands()
                     if time.monotonic() - self._heartbeat >= 0.1:
                         self.publish()
-            except ResetRun:
+            except ResetRun as error:
                 if self.journal is not None:
-                    self.finish_journal("RESET_ABORTED", "explicit reset ended this run")
+                    self.finish_journal("RESET_ABORTED", str(error))
+                if self._pending_flight is not None:
+                    self.live_flight = self._pending_flight
+                    self._pending_flight = None
             except KeyboardInterrupt:
                 if self.journal is not None:
                     self.finish_journal("INTERRUPTED", "operator interrupted")

@@ -62,6 +62,27 @@ public static class ViewerContractCheck
 
     public static int Main(string[] args)
     {
+        var taskFrame = Sample("task", 1, 1, .001);
+        taskFrame.mode = "LIVE_ESTIMATED_AUTONOMY";
+        taskFrame.playback_state = "PAUSED"; taskFrame.mission_state = "READY";
+        taskFrame.mission_task = new MissionTaskDisplay();
+        Require(DisplayContract.Validate(taskFrame), "Legacy inline empty task rejected");
+        taskFrame.mission_task_valid = true;
+        Require(!DisplayContract.Validate(taskFrame), "Empty explicitly present task accepted");
+        taskFrame.mission_task = new MissionTaskDisplay {
+            schema = "quadcontrol.mission-task-display.v1", authority = "PRESTART_TASK_SELECTION_ONLY",
+            sha256 = new string('a', 64), source = "DEFAULT_PRESET", source_request_id = "",
+            editable = true, waypoints = new[] { new MissionWaypoint {
+                position_enu_m = new double[] { 5, 0, 2.5 }
+            } }
+        };
+        Require(DisplayContract.Validate(taskFrame), "Valid prestart task rejected");
+        taskFrame.state_index = 2;
+        Require(!DisplayContract.Validate(taskFrame), "Late editable task accepted");
+        taskFrame.mission_task.editable = false;
+        Require(DisplayContract.Validate(taskFrame), "Locked task rejected");
+        taskFrame.mission_task.waypoints[0].position_enu_m[0] = 99;
+        Require(!DisplayContract.Validate(taskFrame), "Out-of-bound task accepted");
         var legacyInline = Sample("legacy", 1, 1, 1);
         legacyInline.heading_monitor = new HeadingMonitorDisplay();
         Require(DisplayContract.Validate(legacyInline), "Legacy inline empty monitor object rejected");
