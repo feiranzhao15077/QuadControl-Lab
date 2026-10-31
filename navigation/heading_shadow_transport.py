@@ -17,6 +17,10 @@ class NumericWindow:
         self.data = np.empty((capacity, 16), dtype=np.float64)
         self.next = self.count = 0
 
+    def clear(self):
+        """Invalidate retained slots; snapshots cannot expose any previous record."""
+        self.next = self.count = 0
+
     def append(self, sample):
         self._write(
             sample.time_s,

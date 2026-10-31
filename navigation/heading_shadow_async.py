@@ -105,6 +105,7 @@ class AsyncHeadingShadow(HeadingShadow):
             "window_end_s": t,
             "primary_epoch": self.config["primary_epoch"],
             "reference_epoch": self.config["reference_epoch"],
+            **self.record_identity_fields(),
         }
         job = {"metadata": metadata, "samples": samples, "references": references}
         if self.numeric_window is not None:
@@ -143,6 +144,9 @@ class AsyncHeadingShadow(HeadingShadow):
         self.pending = job
         self.maximum_pending_jobs = 1
         return self.event(t, "WINDOW_PENDING_LATEST", metadata, replaced=replaced)
+
+    def record_identity_fields(self):
+        return {}
 
     def record_sample(self, sample):
         super().record_sample(sample)

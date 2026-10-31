@@ -9,6 +9,7 @@ import numpy as np
 
 from navigation.benchmark import ROOT
 from navigation.heading_calibration_design import geometry_bound
+from navigation.heading_shadow import REBUILD_POSITION_MODEL
 from navigation.recovery_independent import configuration
 from navigation.world import World
 from tools.accept_heading_bias_failure import records, run_case
@@ -137,12 +138,17 @@ def audit(row, task):
                     for r in transport
                     if r["time_s"] > 62 and r["delivered"] is not None
                 ]
-                checks["position_returns_but_shadow_stays_latched"] = (
-                    drops == [62.0]
-                    and abs(delivered[0] - 62.05) < 1e-9
-                    and report["latched"]
-                    and report["last_sim_status"] == "UNAVAILABLE_POSITION_AID"
+                checks["position_returns_as_declared"] = (
+                    drops == [62.0] and abs(delivered[0] - 62.05) < 1e-9
                 )
+                if not (
+                    task.get("expected_rebuild")
+                    and task["heading_shadow"]["monitor"]["model"] == REBUILD_POSITION_MODEL
+                ):
+                    checks["position_returns_but_shadow_stays_latched"] = (
+                        report["latched"]
+                        and report["last_sim_status"] == "UNAVAILABLE_POSITION_AID"
+                    )
     else:
         checks["unrequested_service_absent"] = "heading_shadow_report" not in manifest
     if task["expected_main_status"] == "FAILED":

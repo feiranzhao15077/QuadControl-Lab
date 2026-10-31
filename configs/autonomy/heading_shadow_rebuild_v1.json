@@ -1,0 +1,1135 @@
+{
+  "protocol_id": "explicit-position-monitor-fresh-record-rebuild-v1",
+  "declared_before_physical_attempts": "2026-10-31",
+  "scope": "EXPLICIT_MONITOR_REBUILD_ON_ESTABLISHED_KNOWN_ROUTE_NEW_NOISE_NOT_CONTROL_OR_CERTIFICATE_RECOVERY",
+  "physical_design": {
+    "hold_s": 5.0,
+    "segment_duration_s": 4.15,
+    "waypoint_offsets_m": [
+      [
+        0.35,
+        0.0,
+        0.0
+      ],
+      [
+        0.35,
+        0.35,
+        0.0
+      ],
+      [
+        0.7,
+        0.35,
+        0.0
+      ],
+      [
+        0.7,
+        0.0,
+        0.0
+      ],
+      [
+        1.05,
+        0.0,
+        0.0
+      ],
+      [
+        1.05,
+        0.35,
+        0.0
+      ],
+      [
+        1.4,
+        0.35,
+        0.0
+      ],
+      [
+        1.4,
+        0.0,
+        0.0
+      ],
+      [
+        1.75,
+        0.0,
+        0.0
+      ],
+      [
+        1.75,
+        0.35,
+        0.0
+      ],
+      [
+        2.1,
+        0.35,
+        0.0
+      ],
+      [
+        2.1,
+        0.0,
+        0.0
+      ],
+      [
+        2.45,
+        0.0,
+        0.0
+      ],
+      [
+        2.45,
+        0.35,
+        0.0
+      ],
+      [
+        2.8,
+        0.35,
+        0.0
+      ],
+      [
+        2.8,
+        0.0,
+        0.0
+      ],
+      [
+        3.15,
+        0.0,
+        0.0
+      ],
+      [
+        3.15,
+        0.35,
+        0.0
+      ],
+      [
+        3.5,
+        0.35,
+        0.0
+      ],
+      [
+        3.5,
+        0.0,
+        0.0
+      ],
+      [
+        3.85,
+        0.0,
+        0.0
+      ],
+      [
+        3.85,
+        0.35,
+        0.0
+      ],
+      [
+        4.2,
+        0.35,
+        0.0
+      ],
+      [
+        4.2,
+        0.0,
+        0.0
+      ],
+      [
+        4.55,
+        0.0,
+        0.0
+      ],
+      [
+        4.55,
+        0.35,
+        0.0
+      ],
+      [
+        4.9,
+        0.35,
+        0.0
+      ],
+      [
+        4.9,
+        0.0,
+        0.0
+      ],
+      [
+        5.25,
+        0.0,
+        0.0
+      ],
+      [
+        5.25,
+        0.35,
+        0.0
+      ]
+    ]
+  },
+  "maximum_callback_target_ms": 5.0,
+  "expected_physical_attempts": 5,
+  "parallel_physical_workers": 3,
+  "dependencies": {
+    "results/autonomy/heading_shadow_route_summary.json": "120a0bb1eef601c568d391e3ed1d57847ded07441a56cc10d75935936322bab8",
+    "configs/autonomy/heading_bias_application_v1.json": "a6e1e2399c46dbf453b9b3e200131379d8be705de49d4db74d9308c3833404a5"
+  },
+  "scenes": [
+    {
+      "case": {
+        "id": "guarded-shadow-preplanned-turning-forest",
+        "start_m": [
+          -4.0,
+          -2.0,
+          2.5
+        ],
+        "goal_m": [
+          1.25,
+          -1.65,
+          2.5
+        ],
+        "obstacles": [
+          {
+            "id": "route-tree-00",
+            "min_enu_m": [
+              7.754401,
+              2.959806,
+              0.0
+            ],
+            "max_enu_m": [
+              8.56022,
+              3.636503,
+              4.283425
+            ]
+          },
+          {
+            "id": "route-tree-01",
+            "min_enu_m": [
+              1.920735,
+              2.196077,
+              0.0
+            ],
+            "max_enu_m": [
+              2.628107,
+              2.607464,
+              2.751194
+            ]
+          },
+          {
+            "id": "route-tree-02",
+            "min_enu_m": [
+              -3.800152,
+              4.021511,
+              0.0
+            ],
+            "max_enu_m": [
+              -3.434454,
+              4.61704,
+              5.523275
+            ]
+          },
+          {
+            "id": "route-tree-03",
+            "min_enu_m": [
+              -8.005284,
+              -7.622058,
+              0.0
+            ],
+            "max_enu_m": [
+              -7.193705,
+              -7.13558,
+              3.138756
+            ]
+          },
+          {
+            "id": "route-tree-04",
+            "min_enu_m": [
+              1.206129,
+              1.787202,
+              0.0
+            ],
+            "max_enu_m": [
+              1.700699,
+              2.158915,
+              5.134539
+            ]
+          },
+          {
+            "id": "route-tree-05",
+            "min_enu_m": [
+              -5.336222,
+              -7.539972,
+              0.0
+            ],
+            "max_enu_m": [
+              -4.869048,
+              -7.024813,
+              2.90571
+            ]
+          },
+          {
+            "id": "route-tree-06",
+            "min_enu_m": [
+              5.862863,
+              -4.899417,
+              0.0
+            ],
+            "max_enu_m": [
+              6.606901,
+              -4.444683,
+              3.605567
+            ]
+          },
+          {
+            "id": "route-tree-07",
+            "min_enu_m": [
+              -0.045081,
+              7.623828,
+              0.0
+            ],
+            "max_enu_m": [
+              0.315501,
+              8.086888,
+              3.676089
+            ]
+          },
+          {
+            "id": "route-tree-08",
+            "min_enu_m": [
+              3.77008,
+              5.39167,
+              0.0
+            ],
+            "max_enu_m": [
+              4.447368,
+              6.022175,
+              5.181713
+            ]
+          },
+          {
+            "id": "route-tree-09",
+            "min_enu_m": [
+              3.373834,
+              -6.683297,
+              0.0
+            ],
+            "max_enu_m": [
+              4.074042,
+              -6.103132,
+              4.916766
+            ]
+          },
+          {
+            "id": "route-tree-10",
+            "min_enu_m": [
+              -5.490049,
+              2.823802,
+              0.0
+            ],
+            "max_enu_m": [
+              -5.181039,
+              3.358443,
+              5.080683
+            ]
+          },
+          {
+            "id": "route-tree-11",
+            "min_enu_m": [
+              -7.995961,
+              0.075793,
+              0.0
+            ],
+            "max_enu_m": [
+              -7.444945,
+              0.646613,
+              3.038085
+            ]
+          },
+          {
+            "id": "route-tree-12",
+            "min_enu_m": [
+              -0.35484,
+              0.565606,
+              0.0
+            ],
+            "max_enu_m": [
+              0.224177,
+              0.937523,
+              2.518468
+            ]
+          },
+          {
+            "id": "route-tree-13",
+            "min_enu_m": [
+              4.233474,
+              -1.145667,
+              0.0
+            ],
+            "max_enu_m": [
+              5.082017,
+              -0.752916,
+              4.90288
+            ]
+          },
+          {
+            "id": "route-tree-14",
+            "min_enu_m": [
+              1.235428,
+              -6.004626,
+              0.0
+            ],
+            "max_enu_m": [
+              1.761433,
+              -5.229587,
+              2.729766
+            ]
+          },
+          {
+            "id": "route-tree-15",
+            "min_enu_m": [
+              6.591312,
+              3.712644,
+              0.0
+            ],
+            "max_enu_m": [
+              6.899524,
+              4.166828,
+              5.023538
+            ]
+          },
+          {
+            "id": "route-tree-16",
+            "min_enu_m": [
+              3.848885,
+              5.3377,
+              0.0
+            ],
+            "max_enu_m": [
+              4.509225,
+              5.96422,
+              4.090817
+            ]
+          },
+          {
+            "id": "route-tree-17",
+            "min_enu_m": [
+              -3.557354,
+              -4.071442,
+              0.0
+            ],
+            "max_enu_m": [
+              -3.015986,
+              -3.462439,
+              5.184245
+            ]
+          },
+          {
+            "id": "route-tree-18",
+            "min_enu_m": [
+              -1.454655,
+              -7.047047,
+              0.0
+            ],
+            "max_enu_m": [
+              -1.076054,
+              -6.693319,
+              3.90611
+            ]
+          },
+          {
+            "id": "route-tree-19",
+            "min_enu_m": [
+              6.372611,
+              3.001217,
+              0.0
+            ],
+            "max_enu_m": [
+              6.913235,
+              3.629736,
+              5.532341
+            ]
+          },
+          {
+            "id": "route-tree-20",
+            "min_enu_m": [
+              1.23348,
+              1.166578,
+              0.0
+            ],
+            "max_enu_m": [
+              2.021014,
+              1.511075,
+              2.993819
+            ]
+          },
+          {
+            "id": "route-tree-21",
+            "min_enu_m": [
+              -6.322668,
+              -1.812027,
+              0.0
+            ],
+            "max_enu_m": [
+              -5.979774,
+              -1.135223,
+              2.670598
+            ]
+          },
+          {
+            "id": "route-tree-22",
+            "min_enu_m": [
+              3.943996,
+              1.520277,
+              0.0
+            ],
+            "max_enu_m": [
+              4.253844,
+              2.310666,
+              5.57689
+            ]
+          },
+          {
+            "id": "route-tree-23",
+            "min_enu_m": [
+              5.828032,
+              5.719947,
+              0.0
+            ],
+            "max_enu_m": [
+              6.646383,
+              6.256161,
+              3.902541
+            ]
+          },
+          {
+            "id": "route-tree-24",
+            "min_enu_m": [
+              -2.22774,
+              -8.160286,
+              0.0
+            ],
+            "max_enu_m": [
+              -1.528132,
+              -7.445879,
+              3.910886
+            ]
+          },
+          {
+            "id": "route-tree-25",
+            "min_enu_m": [
+              7.733196,
+              7.133158,
+              0.0
+            ],
+            "max_enu_m": [
+              8.180351,
+              7.626632,
+              3.683526
+            ]
+          },
+          {
+            "id": "route-tree-26",
+            "min_enu_m": [
+              -6.225622,
+              3.134829,
+              0.0
+            ],
+            "max_enu_m": [
+              -5.456219,
+              3.663404,
+              5.608222
+            ]
+          },
+          {
+            "id": "route-tree-27",
+            "min_enu_m": [
+              -4.719596,
+              -5.587261,
+              0.0
+            ],
+            "max_enu_m": [
+              -4.084351,
+              -5.006177,
+              2.649625
+            ]
+          },
+          {
+            "id": "route-tree-28",
+            "min_enu_m": [
+              3.692109,
+              0.996451,
+              0.0
+            ],
+            "max_enu_m": [
+              4.518651,
+              1.669413,
+              3.617456
+            ]
+          },
+          {
+            "id": "route-tree-29",
+            "min_enu_m": [
+              -5.787616,
+              7.134356,
+              0.0
+            ],
+            "max_enu_m": [
+              -5.114519,
+              7.740023,
+              5.306354
+            ]
+          },
+          {
+            "id": "route-tree-30",
+            "min_enu_m": [
+              6.709216,
+              -8.846877,
+              0.0
+            ],
+            "max_enu_m": [
+              7.23793,
+              -8.065741,
+              3.470638
+            ]
+          },
+          {
+            "id": "route-tree-31",
+            "min_enu_m": [
+              -6.960094,
+              6.517,
+              0.0
+            ],
+            "max_enu_m": [
+              -6.651995,
+              6.900965,
+              4.446146
+            ]
+          },
+          {
+            "id": "route-tree-32",
+            "min_enu_m": [
+              -0.112925,
+              1.309218,
+              0.0
+            ],
+            "max_enu_m": [
+              0.225265,
+              2.043466,
+              4.389003
+            ]
+          },
+          {
+            "id": "route-tree-33",
+            "min_enu_m": [
+              5.849558,
+              3.223911,
+              0.0
+            ],
+            "max_enu_m": [
+              6.222575,
+              3.998215,
+              4.292295
+            ]
+          },
+          {
+            "id": "route-tree-34",
+            "min_enu_m": [
+              -5.087488,
+              -6.324818,
+              0.0
+            ],
+            "max_enu_m": [
+              -4.760607,
+              -5.673054,
+              4.516772
+            ]
+          },
+          {
+            "id": "route-tree-35",
+            "min_enu_m": [
+              7.287245,
+              2.941451,
+              0.0
+            ],
+            "max_enu_m": [
+              8.081389,
+              3.547935,
+              3.432123
+            ]
+          },
+          {
+            "id": "route-tree-36",
+            "min_enu_m": [
+              -5.369617,
+              -7.27155,
+              0.0
+            ],
+            "max_enu_m": [
+              -4.985318,
+              -6.885057,
+              2.893413
+            ]
+          },
+          {
+            "id": "route-tree-37",
+            "min_enu_m": [
+              -0.601576,
+              4.759524,
+              0.0
+            ],
+            "max_enu_m": [
+              -0.052332,
+              5.228265,
+              3.324943
+            ]
+          },
+          {
+            "id": "route-tree-38",
+            "min_enu_m": [
+              -1.304496,
+              7.107963,
+              0.0
+            ],
+            "max_enu_m": [
+              -0.61863,
+              7.521943,
+              5.616624
+            ]
+          },
+          {
+            "id": "route-tree-39",
+            "min_enu_m": [
+              7.535489,
+              -5.811776,
+              0.0
+            ],
+            "max_enu_m": [
+              7.869222,
+              -5.012509,
+              4.390438
+            ]
+          }
+        ]
+      },
+      "case_sha256": "34a9ce8887298a29e5537228d4b2ecf220b51e3faf17e8bf7efffbdc3717a5f9",
+      "geometry_seed": 20261031680,
+      "geometry_draws": 45,
+      "generator": "UNIFORM_AABB_REJECT_ONLY_IF_INFLATED_REFERENCE_BLOCKED"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "short_baseline",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "scene_id": "guarded-shadow-preplanned-turning-forest",
+      "noise_seed": 20261031741,
+      "heading_seed": 20261031742,
+      "position_transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "BURST_DROP",
+        "start_s": 62.0,
+        "drop_duration_s": 0.05,
+        "delay_s": 0.0
+      },
+      "expected_main_status": "COMPLETED",
+      "expected_terminal_status": "READY"
+    },
+    {
+      "id": "short_no_request",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261031743,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_EXPLICIT_REBUILD_V5",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        },
+        "logging": {
+          "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+          "capacity": 64,
+          "maximum_record_bytes": 65536,
+          "close_timeout_s": 0.5,
+          "worker_fault": null
+        },
+        "rebuild_requests": []
+      },
+      "paired_baseline": "short_baseline",
+      "expectation": "NORMAL",
+      "expected_accepted_status": "NO_CHANGE_EVIDENCE",
+      "required_window_ends_s": [
+        20.0,
+        25.0,
+        30.0,
+        35.0,
+        40.0,
+        45.0,
+        50.0,
+        55.0,
+        60.0
+      ],
+      "required_expired_ends_s": [
+        20.0,
+        25.0,
+        30.0,
+        35.0,
+        40.0,
+        45.0,
+        50.0,
+        55.0
+      ],
+      "scene_id": "guarded-shadow-preplanned-turning-forest",
+      "noise_seed": 20261031741,
+      "heading_seed": 20261031742,
+      "position_transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "BURST_DROP",
+        "start_s": 62.0,
+        "drop_duration_s": 0.05,
+        "delay_s": 0.0
+      },
+      "expected_main_status": "COMPLETED",
+      "expected_terminal_status": "READY",
+      "expected_failure": {
+        "status": "UNAVAILABLE_POSITION_AID",
+        "time_s": 62.0
+      },
+      "rebuild_outcome": "NONE",
+      "record_generations": {
+        "INITIAL": 0
+      },
+      "record_origins": {
+        "INITIAL": 0.0
+      }
+    },
+    {
+      "id": "short_explicit_rebuild",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261031743,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_EXPLICIT_REBUILD_V5",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        },
+        "logging": {
+          "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+          "capacity": 64,
+          "maximum_record_bytes": 65536,
+          "close_timeout_s": 0.5,
+          "worker_fault": null
+        },
+        "rebuild_requests": [
+          {
+            "time_s": 64.0,
+            "record_id": "REBUILT_1",
+            "reason": "Explicitly authorized fresh record after returned position"
+          }
+        ]
+      },
+      "paired_baseline": "short_baseline",
+      "expectation": "NORMAL",
+      "expected_accepted_status": "NO_CHANGE_EVIDENCE",
+      "required_window_ends_s": [
+        20.0,
+        25.0,
+        30.0,
+        35.0,
+        40.0,
+        45.0,
+        50.0,
+        55.0,
+        60.0,
+        84.0,
+        89.0,
+        94.0,
+        99.0,
+        104.0,
+        109.0,
+        114.0,
+        119.0,
+        124.0,
+        129.0
+      ],
+      "required_expired_ends_s": [
+        20.0,
+        25.0,
+        30.0,
+        35.0,
+        40.0,
+        45.0,
+        50.0,
+        55.0,
+        84.0,
+        89.0,
+        94.0,
+        99.0,
+        104.0,
+        109.0,
+        114.0,
+        119.0,
+        124.0,
+        129.0
+      ],
+      "scene_id": "guarded-shadow-preplanned-turning-forest",
+      "noise_seed": 20261031741,
+      "heading_seed": 20261031742,
+      "position_transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "BURST_DROP",
+        "start_s": 62.0,
+        "drop_duration_s": 0.05,
+        "delay_s": 0.0
+      },
+      "expected_main_status": "COMPLETED",
+      "expected_terminal_status": "READY",
+      "rebuild_outcome": "ACCEPT",
+      "record_generations": {
+        "INITIAL": 0,
+        "REBUILT_1": 2
+      },
+      "record_origins": {
+        "INITIAL": 0.0,
+        "REBUILT_1": 64.0
+      },
+      "expected_rebuild": true
+    },
+    {
+      "id": "persistent_baseline",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "scene_id": "guarded-shadow-preplanned-turning-forest",
+      "noise_seed": 20261031751,
+      "heading_seed": 20261031752,
+      "position_transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "BURST_DROP",
+        "start_s": 62.0,
+        "drop_duration_s": 100.0,
+        "delay_s": 0.0
+      },
+      "expected_main_status": "FAILED",
+      "expected_terminal_status": "INVALID",
+      "refusal_s": 62.105
+    },
+    {
+      "id": "persistent_rebuild_denied",
+      "bound_epoch": true,
+      "heading_source": {
+        "model": "SIMULATED_HEADING_EPOCH_SOURCE_V1",
+        "initial_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+        "changes": []
+      },
+      "heading_shadow": {
+        "sensor": {
+          "model": "SIMULATED_INDEPENDENT_HEADING_REFERENCE_V1",
+          "seed": 20261031753,
+          "period_s": 0.2,
+          "std_rad": 0.001,
+          "constant_offset_rad": 0.001,
+          "bias_rate_radps": 0.0,
+          "sensor_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "fault": null
+        },
+        "monitor": {
+          "model": "ALARM_ONLY_HEADING_SHADOW_EXPLICIT_REBUILD_V5",
+          "primary_epoch": "SIM_STATIC_HEADING_POSITIVE_EPOCH",
+          "reference_epoch": "SIM_INDEPENDENT_REFERENCE_EPOCH_1",
+          "window_s": 20.0,
+          "evaluation_period_s": 5.0,
+          "maximum_reference_age_s": 0.25,
+          "imu_period_s": 0.005,
+          "calibration": {
+            "gravity_mps2": 9.80665,
+            "accel_density": 0.001,
+            "gyro_density": 5e-05,
+            "position_std_m": 0.005,
+            "heading_std_rad": 0.002,
+            "sample_period_s": 0.05,
+            "linearization_iterations": 3,
+            "svd_rcond": 1e-12,
+            "relative_information_floor": 1e-12,
+            "maximum_linearization_correction_rad": 0.02,
+            "maximum_local_95_halfwidth_rad": 0.0015,
+            "reference_std_rad": 0.001
+          },
+          "decision": {
+            "decision_sigma": 3.5,
+            "maximum_whitened_residual_rms": 2.0
+          }
+        },
+        "execution": {
+          "model": "ASYNC_HEADING_SHADOW_NUMERIC_ONLY_V3",
+          "maximum_result_age_s": 4.0,
+          "worker_timeout_wall_s": 10.0,
+          "shutdown_timeout_s": 0.2,
+          "worker_fault": null
+        },
+        "logging": {
+          "model": "PROCESS_HEADING_SHADOW_JSONL_V1",
+          "capacity": 64,
+          "maximum_record_bytes": 65536,
+          "close_timeout_s": 0.5,
+          "worker_fault": null
+        },
+        "rebuild_requests": [
+          {
+            "time_s": 62.1,
+            "record_id": "REBUILT_1",
+            "reason": "Predeclared request must be denied while position is missing"
+          }
+        ]
+      },
+      "paired_baseline": "persistent_baseline",
+      "expectation": "NORMAL",
+      "expected_accepted_status": "NO_CHANGE_EVIDENCE",
+      "required_window_ends_s": [
+        20.0,
+        25.0,
+        30.0,
+        35.0,
+        40.0,
+        45.0,
+        50.0,
+        55.0,
+        60.0
+      ],
+      "required_expired_ends_s": [
+        20.0,
+        25.0,
+        30.0,
+        35.0,
+        40.0,
+        45.0,
+        50.0,
+        55.0
+      ],
+      "scene_id": "guarded-shadow-preplanned-turning-forest",
+      "noise_seed": 20261031751,
+      "heading_seed": 20261031752,
+      "position_transport": {
+        "model": "POSITION_TRANSPORT_V1",
+        "mode": "BURST_DROP",
+        "start_s": 62.0,
+        "drop_duration_s": 100.0,
+        "delay_s": 0.0
+      },
+      "expected_main_status": "FAILED",
+      "expected_terminal_status": "INVALID",
+      "refusal_s": 62.105,
+      "expected_failure": {
+        "status": "UNAVAILABLE_POSITION_AID",
+        "time_s": 62.0
+      },
+      "rebuild_outcome": "REJECT",
+      "record_generations": {
+        "INITIAL": 0
+      },
+      "record_origins": {
+        "INITIAL": 0.0
+      }
+    }
+  ],
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "main_trace_files": [
+    "samples.csv",
+    "controls.jsonl",
+    "estimation.jsonl",
+    "heading-perturbation.jsonl",
+    "position-transport.jsonl"
+  ],
+  "additional_freeze_files": [
+    "tests/unit/test_heading_shadow_rebuild.py",
+    "tests/unit/test_heading_shadow_rebuild_audit.py",
+    "docs/navigation/heading_shadow_rebuild_protocol.md"
+  ]
+}

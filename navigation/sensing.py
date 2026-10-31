@@ -115,15 +115,25 @@ class EstimatedNavigationStream:
         self.shadow_log = None
         self.shadow_callback_max_wall_s = 0.0
         self.shadow_uses_delivered_position = False
+        self.shadow_rebuild_requests = []
+        self.shadow_rebuild_request_index = 0
         if "heading_shadow" in protocol:
-            from navigation.heading_shadow import GUARDED_POSITION_MODEL, validate_shadow
+            from navigation.heading_shadow import (
+                GUARDED_POSITION_MODEL,
+                REBUILD_POSITION_MODEL,
+                validate_shadow,
+            )
 
             self.shadow_sensor, self.heading_shadow = validate_shadow(
                 protocol["heading_shadow"], activate=True
             )
             self.shadow_uses_delivered_position = (
-                protocol["heading_shadow"]["monitor"]["model"] == GUARDED_POSITION_MODEL
+                protocol["heading_shadow"]["monitor"]["model"]
+                in (GUARDED_POSITION_MODEL, REBUILD_POSITION_MODEL)
             )
+            self.shadow_rebuild_requests = [
+                dict(r) for r in protocol["heading_shadow"].get("rebuild_requests", [])
+            ]
             if "logging" in protocol["heading_shadow"]:
                 from navigation.heading_shadow_log import ProcessShadowLog
 
@@ -159,6 +169,15 @@ class EstimatedNavigationStream:
             )
             if record is not None:
                 write_shadow_record(self.reference_trace,record)
+            requests = getattr(self, "shadow_rebuild_requests", [])
+            index = getattr(self, "shadow_rebuild_request_index", 0)
+            if index < len(requests) and context.time_s >= requests[index]["time_s"] - 1e-9:
+                self.shadow_rebuild_request_index = index + 1
+                request_event = self.heading_shadow.request_rebuild(
+                    requests[index], packet, fix,
+                    primary_status=getattr(self.filter.status, "value", self.filter.status),
+                )
+                write_shadow_record(self.shadow_trace, request_event)
             event = self.heading_shadow.observe(packet, fix)
             if event is not None:
                 for item in event if isinstance(event, list) else [event]:

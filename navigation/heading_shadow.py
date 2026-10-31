@@ -14,6 +14,7 @@ MODEL = "ALARM_ONLY_HEADING_SHADOW_V1"
 POSITION_MODEL = "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2"
 CORRELATED_POSITION_MODEL = "ALARM_ONLY_HEADING_SHADOW_CORRELATED_POSITION_SEED_V3"
 GUARDED_POSITION_MODEL = "ALARM_ONLY_HEADING_SHADOW_DELIVERED_POSITION_GUARD_V4"
+REBUILD_POSITION_MODEL = "ALARM_ONLY_HEADING_SHADOW_EXPLICIT_REBUILD_V5"
 
 
 def compute_heading_window(config, samples, reference_samples, start):
@@ -31,7 +32,11 @@ def compute_heading_window(config, samples, reference_samples, start):
     references = {round(time - start, 9): yaw for time, yaw in reference_samples}
     started = perf_counter()
     blocks = preintegrate_gyro(rebased, config["window_s"], config["calibration"])
-    if config["model"] in (CORRELATED_POSITION_MODEL, GUARDED_POSITION_MODEL):
+    if config["model"] in (
+        CORRELATED_POSITION_MODEL,
+        GUARDED_POSITION_MODEL,
+        REBUILD_POSITION_MODEL,
+    ):
         from navigation.heading_position_gls_seed import identify_correlated_seeded
 
         fit = identify_correlated_seeded(
@@ -64,6 +69,7 @@ class HeadingShadow:
             POSITION_MODEL,
             CORRELATED_POSITION_MODEL,
             GUARDED_POSITION_MODEL,
+            REBUILD_POSITION_MODEL,
         ):
             raise ValueError("Unknown alarm-only shadow configuration")
         for name in ("primary_epoch", "reference_epoch"):
@@ -82,6 +88,7 @@ class HeadingShadow:
         self.config = copy.deepcopy(config)
         self.samples, self.references = deque(), deque()
         self.last_time = self.last_reference_time = None
+        self.record_origin_s = 0.0
         self.status, self.available = "WARMUP", False
         self.latched = False
         self.next_evaluation = config["window_s"]
@@ -114,14 +121,14 @@ class HeadingShadow:
     def _observe(self, packet, reference):
         t = packet.imu.time_s
         if self.last_time is None:
-            if t != 0 or packet.integrated_dt_s != 0:
+            if t != self.record_origin_s or packet.integrated_dt_s != 0:
                 return self.fail(
                     t, "UNAVAILABLE_RAW_TIMELINE", "Fresh raw record must begin at zero"
                 )
         elif abs(t - self.last_time - self.config["imu_period_s"]) > 1e-9:
             return self.fail(t, "UNAVAILABLE_RAW_TIMELINE", "Missing or repeated IMU packet")
         self.last_time = t
-        if self.config["model"] == GUARDED_POSITION_MODEL:
+        if self.config["model"] in (GUARDED_POSITION_MODEL, REBUILD_POSITION_MODEL):
             aid = self.config["calibration"]["sample_period_s"]
             if abs(t / aid - round(t / aid)) < 1e-8 and packet.position is None:
                 return self.fail(
@@ -197,7 +204,7 @@ class HeadingShadow:
                     "available": False,
                     "authority": "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION",
                 }
-                if t == 0
+                if t == self.record_origin_s
                 else None
             )
         self.next_evaluation += self.config["evaluation_period_s"]
@@ -273,6 +280,7 @@ def validate_shadow(config, *, activate=False):
         "monitor",
         "execution",
         "logging",
+        "rebuild_requests",
     }:
         raise ValueError("Shadow configuration requires sensor and monitor only")
     if "logging" in config:
@@ -280,6 +288,16 @@ def validate_shadow(config, *, activate=False):
 
         validate_logging(config["logging"])
     sensor, monitor = SimulatedHeadingReference(config["sensor"]), HeadingShadow(config["monitor"])
+    if monitor.config["model"] == REBUILD_POSITION_MODEL:
+        from navigation.heading_shadow_rebuild import validate_rebuild_requests
+
+        validate_rebuild_requests(config.get("rebuild_requests", []))
+        from navigation.heading_shadow_transport import NUMERIC_ONLY_MODEL
+
+        if config.get("execution", {}).get("model") != NUMERIC_ONLY_MODEL:
+            raise ValueError("Explicit rebuild requires numeric-only owned execution")
+    elif "rebuild_requests" in config:
+        raise ValueError("Rebuild requests require the explicit rebuild model")
     if sensor.config["sensor_epoch"] != monitor.config["reference_epoch"]:
         raise ValueError("Reference sensor/observer epoch mismatch")
     if sensor.config["std_rad"] != monitor.config["calibration"]["reference_std_rad"]:
@@ -298,5 +316,10 @@ def validate_shadow(config, *, activate=False):
 
         validate_execution(config["execution"])
         if activate:
-            monitor = AsyncHeadingShadow(config["monitor"], config["execution"])
+            if monitor.config["model"] == REBUILD_POSITION_MODEL:
+                from navigation.heading_shadow_rebuild import RebuildableHeadingShadow
+
+                monitor = RebuildableHeadingShadow(config["monitor"], config["execution"])
+            else:
+                monitor = AsyncHeadingShadow(config["monitor"], config["execution"])
     return sensor, monitor

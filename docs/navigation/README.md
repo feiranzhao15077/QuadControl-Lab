@@ -416,3 +416,17 @@ all raw/runtime bytes intact, no retry and no numerical flight threshold change.
 with the five-second evaluation cadence; no continuous-availability, unknown-map,
 automatic recovery or real-flight claim. See the [route protocol](heading_shadow_route_protocol.md),
 [post-audit](heading_shadow_route_reaudit.md) and [delivery](heading_shadow_route_delivery.md).
+
+Explicit V5 rebuilding now starts a disjoint monitor record only on a declared
+request, after current source/primary/worker admission checks. Old rings/results
+are invalidated and the first new 20 s record must pass the existing fit gates;
+no primary estimator/controller/certificate reset or automatic rearm occurs.
+The frozen five-case known-route study passed directly: 37 required windows,
+including ten in the rebuilt record, and all three complete five-file main pairs.
+The request at 64 s became locally available at 84.98 s; a request during continued
+loss was rejected and the primary still refused at 62.105 s. 105 unique related
+tests passed; peak full sidecar callback 0.9152 ms. Task-end pending work was
+cancelled and conclusions still expire; no permanent availability or flight
+certificate is implied. Source and all attempts retained without retry/post-audit.
+See the [rebuild protocol](heading_shadow_rebuild_protocol.md) and
+[delivery](heading_shadow_rebuild_delivery.md).
