@@ -169,7 +169,16 @@ def refusal_audit(folder, manifest, task, nominal_folder):
     }
 
 
-def run_case(task, spec, certificate, folder, *, physical_case=None):
+def run_case(
+    task,
+    spec,
+    certificate,
+    folder,
+    *,
+    physical_case=None,
+    reference_factory=None,
+    mission_factory=EnduranceMission,
+):
     folder = Path(folder)
     folder.mkdir()
     result = {"id": task["id"], "physical_trial_count": 1, "status": "STARTED"}
@@ -228,30 +237,38 @@ def run_case(task, spec, certificate, folder, *, physical_case=None):
                 protocol["heading_source"] = task["heading_source"]
             if "heading_shadow" in task:
                 protocol["heading_shadow"] = task["heading_shadow"]
+            if "position_transport" in task:
+                protocol["position_transport"] = task["position_transport"]
             if task.get("bound_epoch"):
                 from navigation.heading_bias_application import BOUND_MODEL
 
                 protocol["heading_bias_application"]["model"] = BOUND_MODEL
             design = spec["physical_design"]
-            plan = CalibrationPlan(
-                case["start_m"],
-                design["distance_m"],
-                design["cycles"],
-                design["segment_duration_s"],
-                design["hold_s"],
+            plan = (
+                CalibrationPlan(
+                    case["start_m"],
+                    design["distance_m"],
+                    design["cycles"],
+                    design["segment_duration_s"],
+                    design["hold_s"],
+                )
+                if reference_factory is None
+                else reference_factory(case["start_m"], design)
             )
             world = World(case, inherited)
-            scene, scene_hash = world.payload([case["start_m"]])
+            scene, scene_hash = world.payload(getattr(plan, "route_points", [case["start_m"]]))
             scenario = {
                 "id": task["id"],
                 "initial_position_m": case["start_m"],
                 "initial_velocity_mps": [0.0, 0.0, 0.0],
                 "start_on_ground": False,
-                "waypoints_m": [case["start_m"]],
+                "waypoints_m": plan.route_points[1:]
+                if reference_factory is not None
+                else [case["start_m"]],
                 "hold_s": design["hold_s"],
                 "land": False,
             }
-            mission = EnduranceMission(
+            mission = mission_factory(
                 scenario,
                 world,
                 {"calibration": design},

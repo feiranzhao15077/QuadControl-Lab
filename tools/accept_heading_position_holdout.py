@@ -113,7 +113,15 @@ def final_checks(result, spec):
     }
 
 
-def run(output_root, *, spec_path=None):
+def run(
+    output_root,
+    *,
+    spec_path=None,
+    preflight_fn=preflight,
+    execute_fn=execute,
+    audit_fn=audit,
+    input_checks_fn=input_checks,
+):
     spec = json.loads((SPEC if spec_path is None else spec_path).read_text())
     environment = {name: os.environ.get(name) for name in spec["environment"]}
     if environment != spec["environment"]:
@@ -121,7 +129,7 @@ def run(output_root, *, spec_path=None):
     for name, expected in spec["dependencies"].items():
         if digest(ROOT / name) != expected:
             raise ValueError("Prerequisite changed: " + name)
-    map_checks = preflight(spec)
+    map_checks = preflight_fn(spec)
     old = json.loads((ROOT / "configs/autonomy/heading_bias_application_v1.json").read_text())
     certificate = certificates(old)["positive"]
     folder = output_root / ("position-holdout-" + uuid.uuid4().hex)
@@ -161,7 +169,7 @@ def run(output_root, *, spec_path=None):
     print(folder, flush=True)
     with concurrent.futures.ProcessPoolExecutor(max_workers=3) as executor:
         futures = {
-            executor.submit(execute, t, spec, certificate, folder / t["id"]): t
+            executor.submit(execute_fn, t, spec, certificate, folder / t["id"]): t
             for t in spec["tasks"]
         }
         for future in concurrent.futures.as_completed(futures):
@@ -184,10 +192,10 @@ def run(output_root, *, spec_path=None):
         row = rows[task["id"]]
         (folder / task["id"]).mkdir(exist_ok=True)
         try:
-            audit(row, task)
+            audit_fn(row, task)
             if "physical_manifest" in row:
                 manifest = json.loads(Path(row["physical_manifest"]).read_text())
-                row["checks"].update(input_checks(manifest, spec, task))
+                row["checks"].update(input_checks_fn(manifest, spec, task))
                 row["status"] = "CASE_PASS" if all(row["checks"].values()) else "CASE_FAIL"
         except Exception as error:
             row.update(status="CASE_FAIL", audit_error=repr(error))
@@ -201,13 +209,17 @@ def run(output_root, *, spec_path=None):
         same = {}
         if "physical_manifest" in a and "physical_manifest" in b:
             x, y = Path(a["physical_manifest"]).parent, Path(b["physical_manifest"]).parent
-            same = {n: (x / n).read_bytes() == (y / n).read_bytes() for n in MAIN_FILES}
+            same = {
+                n: (x / n).read_bytes() == (y / n).read_bytes()
+                for n in spec.get("main_trace_files", MAIN_FILES)
+            }
         pairs.append(
             {
                 "case": task["id"],
                 "baseline": task["paired_baseline"],
                 "files_bit_identical": same,
-                "passed": len(same) == 4 and all(same.values()),
+                "passed": len(same) == len(spec.get("main_trace_files", MAIN_FILES))
+                and all(same.values()),
             }
         )
     result["no_control_authority_pairs"] = pairs

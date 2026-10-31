@@ -10,7 +10,11 @@ import zipfile
 from pathlib import Path
 
 from navigation.benchmark import ROOT
-from navigation.heading_shadow import CORRELATED_POSITION_MODEL, POSITION_MODEL
+from navigation.heading_shadow import (
+    CORRELATED_POSITION_MODEL,
+    GUARDED_POSITION_MODEL,
+    POSITION_MODEL,
+)
 from navigation.heading_shadow_transport import NUMERIC_ONLY_MODEL
 from tools.accept_heading_bias_application import certificates
 from tools.accept_heading_bias_failure import records, run_case
@@ -36,17 +40,17 @@ def monitor_checks(events, report, log, task, reference_count):
     failure = task.get("expected_failure")
     seed_model = (
         "POSITION_IMU_CORRELATED_GLS_SEED_V2"
-        if cfg["monitor"]["model"] == CORRELATED_POSITION_MODEL
+        if cfg["monitor"]["model"] in (CORRELATED_POSITION_MODEL, GUARDED_POSITION_MODEL)
         else "POSITION_IMU_CURVATURE_SEED_V1"
     )
     envelope_origin = (
         "CORRELATED_POSITION_IMU_SEED_NOT_COARSE_ALIGNMENT"
-        if cfg["monitor"]["model"] == CORRELATED_POSITION_MODEL
+        if cfg["monitor"]["model"] in (CORRELATED_POSITION_MODEL, GUARDED_POSITION_MODEL)
         else "POSITION_IMU_SEED_NOT_FIRST_PACKET_ACCELEROMETER"
     )
     checks = {
         "explicit_position_seed_numeric_model": cfg["monitor"]["model"]
-        in (POSITION_MODEL, CORRELATED_POSITION_MODEL)
+        in (POSITION_MODEL, CORRELATED_POSITION_MODEL, GUARDED_POSITION_MODEL)
         and report["execution_model"] == NUMERIC_ONLY_MODEL,
         "required_windows_exactly_once": ends == task["required_window_ends_s"]
         and len({e["metadata"]["job_id"] for e in accepted}) == len(accepted),
@@ -109,7 +113,7 @@ def monitor_checks(events, report, log, task, reference_count):
             <= cfg["monitor"]["decision"]["maximum_whitened_residual_rms"]
             for e in accepted
         )
-        if cfg["monitor"]["model"] == CORRELATED_POSITION_MODEL:
+        if cfg["monitor"]["model"] in (CORRELATED_POSITION_MODEL, GUARDED_POSITION_MODEL):
             checks["correlated_seed_explicit_origin_and_convergence"] = all(
                 e["identification"]["local_envelope_origin"]
                 == "CORRELATED_POSITION_IMU_SEED_NOT_COARSE_ALIGNMENT"

@@ -114,11 +114,15 @@ class EstimatedNavigationStream:
         self.reference_trace = self.shadow_trace = None
         self.shadow_log = None
         self.shadow_callback_max_wall_s = 0.0
+        self.shadow_uses_delivered_position = False
         if "heading_shadow" in protocol:
-            from navigation.heading_shadow import validate_shadow
+            from navigation.heading_shadow import GUARDED_POSITION_MODEL, validate_shadow
 
             self.shadow_sensor, self.heading_shadow = validate_shadow(
                 protocol["heading_shadow"], activate=True
+            )
+            self.shadow_uses_delivered_position = (
+                protocol["heading_shadow"]["monitor"]["model"] == GUARDED_POSITION_MODEL
             )
             if "logging" in protocol["heading_shadow"]:
                 from navigation.heading_shadow_log import ProcessShadowLog
@@ -291,7 +295,8 @@ class EstimatedNavigationStream:
                 if heading_record is not None:
                     self.heading_trace.write(json.dumps(heading_record) + "\n")
                     self.heading_trace.flush()  # Also retain the rejected heading packet.
-            self._observe_heading_shadow(packet, context)
+            if not self.shadow_uses_delivered_position:
+                self._observe_heading_shadow(packet, context)
             backup_fix = None
             if self.backup_sensor is not None and step.step_index % aiding_stride == 0:
                 backup_fix, backup_record = self.backup_sensor.sample(
@@ -304,6 +309,8 @@ class EstimatedNavigationStream:
                 self.transport_trace.write(json.dumps(transport_record) + "\n")
                 self.transport_trace.flush()
                 measurement, position, heading = packet.imu, packet.position, packet.heading
+            if self.shadow_uses_delivered_position:
+                self._observe_heading_shadow(packet, context)
             if self.recovery is not None:
                 observation = self.recovery.process(packet, backup_fix, initial=self.count == 0)
                 if self.recovery.pending_event is not None:
@@ -471,6 +478,11 @@ class EstimatedNavigationStream:
                                              "UNAVAILABLE_PROCESSING_ERROR",
                                              "Shadow log did not drain")
             self.journal.manifest["heading_shadow_report"] = self.heading_shadow.report()
+            self.journal.manifest["heading_shadow_report"]["position_input_stage"] = (
+                "MAIN_DELIVERED_POSITION_AFTER_TRANSPORT"
+                if getattr(self, "shadow_uses_delivered_position", False)
+                else "RAW_POSITION_BEFORE_TRANSPORT"
+            )
             self.journal.manifest["heading_shadow_report"]["maximum_stream_callback_wall_s"] = (
                 self.shadow_callback_max_wall_s
             )

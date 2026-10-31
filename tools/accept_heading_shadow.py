@@ -23,7 +23,7 @@ from tools.design_heading_calibration import digest
 SPEC = ROOT / "configs/autonomy/heading_shadow_v1.json"
 
 
-def audit_reference(folder, config):
+def audit_reference(folder, config, *, observation_horizon_s=None):
     states = {0.0: 0.0}
     with (folder / "samples.csv").open(newline="", encoding="utf-8") as stream:
         for row in csv.DictReader(stream):
@@ -36,6 +36,13 @@ def audit_reference(folder, config):
     rows = records(folder / "heading-reference.jsonl")
     manifest = json.loads((folder / "manifest.json").read_text())
     last_time = manifest["duration_s"] - manifest["estimated_protocol"]["imu_dt_s"]
+    if observation_horizon_s is not None:
+        if (
+            not math.isfinite(observation_horizon_s)
+            or not 0 <= observation_horizon_s <= manifest["duration_s"]
+        ):
+            raise ValueError("Reference audit horizon must be within planned duration")
+        last_time = observation_horizon_s
     expected_count = math.floor((last_time + 1e-9) / config["period_s"]) + 1
     checks = []
     for row in rows:
@@ -67,6 +74,8 @@ def audit_reference(folder, config):
             for index, row in enumerate(rows)
         ),
         "reference_samples": len(rows),
+        "expected_reference_samples": expected_count,
+        "observation_horizon_s": last_time,
         "scope": "RECONSTRUCTED_FROM_COMMITTED_PHYSICAL_CSV_AND_SEPARATE_RNG",
     }
 

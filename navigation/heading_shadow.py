@@ -13,6 +13,7 @@ from navigation.heading_reference_sensor import SOURCE, HeadingReference, Simula
 MODEL = "ALARM_ONLY_HEADING_SHADOW_V1"
 POSITION_MODEL = "ALARM_ONLY_HEADING_SHADOW_POSITION_SEED_V2"
 CORRELATED_POSITION_MODEL = "ALARM_ONLY_HEADING_SHADOW_CORRELATED_POSITION_SEED_V3"
+GUARDED_POSITION_MODEL = "ALARM_ONLY_HEADING_SHADOW_DELIVERED_POSITION_GUARD_V4"
 
 
 def compute_heading_window(config, samples, reference_samples, start):
@@ -30,7 +31,7 @@ def compute_heading_window(config, samples, reference_samples, start):
     references = {round(time - start, 9): yaw for time, yaw in reference_samples}
     started = perf_counter()
     blocks = preintegrate_gyro(rebased, config["window_s"], config["calibration"])
-    if config["model"] == CORRELATED_POSITION_MODEL:
+    if config["model"] in (CORRELATED_POSITION_MODEL, GUARDED_POSITION_MODEL):
         from navigation.heading_position_gls_seed import identify_correlated_seeded
 
         fit = identify_correlated_seeded(
@@ -62,6 +63,7 @@ class HeadingShadow:
             MODEL,
             POSITION_MODEL,
             CORRELATED_POSITION_MODEL,
+            GUARDED_POSITION_MODEL,
         ):
             raise ValueError("Unknown alarm-only shadow configuration")
         for name in ("primary_epoch", "reference_epoch"):
@@ -119,6 +121,21 @@ class HeadingShadow:
         elif abs(t - self.last_time - self.config["imu_period_s"]) > 1e-9:
             return self.fail(t, "UNAVAILABLE_RAW_TIMELINE", "Missing or repeated IMU packet")
         self.last_time = t
+        if self.config["model"] == GUARDED_POSITION_MODEL:
+            aid = self.config["calibration"]["sample_period_s"]
+            if abs(t / aid - round(t / aid)) < 1e-8 and packet.position is None:
+                return self.fail(
+                    t, "UNAVAILABLE_POSITION_AID", "Scheduled delivered position missing"
+                )
+            if packet.position is not None and (
+                abs(packet.position.time_s - t) > 1e-9
+                or packet.position.source != "SIMULATED_POSITION_FIX"
+            ):
+                return self.fail(
+                    t,
+                    "UNAVAILABLE_POSITION_TIMESTAMP_OR_SOURCE",
+                    "Delivered position is not current",
+                )
         if (
             packet.position is not None
             and (packet.position.time_s != t or packet.position.source != "SIMULATED_POSITION_FIX")

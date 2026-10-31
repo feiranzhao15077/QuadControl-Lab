@@ -402,3 +402,17 @@ No default activation, new long-pressure certification or forest traversal claim
 See the [algorithm/protocol](heading_position_gls_protocol.md),
 [post-audit rationale](heading_position_gls_reaudit.md) and
 [delivery](heading_position_gls_delivery.md).
+
+Optional V4 observes the main-delivered position after transport and latches on
+missing or invalid scheduled aids before accepting old work. A 134.5 s / 10.5 m
+preplanned turning-route study retained six physical runs: four completed, two
+refused persistent loss at the unchanged primary 62.105 s stale guard. Both
+monitors invalidated at 62.000 s; a returned fix did not auto-rearm. All 41 required
+windows and three full five-file main-trace pairs passed; peak sidecar callback
+was 1.2188 ms. The original manifest remains FAIL for float-equality and truncated
+reference-count audit assumptions; a separate read-only post-audit passes, with
+all raw/runtime bytes intact, no retry and no numerical flight threshold change.
+99 unique related tests passed. Four-second conclusion expiry still leaves gaps
+with the five-second evaluation cadence; no continuous-availability, unknown-map,
+automatic recovery or real-flight claim. See the [route protocol](heading_shadow_route_protocol.md),
+[post-audit](heading_shadow_route_reaudit.md) and [delivery](heading_shadow_route_delivery.md).
