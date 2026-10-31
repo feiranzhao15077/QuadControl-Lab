@@ -2,6 +2,12 @@
 
 *A modular, deterministic quadrotor flight-control simulation and architecture study.*
 
+This branch now develops a sensor-driven autonomous-flight simulator alongside
+the frozen control-study baseline. The current product direction is an interactive
+Python/Unity flight laboratory: live mission execution, explicit task admission,
+then bounded disturbance robustness. See the
+[current direction](docs/navigation/development_direction.md).
+
 Autonomy/Unity development is on this experimental branch. See the
 [navigation overview](docs/navigation/README.md) and
 [GitHub delivery notes](docs/navigation/github_delivery.md) for source, reproducibility
@@ -50,7 +56,7 @@ Build a maintainable four-rotor control laboratory that can support:
 - clear separation between truth, measurement, estimation, and control;
 - future extensions such as full-state estimation and position control through separately reviewed phases.
 
-## 🏗️ Architecture
+## 🏗️ Frozen control-study architecture
 
 ```mermaid
 flowchart TB
@@ -82,9 +88,23 @@ The two observation paths are explicit and mutually selected:
 - `IDEAL_BENCHMARK`: committed truth → benchmark observation → consumer adapter.
 - `ESTIMATED`: `IdealImu` → `ImuMeasurement` → `MinimalAttitudeEstimator` → estimated observation → consumer adapter.
 
-`ESTIMATED` currently supports an attitude/rate inner-loop consumer only. It does not provide valid position or velocity.
+`ESTIMATED` in this historical attitude loop supports an attitude/rate inner-loop consumer only. It does not provide valid position or velocity. The autonomy branch uses a separate navigation estimator; see the navigation overview above.
 
-## ✅ Current capabilities
+## ✅ Current autonomy branch capabilities
+
+- Python owns the formal plant and fixed-step simulation clock; Unity displays committed poses.
+- Simulated IMU, local position and heading aiding feed a separate navigation estimator.
+- Observed-map planning, static/forest obstacle avoidance and complete takeoff/landing missions.
+- Explicit estimator rejection, bounded delayed position fusion and optional simulated backup landing.
+- Optional heading monitoring and fresh-record rebuilding, with no flight-control authority.
+- Recorded flight/monitor replay and a live guarded L2 forest mission entry point.
+- Auditable source snapshots, deterministic comparisons and retained failed experiments.
+
+These capabilities have distinct assumptions and acceptance limits; consult the
+[navigation evidence index](docs/navigation/README.md). They are not one combined
+hardware-ready or continuously available flight stack.
+
+The following capabilities describe the frozen attitude-control study:
 
 - Four-rotor rigid-body dynamics simulation.
 - Fixed-step simulation clock and RK4 integration.
@@ -95,9 +115,9 @@ The two observation paths are explicit and mutually selected:
 - Deterministic IDEAL benchmark experiments.
 - ESTIMATED attitude inner-loop observation and controller-boundary validation.
 
-## 🚧 Explicit limits
+## 🚧 Frozen attitude-study limits
 
-The current project does not implement:
+The original attitude-only baseline does not implement:
 
 - EKF or full-state estimation;
 - position or velocity estimator;
@@ -106,7 +126,7 @@ The current project does not implement:
 - a production sensor latency/dropout model;
 - a real-flight safety or stability guarantee.
 
-The `QuadState` carried by a partial estimated observation is a structural carrier. Invalid fields are not truth, zero-filled estimates, or benchmark fallback values.
+The `QuadState` carried by a partial estimated observation is a structural carrier. Invalid fields are not truth, zero-filled estimates, or benchmark fallback values. Later autonomy development uses a separate explicit navigation-estimation path; the frozen attitude estimator remains unchanged.
 
 ## 🧪 Validation
 

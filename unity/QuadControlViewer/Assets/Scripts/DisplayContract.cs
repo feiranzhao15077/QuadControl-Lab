@@ -33,6 +33,7 @@ namespace QuadControl.Viewer
         public string request_id;
         public bool accepted;
         public string reason;
+        public string run_reason;
         public HeadingMonitorDisplay heading_monitor;
         public bool heading_monitor_valid;
     }

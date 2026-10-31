@@ -180,7 +180,7 @@ namespace QuadControl.Viewer
         {
             if (online)
             {
-                connection.Send(action, current?.run_id);
+                connection.Send(action, current?.run_id ?? connection.LastRunId);
                 return;  // The local viewer cannot change the authoritative live clock.
             }
             if (action == "reset") ResetRecording();
@@ -271,6 +271,7 @@ namespace QuadControl.Viewer
             else if (online && age >= .2) state = "STALE / pose held";
             if (state == "COMPLETED" && current.mission_state == "FAILED")
                 state = "MISSION FAILED / replay complete";
+            if (current.mode == "LIVE_ESTIMATED_AUTONOMY") state += " / " + current.mission_state;
             Set("status", state);
             bool observedMap = !string.IsNullOrEmpty(current.world_sha256)
                 && worldDisplay.Scene.map_source == "SENSOR_OBSERVED_MAP_WITH_AUDIT_TRUTH";
@@ -295,6 +296,8 @@ namespace QuadControl.Viewer
             Set("time", $"{current.sim_time_s:F3} s    /    state {current.state_index}");
             if (current.heading_monitor_valid && current.heading_monitor != null && current.heading_monitor.operation_mode == "SENSOR_RECOMPUTE")
                 Set("mode", "RECORDED FLIGHT / MONITOR RECOMPUTE. Aircraft follows committed states; the rebuild button controls monitoring only.");
+            if (current.mode == "LIVE_ESTIMATED_AUTONOMY")
+                Set("mode", "LIVE AUTONOMOUS FLIGHT / L2 forest. Python runs noisy sensor estimation, observed-map planning and flight control. Pause holds simulation time; Reset starts a new simulation.");
             Set("position", current.position_valid ? VectorText(current.position_enu_m) : "NOT RECORDED");
             Set("velocity", current.velocity_valid ? VectorText(current.velocity_enu_mps) : "NOT RECORDED");
             double[] q = current.attitude_wxyz;
@@ -318,7 +321,9 @@ namespace QuadControl.Viewer
             }
             Set("source", navigation + map + $"Body pose: {current.attitude_source}\nFeedback: {current.observation_source}\n"
                 + $"Source: {Path.GetFileName(current.source_label)}\nRun: {current.run_id}");
-            Set("reply", online ? connection.LastReply : "Recorded states / playback clock only");
+            Set("reply", online ? current.playback_state == "FAILED"
+                ? "Flight failed: " + current.run_reason : connection.LastReply
+                : "Recorded states / playback clock only");
         }
 
         private bool CanRequestMonitorRebuild()

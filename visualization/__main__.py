@@ -19,8 +19,8 @@ from visualization.transport import DisplayServer
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class ResetRun(Exception):
-    pass
+class ResetRun(KeyboardInterrupt):
+    """Operator reset interrupts a numerical run; it is not a flight failure."""
 
 
 class ViewerSession:
@@ -43,6 +43,12 @@ class ViewerSession:
         self.monitor_replay = None
         self.recompute_enabled = getattr(args, "monitor_recompute", False)
         self.playback_rate = getattr(args, "playback_rate", 1.0)
+        self.live_case = getattr(args, "live_mission", None)
+        self.live_flight = None
+        self.terminal_state = "COMPLETED"
+        self.terminal_reason = ""
+        if self.live_case and (self.source or self.recompute_enabled or args.attitude_step):
+            raise ValueError("Live mission cannot be combined with replay or attitude benchmark")
         if self.recompute_enabled and (
             self.source is None or self.source.path.name != "trajectory.csv"
         ):
@@ -52,10 +58,20 @@ class ViewerSession:
 
     def publish(self) -> None:
         if self.current is None:
+            if self.completed and self.live_case:
+                self.server.publish({
+                    "schema": SCHEMA, "kind": "run_status", "run_id": self.run_id,
+                    "mode": "LIVE_ESTIMATED_AUTONOMY", "playback_state": "FAILED",
+                    "reason": self.terminal_reason[:1000],
+                })
+                self._heartbeat = time.monotonic()
             return
         self.sequence += 1
-        state = "COMPLETED" if self.completed else "PAUSED" if self.paused else "RUNNING"
-        label = str(self.source.path) if self.source else "LIVE / FIXED ATTITUDE BENCHMARK"
+        state = self.terminal_state if self.completed else "PAUSED" if self.paused else "RUNNING"
+        label = (
+            str(self.source.path) if self.source else "LIVE / " + self.live_case
+            if self.live_case else "LIVE / FIXED ATTITUDE BENCHMARK"
+        )
         message = self.current.frame(
             run_id=self.run_id,
             sequence=self.sequence,
@@ -64,9 +80,12 @@ class ViewerSession:
             playback_state=state,
             mode="MONITOR_REPLAY"
             if self.monitor_replay is not None
+            else "LIVE_ESTIMATED_AUTONOMY"
+            if self.live_case
             else "REPLAY"
             if self.source
             else "LIVE_TRUTH_BENCHMARK",
+            run_reason=self.terminal_reason,
         )
         if self.monitor_replay is not None:
             message["heading_monitor"] = self.monitor_replay.snapshot(self.current.sim_time_s)
@@ -148,7 +167,7 @@ class ViewerSession:
                 )
             if valid and action == "reset":
                 self.paused = True
-                raise ResetRun
+                raise ResetRun("explicit Viewer reset ended the numerical run")
             self.publish()
 
     def wait_boundary(self, target_time: float) -> None:
@@ -168,6 +187,8 @@ class ViewerSession:
         # This callback observes x_(k+1); pause commands stop before the next step.
         self.current = sample
         assert self.journal is not None
+        if self.live_case and self.journal.count == 0:
+            self.journal.manifest["position_missing"] = not bool(sample.position_enu_m)
         self.journal.sample(sample)
         if sample.sim_time_s + 1e-12 >= self._next_display:
             self.publish()
@@ -181,14 +202,22 @@ class ViewerSession:
             (ROOT / "configs/quad_params.yaml").read_bytes()
             + (ROOT / "configs/simulation_params.yaml").read_bytes(),
         ).hexdigest()
+        if self.live_case:
+            from visualization.live_autonomy import LiveAutonomyFlight
+
+            self.live_flight = LiveAutonomyFlight(self.live_case)
+            self._configuration_hash = self.live_flight.configuration_sha256
         while not self.stop.is_set():
             self.run_id = f"viewer-{uuid.uuid4().hex}"
             self.sequence, self._next_display = 0, 0.0
             self._seen.clear()
             self.completed = False
+            self.terminal_state, self.terminal_reason = "COMPLETED", ""
             self.current = (
                 self.source.samples[0]
                 if self.source
+                else None
+                if self.live_case
                 else PoseSample(
                     0,
                     0.0,
@@ -204,16 +233,26 @@ class ViewerSession:
                 root=ROOT,
                 output_root=self.args.output_root,
                 run_id=self.run_id,
-                mode="REPLAY" if self.source else "LIVE_TRUTH_BENCHMARK",
+                mode="REPLAY" if self.source else "LIVE_ESTIMATED_AUTONOMY"
+                if self.live_case else "LIVE_TRUTH_BENCHMARK",
             )
             self.journal.manifest.update(
                 input_artifact_sha256=self.source.sha256 if self.source else None,
                 input_artifact_path=str(self.source.path) if self.source else None,
                 duration_s=self.args.duration,
                 attitude_step=self.args.attitude_step,
-                benchmark_only=True,
-                position_missing=not bool(self.current.position_enu_m),
+                benchmark_only=not bool(self.live_case),
+                position_missing=self.current is None or not bool(self.current.position_enu_m),
             )
+            if self.live_case:
+                self.journal.manifest.update(
+                    duration_s=None,
+                    live_mission_case=self.live_case,
+                    configuration_sha256=self._configuration_hash,
+                    simulation_clock_authority="FORMAL_PYTHON_PLANT",
+                    pause_semantics="HOLD_AT_COMMITTED_BOUNDARY_NO_WALL_TIME_SENSOR_AGING",
+                    reset_semantics="INTERRUPT_NUMERICAL_RUN_AND_CREATE_FRESH_PAUSED_RUN",
+                )
             try:
                 if self.recompute_enabled:
                     from visualization.monitor_replay import SensorMonitorReplay
@@ -233,8 +272,23 @@ class ViewerSession:
                     flush=True,
                 )
                 self.publish()
-                self.wait_boundary(0.0)
-                if self.source:
+                if not self.live_case:
+                    self.wait_boundary(0.0)
+                if self.live_case:
+                    # First frame is the real first 1 ms commit; no fabricated preview pose.
+                    result = self.live_flight.run(
+                        on_sample=self.accept, output_folder=self.journal.path / "flight"
+                    )
+                    if self.current is None and result["status"] == "COMPLETED":
+                        result = {
+                            **result, "status": "FAILED", "reason": "No plant state committed"
+                        }
+                    self.journal.manifest["live_flight_result"] = result
+                    self.terminal_state = (
+                        "COMPLETED" if result["status"] == "COMPLETED" else "FAILED"
+                    )
+                    self.terminal_reason = result.get("reason", "")
+                elif self.source:
                     for sample in self.source.samples:
                         self.wait_boundary(sample.sim_time_s)
                         if self.monitor_replay is not None:
@@ -247,7 +301,7 @@ class ViewerSession:
                         attitude_step=self.args.attitude_step,
                     )
                 self.completed = True
-                self.finish_journal("COMPLETED")
+                self.finish_journal(self.terminal_state, self.terminal_reason)
                 self.journal = None
                 self.publish()
                 if self.args.once:
@@ -286,13 +340,17 @@ def main() -> None:
     export.add_argument("source", type=Path)
     export.add_argument("destination", type=Path)
     export.add_argument("--rate", type=float, default=50.0)
-    serve = sub.add_parser("serve", help="replay an artifact or stream the live truth benchmark")
+    serve = sub.add_parser("serve", help="replay an artifact or stream a running Python flight")
     serve.add_argument("--source", type=Path, help="omit to run the real Python plant")
     serve.add_argument("--port", type=int, default=5057)
     serve.add_argument("--autoplay", action="store_true")
     serve.add_argument("--duration", type=float, default=10.0)
     serve.add_argument("--attitude-step", action="store_true")
-    serve.add_argument("--once", action="store_true", help="exit after one completed run")
+    serve.add_argument("--once", action="store_true", help="exit after one terminal run")
+    serve.add_argument(
+        "--live-mission", choices=("forest_l2_medium",),
+        help="run the guarded estimated L2 forest mission, not an artifact replay",
+    )
     serve.add_argument(
         "--monitor-recompute",
         action="store_true",
@@ -315,7 +373,10 @@ def main() -> None:
     server.start()
     print(f"Viewer listening at 127.0.0.1:{server.port}; Ctrl+C stops.", flush=True)
     try:
-        ViewerSession(args, server).run()
+        session = ViewerSession(args, server)
+        session.run()
+        if session.completed and session.terminal_state == "FAILED":
+            raise SystemExit(1)
     except KeyboardInterrupt:
         pass
     finally:

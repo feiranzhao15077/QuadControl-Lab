@@ -19,6 +19,7 @@ namespace QuadControl.Viewer
         public string Status { get; private set; } = "Offline replay";
         public string LastReply { get; private set; } = "";
         public bool Connected { get; private set; }
+        public string LastRunId { get; private set; } = "";
         private volatile bool rebuildPending;
         private string rebuildRequestId, rebuildRunId;
         public bool RebuildPending => rebuildPending;
@@ -116,9 +117,18 @@ namespace QuadControl.Viewer
                                     : "Rebuild rejected: " + frame.reason;
                             }
                         }
+                        else if (frame.kind == "run_status" && frame.schema == DisplayContract.Schema
+                            && frame.mode == "LIVE_ESTIMATED_AUTONOMY" && frame.playback_state == "FAILED"
+                            && !string.IsNullOrEmpty(frame.run_id) && frame.reason != null && frame.reason.Length <= 1000)
+                        {
+                            LastRunId = frame.run_id;
+                            Status = "Flight failed before first commit: " + frame.reason;
+                            LastReply = Status;
+                        }
                         else if (DisplayContract.Validate(frame))
                             lock (gate)
                             {
+                                LastRunId = frame.run_id;
                                 latest = frame;
                                 var m = frame.heading_monitor_valid ? frame.heading_monitor : null;
                                 if (frame.run_id != rebuildRunId && rebuildPending)
@@ -151,6 +161,7 @@ namespace QuadControl.Viewer
             if (worker != null && worker.IsAlive) worker.Join(1200);
             worker = null;
             Connected = false;
+            LastRunId = "";
             rebuildPending = false;
             rebuildRequestId = rebuildRunId = null;
             RebuildReply = "";

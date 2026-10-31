@@ -1,0 +1,10 @@
+{
+  "protocol_id": "live-mission-viewer-readonly-audit-v2",
+  "runtime_protocol_sha256": "b0ac8edadc1f56ac3322d797d83bae32ab1a1fd899f5416a0bb3dca3517f4934",
+  "scope": "READ_ONLY_AUDITOR_CORRECTION_NOT_NEW_FLIGHT_OR_RUNTIME_CHANGE",
+  "maximum_timestamp_serialization_error_s": 1e-12,
+  "existing_viewer_time_error_limit_s": 1e-06,
+  "reason": "Unity JsonUtility can serialize a double millisecond such as 0.14100000000000001 as 0.141. Exact Python float equality was an auditor defect. The 1e-12 s review limit is stricter than the pre-existing Viewer 1e-6 s display gate; complete physical state bytes, physics clock and all physical/numerical acceptance gates remain unchanged.",
+  "history": "Attempt 1 retains Editor FAIL for a Unity Connect TLS error. Attempt 2 retains Editor PASS but original orchestration audit FAIL at exact float comparison. Review creates a separate exclusive result and preserves both original records.",
+  "source_review": "Before modifying the read-only auditor, all original runtime files were checked against both run snapshots and recorded in runtime-source-close-review.json. Historical review validates those manifest/archive hashes and every archived source byte."
+}

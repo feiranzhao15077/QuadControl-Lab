@@ -1,0 +1,161 @@
+{
+  "status": "LIVE_ESTIMATED_FOREST_VIEWER_POSTAUDIT_PASS",
+  "scope": "USED_SCENE_LIVE_FORMAL_PLANT_AND_EDITOR_INTEGRATION_NOT_NEW_INDEPENDENT_FLIGHT_OR_REAL_TIME_CERTIFICATION",
+  "output": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-live-autonomy-viewer\\attempts\\live-viewer-40d4a427b04048838d1c902621f577e2",
+  "unity": {
+    "status": "PASS",
+    "unity_version": "6000.3.15f1",
+    "checks": [
+      "Real estimated first commit shown paused in authoritative 17-tree forest",
+      "Actual Pause holds committed state and sensor clock while UI continues",
+      "Reset creates a new run identity and a new paused physical/estimator instance",
+      "Fresh live mission displays takeoff, sensor-map navigation, landing and completion"
+    ],
+    "errors": [],
+    "phases": [
+      "READY",
+      "TAKEOFF",
+      "HOVER",
+      "NAVIGATE",
+      "REPLAN",
+      "LAND",
+      "COMPLETED"
+    ]
+  },
+  "physical_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-live-autonomy-viewer\\attempts\\live-viewer-40d4a427b04048838d1c902621f577e2\\runs\\viewer-3901caf2e77d4390b45c9e043ecdc184\\flight\\estimated-nav-b6285c901f7444e0b43bb281aedfbbcc\\manifest.json",
+  "physical_state_sha256": "d6a041688bee3baa600b46ee002143eadd8799aa28636cf9611e59dcdcf07932",
+  "physical_samples": 255851,
+  "viewer_samples": 12964,
+  "displayed_map_revisions": 1189,
+  "maximum_display_position_error_m": 2.638415559226786e-07,
+  "maximum_display_attitude_error_rad": 9.357131909945375e-10,
+  "maximum_timestamp_serialization_error_s": 2.842170943040401e-14,
+  "audit_protocol_sha256": "0882bc7d53ca292629e64cf4382e1280af5298d5497f9c2febf1cd427e735db7",
+  "auditor_source_sha256": "35590b9ba905ad3637b61d26ddb90976f37ac4bf6581e675a045cc4c3860eef5",
+  "source_validation": "ARCHIVE_AND_RECORDED_CLOSE_REVIEW",
+  "physical_metrics": {
+    "tracking_rms_m": 0.016991119824318144,
+    "tracking_max_m": 0.04936632716744672,
+    "maximum_speed_mps": 0.17354361499981708,
+    "maximum_airborne_acceleration_mps2": 0.06775609556883697,
+    "maximum_tilt_deg": 0.3958378990161267,
+    "maximum_attitude_error_deg": 0.1985239807595552,
+    "maximum_pad_penetration_m": 0.0019613299999999972,
+    "landing_contact_speed_mps": 0.022461354895211803,
+    "maximum_continuous_saturation_s": 0.0,
+    "allocation_failures": 0,
+    "reference_speed_mps": 0.15,
+    "reference_acceleration_mps2": 0.052124011071076476,
+    "reference_jerk_mps3": 0.06116626147994123,
+    "arrival_error_m": 0.011310046365422384,
+    "arrival_speed_mps": 0.01868527141830553,
+    "hover_tail_rms_m": 0.009502582788847165,
+    "estimate_position_max_m": 0.008874214669250953,
+    "estimate_velocity_max_mps": 0.012532049545121566,
+    "estimate_attitude_max_deg": 0.11393904671830139,
+    "estimate_angular_velocity_max_radps": 0.004103279936806951,
+    "estimate_position_rms_m": 0.0024297930117532815,
+    "estimate_velocity_rms_mps": 0.0027058670594952527,
+    "estimate_attitude_rms_deg": 0.010211991650962532,
+    "quaternion_norm_error": 1.1102230246251565e-16,
+    "invalid_consumer_acceptances": 0,
+    "truth_fallback_count": 0,
+    "landing_final_rotor_speed_radps": 0.009964494990694487,
+    "landing_missing_contact_pads": 0
+  },
+  "physical_final": {
+    "time_s": 255.851,
+    "maximum_rotor_speed_radps": 0.009964494990694487,
+    "contact_pad_count": 4,
+    "speed_mps": 1.8158819290569372e-06
+  },
+  "all_viewer_and_physical_pose_rows_identical": true,
+  "physical_state_identical_to_previous_guarded_forest": true,
+  "runtime_sources_unchanged": true,
+  "screenshots": {
+    "00-first-commit.png": "7dcc3f7a27f33ed37bd6ded733d0168266749e6a7f6b77d11ea9509a0bdc91ce",
+    "01-paused.png": "130e28723e34d0f55f0c6994bd01a8080c4cf6f7d141c73beace8b5ff3eccb60",
+    "02-new-run.png": "d2205181130e04c01d8112500db129e7e240966222d859734234578bc20a94a8",
+    "03-completed.png": "ce6029e6c383076f765656718f91cbfddbdb0bb5d25a30f8b0a88ccc636b1a39",
+    "phase-HOVER.png": "f83a4eed9753884997a8603651a677688275e132f7af5c78cb689ab832f3bf30",
+    "phase-LAND.png": "79f5b2983e4b3fc5937cac342674b00a3094a4a87f08b8c3dfa77e1ba59284f5",
+    "phase-NAVIGATE.png": "68624c2cc4397e7ddf472ab415397ef0ed13dcd88d7a815e316c2454b246d9c0",
+    "phase-READY.png": "b7ccc392f20d57287ab0e47da30b65ed0f3a34c551d72c109b4303556914b42d",
+    "phase-REPLAN.png": "3b9f5b507769a3a153a0b24a412b261b334844676dc8f029b8e0b6d724349081",
+    "phase-TAKEOFF.png": "adf9e2bd83c3fa2822d2372c7260e0e63d7f97f3d6bf6bd8ff34451ec14de314"
+  },
+  "date": "2026-10-31",
+  "case_id": "forest_l2_medium",
+  "tests": {
+    "unique_related_python_passed": 26,
+    "new_python_tests": 13,
+    "ruff": "PASS",
+    "csharp_contract_frames": 501,
+    "csharp_axis_cases": 6,
+    "editor_preflight_exit_code": 0
+  },
+  "wall_time_s": 1068.984999999986,
+  "observed_simulation_to_wall_ratio": 0.23934012170423657,
+  "readonly_audit_source_archive": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-live-autonomy-viewer\\readonly-audit-v2-source.zip",
+    "sha256": "05e9b21b8de9eb2f17fd0781d3298c0d423ea8df3c59f5607dc410093299c238"
+  },
+  "attempts": [
+    {
+      "evidence": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-live-autonomy-viewer\\attempts\\live-viewer-9d704a986d6242be8a647c49f5bec378",
+      "editor_status": "FAIL",
+      "full_flight_status": "COMPLETED",
+      "diagnostic": {
+        "status": "NUMERICAL_AND_POSE_DIAGNOSTIC_PASS_EDITOR_VERDICT_REMAINS_FAIL",
+        "editor_status": "FAIL",
+        "external_error_count": 1,
+        "physical_status": "COMPLETED",
+        "physical_state_sha256": "d6a041688bee3baa600b46ee002143eadd8799aa28636cf9611e59dcdcf07932",
+        "physical_samples": 255851,
+        "viewer_and_physical_pose_csv_identical": true,
+        "unity_samples": 12991,
+        "maximum_display_position_error_m": 2.638415559226786e-07,
+        "maximum_display_attitude_error_rad": 9.357131909945375e-10,
+        "maximum_timestamp_serialization_error_s": 2.842170943040401e-14,
+        "timestamp_comparison_diagnostic_tolerance_s": 1e-12,
+        "all_runtime_sources_unchanged_at_review": true,
+        "elapsed_wall_s": 1078.7810000000172,
+        "physical_final": {
+          "time_s": 255.851,
+          "maximum_rotor_speed_radps": 0.009964494990694487,
+          "contact_pad_count": 4,
+          "speed_mps": 1.8158819290569372e-06
+        }
+      },
+      "orchestration": {
+        "errors": [],
+        "session_stopped": true,
+        "unity_exit_code": 1
+      }
+    },
+    {
+      "evidence": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-live-autonomy-viewer\\attempts\\live-viewer-40d4a427b04048838d1c902621f577e2",
+      "editor_status": "PASS",
+      "original_orchestration_status": "FAIL_EXACT_FLOAT_EQUALITY",
+      "readonly_audit_status": "PASS",
+      "orchestration": {
+        "errors": [],
+        "session_stopped": true,
+        "unity_exit_code": 0
+      },
+      "environment_change": "Removed inherited SSL_CERT_FILE and __CONDA_OPENSSL_CERT_FILE_SET only in the new process environment. TLS validation remained enabled; root cause not independently proven."
+    }
+  ],
+  "counts": {
+    "acceptance_invocations": 2,
+    "full_new_flights": 2,
+    "planned_reset_interrupted_trials": 2,
+    "physical_runs_retried_for_audit_bug": 0
+  },
+  "limitations": [
+    "Same known existing L2 scene/noise seed; not new independent acceptance.",
+    "Simulation pause/reset is numerical operation, not hardware flight recovery.",
+    "No real-time throughput, real GPS/camera/wind or hardware claim.",
+    "Original failed Editor/orchestration records remain unchanged; acceptance includes a separate read-only auditor correction."
+  ]
+}

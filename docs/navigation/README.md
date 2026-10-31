@@ -8,8 +8,14 @@ Python owns rigid-body state, actuator state, fixed-step integration and simulat
 Unity displays committed states and submits acknowledged UI requests. The existing
 MinimalAttitudeEstimator and frozen Phase 3.7 results remain unchanged.
 
+Current development connects the running guarded L2 forest mission to Unity,
+followed by measured simulation-performance work and interactive task admission.
+See the [current direction](development_direction.md) and
+[live mission operation](live_mission_viewer_delivery.md). The phase table below
+retains the historical gate structure and its individual evidence limits.
+
 The independent worktree is `E:\deepseekworks\QuadControl-Lab-v2-autonomy`, on
-`feat/autonomy-unity-viewer`. No automatic commit or push is authorized. The original
+`feat/autonomy-unity-viewer`. Commit/push follows explicit session authorization. The original
 source checkout and `E:\鏃犱汉鏈簎nity` are not development targets.
 
 | Phase | Dependency | Runnable increment | Current status |
@@ -435,3 +441,11 @@ The Unity Viewer now exposes monitor status and an explicit rebuild control for
 recorded-sensor recomputation. Aircraft poses remain the committed flight record;
 the new monitor record requires its own complete 20 s window. See
 [launch instructions and scope](viewer_monitor_recompute.md).
+
+The guarded L2 forest mission can now execute directly behind the Unity Viewer,
+with real first-commit preview and acknowledged pause/reset controls. Two new
+full flights retained the old complete physical digest; the second actual Editor
+check passed. A separate read-only audit fixes timestamp serialization equality,
+retaining the first cloud-service FAIL and original second orchestration FAIL.
+See [live mission delivery](live_mission_viewer_delivery.md) and
+[current priorities](development_direction.md).

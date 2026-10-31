@@ -1,0 +1,40 @@
+{
+  "protocol_id": "live-estimated-forest-viewer-development-v1",
+  "declared_before_live_acceptance": "2026-10-31",
+  "scope": "USED_SCENE_LIVE_FORMAL_PLANT_AND_EDITOR_INTEGRATION_NOT_NEW_INDEPENDENT_FLIGHT_OR_REAL_TIME_CERTIFICATION",
+  "case_id": "forest_l2_medium",
+  "baseline_summary": "results/autonomy/guarded_forest_l2_summary.json",
+  "dependencies": {
+    "configs/autonomy/guarded_forest_l2_v1.json": "1a44f58eab59a47a2bdd79a70f3f5a922f265d6b3e7433f54379c2f082d49a62",
+    "results/autonomy/guarded_forest_l2_summary.json": "9c291732314db6068989bb6e11207e1f149f8d9736d872e05fab73dd99264576"
+  },
+  "sequence": [
+    "First actual 1ms commit is the paused initial display, with no guessed pose.",
+    "Play then pause after 0.15s; committed index and pose must hold while Unity frames continue.",
+    "Explicit reset interrupts the numerical trial and creates a new paused physical/controller/estimator/map run.",
+    "Play the fresh run through existing noisy L2 forest takeoff, observed-space planning, goal arrival, landing, motor stop and completion."
+  ],
+  "maximum_display_position_error_m": 0.0001,
+  "maximum_display_attitude_error_rad": 0.0001,
+  "minimum_display_samples": 100,
+  "editor_wall_timeout_s": 1260,
+  "acceptance": [
+    "Actual Editor Play Mode, real UITK button submit events and advancing Player frame count.",
+    "Only ESTIMATED observations accepted by the formal control boundary; no truth fallback.",
+    "Full physical state digest exactly matches the pre-existing fixed-seed guarded L2 flight.",
+    "Viewer journal and formal-plant journal have identical complete pose CSV bytes.",
+    "Every observed Unity source pose/time matches a committed journal row; body transforms meet existing display tolerances.",
+    "Every displayed map identity exists in the physical scene log; actual forest is 17 trees, with multiple observed-map revisions.",
+    "Reset is RESET_ABORTED in the Viewer and INTERRUPTED in the plant, preserving both records.",
+    "Original physical, estimate, planning, clearance, landing and actuator gates remain unchanged.",
+    "Actual runtime source closure is archived and unchanged until audit."
+  ],
+  "failure_policy": "Retain every invocation and all raw failures. No seed replacement, numerical/physical threshold changes, fake completion or successful replay substitution. Diagnosed integration defects may produce explicitly new development attempts, with prior failures retained.",
+  "limitations": [
+    "Same existing scene/noise seed; not new independent autonomy holdout.",
+    "Wall-clock speed depends on CPU and rendering; pause stops simulation time, not a real aircraft.",
+    "Viewer telemetry disconnection is not the simulated mission command lease; it does not command emergency landing.",
+    "Recorded-monitor rebuild commands are unavailable in this live flight mode.",
+    "No real GNSS/camera, hardware, wind or dynamic obstacle validation."
+  ]
+}
