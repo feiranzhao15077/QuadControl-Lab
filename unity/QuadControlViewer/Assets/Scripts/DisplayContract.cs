@@ -33,6 +33,18 @@ namespace QuadControl.Viewer
         public string request_id;
         public bool accepted;
         public string reason;
+        public HeadingMonitorDisplay heading_monitor;
+        public bool heading_monitor_valid;
+    }
+
+    [Serializable]
+    public sealed class HeadingMonitorDisplay
+    {
+        public string schema, authority, model, status;
+        public double observed_time_s, record_origin_s, window_start_s, window_end_s;
+        public double window_s, maximum_result_age_s;
+        public bool available, latched, has_window, rebuild_allowed;
+        public string record_id, rebuild_phase, rebuild_block_reason, last_rejection, operation_mode;
     }
 
     [Serializable]
@@ -43,6 +55,8 @@ namespace QuadControl.Viewer
         public string run_id;
         public string request_id;
         public string action;
+        public string expected_record_id;
+        public string reason;
     }
 
     // Pure managed contract: also exercised without an Editor or graphics device.
@@ -79,9 +93,35 @@ namespace QuadControl.Viewer
                 && (string.IsNullOrEmpty(frame.mission_state) || !Vector(frame.reference_enu_m, 3, true)))
                 return false;
             if (!ValidWorldIdentity(frame.world_json, frame.world_sha256)) return false;
+            if (frame.heading_monitor_valid && (frame.heading_monitor == null
+                || !ValidMonitor(frame.heading_monitor, frame.sim_time_s))) return false;
             double norm = 0;
             foreach (double value in frame.attitude_wxyz) norm += value * value;
             return Math.Abs(Math.Sqrt(norm) - 1) <= 1e-6;
+        }
+
+        public static bool ValidMonitor(HeadingMonitorDisplay m, double now)
+        {
+            if (m == null) return true;
+            if (m.schema != "quadcontrol.heading-monitor-display.v1"
+                || m.authority != "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION"
+                || string.IsNullOrEmpty(m.model) || string.IsNullOrEmpty(m.status)
+                || string.IsNullOrEmpty(m.rebuild_phase) || string.IsNullOrEmpty(m.rebuild_block_reason)
+                || (m.operation_mode != "RECORDED_LOG" && m.operation_mode != "SENSOR_RECOMPUTE"
+                    && m.operation_mode != "LIVE_AUTONOMY")) return false;
+            double[] times = { m.observed_time_s, m.record_origin_s, m.window_start_s,
+                m.window_end_s, m.window_s, m.maximum_result_age_s };
+            foreach (double value in times) if (!Finite(value) || value < 0) return false;
+            if (m.observed_time_s > now + 1e-9 || m.record_origin_s > now + 1e-9
+                || m.window_s <= 0 || m.maximum_result_age_s <= 0) return false;
+            if (m.has_window && (m.window_start_s < m.record_origin_s - 1e-9
+                || m.window_end_s < m.window_start_s || m.window_end_s > now + 1e-9)) return false;
+            if (m.available && (m.latched || !m.has_window
+                || (m.status != "NO_CHANGE_EVIDENCE" && m.status != "HEADING_DISAGREEMENT")
+                || now - m.window_end_s > m.maximum_result_age_s + 1e-9)) return false;
+            if (m.rebuild_allowed && (m.operation_mode == "RECORDED_LOG" || !m.latched
+                || m.status != "UNAVAILABLE_POSITION_AID")) return false;
+            return true;
         }
 
         public static double[] Position(double[] enu)

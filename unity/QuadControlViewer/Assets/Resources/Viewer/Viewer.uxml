@@ -6,6 +6,15 @@
             <ui:Label name="title" text="Flight viewer" class="title" />
             <ui:Label name="status" text="Waiting for recorded state" class="status" />
             <ui:Label name="mode" class="mode" />
+            <ui:VisualElement name="monitorPanel" class="monitor-panel">
+                <ui:Label text="HEADING MONITOR / ALARM ONLY" class="eyebrow" />
+                <ui:Label name="monitorStatus" text="No monitor connected" class="monitor-status monitor-unknown" />
+                <ui:Label name="monitorRecord" text="Record: not available" class="monitor-detail" />
+                <ui:Label name="monitorWindow" text="Window: not available" class="monitor-detail" />
+                <ui:Label name="monitorRebuild" text="Rebuild: not requested" class="monitor-detail" />
+                <ui:Button name="rebuildMonitor" text="Rebuild monitor" class="monitor-rebuild" />
+                <ui:Label name="monitorHint" text="Connect a monitor source. This action never resets flight control." class="monitor-hint" />
+            </ui:VisualElement>
             <ui:Label text="SIMULATION TIME" class="section" />
             <ui:Label name="time" class="value" />
             <ui:Label text="POSITION / ENU · m" class="section" />

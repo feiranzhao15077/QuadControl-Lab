@@ -3,6 +3,8 @@ param(
     [switch]$Autoplay,
     [switch]$AttitudeStep,
     [switch]$Once,
+    [switch]$MonitorRecompute,
+    [double]$PlaybackRate = 1.0,
     [string]$Source,
     [int]$Port = 5057,
     [double]$Duration = 10.0
@@ -19,5 +21,7 @@ if (-not $Live) {
 if ($Autoplay) { $arguments += '--autoplay' }
 if ($AttitudeStep) { $arguments += '--attitude-step' }
 if ($Once) { $arguments += '--once' }
+if ($MonitorRecompute) { $arguments += '--monitor-recompute' }
+if ($PlaybackRate -ne 1.0) { $arguments += @('--playback-rate',$PlaybackRate) }
 Push-Location -LiteralPath $repoRoot
 try { & $python @arguments } finally { Pop-Location }

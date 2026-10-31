@@ -163,10 +163,13 @@ class RebuildableHeadingShadow(AsyncHeadingShadow):
             packet = replace(
                 packet, integrated_dt_s=0.0, delta_velocity_body_mps=None, delta_angle_body_rad=None
             )
-        events = [
-            {**event, **self.record_identity_fields()}
-            for event in super().observe(packet, reference)
-        ]
+        return self._annotate_events(super().observe(packet, reference))
+
+    def poll_current(self, time_s):
+        return self._annotate_events(super().poll_current(time_s))
+
+    def _annotate_events(self, events):
+        events = [{**event, **self.record_identity_fields()} for event in events]
         if self.rebuild_history and self.rebuild_verification is None:
             for event in events[:]:
                 if event.get("event") == "RESULT_ACCEPTED" and event["available"]:

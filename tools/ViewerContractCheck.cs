@@ -62,6 +62,30 @@ public static class ViewerContractCheck
 
     public static int Main(string[] args)
     {
+        var legacyInline = Sample("legacy", 1, 1, 1);
+        legacyInline.heading_monitor = new HeadingMonitorDisplay();
+        Require(DisplayContract.Validate(legacyInline), "Legacy inline empty monitor object rejected");
+        legacyInline.heading_monitor_valid = true;
+        Require(!DisplayContract.Validate(legacyInline), "Empty explicitly present monitor accepted");
+        var monitorFrame = Sample("monitor", 1, 1, 21);
+        monitorFrame.heading_monitor = new HeadingMonitorDisplay {
+            schema = "quadcontrol.heading-monitor-display.v1",
+            authority = "ALARM_ONLY_NO_CONTROL_OR_CERTIFICATE_ACTION", model = "test",
+            status = "NO_CHANGE_EVIDENCE", available = true, has_window = true,
+            observed_time_s = 20.8, window_start_s = 0, window_end_s = 20,
+            window_s = 20, maximum_result_age_s = 4, rebuild_phase = "NOT_REQUESTED",
+            rebuild_block_reason = "READ_ONLY_RECORDING", operation_mode = "RECORDED_LOG"
+        };
+        monitorFrame.heading_monitor_valid = true;
+        Require(DisplayContract.Validate(monitorFrame), "Valid monitor snapshot rejected");
+        monitorFrame.heading_monitor.rebuild_allowed = true;
+        Require(!DisplayContract.Validate(monitorFrame), "Recorded monitor granted a rebuild control");
+        monitorFrame.heading_monitor.rebuild_allowed = false;
+        monitorFrame.sim_time_s = 24.005;
+        Require(!DisplayContract.Validate(monitorFrame), "Expired availability accepted");
+        monitorFrame.heading_monitor.available = false;
+        monitorFrame.heading_monitor.status = "UNAVAILABLE_RESULT_AGE";
+        Require(DisplayContract.Validate(monitorFrame), "Explicit expired state rejected");
         Require(DisplayContract.ValidWorldIdentity("{}",
             "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"), "Valid world hash rejected");
         Require(!DisplayContract.ValidWorldIdentity("{ }",

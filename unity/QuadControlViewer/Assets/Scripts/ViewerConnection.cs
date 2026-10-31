@@ -19,6 +19,10 @@ namespace QuadControl.Viewer
         public string Status { get; private set; } = "Offline replay";
         public string LastReply { get; private set; } = "";
         public bool Connected { get; private set; }
+        private volatile bool rebuildPending;
+        private string rebuildRequestId, rebuildRunId;
+        public bool RebuildPending => rebuildPending;
+        public string RebuildReply { get; private set; } = "";
 
         public void Connect(int port)
         {
@@ -34,12 +38,22 @@ namespace QuadControl.Viewer
             lock (gate) { DisplayFrame result = latest; latest = null; return result; }
         }
 
-        public void Send(string action, string runId)
+        public void Send(string action, string runId, string expectedRecordId = null)
         {
             if (!Connected || string.IsNullOrEmpty(runId) || outgoing.Count >= 16) return;
             var command = new ViewerCommand {
-                action = action, run_id = runId, request_id = Guid.NewGuid().ToString("N")
+                action = action, run_id = runId, request_id = Guid.NewGuid().ToString("N"),
+                expected_record_id = expectedRecordId,
+                reason = action == "rebuild_monitor" ? "Explicit Unity Viewer request" : null
             };
+            if (action == "rebuild_monitor")
+            {
+                if (rebuildPending) return;
+                rebuildRequestId = command.request_id;
+                rebuildRunId = runId;
+                rebuildPending = true;
+                RebuildReply = "Waiting for rebuild request acknowledgment";
+            }
             outgoing.Enqueue(Encoding.UTF8.GetBytes(JsonUtility.ToJson(command)));
             LastReply = "Waiting for " + action + " acknowledgment";
         }
@@ -92,9 +106,33 @@ namespace QuadControl.Viewer
                         ReadExact(stream, data);
                         DisplayFrame frame = JsonUtility.FromJson<DisplayFrame>(Encoding.UTF8.GetString(data));
                         if (frame.kind == "ack")
+                        {
                             LastReply = frame.accepted ? "Command accepted" : "Rejected: " + frame.reason;
+                            if (frame.request_id == rebuildRequestId && frame.run_id == rebuildRunId)
+                            {
+                                rebuildPending = frame.accepted;
+                                RebuildReply = frame.accepted
+                                    ? "Request queued; awaiting monitor admission"
+                                    : "Rebuild rejected: " + frame.reason;
+                            }
+                        }
                         else if (DisplayContract.Validate(frame))
-                            lock (gate) latest = frame;
+                            lock (gate)
+                            {
+                                latest = frame;
+                                var m = frame.heading_monitor_valid ? frame.heading_monitor : null;
+                                if (frame.run_id != rebuildRunId && rebuildPending)
+                                { rebuildPending = false; RebuildReply = "Run changed; old request retired"; }
+                                else if (m != null && frame.run_id == rebuildRunId
+                                    && (m.rebuild_phase == "WARMUP" || m.rebuild_phase == "VALIDATED"
+                                        || m.rebuild_phase == "REJECTED"))
+                                {
+                                    rebuildPending = false;
+                                    RebuildReply = m.rebuild_phase == "WARMUP" ? "Rebuild started; collecting fresh data"
+                                        : m.rebuild_phase == "VALIDATED" ? "Fresh monitor record checked"
+                                        : "Rebuild rejected: " + m.last_rejection;
+                                }
+                            }
                         else throw new InvalidDataException("Rejected incompatible or invalid state");
                     }
                 }
@@ -113,6 +151,9 @@ namespace QuadControl.Viewer
             if (worker != null && worker.IsAlive) worker.Join(1200);
             worker = null;
             Connected = false;
+            rebuildPending = false;
+            rebuildRequestId = rebuildRunId = null;
+            RebuildReply = "";
             while (outgoing.TryDequeue(out _)) { }
             lock (gate) latest = null;
         }

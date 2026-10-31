@@ -41,3 +41,21 @@ Button:active { background-color: rgb(38, 115, 116); }
     border-width: 0;
 }
 .footnote { font-size: 11px; color: rgb(150, 168, 180); margin-top: 13px; white-space: normal; }
+.monitor-panel {
+    margin-top: 8px;
+    margin-bottom: 4px;
+    padding: 10px;
+    border-width: 1px;
+    border-color: rgb(48, 77, 86);
+    border-radius: 4px;
+    background-color: rgb(20, 34, 44);
+}
+.monitor-status { font-size: 16px; -unity-font-style: bold; white-space: normal; }
+.monitor-detail { font-size: 12px; color: rgb(184, 200, 207); white-space: normal; margin-top: 5px; }
+.monitor-hint { font-size: 11px; color: rgb(155, 179, 188); white-space: normal; margin-top: 5px; }
+.monitor-available { color: rgb(116, 222, 181); }
+.monitor-unavailable { color: rgb(247, 190, 114); }
+.monitor-alert { color: rgb(255, 133, 122); }
+.monitor-unknown { color: rgb(165, 184, 194); }
+.monitor-rebuild { margin-top: 9px; background-color: rgb(34, 105, 106); }
+.monitor-rebuild:disabled { background-color: rgb(38, 52, 61); color: rgb(142, 158, 166); }

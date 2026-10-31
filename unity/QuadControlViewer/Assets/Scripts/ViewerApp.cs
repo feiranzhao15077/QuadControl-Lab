@@ -51,6 +51,8 @@ namespace QuadControl.Viewer
             ui.Q<Button>("camera").clicked += () => following = !following;
             ui.Q<Button>("connect").clicked += Connect;
             ui.Q<Button>("layers").clicked += () => worldDisplay.SetDebugVisible(!worldDisplay.DebugVisible);
+            ui.Q<Button>("rebuildMonitor").clicked += RequestMonitorRebuild;
+            ui.Q<Button>("rebuildMonitor").SetEnabled(false);
             CreateWorld();
             LoadRecording();
         }
@@ -260,6 +262,7 @@ namespace QuadControl.Viewer
 
         private void RefreshLabels()
         {
+            RefreshMonitor();
             if (current == null)
             { Set("status", connection.Status); return; }
             double age = online ? Time.realtimeSinceStartupAsDouble - lastReceive : 0;
@@ -290,6 +293,8 @@ namespace QuadControl.Viewer
                     ? "Fixed-attitude research benchmark. No autonomous navigation or ground contact."
                     : "Orientation display only. Position was not recorded in this artifact.");
             Set("time", $"{current.sim_time_s:F3} s    /    state {current.state_index}");
+            if (current.heading_monitor_valid && current.heading_monitor != null && current.heading_monitor.operation_mode == "SENSOR_RECOMPUTE")
+                Set("mode", "RECORDED FLIGHT / MONITOR RECOMPUTE. Aircraft follows committed states; the rebuild button controls monitoring only.");
             Set("position", current.position_valid ? VectorText(current.position_enu_m) : "NOT RECORDED");
             Set("velocity", current.velocity_valid ? VectorText(current.velocity_enu_mps) : "NOT RECORDED");
             double[] q = current.attitude_wxyz;
@@ -314,6 +319,82 @@ namespace QuadControl.Viewer
             Set("source", navigation + map + $"Body pose: {current.attitude_source}\nFeedback: {current.observation_source}\n"
                 + $"Source: {Path.GetFileName(current.source_label)}\nRun: {current.run_id}");
             Set("reply", online ? connection.LastReply : "Recorded states / playback clock only");
+        }
+
+        private bool CanRequestMonitorRebuild()
+        {
+            return online && connection.Connected && !connection.RebuildPending && current != null
+                && Time.realtimeSinceStartupAsDouble - lastReceive < .2
+                && current.playback_state == "RUNNING" && current.heading_monitor_valid && current.heading_monitor != null
+                && current.heading_monitor.rebuild_allowed
+                && current.heading_monitor.operation_mode != "RECORDED_LOG";
+        }
+
+        private void RequestMonitorRebuild()
+        {
+            if (!CanRequestMonitorRebuild()) return;
+            connection.Send("rebuild_monitor", current.run_id, current.heading_monitor.record_id);
+            RefreshMonitor();
+        }
+
+        private void RefreshMonitor()
+        {
+            var button = ui.Q<Button>("rebuildMonitor");
+            button.SetEnabled(CanRequestMonitorRebuild());
+            var m = current != null && current.heading_monitor_valid ? current.heading_monitor : null;
+            bool fresh = !online || (connection.Connected && Time.realtimeSinceStartupAsDouble - lastReceive < .2);
+            var label = ui.Q<Label>("monitorStatus");
+            label.EnableInClassList("monitor-available", m != null && fresh && m.available && m.status != "HEADING_DISAGREEMENT");
+            label.EnableInClassList("monitor-alert", m != null && fresh && m.available && m.status == "HEADING_DISAGREEMENT");
+            label.EnableInClassList("monitor-unavailable", m != null && fresh && !m.available);
+            label.EnableInClassList("monitor-unknown", m == null || !fresh);
+            if (m == null)
+            {
+                Set("monitorStatus", "No monitor connected");
+                Set("monitorRecord", "Record: not available");
+                Set("monitorWindow", "Window: not available");
+                Set("monitorRebuild", "Rebuild: not requested");
+                Set("monitorHint", "Connect Python with a monitor source. No flight-control reset.");
+                return;
+            }
+            string status = m.available ? m.status == "HEADING_DISAGREEMENT" ? "Alert: heading disagreement" : "Available: no change detected"
+                : m.status == "UNAVAILABLE_POSITION_AID" ? "Unavailable: position missing"
+                : m.status == "UNAVAILABLE_RESULT_AGE" ? "Unavailable: result expired"
+                : m.status == "PENDING_RESULT" ? "Checking sensor window"
+                : m.status == "WARMUP" ? "Collecting sensor window"
+                : m.status == "STOPPED" ? "Monitor stopped" : "Monitor unavailable";
+            Set("monitorStatus", fresh ? status : "Monitor link stale / state held");
+            Set("monitorRecord", "Record: " + (string.IsNullOrEmpty(m.record_id) ? "not tagged" : m.record_id));
+            Set("monitorWindow", m.has_window ? $"Last accepted window: {m.window_start_s:F2} - {m.window_end_s:F2} s" : "No accepted window in this record");
+            string rebuild = m.rebuild_phase == "VALIDATED" ? "Fresh record checked"
+                : m.rebuild_phase == "WARMUP" ? Math.Max(0, m.record_origin_s + m.window_s - current.sim_time_s) > 0
+                    ? $"Fresh record: {Math.Max(0, m.record_origin_s + m.window_s - current.sim_time_s):F1} s of data still needed" : "Fresh record: calculation pending"
+                : m.rebuild_phase == "REJECTED" ? "Request rejected: " + m.last_rejection
+                : m.rebuild_phase == "QUEUED" || connection.RebuildPending ? "Request queued; awaiting admission"
+                : m.latched ? "Explicit rebuild required" : "No rebuild requested";
+            Set("monitorRebuild", rebuild);
+            string hint = !fresh ? "Reconnect before sending a monitor request."
+                : m.operation_mode == "RECORDED_LOG" ? "Recorded monitor events / read only. No flight-control reset."
+                : current.playback_state != "RUNNING" ? "Resume the source before requesting a rebuild."
+                : !string.IsNullOrEmpty(connection.RebuildReply) ? connection.RebuildReply
+                : m.rebuild_allowed ? "Starts a new monitor record; it does not reset flight control."
+                : MonitorBlockText(m.rebuild_block_reason);
+            Set("monitorHint", hint);
+            label.tooltip = m.status;
+        }
+
+        private static string MonitorBlockText(string reason)
+        {
+            switch (reason)
+            {
+                case "POSITION_NOT_RETURNED": return "Waiting for position aiding to return.";
+                case "PRIMARY_NOT_READY": return "The primary estimator is not ready.";
+                case "WORKER_BUSY": return "Waiting for the current calculation to finish.";
+                case "BUDGET_EXHAUSTED": return "This session has already been rebuilt.";
+                case "REQUEST_QUEUED": return "Checking the request at the next synchronized boundary.";
+                case "RECORDING_FINISHED": return "The recorded flight has ended.";
+                default: return "Rebuilding is unavailable for the current monitor state.";
+            }
         }
 
         private void Set(string name, string value) { ui.Q<Label>(name).text = value; }

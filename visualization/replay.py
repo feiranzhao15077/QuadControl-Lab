@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from itertools import pairwise
 from pathlib import Path
 
+from visualization.heading_monitor import MonitorTimeline, load_monitor_timeline
 from visualization.protocol import PoseSample
 
 
@@ -17,6 +18,8 @@ class ReplaySource:
     path: Path
     sha256: str
     samples: tuple[PoseSample, ...]
+    monitor: MonitorTimeline | None = None
+    monitor_sha256: str = ""
 
 
 def load_scenes(directory: Path) -> dict[str, str]:
@@ -86,7 +89,10 @@ def load_replay(path: Path) -> ReplaySource:
     for previous, current in pairwise(samples):
         if current.state_index <= previous.state_index or current.sim_time_s <= previous.sim_time_s:
             raise ValueError("artifact indices and committed timestamps must increase")
-    return ReplaySource(path.resolve(), hashlib.sha256(raw).hexdigest(), samples)
+    monitor, monitor_hash = load_monitor_timeline(path.parent)
+    return ReplaySource(
+        path.resolve(), hashlib.sha256(raw).hexdigest(), samples, monitor, monitor_hash,
+    )
 
 
 def display_samples(source: ReplaySource, rate_hz: float = 50.0) -> tuple[PoseSample, ...]:
@@ -117,5 +123,8 @@ def export_replay(source: ReplaySource, destination: Path, *, rate_hz: float = 5
                 source_label=source.path.name,
                 playback_state="RECORDED",
             )
+            if source.monitor is not None:
+                message["heading_monitor"] = source.monitor.at(sample.sim_time_s)
+                message["heading_monitor_valid"] = message["heading_monitor"] is not None
             stream.write(json.dumps(message, allow_nan=False, separators=(",", ":")) + "\n")
     return len(samples)

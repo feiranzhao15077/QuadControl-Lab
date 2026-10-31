@@ -430,3 +430,8 @@ cancelled and conclusions still expire; no permanent availability or flight
 certificate is implied. Source and all attempts retained without retry/post-audit.
 See the [rebuild protocol](heading_shadow_rebuild_protocol.md) and
 [delivery](heading_shadow_rebuild_delivery.md).
+
+The Unity Viewer now exposes monitor status and an explicit rebuild control for
+recorded-sensor recomputation. Aircraft poses remain the committed flight record;
+the new monitor record requires its own complete 20 s window. See
+[launch instructions and scope](viewer_monitor_recompute.md).
