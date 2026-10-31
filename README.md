@@ -8,6 +8,11 @@ Python/Unity flight laboratory: live mission execution, explicit task admission,
 then bounded disturbance robustness. See the
 [current direction](docs/navigation/development_direction.md).
 
+The first optional compute optimization preserves complete flight records while
+reducing observed same-task wall time by about 32% on this machine. Enable it with
+`tools/run_live_mission_viewer.ps1 -ScreenedClearance`; see the
+[performance evidence and limits](docs/navigation/flight_performance_delivery.md).
+
 Autonomy/Unity development is on this experimental branch. See the
 [navigation overview](docs/navigation/README.md) and
 [GitHub delivery notes](docs/navigation/github_delivery.md) for source, reproducibility

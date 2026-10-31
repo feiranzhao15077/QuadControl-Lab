@@ -1,0 +1,27 @@
+{
+  "protocol_id": "screened-clearance-and-world-validation-performance-v1",
+  "declared_before_full_optimized_flight": "2026-10-31",
+  "scope": "OPTIONAL_USED_L2_SCENE_EXECUTION_OPTIMIZATION_NOT_NEW_CONTROL_LAW_OR_INDEPENDENT_FLIGHT_ACCEPTANCE",
+  "case_id": "forest_l2_medium",
+  "model": "SCREENED_EXACT_CLEARANCE_V1",
+  "dependencies": {
+    "navigation/world.py": "7b6e9d1e79a662e5edc95044a1d581a24d73461739d80087666b293f30f1c364",
+    "configs/autonomy/guarded_forest_l2_v1.json": "1a44f58eab59a47a2bdd79a70f3f5a922f265d6b3e7433f54379c2f082d49a62",
+    "results/autonomy/live_mission_viewer_summary.json": "6eff772334dc93a79f68dec565832e3d4305a849c1981012df13abe0956b4bbe"
+  },
+  "baseline_physical_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-live-autonomy-viewer\\attempts\\live-viewer-40d4a427b04048838d1c902621f577e2\\runs\\viewer-3901caf2e77d4390b45c9e043ecdc184\\flight\\estimated-nav-b6285c901f7444e0b43bb281aedfbbcc\\manifest.json",
+  "geometry_microbenchmark": "Four alternating legacy/screened rounds; real recorded 1ms segment pairs at stride53; all distance-result bytes identical; median isolated geometry speedup at least2x. Completed before this full flight.",
+  "prefix_profile": "Before/after cProfile at40..41s; planned diagnostic stop at41s; no claim that instrumented wall time equals normal throughput.",
+  "full_acceptance": [
+    "Actual Unity buttons, Player frames, all nominal phases, complete landing/motor stop.",
+    "Complete physical state digest identical to original medium-noise L2 baseline.",
+    "Complete samples.csv, trajectory.csv, controls.jsonl, estimation.jsonl, clearance.csv and scenes.jsonl bytes identical to the baseline.",
+    "The original pinned navigation/world.py bytes remain unchanged.",
+    "The original clearance, RK4 curve-bound, controller, estimator, sensor, planning and landing thresholds remain unchanged.",
+    "Actual runtime source closure unchanged until audit; logs and owned processes/threads cleaned up."
+  ],
+  "whole_run_performance": "Report observed before/after wall time and fixed-step throughput; no hard speedup or real-time guarantee under uncontrolled desktop load.",
+  "cache_bounds": "At most four immutable small world-JSON/digest pairs; oversized documents uncached; changing JSON or digest always checked; body validation remains per sample.",
+  "braking": "Use the entire unchanged legacy dense implementation when braking is active.",
+  "failure_policy": "Keep every diagnostic, failed proof and full-flight attempt. No changes to numerical thresholds or substitution with replay; no seed changes. No physical retry for audit-only defects."
+}

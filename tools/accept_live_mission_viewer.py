@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from visualization.__main__ import ViewerSession
+from visualization.protocol import _check_small_world
 from visualization.transport import DisplayServer
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,6 +62,19 @@ def audit(output: Path, *, archived_sources: bool = False) -> dict:
     assert physical["state_sha256"] == previous["state_sha256"]
     assert physical["mission_physical_final"]["time_s"] == previous["sim_time_s"]
     assert sha(nominal_path.with_name("samples.csv")) == sha(physical_path.with_name("samples.csv"))
+    paired_hashes = {}
+    if nominal.get("clearance_execution") == "SCREENED_EXACT_CLEARANCE_V1":
+        performance = read(output / "performance-protocol.json")
+        assert performance["model"] == nominal["clearance_execution"]
+        assert physical["known_map_protocol"]["clearance_audit_execution"] == performance["model"]
+        baseline_folder = Path(performance["baseline_physical_manifest"]).parent
+        for name in ("samples.csv", "trajectory.csv", "controls.jsonl", "estimation.jsonl",
+                     "clearance.csv", "scenes.jsonl"):
+            paired_hashes[name] = sha(physical_path.with_name(name))
+            assert paired_hashes[name] == sha(baseline_folder / name), f"Changed trace: {name}"
+        assert sha(ROOT / "navigation/world.py") == performance["dependencies"][
+            "navigation/world.py"
+        ]
     for path, manifest in runs.values():
         physics = read(next((path.parent / "flight").glob("*/manifest.json")))
         if manifest["status"] == "RESET_ABORTED":
@@ -135,6 +149,8 @@ def audit(output: Path, *, archived_sources: bool = False) -> dict:
         "physical_final": physical["mission_physical_final"],
         "all_viewer_and_physical_pose_rows_identical": True,
         "physical_state_identical_to_previous_guarded_forest": True,
+        "clearance_execution": nominal.get("clearance_execution", "LEGACY_DENSE_EXACT"),
+        "complete_paired_trace_sha256": paired_hashes,
         "runtime_sources_unchanged": True,
         "screenshots": {p.name: sha(p) for p in output.glob("*.png")},
     }
@@ -146,6 +162,7 @@ def main():
     parser.add_argument("--audit-only", type=Path, help="read existing records; no new flight")
     parser.add_argument("--archived-sources", action="store_true",
                         help="verify archived runtime source plus the recorded close review")
+    parser.add_argument("--screened-clearance", action="store_true")
     parser.add_argument(
         "--editor", type=Path, default=Path("E:/Unity/Editor/6000.3.15f1/Editor/Unity.exe")
     )
@@ -165,10 +182,17 @@ def main():
     protocol = read(PROTOCOL)
     for relative, digest in protocol["dependencies"].items():
         assert sha(ROOT / relative) == digest, f"Frozen dependency changed: {relative}"
+    if args.screened_clearance:
+        performance_path = ROOT / "configs/autonomy/flight_performance_v1.json"
+        performance = read(performance_path)
+        for relative, digest in performance["dependencies"].items():
+            assert sha(ROOT / relative) == digest, f"Performance dependency changed: {relative}"
+        (output / "performance-protocol.json").write_bytes(performance_path.read_bytes())
     server = DisplayServer(port=0)
     server.start()
     session = ViewerSession(argparse.Namespace(
         source=None, live_mission=protocol["case_id"], autoplay=False,
+        screened_clearance=args.screened_clearance,
         output_root=output / "runs", duration=10, attitude_step=False, once=False,
     ), server)
     errors = []
@@ -206,6 +230,7 @@ def main():
         (output / "orchestration.json").write_text(json.dumps({
             "errors": errors, "session_stopped": not worker.is_alive(),
             "unity_exit_code": process.returncode if process is not None else None,
+            "world_identity_cache": _check_small_world.cache_info()._asdict(),
         }, indent=2))
     assert not errors and not worker.is_alive(), errors
     result = audit(output)

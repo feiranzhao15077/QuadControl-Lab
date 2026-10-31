@@ -7,10 +7,24 @@ import json
 import math
 import struct
 from dataclasses import asdict, dataclass
+from functools import lru_cache
 from typing import Any
 
 SCHEMA = "quadcontrol.viewer.v1"
 MAX_PACKET_BYTES = 65536
+
+
+def _check_world(raw: str, digest: str) -> None:
+    if hashlib.sha256(raw.encode()).hexdigest() != digest:
+        raise ValueError("World scene hash mismatch")
+    if json.loads(raw).get("schema") != "quadcontrol.world.v1":
+        raise ValueError("Unknown world scene schema")
+
+
+@lru_cache(maxsize=4)
+def _check_small_world(raw: str, digest: str) -> None:
+    # Keys contain immutable JSON and the claimed digest, never just a digest.
+    _check_world(raw, digest)
 
 
 def _vector(value: object, size: int, name: str) -> tuple[float, ...]:
@@ -63,10 +77,11 @@ class PoseSample:
         }):
             raise ValueError("navigation display requires an explicit reference and mission state")
         if self.world_json or self.world_sha256:
-            if hashlib.sha256(self.world_json.encode()).hexdigest() != self.world_sha256:
-                raise ValueError("World scene hash mismatch")
-            if json.loads(self.world_json).get("schema") != "quadcontrol.world.v1":
-                raise ValueError("Unknown world scene schema")
+            if type(self.world_json) is str and type(self.world_sha256) is str \
+                    and len(self.world_json) <= MAX_PACKET_BYTES:
+                _check_small_world(self.world_json, self.world_sha256)
+            else:
+                _check_world(self.world_json, self.world_sha256)
 
     def frame(
         self, *, run_id: str, sequence: int, source_sha256: str,

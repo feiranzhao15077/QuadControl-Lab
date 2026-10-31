@@ -1,6 +1,7 @@
 param(
     [int]$Port = 5057,
     [switch]$Autoplay,
+    [switch]$ScreenedClearance,
     [switch]$Once
 )
 $ErrorActionPreference = 'Stop'
@@ -9,6 +10,7 @@ $python = Join-Path $repoRoot '.venv\Scripts\python.exe'
 if (-not (Test-Path -LiteralPath $python)) { throw 'Create the documented Python 3.11 environment first.' }
 $arguments = @('-m', 'visualization', 'serve', '--live-mission', 'forest_l2_medium', '--port', $Port)
 if ($Autoplay) { $arguments += '--autoplay' }
+if ($ScreenedClearance) { $arguments += '--screened-clearance' }
 if ($Once) { $arguments += '--once' }
 $threadVariables = @('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS')
 $previousThreads = @{}

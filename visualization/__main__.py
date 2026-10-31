@@ -44,6 +44,9 @@ class ViewerSession:
         self.recompute_enabled = getattr(args, "monitor_recompute", False)
         self.playback_rate = getattr(args, "playback_rate", 1.0)
         self.live_case = getattr(args, "live_mission", None)
+        self.screened_clearance = getattr(args, "screened_clearance", False)
+        if self.screened_clearance and not self.live_case:
+            raise ValueError("Screened clearance requires an explicit live mission")
         self.live_flight = None
         self.terminal_state = "COMPLETED"
         self.terminal_reason = ""
@@ -205,7 +208,10 @@ class ViewerSession:
         if self.live_case:
             from visualization.live_autonomy import LiveAutonomyFlight
 
-            self.live_flight = LiveAutonomyFlight(self.live_case)
+            self.live_flight = (
+                LiveAutonomyFlight(self.live_case, screened_clearance=True)
+                if self.screened_clearance else LiveAutonomyFlight(self.live_case)
+            )
             self._configuration_hash = self.live_flight.configuration_sha256
         while not self.stop.is_set():
             self.run_id = f"viewer-{uuid.uuid4().hex}"
@@ -248,6 +254,8 @@ class ViewerSession:
                 self.journal.manifest.update(
                     duration_s=None,
                     live_mission_case=self.live_case,
+                    clearance_execution="SCREENED_EXACT_CLEARANCE_V1"
+                    if self.screened_clearance else "LEGACY_DENSE_EXACT",
                     configuration_sha256=self._configuration_hash,
                     simulation_clock_authority="FORMAL_PYTHON_PLANT",
                     pause_semantics="HOLD_AT_COMMITTED_BOUNDARY_NO_WALL_TIME_SENSOR_AGING",
@@ -351,6 +359,8 @@ def main() -> None:
         "--live-mission", choices=("forest_l2_medium",),
         help="run the guarded estimated L2 forest mission, not an artifact replay",
     )
+    serve.add_argument("--screened-clearance", action="store_true",
+                       help="opt in to the conservative exact-minimum clearance broad phase")
     serve.add_argument(
         "--monitor-recompute",
         action="store_true",

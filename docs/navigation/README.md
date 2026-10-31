@@ -449,3 +449,11 @@ check passed. A separate read-only audit fixes timestamp serialization equality,
 retaining the first cloud-service FAIL and original second orchestration FAIL.
 See [live mission delivery](live_mission_viewer_delivery.md) and
 [current priorities](development_direction.md).
+
+An optional screened exact-clearance path and bounded world-identity cache now
+preserve all six complete physical/control/estimate/clearance/scene trace files
+byte-for-byte. One actual optimized Editor flight passed directly; observed
+same-case wall time decreased from 1068.985 to 727.156 s, without changing flight
+speed or physical gates. The isolated geometry benchmark improved 10.36x over
+four alternating rounds; whole-run timing is a limited historical comparison.
+53 unique related tests passed. See the [performance delivery](flight_performance_delivery.md).

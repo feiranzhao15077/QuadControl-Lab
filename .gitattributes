@@ -249,3 +249,13 @@ configs/autonomy/live_mission_viewer_audit_v2.json -text whitespace=blank-at-eol
 docs/navigation/development_direction.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 docs/navigation/live_mission_viewer_delivery.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 results/autonomy/live_mission_viewer_summary.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Optional clearance execution performance and archived diagnostics.
+navigation/screened_clearance.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/profile_live_mission.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/benchmark_clearance.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/unit/test_screened_clearance.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/unit/test_world_identity_cache.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+configs/autonomy/flight_performance_v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/navigation/flight_performance_delivery.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+results/autonomy/flight_performance_summary.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

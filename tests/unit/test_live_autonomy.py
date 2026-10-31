@@ -134,3 +134,24 @@ def test_live_mode_rejects_mixed_recompute_benchmark_or_speed(option, tmp_path):
 def test_unknown_live_case_is_rejected():
     with pytest.raises(ValueError, match="Unsupported"):
         live.LiveAutonomyFlight("invented")
+
+
+def test_screened_audit_is_explicit_and_changes_execution_identity(monkeypatch, tmp_path):
+    fake_config(monkeypatch)
+    instances = []
+
+    def make_mission(config, _):
+        mission = SimpleNamespace(world=SimpleNamespace(boxes=()), audit="legacy", protocol=config)
+        instances.append(mission)
+        return mission
+
+    monkeypatch.setattr(live, "make_mission", make_mission)
+    monkeypatch.setattr(live, "run_scenario", lambda *a, **k: {"status": "COMPLETED"})
+    legacy = live.LiveAutonomyFlight("forest_l2_medium")
+    screened = live.LiveAutonomyFlight("forest_l2_medium", screened_clearance=True)
+    legacy.run(on_sample=lambda _: None, output_folder=tmp_path / "legacy")
+    screened.run(on_sample=lambda _: None, output_folder=tmp_path / "screened")
+    assert instances[0].audit == "legacy"
+    assert type(instances[1].audit).__name__ == "ScreenedContinuousAudit"
+    assert instances[1].protocol["clearance_audit_execution"] == "SCREENED_EXACT_CLEARANCE_V1"
+    assert legacy.configuration_sha256 != screened.configuration_sha256
