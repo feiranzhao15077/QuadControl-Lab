@@ -466,3 +466,12 @@ were independently paired. Original nested physical/estimation/planning gates
 match exactly. 39 unique related Python tests and managed contracts passed.
 This is a known-scene task-interface check, with no reachability guarantee from
 sanity admission. See [task instructions and scope](operator_task_delivery.md).
+
+A separate low-speed collinear rolling experiment completed the L2 forest with
+nine C2 reference splices and unchanged reference/physical gates. Simulation time
+decreased from the historical 255.851 s to 201.551 s, while HOVER phase occupancy
+halved from 42 s to 21 s. An actual stale-depth injection after a splice produced
+the original certified stop and verified-hover response. 13 related tests passed;
+both formal trials ran once, with auditor-only repairs against retained records.
+This remains a Python experiment with stops at corners, outside the default live
+Viewer. See [rolling development delivery](rolling_forest_delivery.md).

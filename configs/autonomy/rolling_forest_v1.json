@@ -1,0 +1,53 @@
+{
+  "protocol_id": "observed-collinear-rolling-development-v1",
+  "declared_before_formal_flights": "2026-11-02",
+  "model": "OBSERVED_COLLINEAR_C2_ROLLING_V1",
+  "base_case_id": "forest_l2_medium",
+  "scope": "KNOWN_L2_LOW_SPEED_COLLINEAR_REFERENCE_SPLICES_NOT_GENERAL_CONTINUOUS_OR_HIGH_SPEED_NAVIGATION",
+  "settings": {
+    "splice_fraction": 0.55,
+    "fault_after_roll_s": 1.0
+  },
+  "reference_limits_unchanged": {
+    "speed_mps": 0.15,
+    "acceleration_mps2": 0.15,
+    "jerk_mps3": 0.3
+  },
+  "dependencies": {
+    "navigation/online.py": "473640f4c1a12dd1219ad614ca5ffebf8eb5de016dd1c0f6f21d46278c15436c",
+    "navigation/reference.py": "d5888986c87f1a37d2af7a5ec4c3a95a0c9217bb9cfb74a07dd830927aa463b2",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "navigation/world.py": "7b6e9d1e79a662e5edc95044a1d581a24d73461739d80087666b293f30f1c364",
+    "configs/autonomy/guarded_forest_l2_v1.json": "1a44f58eab59a47a2bdd79a70f3f5a922f265d6b3e7433f54379c2f082d49a62",
+    "configs/autonomy/forest_level2.json": "eb5119ef5f84ac940a6f4c7ba09d1654688471a138925c8e73d13aef1189535e",
+    "results/autonomy/guarded_forest_l2_summary.json": "9c291732314db6068989bb6e11207e1f149f8d9736d872e05fab73dd99264576"
+  },
+  "historical_baseline_summary": "results/autonomy/guarded_forest_l2_summary.json",
+  "historical_baseline_id": "forest_l2_medium",
+  "roles": [
+    "nominal",
+    "stale_depth"
+  ],
+  "acceptance": [
+    "Nominal actual formal-plant flight completes takeoff, original forest route, landing and motor stop using estimated feedback only.",
+    "At least one observed-space-certified collinear extension is committed with nonzero initial velocity and C2 reference continuity; corners keep their old stops.",
+    "Bernstein hull/subdivision conservatively bounds complete position, nonnegative speed, acceleration and jerk; all original reference and physical gates remain unchanged.",
+    "Nominal simulation duration and HOVER phase time are below the declared historical .15 m/s same-scene same-seed baseline. This is a historical comparison, not a newly rerun paired control.",
+    "After first rolling commit, a stale-depth injection triggers the original certified stop and verified hover response. It must not complete or keep rolling.",
+    "Navigator receives only accepted estimated state and depth packets; no truth-world or obstacle geometry input.",
+    "Source snapshot and all raw attempts are retained; sources stay unchanged until the first evidence audit."
+  ],
+  "failure_policy": "Retain every attempt. No seed replacement, retroactive threshold relaxation, hidden physical retries or promotion to default. New diagnosed development attempts require new identities. Auditor-only repairs use retained raw records.",
+  "limitations": [
+    "Fixed-plane static forest; no curved rolling turns, dynamic obstacles or wind.",
+    "Same known noise seed and ideal simulated depth; not a new independent holdout.",
+    "Original .15 m/s default retained; .5 m/s remains unvalidated and exceeds the frozen .25 m/s physical speed gate.",
+    "No real-time guarantee, new Unity live mode or hardware claim."
+  ],
+  "references": [
+    "https://github.com/ZJU-FAST-Lab/ego-planner/blob/master/src/planner/plan_manage/src/ego_replan_fsm.cpp",
+    "https://github.com/TJU-Aerial-Robotics/YOPO"
+  ],
+  "historical_baseline_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-flight-performance\\full-acceptance\\live-viewer-da798db5fe2047cfb025615c577904fb\\runs\\viewer-285f6521c75c41fd9cec507945ee016b\\flight\\estimated-nav-576bc4aa80054aa5aa6ff1c2d11a41df\\manifest.json",
+  "historical_baseline_manifest_sha256": "7d310e73a37ffb72540591493092ae2007beccff9ec31fa5861b4bcadd53b091"
+}

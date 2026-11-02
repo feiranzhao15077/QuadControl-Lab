@@ -1,0 +1,554 @@
+{
+  "status": "COLLINEAR_ROLLING_DEVELOPMENT_PASS",
+  "date": "2026-11-02",
+  "scope": "KNOWN_L2_LOW_SPEED_COLLINEAR_REFERENCE_SPLICES_NOT_GENERAL_CONTINUOUS_OR_HIGH_SPEED_NAVIGATION",
+  "output": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-rolling\\rolling-27b03299ddc84f929330442c93f57d6b",
+  "results": [
+    {
+      "status": "PASS",
+      "role": "nominal",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-rolling\\rolling-27b03299ddc84f929330442c93f57d6b\\nominal\\estimated-nav-a7e77063c75e4b68802a4f1b222be1a5\\manifest.json",
+      "manifest_sha256": "e0661188a5742a440cd9be809a30d194a433ec82107ab50fb6bb3ad65b6a7fc8",
+      "physical_status": "COMPLETED",
+      "physical_samples": 201551,
+      "state_sha256": "cc6e755cb062910cedd0148832a3f97335a642e56cd8dc1710d2d13df73b9d19",
+      "truth_fallback_count_from_boundary_counters": 0,
+      "physical_final": {
+        "time_s": 201.55100000000002,
+        "maximum_rotor_speed_radps": 0.009965443409956743,
+        "contact_pad_count": 4,
+        "speed_mps": 1.8168418392684306e-06
+      },
+      "metrics": {
+        "tracking_rms_m": 0.014205907341142417,
+        "tracking_max_m": 0.05495924043322722,
+        "maximum_speed_mps": 0.18210196624837308,
+        "maximum_airborne_acceleration_mps2": 0.10381316583914901,
+        "maximum_tilt_deg": 0.6065402003872649,
+        "maximum_attitude_error_deg": 0.3642759445890485,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.018416841205454032,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.15,
+        "reference_acceleration_mps2": 0.07390083281426842,
+        "reference_jerk_mps3": 0.1227620540743708,
+        "arrival_error_m": 0.014484267154208946,
+        "arrival_speed_mps": 0.03243281863779145,
+        "hover_tail_rms_m": 0.009975666603656161,
+        "estimate_position_max_m": 0.008874214669250953,
+        "estimate_velocity_max_mps": 0.012532049545121566,
+        "estimate_attitude_max_deg": 0.11393904671830139,
+        "estimate_angular_velocity_max_radps": 0.004103279936806951,
+        "estimate_position_rms_m": 0.002446457006542084,
+        "estimate_velocity_rms_mps": 0.002735509195944865,
+        "estimate_attitude_rms_deg": 0.01054781685494836,
+        "quaternion_norm_error": 1.1102230246251565e-16,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 0.009965443409956743,
+        "landing_missing_contact_pads": 0
+      },
+      "original_protocol_changed_keys": [
+        "clearance_audit_execution",
+        "protocol_id",
+        "reachable",
+        "rolling_experiment"
+      ],
+      "rolling_replay": {
+        "measurement_only_certificates_reconstructed": 9,
+        "joins": [
+          {
+            "time_s": 43.13,
+            "pva_error_max": 8.881784197001252e-16,
+            "speed_mps": 0.14696729379078138,
+            "bypassed_stop_enu_m": [
+              -4.0,
+              0.0,
+              2.5
+            ]
+          },
+          {
+            "time_s": 62.01,
+            "pva_error_max": 5.551115123125783e-17,
+            "speed_mps": 0.14696729379078147,
+            "bypassed_stop_enu_m": [
+              -3.5,
+              -1.0,
+              2.5
+            ]
+          },
+          {
+            "time_s": 80.89,
+            "pva_error_max": 5.551115123125783e-17,
+            "speed_mps": 0.14696729379078147,
+            "bypassed_stop_enu_m": [
+              -2.5,
+              -1.5,
+              2.5
+            ]
+          },
+          {
+            "time_s": 88.46000000000001,
+            "pva_error_max": 1.1102230246251565e-16,
+            "speed_mps": 0.12075855273965799,
+            "bypassed_stop_enu_m": [
+              -1.5,
+              -1.5,
+              2.5
+            ]
+          },
+          {
+            "time_s": 95.75,
+            "pva_error_max": 2.220446049250313e-16,
+            "speed_mps": 0.1341419385148498,
+            "bypassed_stop_enu_m": [
+              -0.5,
+              -1.5,
+              2.5
+            ]
+          },
+          {
+            "time_s": 103.04,
+            "pva_error_max": 2.7755575615628914e-17,
+            "speed_mps": 0.1320346102258413,
+            "bypassed_stop_enu_m": [
+              0.5,
+              -1.5,
+              2.5
+            ]
+          },
+          {
+            "time_s": 110.33,
+            "pva_error_max": 5.551115123125783e-17,
+            "speed_mps": 0.13221153097004293,
+            "bypassed_stop_enu_m": [
+              1.5,
+              -1.5,
+              2.5
+            ]
+          },
+          {
+            "time_s": 117.62,
+            "pva_error_max": 4.440892098500626e-16,
+            "speed_mps": 0.1321898575014027,
+            "bypassed_stop_enu_m": [
+              2.5,
+              -1.5,
+              2.5
+            ]
+          },
+          {
+            "time_s": 124.91,
+            "pva_error_max": 5.551115123125783e-17,
+            "speed_mps": 0.13219267896528752,
+            "bypassed_stop_enu_m": [
+              3.5,
+              -1.5,
+              2.5
+            ]
+          }
+        ],
+        "polynomial_extrema_independently_verified": true,
+        "faults": [],
+        "historical_baseline_duration_s": 255.851,
+        "historical_baseline_hover_s": 42.0,
+        "hover_s": 21.0
+      },
+      "mission_audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "e0661188a5742a440cd9be809a30d194a433ec82107ab50fb6bb3ad65b6a7fc8",
+        "source": "ESTIMATED",
+        "response": "LANDING_CONTACT_AND_MOTOR_STOP",
+        "states": [
+          "COMPLETED",
+          "HOVER",
+          "LAND",
+          "NAVIGATE",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 4032,
+        "occupied_voxels_reconstructed": 2475,
+        "continuous_interval_count": 201551,
+        "minimum_clearance_m": 1.3071905273209417,
+        "stop_displacement_m": null,
+        "stop_dwell_completed_at_s": null,
+        "no_truth_geometry_in_packets": true
+      },
+      "takeoff_audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "e0661188a5742a440cd9be809a30d194a433ec82107ab50fb6bb3ad65b6a7fc8",
+        "startup_control_samples": 200,
+        "maximum_airborne_acceleration_mps2": 0.10381316583914901,
+        "peak_time_s": 165.335,
+        "force_based_airborne_definition_unchanged": true
+      },
+      "bootstrap_audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "e0661188a5742a440cd9be809a30d194a433ec82107ab50fb6bb3ad65b6a7fc8",
+        "proofs_reconstructed": 10,
+        "accepted_proofs": [
+          {
+            "kind": "bootstrap_certificate",
+            "time_s": 1.45,
+            "source": "ESTIMATED",
+            "wall_s": 0.0004934000317007303,
+            "model": "POSE_BOUNDED_SIX_CONE_V1",
+            "accepted": true,
+            "frame_sequences": [
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ],
+            "reason": "POSE_BOUNDED_CONE_COVERAGE",
+            "zero_roll_sequences": [
+              24,
+              25,
+              26,
+              27,
+              28,
+              29
+            ],
+            "center_enu_m": [
+              -5.000767168823429,
+              0.004855009700446631,
+              0.11908895991821361
+            ],
+            "origin_spread_m": 0.00370626057860395,
+            "attitude_spread_deg": 0.032610623539500075,
+            "inner_prior_radius_m": 0.2906261283945404,
+            "initial_prior_center_enu_m": [
+              -4.991634690555807,
+              0.0027425213734640253,
+              0.11915753568225662
+            ],
+            "prior_center_shift_m": 0.009373871605459595,
+            "position_budget_m": 0.05,
+            "attitude_budget_deg": 1.0,
+            "angular_inset_deg": 12.20000404181321,
+            "angular_limit_deg": 12.000000000000002,
+            "required_angle_deg": 11.681792352298507,
+            "radius_m": 1.5
+          }
+        ],
+        "first_takeoff_s": 1.45,
+        "measurement_and_pose_only": true,
+        "full_vertical_capsule_still_required": true
+      }
+    },
+    {
+      "status": "PASS",
+      "role": "stale_depth",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-rolling\\rolling-27b03299ddc84f929330442c93f57d6b\\stale_depth\\estimated-nav-dd0d5b0337b94b36b377f49eb23b4ec6\\manifest.json",
+      "manifest_sha256": "7b4f4fa70726bf29a8711c23d4d51050072f16136178a72ed609e33fd179ba72",
+      "physical_status": "FAILED",
+      "physical_samples": 49151,
+      "state_sha256": "0e19d2bfb47e8f358f0d93fb26c50610f9d17030c42fb6015578332467582931",
+      "truth_fallback_count_from_boundary_counters": 0,
+      "physical_final": {
+        "time_s": 49.151,
+        "maximum_rotor_speed_radps": 499.9510741678068,
+        "contact_pad_count": 0,
+        "speed_mps": 0.0022451195099136667
+      },
+      "metrics": {
+        "tracking_rms_m": 0.013233468721031446,
+        "tracking_max_m": 0.04973880678035692,
+        "maximum_speed_mps": 0.16398594770385394,
+        "maximum_airborne_acceleration_mps2": 0.12327939715651688,
+        "maximum_tilt_deg": 0.7202707093539436,
+        "maximum_attitude_error_deg": 0.5032257521088506,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 2.3296186859586634e-05,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.15,
+        "reference_acceleration_mps2": 0.1089436510326568,
+        "reference_jerk_mps3": 0.22120310497541595,
+        "arrival_error_m": 0.0,
+        "arrival_speed_mps": 0.0,
+        "hover_tail_rms_m": 0.0,
+        "exception": "MissionTerminated('DEPTH_TIMESTAMP_REJECTED')"
+      },
+      "original_protocol_changed_keys": [
+        "clearance_audit_execution",
+        "protocol_id",
+        "reachable",
+        "rolling_experiment"
+      ],
+      "rolling_replay": {
+        "measurement_only_certificates_reconstructed": 1,
+        "joins": [
+          {
+            "time_s": 43.13,
+            "pva_error_max": 8.881784197001252e-16,
+            "speed_mps": 0.14696729379078138,
+            "bypassed_stop_enu_m": [
+              -4.0,
+              0.0,
+              2.5
+            ]
+          }
+        ],
+        "polynomial_extrema_independently_verified": true,
+        "faults": [
+          {
+            "kind": "mission_fault",
+            "reason": "DEPTH_TIMESTAMP_REJECTED",
+            "time_s": 44.15,
+            "step_index": 44150,
+            "policy": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+            "position_used_enu_m": [
+              -4.23502769850135,
+              -0.006818472741056293,
+              2.5015571273838995
+            ],
+            "velocity_used_enu_mps": [
+              0.14564504285445853,
+              0.00119348636297075,
+              0.000741998816218621
+            ],
+            "source": "ESTIMATED",
+            "stop_control_points_enu_m": [
+              [
+                -4.258536191045067,
+                0.0,
+                2.5
+              ],
+              [
+                -4.200749466273445,
+                0.0,
+                2.5
+              ],
+              [
+                -4.142490428537126,
+                0.0,
+                2.5
+              ],
+              [
+                -4.113282190841518,
+                0.0,
+                2.5
+              ],
+              [
+                -4.113282190841518,
+                0.0,
+                2.5
+              ],
+              [
+                -4.113282190841518,
+                0.0,
+                2.5
+              ]
+            ],
+            "certificate_start_enu_m": [
+              -4.406138169110362,
+              0.0,
+              2.5
+            ],
+            "certificate_end_enu_m": [
+              -3.5,
+              0.0,
+              2.5
+            ]
+          }
+        ]
+      },
+      "mission_audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "7b4f4fa70726bf29a8711c23d4d51050072f16136178a72ed609e33fd179ba72",
+        "source": "ESTIMATED",
+        "response": "CERTIFIED_STOP_HOVER_THEN_TERMINATE",
+        "states": [
+          "FAILED",
+          "HOVER",
+          "NAVIGATE",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 883,
+        "occupied_voxels_reconstructed": 296,
+        "continuous_interval_count": 49151,
+        "minimum_clearance_m": 1.8793146649582113,
+        "stop_displacement_m": 0.17295755963788426,
+        "stop_dwell_completed_at_s": 48.683,
+        "no_truth_geometry_in_packets": true
+      },
+      "takeoff_audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "7b4f4fa70726bf29a8711c23d4d51050072f16136178a72ed609e33fd179ba72",
+        "startup_control_samples": 200,
+        "maximum_airborne_acceleration_mps2": 0.12327939715651688,
+        "peak_time_s": 45.65,
+        "force_based_airborne_definition_unchanged": true
+      },
+      "bootstrap_audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "7b4f4fa70726bf29a8711c23d4d51050072f16136178a72ed609e33fd179ba72",
+        "proofs_reconstructed": 10,
+        "accepted_proofs": [
+          {
+            "kind": "bootstrap_certificate",
+            "time_s": 1.45,
+            "source": "ESTIMATED",
+            "wall_s": 0.0005468999734148383,
+            "model": "POSE_BOUNDED_SIX_CONE_V1",
+            "accepted": true,
+            "frame_sequences": [
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ],
+            "reason": "POSE_BOUNDED_CONE_COVERAGE",
+            "zero_roll_sequences": [
+              24,
+              25,
+              26,
+              27,
+              28,
+              29
+            ],
+            "center_enu_m": [
+              -5.000767168823429,
+              0.004855009700446631,
+              0.11908895991821361
+            ],
+            "origin_spread_m": 0.00370626057860395,
+            "attitude_spread_deg": 0.032610623539500075,
+            "inner_prior_radius_m": 0.2906261283945404,
+            "initial_prior_center_enu_m": [
+              -4.991634690555807,
+              0.0027425213734640253,
+              0.11915753568225662
+            ],
+            "prior_center_shift_m": 0.009373871605459595,
+            "position_budget_m": 0.05,
+            "attitude_budget_deg": 1.0,
+            "angular_inset_deg": 12.20000404181321,
+            "angular_limit_deg": 12.000000000000002,
+            "required_angle_deg": 11.681792352298507,
+            "radius_m": 1.5
+          }
+        ],
+        "first_takeoff_s": 1.45,
+        "measurement_and_pose_only": true,
+        "full_vertical_capsule_still_required": true
+      }
+    }
+  ],
+  "runtime_sources_unchanged_at_close": true,
+  "source_validation": "ARCHIVE_PLUS_CLOSE_REVIEW_AUDITOR_ONLY_REPAIR",
+  "auditor_source_sha256": "c272d0746a13f5ade06bba6a8b10ef088e2807476df2360a26d0094c5d6b7bf6",
+  "protocol_sha256": "a2f01f651a444de3655706b8fe0e6c6e379b08595cf04e1315ae1bfcb03f3d57",
+  "source_zip_sha256": "b778ea315a7a681c819770436fd248ab4d90ed93db116f646c49a6e3474e8e46",
+  "limitations": [
+    "Fixed-plane static forest; no curved rolling turns, dynamic obstacles or wind.",
+    "Same known noise seed and ideal simulated depth; not a new independent holdout.",
+    "Original .15 m/s default retained; .5 m/s remains unvalidated and exceeds the frozen .25 m/s physical speed gate.",
+    "No real-time guarantee, new Unity live mode or hardware claim."
+  ],
+  "tests": {
+    "unit_cases_passed": 11,
+    "actual_first_commit_integration_cases_passed": 2,
+    "unique_related_total": 13,
+    "command": ".venv/Scripts/python.exe -m pytest tests/unit/test_rolling.py tests/integration/test_rolling_mission.py -q",
+    "ruff": "PASS"
+  },
+  "formal_physical_trials": [
+    {
+      "role": "nominal",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-rolling\\rolling-27b03299ddc84f929330442c93f57d6b\\nominal\\estimated-nav-a7e77063c75e4b68802a4f1b222be1a5\\manifest.json",
+      "physical_status": "COMPLETED",
+      "wall_s": 366.27548700000625
+    },
+    {
+      "role": "stale_depth",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-rolling\\rolling-27b03299ddc84f929330442c93f57d6b\\stale_depth\\estimated-nav-dd0d5b0337b94b36b377f49eb23b4ec6\\manifest.json",
+      "physical_status": "FAILED",
+      "wall_s": 89.58667170000263
+    }
+  ],
+  "physical_retries": 0,
+  "audit_history": {
+    "initial_orchestration": "FAILED_AUDITOR_KEYERROR_AFTER_BOTH_PHYSICAL_TRIALS",
+    "first_archived_reaudit": "FAILED_EXISTING_EXCLUSIVE_WRITE_EVIDENCE",
+    "final_archived_reaudit": "PASS",
+    "only_changed_source": "tools/accept_rolling.py",
+    "close_review": {
+      "status": "PASS_SOURCE_BYTES_MATCH_AT_CLOSE_BEFORE_AUDITOR_FIX",
+      "protocol_sha256": "a2f01f651a444de3655706b8fe0e6c6e379b08595cf04e1315ae1bfcb03f3d57",
+      "source_zip_sha256": "b778ea315a7a681c819770436fd248ab4d90ed93db116f646c49a6e3474e8e46",
+      "manifest_sha256": {
+        "nominal": "e0661188a5742a440cd9be809a30d194a433ec82107ab50fb6bb3ad65b6a7fc8",
+        "stale_depth": "7b4f4fa70726bf29a8711c23d4d51050072f16136178a72ed609e33fd179ba72"
+      },
+      "all_source_files_match": true,
+      "permitted_auditor_only_change": "tools/accept_rolling.py",
+      "first_orchestration_status": "FAILED_AUDITOR_KEYERROR_AFTER_BOTH_PHYSICAL_TRIALS",
+      "first_error": "KeyError: truth_fallback_count; expected-fault runner closes before success-only metric assembly"
+    },
+    "raw_records_unchanged": true
+  },
+  "comparison": {
+    "type": "HISTORICAL_SAME_SCENE_SEED_AND_REFERENCE_SPEED_NOT_NEW_PAIRED_CONTROL",
+    "baseline_sim_time_s": 255.851,
+    "new_sim_time_s": 201.55100000000002,
+    "simulation_duration_reduction_percent": 21.223290118076534,
+    "baseline_hover_s": 42.0,
+    "new_hover_s": 21.0,
+    "maximum_reference_speed_mps": 0.15,
+    "wall_clock_speedup_claim": false
+  },
+  "default_live_viewer_changed": false,
+  "existing_replay_adapter": {
+    "status": "PASS",
+    "recorded_frames": 10079,
+    "final_phase": "COMPLETED",
+    "actual_new_unity_render_acceptance": false
+  }
+}
