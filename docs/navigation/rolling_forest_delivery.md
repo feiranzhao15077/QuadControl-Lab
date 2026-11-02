@@ -94,3 +94,7 @@ $trajectory = Join-Path (Split-Path $result.results[0].manifest) 'trajectory.csv
 ```
 
 这是已记录飞行的回放，不会执行新的连续规划，也不改变默认实时入口。
+
+后续的额外种子、L1 布局、认证拒绝及可选实时 Unity 入口已经完成，见
+[扩展覆盖与实时 Viewer 交付](rolling_viewer_delivery.md)。本页保留首轮 Python 实验的
+原始范围与审计修复记录。

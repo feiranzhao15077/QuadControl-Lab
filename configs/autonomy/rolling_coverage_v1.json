@@ -1,0 +1,73 @@
+{
+  "protocol_id": "rolling-seed-layout-and-live-viewer-development-v1",
+  "declared_before_new_flights": "2026-11-02",
+  "scope": "DECLARED_KNOWN_L1_L2_SEED_AND_FAILURE_COVERAGE_PLUS_OPTIONAL_LIVE_EDITOR_NOT_GENERAL_HIGH_SPEED_ACCEPTANCE",
+  "settings": {
+    "splice_fraction": 0.55,
+    "fault_after_roll_s": 1.0
+  },
+  "tasks": [
+    {
+      "id": "rolling-l2-seed2",
+      "base_case_id": "forest_l2_medium_seed2",
+      "level": 2
+    },
+    {
+      "id": "rolling-l2-seed3",
+      "base_case_id": "forest_l2_medium_seed3",
+      "level": 2
+    },
+    {
+      "id": "rolling-l1-layout",
+      "base_case_id": "forest_l1_medium",
+      "level": 1
+    },
+    {
+      "id": "rolling-l2-denied",
+      "base_case_id": "forest_l2_medium",
+      "level": 2,
+      "deny_extensions": true
+    }
+  ],
+  "dependencies": {
+    "navigation/rolling.py": "aa071e901f80fbf659cc15c239e1fe8d6a1f7f74807571d20689a6e709f07bda",
+    "navigation/rolling_forest.py": "0248744ab6dbf18c3071dc29dca7576b5feb7877d5bebcfb014ff1671edc03c7",
+    "navigation/online.py": "473640f4c1a12dd1219ad614ca5ffebf8eb5de016dd1c0f6f21d46278c15436c",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "navigation/world.py": "7b6e9d1e79a662e5edc95044a1d581a24d73461739d80087666b293f30f1c364",
+    "configs/autonomy/guarded_forest_v1.json": "3913ee4ec3579c8a71be6717613fc168775495b3b15b23b5a81a39d3405f8db9",
+    "configs/autonomy/guarded_forest_l2_v1.json": "1a44f58eab59a47a2bdd79a70f3f5a922f265d6b3e7433f54379c2f082d49a62",
+    "configs/autonomy/forest_level1.json": "17cd5dc2b843231fbbdb1932c6f7b7134fb99dd5577ddf9f237a07d256fd6284",
+    "configs/autonomy/forest_level2.json": "eb5119ef5f84ac940a6f4c7ba09d1654688471a138925c8e73d13aef1189535e",
+    "configs/autonomy/rolling_forest_v1.json": "a2f01f651a444de3655706b8fe0e6c6e379b08595cf04e1315ae1bfcb03f3d57"
+  },
+  "denied_baseline_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-flight-performance\\full-acceptance\\live-viewer-da798db5fe2047cfb025615c577904fb\\runs\\viewer-285f6521c75c41fd9cec507945ee016b\\flight\\estimated-nav-576bc4aa80054aa5aa6ff1c2d11a41df\\manifest.json",
+  "denied_baseline_manifest_sha256": "7d310e73a37ffb72540591493092ae2007beccff9ec31fa5861b4bcadd53b091",
+  "live_case_id": "forest_l2_medium",
+  "live_baseline_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-rolling\\rolling-27b03299ddc84f929330442c93f57d6b\\nominal\\estimated-nav-a7e77063c75e4b68802a4f1b222be1a5\\manifest.json",
+  "live_baseline_manifest_sha256": "e0661188a5742a440cd9be809a30d194a433ec82107ab50fb6bb3ad65b6a7fc8",
+  "minimum_display_samples": 100,
+  "maximum_display_position_error_m": 0.0001,
+  "maximum_display_attitude_error_rad": 0.0001,
+  "maximum_timestamp_serialization_error_s": 1e-12,
+  "editor_wall_timeout_s": 1500,
+  "acceptance": [
+    "All four declared formal trials finish takeoff, navigation, landing and motor stop under unchanged reference/physical/estimation gates and estimated feedback only.",
+    "Seed/layout trials each commit at least one collinear rolling splice with independently reconstructed measurement-only certificates and whole-curve polynomial limits.",
+    "Denied optional extension proofs produce no rolling commits; the old stopped fallback retains the original full physical state digest and samples CSV bytes.",
+    "Actual optional live Editor mode shows real initial commit, preset-only task lock, advancing frames, pause/reset, rolling progress and completion.",
+    "The fresh live flight matches the frozen previous rolling primary digest and samples CSV bytes; Unity source poses and transforms match committed records.",
+    "Corners retain old stops; at least one non-collinear corner in the expanded coverage is observed to stop before changing direction."
+  ],
+  "failure_policy": "Keep every raw attempt and failed audit. No seed/geometry/gate relaxation or silent retry. Diagnosed development attempts receive new identities. Independent process scheduling may use two workers; plant clocks and threads remain fixed.",
+  "limitations": [
+    "Known static L1/L2 maps and declared noise seeds; not independent unknown-map holdout.",
+    "Still .15 m/s reference; no rolling turns, .5 m/s, dynamic obstacle or hardware claim.",
+    "Live rolling mode is explicit opt-in and preset-only; the previous default and operator-waypoint mode remain available.",
+    "Wall time depends on hardware and concurrent processes; no real-time throughput claim."
+  ],
+  "references": [
+    "https://github.com/ZJU-FAST-Lab/ego-planner/blob/master/src/planner/plan_manage/src/ego_replan_fsm.cpp",
+    "https://docs.px4.io/main/en/simulation/"
+  ]
+}

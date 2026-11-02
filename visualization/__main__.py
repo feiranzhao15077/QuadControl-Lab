@@ -44,7 +44,9 @@ class ViewerSession:
         self.recompute_enabled = getattr(args, "monitor_recompute", False)
         self.playback_rate = getattr(args, "playback_rate", 1.0)
         self.live_case = getattr(args, "live_mission", None)
-        self.screened_clearance = getattr(args, "screened_clearance", False)
+        self.rolling_straight = bool(getattr(args, "rolling_straight", False))
+        self.screened_clearance = (getattr(args, "screened_clearance", False)
+                                   or self.rolling_straight)
         if self.screened_clearance and not self.live_case:
             raise ValueError("Screened clearance requires an explicit live mission")
         self.live_flight = None
@@ -72,6 +74,9 @@ class ViewerSession:
                 if self.live_flight is not None:
                     message.update(mission_task=self.live_flight.task_display(False),
                                    mission_task_valid=True)
+                    if self.rolling_straight:
+                        message.update(rolling_planner=self.live_flight.rolling_display(0),
+                                       rolling_planner_valid=True)
                 self.server.publish(message)
                 self._heartbeat = time.monotonic()
             return
@@ -105,12 +110,18 @@ class ViewerSession:
         if self.live_flight is not None:
             message.update(mission_task=self.live_flight.task_display(self.can_edit_task()),
                            mission_task_valid=True)
+            if self.rolling_straight:
+                message.update(
+                    rolling_planner=self.live_flight.rolling_display(self.current.sim_time_s),
+                    rolling_planner_valid=True,
+                )
         self.server.publish(message)
         self._heartbeat = time.monotonic()
 
     def can_edit_task(self):
         return bool(
-            self.live_case and self.live_flight is not None and self.current is not None
+            self.live_case and not getattr(self, "rolling_straight", False)
+            and self.live_flight is not None and self.current is not None
             and self.current.state_index == 1 and self.current.mission_state == "READY"
             and self.paused and not self.completed and not self._mission_started
         )
@@ -258,6 +269,8 @@ class ViewerSession:
             from visualization.live_autonomy import LiveAutonomyFlight
 
             self.live_flight = (
+                LiveAutonomyFlight(self.live_case, screened_clearance=True, rolling_straight=True)
+                if self.rolling_straight else
                 LiveAutonomyFlight(self.live_case, screened_clearance=True)
                 if self.screened_clearance else LiveAutonomyFlight(self.live_case)
             )
@@ -314,6 +327,7 @@ class ViewerSession:
                     pause_semantics="HOLD_AT_COMMITTED_BOUNDARY_NO_WALL_TIME_SENSOR_AGING",
                     reset_semantics="INTERRUPT_NUMERICAL_RUN_AND_CREATE_FRESH_PAUSED_RUN",
                     mission_task=self.live_flight.task_display(False),
+                    rolling_straight=self.rolling_straight,
                 )
             try:
                 if self.recompute_enabled:
@@ -418,6 +432,8 @@ def main() -> None:
     )
     serve.add_argument("--screened-clearance", action="store_true",
                        help="opt in to the conservative exact-minimum clearance broad phase")
+    serve.add_argument("--rolling-straight", action="store_true",
+                       help="preset-only .15 m/s collinear rolling; requires live mission")
     serve.add_argument(
         "--monitor-recompute",
         action="store_true",

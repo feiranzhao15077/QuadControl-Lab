@@ -275,6 +275,14 @@ namespace QuadControl.Viewer
         {
             RefreshMonitor();
             RefreshMissionTask();
+            bool rolling = current != null && current.rolling_planner_valid;
+            ui.Q("rollingPanel").EnableInClassList("hidden", !rolling);
+            if (rolling)
+            {
+                var p = current.rolling_planner;
+                Set("rollingState", $"{p.status} / {p.commits} continuous joins from {p.attempts} attempts");
+                Set("rollingDetail", "0.15 m/s reference. Collinear joins only; corners keep stops. Preset route; waypoint editing unavailable in this mode.");
+            }
             if (current == null)
             { Set("status", connection.Status); return; }
             double age = online ? Time.realtimeSinceStartupAsDouble - lastReceive : 0;
@@ -311,6 +319,7 @@ namespace QuadControl.Viewer
             if (current.mode == "LIVE_ESTIMATED_AUTONOMY")
                 Set("mode", "LIVE AUTONOMOUS FLIGHT / L2 forest. Python runs noisy sensor estimation, observed-map planning and flight control. Pause holds simulation time; Reset starts a new simulation.");
             Set("position", current.position_valid ? VectorText(current.position_enu_m) : "NOT RECORDED");
+            if (rolling) Set("mode", "LIVE AUTONOMOUS FLIGHT / OPTIONAL COLLINEAR ROLLING. Python owns physics, clock and control; Unity displays committed states.");
             Set("velocity", current.velocity_valid ? VectorText(current.velocity_enu_mps) : "NOT RECORDED");
             double[] q = current.attitude_wxyz;
             double roll = Math.Atan2(2 * (q[0] * q[1] + q[2] * q[3]), 1 - 2 * (q[1] * q[1] + q[2] * q[2]));
@@ -396,7 +405,8 @@ namespace QuadControl.Viewer
         {
             bool live = current != null && current.mode == "LIVE_ESTIMATED_AUTONOMY";
             var task = current != null && current.mission_task_valid ? current.mission_task : null;
-            ui.Q("taskPanel").EnableInClassList("hidden", !live || task == null);
+            ui.Q("taskPanel").EnableInClassList("hidden", !live || task == null
+                || current.rolling_planner_valid);
             ui.Q("monitorPanel").EnableInClassList("hidden", live && !current.heading_monitor_valid);
             bool editable = CanEditMission();
             ui.Q<TextField>("taskWaypoints").SetEnabled(editable);

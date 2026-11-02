@@ -475,3 +475,11 @@ the original certified stop and verified-hover response. 13 related tests passed
 both formal trials ran once, with auditor-only repairs against retained records.
 This remains a Python experiment with stops at corners, outside the default live
 Viewer. See [rolling development delivery](rolling_forest_delivery.md).
+
+Subsequent fixed coverage passed two additional L2 seeds, the existing L1 layout,
+and denied-extension fallback. The denied flight exactly retained the old stopped
+state digest and pose CSV. The optional live rolling mode also passed an actual
+Editor trial with pause/reset, preset-only server rejection, follow camera,
+progress/event pairing, and full landing. 58 related Python tests passed; all four
+coverage flights and the Editor invocation passed directly. Use
+`run_live_mission_viewer.ps1 -RollingStraight`; see [delivery](rolling_viewer_delivery.md).

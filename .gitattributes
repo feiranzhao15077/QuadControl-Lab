@@ -287,3 +287,14 @@ tests/integration/test_rolling_mission.py -text whitespace=blank-at-eol,blank-at
 configs/autonomy/rolling_forest_v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 docs/navigation/rolling_forest_delivery.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 results/autonomy/rolling_forest_summary.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Expanded rolling coverage and optional live Viewer.
+navigation/rolling_coverage.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/accept_rolling_coverage.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+configs/autonomy/rolling_coverage_v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/unit/test_rolling_live.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/integration/test_rolling_coverage.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+unity/QuadControlViewer/Assets/Editor/ViewerRollingAcceptance.cs -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+unity/QuadControlViewer/Assets/Editor/ViewerRollingAcceptance.cs.meta -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/navigation/rolling_viewer_delivery.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+results/autonomy/rolling_coverage_summary.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

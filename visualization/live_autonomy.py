@@ -22,11 +22,15 @@ LIVE_CASES = ("forest_l2_medium",)
 
 class LiveAutonomyFlight:
     def __init__(self, case_id: str, *, screened_clearance: bool = False,
-                 mission_task: MissionTask | None = None, source_request_id: str = ""):
+                 mission_task: MissionTask | None = None, source_request_id: str = "",
+                 rolling_straight: bool = False):
         if case_id not in LIVE_CASES:
             raise ValueError("Unsupported live mission")
         self.case_id = case_id
-        self.screened_clearance = screened_clearance
+        self.rolling_straight = rolling_straight
+        if rolling_straight and mission_task is not None:
+            raise ValueError("Rolling mode currently supports the preset route only")
+        self.screened_clearance = screened_clearance or rolling_straight
         _, _, self.protocol, self.case = configuration(case_id)
         self.operator_task = mission_task
         self.source_request_id = source_request_id
@@ -38,8 +42,10 @@ class LiveAutonomyFlight:
             json.dumps(
                 {"case_id": case_id, "protocol": self.protocol, "case": self.case,
                  **({"clearance_execution": "SCREENED_EXACT_CLEARANCE_V1"}
-                    if screened_clearance else {}),
-                 **({"operator_task": self.task.payload()} if mission_task is not None else {})},
+                    if self.screened_clearance else {}),
+                 **({"operator_task": self.task.payload()} if mission_task is not None else {}),
+                 **({"rolling_model": "OBSERVED_COLLINEAR_C2_ROLLING_V1"}
+                    if rolling_straight else {})},
                 sort_keys=True,
                 separators=(",", ":"),
                 allow_nan=False,
@@ -70,12 +76,33 @@ class LiveAutonomyFlight:
             "admission": "SANITY_ONLY_ROUTE_AND_TAKEOFF_STILL_REQUIRE_OBSERVED_CERTIFICATION",
         }
 
+    def rolling_display(self, sim_time_s):
+        from navigation.rolling import MODEL, RollingSegment
+
+        nav = self.mission.navigator if self.mission is not None else None
+        segment = nav.plan.at(sim_time_s)[0] if nav is not None else None
+        return {
+            "schema": "quadcontrol.rolling-display.v1", "model": MODEL,
+            "authority": "REFERENCE_PLANNING_ONLY", "preset_only": True,
+            "attempts": nav.rolling_attempts if nav is not None else 0,
+            "commits": nav.rolling_commits if nav is not None else 0,
+            "reference_speed_mps": .15,
+            "status": "INITIALIZING" if segment is None else "ROLLING_SEGMENT"
+            if isinstance(segment, RollingSegment) else "STOP_TO_STOP_SEGMENT"
+            if segment.phase == "NAVIGATE" else "HOLD_OR_VERTICAL",
+        }
+
     def run(self, *, on_sample, output_folder: Path) -> dict:
         # Fresh mission/map/coordinator/estimator/controller for every new run.
         protocol, case = copy.deepcopy((self.protocol, self.case))
         try:
-            mission = OperatorMission(protocol, case, self.task, self.source_request_id) \
-                if self.operator_task is not None else make_mission(protocol, case)
+            if self.rolling_straight:
+                from navigation.rolling_forest import RollingForestMission
+
+                mission = RollingForestMission("nominal")
+            else:
+                mission = OperatorMission(protocol, case, self.task, self.source_request_id) \
+                    if self.operator_task is not None else make_mission(protocol, case)
             self.mission = mission
             if self.screened_clearance:
                 from navigation.screened_clearance import MODEL, ScreenedContinuousAudit
@@ -83,7 +110,8 @@ class LiveAutonomyFlight:
                 mission.audit = ScreenedContinuousAudit(mission.world)
                 mission.protocol["clearance_audit_execution"] = MODEL
             return run_scenario(
-                mission.case["id"] if self.operator_task is not None else self.case_id,
+                mission.case["id"] if self.operator_task is not None or self.rolling_straight
+                else self.case_id,
                 estimated=True,
                 mission=mission,
                 output_root=output_folder,

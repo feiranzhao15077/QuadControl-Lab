@@ -1,0 +1,204 @@
+{
+  "status": "ROLLING_COVERAGE_AND_LIVE_VIEWER_PASS",
+  "date": "2026-11-02",
+  "scope": "DECLARED_KNOWN_L1_L2_SEED_AND_FAILURE_COVERAGE_PLUS_OPTIONAL_LIVE_EDITOR_NOT_GENERAL_HIGH_SPEED_ACCEPTANCE",
+  "output": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-rolling-coverage\\coverage-343a34ffdded4247b4103380a0134218",
+  "protocol_sha256": "6786b36c56eb01a3d037c2e6e692ac5bd63dfa0dee47998193cbe702f109ab64",
+  "coverage": [
+    {
+      "id": "rolling-l2-seed2",
+      "status": "PASS",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-rolling-coverage\\coverage-343a34ffdded4247b4103380a0134218\\rolling-l2-seed2\\flight\\estimated-nav-ce610a87b2b644ee96dcf49b7283bb4e\\manifest.json",
+      "manifest_sha256": "984c9a0cff9af28c78245fe49c87f6fe0b6c3847e995786582d431a7c99183c2",
+      "state_sha256": "142affc254a4ffcd1cf4341bded11e7c008cb856bd869030b064cd1ce6ffdfe8",
+      "samples": 200601,
+      "sim_time_s": 200.601,
+      "rolling": {
+        "model": "OBSERVED_COLLINEAR_C2_ROLLING_V1",
+        "attempts": 14,
+        "commits": 9,
+        "scope": "COLLINEAR_ONLY_CORNERS_AND_UNCERTIFIED_EXTENSIONS_KEEP_PRIOR_STOP"
+      },
+      "verified_corners": 4,
+      "minimum_corner_hold_s": 3.0,
+      "maximum_accepted_corner_speed_mps": 0.007155843175014056,
+      "maximum_physical_speed_mps": 0.175853468218451,
+      "maximum_tracking_error_m": 0.04270422443944333,
+      "minimum_clearance_lower_bound_m": 1.3071598712440369,
+      "reference_speed_mps": 0.15,
+      "denied_fallback_identical_to_original": false,
+      "physical_audits": {
+        "mission": "PASS",
+        "takeoff": "PASS",
+        "bootstrap": "PASS"
+      }
+    },
+    {
+      "id": "rolling-l2-seed3",
+      "status": "PASS",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-rolling-coverage\\coverage-343a34ffdded4247b4103380a0134218\\rolling-l2-seed3\\flight\\estimated-nav-d49eaf91f84f4759a64038bb347fdd75\\manifest.json",
+      "manifest_sha256": "e599be68cace11cb4e406c37eb7c2ae34176f5423f55cca05867e81d918a1fb6",
+      "state_sha256": "9a10c93a8e6d0af63823b703a97902dd849d18e323467e58c96edf0386d16da7",
+      "samples": 198351,
+      "sim_time_s": 198.351,
+      "rolling": {
+        "model": "OBSERVED_COLLINEAR_C2_ROLLING_V1",
+        "attempts": 14,
+        "commits": 9,
+        "scope": "COLLINEAR_ONLY_CORNERS_AND_UNCERTIFIED_EXTENSIONS_KEEP_PRIOR_STOP"
+      },
+      "verified_corners": 4,
+      "minimum_corner_hold_s": 3.0,
+      "maximum_accepted_corner_speed_mps": 0.005161044345656237,
+      "maximum_physical_speed_mps": 0.1783321127329685,
+      "maximum_tracking_error_m": 0.04705088433458282,
+      "minimum_clearance_lower_bound_m": 1.3051252054642248,
+      "reference_speed_mps": 0.15,
+      "denied_fallback_identical_to_original": false,
+      "physical_audits": {
+        "mission": "PASS",
+        "takeoff": "PASS",
+        "bootstrap": "PASS"
+      }
+    },
+    {
+      "id": "rolling-l1-layout",
+      "status": "PASS",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-rolling-coverage\\coverage-343a34ffdded4247b4103380a0134218\\rolling-l1-layout\\flight\\estimated-nav-d240e31c97bc41038db57b55a9f88719\\manifest.json",
+      "manifest_sha256": "09af0d49359889b7d33f5fca086cd25803105d13d695b794c18acfd9ab74aa67",
+      "state_sha256": "38d39a5663874164c10d59c40b9eb57cc12344b9da965935a1531f22bbabeef0",
+      "samples": 185991,
+      "sim_time_s": 185.991,
+      "rolling": {
+        "model": "OBSERVED_COLLINEAR_C2_ROLLING_V1",
+        "attempts": 9,
+        "commits": 4,
+        "scope": "COLLINEAR_ONLY_CORNERS_AND_UNCERTIFIED_EXTENSIONS_KEEP_PRIOR_STOP"
+      },
+      "verified_corners": 4,
+      "minimum_corner_hold_s": 3.0,
+      "maximum_accepted_corner_speed_mps": 0.008028534172902462,
+      "maximum_physical_speed_mps": 0.1704149372224597,
+      "maximum_tracking_error_m": 0.04001480231227325,
+      "minimum_clearance_lower_bound_m": 1.4196759598592756,
+      "reference_speed_mps": 0.15,
+      "denied_fallback_identical_to_original": false,
+      "physical_audits": {
+        "mission": "PASS",
+        "takeoff": "PASS",
+        "bootstrap": "PASS"
+      }
+    },
+    {
+      "id": "rolling-l2-denied",
+      "status": "PASS",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-rolling-coverage\\coverage-343a34ffdded4247b4103380a0134218\\rolling-l2-denied\\flight\\estimated-nav-bebd8b38e02c45658b239c7cdb7a2e91\\manifest.json",
+      "manifest_sha256": "926530e50162e5f55765bf6d5d596811ea7dc43a57b28d819f9b0344a42a22a3",
+      "state_sha256": "d6a041688bee3baa600b46ee002143eadd8799aa28636cf9611e59dcdcf07932",
+      "samples": 255851,
+      "sim_time_s": 255.851,
+      "rolling": {
+        "model": "OBSERVED_COLLINEAR_C2_ROLLING_V1",
+        "attempts": 12,
+        "commits": 0,
+        "scope": "COLLINEAR_ONLY_CORNERS_AND_UNCERTIFIED_EXTENSIONS_KEEP_PRIOR_STOP"
+      },
+      "verified_corners": 4,
+      "minimum_corner_hold_s": 3.0,
+      "maximum_accepted_corner_speed_mps": 0.008028534172892388,
+      "maximum_physical_speed_mps": 0.17354361499981708,
+      "maximum_tracking_error_m": 0.04936632716744672,
+      "minimum_clearance_lower_bound_m": 1.2997586762523738,
+      "reference_speed_mps": 0.15,
+      "denied_fallback_identical_to_original": true,
+      "physical_audits": {
+        "mission": "PASS",
+        "takeoff": "PASS",
+        "bootstrap": "PASS"
+      }
+    }
+  ],
+  "live_viewer": {
+    "status": "LIVE_ROLLING_EDITOR_PASS",
+    "unity": {
+      "status": "PASS",
+      "unity_version": "6000.3.15f1",
+      "checks": [
+        "Real estimated first commit shown paused in authoritative 17-tree forest",
+        "Python rejects custom task even before first Play in preset-only rolling mode",
+        "Actual Pause holds committed state and sensor clock while UI continues",
+        "Reset creates a new run identity and a new paused physical/estimator instance",
+        "Actual live rolling commit displayed with authoritative progress",
+        "Fresh live mission displays takeoff, sensor-map navigation, landing and completion"
+      ],
+      "errors": [],
+      "phases": [
+        "READY",
+        "TAKEOFF",
+        "HOVER",
+        "NAVIGATE",
+        "LAND",
+        "COMPLETED"
+      ]
+    },
+    "physical_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-rolling-coverage\\coverage-343a34ffdded4247b4103380a0134218\\viewer-96916ccdfdc14aa392cbb26f2319c367\\runs\\viewer-9401a45c630344d0b96402d808f9a60d\\flight\\estimated-nav-006f28f35d094329a2e2ed23e56587a5\\manifest.json",
+    "state_sha256": "cc6e755cb062910cedd0148832a3f97335a642e56cd8dc1710d2d13df73b9d19",
+    "samples": 201551,
+    "display_samples": 10113,
+    "maximum_display_position_error_m": 2.6617968611014037e-07,
+    "maximum_display_attitude_error_rad": 1.0314259983430747e-09,
+    "maximum_timestamp_serialization_error_s": 2.842170943040401e-14,
+    "screenshots": {
+      "00-first-commit.png": "150c581f494204fb805cf5933d97646c19cf740e18d16dbebe224c7beff6e9a8",
+      "01-paused.png": "f233e9da81609d1959e33bb54f8f9f0d8b8713eee3e37e1b2ee48b429e798f2b",
+      "02-new-run.png": "8246bc07b877d5c8ee3b72baaf372c57620518430780fd0e6e539afe0fe3a022",
+      "03-completed.png": "749950475db90503943bf6a9e10717bfe274d96b6609285babf875612c05c36c",
+      "04-rolling-follow-camera.png": "94d42f6a33a1b0fc674e55ba7ec749b34eb299ba8bee07953f5174dfb976c057",
+      "phase-HOVER.png": "f06d2b2a524dcb6eb867b4b340ff3280c44c7b0ce1ad393b3d3ac317cff3092d",
+      "phase-LAND.png": "9dfc3e0be7b6161e107604cf9e9d7807c62a429ebb42b0a1fd9bac2cddd865c4",
+      "phase-NAVIGATE.png": "48d76ce6deb7cacb5c3024334ad2c3aab26533c1db1dc01fdb2c8db65d14c8fa",
+      "phase-READY.png": "45eea26550b0c0bcef72936f7fff5c78fa5e7b73913e64c129754d98ff407141",
+      "phase-TAKEOFF.png": "f46a1c9c9a8197dee6f2be0447ada46f6a35cd8662cde31884c57201e590f545"
+    },
+    "output": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-rolling-coverage\\coverage-343a34ffdded4247b4103380a0134218\\viewer-96916ccdfdc14aa392cbb26f2319c367",
+    "identical_complete_samples_csv_to_frozen_rolling_primary": true,
+    "all_displayed_progress_matches_physical_events": true,
+    "physical_audits": {
+      "mission": "PASS",
+      "takeoff": "PASS",
+      "bootstrap": "PASS"
+    }
+  },
+  "tests": {
+    "unique_related_python_passes": 58,
+    "new_unit_cases": 6,
+    "new_actual_first_commit_cases": 4,
+    "managed_recorded_frames": 501,
+    "managed_axis_cases": 6,
+    "managed_rolling_contract_assertions": 5,
+    "csharp_compile": "PASS",
+    "ruff": "PASS"
+  },
+  "attempts": {
+    "formal_coverage_flights": 4,
+    "actual_editor_attempts": 1,
+    "live_physical_runs": 2,
+    "reset_interrupted_runs": 1,
+    "physical_retries": 0,
+    "audit_repairs": 0
+  },
+  "source": {
+    "runtime_sources_unchanged_until_audit": true,
+    "coverage_source_zip_sha256": "44c85a08a6df32ec70cd9f4e3442e8e780d6991e48d40006fc023121db8ce5c8",
+    "raw_coverage_result_sha256": "502340d0618cf1b2b13ed83d0dca663aadf3dcb5776dd25968e6e186f4e87f38",
+    "raw_viewer_result_sha256": "3bb394e818f39f667ef9ed184ee1d7d4a64f105f9f87306f4c687992f61fb044"
+  },
+  "default_changed": false,
+  "launch_command": ".\\tools\\run_live_mission_viewer.ps1 -RollingStraight",
+  "limitations": [
+    "Known static L1/L2 maps and declared noise seeds; not independent unknown-map holdout.",
+    "Still .15 m/s reference; no rolling turns, .5 m/s, dynamic obstacle or hardware claim.",
+    "Live rolling mode is explicit opt-in and preset-only; the previous default and operator-waypoint mode remain available.",
+    "Wall time depends on hardware and concurrent processes; no real-time throughput claim."
+  ]
+}

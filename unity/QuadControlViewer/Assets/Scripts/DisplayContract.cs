@@ -39,6 +39,16 @@ namespace QuadControl.Viewer
         public MissionTaskDisplay mission_task;
         public bool mission_task_valid;
         public string task_sha256;
+        public RollingPlannerDisplay rolling_planner;
+        public bool rolling_planner_valid;
+    }
+
+    [Serializable] public sealed class RollingPlannerDisplay
+    {
+        public string schema, model, authority, status;
+        public int attempts, commits;
+        public double reference_speed_mps;
+        public bool preset_only;
     }
 
     [Serializable] public sealed class MissionWaypoint
@@ -121,8 +131,22 @@ namespace QuadControl.Viewer
                 || (frame.mission_task.editable && (frame.playback_state != "PAUSED"
                     || frame.state_index != 1 || frame.mission_state != "READY")))) return false;
             double norm = 0;
+            if (frame.rolling_planner_valid && (!ValidRolling(frame.rolling_planner)
+                || frame.mode != "LIVE_ESTIMATED_AUTONOMY"
+                || (frame.mission_task_valid && frame.mission_task.editable))) return false;
             foreach (double value in frame.attitude_wxyz) norm += value * value;
             return Math.Abs(Math.Sqrt(norm) - 1) <= 1e-6;
+        }
+
+        public static bool ValidRolling(RollingPlannerDisplay p)
+        {
+            return p != null && p.schema == "quadcontrol.rolling-display.v1"
+                && p.model == "OBSERVED_COLLINEAR_C2_ROLLING_V1"
+                && p.authority == "REFERENCE_PLANNING_ONLY" && p.preset_only
+                && p.attempts >= 0 && p.commits >= 0 && p.commits <= p.attempts
+                && Finite(p.reference_speed_mps) && Math.Abs(p.reference_speed_mps - .15) < 1e-12
+                && (p.status == "INITIALIZING" || p.status == "ROLLING_SEGMENT"
+                    || p.status == "STOP_TO_STOP_SEGMENT" || p.status == "HOLD_OR_VERTICAL");
         }
 
         public static bool ValidMonitor(HeadingMonitorDisplay m, double now)

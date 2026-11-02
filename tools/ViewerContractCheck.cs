@@ -117,6 +117,20 @@ public static class ViewerContractCheck
         Require(!gate.Accept(Sample("A", 2, 0, 0), out newRun), "Old state accepted");
         Require(gate.Accept(Sample("B", 0, 0, 0), out newRun) && newRun, "Reset rejected");
         Require(!gate.Accept(Sample("A", 100, 2, .002), out newRun), "Retired run accepted");
+        var rolling = new RollingPlannerDisplay {
+            schema = "quadcontrol.rolling-display.v1", model = "OBSERVED_COLLINEAR_C2_ROLLING_V1",
+            authority = "REFERENCE_PLANNING_ONLY", preset_only = true,
+            attempts = 2, commits = 1, reference_speed_mps = .15, status = "ROLLING_SEGMENT",
+        };
+        Require(DisplayContract.ValidRolling(rolling), "Valid rolling display rejected");
+        rolling.commits = 3;
+        Require(!DisplayContract.ValidRolling(rolling), "Impossible rolling count accepted");
+        rolling.commits = 1; rolling.reference_speed_mps = double.NaN;
+        Require(!DisplayContract.ValidRolling(rolling), "Nonfinite rolling limit accepted");
+        rolling.reference_speed_mps = .5;
+        Require(!DisplayContract.ValidRolling(rolling), "Unvalidated speed displayed as rolling");
+        rolling.reference_speed_mps = .15; rolling.preset_only = false;
+        Require(!DisplayContract.ValidRolling(rolling), "Unvalidated task authority accepted");
         var absent = Sample("C", 0, 0, 0);
         absent.position_valid = false; absent.position_enu_m = new double[0];
         Require(DisplayContract.Validate(absent), "Absent position rejected");

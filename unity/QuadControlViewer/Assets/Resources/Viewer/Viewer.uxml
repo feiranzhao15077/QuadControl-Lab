@@ -6,6 +6,11 @@
             <ui:Label name="title" text="Flight viewer" class="title" />
             <ui:Label name="status" text="Waiting for recorded state" class="status" />
             <ui:Label name="mode" class="mode" />
+            <ui:VisualElement name="rollingPanel" class="task-panel hidden">
+                <ui:Label text="COLLINEAR ROLLING / EXPERIMENTAL" class="eyebrow" />
+                <ui:Label name="rollingState" class="task-detail" />
+                <ui:Label name="rollingDetail" class="task-detail" />
+            </ui:VisualElement>
             <ui:VisualElement name="taskPanel" class="task-panel hidden">
                 <ui:Label text="PRESTART MISSION / ENU METERS" class="eyebrow" />
                 <ui:Label name="taskActive" class="task-detail" />

@@ -19,6 +19,11 @@ historical baseline. Full landing and a post-splice fault stop passed; this
 experimental planner has not replaced the default live Viewer. See
 [continuous-splice evidence and limits](docs/navigation/rolling_forest_delivery.md).
 
+Expanded rolling coverage and an actual live Unity check now pass. Launch the
+preset-only experimental mode with `tools/run_live_mission_viewer.ps1 -RollingStraight`;
+the panel shows live splice progress and the camera can follow the aircraft.
+See [operation and validation](docs/navigation/rolling_viewer_delivery.md).
+
 The first optional compute optimization preserves complete flight records while
 reducing observed same-task wall time by about 32% on this machine. Enable it with
 `tools/run_live_mission_viewer.ps1 -ScreenedClearance`; see the
