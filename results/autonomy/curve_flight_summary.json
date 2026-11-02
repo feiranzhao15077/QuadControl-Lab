@@ -1,0 +1,232 @@
+{
+  "status": "CURVED_CLOSED_LOOP_DEVELOPMENT_PASS",
+  "date": "2026-11-02",
+  "scope": "KNOWN_L2_LOW_SPEED_CURVED_REFERENCE_AND_FAMILY_CERTIFIED_FAULT_STOP_NOT_GENERAL_CURVED_NAVIGATION",
+  "output": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-curve-flight\\curve-flight-65458b32ed424409b9e7f6690c0ab2b4",
+  "source_zip_sha256": "a5b910e4acbaa43fae30062e605393dbe28108b100ccf7c960ae0ef6ae3062b6",
+  "runtime_sources_unchanged": true,
+  "new_unity_mode_enabled": false,
+  "raw_result_sha256": "b921c16fbe8ad1975334958d54acafe5cc84acd0e58f47a5cf1542faa5c3bf70",
+  "results": [
+    {
+      "role": "nominal",
+      "status": "PASS",
+      "physical_status": "COMPLETED",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-curve-flight\\curve-flight-65458b32ed424409b9e7f6690c0ab2b4\\nominal\\estimated-nav-531f744c50504ebeb3ce47d1f19254d2\\manifest.json",
+      "manifest_sha256": "d7a839db845f70723f386e4c489d0a644ccd15e2e9322874d660f1f0b49df3d2",
+      "state_sha256": "3fa50461769c3166e24e5e111e5802de1625253eb1568b59d27c023e381d99c1",
+      "samples": 187171,
+      "physical_final": {
+        "time_s": 187.171,
+        "maximum_rotor_speed_radps": 0.00996114388718939,
+        "contact_pad_count": 4,
+        "speed_mps": 1.8160577970473138e-06
+      },
+      "metrics": {
+        "tracking_rms_m": 0.01607020990922332,
+        "tracking_max_m": 0.05939179803107923,
+        "maximum_speed_mps": 0.17898089999259376,
+        "maximum_airborne_acceleration_mps2": 0.1039205838798528,
+        "maximum_tilt_deg": 0.6071656655445865,
+        "maximum_attitude_error_deg": 0.3550343050685021,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.015280292872618824,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.15,
+        "reference_acceleration_mps2": 0.07739202713036443,
+        "reference_jerk_mps3": 0.12276205407436751,
+        "arrival_error_m": 0.020104364164030514,
+        "arrival_speed_mps": 0.0322463342942827,
+        "hover_tail_rms_m": 0.010489936228539437,
+        "estimate_position_max_m": 0.008874214669250953,
+        "estimate_velocity_max_mps": 0.012532049545121566,
+        "estimate_attitude_max_deg": 0.11393904671830139,
+        "estimate_angular_velocity_max_radps": 0.004103279936806951,
+        "estimate_position_rms_m": 0.002408405628610079,
+        "estimate_velocity_rms_mps": 0.0026945649560162098,
+        "estimate_attitude_rms_deg": 0.010665823762851712,
+        "quaternion_norm_error": 1.1102230246251565e-16,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 0.00996114388718939,
+        "landing_missing_contact_pads": 0
+      },
+      "rolling": {
+        "model": "OBSERVED_CURVED_ROLLING_EXPERIMENT_V1",
+        "attempts": 15,
+        "commits": 11,
+        "scope": "EXPERIMENTAL_CURVE_AND_STRAIGHT_SPLICES",
+        "curve_commits": 4,
+        "straight_commits": 7,
+        "budget_policy": "FULL_CURVE_POLYGON_NO_REMAINDER_REFUND"
+      },
+      "minimum_surface_clearance_lower_bound_m": 1.3076614021260684,
+      "cumulative_reference_budget_m": 13.985968810228748,
+      "maximum_splice_pva_error": 9.325873406851315e-15,
+      "curves": [
+        {
+          "time_s": 48.09,
+          "certificate_sha256": "5755da4ea1d00e1a5aef642e96fcb2d6474eac2646a5fd042d04aa0e7602e600",
+          "status": "PASS"
+        },
+        {
+          "time_s": 64.47,
+          "certificate_sha256": "e305ce54ec651a6f68b75eca17750af00cdf63a482ab1b5059e56ff7d2305bd8",
+          "status": "PASS"
+        },
+        {
+          "time_s": 125.37,
+          "certificate_sha256": "87916e1774c5cdab03a42e85d99e70525e7e75fcab4bd3265d325bcd473fd4c9",
+          "status": "PASS"
+        },
+        {
+          "time_s": 139.99,
+          "certificate_sha256": "e026494ef73d943fd4ca39caec4b5881b8be2f1b9b1541e56f365d5b4579d0c3",
+          "status": "PASS"
+        }
+      ],
+      "fault_family_audit": null,
+      "mission_audit": {
+        "status": "PASS",
+        "source_manifest_sha256": "d7a839db845f70723f386e4c489d0a644ccd15e2e9322874d660f1f0b49df3d2",
+        "source": "ESTIMATED",
+        "response": "LANDING_CONTACT_AND_MOTOR_STOP",
+        "states": [
+          "COMPLETED",
+          "HOVER",
+          "LAND",
+          "NAVIGATE",
+          "READY",
+          "REPLAN",
+          "TAKEOFF"
+        ],
+        "map_updates_reconstructed": 3744,
+        "occupied_voxels_reconstructed": 2423,
+        "continuous_interval_count": 187171,
+        "minimum_clearance_m": 1.3076614021260684,
+        "stop_displacement_m": null,
+        "stop_dwell_completed_at_s": null,
+        "no_truth_geometry_in_packets": true
+      },
+      "takeoff_audit_status": "PASS",
+      "bootstrap_audit_status": "PASS"
+    },
+    {
+      "role": "stale_depth",
+      "status": "PASS",
+      "physical_status": "FAILED",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-curve-flight\\curve-flight-65458b32ed424409b9e7f6690c0ab2b4\\stale_depth\\estimated-nav-bcb1e1d92d7341f38d0d30bc3ccf43c8\\manifest.json",
+      "manifest_sha256": "42b74f343aa946786edd51f5fbc292ae71b73d0876787d012afa9434c3ba6951",
+      "state_sha256": "8c7a0c482f31bc5b955a4d3431632ad62fc2ca9aa0150c9f3008abc9691e8601",
+      "samples": 54101,
+      "physical_final": {
+        "time_s": 54.101,
+        "maximum_rotor_speed_radps": 500.1613643142119,
+        "contact_pad_count": 0,
+        "speed_mps": 0.0032326909025970785
+      },
+      "metrics": {
+        "tracking_rms_m": 0.010687977188003912,
+        "tracking_max_m": 0.0224708551734587,
+        "maximum_speed_mps": 0.16398594770385394,
+        "maximum_airborne_acceleration_mps2": 0.07442566484500786,
+        "maximum_tilt_deg": 0.4347910445027912,
+        "maximum_attitude_error_deg": 0.3597772713950138,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 2.3296186859586634e-05,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.15,
+        "reference_acceleration_mps2": 0.07378744714269937,
+        "reference_jerk_mps3": 0.19471872304001944,
+        "arrival_error_m": 0.0,
+        "arrival_speed_mps": 0.0,
+        "hover_tail_rms_m": 0.0,
+        "exception": "MissionTerminated('DEPTH_TIMESTAMP_REJECTED')"
+      },
+      "rolling": {
+        "model": "OBSERVED_CURVED_ROLLING_EXPERIMENT_V1",
+        "attempts": 2,
+        "commits": 2,
+        "scope": "EXPERIMENTAL_CURVE_AND_STRAIGHT_SPLICES",
+        "curve_commits": 1,
+        "straight_commits": 1,
+        "budget_policy": "FULL_CURVE_POLYGON_NO_REMAINDER_REFUND"
+      },
+      "minimum_surface_clearance_lower_bound_m": 1.346309934608087,
+      "cumulative_reference_budget_m": 2.2452695509946197,
+      "maximum_splice_pva_error": 8.881784197001252e-16,
+      "curves": [
+        {
+          "time_s": 48.09,
+          "certificate_sha256": "5755da4ea1d00e1a5aef642e96fcb2d6474eac2646a5fd042d04aa0e7602e600",
+          "status": "PASS"
+        }
+      ],
+      "fault_family_audit": {
+        "status": "PASS",
+        "time_s": 49.1,
+        "maximum_stop_control_error_m": 8.881784197001252e-16,
+        "certificate_sha256": "5755da4ea1d00e1a5aef642e96fcb2d6474eac2646a5fd042d04aa0e7602e600"
+      },
+      "mission_audit": {
+        "status": "PASS_CURVE_FAMILY_FAULT_STOP",
+        "braking_displacement_m": 0.11686368254181492,
+        "stop_dwell_completed_at_s": 51.616,
+        "hover_verified_at_s": 54.1
+      },
+      "takeoff_audit_status": "PASS",
+      "bootstrap_audit_status": "PASS"
+    }
+  ],
+  "supplementary_original_gates": {
+    "status": "PASS",
+    "checks": [
+      {
+        "role": "nominal",
+        "manifest_sha256": "d7a839db845f70723f386e4c489d0a644ccd15e2e9322874d660f1f0b49df3d2",
+        "covariance_minimum_eigenvalue": 0.0,
+        "covariance_gate": -1e-10,
+        "independently_accumulated_budget_m": 13.985968810228748,
+        "budget_gate_m": 20.0,
+        "status": "PASS"
+      },
+      {
+        "role": "stale_depth",
+        "manifest_sha256": "42b74f343aa946786edd51f5fbc292ae71b73d0876787d012afa9434c3ba6951",
+        "covariance_minimum_eigenvalue": 0.0,
+        "covariance_gate": -1e-10,
+        "independently_accumulated_budget_m": 2.2452695509946197,
+        "budget_gate_m": 20.0,
+        "status": "PASS",
+        "raw_sample_braking_displacement_m": 0.11686367420709373,
+        "braking_gate_m": 0.5
+      }
+    ]
+  },
+  "tests": {
+    "unique_related_passes": 41,
+    "new_certificate_cases": 22,
+    "new_guard_cases": 6,
+    "new_actual_first_commit_cases": 2,
+    "prior_rolling_regression_cases": 11,
+    "ruff": "PASS"
+  },
+  "attempts": {
+    "recorded_study": 1,
+    "recorded_candidate_cases": 5,
+    "formal_nominal_flights": 1,
+    "formal_fault_flights": 1,
+    "physical_retries": 0,
+    "audit_repairs": 0
+  },
+  "historical_comparison": {
+    "scope": "DESCRIPTIVE_KNOWN_SCENE_COMPARISON_NOT_RERUN_CONTROL",
+    "previous_collinear_sim_time_s": 201.551,
+    "new_sim_time_s": 187.171,
+    "reduction_percent": 7.134670629270012,
+    "reference_speed_mps": 0.15,
+    "wall_clock_speedup_claim": false
+  }
+}

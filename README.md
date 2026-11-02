@@ -24,6 +24,12 @@ preset-only experimental mode with `tools/run_live_mission_viewer.ps1 -RollingSt
 the panel shows live splice progress and the camera can follow the aircraft.
 See [operation and validation](docs/navigation/rolling_viewer_delivery.md).
 
+A separate curved-reference experiment now certifies the full reference and every
+standard braking trajectory along it. One L2 flight completed four moving corner
+splices and landing; a mid-curve stale-depth trial verified the family-certified
+stop. This Python experiment is outside the live Viewer options. See
+[curve proof and flight scope](docs/navigation/curve_certificate_delivery.md).
+
 The first optional compute optimization preserves complete flight records while
 reducing observed same-task wall time by about 32% on this machine. Enable it with
 `tools/run_live_mission_viewer.ps1 -ScreenedClearance`; see the

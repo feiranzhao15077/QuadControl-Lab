@@ -483,3 +483,12 @@ Editor trial with pause/reset, preset-only server rejection, follow camera,
 progress/event pairing, and full landing. 58 related Python tests passed; all four
 coverage flights and the Editor invocation passed directly. Use
 `run_live_mission_viewer.ps1 -RollingStraight`; see [delivery](rolling_viewer_delivery.md).
+
+The subsequent curved-reference foundation builds a tensor Bezier certificate for
+the complete reference and all standard stops initiated along it. Independent
+power-basis and prefix-free volume-partition checks passed all five fixed record
+cases. One formal L2 flight completed four curved and seven straight splices plus
+landing in 187.171 s; a mid-curve stale-depth trial passed the family-box guard and
+original physical stop/hover gates. 41 related tests passed. Existing live modes
+remain unchanged; curves end at rest and coverage is still one known seed/map.
+See [curve delivery](curve_certificate_delivery.md).

@@ -1,0 +1,38 @@
+{
+  "protocol_id": "observed-curve-closed-loop-development-v1",
+  "declared_before_closed_loop_flights": "2026-11-02",
+  "scope": "KNOWN_L2_LOW_SPEED_CURVED_REFERENCE_AND_FAMILY_CERTIFIED_FAULT_STOP_NOT_GENERAL_CURVED_NAVIGATION",
+  "settings": {
+    "splice_fraction": 0.55,
+    "fault_after_roll_s": 1.0
+  },
+  "roles": [
+    "nominal",
+    "stale_depth"
+  ],
+  "dependencies": {
+    "navigation/online.py": "473640f4c1a12dd1219ad614ca5ffebf8eb5de016dd1c0f6f21d46278c15436c",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "navigation/observed_map.py": "0d911e3282c79a09bb21da64a60c86545614ea56da623bf9c229f384a89db92f",
+    "navigation/rolling.py": "aa071e901f80fbf659cc15c239e1fe8d6a1f7f74807571d20689a6e709f07bda",
+    "navigation/world.py": "7b6e9d1e79a662e5edc95044a1d581a24d73461739d80087666b293f30f1c364",
+    "configs/autonomy/curve_certificate_v1.json": "01461525c379dc61a338f6338289fdb554486e10e3d4b59c2149363850f579ce",
+    "configs/autonomy/guarded_forest_l2_v1.json": "1a44f58eab59a47a2bdd79a70f3f5a922f265d6b3e7433f54379c2f082d49a62",
+    "configs/autonomy/forest_level2.json": "eb5119ef5f84ac940a6f4c7ba09d1654688471a138925c8e73d13aef1189535e"
+  },
+  "acceptance": [
+    "Nominal formal-plant flight completes original L2 takeoff/navigation/landing with at least one non-collinear moving curve splice.",
+    "Every committed curve has a complete curve/standard-stop-family volume certificate, independently checked from original sensor packets and estimated poses.",
+    "The source p/v/a is continuous at every curve splice, reference and all braking-family limits stay .15/.15/.3, and original physical/estimation gates remain unchanged.",
+    "One stale-depth trial injects a bad timestamp 1s after the next depth sample following the first curved commit. It must exercise the family-box guard, certified stop and verified hover, and end FAILED without completion.",
+    "Actual recorded stop controls equal the unchanged standard StopSegment derived from the independently reconstructed curve reference, lie within the prior family center box, and meet original .5m/5s physical braking gates.",
+    "The full curve control-polygon length is charged without refunding replaced remainder; original cumulative 20m/450s budgets remain fixed."
+  ],
+  "failure_policy": "Run nominal once first; start the declared fault case only after physical nominal completion. Retain every failure and raw attempt. No seed/geometry/gate replacement or silent retry; diagnosed new development runs require new identities.",
+  "limitations": [
+    "Known static forest, one existing noise seed, fixed flight plane and original low speed.",
+    "Curves finish at rest and cannot themselves be re-spliced; not fully continuous turning through every corner.",
+    "Python experiment only; existing Unity/default/collinear/operator modes remain unchanged.",
+    "No new independent holdout, wind, dynamic obstacle, real-time or hardware claim."
+  ]
+}

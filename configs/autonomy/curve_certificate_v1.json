@@ -1,0 +1,61 @@
+{
+  "protocol_id": "observed-curve-brake-family-foundation-v1",
+  "declared_before_recorded_corner_study": "2026-11-02",
+  "scope": "REFERENCE_AND_COMPLETE_STANDARD_BRAKE_FAMILY_CERTIFICATES_ON_RECORDED_OBSERVATIONS_NO_NEW_CLOSED_LOOP_FLIGHT",
+  "input_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-rolling\\rolling-27b03299ddc84f929330442c93f57d6b\\nominal\\estimated-nav-a7e77063c75e4b68802a4f1b222be1a5\\manifest.json",
+  "inputs_sha256": {
+    "manifest.json": "e0661188a5742a440cd9be809a30d194a433ec82107ab50fb6bb3ad65b6a7fc8",
+    "events.jsonl": "e6ba50f1d6ec785a4d365f55439060fdf3330cf741c9e3c0d3b9e7545e9042c6",
+    "depth.jsonl": "d37296e0a30da6c8c81609c9120add4550ba29f3a9a07a010db2a0b6bbe9e494",
+    "estimation.jsonl": "62140b6dcef257c22420375ab5d76b7d1a084eef44c7dc5ed08f350982a0152e",
+    "samples.csv": "2a908b5a0ad2efc40ee08856b0d89aaeb9a1525d2a7516cd8d95dc5a8eec6cfd"
+  },
+  "dependencies": {
+    "navigation/online.py": "473640f4c1a12dd1219ad614ca5ffebf8eb5de016dd1c0f6f21d46278c15436c",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "navigation/observed_map.py": "0d911e3282c79a09bb21da64a60c86545614ea56da623bf9c229f384a89db92f",
+    "navigation/rolling.py": "aa071e901f80fbf659cc15c239e1fe8d6a1f7f74807571d20689a6e709f07bda",
+    "navigation/world.py": "7b6e9d1e79a662e5edc95044a1d581a24d73461739d80087666b293f30f1c364",
+    "configs/autonomy/rolling_forest_v1.json": "a2f01f651a444de3655706b8fe0e6c6e379b08595cf04e1315ae1bfcb03f3d57",
+    "configs/autonomy/phase2_truth_navigation.json": "ba7d684486ce91898cd951a1d531cc2b6f4e975227b13e4ded142b9953692de7"
+  },
+  "candidate_times_s": [
+    48.09,
+    66.96,
+    129.59,
+    141.28,
+    153.13
+  ],
+  "reference_limits": {
+    "speed_mps": 0.15,
+    "acceleration_mps2": 0.15,
+    "jerk_mps3": 0.3
+  },
+  "stop_duration_s": 2.0,
+  "outgoing_distance_m": 0.5,
+  "duration_tick_s": 0.25,
+  "maximum_duration_ticks": 160,
+  "spatial_depth": 7,
+  "maximum_checked_cells": 65536,
+  "planner_timeout_s": 2.0,
+  "candidate_policy": "At each declared rejected collinear attempt, retain the recorded reference p/v/a. Search only the then-observed map from the old stop to the existing user goal. Propose the first .5m lattice step only if it immediately changes heading by >0 and <=90 degrees. Select the first dynamics-feasible duration; certify once. No alternate endpoint, map, seed or timestamp replacement after rejection.",
+  "acceptance": [
+    "All declared record cases are reported, including no-corner, dynamic, tracking, unknown-volume and budget rejections. No minimum real-record acceptance is imposed.",
+    "Vector quintic matches current p/v/a and ends at rest; original .15/.15/.3 reference limits remain fixed.",
+    "Tensor Bezier construction covers every unchanged 2s StopSegment initiated anywhere along the curve, including the ensuing stationary hold.",
+    "The entire curve/braking center hull plus the original full observed-map spherical envelope is covered by whole-volume octree leaves. Unknown or exhausted queries reject without adding map knowledge.",
+    "Every accepted record proof passes independent power-basis family reconstruction, polynomial extrema, tensor-interval bounds and exact prefix-free complete-partition verification.",
+    "Input sensor/estimate/flight files and all frozen planner/controller dependencies retain their hashes. Existing live modes and physical records remain unchanged."
+  ],
+  "failure_policy": "Retain all attempts and all five outcomes. No timestamp/seed/geometry replacement or reference/physical threshold relaxation. Auditor-only repairs use retained records; new development attempts get new identities.",
+  "limitations": [
+    "Proof foundation only. No curve navigator, curved mission stop handler or new Unity mode is enabled.",
+    "Uses an already flown static L2 map and its estimated depth observations, not a new holdout or new sensor flight.",
+    "The enclosing rounded box can reject safe curves; a rejection is not proof that every possible curved route is unsafe.",
+    "No .5m/s, dynamic obstacle, wind, real-time or hardware claim."
+  ],
+  "references": [
+    "https://github.com/ZJU-FAST-Lab/GCOPTER",
+    "https://github.com/ZJU-FAST-Lab/ego-planner/blob/master/src/planner/plan_manage/src/ego_replan_fsm.cpp"
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "status": "CURVE_CERTIFICATE_FOUNDATION_PASS",
+  "date": "2026-11-02",
+  "scope": "REFERENCE_AND_COMPLETE_STANDARD_BRAKE_FAMILY_CERTIFICATES_ON_RECORDED_OBSERVATIONS_NO_NEW_CLOSED_LOOP_FLIGHT",
+  "output": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-curve-certificate\\curve-certificate-b1b9b5b639ee4f0f8f0ff8943a3784f1",
+  "accepted_record_cases": 5,
+  "new_physical_flights": 0,
+  "curved_live_mode_enabled": false,
+  "recorded_inputs_unchanged": true,
+  "runtime_sources_unchanged": true,
+  "protocol_sha256": "01461525c379dc61a338f6338289fdb554486e10e3d4b59c2149363850f579ce",
+  "source_zip_sha256": "465735a030f0f84e1c35ccf0f44ea7d090e5a6b9d65422751d2a61c7304b67e9",
+  "raw_result_sha256": "e44f718a0b1f869cae82de7f49ca023b1fd37d0b20abdb53ff17c6876ac0e4ea",
+  "results": [
+    {
+      "time_s": 48.09,
+      "accepted": true,
+      "reason": "FULL_VOLUME_COVERED",
+      "target_enu_m": [
+        -3.5,
+        -0.5,
+        2.5
+      ],
+      "duration_s": 6.5,
+      "certificate_sha256": "5755da4ea1d00e1a5aef642e96fcb2d6474eac2646a5fd042d04aa0e7602e600",
+      "checked_cells": 440,
+      "covered_leaves": 375,
+      "motion_bounds": {
+        "speed_mps": 0.1449380506953324,
+        "acceleration_mps2": 0.0775188617307813,
+        "jerk_mps3": 0.110513280077263
+      },
+      "brake_family_bounds": {
+        "speed_mps": 0.14557623406847056,
+        "acceleration_mps2": 0.11230488609282628,
+        "jerk_mps3": 0.27806028298165764
+      },
+      "proposal_wall_s": 0.032779700006358325,
+      "independent_audit": {
+        "status": "PASS",
+        "independent_motion_extrema": {
+          "speed_mps": 0.1448748676261127,
+          "acceleration_mps2": 0.07739203162685927,
+          "jerk_mps3": 0.11051328007626289
+        },
+        "independent_brake_family_bounds": {
+          "speed_mps": 0.1455762340674709,
+          "acceleration_mps2": 0.11230488609182644,
+          "jerk_mps3": 0.27806028298065805
+        },
+        "exact_prefix_free_partition": true,
+        "verified_covered_leaves": 375
+      }
+    },
+    {
+      "time_s": 66.96000000000001,
+      "accepted": true,
+      "reason": "FULL_VOLUME_COVERED",
+      "target_enu_m": [
+        -3.0,
+        -1.5,
+        2.5
+      ],
+      "duration_s": 6.5,
+      "certificate_sha256": "84b93fab3977f7cf62cfead239f4d2cd66f7a854a2e560c4b3265cd34ddd1109",
+      "checked_cells": 358,
+      "covered_leaves": 306,
+      "motion_bounds": {
+        "speed_mps": 0.14495779730005887,
+        "acceleration_mps2": 0.07752968284167035,
+        "jerk_mps3": 0.11053206075491077
+      },
+      "brake_family_bounds": {
+        "speed_mps": 0.14559752437345433,
+        "acceleration_mps2": 0.11231947903171997,
+        "jerk_mps3": 0.278060409480078
+      },
+      "proposal_wall_s": 0.032730799983255565,
+      "independent_audit": {
+        "status": "PASS",
+        "independent_motion_extrema": {
+          "speed_mps": 0.14489412444817218,
+          "acceleration_mps2": 0.07740293181113214,
+          "jerk_mps3": 0.11053206075391075
+        },
+        "independent_brake_family_bounds": {
+          "speed_mps": 0.14559752437245405,
+          "acceleration_mps2": 0.1123194790307198,
+          "jerk_mps3": 0.2780604094790746
+        },
+        "exact_prefix_free_partition": true,
+        "verified_covered_leaves": 306
+      }
+    },
+    {
+      "time_s": 129.59,
+      "accepted": true,
+      "reason": "FULL_VOLUME_COVERED",
+      "target_enu_m": [
+        4.0,
+        -1.0,
+        2.5
+      ],
+      "duration_s": 6.5,
+      "certificate_sha256": "001c58e0fcd66315c577ec17a85de22282580003ddfbd7a8e11f10d9734e9320",
+      "checked_cells": 393,
+      "covered_leaves": 339,
+      "motion_bounds": {
+        "speed_mps": 0.14487244366304117,
+        "acceleration_mps2": 0.07971494512902787,
+        "jerk_mps3": 0.11174819797483919
+      },
+      "brake_family_bounds": {
+        "speed_mps": 0.1455170644124875,
+        "acceleration_mps2": 0.11225296164445309,
+        "jerk_mps3": 0.2780912209111667
+      },
+      "proposal_wall_s": 0.026967399986460805,
+      "independent_audit": {
+        "status": "PASS",
+        "independent_motion_extrema": {
+          "speed_mps": 0.1448074935972269,
+          "acceleration_mps2": 0.07959048511816186,
+          "jerk_mps3": 0.11174819797383921
+        },
+        "independent_brake_family_bounds": {
+          "speed_mps": 0.14551706441148748,
+          "acceleration_mps2": 0.11225296164345311,
+          "jerk_mps3": 0.27809122091016664
+        },
+        "exact_prefix_free_partition": true,
+        "verified_covered_leaves": 339
+      }
+    },
+    {
+      "time_s": 141.28,
+      "accepted": true,
+      "reason": "FULL_VOLUME_COVERED",
+      "target_enu_m": [
+        4.5,
+        -0.5,
+        2.5
+      ],
+      "duration_s": 7.25,
+      "certificate_sha256": "867fe9469300a0cb643c4e263ec872bf1a758185cb7d4a792a6d9a0320b552c3",
+      "checked_cells": 409,
+      "covered_leaves": 355,
+      "motion_bounds": {
+        "speed_mps": 0.1479619682530771,
+        "acceleration_mps2": 0.052751933888498206,
+        "jerk_mps3": 0.06823255538355535
+      },
+      "brake_family_bounds": {
+        "speed_mps": 0.14828558165642802,
+        "acceleration_mps2": 0.1124828227058261,
+        "jerk_mps3": 0.24312508102049388
+      },
+      "proposal_wall_s": 0.027038300060667098,
+      "independent_audit": {
+        "status": "PASS",
+        "independent_motion_extrema": {
+          "speed_mps": 0.1479278593340511,
+          "acceleration_mps2": 0.05267639943808211,
+          "jerk_mps3": 0.06823255538255596
+        },
+        "independent_brake_family_bounds": {
+          "speed_mps": 0.14828558165542827,
+          "acceleration_mps2": 0.11248282270482592,
+          "jerk_mps3": 0.24312508101949004
+        },
+        "exact_prefix_free_partition": true,
+        "verified_covered_leaves": 355
+      }
+    },
+    {
+      "time_s": 153.13,
+      "accepted": true,
+      "reason": "FULL_VOLUME_COVERED",
+      "target_enu_m": [
+        5.0,
+        0.0,
+        2.5
+      ],
+      "duration_s": 7.25,
+      "certificate_sha256": "a8d85209e58efe0a671d744b067745691b821b21ad3cf56232372f4921dc9857",
+      "checked_cells": 465,
+      "covered_leaves": 404,
+      "motion_bounds": {
+        "speed_mps": 0.1479619682530771,
+        "acceleration_mps2": 0.05275193388849819,
+        "jerk_mps3": 0.06823255538355534
+      },
+      "brake_family_bounds": {
+        "speed_mps": 0.14828558165642794,
+        "acceleration_mps2": 0.11248282270582614,
+        "jerk_mps3": 0.2431250810204957
+      },
+      "proposal_wall_s": 0.027888000011444092,
+      "independent_audit": {
+        "status": "PASS",
+        "independent_motion_extrema": {
+          "speed_mps": 0.14792785933405042,
+          "acceleration_mps2": 0.052676399438081875,
+          "jerk_mps3": 0.06823255538255561
+        },
+        "independent_brake_family_bounds": {
+          "speed_mps": 0.1482855816554272,
+          "acceleration_mps2": 0.11248282270482561,
+          "jerk_mps3": 0.2431250810194955
+        },
+        "exact_prefix_free_partition": true,
+        "verified_covered_leaves": 404
+      }
+    }
+  ]
+}

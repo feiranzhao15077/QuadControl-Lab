@@ -298,3 +298,21 @@ unity/QuadControlViewer/Assets/Editor/ViewerRollingAcceptance.cs -text whitespac
 unity/QuadControlViewer/Assets/Editor/ViewerRollingAcceptance.cs.meta -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 docs/navigation/rolling_viewer_delivery.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 results/autonomy/rolling_coverage_summary.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Curve and complete standard braking family certificate foundation.
+navigation/curve_certificate.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/audit_curve_certificate.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/accept_curve_certificate.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+configs/autonomy/curve_certificate_v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/unit/test_curve_certificate.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/navigation/curve_certificate_delivery.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+results/autonomy/curve_certificate_summary.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Experimental curved reference and family-certified stop flight.
+navigation/curve_navigation.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+navigation/curve_mission.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+configs/autonomy/curve_flight_v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/accept_curve_flight.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/unit/test_curve_mission.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/integration/test_curve_first_commit.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+results/autonomy/curve_flight_summary.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
