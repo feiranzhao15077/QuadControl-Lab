@@ -80,6 +80,8 @@ class BrakingSightNavigator(ForwardCurveNavigator):
 
 
 class BrakingSightMission(ForwardCurveMission):
+    navigator_class = BrakingSightNavigator
+
     def __init__(self, curve_spec, spec, role):
         super().__init__(curve_spec, spec, role)
         extension = self.protocol["mission"]["support_plane_extension_min_m"]
@@ -93,7 +95,7 @@ class BrakingSightMission(ForwardCurveMission):
         self.protocol["depth_execution"] = "RANGE_AND_FORWARD_HALFSPACE_SCREEN_V1"
         self.protocol["plant_execution"] = "COMPACT_STAGE_STATE_V2"
         old = self.navigator
-        self.navigator = BrakingSightNavigator(
+        self.navigator = self.navigator_class(
             old.protocol, self.case["start_m"], self.case["goal_m"], old.source, old.plan.limits,
             rolling=old.rolling, curve_settings=old.curve_settings, settings=old.continuous,
             stop_s=old.stop_s, role="nominal", front=self.front, sight=spec["sight"],

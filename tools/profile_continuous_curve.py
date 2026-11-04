@@ -18,13 +18,23 @@ START_S, END_S = 50., 52.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-root", type=Path, required=True)
+    parser.add_argument("--braking-sight", action="store_true",
+                        help="Profile the validated M4 forward-depth mission")
     args = parser.parse_args()
     output = args.output_root.resolve() / ("profile-" + uuid.uuid4().hex)
     output.mkdir(parents=True, exist_ok=False)
     print(json.dumps({"profile_output": str(output)}), flush=True)
     profile = cProfile.Profile()
     enabled = False
-    mission = ContinuousCurveMission(read(SPEC), "nominal")
+    if args.braking_sight:
+        from navigation.braking_sight import BrakingSightMission
+        from tools.accept_braking_sight import SPEC as SIGHT_SPEC
+        from tools.accept_curve_forward import SPEC as FRONT_SPEC
+
+        mission = BrakingSightMission(read(SPEC), {**read(FRONT_SPEC), **read(SIGHT_SPEC)},
+                                     "sight_nominal")
+    else:
+        mission = ContinuousCurveMission(read(SPEC), "nominal")
     started = time.perf_counter()
 
     def observe(sample):
@@ -53,6 +63,7 @@ def main():
     functions = [{"file": k[0], "line": k[1], "function": k[2], "calls": data[1],
                   "self_s": data[2], "cumulative_s": data[3]} for k, data in stats.stats.items()]
     summary = {"scope": "C_PROFILE_DIAGNOSTIC_PREFIX_WITH_INSTRUMENTATION_OVERHEAD",
+               "braking_sight": args.braking_sight,
                "profile_sim_interval_s": [START_S, END_S],
                "profile_total_s": stats.total_tt, "prefix_wall_s": time.perf_counter() - started,
                "physical_manifest": str(path), "physical_state_sha256": manifest["state_sha256"],

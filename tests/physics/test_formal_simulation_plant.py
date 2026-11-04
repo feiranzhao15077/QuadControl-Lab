@@ -9,6 +9,7 @@ from core.mixer import rotor_positions_body_m
 from core.motor import hover_rotor_speed_squared_radps2
 from core.params import QuadParams
 from core.state import QuadState, stationary_state
+from simulation.clock import SimulationClock
 from simulation.dynamics import RigidBodyDynamics
 from simulation.environment import EnvironmentForces, EnvironmentModelProtocol, NoDisturbance
 from simulation.integrator import RungeKutta4Integrator
@@ -196,6 +197,28 @@ def test_prepared_rotor_wrench_preserves_state_dependent_disturbance(params: Qua
         log = _run(plant=plant, command=command, initial_state=stationary_state(), duration_s=.01)
         results.append(b"".join(outcome.state.tobytes() for outcome in log.outcomes))
     assert results[0] == results[1]
+
+
+def test_shared_stage_preserves_derivative_and_owns_immutable_rotation(params: QuadParams):
+    plant = _plant(
+        params, rotor_model=FirstOrderRotorModel(spec=RotorDynamicsSpec()),
+        initial_rotor_state=RotorState.at_rest(rotor_count=params.frame.rotor_count),
+        prepared_rotor_wrench=True,
+    )
+    step = SimulationClock(
+        dt_physics_s=.001, dt_control_s=.01, dt_sensor_s=.005, duration_s=.01,
+    ).current_step()
+    held = plant.initial_input()
+    vector = np.array([1., 2., 3., .1, .2, .3, 1., .00001, 0., 0., .5, -.2, .1])
+    ordinary = plant.state_derivative(step, vector, held)
+    derivative, shared = plant.derivative_and_stage(step, vector, held)
+    assert ordinary.tobytes() == derivative.tobytes()
+    assert shared.rotation_wb.tobytes() == QuadState.from_vector(vector).rotation_wb.tobytes()
+    assert shared.rotation_wb is shared.rotation_wb
+    with pytest.raises(ValueError):
+        shared.rotation_wb.setflags(write=True)
+    vector[6] = 0.
+    assert shared.attitude_wb[0] == 1.
 
 
 def test_reconstructed_plant_replays_bit_identical_trajectory(params: QuadParams) -> None:

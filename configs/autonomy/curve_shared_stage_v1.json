@@ -1,0 +1,42 @@
+{
+  "protocol_id": "m4-shared-rk-stage-runtime-v1",
+  "declared_before_flights": "2026-11-04",
+  "scope": "Single serial same-host full-flight pair, same validated L2 front-depth braking-sight scenario and 0.15 m/s reference cap.",
+  "order": [
+    "compact",
+    "shared"
+  ],
+  "engineering_rtf_target": 1,
+  "equivalent_files": [
+    "samples.csv",
+    "trajectory.csv",
+    "controls.jsonl",
+    "estimation.jsonl",
+    "measurement-noise.jsonl",
+    "depth.jsonl",
+    "depth-audit.jsonl",
+    "clearance.csv",
+    "scenes.jsonl",
+    "front-depth.jsonl"
+  ],
+  "historical_sight": {
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\braking-sight-1d8ddffcbfad405ca2b1cae6e8177ce0\\sight_nominal\\estimated-nav-09fd091ab2ce4cbca81d8cbb83037290\\manifest.json",
+    "manifest_sha256": "56d392ca4d46c77166e159ca74aabe4dbea7ea84af924ef6c2c2d0334389f75a",
+    "state_sha256": "1aba9096ad97fa462dca4c078cde69553fc9cb1f9f39896efa9922fb94cfcbce",
+    "samples_sha256": "a1a7c39ca891da66ff61ac56f429e6075ee8eb5da779a0db3732fdbf2e609651"
+  },
+  "dependencies": {
+    "configs/autonomy/curve_braking_sight_v1.json": "2020b82147a4f3b8fe7bebc479fc3475c9cf124cbccf374fae3746767a98c2cb",
+    "configs/autonomy/curve_forward_v1.json": "208cd5b65b3a1efeff71482b4a4d59f8fa4b60a67ce6fd8d907fb0d36c7f52cf",
+    "configs/autonomy/continuous_curve_v1.json": "dae6ef9c8bb04ff490023be732ef7913592d6fa89b29d5b49d69ca434d3ec32a",
+    "navigation/continuous_curve.py": "34deded50ae4350383887bf7a480ad2641ad8e00890568e533a8f6594832cb77",
+    "navigation/curve_certificate.py": "1ea28955e5269317a04fa9e32e8abe80fc1b0e1aa2a9ab2a9c53e84beb04d863",
+    "navigation/depth.py": "9332f31f89b4c748b3e4f8ed63340aa5fd882ab0808251f5c013345f56265bc8",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "core/dynamics/rigid_body.py": "339aa9b7a6de08e1ae8c322f7220761b13e93ab7e00998d4ac6d398385de4f69"
+  },
+  "acceptance": [
+    "Both executions complete the frozen nominal front-depth route. Compare all ten numeric records and physical, estimator and continuous audit summaries to the historical run.",
+    "Independently replay accepted forward admission and all original curve/brake-family proofs for the shared-stage execution. Measure wall-clock and report the engineering real-time target separately."
+  ]
+}

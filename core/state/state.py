@@ -143,8 +143,14 @@ class QuadState:
     @classmethod
     def from_vector_compact(cls, vector: np.ndarray) -> QuadState:
         """Validate once and back the four state components with one immutable snapshot."""
+        if cls is not QuadState:
+            return cls.from_vector(vector)
+        return cls._compact_snapshot(vector)
+
+    @classmethod
+    def _compact_snapshot(cls, vector: np.ndarray) -> QuadState:
         array = np.asarray(vector, dtype=float).reshape(-1)
-        if cls is not QuadState or array.shape != (STATE_DIMENSION,):
+        if array.shape != (STATE_DIMENSION,):
             return cls.from_vector(vector)
         frozen = np.frombuffer(array.tobytes(), dtype=float)
         if not np.isfinite(frozen).all():

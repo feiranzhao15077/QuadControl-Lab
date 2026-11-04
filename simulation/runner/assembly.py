@@ -92,6 +92,20 @@ class PlantInput:
         object.__setattr__(self, "rotor_forces", _frozen_rotor_forces(self.rotor_forces))
 
 
+class _SharedStageState(QuadState):
+    """One immutable stage with a lazily derived rotation for both consumers."""
+
+    __slots__ = ("_stage_rotation",)
+
+    @property
+    def rotation_wb(self):
+        rotation = getattr(self, "_stage_rotation", None)
+        if rotation is None:
+            rotation = _readonly_copy(super().rotation_wb)
+            object.__setattr__(self, "_stage_rotation", rotation)
+        return rotation
+
+
 class SimulationPlant:
     """Wire the formal rotor, force, environment and rigid-body layers together.
 
@@ -236,6 +250,16 @@ class SimulationPlant:
             raise TypeError("state_derivative requires the PlantInput held for this step")
 
         state = self._stage_state(stage_state)
+        return self._derivative_for_state(step, state, plant_input)
+
+    def derivative_and_stage(self, step, stage_state, plant_input):
+        """Evaluate the same dynamics and return the stage to the IMU quadrature."""
+        if not isinstance(plant_input, PlantInput):
+            raise TypeError("state_derivative requires the PlantInput held for this step")
+        state = _SharedStageState._compact_snapshot(stage_state)
+        return self._derivative_for_state(step, state, plant_input), state
+
+    def _derivative_for_state(self, step, state, plant_input):
         environment = self._environment.forces(state=state, time_s=step.time_s)
         wrench = self._wrench(plant_input, environment)
         return self._dynamics.state_derivative(

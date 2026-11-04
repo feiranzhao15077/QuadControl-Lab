@@ -22,12 +22,14 @@ from simulation.sensors import IdealImu
 
 
 class EstimatedNavigationStream:
-    def __init__(self, *, plant, environment, protocol, params, journal, fault=None):
+    def __init__(self, *, plant, environment, protocol, params, journal, fault=None,
+                 share_rk_stage=False):
         if type(environment) is not CompliantGround or not environment.pure_acceleration_evaluation:
             raise TypeError("Navigation sensing requires an audited pure environment")
         if fault is not None and fault not in protocol["faults"]["cases"]:
             raise ValueError("Unknown frozen navigation fault")
         self.plant = plant
+        self.share_rk_stage = share_rk_stage
         self.protocol = protocol
         self.journal = journal
         self.fault = fault
@@ -205,8 +207,11 @@ class EstimatedNavigationStream:
         if self.quadrature and self.quadrature_index != step.step_index:
             raise ValueError("Incomplete IMU quadrature at a physics boundary")
         self.quadrature_index = step.step_index
-        derivative = self.plant.state_derivative(step, stage_state, plant_input)
-        state = QuadState.from_vector(stage_state)
+        if self.share_rk_stage:
+            derivative, state = self.plant.derivative_and_stage(step, stage_state, plant_input)
+        else:
+            derivative = self.plant.state_derivative(step, stage_state, plant_input)
+            state = QuadState.from_vector(stage_state)
         self.quadrature.append(
             (
                 state.rotation_wb.T @ (derivative[3:6] - self.gravity_world),

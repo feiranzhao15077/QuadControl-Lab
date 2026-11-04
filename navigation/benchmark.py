@@ -204,7 +204,15 @@ def run_scenario(
     outer_stride = round(outer_dt / dt)
     if not math.isclose(outer_stride * dt, outer_dt, abs_tol=1e-12):
         raise ValueError("Outer period must be an integer multiple of physics period")
-    ground = CompliantGround(protocol["ground"], params.body.mass_kg)
+    plant_execution = mission.protocol.get("plant_execution", "STAGE_WRENCH_V1") \
+        if mission else "STAGE_WRENCH_V1"
+    if plant_execution not in {
+        "STAGE_WRENCH_V1", "PREPARED_HELD_ROTOR_WRENCH_V1", "COMPACT_STAGE_STATE_V2",
+        "SHARED_RK_STAGE_V3",
+    }:
+        raise ValueError(f"Unknown plant execution: {plant_execution}")
+    share_rk_stage = plant_execution == "SHARED_RK_STAGE_V3"
+    ground = CompliantGround(protocol["ground"], params.body.mass_kg, cache_airborne=share_rk_stage)
     initial_p = np.array(scenario["initial_position_m"], dtype=float)
     if scenario["start_on_ground"]:
         initial_p[2] = (
@@ -270,12 +278,6 @@ def run_scenario(
         params.frame.rotor_count,
         0 if scenario["start_on_ground"] else hover_rotor_speed_squared_radps2(params),
     )
-    plant_execution = mission.protocol.get("plant_execution", "STAGE_WRENCH_V1") \
-        if mission else "STAGE_WRENCH_V1"
-    if plant_execution not in {
-        "STAGE_WRENCH_V1", "PREPARED_HELD_ROTOR_WRENCH_V1", "COMPACT_STAGE_STATE_V2"
-    }:
-        raise ValueError(f"Unknown plant execution: {plant_execution}")
     plant = SimulationPlant(
         params=params,
         rotor_model=FirstOrderRotorModel(spec=RotorDynamicsSpec(tau_m_s=protocol["motor_tau_s"])),
@@ -284,7 +286,7 @@ def run_scenario(
         dynamics=RigidBodyDynamics(),
         environment=ground,
         prepared_rotor_wrench=plant_execution != "STAGE_WRENCH_V1",
-        compact_stage_state=plant_execution == "COMPACT_STAGE_STATE_V2",
+        compact_stage_state=plant_execution in {"COMPACT_STAGE_STATE_V2", "SHARED_RK_STAGE_V3"},
     )
     run_id = ("estimated-nav-" if estimated else "truth-nav-") + uuid.uuid4().hex
     journal = RunJournal(
@@ -366,6 +368,7 @@ def run_scenario(
             params=params,
             journal=journal,
             fault=fault,
+            share_rk_stage=share_rk_stage,
         )
         estimated_gate = EstimatedNavigationGate(
             estimated_protocol["estimator"]["maximum_observation_age_s"], journal.event
@@ -613,6 +616,7 @@ def run_scenario(
     status, reason = "FAILED", "not completed"
     metrics = {}
     started = time.monotonic()
+    make_state = QuadState.from_vector_compact if share_rk_stage else QuadState.from_vector
     try:
         runner = SimulationRunner(integrator=RungeKutta4Integrator())
         hooks = SchedulerHooks(
@@ -641,11 +645,15 @@ def run_scenario(
             index = outcome.step.step_index + 1
             time_s = index * dt
             last_vector = vector = outcome.state
-            state = QuadState.from_vector(vector)
+            state = make_state(vector)
             digest.update(vector.tobytes())
             segment, reference = plan.at(time_s)
-            penetration, normal, pad_velocity = ground.contact(state)
-            in_contact = bool(np.any(normal > 1e-6))
+            if share_rk_stage and ground.definitely_airborne(vector[2]):
+                penetration_m, in_contact = 0., False
+            else:
+                penetration, normal, pad_velocity = ground.contact(state)
+                penetration_m = float(penetration.max())
+                in_contact = bool(np.any(normal > 1e-6))
             phase = "COMPLETED" if completed_landing else segment.phase
             if full_mission:
                 phase = mission.mission_state
@@ -692,7 +700,7 @@ def run_scenario(
                         *([mission.world_sha256] if mission else []),
                     ]
                 )
-            maximums["penetration"] = max(maximums["penetration"], float(penetration.max()))
+            maximums["penetration"] = max(maximums["penetration"], penetration_m)
             if in_contact and not previous_contact:
                 maximums["contact_speed"] = max(
                     maximums["contact_speed"],

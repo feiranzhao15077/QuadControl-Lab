@@ -104,7 +104,7 @@ def audit(path, spec, role, fallback):
     p = m["known_map_protocol"]
     assert p["braking_sight"] == spec["sight"]
     assert p["depth_execution"] == "RANGE_AND_FORWARD_HALFSPACE_SCREEN_V1"
-    assert p["plant_execution"] == "COMPACT_STAGE_STATE_V2"
+    assert p["plant_execution"] == spec.get("plant_execution", "COMPACT_STAGE_STATE_V2")
     assert m["dt_physics_s"] == .001
     assert m["observed_navigation"]["truth_geometry_input"] == "ABSENT_FROM_NAVIGATOR_INTERFACE"
     assert m["protocol"]["dt_inner_s"] == spec["sight"]["control_period_s"]

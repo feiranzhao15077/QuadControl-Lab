@@ -13,7 +13,7 @@ class CompliantGround:
     def pure_acceleration_evaluation(self) -> bool:
         return True
 
-    def __init__(self, config: dict, mass_kg: float):
+    def __init__(self, config: dict, mass_kg: float, *, cache_airborne: bool = False):
         self.config = config
         span, height = config["leg_half_span_m"], config["leg_height_m"]
         self.pads = np.array([[x * span, y * span, -height] for x in (-1, 1) for y in (-1, 1)])
@@ -21,6 +21,19 @@ class CompliantGround:
         self.damping = (
             2 * config["damping_ratio"] * np.sqrt(config["total_stiffness_Npm"] * mass_kg) / 4
         )
+        self._airborne_forces = None
+        if cache_airborne:
+            self.pads = np.frombuffer(self.pads.tobytes(), dtype=float).reshape(4, 3)
+            self._pad_radius = float(np.linalg.norm(self.pads[0]))
+            zeros = np.frombuffer(bytes(24), dtype=float)
+            quiet = EnvironmentForces(zeros, zeros)
+            object.__setattr__(quiet, "force_world_N", zeros)
+            object.__setattr__(quiet, "torque_body_Nm", zeros)
+            self._airborne_forces = quiet
+
+    def definitely_airborne(self, altitude_m):
+        radius = self._pad_radius if self._airborne_forces is not None else np.linalg.norm(self.pads[0])
+        return altitude_m > self.config["height_m"] + radius + 1e-8
 
     def contact(self, state: QuadState) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         rotation = rotation_from_quaternion(state.attitude_wb)
@@ -39,8 +52,11 @@ class CompliantGround:
 
     def forces(self, *, state: QuadState, time_s: float) -> EnvironmentForces:
         del time_s
-        if state.position_world_m[2] > self.config["height_m"] + np.linalg.norm(self.pads[0]):
-            return EnvironmentForces(np.zeros(3), np.zeros(3))
+        radius = self._pad_radius if self._airborne_forces is not None else np.linalg.norm(self.pads[0])
+        if state.position_world_m[2] > self.config["height_m"] + radius:
+            return self._airborne_forces if self._airborne_forces is not None else EnvironmentForces(
+                np.zeros(3), np.zeros(3)
+            )
         _, normal, velocities = self.contact(state)
         force = np.zeros((4, 3))
         force[:, 2] = normal
