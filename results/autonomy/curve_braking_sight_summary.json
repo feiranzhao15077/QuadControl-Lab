@@ -1,0 +1,186 @@
+{
+  "status": "M4_SCREENED_DEPTH_BRAKING_SIGHT_PASS",
+  "output": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\braking-sight-1d8ddffcbfad405ca2b1cae6e8177ce0",
+  "depth_timing": {
+    "recorded_packets": 113,
+    "packet_and_hit_id_digest": "fe86c6be7375bda5424731573347ed186f20d2da3f995ebb02a42c90feea8c44",
+    "milliseconds_per_packet": {
+      "frozen": [
+        7.260456637168142,
+        16.0455407079646,
+        14.635770796460177,
+        15.547548672566371
+      ],
+      "screened": [
+        6.492647787610619,
+        8.06716460176991,
+        8.015931858407079,
+        8.380618584070795
+      ]
+    },
+    "median_speedup": 1.8767107157357925
+  },
+  "source_zip_sha256": "e2bb839c0c1828f82d74c62314c34515dbaced0c7269b245ee8f2ae624f2227f",
+  "protocol_sha256": "9b708605aa5bb435013d3274ac2e654547245f61841367cd28eba9f7b8cfbf7f",
+  "date": "2026-11-04",
+  "source_commit": "cc34a309279e829e9c3b03337cc79b644a0cecfb",
+  "full_result_sha256": "71a7dbbabd95c8c40cfa64c787eb24ac756cd920551b4c1083e300dbcb188618",
+  "upstream_references": {
+    "yopo_forest": "https://github.com/TJU-Aerial-Robotics/YOPO/blob/bd8a7f91953cfef9f1aa9a48d7ff0ab7bceee132/docs/random_forest.png",
+    "super_planner": "https://github.com/hku-mars/SUPER/blob/2ad3419c127a617c6d7df6925e81a14175a9c096/super_planner/src/super_core/super_planner.cpp",
+    "super_paper": "https://doi.org/10.1126/scirobotics.ado6187"
+  },
+  "nominal_prior_trace_comparison": {
+    "prior_nominal_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\curve-forward-b86608986f44453b94135c2ba4a32590\\front_nominal\\estimated-nav-7efef60fc0534d0ca9c996b321e03c15\\manifest.json",
+    "prior_nominal_manifest_sha256": "8c35057ffe98ea9949ff5ce386c217c99792197100d02bbb33c8949a3e78e02f",
+    "current_nominal_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\braking-sight-1d8ddffcbfad405ca2b1cae6e8177ce0\\sight_nominal\\estimated-nav-09fd091ab2ce4cbca81d8cbb83037290\\manifest.json",
+    "current_nominal_manifest_sha256": "56d392ca4d46c77166e159ca74aabe4dbea7ea84af924ef6c2c2d0334389f75a",
+    "state_digest_equal": true,
+    "file_bytes_equal": {
+      "samples.csv": true,
+      "trajectory.csv": true,
+      "controls.jsonl": true,
+      "estimation.jsonl": true,
+      "measurement-noise.jsonl": true,
+      "depth.jsonl": true,
+      "depth-audit.jsonl": true,
+      "clearance.csv": true,
+      "scenes.jsonl": true,
+      "front-depth.jsonl": true
+    }
+  },
+  "nominal_prior_trace_comparison_sha256": "500901f596a5f8ab28d89b9e1c2e17260d66c9c93a2abf422957f4cf9a3bd53d",
+  "targeted_tests_passed": 42,
+  "rtf_target_met": false,
+  "results": [
+    {
+      "role": "sight_nominal",
+      "status": "PASS",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\braking-sight-1d8ddffcbfad405ca2b1cae6e8177ce0\\sight_nominal\\estimated-nav-09fd091ab2ce4cbca81d8cbb83037290\\manifest.json",
+      "manifest_sha256": "56d392ca4d46c77166e159ca74aabe4dbea7ea84af924ef6c2c2d0334389f75a",
+      "state_sha256": "1aba9096ad97fa462dca4c078cde69553fc9cb1f9f39896efa9922fb94cfcbce",
+      "samples_sha256": "a1a7c39ca891da66ff61ac56f429e6075ee8eb5da779a0db3732fdbf2e609651",
+      "sample_count": 176391,
+      "sim_s": 176.391,
+      "wall_s": 377.219000000041,
+      "rtf": 0.46760900166741554,
+      "physical_audits": {
+        "mission": "PASS",
+        "takeoff": "PASS",
+        "bootstrap": "PASS"
+      },
+      "rolling": {
+        "model": "OBSERVED_CURVE_TO_CURVE_ROLLING_V1",
+        "attempts": 22,
+        "commits": 20,
+        "scope": "BOUNDED_ACTIVE_CURVE_REPLANNING_FROM_CURRENT_PVA",
+        "curve_commits": 19,
+        "straight_commits": 1,
+        "budget_policy": "RETAIN_EXECUTED_PREFIX_BOUND_RESERVE_FULL_NEW_CURVE",
+        "active_curve_splices": 16,
+        "maximum_consecutive_active_splices": 15
+      },
+      "front": {
+        "captured_frames": 2057,
+        "released_frames": 2057,
+        "release_delay_sim_s": [
+          0.029999999999972715,
+          0.030000000000001137
+        ],
+        "gate_age_sim_s": [
+          0.029999999999986926,
+          0.07000000000000739
+        ],
+        "outcomes": {
+          "UNOBSERVED_PROBE": 2,
+          "MEASURED_FORWARD_PROBE": 16
+        },
+        "front_supported_active_commit_times_s": [
+          68.32000000000001,
+          72.18,
+          75.9,
+          79.62,
+          83.34,
+          87.06,
+          90.78,
+          94.5,
+          98.22,
+          101.94,
+          105.66,
+          109.38,
+          113.10000000000001,
+          116.82000000000001,
+          120.54,
+          138.91
+        ]
+      },
+      "required_sight_m": [
+        0.47273598365073555,
+        0.48172469791587924
+      ],
+      "minimum_clearance_lower_bound_m": 1.3107337384591624,
+      "active_commit_wall_s": {
+        "count": 16,
+        "min": 0.03547999996226281,
+        "p50": 0.037915649998467416,
+        "p95": 0.04008404997875914,
+        "p99": 0.040928969986271116,
+        "max": 0.041140199988149107
+      },
+      "curve_certificates_audited": 19,
+      "maximum_pva_join_error": 9.325873406851315e-15
+    },
+    {
+      "role": "short_sight",
+      "status": "PASS",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\braking-sight-1d8ddffcbfad405ca2b1cae6e8177ce0\\short_sight\\estimated-nav-feb06b76c0bc4d4695c738647c1f1832\\manifest.json",
+      "manifest_sha256": "448af1985aa7b3e5749b1c31ac092bc037e0c2ae6842f2c5e7aa58e4e062bfa8",
+      "state_sha256": "3fa50461769c3166e24e5e111e5802de1625253eb1568b59d27c023e381d99c1",
+      "samples_sha256": "b6e4557f39d14d5e154d0c57a5c3004d0f53710e95a880900d803ebb545e5161",
+      "sample_count": 187171,
+      "sim_s": 187.171,
+      "wall_s": 294.78100000007544,
+      "rtf": 0.6349493352690713,
+      "physical_audits": {
+        "mission": "PASS",
+        "takeoff": "PASS",
+        "bootstrap": "PASS"
+      },
+      "rolling": {
+        "model": "OBSERVED_CURVE_TO_CURVE_ROLLING_V1",
+        "attempts": 15,
+        "commits": 11,
+        "scope": "BOUNDED_ACTIVE_CURVE_REPLANNING_FROM_CURRENT_PVA",
+        "curve_commits": 4,
+        "straight_commits": 7,
+        "budget_policy": "RETAIN_EXECUTED_PREFIX_BOUND_RESERVE_FULL_NEW_CURVE",
+        "active_curve_splices": 0,
+        "maximum_consecutive_active_splices": 0
+      },
+      "front": {
+        "captured_frames": 2164,
+        "released_frames": 2164,
+        "release_delay_sim_s": [
+          0.029999999999972715,
+          0.030000000000001137
+        ],
+        "gate_age_sim_s": [
+          0.029999999999972715,
+          0.07000000000000739
+        ],
+        "outcomes": {
+          "UNOBSERVED_PROBE": 4
+        },
+        "front_supported_active_commit_times_s": []
+      },
+      "required_sight_m": [
+        0.47724131726210095,
+        0.4803887004660843
+      ],
+      "minimum_clearance_lower_bound_m": 1.3076614021260684,
+      "active_commit_wall_s": null,
+      "curve_certificates_audited": 4,
+      "maximum_pva_join_error": 9.325873406851315e-15
+    }
+  ]
+}
