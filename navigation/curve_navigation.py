@@ -26,6 +26,10 @@ class CurveNavigator(RollingNavigator):
         self.curve_commits = 0
         self.active_curve_proof = None
 
+    def _admit_certified_curve(self, step, proof):
+        """Allow an experiment to deny a proved curve before any commit side effects."""
+        return True
+
     def _try_roll(self, step, state, previous, reference, started):
         if isinstance(previous, CurveSegment):
             return "CURVE_IN_PROGRESS_KEEP_CERTIFIED_STOP"
@@ -82,6 +86,8 @@ class CurveNavigator(RollingNavigator):
             self.event({"kind": "curve_proof_rejected", "time_s": step.time_s,
                         "source": self.source, "proof": proof, "admitted": False})
             return "CURVE_UNCERTIFIED_KEEP_PRIOR_STOP"
+        if not self._admit_certified_curve(step, proof):
+            return "CURVE_ADMISSION_DENIED_KEEP_PRIOR_STOP"
         self.plan.current = curve
         self.plan.hold = Segment(curve.end_s, self.plan.time, target.copy(), target.copy(), "HOVER")
         self.plan.segments.extend([curve, self.plan.hold])

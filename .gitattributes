@@ -316,3 +316,7 @@ tools/accept_curve_flight.py -text whitespace=blank-at-eol,blank-at-eof,space-be
 tests/unit/test_curve_mission.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 tests/integration/test_curve_first_commit.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 results/autonomy/curve_flight_summary.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# M1 curve coverage protocol source hashes.
+navigation/curve_coverage.py -text
+tools/accept_curve_coverage.py -text

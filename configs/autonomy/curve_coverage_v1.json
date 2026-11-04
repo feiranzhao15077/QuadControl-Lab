@@ -1,0 +1,63 @@
+{
+  "protocol_id": "observed-curve-seed-layout-and-admission-fallback-v1",
+  "declared_before_formal_flights": "2026-11-04",
+  "scope": "M1 known static L1/L2 layouts, low-speed estimated-feedback curve flight and injected curve-only admission denial",
+  "settings": {
+    "splice_fraction": 0.55,
+    "fault_after_roll_s": 1
+  },
+  "workers": 2,
+  "tasks": [
+    {
+      "id": "curve-l2-seed2",
+      "base_case_id": "forest_l2_medium_seed2",
+      "deny_curves": false,
+      "minimum_curve_commits": 1
+    },
+    {
+      "id": "curve-l2-seed3",
+      "base_case_id": "forest_l2_medium_seed3",
+      "deny_curves": false,
+      "minimum_curve_commits": 1
+    },
+    {
+      "id": "curve-l1-layout",
+      "base_case_id": "forest_l1_medium",
+      "deny_curves": false,
+      "minimum_curve_commits": 1
+    },
+    {
+      "id": "curve-l2-admission-denied",
+      "base_case_id": "forest_l2_medium",
+      "deny_curves": true,
+      "minimum_curve_commits": 0
+    }
+  ],
+  "collinear_baseline": {
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-rolling\\rolling-27b03299ddc84f929330442c93f57d6b\\nominal\\estimated-nav-a7e77063c75e4b68802a4f1b222be1a5\\manifest.json",
+    "manifest_sha256": "e0661188a5742a440cd9be809a30d194a433ec82107ab50fb6bb3ad65b6a7fc8",
+    "samples_sha256": "2a908b5a0ad2efc40ee08856b0d89aaeb9a1525d2a7516cd8d95dc5a8eec6cfd",
+    "state_sha256": "cc6e755cb062910cedd0148832a3f97335a642e56cd8dc1710d2d13df73b9d19"
+  },
+  "dependencies": {
+    "configs/autonomy/curve_flight_v1.json": "69dbc74f633851e668b98bab71f3e569fd6d035c7e9b756609b33aac7294b7fc",
+    "configs/autonomy/rolling_forest_v1.json": "a2f01f651a444de3655706b8fe0e6c6e379b08595cf04e1315ae1bfcb03f3d57",
+    "configs/autonomy/guarded_forest_v1.json": "3913ee4ec3579c8a71be6717613fc168775495b3b15b23b5a81a39d3405f8db9",
+    "configs/autonomy/guarded_forest_l2_v1.json": "1a44f58eab59a47a2bdd79a70f3f5a922f265d6b3e7433f54379c2f082d49a62",
+    "navigation/curve_navigation.py": "9fcb2a3e5924e90d5367bf18c1066011dd69f4ac6c25eea1cb6c3cd7c1300238",
+    "navigation/curve_certificate.py": "1ea28955e5269317a04fa9e32e8abe80fc1b0e1aa2a9ab2a9c53e84beb04d863",
+    "navigation/curve_mission.py": "8f860a22b70d997007e512f99623492bb8acc54f5f9f0107f68e1fcc3c60df01",
+    "navigation/rolling.py": "aa071e901f80fbf659cc15c239e1fe8d6a1f7f74807571d20689a6e709f07bda",
+    "navigation/online.py": "473640f4c1a12dd1219ad614ca5ffebf8eb5de016dd1c0f6f21d46278c15436c",
+    "navigation/curve_coverage.py": "34e80990d5683a35b2b1ef9a8cbc5da24ffa43c53f2ddafaefe9cf7399222add",
+    "tools/accept_curve_coverage.py": "ee5a5b2d5bc96260c5531e6420806bcb4f71c9d157eaef15e0fdaa11038eb8ac",
+    "tools/accept_curve_flight.py": "c42fe7a0fc0b945fa743bfe92d0484f9f7c373aa4597079daa0724a43ea97b27",
+    "tools/audit_curve_certificate.py": "75b318e74bb9f80eafceb5b8c5b82e32a13350dee019389408de1603c82aae42"
+  },
+  "acceptance": [
+    "Complete takeoff, navigation, landing and motor stop in all four cases with the original guarded noise, physical and estimation gates, 1 ms plant time, estimated control feedback and observed-space planning.",
+    "In each normal case replay all committed curve and full standard-stop-family certificates from logged measurements, independently check PVA and moving corners, and reconstruct the conservative cumulative path charge under the unchanged 20 m and 450 s limits.",
+    "In the denial case reject at least one actual certified curve before commit, with zero curve commits and unchanged straight policy. The complete physical state digest, samples.csv bytes and physical summaries must match the frozen nominal collinear baseline."
+  ],
+  "failure_policy": "Run each declared case once. Keep all records and mark missing required curves or any failed gate as FAIL. Diagnose before any separately identified retry. Preserve seeds, geometry and acceptance gates."
+}
