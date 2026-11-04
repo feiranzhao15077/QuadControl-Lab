@@ -19,28 +19,15 @@ from tools.accept_curve_flight import LIMITS
 from tools.accept_rolling import read, rows
 
 
-def snapshot(path: Path, choose):
-    manifest = read(path)
-    protocol = manifest["known_map_protocol"]
+def observed_events(path: Path, protocol):
+    """Yield each event with the reconstructed observation state before it."""
     space = ObservedMap(navigator_settings(protocol))
     packets = {e["sequence"]: e for e in rows(path.with_name("depth.jsonl"))}
     prior = takeoff_end = None
     visits = {}
     for event in rows(path.with_name("events.jsonl")):
         kind = event["kind"]
-        if choose(event):
-            proof = event["proof"]
-            assert prior is not None and prior["certificate_sha256"] == event["prior_certificate_sha256"]
-            assert proof["map_revision"] == space.revision
-            assert proof["frame_sequences"] == [v.packet.sequence for v in space.evidence_views]
-            curve = CurveSegment(proof["start_s"], proof["duration_s"], proof["controls_enu_m"])
-            return SimpleNamespace(
-                space=space, curve=curve, prior=prior, previous_end=np.array(prior["controls_enu_m"][-1]),
-                goal=np.array(protocol["reachable"][0]["goal_m"]), planner=protocol["planner"],
-                visits=visits,
-                stop_s=proof["stop_duration_s"], depth=proof["spatial_depth"], event=event,
-                map_settings=navigator_settings(protocol),
-            )
+        yield event, space, prior, visits
         if kind == "depth_map_update":
             packet = DepthFrame(**packets[event["frame_sequence"]])
             assert event["localization_source"] == "ESTIMATED" and packet.timestamp_s == event["time_s"]
@@ -70,6 +57,24 @@ def snapshot(path: Path, choose):
             space.certified_capsules.append((start.copy(), end.copy()))
             space.spheres.append((end.copy(), space.radius))
             visits[tuple(end)] = visits.get(tuple(end), 0) + 1
+
+
+def snapshot(path: Path, choose):
+    protocol = read(path)["known_map_protocol"]
+    for event, space, prior, visits in observed_events(path, protocol):
+        if not choose(event):
+            continue
+        proof = event["proof"]
+        assert prior is not None and prior["certificate_sha256"] == event["prior_certificate_sha256"]
+        assert proof["map_revision"] == space.revision
+        assert proof["frame_sequences"] == [v.packet.sequence for v in space.evidence_views]
+        curve = CurveSegment(proof["start_s"], proof["duration_s"], proof["controls_enu_m"])
+        return SimpleNamespace(
+            space=space, curve=curve, prior=prior, previous_end=np.array(prior["controls_enu_m"][-1]),
+            goal=np.array(protocol["reachable"][0]["goal_m"]), planner=protocol["planner"],
+            visits=visits, stop_s=proof["stop_duration_s"], depth=proof["spatial_depth"],
+            event=event, map_settings=navigator_settings(protocol),
+        )
     raise ValueError("Declared proposal was not found")
 
 

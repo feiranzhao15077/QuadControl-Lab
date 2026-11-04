@@ -1,0 +1,206 @@
+"""Run and audit the predeclared 0.20 m/s closed-loop speed tier."""
+
+import argparse
+import csv
+import json
+import os
+import traceback
+import uuid
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+
+from navigation.benchmark import run_scenario
+from navigation.continuous_curve import ROOT, SPEC as CONTINUOUS_SPEC
+from navigation.curve_speed import SpeedCurveMission
+from tools.accept_braking_sight import SPEC as SIGHT_SPEC
+from tools.accept_continuous_curve import audit_handoffs, pva
+from tools.accept_curve_coverage import write
+from tools.accept_curve_forward import SPEC as FRONT_SPEC, audit_front
+from tools.accept_rolling import read, rows, sha
+from tools.accept_rolling_coverage import audit_physics, source_check
+from tools.audit_curve_certificate import verify
+from tools.replay_curve_latency import observed_events, timeout_event
+from visualization.journal import source_snapshot
+
+SPEC = ROOT / "configs/autonomy/curve_speed_020_v1.json"
+
+
+def samples(path):
+    with path.with_name("samples.csv").open(newline="", encoding="utf-8") as stream:
+        return np.array([[float(row[k]) for k in ("sim_time_s", "vx", "vy", "vz")]
+                         for row in csv.DictReader(stream)])
+
+
+def moving_turns(events, states, floor):
+    """Measure heading change on uninterrupted, physically moving curve intervals."""
+    commits = [event for event in events if event["kind"] in
+               {"certified_local_plan", "rolling_plan_committed", "curve_plan_committed", "mission_fault"}]
+    turns = []
+    for index, event in enumerate(commits):
+        if event["kind"] != "curve_plan_committed":
+            continue
+        proof = event["proof"]
+        start = event["time_s"]
+        end = start + proof["duration_s"]
+        if index + 1 < len(commits):
+            end = min(end, commits[index + 1]["time_s"])
+        velocities = states[(states[:, 0] >= start) & (states[:, 0] < end), 1:3]
+        speeds = np.linalg.norm(velocities, axis=1)
+        if not len(speeds) or speeds[0] < floor:
+            continue
+        slow = np.flatnonzero(speeds < floor)
+        count = slow[0] if len(slow) else len(speeds)
+        angles = np.degrees(np.arccos(np.clip(
+            (velocities[:count] @ velocities[0]) / (speeds[:count] * speeds[0]), -1., 1.)))
+        best = int(angles.argmax())
+        turns.append({"start_s": start, "maximum_heading_change_deg": float(angles[best]),
+                      "minimum_physical_speed_mps": float(speeds[:best+1].min())})
+    return turns
+
+
+def audit_stop(m, fault, prior, states, settings, minimum_entry):
+    assert m["status"] == "FAILED" and not m["completed_landing"]
+    assert fault["reason"] == "DEPTH_TIMESTAMP_REJECTED"
+    assert fault["policy"] == "CERTIFIED_STOP_HOVER_THEN_TERMINATE"
+    assert fault["curve_certificate_sha256"] == prior["certificate_sha256"]
+    t = fault["time_s"]
+    assert prior["start_s"] < t < prior["start_s"] + prior["duration_s"]
+    p, v, a = pva(prior, t)
+    stop = settings["stop_duration_s"]
+    end = p + stop * v / 2 + stop**2 * a / 12
+    expected = np.array([p, p + stop*v/5, p + 2*stop*v/5 + stop**2*a/20, end, end, end])
+    points = np.array(fault["stop_control_points_enu_m"])
+    assert np.max(np.abs(points - expected)) <= 1e-10
+    assert np.all(points >= prior["center_low_enu_m"]) and np.all(points <= prior["center_high_enu_m"])
+    index = np.searchsorted(states[:, 0], t - 1e-10)
+    entry_speed = float(np.linalg.norm(states[index, 1:]))
+    assert entry_speed >= minimum_entry
+    continuous = m["continuous_audit"]
+    assert continuous["braking_displacement_m"] <= settings["stop_distance_m"]
+    dwell = continuous["stop_dwell_completed_at_s"] - t
+    assert dwell <= settings["stop_deadline_s"]
+    assert fault["hover_verified_at_s"] >= t + stop + settings["stop_hold_s"] - 1e-9
+    assert np.linalg.norm(m["final_state"][3:6]) <= settings["stop_speed_mps"]
+    return {"time_s": t, "entry_speed_mps": entry_speed, "stop_dwell_after_s": dwell,
+            "braking_displacement_m": continuous["braking_displacement_m"],
+            "hover_verified_at_s": fault["hover_verified_at_s"]}
+
+
+def audit(path, tier, task, continuous, sight):
+    m = read(path)
+    protocol = m["known_map_protocol"]
+    assert m["dt_physics_s"] == .001 and m["physical_state_authority"] == "FORMAL_PYTHON_PLANT"
+    assert set(m["accepted_controller_sources"]) == {"ESTIMATED"}
+    assert m["observed_navigation"]["truth_geometry_input"] == "ABSENT_FROM_NAVIGATOR_INTERFACE"
+    spatial = m["continuous_audit"]
+    assert spatial["collision_count"] == spatial["clearance_violations"] == 0
+    assert spatial["interval_count"] == m["sample_count"]
+    assert spatial["minimum_surface_clearance_lower_bound_m"] >= protocol["minimum_surface_clearance_m"]
+    limits = m["protocol"]["reference_limits"] | protocol["reference_limit_overrides"]
+    assert limits["speed_mps"] == tier["reference_speed_mps"]
+    states = samples(path)
+    assert len(states) == m["sample_count"]
+    assert np.linalg.norm(states[:, 1:], axis=1).max() <= m["protocol"]["gates"]["maximum_speed_mps"]
+    events, proofs, stop = [], [], None
+    for event, space, prior, _ in observed_events(path, protocol):
+        events.append(event)
+        if event["kind"] == "curve_plan_committed":
+            proof = event["proof"]
+            proofs.append({"sha256": proof["certificate_sha256"],
+                           "audit": verify(space, proof, limits)})
+        if event["kind"] == "mission_fault" and task["inject_stale_depth"]:
+            assert prior is not None
+            stop = audit_stop(m, event, prior, states, protocol["mission"],
+                              tier["gates"]["minimum_fault_entry_speed_mps"])
+    assert proofs and len(proofs) == m["observed_navigation"]["rolling"]["curve_commits"]
+    handoffs = audit_handoffs(path, continuous, m)
+    active = m["observed_navigation"]["rolling"]["active_curve_splices"]
+    front = None
+    if any(event["kind"] == "front_depth_gate" for event in events):
+        front = audit_front(path, m, sight, "sight_nominal")
+        assert len(front["front_supported_active_commit_times_s"]) == active
+    else:
+        assert active == 0
+    gates = tier["gates"]
+    turns = moving_turns(events, states, gates["minimum_turn_physical_speed_mps"])
+    navigation_start = next(e["time_s"] for e in events if e["kind"] == "mission_transition"
+                            and e["to"] == "NAVIGATE")
+    navigation_end = next((e["time_s"] for e in events if e["kind"] == "mission_transition"
+                           and e["to"] == "LAND"), states[-1, 0])
+    cruise = states[(states[:, 0] >= navigation_start) & (states[:, 0] <= navigation_end), 1:3]
+    cruise_peak = float(np.linalg.norm(cruise, axis=1).max())
+    if task["inject_stale_depth"]:
+        assert stop is not None
+        assert sum(e["kind"] == "mission_fault_injection" for e in events) == 1
+    else:
+        assert max((x["maximum_heading_change_deg"] for x in turns), default=0.) >= gates["minimum_turn_degrees"]
+        assert cruise_peak >= gates["minimum_cruise_physical_speed_mps"]
+        assert active >= 1
+        assert m["metrics"]["arrival_speed_mps"] <= m["protocol"]["gates"]["arrival_speed_mps"]
+        audit_physics(path)
+    return {"status": "PASS", "manifest": str(path), "manifest_sha256": sha(path),
+            "physical_status": m["status"], "sim_s": m["mission_physical_final"]["time_s"],
+            "wall_s": m["elapsed_wall_s"], "rtf": m["mission_physical_final"]["time_s"]/m["elapsed_wall_s"],
+            "cruise_peak_mps": cruise_peak, "curves": proofs, "active_splices": active,
+            "turns": turns, "stop": stop, "front": front,
+            "minimum_clearance_m": spatial["minimum_surface_clearance_lower_bound_m"],
+            "reference_limits": limits, "metrics": m["metrics"],
+            "active_rejections": handoffs["active_rejection_counts"],
+            "rolling_rejections": dict(Counter(e["reason"] for e in events if
+                                               e["kind"] == "rolling_attempt" and not e["accepted"])),
+            "deadline_fallbacks": [e for e in events if timeout_event(e)
+                                   or e.get("outcome") == "ACTIVE_CURVE_TIMEOUT_KEEP_PRIOR"]}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-root", type=Path, required=True)
+    args = parser.parse_args()
+    for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+        if os.environ.get(name) != "1":
+            parser.error(f"Set {name}=1 before running acceptance")
+    tier = read(SPEC)
+    for name, digest in tier["dependencies"].items():
+        assert sha(ROOT / name) == digest, name
+    base = read(ROOT / "configs/autonomy/phase2_truth_navigation.json")
+    continuous, sight = read(CONTINUOUS_SPEC), read(FRONT_SPEC) | read(SIGHT_SPEC)
+    output = args.output_root.resolve() / ("curve-speed-020-" + uuid.uuid4().hex)
+    output.mkdir(parents=True, exist_ok=False)
+    (output / "protocol.json").write_bytes(SPEC.read_bytes())
+    write(output / "source.json", source_snapshot(ROOT, output / "source.zip"))
+    print(json.dumps({"output": str(output)}), flush=True)
+    trials = {}
+    for task in tier["tasks"]:
+        identity = task["id"]
+        folder = output / identity
+        folder.mkdir()
+        try:
+            mission = SpeedCurveMission(tier, task, base, continuous, sight)
+            run_scenario(identity, estimated=True, mission=mission, output_root=folder,
+                         measurement_noise=mission.protocol["measurement_noise"])
+        except Exception:
+            (folder / "flight-exception.txt").write_text(traceback.format_exc(), encoding="utf-8")
+        path = next(folder.glob("*/manifest.json"), None)
+        try:
+            assert path is not None
+            result = audit(path, tier, task, continuous, sight)
+        except Exception:
+            (folder / "audit-error.txt").write_text(traceback.format_exc(), encoding="utf-8")
+            result = {"status": "FAIL", "manifest": str(path) if path else None}
+        trials[identity] = result
+        write(folder / "result.json", result)
+        print(json.dumps({"case": identity, "status": result["status"]}), flush=True)
+        if result["status"] != "PASS":
+            break
+    source_check(output)
+    unrun = [task["id"] for task in tier["tasks"] if task["id"] not in trials]
+    passed = all(trial["status"] == "PASS" for trial in trials.values()) and not unrun
+    write(output / "result.json", {"status": "PASS" if passed else "FAIL", "trials": trials, "unrun": unrun})
+    if not passed:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
