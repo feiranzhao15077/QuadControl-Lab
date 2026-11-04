@@ -1,0 +1,183 @@
+{
+  "milestone": "M4",
+  "status": "EXACT_FLIGHT_PAIR_PASS",
+  "source_commit": "03b75c2235fdf7b7789796448423c164e84b1cef",
+  "profile": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\profile-e4d772e53eeb490cb14a99c0536ca355\\profile-summary.json",
+    "sha256": "27fa4c6a978420f41c84d4f7537328d59013028c455034412a1c6b76015640ed",
+    "profile_interval_sim_s": [
+      50.0,
+      52.0
+    ],
+    "profile_total_s": 8.489471300000002,
+    "recorded_prefix_state_samples": 52000,
+    "equal_prefix_files": [
+      "samples.csv",
+      "trajectory.csv",
+      "estimation.jsonl",
+      "depth.jsonl",
+      "controls.jsonl",
+      "clearance.csv",
+      "front-depth.jsonl"
+    ]
+  },
+  "preflight_failure": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\throughput-dea8204a42ff40a898ba43847fc33b01\\baseline.log",
+    "sha256": "13346cc58c74198b0ff182d98d28599000df8fe563c549da5df1aa8fd28d204c",
+    "status": "HARNESS_PRE_FLIGHT_ASSERTION_FAILED",
+    "reason": "Assertion read the regular route-planner budget instead of the effective active budget.",
+    "initial_component_result": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\throughput-9cad2a5c828a47eca327a2e556859faf\\result.json",
+      "sha256": "b4a7a2e50f434c7f1b1791a438e91c6a23bb221d8425895ba9f18db7b4c4e8dc"
+    }
+  },
+  "component": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\throughput-21b5852d00db411386020fc71a28a3a1\\result.json",
+    "sha256": "4c66b7e198afd0da1488aefe3c68c81db3e14fc92f42a9485ef1b5102dd44198",
+    "status": "EXACT_COMPONENT_SPEEDUP_PASS",
+    "exact": true,
+    "median_us_per_step": {
+      "baseline": 565.1081578947369,
+      "candidate": 479.99157894736845
+    },
+    "median_speedup": 1.1773293171810033
+  },
+  "flight": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\throughput-1a042379f06e4b5eacebf06cc1004f90\\result.json",
+    "sha256": "c32189967430ca502a9fa1b947632e52e30103f1729bb61aa771da2dffc03995"
+  },
+  "flights": {
+    "baseline": {
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\throughput-1a042379f06e4b5eacebf06cc1004f90\\baseline\\estimated-nav-66abf9033181404eafa49ad1aa23d75f\\manifest.json",
+      "manifest_sha256": "55c31ab5de0f68713482907d3bc1324d769d8845b1ce8ea9f51f5f59eae511cf",
+      "state_sha256": "1aba9096ad97fa462dca4c078cde69553fc9cb1f9f39896efa9922fb94cfcbce",
+      "sim_s": 176.391,
+      "wall_s": 482.4220000000205,
+      "rtf": 0.3656363101185114,
+      "deadline_fallbacks": [],
+      "numeric_file_equality": {
+        "samples.csv": true,
+        "trajectory.csv": true,
+        "controls.jsonl": true,
+        "estimation.jsonl": true,
+        "measurement-noise.jsonl": true,
+        "depth.jsonl": true,
+        "depth-audit.jsonl": true,
+        "clearance.csv": true,
+        "scenes.jsonl": true,
+        "front-depth.jsonl": true
+      },
+      "physical_audits": {
+        "mission": "PASS",
+        "takeoff": "PASS",
+        "bootstrap": "PASS"
+      },
+      "front": {
+        "captured_frames": 2057,
+        "released_frames": 2057,
+        "release_delay_sim_s": [
+          0.029999999999972715,
+          0.030000000000001137
+        ],
+        "gate_age_sim_s": [
+          0.029999999999986926,
+          0.07000000000000739
+        ],
+        "outcomes": {
+          "UNOBSERVED_PROBE": 2,
+          "MEASURED_FORWARD_PROBE": 16
+        },
+        "front_supported_active_commit_times_s": [
+          68.32000000000001,
+          72.18,
+          75.9,
+          79.62,
+          83.34,
+          87.06,
+          90.78,
+          94.5,
+          98.22,
+          101.94,
+          105.66,
+          109.38,
+          113.10000000000001,
+          116.82000000000001,
+          120.54,
+          138.91
+        ]
+      },
+      "minimum_clearance_lower_bound_m": 1.3107337384591624,
+      "audited_curves": 19,
+      "active_splices": 16,
+      "maximum_accepted_active_planning_wall_s": 0.09991400002036244
+    },
+    "candidate": {
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\throughput-1a042379f06e4b5eacebf06cc1004f90\\candidate\\estimated-nav-e546f28fe06448398c6f1a6d69d0335a\\manifest.json",
+      "manifest_sha256": "f0638892c3ef304e3b33cb9b561a5170a2f21f07ef66482410dc3a61645f8f0a",
+      "state_sha256": "1aba9096ad97fa462dca4c078cde69553fc9cb1f9f39896efa9922fb94cfcbce",
+      "sim_s": 176.391,
+      "wall_s": 438.375,
+      "rtf": 0.4023746792130026,
+      "deadline_fallbacks": [],
+      "numeric_file_equality": {
+        "samples.csv": true,
+        "trajectory.csv": true,
+        "controls.jsonl": true,
+        "estimation.jsonl": true,
+        "measurement-noise.jsonl": true,
+        "depth.jsonl": true,
+        "depth-audit.jsonl": true,
+        "clearance.csv": true,
+        "scenes.jsonl": true,
+        "front-depth.jsonl": true
+      },
+      "physical_audits": {
+        "mission": "PASS",
+        "takeoff": "PASS",
+        "bootstrap": "PASS"
+      },
+      "front": {
+        "captured_frames": 2057,
+        "released_frames": 2057,
+        "release_delay_sim_s": [
+          0.029999999999972715,
+          0.030000000000001137
+        ],
+        "gate_age_sim_s": [
+          0.029999999999986926,
+          0.07000000000000739
+        ],
+        "outcomes": {
+          "UNOBSERVED_PROBE": 2,
+          "MEASURED_FORWARD_PROBE": 16
+        },
+        "front_supported_active_commit_times_s": [
+          68.32000000000001,
+          72.18,
+          75.9,
+          79.62,
+          83.34,
+          87.06,
+          90.78,
+          94.5,
+          98.22,
+          101.94,
+          105.66,
+          109.38,
+          113.10000000000001,
+          116.82000000000001,
+          120.54,
+          138.91
+        ]
+      },
+      "minimum_clearance_lower_bound_m": 1.3107337384591624,
+      "audited_curves": 19,
+      "active_splices": 16,
+      "maximum_accepted_active_planning_wall_s": 0.0996832000091672
+    }
+  },
+  "certificate_identities_equal": true,
+  "whole_flight_speedup": 1.1004779013402235,
+  "whole_flight_wall_reduction_fraction": 0.0913038791763614,
+  "targeted_tests_passed": 96
+}
