@@ -1,0 +1,48 @@
+{
+  "protocol_id": "m4-exact-depth-beam-clipping-v1",
+  "scope": "Compare every recorded scanning and independent forward frame on the same historical physical state, then a full L2 pair if both camera medians improve.",
+  "baseline_commit": "03b75c2235fdf7b7789796448423c164e84b1cef",
+  "baseline_beam_git_sha256": "0741432dd00b93229bf56e29136abcfa06a0c2de5ddafa5e9e7a05a3d60ca7c3",
+  "reference": {
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\throughput-1a042379f06e4b5eacebf06cc1004f90\\candidate\\estimated-nav-e546f28fe06448398c6f1a6d69d0335a\\manifest.json",
+    "manifest_sha256": "f0638892c3ef304e3b33cb9b561a5170a2f21f07ef66482410dc3a61645f8f0a",
+    "state_sha256": "1aba9096ad97fa462dca4c078cde69553fc9cb1f9f39896efa9922fb94cfcbce",
+    "samples_sha256": "a1a7c39ca891da66ff61ac56f429e6075ee8eb5da779a0db3732fdbf2e609651"
+  },
+  "reference_file_sha256": {
+    "depth.jsonl": "b63c867c88c59e89e9a16ad5ba796c201f0088ca98fd448920e61487a55a6ccf",
+    "depth-audit.jsonl": "37b3f2c1de763d5b56eb7c870127bb44c9840f94854357dc73ad2e59cf7b231a",
+    "front-depth.jsonl": "eeedb4a416d73c7ed6c64e23c9e995784daa5fb93cfa23958af4f50a68110713"
+  },
+  "frame_order": "alternate baseline-first and candidate-first within each camera",
+  "required_combined_speedup": 1.05,
+  "flight_order": [
+    "baseline",
+    "candidate"
+  ],
+  "equivalent_files": [
+    "samples.csv",
+    "trajectory.csv",
+    "controls.jsonl",
+    "estimation.jsonl",
+    "measurement-noise.jsonl",
+    "depth.jsonl",
+    "depth-audit.jsonl",
+    "clearance.csv",
+    "scenes.jsonl",
+    "front-depth.jsonl"
+  ],
+  "dependencies": {
+    "configs/autonomy/curve_shared_stage_v1.json": "57bf70bdfc98ba2db513fcfb24a04eba21c112694420082b56692e2825e37d24",
+    "configs/autonomy/curve_braking_sight_v1.json": "2020b82147a4f3b8fe7bebc479fc3475c9cf124cbccf374fae3746767a98c2cb",
+    "navigation/observed_map.py": "0d911e3282c79a09bb21da64a60c86545614ea56da623bf9c229f384a89db92f",
+    "navigation/curve_certificate.py": "1ea28955e5269317a04fa9e32e8abe80fc1b0e1aa2a9ab2a9c53e84beb04d863",
+    "navigation/continuous_curve.py": "34deded50ae4350383887bf7a480ad2641ad8e00890568e533a8f6594832cb77",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "navigation/depth.py": "9332f31f89b4c748b3e4f8ed63340aa5fd882ab0808251f5c013345f56265bc8",
+    "navigation/screened_depth.py": "39c52ce2176d28820bd0b4d38222ee348020596746d8711e8e13908669947726",
+    "navigation/braking_sight.py": "7f7bcfd590c8f51348471009147ddbfacb8b2a369d25d45a3c7656c599410c7d",
+    "navigation/forward_curve.py": "ae45b934ea43d2f928d1754e3dfb4db012ab798ed160bf1a44502ce5e4a49791"
+  },
+  "flight_deadline_s": 0.1
+}

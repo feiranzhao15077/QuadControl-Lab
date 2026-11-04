@@ -63,6 +63,27 @@ def fly(output, reference, spec):
     write(output / "result.json", verified)
 
 
+def flight_pair(output, reference, spec, baseline):
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=baseline, text=True).strip()
+    assert head == spec["baseline_commit"]
+    assert not subprocess.check_output(["git", "status", "--porcelain"], cwd=baseline)
+    flights = {}
+    for mode in spec["flight_order"]:
+        run_worker("flight-worker", baseline if mode == "baseline" else ROOT, output / mode,
+                   reference, output / "protocol.json")
+        flights[mode] = read(output / mode / "trial.json") | read(output / mode / "result.json")
+        print(json.dumps({"completed": mode, "wall_s": flights[mode]["wall_s"]}), flush=True)
+    safe = all(item["status"] == "PASS" for item in flights.values())
+    exact = all(all(item["numeric_file_equality"].values()) for item in flights.values())
+    status = "FLIGHT_AUDIT_FAILED"
+    if safe:
+        status = "EXACT_FLIGHT_PAIR_PASS" if exact else "FLIGHT_SAFETY_PASS_TRACE_DIFFERS"
+    result = {"status": status, "flights": flights}
+    if safe and exact:
+        result["whole_flight_speedup"] = flights["baseline"]["wall_s"] / flights["candidate"]["wall_s"]
+    return result
+
+
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == "component-worker":
         output, reference, number = sys.argv[2:]
@@ -98,25 +119,8 @@ def main():
         source_check(evidence)
         assert sha(evidence / "protocol.json") == sha(protocol)
         assert read(evidence / "result.json")["status"] == "EXACT_COMPONENT_SPEEDUP_PASS"
-        baseline = evidence / "baseline-source"
-        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=baseline, text=True).strip()
-        assert head == spec["baseline_commit"]
-        assert not subprocess.check_output(["git", "status", "--porcelain"], cwd=baseline)
-        flights = {}
-        for mode in spec["flight_order"]:
-            run_worker("flight-worker", baseline if mode == "baseline" else ROOT, output / mode,
-                       reference, protocol)
-            flights[mode] = read(output / mode / "trial.json") | read(output / mode / "result.json")
-            print(json.dumps({"completed": mode, "wall_s": flights[mode]["wall_s"]}), flush=True)
-        safe = all(item["status"] == "PASS" for item in flights.values())
-        exact = all(all(item["numeric_file_equality"].values()) for item in flights.values())
-        status = "FLIGHT_AUDIT_FAILED"
-        if safe:
-            status = "EXACT_FLIGHT_PAIR_PASS" if exact else "FLIGHT_SAFETY_PASS_TRACE_DIFFERS"
-        result = {"status": status,
-                  "flights": flights, "component_evidence_sha256": sha(evidence / "result.json")}
-        if safe and exact:
-            result["whole_flight_speedup"] = flights["baseline"]["wall_s"] / flights["candidate"]["wall_s"]
+        result = flight_pair(output, reference, spec, evidence / "baseline-source")
+        result["component_evidence_sha256"] = sha(evidence / "result.json")
     else:
         baseline = output / "baseline-source"
         subprocess.run(["git", "worktree", "add", "--detach", str(baseline), spec["baseline_commit"]],

@@ -230,6 +230,15 @@ def test_cone_box_projection_matches_analytic_corner_and_rejects_empty_cone():
     assert np.isinf(radius[0])
 
 
+@pytest.mark.parametrize(("gap", "expected"), [(0., 0.), (.5e-9, 0.), (1.5e-9, 1.5e-9)])
+def test_cone_box_projection_preserves_origin_feasibility_tolerance(gap, expected):
+    u0, u1 = np.array([-.2]), np.array([.2])
+    radius = clipped_minimum_radius(
+        np.eye(3), np.zeros(3), [gap, -1., -1.], [1., 1., 1.], u0, u1, u0, u1, guard_m=0.,
+    )
+    assert radius.tolist() == [expected]
+
+
 def test_frontier_moves_away_from_uncertified_shortest_prefix():
     protocol = configuration()
     start = np.array([0.0, 0.0, 2.5])
