@@ -1,0 +1,52 @@
+{
+  "protocol_id": "m3-exact-plant-throughput-and-sensor-timing-development-v1",
+  "declared_before_paired_flights": "2026-11-04",
+  "scope": "Same-host serial full M3 nominal route without Viewer pacing, 1 ms RK4, original observed map and estimated feedback.",
+  "trial_order": [
+    "legacy",
+    "prepared"
+  ],
+  "engineering_headless_rtf_target": 1,
+  "equivalent_files": [
+    "samples.csv",
+    "trajectory.csv",
+    "controls.jsonl",
+    "estimation.jsonl",
+    "measurement-noise.jsonl",
+    "depth.jsonl",
+    "depth-audit.jsonl",
+    "clearance.csv",
+    "scenes.jsonl"
+  ],
+  "historical_m3": {
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-continuous-curve\\continuous-curve-364ddf48b5304dd398709adc08276edd\\nominal\\estimated-nav-79092dcc279f42138c7ef37ed84827bc\\manifest.json",
+    "manifest_sha256": "824358ed7c46360f11cf813950780cce3922e2f9b2a8f36dd20e85c4d70a740f",
+    "state_sha256": "801cc8d4994f8ef001b2a7a879f052b66e56d8abfcb0c8171ba8bedaf93329a3",
+    "samples_sha256": "f9db98cd11574fbd759180997f36b9c2a7cd03ae999db6e135c3236dc40f5ce6"
+  },
+  "timing": {
+    "moving_control_speed_mps": 0.02,
+    "offline_delay_cases_s": [
+      0,
+      0.025,
+      0.1
+    ],
+    "proposed_planning_budget_wall_s": 0.1
+  },
+  "dependencies": {
+    "configs/autonomy/continuous_curve_v1.json": "dae6ef9c8bb04ff490023be732ef7913592d6fa89b29d5b49d69ca434d3ec32a",
+    "navigation/continuous_curve.py": "34deded50ae4350383887bf7a480ad2641ad8e00890568e533a8f6594832cb77",
+    "navigation/curve_navigation.py": "9fcb2a3e5924e90d5367bf18c1066011dd69f4ac6c25eea1cb6c3cd7c1300238",
+    "navigation/curve_certificate.py": "1ea28955e5269317a04fa9e32e8abe80fc1b0e1aa2a9ab2a9c53e84beb04d863",
+    "navigation/depth.py": "9332f31f89b4c748b3e4f8ed63340aa5fd882ab0808251f5c013345f56265bc8",
+    "navigation/observed_map.py": "0d911e3282c79a09bb21da64a60c86545614ea56da623bf9c229f384a89db92f",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "core/dynamics/rigid_body.py": "339aa9b7a6de08e1ae8c322f7220761b13e93ab7e00998d4ac6d398385de4f69"
+  },
+  "acceptance": [
+    "Both formal plant flights complete and match frozen M3 physical summaries and every declared numeric record byte-for-byte.",
+    "Report elapsed runner wall time, headless RTF and gap to engineering target. Preserve the full 1 ms physics and continuous audit.",
+    "Measure original depth cadence, capture-to-map timing, front-view occlusion and proposal wall percentiles. Offline transport stress neither changes timestamps nor affects flight."
+  ],
+  "failure_policy": "Retain both raw runs and any failed audit. One serial pair. Report target misses separately from exactness."
+}

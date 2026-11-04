@@ -16,7 +16,7 @@ item P6-5-O-1 rather than being silently decided here.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -31,6 +31,7 @@ from core.state import QuadState
 from simulation.clock import SimulationStep
 from simulation.dynamics import RigidBodyDynamics
 from simulation.environment import (
+    EnvironmentForces,
     EnvironmentModelProtocol,
     NoDisturbance,
     PureAccelerationEnvironment,
@@ -109,6 +110,7 @@ class SimulationPlant:
         rotor_positions_body_m: np.ndarray,
         dynamics: RigidBodyDynamics,
         environment: EnvironmentModelProtocol,
+        prepared_rotor_wrench: bool = False,
     ) -> None:
         expected_count = int(params.frame.rotor_count)
         if initial_rotor_state.rotor_count != expected_count:
@@ -133,6 +135,10 @@ class SimulationPlant:
         self._rotor_positions = _readonly_copy(positions)
         self._dynamics = dynamics
         self._environment = environment
+        if prepared_rotor_wrench and type(dynamics) is not RigidBodyDynamics:
+            raise TypeError("Prepared rotor wrench requires the formal RigidBodyDynamics")
+        self._prepared_rotor_wrench = prepared_rotor_wrench
+        self._last_wrench = None
 
     @property
     def rotor_state(self) -> RotorState:
@@ -229,13 +235,36 @@ class SimulationPlant:
 
         state = QuadState.from_vector(stage_state)
         environment = self._environment.forces(state=state, time_s=step.time_s)
-        wrench = self._dynamics.aggregate_wrench(
-            rotor_forces=plant_input.rotor_forces,
-            rotor_positions_body_m=self._rotor_positions,
-            environment=environment,
-        )
+        wrench = self._wrench(plant_input, environment)
         return self._dynamics.state_derivative(
             state=state,
             params=self._params,
             wrench=wrench,
         ).as_vector()
+
+    def _wrench(self, plant_input, environment):
+        if not self._prepared_rotor_wrench:
+            return self._dynamics.aggregate_wrench(
+                rotor_forces=plant_input.rotor_forces,
+                rotor_positions_body_m=self._rotor_positions,
+                environment=environment,
+            )
+        cached = self._last_wrench
+        if cached is None or cached[0] is not plant_input:
+            wrench = self._dynamics.aggregate_wrench(
+                rotor_forces=plant_input.rotor_forces,
+                rotor_positions_body_m=self._rotor_positions,
+                environment=_ZERO_ENVIRONMENT,
+            )
+            self._last_wrench = (plant_input, wrench)
+        else:
+            wrench = cached[1]
+        # Check the actual bits so negative zero is preserved with ground contact too.
+        if not (np.any(environment.force_world_N.view(np.uint64))
+                or np.any(environment.torque_body_Nm.view(np.uint64))):
+            return wrench
+        return replace(wrench, force_dist_world_N=environment.force_world_N,
+                       torque_dist_body_Nm=environment.torque_body_Nm)
+
+
+_ZERO_ENVIRONMENT = EnvironmentForces(np.zeros(3), np.zeros(3))

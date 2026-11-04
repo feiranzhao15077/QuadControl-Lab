@@ -270,6 +270,10 @@ def run_scenario(
         params.frame.rotor_count,
         0 if scenario["start_on_ground"] else hover_rotor_speed_squared_radps2(params),
     )
+    plant_execution = mission.protocol.get("plant_execution", "STAGE_WRENCH_V1") \
+        if mission else "STAGE_WRENCH_V1"
+    if plant_execution not in {"STAGE_WRENCH_V1", "PREPARED_HELD_ROTOR_WRENCH_V1"}:
+        raise ValueError(f"Unknown plant execution: {plant_execution}")
     plant = SimulationPlant(
         params=params,
         rotor_model=FirstOrderRotorModel(spec=RotorDynamicsSpec(tau_m_s=protocol["motor_tau_s"])),
@@ -277,6 +281,7 @@ def run_scenario(
         rotor_positions_body_m=rotor_positions_body_m(params),
         dynamics=RigidBodyDynamics(),
         environment=ground,
+        prepared_rotor_wrench=plant_execution == "PREPARED_HELD_ROTOR_WRENCH_V1",
     )
     run_id = ("estimated-nav-" if estimated else "truth-nav-") + uuid.uuid4().hex
     journal = RunJournal(

@@ -30,6 +30,7 @@ def _plant(
     rotor_model: FirstOrderRotorModel,
     initial_rotor_state: RotorState,
     environment: EnvironmentModelProtocol | None = None,
+    prepared_rotor_wrench: bool = False,
 ) -> SimulationPlant:
     return SimulationPlant(
         params=params,
@@ -38,6 +39,7 @@ def _plant(
         rotor_positions_body_m=rotor_positions_body_m(params),
         dynamics=RigidBodyDynamics(),
         environment=NoDisturbance() if environment is None else environment,
+        prepared_rotor_wrench=prepared_rotor_wrench,
     )
 
 
@@ -142,8 +144,9 @@ class _RecordingEnvironment:
         )
 
 
+@pytest.mark.parametrize("prepared_rotor_wrench", [False, True])
 def test_environment_evaluates_each_rk4_stage_under_one_held_actuator_input(
-    params: QuadParams,
+    params: QuadParams, prepared_rotor_wrench: bool,
 ) -> None:
     recorder = _RecordingEnvironment()
     command = RotorCommand(
@@ -154,6 +157,7 @@ def test_environment_evaluates_each_rk4_stage_under_one_held_actuator_input(
         rotor_model=FirstOrderRotorModel(spec=RotorDynamicsSpec()),
         initial_rotor_state=RotorState.at_rest(rotor_count=params.frame.rotor_count),
         environment=recorder,
+        prepared_rotor_wrench=prepared_rotor_wrench,
     )
 
     _run(
@@ -167,6 +171,31 @@ def test_environment_evaluates_each_rk4_stage_under_one_held_actuator_input(
     assert recorder.times == [0.0, 0.0, 0.0, 0.0]
     stage_vertical_velocities = [state[5] for state in recorder.stage_states]
     assert len(set(stage_vertical_velocities)) > 1
+
+
+def test_prepared_rotor_wrench_preserves_state_dependent_disturbance(params: QuadParams):
+    class Environment:
+        def forces(self, *, state, time_s):
+            return EnvironmentForces(
+                force_world_N=state.velocity_world_mps * -.1,
+                torque_body_Nm=np.array([time_s, -0., 0.]),
+            )
+
+    command = RotorCommand(
+        rotor_speed_squared_radps2=np.full(params.frame.rotor_count,
+                                           hover_rotor_speed_squared_radps2(params))
+    )
+    results = []
+    for prepared in (False, True):
+        plant = _plant(
+            params,
+            rotor_model=FirstOrderRotorModel(spec=RotorDynamicsSpec()),
+            initial_rotor_state=RotorState.at_rest(rotor_count=params.frame.rotor_count),
+            environment=Environment(), prepared_rotor_wrench=prepared,
+        )
+        log = _run(plant=plant, command=command, initial_state=stationary_state(), duration_s=.01)
+        results.append(b"".join(outcome.state.tobytes() for outcome in log.outcomes))
+    assert results[0] == results[1]
 
 
 def test_reconstructed_plant_replays_bit_identical_trajectory(params: QuadParams) -> None:
