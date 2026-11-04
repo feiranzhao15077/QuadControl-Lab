@@ -111,6 +111,8 @@ def reference_stop_displacement_bound(proof):
 
 def audit(path, tier, task, continuous, sight):
     m = read(path)
+    if not task["inject_stale_depth"]:
+        assert m["status"] == "COMPLETED", m["reason"]
     protocol = m["known_map_protocol"]
     assert m["dt_physics_s"] == .001 and m["physical_state_authority"] == "FORMAL_PYTHON_PLANT"
     assert set(m["accepted_controller_sources"]) == {"ESTIMATED"}
@@ -126,6 +128,7 @@ def audit(path, tier, task, continuous, sight):
     if "maximum_physical_speed_mps" in tier:
         assert m["protocol"]["gates"]["maximum_speed_mps"] == tier["maximum_physical_speed_mps"]
     assert protocol.get("horizontal_feedforward") == tier.get("horizontal_feedforward")
+    assert protocol.get("vertical_reference_limits") == tier.get("vertical_reference_limits")
     states = samples(path)
     assert len(states) == m["sample_count"]
     assert np.linalg.norm(states[:, 1:], axis=1).max() <= m["protocol"]["gates"]["maximum_speed_mps"]

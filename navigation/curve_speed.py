@@ -8,7 +8,7 @@ import numpy as np
 
 from navigation.braking_sight import LimitedFrontCamera
 from navigation.curve_certificate import CurveSegment
-from navigation.curve_mission import CurveMission
+from navigation.curve_mission import CurveCoordinator, CurveMission
 from navigation.forest import ForestMission
 from navigation.forest import configuration as forest_configuration
 from navigation.forward_curve import SOURCE, ForwardCurveMission
@@ -21,12 +21,29 @@ from navigation.screened_depth import ScreenedDepth
 from navigation.screened_observed_map import ScreenedObservedMap
 
 
+class VerticalLimitedCurveCoordinator(CurveCoordinator):
+    def __init__(self, navigator, settings, initial, ground_target, vertical_limits):
+        super().__init__(navigator, settings, initial, ground_target)
+        self.vertical_limits = vertical_limits
+
+    def _move(self, step, target, phase):
+        # The inherited move constructs a single certified vertical reference.
+        plan = self.nav.plan
+        cruise_limits = plan.limits
+        plan.limits = self.vertical_limits
+        try:
+            super()._move(step, target, phase)
+        finally:
+            plan.limits = cruise_limits
+
+
 class SpeedCurveMission(ForwardCurveMission):
     def __init__(self, tier, task, base, continuous, sight):
         _, _, protocol, case = configuration(tier["base_case_id"])
         case = {**case, "id": task["id"]}
         if task["layout"] == "open":
-            case.update(start_m=tier["open_start_enu_m"], goal_m=tier["open_goal_enu_m"], obstacles=[])
+            case.update(start_m=tier["open_start_enu_m"],
+                        goal_m=task.get("goal_enu_m", tier["open_goal_enu_m"]), obstacles=[])
         elif task["layout"] != "sparse":
             raise ValueError("Unknown speed-tier layout")
         protocol["reference_limit_overrides"]["speed_mps"] = tier["reference_speed_mps"]
@@ -37,6 +54,8 @@ class SpeedCurveMission(ForwardCurveMission):
         self.horizontal_feedforward = tier.get("horizontal_feedforward")
         if self.horizontal_feedforward is not None:
             protocol["horizontal_feedforward"] = self.horizontal_feedforward
+        if "vertical_reference_limits" in tier:
+            protocol["vertical_reference_limits"] = tier["vertical_reference_limits"]
         protocol.update(protocol_id=tier["protocol_id"], reachable=[case], curve_speed_experiment=task)
         if task["layout"] == "open":
             FullMission.__init__(self, case, protocol, True, base)
@@ -79,6 +98,17 @@ class SpeedCurveMission(ForwardCurveMission):
             map_execution="SCREENED_OBSERVATION_QUERIES_V2",
         )
         self._scene(force=True)
+
+    def reference(self, initial_position, base):
+        limits = self.protocol.get("vertical_reference_limits")
+        if limits is None:
+            return super().reference(initial_position, base)
+        ground = base["ground"]
+        ground_target = ground["height_m"] + ground["leg_height_m"] - .02
+        self.coordinator = VerticalLimitedCurveCoordinator(
+            self.navigator, self.protocol["mission"], initial_position, ground_target, limits,
+        )
+        return self.coordinator.reference
 
     def transform_depth(self, step, packet):
         if self.fault_trigger_speed is None:
