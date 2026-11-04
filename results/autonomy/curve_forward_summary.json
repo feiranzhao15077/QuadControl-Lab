@@ -1,0 +1,210 @@
+{
+  "status": "M4_COMPACT_AND_FORWARD_PASS",
+  "output": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\curve-forward-b86608986f44453b94135c2ba4a32590",
+  "source_commit": "448e0697361c706922b5546e225f1fa9491f7639",
+  "source_zip_sha256": "4848f5ce9243b859aee81fdeaf7b117d14bcb4f9a4cb3f79067c02d32c1c08f3",
+  "protocol_sha256": "208cd5b65b3a1efeff71482b4a4d59f8fa4b60a67ce6fd8d907fb0d36c7f52cf",
+  "state_timing": {
+    "recorded_vectors": 3636,
+    "calls_per_measurement": 58176,
+    "microseconds_per_call": {
+      "ordinary": [
+        16.779032590759076,
+        16.947724147414743,
+        17.241824807480747,
+        16.950601622662266
+      ],
+      "compact": [
+        4.518837665016502,
+        4.486121424642464,
+        4.486083608360836,
+        4.526928630363036
+      ]
+    },
+    "median_speedup": 3.7644064156832053
+  },
+  "previous_attempt": {
+    "result": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\curve-forward-38af2fbb6d1e4dd58ca04baecfe58195\\result.json",
+    "sha256": "0beb10ff7e110a57e804265f7de05d171e6004c3c7b7a46f36942d843db8f7b4"
+  },
+  "date": "2026-11-04",
+  "full_result_sha256": "924fd0166a3614241af6786cc7be28dc323f658f06a22c12da4a418715f1fefb",
+  "regression_tests_passed": 45,
+  "realtime_target_met": false,
+  "historical_prepared_elapsed_runner_wall_s": 286.39100000006147,
+  "first_front_failures": [
+    {
+      "role": "front_nominal",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\curve-forward-38af2fbb6d1e4dd58ca04baecfe58195\\front_nominal\\estimated-nav-f634b8dad2b64cf3a4397836ced1e470\\manifest.json",
+      "manifest_sha256": "70401f92735ce7628979c618d8c44348ed7284ec43da0869f38d5b6c9523d21f",
+      "time_s": 36.300000000000004,
+      "reason": "UFuncTypeError(<ufunc 'divide'>, 'same_kind', dtype('float64'), dtype('int64'), 2)",
+      "source_commit": "d265d0bf319a48d0e1fe496da9f8ace3f730ed23",
+      "exception": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\curve-forward-38af2fbb6d1e4dd58ca04baecfe58195\\front_nominal\\flight-exception.txt"
+    },
+    {
+      "role": "front_delayed",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\curve-forward-38af2fbb6d1e4dd58ca04baecfe58195\\front_delayed\\estimated-nav-ba53a790ae7649fc9bb3c9516c2e1169\\manifest.json",
+      "manifest_sha256": "ff7107dae1b686f005602d94b1a18f182a4367d03efdaea91ed37202ffb95f05",
+      "time_s": 36.300000000000004,
+      "reason": "UFuncTypeError(<ufunc 'divide'>, 'same_kind', dtype('float64'), dtype('int64'), 2)",
+      "source_commit": "d265d0bf319a48d0e1fe496da9f8ace3f730ed23",
+      "exception": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\curve-forward-38af2fbb6d1e4dd58ca04baecfe58195\\front_delayed\\flight-exception.txt"
+    }
+  ],
+  "results": [
+    {
+      "role": "compact_exact",
+      "status": "PASS",
+      "physical_status": "COMPLETED",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\curve-forward-38af2fbb6d1e4dd58ca04baecfe58195\\compact_exact\\estimated-nav-9409fccaed904782b1a6c84a2f1750e6\\manifest.json",
+      "manifest_sha256": "ccc0e2b1b8b0769c29932a231facee532bb5db43c57094bcb66a7686d35cb2f1",
+      "state_sha256": "801cc8d4994f8ef001b2a7a879f052b66e56d8abfcb0c8171ba8bedaf93329a3",
+      "samples": 170851,
+      "sim_time_s": 170.851,
+      "elapsed_runner_wall_s": 325.670999999973,
+      "headless_rtf": 0.5246122620682043,
+      "front": null,
+      "rolling": {
+        "model": "OBSERVED_CURVE_TO_CURVE_ROLLING_V1",
+        "attempts": 23,
+        "commits": 22,
+        "scope": "BOUNDED_ACTIVE_CURVE_REPLANNING_FROM_CURRENT_PVA",
+        "curve_commits": 21,
+        "straight_commits": 1,
+        "budget_policy": "RETAIN_EXECUTED_PREFIX_BOUND_RESERVE_FULL_NEW_CURVE",
+        "active_curve_splices": 19,
+        "maximum_consecutive_active_splices": 19
+      },
+      "samples_sha256": "f9db98cd11574fbd759180997f36b9c2a7cd03ae999db6e135c3236dc40f5ce6",
+      "maximum_tracking_error_m": 0.06833684804432727,
+      "peak_speed_mps": 0.18673870068229603,
+      "clearance_lower_bound_m": 1.3039318015246697,
+      "audited_curves": 21,
+      "max_pva_join_error": 4.440892098500626e-15,
+      "physical_audits": {
+        "mission": "PASS",
+        "takeoff": "PASS",
+        "bootstrap": "PASS"
+      }
+    },
+    {
+      "role": "front_nominal",
+      "status": "PASS",
+      "physical_status": "COMPLETED",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\curve-forward-b86608986f44453b94135c2ba4a32590\\front_nominal\\estimated-nav-7efef60fc0534d0ca9c996b321e03c15\\manifest.json",
+      "manifest_sha256": "8c35057ffe98ea9949ff5ce386c217c99792197100d02bbb33c8949a3e78e02f",
+      "state_sha256": "1aba9096ad97fa462dca4c078cde69553fc9cb1f9f39896efa9922fb94cfcbce",
+      "samples": 176391,
+      "sim_time_s": 176.391,
+      "elapsed_runner_wall_s": 758.1870000000345,
+      "headless_rtf": 0.23264840995689978,
+      "front": {
+        "captured_frames": 2057,
+        "released_frames": 2057,
+        "release_delay_sim_s": [
+          0.029999999999972715,
+          0.030000000000001137
+        ],
+        "gate_age_sim_s": [
+          0.029999999999986926,
+          0.07000000000000739
+        ],
+        "outcomes": {
+          "UNOBSERVED_PROBE": 2,
+          "MEASURED_FORWARD_PROBE": 16
+        },
+        "front_supported_active_commit_times_s": [
+          68.32000000000001,
+          72.18,
+          75.9,
+          79.62,
+          83.34,
+          87.06,
+          90.78,
+          94.5,
+          98.22,
+          101.94,
+          105.66,
+          109.38,
+          113.10000000000001,
+          116.82000000000001,
+          120.54,
+          138.91
+        ]
+      },
+      "rolling": {
+        "model": "OBSERVED_CURVE_TO_CURVE_ROLLING_V1",
+        "attempts": 22,
+        "commits": 20,
+        "scope": "BOUNDED_ACTIVE_CURVE_REPLANNING_FROM_CURRENT_PVA",
+        "curve_commits": 19,
+        "straight_commits": 1,
+        "budget_policy": "RETAIN_EXECUTED_PREFIX_BOUND_RESERVE_FULL_NEW_CURVE",
+        "active_curve_splices": 16,
+        "maximum_consecutive_active_splices": 15
+      },
+      "samples_sha256": "a1a7c39ca891da66ff61ac56f429e6075ee8eb5da779a0db3732fdbf2e609651",
+      "maximum_tracking_error_m": 0.06209520274129249,
+      "peak_speed_mps": 0.17940271909303318,
+      "clearance_lower_bound_m": 1.3107337384591624,
+      "audited_curves": 19,
+      "max_pva_join_error": 9.325873406851315e-15,
+      "physical_audits": {
+        "mission": "PASS",
+        "takeoff": "PASS",
+        "bootstrap": "PASS"
+      }
+    },
+    {
+      "role": "front_delayed",
+      "status": "PASS",
+      "physical_status": "COMPLETED",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\curve-forward-b86608986f44453b94135c2ba4a32590\\front_delayed\\estimated-nav-036280f824b447ce9232b8867604eb24\\manifest.json",
+      "manifest_sha256": "3be9e19847fb9ff6fd0032746799b103776e885b139c2f6fae2446e5469dfb1f",
+      "state_sha256": "3fa50461769c3166e24e5e111e5802de1625253eb1568b59d27c023e381d99c1",
+      "samples": 187171,
+      "sim_time_s": 187.171,
+      "elapsed_runner_wall_s": 787.6720000000205,
+      "headless_rtf": 0.23762555987770942,
+      "front": {
+        "captured_frames": 2164,
+        "released_frames": 2164,
+        "release_delay_sim_s": [
+          0.09999999999999432,
+          0.10000000000002274
+        ],
+        "gate_age_sim_s": [
+          0.11999999999999744,
+          0.14000000000001478
+        ],
+        "outcomes": {
+          "STALE": 4
+        },
+        "front_supported_active_commit_times_s": []
+      },
+      "rolling": {
+        "model": "OBSERVED_CURVE_TO_CURVE_ROLLING_V1",
+        "attempts": 15,
+        "commits": 11,
+        "scope": "BOUNDED_ACTIVE_CURVE_REPLANNING_FROM_CURRENT_PVA",
+        "curve_commits": 4,
+        "straight_commits": 7,
+        "budget_policy": "RETAIN_EXECUTED_PREFIX_BOUND_RESERVE_FULL_NEW_CURVE",
+        "active_curve_splices": 0,
+        "maximum_consecutive_active_splices": 0
+      },
+      "samples_sha256": "b6e4557f39d14d5e154d0c57a5c3004d0f53710e95a880900d803ebb545e5161",
+      "maximum_tracking_error_m": 0.05939179803107923,
+      "peak_speed_mps": 0.17898089999259376,
+      "clearance_lower_bound_m": 1.3076614021260684,
+      "audited_curves": 4,
+      "max_pva_join_error": 9.325873406851315e-15,
+      "physical_audits": {
+        "mission": "PASS",
+        "takeoff": "PASS",
+        "bootstrap": "PASS"
+      }
+    }
+  ]
+}
