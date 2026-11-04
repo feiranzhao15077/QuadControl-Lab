@@ -1,0 +1,359 @@
+{
+  "status": "EXACT_THROUGHPUT_AND_TIMING_PASS",
+  "output": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\curve-runtime-8f26cd2512cc4957b642f76b190c1c9d",
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "source_commit": "ac8f0c3579bee6d3f1e98dbaa3cdb5f45310f2de",
+  "source_zip_sha256": "fc0d814fa77fac4cab8c2066934d6e50c8d194c4d995e7b2fbee95693283d50d",
+  "protocol_sha256": "d353d13ed570a5c81ff8578b9367a9c4dfc5d70f6b1da0497c73bc4fd3a7645e",
+  "trials": [
+    {
+      "mode": "legacy",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\curve-runtime-8f26cd2512cc4957b642f76b190c1c9d\\legacy\\estimated-nav-c9359227909048e6bd57d5e14ab093ff\\manifest.json",
+      "manifest_sha256": "604838340723abe51295a9fa58c2a7186ceeeab3c16788c9e3c743c193267b9e",
+      "physical_status": "COMPLETED",
+      "wall_with_setup_s": 313.92869309999514,
+      "active_runner_wall_s": 313.4529999999795,
+      "sim_time_s": 170.851,
+      "headless_rtf": 0.5450609820292394
+    },
+    {
+      "mode": "prepared",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\curve-runtime-8f26cd2512cc4957b642f76b190c1c9d\\prepared\\estimated-nav-2f3fd20d43f34443bccc3d575e872438\\manifest.json",
+      "manifest_sha256": "7608bd710da52ffd8559b3dd181a277fd4cc289643960932cbcf85a381424bf9",
+      "physical_status": "COMPLETED",
+      "wall_with_setup_s": 286.89809150004294,
+      "active_runner_wall_s": 286.39100000006147,
+      "sim_time_s": 170.851,
+      "headless_rtf": 0.5965655345313342
+    }
+  ],
+  "state_sha256": "801cc8d4994f8ef001b2a7a879f052b66e56d8abfcb0c8171ba8bedaf93329a3",
+  "equivalent_files": {
+    "samples.csv": "f9db98cd11574fbd759180997f36b9c2a7cd03ae999db6e135c3236dc40f5ce6",
+    "trajectory.csv": "101d9378b69c2a6669157e9e38ff7ef9716dc10290ea7ff10e24d4b7f045398b",
+    "controls.jsonl": "2e78e7e2805477717f297d0ad736842b477a23f9b045d0634c5f71601681593e",
+    "estimation.jsonl": "449f929ee0f2f006ec65641521c5ab3a0d8dcc8c02974d706ba0b8924e54f23c",
+    "measurement-noise.jsonl": "85ea8f1c1c8511db3bf5b0139ed07569c4fbadd361b0606065587fd3a57fb8a2",
+    "depth.jsonl": "0abba8bd0cd5aaaa1cb8b0fe8dc3adb98d2b2d149e817112e161ec3cc002113f",
+    "depth-audit.jsonl": "3821c320cf9215ee3b618f75182ef3fa3b6603f2ef809baed48ff6a80e966037",
+    "clearance.csv": "9213375670b72de8f723d9891f7f2618ad23d5cb10d807b12b774b4afe8d5e5a",
+    "scenes.jsonl": "54c78cac02da3236df7fb3cde4f35f79d2e5a3df3942e9ade1073acbc207128f"
+  },
+  "elapsed_reduction_fraction": 0.0863351124408438,
+  "rtf_target": 1,
+  "rtf_target_met": false,
+  "physical_audits": {
+    "mission": "PASS",
+    "takeoff": "PASS",
+    "bootstrap": "PASS"
+  },
+  "timing_sha256": "9d416bba5aa69d207af196330b9fd9863b7006fae7f27128f15a10b3cf309a5e",
+  "timing": {
+    "scope": "RECORDED_SIM_TIMING_AND_OFFLINE_DELIVERY_SCREEN_ONLY",
+    "camera": {
+      "horizontal_fov_deg": 120.0,
+      "vertical_fov_deg": 120.0,
+      "range_m": 4.0,
+      "pixels": [
+        12,
+        8
+      ],
+      "scan_roll_pattern_deg": [
+        0.0,
+        22.5,
+        45.0,
+        67.5
+      ],
+      "range_noise": "IDEAL_DEPTH_NO_ADDED_RANGE_NOISE",
+      "position_noise": "FROZEN_GUARDED_NOISY_ESTIMATED_LOCALIZATION"
+    },
+    "moving_window_sim_s": [
+      36.25,
+      139.98
+    ],
+    "capture_period_sim_s": {
+      "count": 3417,
+      "min": 0.04999999999998295,
+      "p50": 0.04999999999999716,
+      "p95": 0.05000000000001137,
+      "p99": 0.05000000000001137,
+      "max": 0.05000000000001137
+    },
+    "front_revisit_sim_s": {
+      "count": 569,
+      "min": 0.29999999999998295,
+      "p50": 0.29999999999999716,
+      "p95": 0.30000000000001137,
+      "p99": 0.30000000000001137,
+      "max": 0.30000000000001137
+    },
+    "same_view_and_roll_revisit_sim_s": 1.2000000000000002,
+    "capture_to_map_sim_s": {
+      "count": 3418,
+      "min": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+    },
+    "control_period_sim_s": 0.01,
+    "active_maximum_capture_age_sim_s": 0.075,
+    "front_pixels_measured": 33216,
+    "front_obstacle_first_hit_fraction": 0.07186295761078998,
+    "front_conservative_free_radius_m": {
+      "count": 33216,
+      "min": 1.6936719994010832,
+      "p50": 4.0,
+      "p95": 4.0,
+      "p99": 4.0,
+      "max": 4.0
+    },
+    "offline_delivery": [
+      {
+        "selection": "scan",
+        "injected_transport_delay_sim_s": 0,
+        "control_samples": 9844,
+        "missing": 0,
+        "capture_age_sim_s": {
+          "count": 9844,
+          "min": 0.0,
+          "p50": 0.01999999999999602,
+          "p95": 0.04000000000000625,
+          "p99": 0.04000000000000625,
+          "max": 0.040000000000020464
+        },
+        "fraction_fresh": 1.0,
+        "fraction_direction_in_last_camera_fov": 0.1809223892726534,
+        "fraction_fresh_and_direction_in_fov": 0.1809223892726534
+      },
+      {
+        "selection": "scan",
+        "injected_transport_delay_sim_s": 0.025,
+        "control_samples": 9844,
+        "missing": 0,
+        "capture_age_sim_s": {
+          "count": 9844,
+          "min": 0.029999999999972715,
+          "p50": 0.04999999999999716,
+          "p95": 0.07000000000000739,
+          "p99": 0.07000000000000739,
+          "max": 0.0700000000000216
+        },
+        "fraction_fresh": 1.0,
+        "fraction_direction_in_last_camera_fov": 0.18071921982933767,
+        "fraction_fresh_and_direction_in_fov": 0.18071921982933767
+      },
+      {
+        "selection": "scan",
+        "injected_transport_delay_sim_s": 0.1,
+        "control_samples": 9844,
+        "missing": 0,
+        "capture_age_sim_s": {
+          "count": 9844,
+          "min": 0.09999999999999432,
+          "p50": 0.12000000000000455,
+          "p95": 0.14000000000000057,
+          "p99": 0.14000000000001478,
+          "max": 0.14000000000001478
+        },
+        "fraction_fresh": 0.0,
+        "fraction_direction_in_last_camera_fov": 0.18071921982933767,
+        "fraction_fresh_and_direction_in_fov": 0.0
+      },
+      {
+        "selection": "body_front_only",
+        "injected_transport_delay_sim_s": 0,
+        "control_samples": 9844,
+        "missing": 0,
+        "capture_age_sim_s": {
+          "count": 9844,
+          "min": 0.0,
+          "p50": 0.14000000000001478,
+          "p95": 0.28000000000000114,
+          "p99": 0.29000000000000625,
+          "max": 0.29000000000002046
+        },
+        "fraction_fresh": 0.26625355546525803,
+        "fraction_direction_in_last_camera_fov": 0.7940877691995124,
+        "fraction_fresh_and_direction_in_fov": 0.21180414465664363
+      },
+      {
+        "selection": "body_front_only",
+        "injected_transport_delay_sim_s": 0.025,
+        "control_samples": 9844,
+        "missing": 0,
+        "capture_age_sim_s": {
+          "count": 9844,
+          "min": 0.029999999999972715,
+          "p50": 0.17000000000001592,
+          "p95": 0.3100000000000023,
+          "p99": 0.3200000000000003,
+          "max": 0.3200000000000216
+        },
+        "fraction_fresh": 0.16659894351889476,
+        "fraction_direction_in_last_camera_fov": 0.7938845997561966,
+        "fraction_fresh_and_direction_in_fov": 0.13236489232019505
+      },
+      {
+        "selection": "body_front_only",
+        "injected_transport_delay_sim_s": 0.1,
+        "control_samples": 9844,
+        "missing": 0,
+        "capture_age_sim_s": {
+          "count": 9844,
+          "min": 0.09999999999999432,
+          "p50": 0.2400000000000091,
+          "p95": 0.37999999999999545,
+          "p99": 0.39000000000000057,
+          "max": 0.3900000000000148
+        },
+        "fraction_fresh": 0.0,
+        "fraction_direction_in_last_camera_fov": 0.7946972775294596,
+        "fraction_fresh_and_direction_in_fov": 0.0
+      }
+    ],
+    "planning": {
+      "rolling_attempt_interval_sim_s": {
+        "count": 22,
+        "min": 3.4399999999999977,
+        "p50": 3.719999999999999,
+        "p95": 4.9045000000000005,
+        "p99": 9.478799999999989,
+        "max": 10.679999999999993
+      },
+      "rolling_attempt_wall_s": {
+        "count": 23,
+        "min": 5.380006041377783e-05,
+        "p50": 0.03718890005256981,
+        "p95": 0.040736600023228674,
+        "p99": 0.04114692397881299,
+        "max": 0.04125929996371269
+      },
+      "active_legacy_timeout_wall_s": 2.0,
+      "proposed_deadline_wall_s": 0.1,
+      "rolling_attempts_over_proposed_deadline": 0
+    },
+    "current_reference_distance_budget": {
+      "scope": "DESIGN_SCREEN_AT_0.15_MPS_ONLY_ASSUMING_RTF_1",
+      "response_s": 0.185,
+      "response_travel_m": 0.02775,
+      "brake_distance_upper_bound_m": 0.3,
+      "required_visible_centerline_m_before_vehicle_and_tracking_allowances": 0.32775
+    }
+  },
+  "profile": {
+    "profile_summary": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\profile-be3d8cfabca84bd18a4653fc7394310c\\profile-summary.json",
+    "profile_summary_sha256": "b79f11e6d320978bfafff98e5b31c7813c1ae5d2f0aa9988fdbc42dd7e22b3b8",
+    "profile_total_s": 5.990386199999996,
+    "profile_interval_sim_s": [
+      50.0,
+      52.0
+    ],
+    "physical_prefix_state_sha256": "5ad55957e4c77f6aa29a5aae2fa4c5641b4b87bd72e09c249d9973f668c6fe32",
+    "historical_physical_prefix_samples_identical": true,
+    "inclusive_cprofile_calls": {
+      "rk4_stage_derivatives": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\simulation\\integrator\\model.py",
+        "line": 113,
+        "function": "_evaluate_derivative",
+        "calls": 8000,
+        "self_s": 0.0229268,
+        "cumulative_s": 3.2912133000000003
+      },
+      "held_actuator_update": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\simulation\\runner\\assembly.py",
+        "line": 181,
+        "function": "advance_input",
+        "calls": 2000,
+        "self_s": 0.0088771,
+        "cumulative_s": 0.3420672
+      },
+      "plant_derivative_including_estimator_probe": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\simulation\\runner\\assembly.py",
+        "line": 220,
+        "function": "state_derivative",
+        "calls": 8400,
+        "self_s": 0.031739500000000004,
+        "cumulative_s": 2.6845189
+      },
+      "rotor_environment_wrench_aggregation": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\simulation\\dynamics\\model.py",
+        "line": 112,
+        "function": "aggregate_wrench",
+        "calls": 8400,
+        "self_s": 0.13121090000000002,
+        "cumulative_s": 0.8959375
+      },
+      "estimation_sensor_and_logging": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\navigation\\sensing.py",
+        "line": 229,
+        "function": "observe",
+        "calls": 400,
+        "self_s": 0.023872800000000003,
+        "cumulative_s": 0.5707761
+      },
+      "depth_generation": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\navigation\\depth.py",
+        "line": 20,
+        "function": "sample",
+        "calls": 40,
+        "self_s": 0.12470250000000001,
+        "cumulative_s": 0.35696320000000004
+      },
+      "map_updates": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\navigation\\observed_map.py",
+        "line": 76,
+        "function": "update",
+        "calls": 40,
+        "self_s": 0.0037462000000000003,
+        "cumulative_s": 0.0169375
+      },
+      "local_planning_attempt": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\navigation\\continuous_curve.py",
+        "line": 68,
+        "function": "_try_roll",
+        "calls": 1,
+        "self_s": 2.9500000000000002e-05,
+        "cumulative_s": 0.0537906
+      },
+      "formal_pose_logging": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\visualization\\journal.py",
+        "line": 68,
+        "function": "sample",
+        "calls": 2000,
+        "self_s": 0.0043186000000000006,
+        "cumulative_s": 0.0358524
+      },
+      "continuous_clearance": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\navigation\\screened_clearance.py",
+        "line": 59,
+        "function": "committed",
+        "calls": 2000,
+        "self_s": 0.034311,
+        "cumulative_s": 0.1880139
+      }
+    }
+  },
+  "historical_viewer": {
+    "scope": "HISTORICAL_M2_CURVE_VIEWER_CAPTURE_WINDOW_WITH_CAPTURE_OVERHEAD",
+    "frame_log": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-curve-viewer\\curve-viewer-72307cd4b3724b18b733fe4532d6b70d\\unity-live-samples.jsonl",
+    "frame_log_sha256": "56780eb2e58190abb6ef1f28d3d7422b5709005597e82026f91ee8ee00891a04",
+    "capture_log_sha256": "2d2546e5dd6666a08f46ebcda01a1ced03c2e7b0a3f75e60962cfd02b44bb25b",
+    "matched_capture_frames": 229,
+    "state_index_bounds": [
+      46001,
+      56001
+    ],
+    "elapsed_wall_s": 25.722117400000002,
+    "elapsed_sim_s": 10.0,
+    "engine_frames_per_wall_s": 44.28095798987372,
+    "unique_received_states_per_wall_s": 18.58322907740091,
+    "captured_frames_per_wall_s": 8.863967007630562
+  },
+  "date": "2026-11-04",
+  "full_result_sha256": "d503ca8067015fc11304620fa66c4d640e8594a2c4a21dc2ccc5d3150974bf02",
+  "profile_analysis_sha256": "9cd022349093066a961a25ed250420a8a0964a8177fa891613c3372b7986fef2",
+  "targeted_tests_passed": 23,
+  "paired_trials_per_mode": 1,
+  "complete_m4_realtime_target": false
+}
