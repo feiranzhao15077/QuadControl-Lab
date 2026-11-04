@@ -18,6 +18,8 @@ namespace QuadControl.Viewer
         private Transform aircraft;
         private Camera viewCamera;
         private LineRenderer trajectory;
+        private LineRenderer selectedTrajectory;
+        private Vector3 followDirection = Vector3.right;
         private DisplayFrame current;
         private bool online, playing, following = true;
         private double playhead, lastReceive;
@@ -94,6 +96,10 @@ namespace QuadControl.Viewer
             trajectory = DrawLine(transform, Vector3.zero, Vector3.zero,
                 new Color(.4f, .85f, .74f), .025f);
             trajectory.positionCount = 0;
+            selectedTrajectory = DrawLine(transform, Vector3.zero, Vector3.zero,
+                new Color(.22f, .76f, 1f), .038f);
+            selectedTrajectory.gameObject.name = "Selected Python reference";
+            selectedTrajectory.positionCount = 0;
             viewCamera = Camera.main;
             if (viewCamera == null) viewCamera = new GameObject("Viewer camera").AddComponent<Camera>();
             viewCamera.backgroundColor = new Color(.045f, .065f, .085f);
@@ -231,9 +237,16 @@ namespace QuadControl.Viewer
             referenceGrid.SetActive(!forest);
             viewCamera.backgroundColor = forest ? new Color(.68f, .76f, .80f) : new Color(.045f, .065f, .085f);
             viewCamera.rect = forest ? new Rect(.245f, 0, .755f, 1) : new Rect(0, 0, 1, 1);
-            if (newRun && forest) following = false;
+            bool curved = frame.rolling_planner_valid && frame.rolling_planner.Curved;
+            if (newRun && forest) following = curved;
             if (newRun) { trail.Clear(); trajectory.positionCount = 0; lastTrailIndex = -1; }
+            if (newRun) followDirection = Vector3.right;
             current = frame;
+            var selected = curved ? frame.rolling_planner.selected_reference?.points_enu_m : null;
+            selectedTrajectory.positionCount = selected == null ? 0 : selected.Length / 3;
+            for (int i = 0; i < selectedTrajectory.positionCount; i++)
+                selectedTrajectory.SetPosition(i,
+                    new Vector3((float)selected[3*i], (float)selected[3*i+2], (float)selected[3*i+1]));
             double[] q = DisplayContract.Rotation(frame.attitude_wxyz);
             aircraft.rotation = new Quaternion((float)q[0], (float)q[1], (float)q[2], (float)q[3]);
             if (frame.position_valid)
@@ -259,11 +272,35 @@ namespace QuadControl.Viewer
         private void LateUpdate()
         {
             if (viewCamera == null || aircraft == null) return;
+            if (following && current != null && current.rolling_planner_valid
+                && current.rolling_planner.Curved)
+            {
+                UpdateCurveCamera();
+                return;
+            }
             Vector3 focus = following ? aircraft.position : Vector3.up;
             Vector3 offset = following ? new Vector3(4, 3, -5) : new Vector3(11, 12, -15);
             viewCamera.transform.position = Vector3.Lerp(viewCamera.transform.position,
                 focus + offset, 1 - Mathf.Exp(-5 * Time.unscaledDeltaTime));
             viewCamera.transform.LookAt(focus);
+        }
+
+        private void UpdateCurveCamera()
+        {
+            float blend = 1 - Mathf.Exp(-4 * Time.unscaledDeltaTime);
+            if (current.velocity_valid)
+            {
+                var velocity = current.velocity_enu_mps;
+                var horizontal = new Vector3((float)velocity[0], 0, (float)velocity[1]);
+                if (horizontal.sqrMagnitude > .0016f)
+                    followDirection = Vector3.Slerp(followDirection, horizontal.normalized, blend);
+            }
+            Vector3 body = aircraft.position;
+            Vector3 desired = body - 2.1f * followDirection + 1.25f * Vector3.up
+                + .6f * Vector3.Cross(Vector3.up, followDirection);
+            Vector3 next = Vector3.Lerp(viewCamera.transform.position, desired, blend);
+            viewCamera.transform.position = worldDisplay.ClearCameraPosition(body, next);
+            viewCamera.transform.LookAt(body + .42f * followDirection);
         }
 
         private static string VectorText(double[] vector)
@@ -280,8 +317,15 @@ namespace QuadControl.Viewer
             if (rolling)
             {
                 var p = current.rolling_planner;
-                Set("rollingState", $"{p.status} / {p.commits} continuous joins from {p.attempts} attempts");
-                Set("rollingDetail", "0.15 m/s reference. Collinear joins only; corners keep stops. Preset route; waypoint editing unavailable in this mode.");
+                Set("rollingTitle", p.Curved ? "CURVE ROLLING / EXPERIMENTAL" : "COLLINEAR ROLLING / EXPERIMENTAL");
+                Set("rollingState", p.Curved
+                    ? $"{p.status} / {p.curve_commits} curves + {p.straight_commits} straight joins"
+                    : $"{p.status} / {p.commits} continuous joins from {p.attempts} attempts");
+                var v = current.velocity_enu_mps;
+                double speed = current.velocity_valid ? Math.Sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2]) : 0;
+                Set("rollingDetail", p.Curved
+                    ? $"Plant speed {speed:F3} m/s · reference cap 0.15 m/s\nCyan: selected reference · green: flown history\nPreset route · stops at curve ends"
+                    : "0.15 m/s reference. Collinear joins only; corners keep stops. Preset route; waypoint editing unavailable in this mode.");
             }
             if (current == null)
             { Set("status", connection.Status); return; }
@@ -319,7 +363,9 @@ namespace QuadControl.Viewer
             if (current.mode == "LIVE_ESTIMATED_AUTONOMY")
                 Set("mode", "LIVE AUTONOMOUS FLIGHT / L2 forest. Python runs noisy sensor estimation, observed-map planning and flight control. Pause holds simulation time; Reset starts a new simulation.");
             Set("position", current.position_valid ? VectorText(current.position_enu_m) : "NOT RECORDED");
-            if (rolling) Set("mode", "LIVE AUTONOMOUS FLIGHT / OPTIONAL COLLINEAR ROLLING. Python owns physics, clock and control; Unity displays committed states.");
+            if (rolling) Set("mode", current.rolling_planner.Curved
+                ? "LIVE AUTONOMOUS FLIGHT / OPTIONAL CURVE ROLLING. Python plant and clock; estimated feedback and observed-map planning."
+                : "LIVE AUTONOMOUS FLIGHT / OPTIONAL COLLINEAR ROLLING. Python owns physics, clock and control; Unity displays committed states.");
             Set("velocity", current.velocity_valid ? VectorText(current.velocity_enu_mps) : "NOT RECORDED");
             double[] q = current.attitude_wxyz;
             double roll = Math.Atan2(2 * (q[0] * q[1] + q[2] * q[3]), 1 - 2 * (q[1] * q[1] + q[2] * q[2]));

@@ -1,0 +1,19 @@
+{
+  "protocol_id": "actual-unity-live-curve-development-v1",
+  "declared_before_editor": "2026-11-04",
+  "baseline": {
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-curve-flight\\curve-flight-65458b32ed424409b9e7f6690c0ab2b4\\nominal\\estimated-nav-531f744c50504ebeb3ce47d1f19254d2\\manifest.json",
+    "manifest_sha256": "d7a839db845f70723f386e4c489d0a644ccd15e2e9322874d660f1f0b49df3d2",
+    "samples_sha256": "b6e4557f39d14d5e154d0c57a5c3004d0f53710e95a880900d803ebb545e5161",
+    "state_sha256": "3fa50461769c3166e24e5e111e5802de1625253eb1568b59d27c023e381d99c1"
+  },
+  "editor_wall_timeout_s": 1500,
+  "minimum_display_samples": 100,
+  "acceptance": [
+    "Actual Game View connects to the preset-only live curve service. Operate Play, Pause and Reset and observe the entire second flight through motor stop.",
+    "All physical states and pose samples are byte-identical to the frozen nominal L2 curved Python flight. Original estimated feedback, observed map, plant and mission gates apply.",
+    "Record Unity transforms, planner counters, and rendered selected-reference vertices. Match each sampled display to the committed state, and independently reconstruct each displayed reference from the accepted plan event.",
+    "Follow the aircraft during the first turn. Capture a Game View excerpt covering sim time 46 to 56 s and encode on its measured wall-time axis."
+  ],
+  "failure_policy": "Retain unsuccessful Editor and physical runs with their source and logs. Reattempt only after identifying the failure and use a new run identity."
+}

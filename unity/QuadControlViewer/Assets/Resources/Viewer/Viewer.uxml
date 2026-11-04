@@ -7,7 +7,7 @@
             <ui:Label name="status" text="Waiting for recorded state" class="status" />
             <ui:Label name="mode" class="mode" />
             <ui:VisualElement name="rollingPanel" class="task-panel hidden">
-                <ui:Label text="COLLINEAR ROLLING / EXPERIMENTAL" class="eyebrow" />
+                <ui:Label name="rollingTitle" text="COLLINEAR ROLLING / EXPERIMENTAL" class="eyebrow" />
                 <ui:Label name="rollingState" class="task-detail" />
                 <ui:Label name="rollingDetail" class="task-detail" />
             </ui:VisualElement>

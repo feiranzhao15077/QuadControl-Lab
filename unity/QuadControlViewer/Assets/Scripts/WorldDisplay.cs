@@ -199,6 +199,23 @@ namespace QuadControl.Viewer
         public void SetDebugVisible(bool visible)
         { DebugVisible = visible; if (debugRoot != null) debugRoot.SetActive(visible); }
 
+        public Vector3 ClearCameraPosition(Vector3 focus, Vector3 desired)
+        {
+            Vector3 offset = desired - focus;
+            float distance = offset.magnitude;
+            if (Scene == null || distance < .1f) return desired;
+            var ray = new Ray(focus, offset / distance);
+            foreach (WorldBox box in Scene.obstacles)
+            {
+                Vector3 low = Position(box.min_enu_m), high = Position(box.max_enu_m);
+                var bounds = new Bounds((low + high) * .5f, high - low);
+                bounds.Expand(.24f);
+                if (bounds.IntersectRay(ray, out float hit) && hit < distance)
+                    distance = Mathf.Max(.1f, hit);
+            }
+            return ray.GetPoint(distance);
+        }
+
         public ForestSnapshot SnapshotForest() => forest?.Snapshot();
     }
 }

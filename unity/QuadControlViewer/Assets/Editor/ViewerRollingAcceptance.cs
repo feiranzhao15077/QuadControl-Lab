@@ -16,6 +16,8 @@ namespace QuadControl.Viewer.Editor
         private static string output, firstRun, lastRun;
         private static int stage, heldFrame;
         private static bool capturedRolling;
+        private static bool curved;
+        private static AcceptanceVideoCapture video;
         private static long heldIndex, lastSequence = -1;
         private static double started, changed, actionReady;
         private static Action pendingAction;
@@ -35,6 +37,11 @@ namespace QuadControl.Viewer.Editor
             public Vector3 rendered_position;
             public Quaternion rendered_rotation;
             public int unity_frame_count, map_revision, tree_count, rolling_attempts, rolling_commits;
+            public int curve_commits, straight_commits;
+            public bool following;
+            public SelectedReferenceDisplay selected_reference;
+            public Vector3[] rendered_reference;
+            public Vector3 camera_position;
             public string rolling_status;
         }
         [Serializable] private sealed class Verdict
@@ -44,6 +51,7 @@ namespace QuadControl.Viewer.Editor
         {
             output = SessionState.GetString(Key, "");
             if (output == "") return;
+            curved = SessionState.GetBool(Key + ".Curve", false);
             started = changed = EditorApplication.timeSinceStartup;
             samples = new StreamWriter(Path.Combine(output, "unity-live-samples.jsonl"), false);
             EditorApplication.update += Tick;
@@ -57,6 +65,7 @@ namespace QuadControl.Viewer.Editor
             output = Path.GetFullPath(args[index + 1]);
             Directory.CreateDirectory(output);
             SessionState.SetString(Key, output);
+            SessionState.SetBool(Key + ".Curve", Array.IndexOf(args, "-quadCurveAcceptance") >= 0);
             index = Array.IndexOf(args, "-quadLivePort");
             SessionState.SetInt(Key + ".Port", index >= 0 ? int.Parse(args[index + 1]) : 5068);
             EditorSceneManager.OpenScene("Assets/Scenes/Viewer.unity");
@@ -94,6 +103,7 @@ namespace QuadControl.Viewer.Editor
         {
             if (frame.run_id == lastRun && frame.sequence == lastSequence) return;
             Require(frame.rolling_planner_valid && DisplayContract.ValidRolling(frame.rolling_planner), "Explicit rolling planner contract required");
+            Require(frame.rolling_planner.Curved == curved, "Wrong live rolling mode");
             Require(!frame.mission_task.editable && !ui.Q<Button>("applyMission").enabledInHierarchy, "Rolling preset must disable custom tasks");
             var body = Field<Transform>("aircraft");
             var world = Field<WorldDisplay>("worldDisplay");
@@ -105,6 +115,16 @@ namespace QuadControl.Viewer.Editor
                 "Live authoritative forest geometry mismatch");
             Require(ui.Q<Label>("mode").text.StartsWith("LIVE AUTONOMOUS FLIGHT"), "Live mode banner missing");
             Require(!ui.Q<Button>("rebuildMonitor").enabledInHierarchy, "Replay monitor command cannot control live flight");
+            Vector3[] renderedReference = null;
+            if (curved)
+            {
+                var line = Field<LineRenderer>("selectedTrajectory");
+                renderedReference = new Vector3[line.positionCount];
+                if (line.positionCount > 0) line.GetPositions(renderedReference);
+                Require(ui.Q<Label>("rollingTitle").text.StartsWith("CURVE ROLLING"), "Curve label missing");
+                Require((frame.rolling_planner.selected_reference?.points_enu_m?.Length ?? 0)
+                    == 3 * line.positionCount, "Selected path not rendered");
+            }
             samples.WriteLine(JsonUtility.ToJson(new Sample {
                 run_id = frame.run_id, mode = frame.mode, phase = frame.mission_state,
                 playback_state = frame.playback_state, observation_source = frame.observation_source,
@@ -114,6 +134,12 @@ namespace QuadControl.Viewer.Editor
                 unity_frame_count = Time.frameCount, world_sha256 = world.LoadedSha,
                 rolling_attempts = frame.rolling_planner.attempts, rolling_commits = frame.rolling_planner.commits,
                 rolling_status = frame.rolling_planner.status,
+                curve_commits = frame.rolling_planner.curve_commits,
+                straight_commits = frame.rolling_planner.straight_commits,
+                selected_reference = frame.rolling_planner.selected_reference,
+                rendered_reference = renderedReference,
+                following = Field<bool>("following"),
+                camera_position = Field<Camera>("viewCamera").transform.position,
                 map_revision = world.Scene.map_revision, tree_count = world.Scene.forest.tree_count,
             }));
             lastRun = frame.run_id; lastSequence = frame.sequence;
@@ -182,13 +208,26 @@ namespace QuadControl.Viewer.Editor
                     Require(frame.playback_state == "PAUSED" && frame.state_index == 1,
                         "Reset must create a fresh paused physical run");
                     Pass("Reset creates a new run identity and a new paused physical/estimator instance");
-                    Capture("02-new-run", frame); AfterCapture(() => { Click("camera"); Click("play"); }); Next();
+                    Capture("02-new-run", frame); AfterCapture(() => {
+                        if (!Field<bool>("following")) Click("camera");
+                        Click("play");
+                    }); Next();
                 }
                 else if (stage == 6 && live)
                 {
-                    if (!capturedRolling && frame.rolling_planner.commits > 0)
+                    if (curved && video == null && frame.sim_time_s >= 46 && frame.sim_time_s < 47)
                     {
-                        capturedRolling = true; Capture("04-rolling-follow-camera", frame);
+                        video = app.gameObject.AddComponent<AcceptanceVideoCapture>();
+                        video.Begin(output, () => Field<DisplayFrame>("current"), .06);
+                    }
+                    if (curved && video != null && frame.sim_time_s >= 56) video.Finish();
+                    bool selectedJoin = curved ? frame.rolling_planner.status == "CURVE_SEGMENT"
+                        : frame.rolling_planner.commits > 0;
+                    if (!capturedRolling && selectedJoin)
+                    {
+                        Require(Field<bool>("following"), "Follow camera inactive during selected join");
+                        capturedRolling = true;
+                        Capture(curved ? "04-curve-follow-camera" : "04-rolling-follow-camera", frame);
                         Pass("Actual live rolling commit displayed with authoritative progress");
                     }
                     if (phases.Add(frame.mission_state))
@@ -198,7 +237,9 @@ namespace QuadControl.Viewer.Editor
                     }
                     if (frame.playback_state == "COMPLETED")
                     {
-                        Require(capturedRolling && frame.rolling_planner.commits == 9, "Frozen rolling primary progress mismatch");
+                        Require(capturedRolling && (curved
+                            ? frame.rolling_planner.curve_commits == 4 && frame.rolling_planner.straight_commits == 7
+                            : frame.rolling_planner.commits == 9), "Frozen rolling primary progress mismatch");
                         foreach (string phase in new[] { "READY", "TAKEOFF", "HOVER", "NAVIGATE", "LAND", "COMPLETED" })
                             Require(phases.Contains(phase), "Missing observed mission phase " + phase);
                         Pass("Fresh live mission displays takeoff, sensor-map navigation, landing and completion");

@@ -47,8 +47,18 @@ namespace QuadControl.Viewer
     {
         public string schema, model, authority, status;
         public int attempts, commits;
+        public int curve_commits, straight_commits;
         public double reference_speed_mps;
         public bool preset_only;
+        public SelectedReferenceDisplay selected_reference;
+        public bool Curved => model == "OBSERVED_CURVED_ROLLING_EXPERIMENT_V1";
+    }
+
+    [Serializable] public sealed class SelectedReferenceDisplay
+    {
+        public double start_s, duration_s;
+        public string certificate_sha256;
+        public double[] points_enu_m;
     }
 
     [Serializable] public sealed class MissionWaypoint
@@ -133,6 +143,11 @@ namespace QuadControl.Viewer
             double norm = 0;
             if (frame.rolling_planner_valid && (!ValidRolling(frame.rolling_planner)
                 || frame.mode != "LIVE_ESTIMATED_AUTONOMY"
+                || (frame.rolling_planner.Curved
+                    && frame.rolling_planner.selected_reference?.points_enu_m?.Length == 75
+                    && (frame.sim_time_s < frame.rolling_planner.selected_reference.start_s - 1e-9
+                        || frame.sim_time_s >= frame.rolling_planner.selected_reference.start_s
+                            + frame.rolling_planner.selected_reference.duration_s))
                 || (frame.mission_task_valid && frame.mission_task.editable))) return false;
             foreach (double value in frame.attitude_wxyz) norm += value * value;
             return Math.Abs(Math.Sqrt(norm) - 1) <= 1e-6;
@@ -140,13 +155,25 @@ namespace QuadControl.Viewer
 
         public static bool ValidRolling(RollingPlannerDisplay p)
         {
-            return p != null && p.schema == "quadcontrol.rolling-display.v1"
-                && p.model == "OBSERVED_COLLINEAR_C2_ROLLING_V1"
-                && p.authority == "REFERENCE_PLANNING_ONLY" && p.preset_only
-                && p.attempts >= 0 && p.commits >= 0 && p.commits <= p.attempts
-                && Finite(p.reference_speed_mps) && Math.Abs(p.reference_speed_mps - .15) < 1e-12
-                && (p.status == "INITIALIZING" || p.status == "ROLLING_SEGMENT"
-                    || p.status == "STOP_TO_STOP_SEGMENT" || p.status == "HOLD_OR_VERTICAL");
+            if (p == null || p.authority != "REFERENCE_PLANNING_ONLY" || !p.preset_only
+                || p.attempts < 0 || p.commits < 0 || p.commits > p.attempts
+                || !Finite(p.reference_speed_mps) || Math.Abs(p.reference_speed_mps - .15) >= 1e-12)
+                return false;
+            bool line = p.status == "ROLLING_SEGMENT" || p.status == "STOP_TO_STOP_SEGMENT";
+            bool idle = p.status == "INITIALIZING" || p.status == "HOLD_OR_VERTICAL";
+            if (!p.Curved)
+                return p.schema == "quadcontrol.rolling-display.v1"
+                    && p.model == "OBSERVED_COLLINEAR_C2_ROLLING_V1" && (line || idle);
+            if (p.schema != "quadcontrol.rolling-display.v2" || p.curve_commits < 0
+                || p.straight_commits < 0 || p.straight_commits != p.commits - p.curve_commits)
+                return false;
+            var r = p.selected_reference;
+            if (idle) return r?.points_enu_m == null || r.points_enu_m.Length == 0;
+            bool curve = p.status == "CURVE_SEGMENT";
+            return (line || curve) && r != null && Vector(r.points_enu_m, 75, true)
+                && Finite(r.start_s) && r.start_s >= 0 && Finite(r.duration_s) && r.duration_s > 0
+                && (curve ? p.curve_commits > 0 && IsSha256(r.certificate_sha256)
+                    : string.IsNullOrEmpty(r.certificate_sha256));
         }
 
         public static bool ValidMonitor(HeadingMonitorDisplay m, double now)
@@ -177,14 +204,12 @@ namespace QuadControl.Viewer
         {
             if (task == null || task.schema != "quadcontrol.mission-task-display.v1"
                 || task.authority != "PRESTART_TASK_SELECTION_ONLY"
-                || task.sha256 == null || task.sha256.Length != 64
+                || !IsSha256(task.sha256)
                 || (task.source != "DEFAULT_PRESET" && task.source != "OPERATOR_PRESTART")
                 || task.source_request_id == null || task.source_request_id.Length > 80
                 || task.waypoints == null || task.waypoints.Length < 1 || task.waypoints.Length > 4
                 || task.target_index < 0 || task.target_index >= task.waypoints.Length
                 || task.completed_count < 0 || task.completed_count > task.waypoints.Length) return false;
-            foreach (char c in task.sha256)
-                if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) return false;
             foreach (var waypoint in task.waypoints)
             {
                 if (waypoint == null || !Vector(waypoint.position_enu_m, 3, true)) return false;
@@ -200,6 +225,14 @@ namespace QuadControl.Viewer
         public static double[] Position(double[] enu)
         {
             return new[] { enu[0], enu[2], enu[1] };
+        }
+
+        private static bool IsSha256(string value)
+        {
+            if (value == null || value.Length != 64) return false;
+            foreach (char c in value)
+                if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) return false;
+            return true;
         }
 
         public static bool ValidWorldIdentity(string raw, string sha)

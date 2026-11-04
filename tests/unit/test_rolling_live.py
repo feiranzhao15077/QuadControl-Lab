@@ -6,9 +6,40 @@ from types import SimpleNamespace
 import pytest
 
 from navigation.operator_task import MissionTask
+from navigation.curve_certificate import CurveSegment
 from navigation.rolling_coverage import ExtensionProofMap
 from visualization.__main__ import ViewerSession
 from visualization.live_autonomy import LiveAutonomyFlight
+
+
+def test_curve_display_uses_the_selected_reference_and_clears_at_hold():
+    import numpy as np
+
+    flight = LiveAutonomyFlight("forest_l2_medium", rolling_curve=True)
+    assert flight.configuration_sha256 != LiveAutonomyFlight(
+        "forest_l2_medium", rolling_straight=True
+    ).configuration_sha256
+    with pytest.raises(ValueError, match="preset"):
+        LiveAutonomyFlight("forest_l2_medium", rolling_curve=True,
+                           mission_task=MissionTask(((5., 0., 2.5),)))
+    controls = np.array([[0, 0, 2.5], [.1, 0, 2.5], [.2, 0, 2.5],
+                         [.5, .5, 2.5], [.5, .5, 2.5], [.5, .5, 2.5]])
+    segment = CurveSegment(10., 7., controls)
+    nav = SimpleNamespace(curve_commits=1, rolling_commits=2, rolling_attempts=3,
+                          active_curve_proof={"certificate_sha256": "a" * 64})
+    reference = SimpleNamespace(at=lambda t: (
+        segment if t < segment.end_s else SimpleNamespace(phase="HOVER"), None
+    ))
+    flight.mission = SimpleNamespace(navigator=nav, coordinator=SimpleNamespace(reference=reference))
+    display = flight.rolling_display(11.)
+    assert display["status"] == "CURVE_SEGMENT"
+    assert (display["curve_commits"], display["straight_commits"]) == (1, 1)
+    selected = display["selected_reference"]
+    assert selected["certificate_sha256"] == "a" * 64
+    points = np.array(selected["points_enu_m"]).reshape(-1, 3)
+    np.testing.assert_array_equal(points[[0, -1]], controls[[0, -1]])
+    np.testing.assert_array_equal(points[12], segment.evaluate(13.5).position_ref_world_m)
+    assert flight.rolling_display(17.)["selected_reference"] is None
 
 
 def test_optional_display_and_configuration_identity_are_explicit():

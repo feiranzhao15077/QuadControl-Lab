@@ -131,6 +131,20 @@ public static class ViewerContractCheck
         Require(!DisplayContract.ValidRolling(rolling), "Unvalidated speed displayed as rolling");
         rolling.reference_speed_mps = .15; rolling.preset_only = false;
         Require(!DisplayContract.ValidRolling(rolling), "Unvalidated task authority accepted");
+        rolling.schema = "quadcontrol.rolling-display.v2";
+        rolling.model = "OBSERVED_CURVED_ROLLING_EXPERIMENT_V1";
+        rolling.status = "CURVE_SEGMENT"; rolling.preset_only = true;
+        rolling.curve_commits = 1;
+        rolling.selected_reference = new SelectedReferenceDisplay {
+            start_s = 10, duration_s = 6, certificate_sha256 = new string('b', 64),
+            points_enu_m = new double[75],
+        };
+        Require(DisplayContract.ValidRolling(rolling), "Valid curve display rejected");
+        rolling.selected_reference.points_enu_m[7] = double.NaN;
+        Require(!DisplayContract.ValidRolling(rolling), "Nonfinite curve vertex accepted");
+        rolling.selected_reference.points_enu_m[7] = 0;
+        rolling.selected_reference.certificate_sha256 = "";
+        Require(!DisplayContract.ValidRolling(rolling), "Curve without certificate identity accepted");
         var absent = Sample("C", 0, 0, 0);
         absent.position_valid = false; absent.position_enu_m = new double[0];
         Require(DisplayContract.Validate(absent), "Absent position rejected");

@@ -45,8 +45,11 @@ class ViewerSession:
         self.playback_rate = getattr(args, "playback_rate", 1.0)
         self.live_case = getattr(args, "live_mission", None)
         self.rolling_straight = bool(getattr(args, "rolling_straight", False))
+        self.rolling_curve = bool(getattr(args, "rolling_curve", False))
+        if self.rolling_straight and self.rolling_curve:
+            raise ValueError("Choose a single rolling mode")
         self.screened_clearance = (getattr(args, "screened_clearance", False)
-                                   or self.rolling_straight)
+                                   or self.rolling_straight or self.rolling_curve)
         if self.screened_clearance and not self.live_case:
             raise ValueError("Screened clearance requires an explicit live mission")
         self.live_flight = None
@@ -74,7 +77,7 @@ class ViewerSession:
                 if self.live_flight is not None:
                     message.update(mission_task=self.live_flight.task_display(False),
                                    mission_task_valid=True)
-                    if self.rolling_straight:
+                    if self.rolling_straight or self.rolling_curve:
                         message.update(rolling_planner=self.live_flight.rolling_display(0),
                                        rolling_planner_valid=True)
                 self.server.publish(message)
@@ -110,7 +113,7 @@ class ViewerSession:
         if self.live_flight is not None:
             message.update(mission_task=self.live_flight.task_display(self.can_edit_task()),
                            mission_task_valid=True)
-            if self.rolling_straight:
+            if self.rolling_straight or self.rolling_curve:
                 message.update(
                     rolling_planner=self.live_flight.rolling_display(self.current.sim_time_s),
                     rolling_planner_valid=True,
@@ -121,6 +124,7 @@ class ViewerSession:
     def can_edit_task(self):
         return bool(
             self.live_case and not getattr(self, "rolling_straight", False)
+            and not getattr(self, "rolling_curve", False)
             and self.live_flight is not None and self.current is not None
             and self.current.state_index == 1 and self.current.mission_state == "READY"
             and self.paused and not self.completed and not self._mission_started
@@ -268,12 +272,14 @@ class ViewerSession:
         if self.live_case:
             from visualization.live_autonomy import LiveAutonomyFlight
 
-            self.live_flight = (
-                LiveAutonomyFlight(self.live_case, screened_clearance=True, rolling_straight=True)
-                if self.rolling_straight else
-                LiveAutonomyFlight(self.live_case, screened_clearance=True)
-                if self.screened_clearance else LiveAutonomyFlight(self.live_case)
-            )
+            if self.rolling_curve:
+                self.live_flight = LiveAutonomyFlight(self.live_case, rolling_curve=True)
+            elif self.rolling_straight:
+                self.live_flight = LiveAutonomyFlight(self.live_case, rolling_straight=True)
+            elif self.screened_clearance:
+                self.live_flight = LiveAutonomyFlight(self.live_case, screened_clearance=True)
+            else:
+                self.live_flight = LiveAutonomyFlight(self.live_case)
             self._configuration_hash = self.live_flight.configuration_sha256
         while not self.stop.is_set():
             self.run_id = f"viewer-{uuid.uuid4().hex}"
@@ -328,6 +334,7 @@ class ViewerSession:
                     reset_semantics="INTERRUPT_NUMERICAL_RUN_AND_CREATE_FRESH_PAUSED_RUN",
                     mission_task=self.live_flight.task_display(False),
                     rolling_straight=self.rolling_straight,
+                    rolling_curve=self.rolling_curve,
                 )
             try:
                 if self.recompute_enabled:
@@ -432,8 +439,11 @@ def main() -> None:
     )
     serve.add_argument("--screened-clearance", action="store_true",
                        help="opt in to the conservative exact-minimum clearance broad phase")
-    serve.add_argument("--rolling-straight", action="store_true",
-                       help="preset-only .15 m/s collinear rolling; requires live mission")
+    rolling = serve.add_mutually_exclusive_group()
+    rolling.add_argument("--rolling-straight", action="store_true",
+                         help="preset-only .15 m/s collinear rolling; requires live mission")
+    rolling.add_argument("--rolling-curve", action="store_true",
+                         help="preset-only .15 m/s curve and collinear joins; requires live mission")
     serve.add_argument(
         "--monitor-recompute",
         action="store_true",
