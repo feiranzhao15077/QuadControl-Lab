@@ -5,6 +5,7 @@ import numpy as np
 from controllers.reference import PositionReference
 from navigation.braking_sight import BrakingSightMission, BrakingSightNavigator
 from navigation.curve_certificate import CurveSegment, evaluate, immutable
+from navigation.screened_observed_map import ScreenedObservedMap
 
 
 class PreparedCurve(CurveSegment):
@@ -44,3 +45,10 @@ class RuntimeSightMission(BrakingSightMission):
         super().__init__(curve_spec, spec, role)
         self.protocol["plant_execution"] = "SHARED_RK_STAGE_V3"
         self.protocol["reference_execution"] = "PREPARED_CURVE_DERIVATIVES_V1"
+
+
+class ScreenedPlanningSightMission(RuntimeSightMission):
+    def __init__(self, curve_spec, spec, role):
+        super().__init__(curve_spec, spec, role)
+        self.navigator.map = ScreenedObservedMap(self.navigator.protocol)
+        self.protocol["map_execution"] = "SCREENED_OBSERVATION_QUERIES_V1"
