@@ -29,7 +29,7 @@ from tools.accept_rolling_coverage import source_check
 from tools.audit_curve_timing import distribution
 from visualization.journal import source_snapshot
 
-SPEC = ROOT / "configs/autonomy/curve_depth_geometry_v1.json"
+SPEC = ROOT / "configs/autonomy/curve_depth_geometry_v2.json"
 MODES = ("baseline", "candidate")
 
 
