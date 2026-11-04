@@ -1,0 +1,260 @@
+{
+  "status": "RK_IMU_COMPONENT_EXACT_BOTH_FLIGHTS_SAFE_FULL_EQUIVALENCE_FAIL",
+  "date": "2026-11-04",
+  "output": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\shared-stage-9d7ceb83466f42a9b96632a045e4dee8",
+  "source_commit": "501f5213373aae398396e4454d616d71ef74412e",
+  "source_zip_sha256": "176f98b246a34461803550de934b9c6c482779d696304dd27b3d8897060632ae",
+  "protocol_sha256": "57bf70bdfc98ba2db513fcfb24a04eba21c112694420082b56692e2825e37d24",
+  "targeted_tests_passed": 47,
+  "realtime_target_met": false,
+  "first_pair_sample_difference": {
+    "state_index": 68351,
+    "sim_time_s": 68.351
+  },
+  "strict_acceptance_error": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\shared-stage-9d7ceb83466f42a9b96632a045e4dee8\\acceptance-error.txt",
+  "strict_acceptance_error_sha256": "6f9444972e9678b91be07fd34e473b5d2ec88d5fd47dc32e08f6a8e2e0dc5e07",
+  "read_only_audit_sha256": "edf99a7f18e306ebc0d9d4ed4cf83674d7fc1303c0cd0bf5e1ef599d114eaee4",
+  "profile": {
+    "profile_summary": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\profile-e8ffd58fbd7346c294d73ac05969e2ed\\profile-summary.json",
+    "profile_summary_sha256": "42ed13662e3c0cb22f3976e318407e212119f327b1f8b419260996f248413a4a",
+    "profile_total_s": 11.08349439999999,
+    "profile_interval_sim_s": [
+      50.0,
+      52.0
+    ],
+    "prefix_exact_to_historical": true,
+    "profile_components": {
+      "plant_rk4_derivatives": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\simulation\\integrator\\model.py",
+        "line": 113,
+        "function": "_evaluate_derivative",
+        "calls": 8000,
+        "self_s": 0.049186,
+        "cumulative_s": 5.4918107
+      },
+      "plant_and_imu_per_stage": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\navigation\\sensing.py",
+        "line": 197,
+        "function": "dynamics",
+        "calls": 8000,
+        "self_s": 0.1723144,
+        "cumulative_s": 5.2808999000000005
+      },
+      "state_construction": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\core\\state\\state.py",
+        "line": 117,
+        "function": "from_vector",
+        "calls": 10560,
+        "self_s": 0.053045100000000005,
+        "cumulative_s": 0.9389889
+      },
+      "rotation_matrix": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\core\\state\\state.py",
+        "line": 205,
+        "function": "rotation_wb",
+        "calls": 17240,
+        "self_s": 0.028657400000000003,
+        "cumulative_s": 1.0345258000000002
+      },
+      "both_depth_streams": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\navigation\\screened_depth.py",
+        "line": 20,
+        "function": "sample",
+        "calls": 80,
+        "self_s": 0.007525100000000001,
+        "cumulative_s": 0.9066392000000001
+      },
+      "curve_evaluation": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\navigation\\curve_certificate.py",
+        "line": 103,
+        "function": "evaluate",
+        "calls": 2600,
+        "self_s": 0.012824100000000001,
+        "cumulative_s": 0.6408564
+      },
+      "curve_derivative_controls": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\navigation\\curve_certificate.py",
+        "line": 93,
+        "function": "derivative_controls",
+        "calls": 9800,
+        "self_s": 0.0999241,
+        "cumulative_s": 0.23091660000000003
+      },
+      "contact_telemetry": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\navigation\\ground.py",
+        "line": 25,
+        "function": "contact",
+        "calls": 2000,
+        "self_s": 0.10408200000000001,
+        "cumulative_s": 0.3793746
+      },
+      "ground_forces": {
+        "file": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\navigation\\ground.py",
+        "line": 40,
+        "function": "forces",
+        "calls": 8400,
+        "self_s": 0.050024000000000006,
+        "cumulative_s": 0.42813510000000005
+      }
+    }
+  },
+  "component_replay": {
+    "scope": "CONTROLLED_ONE_STEP_COMPONENT_REPLAY_NOT_A_FLIGHT",
+    "reference_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\braking-sight-1d8ddffcbfad405ca2b1cae6e8177ce0\\sight_nominal\\estimated-nav-09fd091ab2ce4cbca81d8cbb83037290\\manifest.json",
+    "reference_manifest_sha256": "56d392ca4d46c77166e159ca74aabe4dbea7ea84af924ef6c2c2d0334389f75a",
+    "recorded_state_command_pairs": 760,
+    "paired_measurements": [
+      {
+        "mode": "compact",
+        "us_per_rk4_imu_step": 731.0986842105262,
+        "state_and_imu_sha256": "41c4099f26ff53c2dd0e422bf76077ad3577da88ed94128197da297c7a2b247f"
+      },
+      {
+        "mode": "shared",
+        "us_per_rk4_imu_step": 559.1048684210526,
+        "state_and_imu_sha256": "41c4099f26ff53c2dd0e422bf76077ad3577da88ed94128197da297c7a2b247f"
+      },
+      {
+        "mode": "shared",
+        "us_per_rk4_imu_step": 666.4738157894737,
+        "state_and_imu_sha256": "41c4099f26ff53c2dd0e422bf76077ad3577da88ed94128197da297c7a2b247f"
+      },
+      {
+        "mode": "compact",
+        "us_per_rk4_imu_step": 1479.6630263157895,
+        "state_and_imu_sha256": "41c4099f26ff53c2dd0e422bf76077ad3577da88ed94128197da297c7a2b247f"
+      },
+      {
+        "mode": "compact",
+        "us_per_rk4_imu_step": 1641.4848684210526,
+        "state_and_imu_sha256": "41c4099f26ff53c2dd0e422bf76077ad3577da88ed94128197da297c7a2b247f"
+      },
+      {
+        "mode": "shared",
+        "us_per_rk4_imu_step": 1138.8955263157895,
+        "state_and_imu_sha256": "41c4099f26ff53c2dd0e422bf76077ad3577da88ed94128197da297c7a2b247f"
+      },
+      {
+        "mode": "shared",
+        "us_per_rk4_imu_step": 1192.9277631578948,
+        "state_and_imu_sha256": "41c4099f26ff53c2dd0e422bf76077ad3577da88ed94128197da297c7a2b247f"
+      },
+      {
+        "mode": "compact",
+        "us_per_rk4_imu_step": 1650.822105263158,
+        "state_and_imu_sha256": "41c4099f26ff53c2dd0e422bf76077ad3577da88ed94128197da297c7a2b247f"
+      },
+      {
+        "mode": "compact",
+        "us_per_rk4_imu_step": 1601.3988157894737,
+        "state_and_imu_sha256": "41c4099f26ff53c2dd0e422bf76077ad3577da88ed94128197da297c7a2b247f"
+      },
+      {
+        "mode": "shared",
+        "us_per_rk4_imu_step": 1105.0980263157894,
+        "state_and_imu_sha256": "41c4099f26ff53c2dd0e422bf76077ad3577da88ed94128197da297c7a2b247f"
+      },
+      {
+        "mode": "shared",
+        "us_per_rk4_imu_step": 1165.2077631578948,
+        "state_and_imu_sha256": "41c4099f26ff53c2dd0e422bf76077ad3577da88ed94128197da297c7a2b247f"
+      },
+      {
+        "mode": "compact",
+        "us_per_rk4_imu_step": 1636.5175,
+        "state_and_imu_sha256": "41c4099f26ff53c2dd0e422bf76077ad3577da88ed94128197da297c7a2b247f"
+      }
+    ],
+    "median_us_per_step": {
+      "shared": 1121.9967763157895,
+      "compact": 1618.9581578947368
+    },
+    "median_speedup": 1.4429258551087638
+  },
+  "component_replay_result_sha256": "36890da8bde204643677d3d4e232c83e9d71791529e7b829011bd7e52764e73d",
+  "component_script_sha256": "5fe82de9afaa73017fc06263c82e1fed3e50a30e3bf672b6c8a33689cbde7db4",
+  "trials": [
+    {
+      "mode": "compact",
+      "status": "COMPLETED",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\shared-stage-9d7ceb83466f42a9b96632a045e4dee8\\compact\\estimated-nav-57528361d45d478bbf1b7bd8ab8d6cc4\\manifest.json",
+      "manifest_sha256": "9ffc7e2720f5830ef853a4add2e3c2d314c0f74bc0b12f1dffcca1a544344ca5",
+      "wall_s": 615.5939999999246,
+      "sim_s": 185.991,
+      "rtf": 0.3021325743916003,
+      "state_sha256": "93e2c373802bc27615ad3612fda87807518581a304dc59c03ac0465673d807ec",
+      "samples": 185991,
+      "physical_audits": {
+        "mission": "PASS",
+        "takeoff": "PASS",
+        "bootstrap": "PASS"
+      },
+      "rolling": {
+        "model": "OBSERVED_CURVE_TO_CURVE_ROLLING_V1",
+        "attempts": 16,
+        "commits": 13,
+        "scope": "BOUNDED_ACTIVE_CURVE_REPLANNING_FROM_CURRENT_PVA",
+        "curve_commits": 7,
+        "straight_commits": 6,
+        "budget_policy": "RETAIN_EXECUTED_PREFIX_BOUND_RESERVE_FULL_NEW_CURVE",
+        "active_curve_splices": 3,
+        "maximum_consecutive_active_splices": 2
+      },
+      "first_historical_sample_difference": {
+        "state_index": 75951,
+        "sim_time_s": 75.95100000000001
+      },
+      "actual_wall_deadline_fallbacks": [
+        {
+          "time_s": 75.9,
+          "wall_s": 0.1021621999097988,
+          "reason": "ACTIVE_CURVE_PROOF_REJECTED_KEEP_PRIOR",
+          "prior_certificate_sha256": "9ebfac56ec4d0154099bb40d83d61a199f8b3ebf16a2359967e494ab78d024fe"
+        }
+      ],
+      "minimum_clearance_lower_bound_m": 1.307244454943536,
+      "audited_curve_certificates": 7
+    },
+    {
+      "mode": "shared",
+      "status": "COMPLETED",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\shared-stage-9d7ceb83466f42a9b96632a045e4dee8\\shared\\estimated-nav-9775fb624ab24d15b8e61c385a10357e\\manifest.json",
+      "manifest_sha256": "86821d85bde5e04ad17590cdf72be32d028a659c029adb69f08cfa79b5825dd2",
+      "wall_s": 512.8120000000345,
+      "sim_s": 185.991,
+      "rtf": 0.3626884706285881,
+      "state_sha256": "fcd1b72ca543acc6adb5b0a2ca760e3a1523fcfdccf42134e3126a5231032496",
+      "samples": 185991,
+      "physical_audits": {
+        "mission": "PASS",
+        "takeoff": "PASS",
+        "bootstrap": "PASS"
+      },
+      "rolling": {
+        "model": "OBSERVED_CURVE_TO_CURVE_ROLLING_V1",
+        "attempts": 15,
+        "commits": 12,
+        "scope": "BOUNDED_ACTIVE_CURVE_REPLANNING_FROM_CURRENT_PVA",
+        "curve_commits": 5,
+        "straight_commits": 7,
+        "budget_policy": "RETAIN_EXECUTED_PREFIX_BOUND_RESERVE_FULL_NEW_CURVE",
+        "active_curve_splices": 1,
+        "maximum_consecutive_active_splices": 1
+      },
+      "first_historical_sample_difference": {
+        "state_index": 68351,
+        "sim_time_s": 68.351
+      },
+      "actual_wall_deadline_fallbacks": [
+        {
+          "time_s": 68.32000000000001,
+          "wall_s": 0.10247180005535483,
+          "reason": "ACTIVE_CURVE_PROOF_REJECTED_KEEP_PRIOR",
+          "prior_certificate_sha256": "e305ce54ec651a6f68b75eca17750af00cdf63a482ab1b5059e56ff7d2305bd8"
+        }
+      ],
+      "minimum_clearance_lower_bound_m": 1.3076614021260684,
+      "audited_curve_certificates": 5
+    }
+  ]
+}
