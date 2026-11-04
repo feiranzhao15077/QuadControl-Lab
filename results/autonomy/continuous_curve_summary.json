@@ -1,0 +1,291 @@
+{
+  "status": "CONTINUOUS_CURVE_PASS",
+  "output": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-continuous-curve\\continuous-curve-364ddf48b5304dd398709adc08276edd",
+  "source_commit": "b9add40da03d9540c58b2941249e625950cad89d",
+  "protocol_sha256": "dae6ef9c8bb04ff490023be732ef7913592d6fa89b29d5b49d69ca434d3ec32a",
+  "source_zip_sha256": "ba389fb1c51d58a1d823054b0e68932b6ad746862474227ffb4bd8b2985dbd6e",
+  "baseline_cruise_holds": {
+    "count": 4,
+    "total_s": 12.0,
+    "holds": [
+      {
+        "start_s": 54.59,
+        "duration_s": 3.0,
+        "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+        "next_phase": "REPLAN"
+      },
+      {
+        "start_s": 71.47,
+        "duration_s": 3.0,
+        "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+        "next_phase": "REPLAN"
+      },
+      {
+        "start_s": 132.12,
+        "duration_s": 3.0,
+        "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+        "next_phase": "REPLAN"
+      },
+      {
+        "start_s": 147.24,
+        "duration_s": 3.0,
+        "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+        "next_phase": "REPLAN"
+      }
+    ]
+  },
+  "date": "2026-11-04",
+  "full_result_sha256": "1b3b5fdd6db8c296bb3e16f498f8068efbb0681a670162f982786dc4ce1e469c",
+  "targeted_tests_passed": 42,
+  "attempts_per_role": 1,
+  "results": [
+    {
+      "role": "nominal",
+      "status": "PASS",
+      "physical_status": "COMPLETED",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-continuous-curve\\continuous-curve-364ddf48b5304dd398709adc08276edd\\nominal\\estimated-nav-79092dcc279f42138c7ef37ed84827bc\\manifest.json",
+      "manifest_sha256": "824358ed7c46360f11cf813950780cce3922e2f9b2a8f36dd20e85c4d70a740f",
+      "state_sha256": "801cc8d4994f8ef001b2a7a879f052b66e56d8abfcb0c8171ba8bedaf93329a3",
+      "samples": 170851,
+      "rolling": {
+        "model": "OBSERVED_CURVE_TO_CURVE_ROLLING_V1",
+        "attempts": 23,
+        "commits": 22,
+        "scope": "BOUNDED_ACTIVE_CURVE_REPLANNING_FROM_CURRENT_PVA",
+        "curve_commits": 21,
+        "straight_commits": 1,
+        "budget_policy": "RETAIN_EXECUTED_PREFIX_BOUND_RESERVE_FULL_NEW_CURVE",
+        "active_curve_splices": 19,
+        "maximum_consecutive_active_splices": 19
+      },
+      "physical_final": {
+        "time_s": 170.851,
+        "maximum_rotor_speed_radps": 0.00996039347578223,
+        "contact_pad_count": 4,
+        "speed_mps": 1.8159247453644426e-06
+      },
+      "charged_reference_m": 13.329431829631853,
+      "cruise_holds": {
+        "count": 1,
+        "total_s": 3.0,
+        "holds": [
+          {
+            "start_s": 124.86,
+            "duration_s": 3.0,
+            "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+            "next_phase": "REPLAN"
+          }
+        ]
+      },
+      "chain_window": {
+        "start_s": 48.09,
+        "end_s": 118.61,
+        "maximum_heading_change_deg": 92.00456367405683,
+        "minimum_reference_speed_mps": 0.09138094822258973,
+        "minimum_physical_speed_mps": 0.08456036930223639,
+        "physical_samples": 70521
+      },
+      "active_rejection_counts": {
+        "ACTIVE_CURVE_STATE_OR_TIMING_KEEP_PRIOR": 1
+      },
+      "injected_certificate_timeouts_s": [],
+      "injected_admission_denials_s": [],
+      "fallback_identical_to_frozen_curve_baseline": false,
+      "samples_sha256": "f9db98cd11574fbd759180997f36b9c2a7cd03ae999db6e135c3236dc40f5ce6",
+      "maximum_pva_join_error": 4.440892098500626e-15,
+      "audited_curve_certificates": [
+        "5755da4ea1d00e1a5aef642e96fcb2d6474eac2646a5fd042d04aa0e7602e600",
+        "58e3004c0d3067c1d359505a65c996228773d457b306d5c30990095fdab02bc9",
+        "b34b1086a6aa67f350df08b73fdc254b5bbc3e942424acf636f4f6f386694d7f",
+        "31e42a2b5839ec715841cf7ec171891de968045ca90f9c228ee167773f2b4c9a",
+        "4419f8683cf9689940d689e259c868ed9e9570b7c19a4f382cacad9632bfbce4",
+        "77023b3ee8294a912860d2aa5661150cba76f528034e6b1902082906f423f9dc",
+        "a48da5190e1f9650400de1a423edfe8b38b20e67eb4184c7640de036df76d6f8",
+        "af33fa2ea753ce91fef3ae0701a0cedcb3350abcf2e5948793d3a4a5162bcda7",
+        "9700a55753de6420d0724904bda2619e78c0d01e39446ce376068026b4027cc2",
+        "3a9c00691221443fa8a6013ecbd5afdc2b4c2ebebf9008e68e8d678d8990a733",
+        "06bbe60ec308211a219c0fcbeefe38be869182f92b71507013e7a74a4f80d2c7",
+        "a0d3c0d94681dc23e2f182fd198c2083c156fc0348734a81439ec4e8d6677010",
+        "dafd4821216e92ace9a19406706a031d607b4dd65c5dd11ded64d4f77096774e",
+        "d2b85c139fe0dd567533647715f85acaf2afc5552e9b835c555841648e10f800",
+        "1c7e07af311dec6e6af398fb7534593bb3be82f88b71702162226bba8af36696",
+        "750ad08717e5628800b32cee0f30f653b2841fed498f004a8d22ff2125d52d19",
+        "91d40e3635b17a5609d37d544ee55b9f0ad134d9d3bd5e4c454ae75d257b0a20",
+        "f39befc6078aea6a65467ab23e124a65cd6a9691748ea55d74cbb12e0410777d",
+        "3d0ee69b950fd25c00c1ffe53f908c5d60c73ea6b2cf1633bbc1716fc2ab9d32",
+        "d781f212a8c7c88a8a36145fc99405b2a383fe1eeca2cca99cb69fa01bf35241",
+        "caf539ea809c7d68f9e7395689e349a73b837488befd49a5513efa4829aae30b"
+      ],
+      "maximum_speed_mps": 0.18673870068229603,
+      "maximum_tracking_error_m": 0.06833684804432727,
+      "minimum_clearance_lower_bound_m": 1.3039318015246697,
+      "collision_count": 0,
+      "mission_audit": "PASS",
+      "takeoff_audit": "PASS",
+      "bootstrap_audit": "PASS"
+    },
+    {
+      "role": "stale_depth",
+      "status": "PASS",
+      "physical_status": "FAILED",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-continuous-curve\\continuous-curve-364ddf48b5304dd398709adc08276edd\\stale_depth\\estimated-nav-696540581d1d4d9c92665f6cbb54634a\\manifest.json",
+      "manifest_sha256": "a2c802faf900a1ff98a3f614a236f5578643731789164ee6df0059c9e70796da",
+      "state_sha256": "b47c104ec0a17ee5a60790552a917b9bcaeb1bc3cc82f48a80eb713516da579c",
+      "samples": 61051,
+      "rolling": {
+        "model": "OBSERVED_CURVE_TO_CURVE_ROLLING_V1",
+        "attempts": 4,
+        "commits": 4,
+        "scope": "BOUNDED_ACTIVE_CURVE_REPLANNING_FROM_CURRENT_PVA",
+        "curve_commits": 3,
+        "straight_commits": 1,
+        "budget_policy": "RETAIN_EXECUTED_PREFIX_BOUND_RESERVE_FULL_NEW_CURVE",
+        "active_curve_splices": 2,
+        "maximum_consecutive_active_splices": 2
+      },
+      "physical_final": {
+        "time_s": 61.051,
+        "maximum_rotor_speed_radps": 500.1923808394809,
+        "contact_pad_count": 0,
+        "speed_mps": 0.0025751746217607552
+      },
+      "charged_reference_m": 3.1572518840240833,
+      "cruise_holds": {
+        "count": 1,
+        "total_s": 5.0,
+        "holds": [
+          {
+            "start_s": 56.050000000000004,
+            "duration_s": 5.0,
+            "trigger": "BRAKING_INSIDE_CURVE_FAMILY_CERTIFICATE",
+            "next_phase": "FAILED"
+          }
+        ]
+      },
+      "chain_window": {
+        "start_s": 48.09,
+        "end_s": 55.52,
+        "maximum_heading_change_deg": 89.77645346942057,
+        "minimum_reference_speed_mps": 0.09138094822258973,
+        "minimum_physical_speed_mps": 0.08456036930223639,
+        "physical_samples": 7431
+      },
+      "active_rejection_counts": {},
+      "injected_certificate_timeouts_s": [],
+      "injected_admission_denials_s": [],
+      "fallback_identical_to_frozen_curve_baseline": false,
+      "samples_sha256": "1a03024cb0a0f3b3e6a2dd6088f69d02807db123f9437e282f296857bd9e6617",
+      "maximum_pva_join_error": 1.7763568394002505e-15,
+      "audited_curve_certificates": [
+        "5755da4ea1d00e1a5aef642e96fcb2d6474eac2646a5fd042d04aa0e7602e600",
+        "58e3004c0d3067c1d359505a65c996228773d457b306d5c30990095fdab02bc9",
+        "b34b1086a6aa67f350df08b73fdc254b5bbc3e942424acf636f4f6f386694d7f"
+      ],
+      "maximum_speed_mps": 0.1736633826282919,
+      "maximum_tracking_error_m": 0.04283110011834329,
+      "minimum_clearance_lower_bound_m": 1.343656959331357,
+      "collision_count": 0,
+      "mission_audit": "PASS_CURVE_FAMILY_FAULT_STOP",
+      "takeoff_audit": "PASS",
+      "bootstrap_audit": "PASS",
+      "fault_family": {
+        "status": "PASS",
+        "time_s": 56.050000000000004,
+        "maximum_stop_control_error_m": 4.440892098500626e-16,
+        "certificate_sha256": "b34b1086a6aa67f350df08b73fdc254b5bbc3e942424acf636f4f6f386694d7f"
+      },
+      "fault_mission_proof": {
+        "status": "PASS_CURVE_FAMILY_FAULT_STOP",
+        "braking_displacement_m": 0.13075592906239414,
+        "stop_dwell_completed_at_s": 58.205,
+        "hover_verified_at_s": 61.050000000000004
+      }
+    },
+    {
+      "role": "fallback",
+      "status": "PASS",
+      "physical_status": "COMPLETED",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-continuous-curve\\continuous-curve-364ddf48b5304dd398709adc08276edd\\fallback\\estimated-nav-937ab3554a314ddd85dfb93c83331ba2\\manifest.json",
+      "manifest_sha256": "0f7b67ce4a079ab792f70ca90c409e1d6e2ca73dbf4e6d2f88c0112507af2b13",
+      "state_sha256": "3fa50461769c3166e24e5e111e5802de1625253eb1568b59d27c023e381d99c1",
+      "samples": 187171,
+      "rolling": {
+        "model": "OBSERVED_CURVE_TO_CURVE_ROLLING_V1",
+        "attempts": 15,
+        "commits": 11,
+        "scope": "BOUNDED_ACTIVE_CURVE_REPLANNING_FROM_CURRENT_PVA",
+        "curve_commits": 4,
+        "straight_commits": 7,
+        "budget_policy": "RETAIN_EXECUTED_PREFIX_BOUND_RESERVE_FULL_NEW_CURVE",
+        "active_curve_splices": 0,
+        "maximum_consecutive_active_splices": 0
+      },
+      "physical_final": {
+        "time_s": 187.171,
+        "maximum_rotor_speed_radps": 0.00996114388718939,
+        "contact_pad_count": 4,
+        "speed_mps": 1.8160577970473138e-06
+      },
+      "charged_reference_m": 13.985968810228748,
+      "cruise_holds": {
+        "count": 4,
+        "total_s": 12.0,
+        "holds": [
+          {
+            "start_s": 54.59,
+            "duration_s": 3.0,
+            "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+            "next_phase": "REPLAN"
+          },
+          {
+            "start_s": 71.47,
+            "duration_s": 3.0,
+            "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+            "next_phase": "REPLAN"
+          },
+          {
+            "start_s": 132.12,
+            "duration_s": 3.0,
+            "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+            "next_phase": "REPLAN"
+          },
+          {
+            "start_s": 147.24,
+            "duration_s": 3.0,
+            "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+            "next_phase": "REPLAN"
+          }
+        ]
+      },
+      "chain_window": null,
+      "active_rejection_counts": {
+        "ACTIVE_CURVE_PROOF_REJECTED_KEEP_PRIOR": 1,
+        "ACTIVE_CURVE_ADMISSION_DENIED_KEEP_PRIOR": 3
+      },
+      "injected_certificate_timeouts_s": [
+        51.67
+      ],
+      "injected_admission_denials_s": [
+        68.32000000000001,
+        129.09,
+        143.98
+      ],
+      "fallback_identical_to_frozen_curve_baseline": true,
+      "samples_sha256": "b6e4557f39d14d5e154d0c57a5c3004d0f53710e95a880900d803ebb545e5161",
+      "maximum_pva_join_error": 9.325873406851315e-15,
+      "audited_curve_certificates": [
+        "5755da4ea1d00e1a5aef642e96fcb2d6474eac2646a5fd042d04aa0e7602e600",
+        "e305ce54ec651a6f68b75eca17750af00cdf63a482ab1b5059e56ff7d2305bd8",
+        "87916e1774c5cdab03a42e85d99e70525e7e75fcab4bd3265d325bcd473fd4c9",
+        "e026494ef73d943fd4ca39caec4b5881b8be2f1b9b1541e56f365d5b4579d0c3"
+      ],
+      "maximum_speed_mps": 0.17898089999259376,
+      "maximum_tracking_error_m": 0.05939179803107923,
+      "minimum_clearance_lower_bound_m": 1.3076614021260684,
+      "collision_count": 0,
+      "mission_audit": "PASS",
+      "takeoff_audit": "PASS",
+      "bootstrap_audit": "PASS"
+    }
+  ]
+}
