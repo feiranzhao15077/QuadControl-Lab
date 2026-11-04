@@ -24,7 +24,7 @@ from tools.audit_curve_certificate import verify
 from tools.replay_curve_latency import observed_events, timeout_event
 from visualization.journal import source_snapshot
 
-SPEC = ROOT / "configs/autonomy/curve_speed_020_v1.json"
+SPEC = ROOT / "configs/autonomy/curve_speed_020_v2.json"
 
 
 def samples(path):

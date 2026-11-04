@@ -9,6 +9,7 @@ from navigation.forest import configuration as forest_configuration
 from navigation.forward_curve import SOURCE, ForwardCurveMission
 from navigation.full_mission import FullMission
 from navigation.guarded_forest_development import configuration
+from navigation.online import NavigationRejected
 from navigation.runtime_curve import PreparedCurveNavigator
 from navigation.screened_clearance import MODEL as CLEARANCE_MODEL, ScreenedContinuousAudit
 from navigation.screened_depth import ScreenedDepth
@@ -69,3 +70,12 @@ class SpeedCurveMission(ForwardCurveMission):
 
     def transform_depth(self, step, packet):
         return CurveMission.transform_depth(self, step, packet)
+
+    def finish(self):
+        try:
+            super().finish()
+        except NavigationRejected as error:
+            task = self.protocol["curve_speed_experiment"]
+            if (task["layout"] != "open" or self.case["obstacles"]
+                    or str(error) != "NO_OBSTACLE_DISCOVERED"):
+                raise
