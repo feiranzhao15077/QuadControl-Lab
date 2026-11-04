@@ -193,6 +193,10 @@ def main():
     tier = read(args.protocol)
     for name, digest in tier["dependencies"].items():
         assert sha(ROOT / name) == digest, name
+    if prerequisite := tier.get("prerequisite"):
+        evidence = Path(prerequisite["path"])
+        assert sha(evidence) == prerequisite["sha256"]
+        assert read(evidence)["status"] == "PASS"
     base = read(ROOT / "configs/autonomy/phase2_truth_navigation.json")
     continuous, sight = read(CONTINUOUS_SPEC), read(FRONT_SPEC) | read(SIGHT_SPEC)
     output = args.output_root.resolve() / (tier["protocol_id"] + "-" + uuid.uuid4().hex)
