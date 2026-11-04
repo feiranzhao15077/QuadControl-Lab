@@ -2,10 +2,12 @@
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import traceback
 import uuid
+import zipfile
 from collections import Counter
 from pathlib import Path
 
@@ -81,11 +83,19 @@ def audit_stop(m, fault, prior, states, settings, minimum_entry):
     assert continuous["braking_displacement_m"] <= settings["stop_distance_m"]
     dwell = continuous["stop_dwell_completed_at_s"] - t
     assert dwell <= settings["stop_deadline_s"]
-    assert fault["hover_verified_at_s"] >= t + stop + settings["stop_hold_s"] - 1e-9
+    recorded_fault = m["observed_navigation"]["mission"]["fault"]
+    assert all(recorded_fault[key] == value for key, value in fault.items() if key != "kind")
+    hover_time = recorded_fault["hover_verified_at_s"]
+    assert hover_time >= t + stop + settings["stop_hold_s"] - 1e-9
     assert np.linalg.norm(m["final_state"][3:6]) <= settings["stop_speed_mps"]
+    for key, cap in m["protocol"]["gates"].items():
+        if key in m["metrics"]:
+            assert m["metrics"][key] <= cap + 1e-10, key
+    for key, value in m["estimation_metrics"].items():
+        assert value <= m["estimated_protocol"]["gates"][key] + 1e-10, key
     return {"time_s": t, "entry_speed_mps": entry_speed, "stop_dwell_after_s": dwell,
             "braking_displacement_m": continuous["braking_displacement_m"],
-            "hover_verified_at_s": fault["hover_verified_at_s"]}
+            "hover_verified_at_s": hover_time}
 
 
 def audit(path, tier, task, continuous, sight):
@@ -157,6 +167,7 @@ def audit(path, tier, task, continuous, sight):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-root", type=Path, required=True)
+    parser.add_argument("--resume-from", type=Path, help="Re-audit saved flights after an audit-only fix")
     args = parser.parse_args()
     for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
         if os.environ.get(name) != "1":
@@ -171,18 +182,36 @@ def main():
     (output / "protocol.json").write_bytes(SPEC.read_bytes())
     write(output / "source.json", source_snapshot(ROOT, output / "source.zip"))
     print(json.dumps({"output": str(output)}), flush=True)
+    archived = {}
+    if args.resume_from:
+        prior = args.resume_from.resolve()
+        assert sha(prior / "protocol.json") == sha(SPEC)
+        previous_sources = read(prior / "source.json")["source_sha256"]
+        current_sources = read(output / "source.json")["source_sha256"]
+        assert current_sources.keys() == previous_sources.keys()
+        with zipfile.ZipFile(prior / "source.zip") as archive:
+            for name, digest in previous_sources.items():
+                assert hashlib.sha256(archive.read(name)).hexdigest() == digest
+                if name != "tools/accept_curve_speed.py":
+                    assert current_sources[name] == digest, name
+        previous_result = prior / "result.json"
+        archived = read(previous_result)["trials"]
+        write(output / "prior-audit.json", {"path": str(previous_result), "sha256": sha(previous_result)})
     trials = {}
     for task in tier["tasks"]:
         identity = task["id"]
         folder = output / identity
         folder.mkdir()
-        try:
-            mission = SpeedCurveMission(tier, task, base, continuous, sight)
-            run_scenario(identity, estimated=True, mission=mission, output_root=folder,
-                         measurement_noise=mission.protocol["measurement_noise"])
-        except Exception:
-            (folder / "flight-exception.txt").write_text(traceback.format_exc(), encoding="utf-8")
-        path = next(folder.glob("*/manifest.json"), None)
+        if identity in archived:
+            path = Path(archived[identity]["manifest"])
+        else:
+            try:
+                mission = SpeedCurveMission(tier, task, base, continuous, sight)
+                run_scenario(identity, estimated=True, mission=mission, output_root=folder,
+                             measurement_noise=mission.protocol["measurement_noise"])
+            except Exception:
+                (folder / "flight-exception.txt").write_text(traceback.format_exc(), encoding="utf-8")
+            path = next(folder.glob("*/manifest.json"), None)
         try:
             assert path is not None
             result = audit(path, tier, task, continuous, sight)
