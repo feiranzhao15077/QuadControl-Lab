@@ -84,11 +84,13 @@ class ScreenedObservedMap(ObservedMap):
         views = self._screen_views(low.min(axis=0), high.max(axis=0))
         corners = low[:, None, :] + OCTANTS * (high - low)[:, None, :]
         covered = np.zeros(len(low), dtype=bool)
-        for center, radius in self.spheres:
+        if self.spheres:
             # The farthest corner combines the farthest endpoint on each axis.
             # Use the same constructed endpoints as the eight-corner test.
-            farthest = np.maximum(np.abs(corners[:, 0] - center), np.abs(corners[:, -1] - center))
-            covered |= np.linalg.norm(farthest, axis=1) <= radius - 1e-10
+            centers, radii = zip(*self.spheres)
+            farthest = np.maximum(np.abs(corners[:, 0, None] - centers),
+                                  np.abs(corners[:, -1, None] - centers))
+            covered = (np.linalg.norm(farthest, axis=2) <= np.asarray(radii) - 1e-10).any(axis=1)
         if self.volume_v2:
             for start, end in self.certified_capsules:
                 # A capsule's coordinate envelope is necessary for all corners.
@@ -114,10 +116,14 @@ class ScreenedObservedMap(ObservedMap):
                 break
             camera = (padded[indices] - view.origin) @ view.rotation
             forward = camera[:, :, 0]
+            positive = (forward > 0).all(axis=1)
+            if not positive.any():
+                continue
+            if not positive.all():
+                indices, camera, forward = indices[positive], camera[positive], forward[positive]
             uv = camera[:, :, 1:] / np.maximum(forward[:, :, None], 1e-12)
             lower, upper = uv.min(axis=1), uv.max(axis=1)
-            inside = ((forward.min(axis=1) > 0)
-                      & (lower[:, 0] >= u_min) & (upper[:, 0] <= u_max)
+            inside = ((lower[:, 0] >= u_min) & (upper[:, 0] <= u_max)
                       & (lower[:, 1] >= v_min) & (upper[:, 1] <= v_max))
             if not np.any(inside):
                 continue

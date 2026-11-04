@@ -28,7 +28,7 @@ from tools.replay_curve_latency import snapshot, timeout_event
 from visualization.journal import source_snapshot
 
 ROOT = continuous.ROOT
-SPEC = ROOT / "configs/autonomy/curve_deadline_margin_v1.json"
+SPEC = ROOT / "configs/autonomy/curve_deadline_margin_v2.json"
 MODES = ("baseline", "candidate")
 
 
