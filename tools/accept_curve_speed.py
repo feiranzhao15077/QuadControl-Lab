@@ -22,7 +22,7 @@ from tools.accept_curve_coverage import write
 from tools.accept_curve_forward import SPEC as FRONT_SPEC, audit_front
 from tools.accept_rolling import read, rows, sha
 from tools.accept_rolling_coverage import audit_physics, source_check
-from tools.audit_curve_certificate import verify
+from tools.audit_curve_certificate import polynomial_family, restrict_matrix, verify
 from tools.replay_curve_latency import observed_events, timeout_event
 from visualization.journal import source_snapshot
 
@@ -98,6 +98,17 @@ def audit_stop(m, fault, prior, states, settings, minimum_entry):
             "hover_verified_at_s": hover_time}
 
 
+def reference_stop_displacement_bound(proof):
+    controls = np.asarray(proof["controls_enu_m"])
+    _, net = polynomial_family(controls, proof["duration_s"], proof["stop_duration_s"])
+    relative = net - controls[:, None, :]
+    # Bound displacement from each starting point, including stops that were
+    # never executed. The ordinary certificate also verifies world coverage.
+    restrictions = np.array([restrict_matrix(5, i / 8, (i + 1) / 8) for i in range(8)])
+    patches = np.einsum("aij,jkd,blk->abild", restrictions, relative, restrictions)
+    return float(np.linalg.norm(patches, axis=-1).max()) + 1e-9
+
+
 def audit(path, tier, task, continuous, sight):
     m = read(path)
     protocol = m["known_map_protocol"]
@@ -123,8 +134,10 @@ def audit(path, tier, task, continuous, sight):
         events.append(event)
         if event["kind"] == "curve_plan_committed":
             proof = event["proof"]
-            proofs.append({"sha256": proof["certificate_sha256"],
-                           "audit": verify(space, proof, limits)})
+            verified = {"sha256": proof["certificate_sha256"], "audit": verify(space, proof, limits)}
+            if tier.get("report_reference_stop_displacement"):
+                verified["reference_stop_displacement_bound_m"] = reference_stop_displacement_bound(proof)
+            proofs.append(verified)
         if event["kind"] == "mission_fault" and task["inject_stale_depth"]:
             assert prior is not None
             stop = audit_stop(m, event, prior, states, protocol["mission"],
