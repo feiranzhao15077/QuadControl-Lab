@@ -1,0 +1,67 @@
+{
+  "protocol_id": "observed-active-curve-rolling-development-v1",
+  "declared_before_formal_flights": "2026-11-04",
+  "scope": "Fixed nominal L2 guarded forest crossing at .15 m/s, active-curve chaining and fallback under the original safety gates.",
+  "route": {
+    "base_case_id": "forest_l2_medium",
+    "noise_seed": 20261021082,
+    "start_enu_m": [
+      -5,
+      0,
+      2.5
+    ],
+    "goal_enu_m": [
+      5,
+      0,
+      2.5
+    ],
+    "policy": "Frozen observed A* and the next forward lattice step from the existing stop point."
+  },
+  "settings": {
+    "maximum_velocity_error_mps": 0.06,
+    "minimum_reference_speed_mps": 0.02,
+    "minimum_remaining_s": 0.5,
+    "maximum_lookahead_m": 1,
+    "maximum_duration_trials": 32,
+    "fault_after_consecutive_active_splices": 2,
+    "fault_delay_s": 0.5
+  },
+  "roles": [
+    "nominal",
+    "stale_depth",
+    "fallback"
+  ],
+  "workers": 2,
+  "acceptance_gates": {
+    "minimum_consecutive_active_splices": 2,
+    "minimum_heading_change_deg": 45,
+    "minimum_moving_window_speed_mps": 0.02
+  },
+  "fallback_baseline": {
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-curve-flight\\curve-flight-65458b32ed424409b9e7f6690c0ab2b4\\nominal\\estimated-nav-531f744c50504ebeb3ce47d1f19254d2\\manifest.json",
+    "manifest_sha256": "d7a839db845f70723f386e4c489d0a644ccd15e2e9322874d660f1f0b49df3d2",
+    "samples_sha256": "b6e4557f39d14d5e154d0c57a5c3004d0f53710e95a880900d803ebb545e5161",
+    "state_sha256": "3fa50461769c3166e24e5e111e5802de1625253eb1568b59d27c023e381d99c1"
+  },
+  "dependencies": {
+    "configs/autonomy/curve_flight_v1.json": "69dbc74f633851e668b98bab71f3e569fd6d035c7e9b756609b33aac7294b7fc",
+    "configs/autonomy/guarded_forest_l2_v1.json": "1a44f58eab59a47a2bdd79a70f3f5a922f265d6b3e7433f54379c2f082d49a62",
+    "configs/autonomy/forest_level2.json": "eb5119ef5f84ac940a6f4c7ba09d1654688471a138925c8e73d13aef1189535e",
+    "navigation/curve_navigation.py": "9fcb2a3e5924e90d5367bf18c1066011dd69f4ac6c25eea1cb6c3cd7c1300238",
+    "navigation/curve_certificate.py": "1ea28955e5269317a04fa9e32e8abe80fc1b0e1aa2a9ab2a9c53e84beb04d863",
+    "navigation/curve_mission.py": "8f860a22b70d997007e512f99623492bb8acc54f5f9f0107f68e1fcc3c60df01",
+    "navigation/observed_map.py": "0d911e3282c79a09bb21da64a60c86545614ea56da623bf9c229f384a89db92f",
+    "navigation/rolling.py": "aa071e901f80fbf659cc15c239e1fe8d6a1f7f74807571d20689a6e709f07bda",
+    "navigation/online.py": "473640f4c1a12dd1219ad614ca5ffebf8eb5de016dd1c0f6f21d46278c15436c",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "tools/accept_curve_flight.py": "c42fe7a0fc0b945fa743bfe92d0484f9f7c373aa4597079daa0724a43ea97b27",
+    "tools/audit_curve_certificate.py": "75b318e74bb9f80eafceb5b8c5b82e32a13350dee019389408de1603c82aae42"
+  },
+  "acceptance": [
+    "Nominal completes actual estimated-feedback flight including landing and motor stop; all committed curves and complete standard-stop families are independently reconstructed from depth and estimated pose. Verify continuity, state and depth gates, time budget and cumulative path reserve.",
+    "Observe at least two consecutive active-curve handoffs, >=45 degrees of reference-heading change and >=.02 m/s continuous reference speed and sampled physical speed over that chain. Reduce intermediate navigation holds versus the frozen nominal curve flight.",
+    "Fallback exhausts the first dynamically feasible active-splice certificate budget and denies subsequent certified active replacements at admission. Require both injections, no active replacements, and complete physical sample/digest/metrics equivalence to the frozen nominal curve flight.",
+    "Stale-depth fault injected after at least two consecutive active replacements must use the currently committed replacement certificate, prove the actual standard stop and hover under original gates, and end with expected FAILED status."
+  ],
+  "failure_policy": "Run each role once under frozen route and gates. Preserve all failed artifacts. Any changed execution requires new run identities. Audit fixes may replay the same recorded evidence."
+}
