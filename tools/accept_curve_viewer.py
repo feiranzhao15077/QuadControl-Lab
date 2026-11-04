@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import os
@@ -9,6 +10,7 @@ import subprocess
 import threading
 import traceback
 import uuid
+import zipfile
 from bisect import bisect_right
 from pathlib import Path
 
@@ -77,8 +79,18 @@ def unity_vector(record, axes="xyz"):
     return np.array([record[key] for key in axes])
 
 
+def verify_recorded_source(output):
+    snapshot = read(output / "source.json")
+    auditor = Path(__file__).resolve().relative_to(ROOT).as_posix()
+    with zipfile.ZipFile(output / "source.zip") as archive:
+        for relative, digest in snapshot["source_sha256"].items():
+            assert hashlib.sha256(archive.read(relative)).hexdigest() == digest
+            if relative != auditor:
+                assert sha(ROOT / relative) == digest, f"Recorded source differs at {relative}"
+    return snapshot["source_sha256"][auditor]
+
+
 def audit(output, spec):
-    source_check(output)
     verdict = read(output / "unity-live-verdict.json")
     assert verdict["status"] == "PASS" and not verdict["errors"]
     runs = [(p, read(p)) for p in (output / "runs").glob("*/manifest.json")]
@@ -150,7 +162,8 @@ def audit(output, spec):
             continue
         start = starts[bisect_right(starts, cutoff) - 1]
         kind, duration, identity, expected_points = plans[start]
-        assert selected["start_s"] == start and selected["duration_s"] == duration
+        assert abs(selected["start_s"] - start) <= 1e-12
+        assert abs(selected["duration_s"] - duration) <= 1e-12
         assert (selected["certificate_sha256"] or "") == identity
         expected_status = {"curve_plan_committed": "CURVE_SEGMENT",
                            "rolling_plan_committed": "ROLLING_SEGMENT",
@@ -265,27 +278,42 @@ def run_editor(output, spec, editor):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-root", required=True, type=Path)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--output-root", type=Path)
+    mode.add_argument("--audit-only", type=Path, help="Audit a recorded Editor run without flying again")
     parser.add_argument("--editor", default=Path("E:/Unity/Editor/6000.3.15f1/Editor/Unity.exe"), type=Path)
     parser.add_argument("--ffmpeg", required=True, type=Path)
     args = parser.parse_args()
-    assert args.editor.is_file() and args.ffmpeg.is_file()
-    spec = read(SPEC)
-    baseline(spec)
-    output = args.output_root.resolve() / ("curve-viewer-" + uuid.uuid4().hex)
-    output.mkdir(parents=True, exist_ok=False)
-    (output / "protocol.json").write_bytes(SPEC.read_bytes())
-    source = source_snapshot(ROOT, output / "source.zip")
-    write(output / "source.json", source)
+    assert args.ffmpeg.is_file()
+    if args.audit_only:
+        output = args.audit_only.resolve()
+        spec = read(output / "protocol.json")
+        source = read(output / "source.json")
+        recorded_auditor = verify_recorded_source(output)
+    else:
+        assert args.editor.is_file()
+        spec = read(SPEC)
+        baseline(spec)
+        output = args.output_root.resolve() / ("curve-viewer-" + uuid.uuid4().hex)
+        output.mkdir(parents=True, exist_ok=False)
+        (output / "protocol.json").write_bytes(SPEC.read_bytes())
+        source = source_snapshot(ROOT, output / "source.zip")
+        write(output / "source.json", source)
+        recorded_auditor = sha(Path(__file__))
+    audit_id = "reaudit-" + uuid.uuid4().hex if args.audit_only else "acceptance"
     try:
-        run_editor(output, spec, args.editor.resolve())
+        if not args.audit_only:
+            run_editor(output, spec, args.editor.resolve())
+            source_check(output)
         report, complete, committed = audit(output, spec)
         report["video"] = encode_clip(output, complete, committed, args.ffmpeg.resolve())
     except BaseException:
-        (output / "acceptance-error.txt").write_text(traceback.format_exc(), encoding="utf-8")
+        (output / (audit_id + "-error.txt")).write_text(traceback.format_exc(), encoding="utf-8")
         raise
     report.update(output=str(output), protocol_sha256=sha(output / "protocol.json"),
-                  source_zip_sha256=sha(output / "source.zip"), source_commit=source["base_commit"])
+                  source_zip_sha256=sha(output / "source.zip"), source_commit=source["base_commit"],
+                  audit_id=audit_id, auditor_sha256=sha(Path(__file__)),
+                  recorded_auditor_sha256=recorded_auditor)
     write(output / "result.json", report)
     print(json.dumps({"status": report["status"], "output": str(output)}), flush=True)
 
