@@ -1,0 +1,81 @@
+{
+  "protocol_id": "m4-compact-and-front-depth-development-v1",
+  "declared_before_flights": "2026-11-04",
+  "scope": "Fixed L2 at .15 m/s. Exact compact RK stage input plus independent body-forward depth advisory gate for active curve handoffs, retaining scanning map and complete brake-family proof.",
+  "roles": {
+    "compact_exact": {},
+    "front_nominal": {
+      "transport_delay_s": 0.025
+    },
+    "front_delayed": {
+      "transport_delay_s": 0.1
+    }
+  },
+  "state_timing_stride": 47,
+  "curve_settings": {
+    "maximum_velocity_error_mps": 0.06,
+    "minimum_reference_speed_mps": 0.02,
+    "minimum_remaining_s": 0.5,
+    "maximum_lookahead_m": 1,
+    "maximum_duration_trials": 32,
+    "fault_after_consecutive_active_splices": 2,
+    "fault_delay_s": 0.5
+  },
+  "equivalent_files": [
+    "samples.csv",
+    "trajectory.csv",
+    "controls.jsonl",
+    "estimation.jsonl",
+    "measurement-noise.jsonl",
+    "depth.jsonl",
+    "depth-audit.jsonl",
+    "clearance.csv",
+    "scenes.jsonl"
+  ],
+  "baselines": {
+    "prepared": {
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\curve-runtime-8f26cd2512cc4957b642f76b190c1c9d\\prepared\\estimated-nav-2f3fd20d43f34443bccc3d575e872438\\manifest.json",
+      "manifest_sha256": "7608bd710da52ffd8559b3dd181a277fd4cc289643960932cbcf85a381424bf9",
+      "state_sha256": "801cc8d4994f8ef001b2a7a879f052b66e56d8abfcb0c8171ba8bedaf93329a3",
+      "samples_sha256": "f9db98cd11574fbd759180997f36b9c2a7cd03ae999db6e135c3236dc40f5ce6"
+    },
+    "m2": {
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-curve-flight\\curve-flight-65458b32ed424409b9e7f6690c0ab2b4\\nominal\\estimated-nav-531f744c50504ebeb3ce47d1f19254d2\\manifest.json",
+      "manifest_sha256": "d7a839db845f70723f386e4c489d0a644ccd15e2e9322874d660f1f0b49df3d2",
+      "samples_sha256": "b6e4557f39d14d5e154d0c57a5c3004d0f53710e95a880900d803ebb545e5161",
+      "state_sha256": "3fa50461769c3166e24e5e111e5802de1625253eb1568b59d27c023e381d99c1"
+    }
+  },
+  "dependencies": {
+    "configs/autonomy/continuous_curve_v1.json": "dae6ef9c8bb04ff490023be732ef7913592d6fa89b29d5b49d69ca434d3ec32a",
+    "configs/autonomy/curve_runtime_v1.json": "d353d13ed570a5c81ff8578b9367a9c4dfc5d70f6b1da0497c73bc4fd3a7645e",
+    "navigation/continuous_curve.py": "34deded50ae4350383887bf7a480ad2641ad8e00890568e533a8f6594832cb77",
+    "navigation/curve_navigation.py": "9fcb2a3e5924e90d5367bf18c1066011dd69f4ac6c25eea1cb6c3cd7c1300238",
+    "navigation/curve_certificate.py": "1ea28955e5269317a04fa9e32e8abe80fc1b0e1aa2a9ab2a9c53e84beb04d863",
+    "navigation/depth.py": "9332f31f89b4c748b3e4f8ed63340aa5fd882ab0808251f5c013345f56265bc8",
+    "navigation/observed_map.py": "0d911e3282c79a09bb21da64a60c86545614ea56da623bf9c229f384a89db92f",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "core/dynamics/rigid_body.py": "339aa9b7a6de08e1ae8c322f7220761b13e93ab7e00998d4ac6d398385de4f69"
+  },
+  "front": {
+    "period_s": 0.05,
+    "maximum_age_s": 0.075,
+    "range_error_bound_m": 0.02,
+    "noise_seed": 20261104071,
+    "lookahead_m": 0.55,
+    "probe_radius_m": 0.03,
+    "camera": {
+      "horizontal_fov_deg": 120,
+      "vertical_fov_deg": 120,
+      "range_m": 4,
+      "width": 12,
+      "height": 8
+    }
+  },
+  "acceptance": [
+    "Compact execution matches all nine frozen M4 prepared numeric records and physics summaries. Report separate constructor timing and serial complete-flight wall time.",
+    "Nominal independent front stream is captured at the same-boundary estimated pose, delivers after .025 sim s rounded to the control boundary, and controls at least one actual active-curve replacement as well as at least one unobserved-probe rejection. Independent scan continues to authorize complete references and brake families.",
+    "With .100 sim s injected front delay, require stale refusal, zero active replacements and bit-identical fallback to the frozen M2 nominal curve physics.",
+    "All three missions complete takeoff, navigation and landing with the original gates. Preserve all failures and keep original protocols."
+  ]
+}

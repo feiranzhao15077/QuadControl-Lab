@@ -272,7 +272,9 @@ def run_scenario(
     )
     plant_execution = mission.protocol.get("plant_execution", "STAGE_WRENCH_V1") \
         if mission else "STAGE_WRENCH_V1"
-    if plant_execution not in {"STAGE_WRENCH_V1", "PREPARED_HELD_ROTOR_WRENCH_V1"}:
+    if plant_execution not in {
+        "STAGE_WRENCH_V1", "PREPARED_HELD_ROTOR_WRENCH_V1", "COMPACT_STAGE_STATE_V2"
+    }:
         raise ValueError(f"Unknown plant execution: {plant_execution}")
     plant = SimulationPlant(
         params=params,
@@ -281,7 +283,8 @@ def run_scenario(
         rotor_positions_body_m=rotor_positions_body_m(params),
         dynamics=RigidBodyDynamics(),
         environment=ground,
-        prepared_rotor_wrench=plant_execution == "PREPARED_HELD_ROTOR_WRENCH_V1",
+        prepared_rotor_wrench=plant_execution != "STAGE_WRENCH_V1",
+        compact_stage_state=plant_execution == "COMPACT_STAGE_STATE_V2",
     )
     run_id = ("estimated-nav-" if estimated else "truth-nav-") + uuid.uuid4().hex
     journal = RunJournal(

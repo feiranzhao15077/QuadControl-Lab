@@ -140,6 +140,27 @@ class QuadState:
             )
         )
 
+    @classmethod
+    def from_vector_compact(cls, vector: np.ndarray) -> QuadState:
+        """Validate once and back the four state components with one immutable snapshot."""
+        array = np.asarray(vector, dtype=float).reshape(-1)
+        if cls is not QuadState or array.shape != (STATE_DIMENSION,):
+            return cls.from_vector(vector)
+        frozen = np.frombuffer(array.tobytes(), dtype=float)
+        if not np.isfinite(frozen).all():
+            return cls.from_vector(frozen)
+        attitude = frozen[ATTITUDE_SLICE]
+        if np.linalg.norm(attitude) <= 0.0:
+            raise StateError(
+                "attitude_wb has zero norm: no attitude can be recovered from it (C-13)"
+            )
+        state = object.__new__(cls)
+        object.__setattr__(state, "position_world_m", frozen[POSITION_SLICE])
+        object.__setattr__(state, "velocity_world_mps", frozen[VELOCITY_SLICE])
+        object.__setattr__(state, "attitude_wb", attitude)
+        object.__setattr__(state, "angular_velocity_body_radps", frozen[ANGULAR_VELOCITY_SLICE])
+        return state
+
     # ---------------------------------------------- quaternion health (S-2/S-3)
     @property
     def quaternion_norm_error(self) -> float:

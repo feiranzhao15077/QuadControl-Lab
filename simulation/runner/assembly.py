@@ -111,6 +111,7 @@ class SimulationPlant:
         dynamics: RigidBodyDynamics,
         environment: EnvironmentModelProtocol,
         prepared_rotor_wrench: bool = False,
+        compact_stage_state: bool = False,
     ) -> None:
         expected_count = int(params.frame.rotor_count)
         if initial_rotor_state.rotor_count != expected_count:
@@ -139,6 +140,7 @@ class SimulationPlant:
             raise TypeError("Prepared rotor wrench requires the formal RigidBodyDynamics")
         self._prepared_rotor_wrench = prepared_rotor_wrench
         self._last_wrench = None
+        self._stage_state = QuadState.from_vector_compact if compact_stage_state else QuadState.from_vector
 
     @property
     def rotor_state(self) -> RotorState:
@@ -233,7 +235,7 @@ class SimulationPlant:
         if not isinstance(plant_input, PlantInput):
             raise TypeError("state_derivative requires the PlantInput held for this step")
 
-        state = QuadState.from_vector(stage_state)
+        state = self._stage_state(stage_state)
         environment = self._environment.forces(state=state, time_s=step.time_s)
         wrench = self._wrench(plant_input, environment)
         return self._dynamics.state_derivative(

@@ -179,6 +179,23 @@ def test_from_vector__round_trip__recovers_the_same_state() -> None:
     assert np.allclose(restored.as_vector(), state.as_vector(), atol=TIGHT)
 
 
+def test_compact_state_keeps_bytes_and_validates_the_snapshot() -> None:
+    vector = np.array([-0., 0., 2., 0., 0., 0., 1.0001, 0., 0., 0., .01, 0., -0.])
+    expected = QuadState.from_vector(vector)
+    actual = QuadState.from_vector_compact(vector)
+    assert actual.as_vector().tobytes() == expected.as_vector().tobytes()
+    vector[0] = 1.
+    assert actual.as_vector().tobytes() == expected.as_vector().tobytes()
+    with pytest.raises(ValueError):
+        actual.position_world_m.setflags(write=True)
+    vector[6] = 0.
+    with pytest.raises(StateError, match="zero norm"):
+        QuadState.from_vector_compact(vector)
+    vector[12] = np.nan
+    with pytest.raises(StateError, match="angular_velocity"):
+        QuadState.from_vector_compact(vector)
+
+
 @pytest.mark.parametrize("length", [12, 14, 0])
 def test_from_vector__wrong_length__raises_state_error(length: int) -> None:
     with pytest.raises(StateError):
