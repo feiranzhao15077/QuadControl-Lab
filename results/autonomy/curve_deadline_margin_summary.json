@@ -1,0 +1,274 @@
+{
+  "milestone": "M4",
+  "status": "EXACT_REPLAY_AND_CLOSED_LOOP_PASS",
+  "source_commit": "5272d1f77c8da3583c8d0e5aaae154a774dd546d",
+  "timeout_profile": {
+    "result": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\active-stages-98c9cad38aea45799284e49986d4f52e\\result.json",
+      "sha256": "d2a64ccfb1b4513c72c2b011c624bed665b234650e070ed5c013c19fe796dee7"
+    },
+    "plan_path": {
+      "calls": 1,
+      "total_ms": 9.339399985037744
+    },
+    "make_curve": {
+      "calls": 9,
+      "total_ms": 0.28030003886669874
+    },
+    "brake_family": {
+      "calls": 9,
+      "total_ms": 0.6599001353606582
+    },
+    "family_bounds": {
+      "calls": 9,
+      "total_ms": 13.985499972477555
+    },
+    "certify_family": {
+      "calls": 1,
+      "total_ms": 21.347400033846498
+    },
+    "profile": {
+      "_covered": 17.5395,
+      "balls_in_view": 5.0334,
+      "cone_support": 2.0199000000000003,
+      "norm_bound": 24.216300000000004,
+      "split_axis": 21.826700000000002,
+      "motion_bounds": 9.5358,
+      "line_free": 7.4396,
+      "intersects": 4.569400000000001
+    },
+    "total_ms": 54.914300000000004,
+    "source_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\depth-geometry-95d26b56847f47b38536973c7d46d6d9\\candidate\\estimated-nav-94ad51412fc746eeb0b8ea9e200b93ba\\manifest.json",
+    "note": "Extended offline budget with cProfile. Front gate not included."
+  },
+  "initial_harness_error": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\deadline-margin-ce7f757b592d4e40a875b0162a8b3b57\\acceptance-error.txt",
+    "sha256": "a7bf24c6c8c102038a28f9142c7bf6feddf55eb6bfe741a77c962e75cb59143c"
+  },
+  "replays": {
+    "v1": {
+      "result": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\deadline-margin-198a2e169c014249917fe304e49dd4c8\\result.json",
+        "sha256": "c28babe7190ec9ed1c2a02ebd09b888f15b288dfcfb48f4105ad049e4ecf9298"
+      },
+      "status": "EXACT_REPLAY_SLOW",
+      "scope": "OFFLINE_COLD_MAP_EXCLUDES_FRONT_DEPTH_GATE",
+      "p95_speedup": 1.0463396839840804,
+      "timings": {
+        "baseline": {
+          "route_s": {
+            "count": 80,
+            "min": 0.00033920002169907093,
+            "p50": 0.0034276999649591744,
+            "p95": 0.0038114049180876463,
+            "p99": 0.0038355049851816147,
+            "max": 0.0038358999881893396
+          },
+          "certificate_s": {
+            "count": 80,
+            "min": 0.013450499973259866,
+            "p50": 0.01610949996393174,
+            "p95": 0.017166664963588117,
+            "p99": 0.01800137900863774,
+            "max": 0.01819880004040897
+          },
+          "total_s": {
+            "count": 80,
+            "min": 0.030573800089769065,
+            "p50": 0.03403229999821633,
+            "p95": 0.036917819909285755,
+            "p99": 0.03799308608751744,
+            "max": 0.038353800075128675
+          },
+          "proposal_and_gates_s": {
+            "count": 80,
+            "min": 0.014027400058694184,
+            "p50": 0.016008549951948225,
+            "p95": 0.018042405083542688,
+            "p99": 0.019924705153098327,
+            "max": 0.020557100186124444
+          }
+        },
+        "candidate": {
+          "route_s": {
+            "count": 80,
+            "min": 0.00024940003640949726,
+            "p50": 0.0019043999491259456,
+            "p95": 0.0023100399994291365,
+            "p99": 0.0025562409637495845,
+            "max": 0.002929199952632189
+          },
+          "certificate_s": {
+            "count": 80,
+            "min": 0.012649599928408861,
+            "p50": 0.01497160003054887,
+            "p95": 0.016815134970238434,
+            "p99": 0.02038092200062233,
+            "max": 0.02602009999100119
+          },
+          "total_s": {
+            "count": 80,
+            "min": 0.028346899896860123,
+            "p50": 0.03222525003366172,
+            "p95": 0.0352828249509912,
+            "p99": 0.038505499990424095,
+            "max": 0.044130300055257976
+          },
+          "proposal_and_gates_s": {
+            "count": 80,
+            "min": 0.014043299830518663,
+            "p50": 0.01582830003462732,
+            "p95": 0.018036744877463207,
+            "p99": 0.020090420924825592,
+            "max": 0.020493400050327182
+          }
+        }
+      }
+    },
+    "v2": {
+      "result": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\deadline-margin-0e2d5b0f8a9a4581b20546ce89f9939c\\result.json",
+        "sha256": "a82a4fd3c96e44635d4eb80a74d3ddcc98857c9352495284aeee79d9b8cf4360"
+      },
+      "status": "EXACT_REPLAY_SPEEDUP_PASS",
+      "scope": "OFFLINE_COLD_MAP_EXCLUDES_FRONT_DEPTH_GATE",
+      "p95_speedup": 1.1222033106575997,
+      "timings": {
+        "baseline": {
+          "route_s": {
+            "count": 80,
+            "min": 0.00032890005968511105,
+            "p50": 0.0033713000011630356,
+            "p95": 0.0039575550938025115,
+            "p99": 0.004410535990027709,
+            "max": 0.004625100060366094
+          },
+          "certificate_s": {
+            "count": 80,
+            "min": 0.013566700043156743,
+            "p50": 0.015878750069532543,
+            "p95": 0.017341059929458422,
+            "p99": 0.01910901001305319,
+            "max": 0.019552199984900653
+          },
+          "total_s": {
+            "count": 80,
+            "min": 0.03096519992686808,
+            "p50": 0.03390724997734651,
+            "p95": 0.03791892998269759,
+            "p99": 0.04087296696379781,
+            "max": 0.04103309998754412
+          },
+          "proposal_and_gates_s": {
+            "count": 80,
+            "min": 0.014168999856337905,
+            "p50": 0.01586905005387962,
+            "p95": 0.018381569924531504,
+            "p99": 0.019153093058848752,
+            "max": 0.019210999947972596
+          }
+        },
+        "candidate": {
+          "route_s": {
+            "count": 80,
+            "min": 0.00025679997634142637,
+            "p50": 0.0018251999281346798,
+            "p95": 0.0022916549816727637,
+            "p99": 0.0027540330111514755,
+            "max": 0.003052100073546171
+          },
+          "certificate_s": {
+            "count": 80,
+            "min": 0.011346900020726025,
+            "p50": 0.013469149998854846,
+            "p95": 0.015252370008965954,
+            "p99": 0.018830322981812007,
+            "max": 0.025605599978007376
+          },
+          "total_s": {
+            "count": 80,
+            "min": 0.027257899986580014,
+            "p50": 0.0307749499916099,
+            "p95": 0.03378971494967118,
+            "p99": 0.03765164496842767,
+            "max": 0.04391199990641326
+          },
+          "proposal_and_gates_s": {
+            "count": 80,
+            "min": 0.014246799983084202,
+            "p50": 0.015990050043910742,
+            "p95": 0.018494744965573774,
+            "p99": 0.019153410017024718,
+            "max": 0.020157499937340617
+          }
+        }
+      }
+    }
+  },
+  "flight": {
+    "result": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\deadline-margin-d24fbf15cd7644b0bfb6faa338c9b400\\result.json",
+      "sha256": "eb318dd7e5250096d53c9e925649a4ad2bca31e06ca551b629c62b61bbb8b606"
+    },
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\deadline-margin-d24fbf15cd7644b0bfb6faa338c9b400\\flight\\estimated-nav-62f9135142f8458e97a9a0b431dbc05b\\manifest.json",
+    "manifest_sha256": "5d313194482d10099d470f91df5c3410440e9771a2387874a2f2bec13de80525",
+    "state_sha256": "1aba9096ad97fa462dca4c078cde69553fc9cb1f9f39896efa9922fb94cfcbce",
+    "sim_s": 176.391,
+    "wall_s": 211.65599999995902,
+    "rtf": 0.8333853044564489,
+    "numeric_file_equality": {
+      "samples.csv": true,
+      "trajectory.csv": true,
+      "controls.jsonl": true,
+      "estimation.jsonl": true,
+      "measurement-noise.jsonl": true,
+      "depth.jsonl": true,
+      "depth-audit.jsonl": true,
+      "clearance.csv": true,
+      "scenes.jsonl": true,
+      "front-depth.jsonl": true
+    },
+    "front": {
+      "captured_frames": 2057,
+      "released_frames": 2057,
+      "release_delay_sim_s": [
+        0.029999999999972715,
+        0.030000000000001137
+      ],
+      "gate_age_sim_s": [
+        0.029999999999986926,
+        0.07000000000000739
+      ],
+      "outcomes": {
+        "UNOBSERVED_PROBE": 2,
+        "MEASURED_FORWARD_PROBE": 16
+      },
+      "front_supported_active_commit_times_s": [
+        68.32000000000001,
+        72.18,
+        75.9,
+        79.62,
+        83.34,
+        87.06,
+        90.78,
+        94.5,
+        98.22,
+        101.94,
+        105.66,
+        109.38,
+        113.10000000000001,
+        116.82000000000001,
+        120.54,
+        138.91
+      ]
+    },
+    "deadline_fallbacks": [],
+    "active_splices": 16,
+    "audited_curves": 19,
+    "maximum_active_planning_wall_s": 0.033247699961066246,
+    "at_prior_timeout_s": 0.03179099992848933,
+    "certificate_identities_equal_to_reference": true,
+    "wall_measurement_scope": "Single current headless flight; whole-run speedup not isolated."
+  },
+  "targeted_tests_passed": 62
+}
