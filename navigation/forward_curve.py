@@ -19,6 +19,7 @@ class ForwardCamera:
     def __init__(self, world, base_sensor, extension, settings):
         self.config = {**base_sensor, **settings["camera"], "source": SOURCE,
                        "scan_roll_pattern_deg": [0.0]}
+        self.config["range_m"] = float(self.config["range_m"])
         self.sensor = SupportPlaneFilteredDepth(world, self.config, extension)
         self.noise = np.random.default_rng(settings["noise_seed"])
         self.error_bound = settings["range_error_bound_m"]

@@ -222,23 +222,39 @@ def audit_trial(trial, spec, references):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-root", required=True, type=Path)
+    parser.add_argument("--retry-front-from", type=Path,
+                        help="Retain a previous passing compact trial and retry only failed front trials")
     args = parser.parse_args()
     spec = read(SPEC)
     assert read(CURVE_SPEC)["settings"] == spec["curve_settings"]
     for relative, digest in spec["dependencies"].items():
         assert sha(ROOT / relative) == digest, f"Frozen dependency changed: {relative}"
     references = {name: frozen(item) for name, item in spec["baselines"].items()}
+    retained = []
+    prior_run = None
+    if args.retry_front_from:
+        prior_path = args.retry_front_from.resolve() / "result.json"
+        prior = read(prior_path)
+        assert prior["protocol_sha256"] == sha(SPEC)
+        previous = {r["role"]: r for r in prior["results"]}
+        retained = [previous["compact_exact"]]
+        assert retained[0]["status"] == "PASS"
+        assert all(previous[role]["status"] == "FAIL" for role in spec["roles"]
+                   if role != "compact_exact")
+        assert sha(Path(retained[0]["manifest"])) == retained[0]["manifest_sha256"]
+        prior_run = {"result": str(prior_path), "sha256": sha(prior_path)}
     output = args.output_root.resolve() / ("curve-forward-" + uuid.uuid4().hex)
     output.mkdir(parents=True, exist_ok=False)
     (output / "protocol.json").write_bytes(SPEC.read_bytes())
     source = source_snapshot(ROOT, output / "source.zip")
     write(output / "source.json", source)
     print(json.dumps({"output": str(output)}), flush=True)
-    comparison = paired_state_timing(references["prepared"][0], spec)
+    comparison = (prior["state_timing"] if retained
+                  else paired_state_timing(references["prepared"][0], spec))
     write(output / "state-timing.json", comparison)
     trials = {}
     for role in spec["roles"]:
-        if role == "compact_exact":
+        if role == "compact_exact" and not retained:
             trials[role] = run_trial(spec, role, output)
             print(json.dumps(trials[role]), flush=True)
     with ProcessPoolExecutor(max_workers=2) as pool:
@@ -249,7 +265,7 @@ def main():
             trials[trial["role"]] = trial
             print(json.dumps(trial), flush=True)
     source_check(output)
-    results = []
+    results = retained
     for role, trial in trials.items():
         try:
             result = audit_trial(trial, spec, references)
@@ -264,7 +280,7 @@ def main():
         "status": "M4_COMPACT_AND_FORWARD_PASS" if passed else "M4_COMPACT_OR_FORWARD_FAIL",
         "output": str(output), "source_commit": source["base_commit"],
         "source_zip_sha256": sha(output / "source.zip"), "protocol_sha256": sha(output / "protocol.json"),
-        "state_timing": comparison, "results": results,
+        "state_timing": comparison, "results": results, "previous_attempt": prior_run,
     })
     return 0 if passed else 1
 
