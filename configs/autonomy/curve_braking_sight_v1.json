@@ -1,0 +1,48 @@
+{
+  "protocol_id": "m4-screened-depth-braking-sight-v1",
+  "declared_before_flights": "2026-11-04",
+  "scope": "Fixed L2, .15 m/s, supplemental braking-distance visibility and exact sensor screening.",
+  "references": {
+    "yopo_forest": "https://github.com/TJU-Aerial-Robotics/YOPO/blob/bd8a7f91953cfef9f1aa9a48d7ff0ab7bceee132/docs/random_forest.png",
+    "super_planner": "https://github.com/hku-mars/SUPER/blob/2ad3419c127a617c6d7df6925e81a14175a9c096/super_planner/src/super_core/super_planner.cpp",
+    "super_paper": "https://doi.org/10.1126/scirobotics.ado6187"
+  },
+  "roles": {
+    "sight_nominal": {
+      "transport_delay_s": 0.025,
+      "free_radius_cap_m": null
+    },
+    "short_sight": {
+      "transport_delay_s": 0.025,
+      "free_radius_cap_m": 0.18
+    }
+  },
+  "sight": {
+    "control_period_s": 0.01,
+    "active_planning_budget_s": 0.1,
+    "forward_reserve_m": 0.16
+  },
+  "component_replay": {
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\curve-forward-b86608986f44453b94135c2ba4a32590\\front_nominal\\estimated-nav-7efef60fc0534d0ca9c996b321e03c15\\manifest.json",
+    "manifest_sha256": "8c35057ffe98ea9949ff5ce386c217c99792197100d02bbb33c8949a3e78e02f",
+    "state_sha256": "1aba9096ad97fa462dca4c078cde69553fc9cb1f9f39896efa9922fb94cfcbce",
+    "samples_sha256": "a1a7c39ca891da66ff61ac56f429e6075ee8eb5da779a0db3732fdbf2e609651"
+  },
+  "replay_stride": 31,
+  "dependencies": {
+    "configs/autonomy/curve_forward_v1.json": "208cd5b65b3a1efeff71482b4a4d59f8fa4b60a67ce6fd8d907fb0d36c7f52cf",
+    "configs/autonomy/continuous_curve_v1.json": "dae6ef9c8bb04ff490023be732ef7913592d6fa89b29d5b49d69ca434d3ec32a",
+    "navigation/depth.py": "9332f31f89b4c748b3e4f8ed63340aa5fd882ab0808251f5c013345f56265bc8",
+    "navigation/continuous_curve.py": "34deded50ae4350383887bf7a480ad2641ad8e00890568e533a8f6594832cb77",
+    "navigation/curve_certificate.py": "1ea28955e5269317a04fa9e32e8abe80fc1b0e1aa2a9ab2a9c53e84beb04d863",
+    "navigation/forward_curve.py": "ae45b934ea43d2f928d1754e3dfb4db012ab798ed160bf1a44502ce5e4a49791",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "navigation/observed_map.py": "0d911e3282c79a09bb21da64a60c86545614ea56da623bf9c229f384a89db92f"
+  },
+  "acceptance": [
+    "Original sensor and screened sensor produce identical recorded-pose packets and hit labels in four alternating paired measurements.",
+    "Normal forward brake-distance gate supports at least one actual active curve replacement, with all original curve and brake-family proofs replayed independently.",
+    "Fresh but range-limited front sensor refuses active replacement and reproduces the complete frozen M2 nominal physical samples.",
+    "Keep all failed trials; no speed increase or new layout claim."
+  ]
+}

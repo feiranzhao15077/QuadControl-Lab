@@ -320,3 +320,8 @@ results/autonomy/curve_flight_summary.json -text whitespace=blank-at-eol,blank-a
 # M1 curve coverage protocol source hashes.
 navigation/curve_coverage.py -text
 tools/accept_curve_coverage.py -text
+
+# Byte-level dependencies for forward depth and continuous curve protocols.
+navigation/depth.py -text
+navigation/continuous_curve.py -text
+navigation/forward_curve.py -text

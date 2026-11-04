@@ -66,6 +66,8 @@ def audit_front(path, manifest, spec, role):
     record = manifest["known_map_protocol"]["forward_experiment"]
     options = spec["front"]
     expected_delay = spec["roles"][role]["transport_delay_s"]
+    radius_cap = spec["roles"][role].get("free_radius_cap_m")
+    sight = spec.get("sight")
     assert record == {"protocol_id": spec["protocol_id"], "role": role,
                       "transport_delay_s": expected_delay, "settings": options, "sensor_source": SOURCE}
     settings = {**manifest["known_map_protocol"]["sensor"], **options["camera"]}
@@ -96,7 +98,10 @@ def audit_front(path, manifest, spec, role):
         simulated_error = rng.uniform(-error, error, len(ideal_ranges)) * frame.hit_mask
         measured = np.clip(ideal_ranges + simulated_error, 0., settings["range_m"])
         assert np.array_equal(frame.ranges_m, measured)
-        assert np.array_equal(frame.free_radius_m, np.maximum(0., np.minimum(measured, ideal_free)-error))
+        expected_free = np.maximum(0., np.minimum(measured, ideal_free)-error)
+        if radius_cap is not None:
+            expected_free = np.minimum(expected_free, radius_cap)
+        assert np.array_equal(frame.free_radius_m, expected_free)
         frames[i] = frame
         rotations[i] = rotation_from_quaternion(np.array(item["attitude_wxyz"]))
     latest, prior, release_index = None, None, -1
@@ -118,6 +123,8 @@ def audit_front(path, manifest, spec, role):
         elif kind == "curve_plan_committed":
             if "prior_certificate_sha256" in event:
                 assert gate_by_time[t] == "MEASURED_FORWARD_PROBE"
+                if sight is not None:
+                    assert event["planning_wall_s"] <= sight["active_planning_budget_s"]
                 active_commits.append(t)
             prior = event["proof"]
         elif kind in {"rolling_plan_committed", "certified_local_plan"}:
@@ -128,8 +135,14 @@ def audit_front(path, manifest, spec, role):
             assert prior["start_s"] < t < prior["start_s"] + prior["duration_s"]
             position, velocity, _ = pva(prior, t)
             speed = np.linalg.norm(velocity)
-            point = position + options["lookahead_m"]*velocity/speed if speed > 0 else position
-            assert np.max(np.abs(point - event["probe_center_enu_m"])) <= 1e-10
+            point = position
+            enough_time = True
+            moving = speed >= spec["curve_settings"]["minimum_reference_speed_mps"]
+            if sight is None and speed > 0:
+                point = position + options["lookahead_m"]*velocity/speed
+            if sight is not None:
+                brake = prior["brake_family_bounds"]["speed_mps"] * prior["stop_duration_s"]
+                assert abs(event["brake_bound_m"] - brake) <= 1e-12
             assert abs(radius - event["probe_radius_with_pose_margin_m"]) <= 1e-12
             outcome = "MISSING"
             if latest is not None:
@@ -139,13 +152,24 @@ def audit_front(path, manifest, spec, role):
                 gate_ages.append(age)
                 outcome = "STALE"
                 if 0 <= age <= options["maximum_age_s"] + 1e-10:
+                    if sight is not None:
+                        reaction = age + control_period + sight["active_planning_budget_s"]
+                        travel = reaction * prior["motion_bounds"]["speed_mps"]
+                        required = travel + brake + sight["forward_reserve_m"]
+                        assert abs(event["reaction_s"] - reaction) <= 1e-12
+                        assert abs(event["reaction_bound_m"] - travel) <= 1e-12
+                        assert abs(event["required_forward_m"] - required) <= 1e-12
+                        if moving:
+                            point = position + required*velocity/speed
+                        enough_time = t + reaction < prior["start_s"] + prior["duration_s"]
                     local = (point - snapshots[i]["position_enu_m"]) @ rotations[i]
-                    clear = speed >= spec["curve_settings"]["minimum_reference_speed_mps"] and balls_in_view(
+                    clear = moving and enough_time and balls_in_view(
                         local[None, :], np.array([radius]), latest.free_radius_m, *bounds,
                     )[0]
                     outcome = "MEASURED_FORWARD_PROBE" if clear else "UNOBSERVED_PROBE"
             else:
                 assert event["frame_sequence"] is None and event["capture_age_s"] is None
+            assert np.max(np.abs(point - event["probe_center_enu_m"])) <= 1e-10
             assert event["outcome"] == outcome
             outcome_counts[outcome] += 1
             gate_by_time[t] = outcome
