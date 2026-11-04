@@ -4,6 +4,8 @@ from collections import deque
 from dataclasses import replace
 from math import hypot
 
+import numpy as np
+
 from navigation.braking_sight import LimitedFrontCamera
 from navigation.curve_certificate import CurveSegment
 from navigation.curve_mission import CurveMission
@@ -32,6 +34,9 @@ class SpeedCurveMission(ForwardCurveMission):
         if "maximum_physical_speed_mps" in tier:
             protocol["flight_gate_overrides"]["maximum_speed_mps"] = tier["maximum_physical_speed_mps"]
         self.fault_trigger_speed = task.get("fault_trigger_estimated_speed_mps")
+        self.horizontal_feedforward = tier.get("horizontal_feedforward")
+        if self.horizontal_feedforward is not None:
+            protocol["horizontal_feedforward"] = self.horizontal_feedforward
         protocol.update(protocol_id=tier["protocol_id"], reachable=[case], curve_speed_experiment=task)
         if task["layout"] == "open":
             FullMission.__init__(self, case, protocol, True, base)
@@ -92,6 +97,29 @@ class SpeedCurveMission(ForwardCurveMission):
             "certificate_sha256": self.navigator.active_curve_proof["certificate_sha256"],
         })
         return replace(packet, timestamp_s=packet.timestamp_s - .15)
+
+    def transform_reference(self, step, reference):
+        reference = super().transform_reference(step, reference)
+        settings = self.horizontal_feedforward
+        if settings is None:
+            return reference
+        segment, _ = self.coordinator.reference.at(step.time_s)
+        if segment.phase != "NAVIGATE":
+            return reference
+        # Compensate measured horizontal lag using the committed reference only.
+        # Clamp lookahead at the segment end and leave the certified PVA untouched.
+        t = step.time_s + settings["transport_preview_s"]
+        span = settings["difference_interval_s"]
+        acceleration = segment.evaluate(min(t, segment.end_s)).acceleration_ref_world_mps2[:2]
+        following = segment.evaluate(min(t + span, segment.end_s)).acceleration_ref_world_mps2[:2]
+        horizontal = acceleration + settings["lag_compensation_s"] * (following - acceleration) / span
+        norm = hypot(*horizontal)
+        cap = settings["maximum_feedforward_mps2"]
+        if norm > cap:
+            horizontal *= cap / norm
+        return replace(reference, acceleration_ref_world_mps2=np.r_[
+            horizontal, reference.acceleration_ref_world_mps2[2],
+        ])
 
     def finish(self):
         try:

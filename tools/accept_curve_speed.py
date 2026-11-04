@@ -114,6 +114,7 @@ def audit(path, tier, task, continuous, sight):
         assert limits[key] == limit
     if "maximum_physical_speed_mps" in tier:
         assert m["protocol"]["gates"]["maximum_speed_mps"] == tier["maximum_physical_speed_mps"]
+    assert protocol.get("horizontal_feedforward") == tier.get("horizontal_feedforward")
     states = samples(path)
     assert len(states) == m["sample_count"]
     assert np.linalg.norm(states[:, 1:], axis=1).max() <= m["protocol"]["gates"]["maximum_speed_mps"]

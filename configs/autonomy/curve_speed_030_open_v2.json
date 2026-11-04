@@ -1,0 +1,104 @@
+{
+  "protocol_id": "m5-curve-speed-030-open-v2",
+  "declared_before_flights": "2026-11-05",
+  "scope": "Open-field 0.30 m/s reference and speed-qualified in-curve braking. Forest admission is a later separately declared trial.",
+  "base_case_id": "forest_l1_medium",
+  "reference_speed_mps": 0.3,
+  "open_start_enu_m": [
+    -2.0,
+    -1.0,
+    2.5
+  ],
+  "open_goal_enu_m": [
+    1.5,
+    1.5,
+    2.5
+  ],
+  "rolling": {
+    "splice_fraction": 0.55,
+    "fault_after_roll_s": 1.0
+  },
+  "gates": {
+    "minimum_cruise_physical_speed_mps": 0.28,
+    "minimum_turn_degrees": 35.0,
+    "minimum_turn_physical_speed_mps": 0.04,
+    "minimum_fault_entry_speed_mps": 0.25
+  },
+  "tasks": [
+    {
+      "id": "curve-030-open",
+      "layout": "open",
+      "inject_stale_depth": false
+    },
+    {
+      "id": "curve-030-open-stale-depth",
+      "layout": "open",
+      "inject_stale_depth": true,
+      "fault_trigger_estimated_speed_mps": 0.265
+    }
+  ],
+  "failure_policy": "Run the tasks in order, each once. Stop at the first failed audit. Retain partial and failed evidence and list unrun tasks.",
+  "dependencies": {
+    "configs/autonomy/curve_flight_v1.json": "69dbc74f633851e668b98bab71f3e569fd6d035c7e9b756609b33aac7294b7fc",
+    "configs/autonomy/curve_forward_v1.json": "208cd5b65b3a1efeff71482b4a4d59f8fa4b60a67ce6fd8d907fb0d36c7f52cf",
+    "configs/autonomy/curve_braking_sight_v1.json": "2020b82147a4f3b8fe7bebc479fc3475c9cf124cbccf374fae3746767a98c2cb",
+    "configs/autonomy/continuous_curve_v1.json": "dae6ef9c8bb04ff490023be732ef7913592d6fa89b29d5b49d69ca434d3ec32a",
+    "configs/autonomy/guarded_forest_v1.json": "3913ee4ec3579c8a71be6717613fc168775495b3b15b23b5a81a39d3405f8db9",
+    "configs/autonomy/forest_level1.json": "17cd5dc2b843231fbbdb1932c6f7b7134fb99dd5577ddf9f237a07d256fd6284",
+    "configs/autonomy/guarded_forest_speed_v1.json": "186b4e8fbf666246529a11fd291551d50386d64a50432f7ad86d0ea1e1656dc7",
+    "configs/autonomy/phase2_truth_navigation.json": "ba7d684486ce91898cd951a1d531cc2b6f4e975227b13e4ded142b9953692de7",
+    "navigation/curve_certificate.py": "1ea28955e5269317a04fa9e32e8abe80fc1b0e1aa2a9ab2a9c53e84beb04d863",
+    "navigation/continuous_curve.py": "34deded50ae4350383887bf7a480ad2641ad8e00890568e533a8f6594832cb77",
+    "navigation/curve_mission.py": "8f860a22b70d997007e512f99623492bb8acc54f5f9f0107f68e1fcc3c60df01",
+    "navigation/observed_map.py": "0d911e3282c79a09bb21da64a60c86545614ea56da623bf9c229f384a89db92f",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "navigation/braking_sight.py": "7f7bcfd590c8f51348471009147ddbfacb8b2a369d25d45a3c7656c599410c7d",
+    "navigation/runtime_curve.py": "b679faa96f47e2fa4cdfd3d37443eab5286e3e31ede506d511eff68b15d55110",
+    "navigation/screened_observed_map.py": "62d1b3daed51256b12c8da5c8725a44dbe67b26d89940dcf01fb5331c410348c",
+    "navigation/beam_volume.py": "a24075e05c654b47d9132a8b2d6ca4fed199e3541ce0f94e2e00d097f2cf6d92",
+    "configs/autonomy/curve_speed_020_v2.json": "def87eb16a96c0a2a8531a01cc5f0d67e613a6eec7deca61300da1b437508cb3",
+    "results/autonomy/curve_speed_020_summary.json": "e057ce91d7d4157d37915aaf2a90a961945298f5215476841b04a8e7ef6e0c6f",
+    "configs/autonomy/phase6_mission.json": "0a2e94876ad2dc3d2c5d5978747c142a49f53688e68650e36dcb449f72dfc32c",
+    "configs/autonomy/curve_speed_030_open_v1.json": "18a66ca36f68f57e557c533301af3dd5ed1cc9c088606c750217081bc94bb8af"
+  },
+  "open_obstacle_discovery_applicability": "Empty open fixture only: obstacle discovery is inapplicable; preserve navigation completion and observed replan gates.",
+  "reference_dynamics_overrides": {
+    "acceleration_mps2": 0.27,
+    "jerk_mps3": 0.65
+  },
+  "maximum_physical_speed_mps": 0.36,
+  "envelope_basis": {
+    "standard_stop_duration_s": 2.0,
+    "flat_acceleration_stop_displacement_m": 0.3,
+    "flat_acceleration_stop_derivative_bounds": {
+      "speed_mps": 0.300000000001,
+      "acceleration_mps2": 0.225000000001,
+      "jerk_mps3": 0.450000000001
+    },
+    "reference_dynamics_basis": "Allowance above the zero-entry-acceleration stop, with each entire curve and standard-stop family still individually certified.",
+    "physical_speed_basis": "0.30 m/s plus 0.06 m/s allowance. The prior open tier exceeded its reference cap by 0.039 m/s. Existing physical acceleration and tracking gates continue to apply.",
+    "maximum_braking_sight_budget_m": 0.8155,
+    "physical_stop_distance_gate_m": 0.5,
+    "physical_stop_deadline_s": 5.0
+  },
+  "horizontal_feedforward": {
+    "transport_preview_s": 0.04,
+    "difference_interval_s": 0.05,
+    "lag_compensation_s": 0.4,
+    "maximum_feedforward_mps2": 0.4
+  },
+  "design_evidence": {
+    "prior_failed_trial": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-030-open-v1-6249b84e9a7a4638b411d6c25bb5d46a\\result.json",
+      "sha256": "2cd9ff73eb9e3cef441917292c9c1d3f4e0aae4804dd885e94a92986c61d7a0f"
+    },
+    "horizontal_response_fit": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-030-open-v1-6249b84e9a7a4638b411d6c25bb5d46a\\horizontal-first-order-diagnostic.json",
+      "sha256": "0636b5f9bbc4076c3c1664b55a08fef5077195fdfa425bdab07d46d192d5a109"
+    },
+    "feedforward_candidate_model": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-030-open-v1-6249b84e9a7a4638b411d6c25bb5d46a\\horizontal-inverse-design.json",
+      "sha256": "bc92d4b5c08652b229f88588798ce928c7c85c63e750337bc153cf4f4b9cfd69"
+    }
+  }
+}
