@@ -87,7 +87,7 @@ def measured_proposal(captured, map_class, offline_budget):
     assert result == "ACCEPTED", result
     elapsed["proposal_and_gates_s"] = elapsed["total_s"] - elapsed["route_s"] - elapsed["certificate_s"]
     args, = committed
-    path, proof, charge, budget, prefix, old_charge, decision = args[3:-1]
+    path, _, proof, charge, budget, prefix, old_charge, decision = args[3:-1]
     assert proof["controls_enu_m"] == item.event["proof"]["controls_enu_m"]
     assert decision["position_error_m"] == item.event["position_error_m"]
     assert decision["velocity_error_mps"] == item.event["velocity_error_mps"]
