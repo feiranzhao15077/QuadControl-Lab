@@ -76,7 +76,7 @@ class AggregatedWrench:
             array = np.asarray(getattr(self, name), dtype=float)
             if array.shape != (_VECTOR_SIZE,):
                 raise ValueError(f"{name} must have {_VECTOR_SIZE} components, got {array.shape}")
-            if not np.all(np.isfinite(array)):
+            if not np.isfinite(array).all():
                 raise ValueError(f"{name} contains a non-finite component")
             frozen = np.array(array, dtype=float, copy=True)
             frozen.setflags(write=False)
@@ -133,9 +133,9 @@ class RigidBodyDynamics:
                 "rotor force count mismatch: thrust_N and yaw_torque_body_Nm "
                 f"have shapes {thrust.shape} and {yaw_torque.shape}"
             )
-        if not np.all(np.isfinite(thrust)) or not np.all(np.isfinite(yaw_torque)):
+        if not np.isfinite(thrust).all() or not np.isfinite(yaw_torque).all():
             raise ValueError("rotor force inputs must contain only finite values")
-        if np.any(thrust < 0.0):
+        if (thrust < 0.0).any():
             raise ValueError("rotor thrust must be non-negative")
 
         positions = np.asarray(rotor_positions_body_m, dtype=float)
@@ -145,12 +145,18 @@ class RigidBodyDynamics:
                 "rotor_positions_body_m must have one Body FLU vector per rotor, "
                 f"expected {expected_shape}, got {positions.shape}"
             )
-        if not np.all(np.isfinite(positions)):
+        if not np.isfinite(positions).all():
             raise ValueError("rotor_positions_body_m contains a non-finite component")
 
-        thrust_vectors_body = np.zeros_like(positions)
-        thrust_vectors_body[:, 2] = thrust
-        torque_body = np.sum(np.cross(positions, thrust_vectors_body), axis=0)
+        x, y, z = positions.T
+        zero = np.zeros_like(thrust)
+        moments = np.empty(positions.shape, dtype=float)
+        # Each thrust vector has only a z component. Keep the original
+        # operations with zero and the row-wise reduction for signed zeros.
+        moments[:, 0] = y * thrust - z * zero
+        moments[:, 1] = z * zero - x * thrust
+        moments[:, 2] = x * zero - y * zero
+        torque_body = moments.sum(axis=0)
         torque_body[2] += float(rotor_forces.total_yaw_torque_body_Nm)
 
         total_thrust = float(rotor_forces.total_thrust_N)

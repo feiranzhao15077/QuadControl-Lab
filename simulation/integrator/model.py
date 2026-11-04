@@ -96,7 +96,7 @@ def _validated_state(state: np.ndarray) -> np.ndarray:
         raise ValueError(
             f"state must have {STATE_DIMENSION} components (C-5), got shape {vector.shape}"
         )
-    if not np.all(np.isfinite(vector)):
+    if not np.isfinite(vector).all():
         raise ValueError("state must contain only finite values")
     if float(np.linalg.norm(vector[6:10])) <= 0.0:
         raise ValueError("state quaternion must have non-zero norm")
@@ -123,13 +123,13 @@ def _evaluate_derivative(
             f"the derivative must have {STATE_DIMENSION} components at {stage}, "
             f"got shape {slope.shape}"
         )
-    if not np.all(np.isfinite(slope)):
+    if not np.isfinite(slope).all():
         raise ValueError(f"the derivative must contain only finite values at {stage}")
     return slope
 
 
 def _step_result(advanced: np.ndarray, *, renormalise_quaternion: bool) -> IntegratorStepResult:
-    if not np.all(np.isfinite(advanced)):
+    if not np.isfinite(advanced).all():
         raise ValueError("the advanced state must contain only finite values")
 
     quaternion = advanced[6:10]

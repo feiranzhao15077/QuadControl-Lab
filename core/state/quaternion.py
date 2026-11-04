@@ -51,7 +51,7 @@ def _as_quaternion(quaternion: np.ndarray, *, name: str = "quaternion") -> np.nd
     array = np.asarray(quaternion, dtype=float)
     if array.shape != (QUATERNION_SIZE,):
         raise QuaternionError(f"{name} must have shape (4,), got {array.shape}")
-    if not np.all(np.isfinite(array)):
+    if not np.isfinite(array).all():
         raise QuaternionError(f"{name} contains a non-finite component")
     return array
 
@@ -60,7 +60,7 @@ def _as_vector(vector: np.ndarray, *, name: str = "vector") -> np.ndarray:
     array = np.asarray(vector, dtype=float)
     if array.shape != (VECTOR_SIZE,):
         raise QuaternionError(f"{name} must have shape (3,), got {array.shape}")
-    if not np.all(np.isfinite(array)):
+    if not np.isfinite(array).all():
         raise QuaternionError(f"{name} contains a non-finite component")
     return array
 
@@ -94,8 +94,13 @@ def quaternion_multiply(left: np.ndarray, right: np.ndarray) -> np.ndarray:
     operator cancel (formula C-17). A swapped argument order is a real bug, not a
     sign convention: it produces the inverse composite.
     """
-    w1, x1, y1, z1 = _as_quaternion(left, name="left")
-    w2, x2, y2, z2 = _as_quaternion(right, name="right")
+    return _hamilton_product(_as_quaternion(left, name="left"),
+                             _as_quaternion(right, name="right"))
+
+
+def _hamilton_product(left: np.ndarray, right: np.ndarray) -> np.ndarray:
+    w1, x1, y1, z1 = left
+    w2, x2, y2, z2 = right
     return np.array(
         [
             w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2,
@@ -223,7 +228,7 @@ def quaternion_derivative(quaternion: np.ndarray, angular_velocity_body: np.ndar
     gives the conversion when a world rate is what you actually have.
     """
     omega = _as_vector(angular_velocity_body, name="angular_velocity_body")
-    return 0.5 * quaternion_multiply(_as_quaternion(quaternion), np.concatenate(([0.0], omega)))
+    return 0.5 * _hamilton_product(_as_quaternion(quaternion), np.concatenate(([0.0], omega)))
 
 
 def quaternion_from_euler_zyx(roll_rad: float, pitch_rad: float, yaw_rad: float) -> np.ndarray:

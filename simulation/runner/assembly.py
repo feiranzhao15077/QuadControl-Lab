@@ -286,8 +286,8 @@ class SimulationPlant:
         else:
             wrench = cached[1]
         # Check the actual bits so negative zero is preserved with ground contact too.
-        if not (np.any(environment.force_world_N.view(np.uint64))
-                or np.any(environment.torque_body_Nm.view(np.uint64))):
+        if not (environment.force_world_N.view(np.uint64).any()
+                or environment.torque_body_Nm.view(np.uint64).any()):
             return wrench
         return replace(wrench, force_dist_world_N=environment.force_world_N,
                        torque_dist_body_Nm=environment.torque_body_Nm)

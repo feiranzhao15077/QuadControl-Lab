@@ -18,21 +18,25 @@ START_S, END_S = 50., 52.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-root", type=Path, required=True)
-    parser.add_argument("--braking-sight", action="store_true",
-                        help="Profile the validated M4 forward-depth mission")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--braking-sight", action="store_true",
+                       help="Profile the validated M4 forward-depth mission")
+    modes.add_argument("--screened-planner", action="store_true",
+                       help="Profile the exact M4 screened-planner flight prefix")
     args = parser.parse_args()
     output = args.output_root.resolve() / ("profile-" + uuid.uuid4().hex)
     output.mkdir(parents=True, exist_ok=False)
     print(json.dumps({"profile_output": str(output)}), flush=True)
     profile = cProfile.Profile()
     enabled = False
-    if args.braking_sight:
+    if args.braking_sight or args.screened_planner:
         from navigation.braking_sight import BrakingSightMission
+        from navigation.runtime_curve import ScreenedPlanningSightMission
         from tools.accept_braking_sight import SPEC as SIGHT_SPEC
         from tools.accept_curve_forward import SPEC as FRONT_SPEC
 
-        mission = BrakingSightMission(read(SPEC), {**read(FRONT_SPEC), **read(SIGHT_SPEC)},
-                                     "sight_nominal")
+        mission_class = ScreenedPlanningSightMission if args.screened_planner else BrakingSightMission
+        mission = mission_class(read(SPEC), {**read(FRONT_SPEC), **read(SIGHT_SPEC)}, "sight_nominal")
     else:
         mission = ContinuousCurveMission(read(SPEC), "nominal")
     started = time.perf_counter()
@@ -69,6 +73,8 @@ def main():
                "physical_manifest": str(path), "physical_state_sha256": manifest["state_sha256"],
                "source_zip_sha256": sha(path.with_name("source.zip")),
                "functions": sorted(functions, key=lambda row: row["cumulative_s"], reverse=True)}
+    if args.screened_planner:
+        summary["screened_planner"] = True
     (output / "profile-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps({"profile_output": str(output), "profile_total_s": stats.total_tt}), flush=True)
 

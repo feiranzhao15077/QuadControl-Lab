@@ -1,0 +1,55 @@
+{
+  "protocol_id": "m4-same-trajectory-throughput-v1",
+  "scope": "Alternate archived shared-stage and candidate RK4/IMU component replays, then fly the same L2 nominal task once per source in order.",
+  "baseline_commit": "0264074bfa9827fd1184c07c67743d75e53e088e",
+  "reference": {
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\screened-planner-flight-5c770cb3042f4094ab2a26d8f7fe44a7\\flight\\estimated-nav-df504f42932144d2969c80f62a0a562d\\manifest.json",
+    "manifest_sha256": "8bcc820dc96df618b2c4783db2d33beff5fe1bc68432e1b44877f7636abbf863",
+    "state_sha256": "1aba9096ad97fa462dca4c078cde69553fc9cb1f9f39896efa9922fb94cfcbce",
+    "samples_sha256": "a1a7c39ca891da66ff61ac56f429e6075ee8eb5da779a0db3732fdbf2e609651"
+  },
+  "profile_interval_sim_s": [
+    50.0,
+    52.0
+  ],
+  "component_order": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "flight_order": [
+    "baseline",
+    "candidate"
+  ],
+  "required_candidate_component_speedup": 1.03,
+  "equivalent_files": [
+    "samples.csv",
+    "trajectory.csv",
+    "controls.jsonl",
+    "estimation.jsonl",
+    "measurement-noise.jsonl",
+    "depth.jsonl",
+    "depth-audit.jsonl",
+    "clearance.csv",
+    "scenes.jsonl",
+    "front-depth.jsonl"
+  ],
+  "dependencies": {
+    "configs/autonomy/curve_shared_stage_v1.json": "57bf70bdfc98ba2db513fcfb24a04eba21c112694420082b56692e2825e37d24",
+    "configs/autonomy/curve_braking_sight_v1.json": "2020b82147a4f3b8fe7bebc479fc3475c9cf124cbccf374fae3746767a98c2cb",
+    "navigation/observed_map.py": "0d911e3282c79a09bb21da64a60c86545614ea56da623bf9c229f384a89db92f",
+    "navigation/curve_certificate.py": "1ea28955e5269317a04fa9e32e8abe80fc1b0e1aa2a9ab2a9c53e84beb04d863",
+    "navigation/continuous_curve.py": "34deded50ae4350383887bf7a480ad2641ad8e00890568e533a8f6594832cb77",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97"
+  },
+  "flight_deadline_s": 0.1
+}
