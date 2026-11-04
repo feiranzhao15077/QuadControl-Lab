@@ -1,4 +1,4 @@
-"""Run and audit the predeclared 0.20 m/s closed-loop speed tier."""
+"""Run and audit a predeclared closed-loop curve speed tier."""
 
 import argparse
 import csv
@@ -110,6 +110,10 @@ def audit(path, tier, task, continuous, sight):
     assert spatial["minimum_surface_clearance_lower_bound_m"] >= protocol["minimum_surface_clearance_m"]
     limits = m["protocol"]["reference_limits"] | protocol["reference_limit_overrides"]
     assert limits["speed_mps"] == tier["reference_speed_mps"]
+    for key, limit in tier.get("reference_dynamics_overrides", {}).items():
+        assert limits[key] == limit
+    if "maximum_physical_speed_mps" in tier:
+        assert m["protocol"]["gates"]["maximum_speed_mps"] == tier["maximum_physical_speed_mps"]
     states = samples(path)
     assert len(states) == m["sample_count"]
     assert np.linalg.norm(states[:, 1:], axis=1).max() <= m["protocol"]["gates"]["maximum_speed_mps"]
@@ -143,7 +147,19 @@ def audit(path, tier, task, continuous, sight):
     cruise_peak = float(np.linalg.norm(cruise, axis=1).max())
     if task["inject_stale_depth"]:
         assert stop is not None
-        assert sum(e["kind"] == "mission_fault_injection" for e in events) == 1
+        injection, = [e for e in events if e["kind"] == "mission_fault_injection"]
+        if "fault_trigger_estimated_speed_mps" in task:
+            context = injection["context"]
+            assert injection["time_s"] == stop["time_s"]
+            assert 0 < injection["time_s"] - context["estimate_time_s"] <= .01 + 1e-10
+            estimate = next(e for e in rows(path.with_name("estimation.jsonl"))
+                            if e["time_s"] == context["estimate_time_s"])
+            assert estimate["source"] == "ESTIMATED"
+            assert abs(np.linalg.norm(estimate["estimate_state"][3:6]) - context["estimate_speed_mps"]) < 1e-12
+            assert context["estimate_speed_mps"] >= task["fault_trigger_estimated_speed_mps"]
+            assert context["certificate_sha256"] == m["observed_navigation"]["mission"]["fault"][
+                "curve_certificate_sha256"]
+            stop["trigger_estimated_speed_mps"] = context["estimate_speed_mps"]
     else:
         assert max((x["maximum_heading_change_deg"] for x in turns), default=0.) >= gates["minimum_turn_degrees"]
         assert cruise_peak >= gates["minimum_cruise_physical_speed_mps"]
@@ -167,25 +183,26 @@ def audit(path, tier, task, continuous, sight):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-root", type=Path, required=True)
+    parser.add_argument("--protocol", type=Path, default=SPEC)
     parser.add_argument("--resume-from", type=Path, help="Re-audit saved flights after an audit-only fix")
     args = parser.parse_args()
     for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
         if os.environ.get(name) != "1":
             parser.error(f"Set {name}=1 before running acceptance")
-    tier = read(SPEC)
+    tier = read(args.protocol)
     for name, digest in tier["dependencies"].items():
         assert sha(ROOT / name) == digest, name
     base = read(ROOT / "configs/autonomy/phase2_truth_navigation.json")
     continuous, sight = read(CONTINUOUS_SPEC), read(FRONT_SPEC) | read(SIGHT_SPEC)
-    output = args.output_root.resolve() / ("curve-speed-020-" + uuid.uuid4().hex)
+    output = args.output_root.resolve() / (tier["protocol_id"] + "-" + uuid.uuid4().hex)
     output.mkdir(parents=True, exist_ok=False)
-    (output / "protocol.json").write_bytes(SPEC.read_bytes())
+    (output / "protocol.json").write_bytes(args.protocol.read_bytes())
     write(output / "source.json", source_snapshot(ROOT, output / "source.zip"))
     print(json.dumps({"output": str(output)}), flush=True)
     archived = {}
     if args.resume_from:
         prior = args.resume_from.resolve()
-        assert sha(prior / "protocol.json") == sha(SPEC)
+        assert sha(prior / "protocol.json") == sha(args.protocol)
         previous_sources = read(prior / "source.json")["source_sha256"]
         current_sources = read(output / "source.json")["source_sha256"]
         assert current_sources.keys() == previous_sources.keys()

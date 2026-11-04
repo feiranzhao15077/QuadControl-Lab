@@ -1,8 +1,11 @@
 """Compose the existing continuous curve, depth and stop stack for a speed tier."""
 
 from collections import deque
+from dataclasses import replace
+from math import hypot
 
 from navigation.braking_sight import LimitedFrontCamera
+from navigation.curve_certificate import CurveSegment
 from navigation.curve_mission import CurveMission
 from navigation.forest import ForestMission
 from navigation.forest import configuration as forest_configuration
@@ -25,6 +28,10 @@ class SpeedCurveMission(ForwardCurveMission):
         elif task["layout"] != "sparse":
             raise ValueError("Unknown speed-tier layout")
         protocol["reference_limit_overrides"]["speed_mps"] = tier["reference_speed_mps"]
+        protocol["reference_limit_overrides"].update(tier.get("reference_dynamics_overrides", {}))
+        if "maximum_physical_speed_mps" in tier:
+            protocol["flight_gate_overrides"]["maximum_speed_mps"] = tier["maximum_physical_speed_mps"]
+        self.fault_trigger_speed = task.get("fault_trigger_estimated_speed_mps")
         protocol.update(protocol_id=tier["protocol_id"], reachable=[case], curve_speed_experiment=task)
         if task["layout"] == "open":
             FullMission.__init__(self, case, protocol, True, base)
@@ -69,7 +76,22 @@ class SpeedCurveMission(ForwardCurveMission):
         self._scene(force=True)
 
     def transform_depth(self, step, packet):
-        return CurveMission.transform_depth(self, step, packet)
+        if self.fault_trigger_speed is None:
+            return CurveMission.transform_depth(self, step, packet)
+        accepted = self.coordinator.last_accepted
+        current, _ = self.navigator.plan.at(step.time_s)
+        if (not isinstance(current, CurveSegment) or accepted is None
+                or accepted["source"] != "ESTIMATED"
+                or not 0 < step.time_s - accepted["timestamp_s"] <= .01 + 1e-10):
+            return packet
+        speed = hypot(*accepted["velocity_enu_mps"])
+        if speed < self.fault_trigger_speed:
+            return packet
+        self._injected(step, "STALE_DEPTH_DURING_SPEED_QUALIFIED_CURVE", {
+            "estimate_time_s": accepted["timestamp_s"], "estimate_speed_mps": speed,
+            "certificate_sha256": self.navigator.active_curve_proof["certificate_sha256"],
+        })
+        return replace(packet, timestamp_s=packet.timestamp_s - .15)
 
     def finish(self):
         try:
