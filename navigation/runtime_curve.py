@@ -51,4 +51,4 @@ class ScreenedPlanningSightMission(RuntimeSightMission):
     def __init__(self, curve_spec, spec, role):
         super().__init__(curve_spec, spec, role)
         self.navigator.map = ScreenedObservedMap(self.navigator.protocol)
-        self.protocol["map_execution"] = "SCREENED_OBSERVATION_QUERIES_V1"
+        self.protocol["map_execution"] = "SCREENED_OBSERVATION_QUERIES_V2"

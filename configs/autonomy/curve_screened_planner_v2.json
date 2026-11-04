@@ -1,0 +1,77 @@
+{
+  "protocol_id": "m4-screened-planner-deadline-development-v2",
+  "declared_before_replay_and_flight": "2026-11-04",
+  "scope": "Alternate cold-cache paired planner replay using the same four snapshots, then run one screened nominal flight if planning tail latency improves. Keep the active 100 ms admission budget.",
+  "rounds_per_case": 16,
+  "proposals": [
+    {
+      "id": "historical_first_active",
+      "kind": "commit",
+      "time_s": 68.32,
+      "source": {
+        "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\braking-sight-1d8ddffcbfad405ca2b1cae6e8177ce0\\sight_nominal\\estimated-nav-09fd091ab2ce4cbca81d8cbb83037290\\manifest.json",
+        "manifest_sha256": "56d392ca4d46c77166e159ca74aabe4dbea7ea84af924ef6c2c2d0334389f75a",
+        "state_sha256": "1aba9096ad97fa462dca4c078cde69553fc9cb1f9f39896efa9922fb94cfcbce",
+        "samples_sha256": "a1a7c39ca891da66ff61ac56f429e6075ee8eb5da779a0db3732fdbf2e609651"
+      }
+    },
+    {
+      "id": "historical_last_active",
+      "kind": "commit",
+      "time_s": 138.91,
+      "source": {
+        "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\braking-sight-1d8ddffcbfad405ca2b1cae6e8177ce0\\sight_nominal\\estimated-nav-09fd091ab2ce4cbca81d8cbb83037290\\manifest.json",
+        "manifest_sha256": "56d392ca4d46c77166e159ca74aabe4dbea7ea84af924ef6c2c2d0334389f75a",
+        "state_sha256": "1aba9096ad97fa462dca4c078cde69553fc9cb1f9f39896efa9922fb94cfcbce",
+        "samples_sha256": "a1a7c39ca891da66ff61ac56f429e6075ee8eb5da779a0db3732fdbf2e609651"
+      }
+    },
+    {
+      "id": "compact_actual_timeout",
+      "kind": "timeout",
+      "time_s": 75.9,
+      "source": {
+        "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\shared-stage-9d7ceb83466f42a9b96632a045e4dee8\\compact\\estimated-nav-57528361d45d478bbf1b7bd8ab8d6cc4\\manifest.json",
+        "manifest_sha256": "9ffc7e2720f5830ef853a4add2e3c2d314c0f74bc0b12f1dffcca1a544344ca5"
+      }
+    },
+    {
+      "id": "shared_actual_timeout",
+      "kind": "timeout",
+      "time_s": 68.32000000000001,
+      "source": {
+        "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\shared-stage-9d7ceb83466f42a9b96632a045e4dee8\\shared\\estimated-nav-9775fb624ab24d15b8e61c385a10357e\\manifest.json",
+        "manifest_sha256": "86821d85bde5e04ad17590cdf72be32d028a659c029adb69f08cfa79b5825dd2"
+      }
+    }
+  ],
+  "equivalent_files": [
+    "samples.csv",
+    "trajectory.csv",
+    "controls.jsonl",
+    "estimation.jsonl",
+    "measurement-noise.jsonl",
+    "depth.jsonl",
+    "depth-audit.jsonl",
+    "clearance.csv",
+    "scenes.jsonl",
+    "front-depth.jsonl"
+  ],
+  "dependencies": {
+    "configs/autonomy/curve_shared_stage_v1.json": "57bf70bdfc98ba2db513fcfb24a04eba21c112694420082b56692e2825e37d24",
+    "configs/autonomy/curve_braking_sight_v1.json": "2020b82147a4f3b8fe7bebc479fc3475c9cf124cbccf374fae3746767a98c2cb",
+    "navigation/observed_map.py": "0d911e3282c79a09bb21da64a60c86545614ea56da623bf9c229f384a89db92f",
+    "navigation/curve_certificate.py": "1ea28955e5269317a04fa9e32e8abe80fc1b0e1aa2a9ab2a9c53e84beb04d863",
+    "navigation/continuous_curve.py": "34deded50ae4350383887bf7a480ad2641ad8e00890568e533a8f6594832cb77",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97"
+  },
+  "acceptance": [
+    "Each replay candidate matches A* output and every full certificate field other than wall clock, including historical successful certificate identities.",
+    "Optimized full nominal retains existing front-depth and brake-family audit, with unchanged 100 ms active budget. Record numerical equality and genuine wall-time fallback separately.",
+    "Every replay and flight is separately archived. Component timing compares the same work and does not imply real-time flight."
+  ],
+  "prior_replay": {
+    "result": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m4\\screened-planner-replay-ed852ef286bf4815b891d1ade12038c6\\result.json",
+    "sha256": "ce84320fac6fa18df3ab2549d2e677aa72cb0192e53712f2d4cca96332bbc9d4"
+  }
+}

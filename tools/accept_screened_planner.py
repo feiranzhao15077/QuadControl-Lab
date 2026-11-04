@@ -22,7 +22,7 @@ from tools.audit_curve_timing import distribution
 from tools.replay_curve_latency import run_components, snapshot, timeout_event
 from visualization.journal import source_snapshot
 
-SPEC = ROOT / "configs/autonomy/curve_screened_planner_v1.json"
+SPEC = ROOT / "configs/autonomy/curve_screened_planner_v2.json"
 
 
 def compare_proposal(entry, rounds):
@@ -93,6 +93,9 @@ def fly(output, spec, evidence):
     measured = read(prior)
     assert measured["status"] == "EXACT_PROPOSAL_REPLAY_PASS"
     assert measured["protocol_sha256"] == sha(output / "protocol.json")
+    legacy = measured["timing"]["legacy"]["total_s"]
+    screened = measured["timing"]["screened"]["total_s"]
+    assert all(screened[key] < legacy[key] for key in ("p95", "p99")), "Planning tail did not improve"
     # Bind the flight to the exact source that produced the paired replay.
     source_check(prior.parent)
     sight = {**read(FRONT_SPEC), **read(SIGHT_SPEC)}
@@ -104,7 +107,7 @@ def fly(output, spec, evidence):
         (output / "flight-exception.txt").write_text(traceback.format_exc(), encoding="utf-8")
     path, = (output / "flight").glob("*/manifest.json")
     m = read(path)
-    assert m["known_map_protocol"]["map_execution"] == "SCREENED_OBSERVATION_QUERIES_V1"
+    assert m["known_map_protocol"]["map_execution"] == "SCREENED_OBSERVATION_QUERIES_V2"
     source_check(output)
     verified = audit(path, {**sight, "plant_execution": "SHARED_RK_STAGE_V3"}, "sight_nominal", None)
     events = list(rows(path.with_name("events.jsonl")))

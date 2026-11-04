@@ -3,6 +3,7 @@
 import cProfile
 import copy
 import pstats
+import time
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -69,7 +70,9 @@ def snapshot(path: Path, choose):
 
 
 def run_components(item, space):
+    started = time.perf_counter()
     route = plan_path(space, item.previous_end, item.goal, {**item.planner, "timeout_s": 2.})
+    route["elapsed_wall_s"] = time.perf_counter() - started
     proof = certify_family(space, item.curve, stop_s=item.stop_s, limits=LIMITS,
                            depth=item.depth, timeout_s=2.)
     return route, proof

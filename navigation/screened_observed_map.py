@@ -4,7 +4,8 @@ from functools import lru_cache
 
 import numpy as np
 
-from navigation.observed_map import ObservedMap
+from navigation.free_volume import balls_in_view
+from navigation.observed_map import OCTANTS, ObservedMap
 from navigation.world import intersects
 
 
@@ -14,7 +15,6 @@ class ScreenedObservedMap(ObservedMap):
         self._line_geometry = None
         self._line_blocked = None
         self._projection = None
-        self._query_views = None
 
     def line_free(self, start, end):
         if not self.flight_inside(start) or not self.flight_inside(end):
@@ -31,10 +31,6 @@ class ScreenedObservedMap(ObservedMap):
             self._line_blocked = blocked
         # Keep directed keys, including the two distinct floating-point slab evaluations.
         return not self._line_blocked(tuple(start), tuple(end))
-
-    @property
-    def evidence_views(self):
-        return self._query_views if self._query_views is not None else super().evidence_views
 
     def _screen_views(self, lo, hi):
         views = tuple(super().evidence_views)
@@ -71,9 +67,57 @@ class ScreenedObservedMap(ObservedMap):
     def _covered(self, low, high):
         if not len(low):
             return super()._covered(low, high)
-        self._query_views = self._screen_views(low.min(axis=0), high.max(axis=0))
-        try:
-            return super()._covered(low, high)
-        finally:
-            # Provenance and subsequent queries see every original scan packet.
-            self._query_views = None
+        views = self._screen_views(low.min(axis=0), high.max(axis=0))
+        corners = low[:, None, :] + OCTANTS * (high - low)[:, None, :]
+        covered = np.zeros(len(low), dtype=bool)
+        for center, radius in self.spheres:
+            covered |= np.max(np.linalg.norm(corners - center, axis=2), axis=1) <= radius - 1e-10
+        if self.volume_v2:
+            for start, end in self.certified_capsules:
+                # A capsule's coordinate envelope is necessary for all corners.
+                r = self.radius + 1e-8
+                indices = np.flatnonzero(~covered
+                    & np.all(low >= np.minimum(start, end) - r, axis=1)
+                    & np.all(high <= np.maximum(start, end) + r, axis=1))
+                if not len(indices):
+                    continue
+                selected = corners[indices]
+                delta = end - start
+                squared = float(delta @ delta)
+                t = (np.clip((selected - start) @ delta / squared, 0, 1)
+                     if squared else np.zeros(selected.shape[:2]))
+                distance = np.linalg.norm(selected - start - t[:, :, None] * delta, axis=2)
+                covered[indices] |= np.max(distance, axis=1) < self.radius - 1e-10
+        padded = (low[:, None, :] - self.margin
+                  + OCTANTS * (high - low + 2*self.margin)[:, None, :])
+        u_min, u_max, v_min, v_max = self.ul.min(), self.uh.max(), self.vl.min(), self.vh.max()
+        for view in views:
+            indices = np.flatnonzero(~covered)
+            if not len(indices):
+                break
+            camera = (padded[indices] - view.origin) @ view.rotation
+            forward = camera[:, :, 0]
+            uv = camera[:, :, 1:] / np.maximum(forward[:, :, None], 1e-12)
+            lower, upper = uv.min(axis=1), uv.max(axis=1)
+            inside = ((forward.min(axis=1) > 0)
+                      & (lower[:, 0] >= u_min) & (upper[:, 0] <= u_max)
+                      & (lower[:, 1] >= v_min) & (upper[:, 1] <= v_max))
+            if not np.any(inside):
+                continue
+            lower, upper = lower[inside], upper[inside]
+            touched = ((self.uh >= lower[:, 0, None]) & (self.ul <= upper[:, 0, None])
+                       & (self.vh >= lower[:, 1, None]) & (self.vl <= upper[:, 1, None]))
+            limit = np.min(np.where(touched, view.packet.free_radius_m, np.inf), axis=1)
+            farthest = np.max(np.linalg.norm(camera[inside], axis=2), axis=1)
+            covered[indices[inside]] |= farthest < limit - 1e-9
+        if self.volume_v2:
+            center = (low + high) / 2
+            radii = np.linalg.norm(high - low, axis=1) / 2 + self.margin
+            for view in views:
+                indices = np.flatnonzero(~covered)
+                if not len(indices):
+                    break
+                camera = (center[indices] - view.origin) @ view.rotation
+                covered[indices] |= balls_in_view(camera, radii[indices], view.packet.free_radius_m,
+                                                  self.ul, self.uh, self.vl, self.vh)
+        return covered

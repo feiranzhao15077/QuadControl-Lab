@@ -37,6 +37,21 @@ def test_screened_coverage_preserves_padded_corner_and_ball_results(volume_v2):
             assert len(list(screened.evidence_views)) == 6
 
 
+def test_screened_capsules_keep_boundary_and_degenerate_coverage():
+    settings = navigator_settings(configuration())
+    settings["navigation"]["certificate_model"] = "EUCLIDEAN_BEAM_UNION_V2"
+    original, screened = (cls(settings) for cls in (ObservedMap, ScreenedObservedMap))
+    start, end = np.array([0., 0., 2.5]), np.array([2., 0., 2.5])
+    for space in (original, screened):
+        space.certified_capsules = [(start, start), (start, end)]
+    points = np.array([[1., y, 2.5] for y in (0., original.radius - 1e-8,
+                                              original.radius, original.radius + 1e-8)]
+                      + [[-original.radius / 2, 0., 2.5], [2. + 2*original.radius, 0., 2.5]])
+    expected = original._covered(points, points)
+    assert expected.tolist() == [True, True, False, False, True, False]
+    assert np.array_equal(expected, screened._covered(points, points))
+
+
 def test_line_cache_is_invalidated_by_new_observed_columns():
     space = ScreenedObservedMap(navigator_settings(configuration()))
     start, end = (-1., 0., 2.5), (1., 0., 2.5)
