@@ -60,3 +60,19 @@ def test_line_cache_is_invalidated_by_new_observed_columns():
     assert not space.line_free(start, end) and not space.line_free(start, end)
     space.boxes = ()
     assert space.line_free(start, end)
+
+
+def test_sphere_farthest_corner_and_parallel_slab_keep_inclusive_boundaries():
+    settings = navigator_settings(configuration())
+    original, screened = (cls(settings) for cls in (ObservedMap, ScreenedObservedMap))
+    center = np.array([0.5, 0., 2.5])
+    low = np.array([[.0, -.3, 2.4], [.2, -.1, 2.49], [.48, -.05, 2.4]])
+    high = np.array([[.3, .1, 2.8], [.7, .12, 2.51], [.57, .06, 2.6]])
+    for space in (original, screened):
+        space.spheres = [(center, .31)]
+        space.boxes = (Box("column", (-.1, -.1, 0.), (.1, .1, 4.)),)
+    assert np.array_equal(original._covered(low, high), screened._covered(low, high))
+    boundary = .1 + screened.inflation
+    for y in (np.nextafter(boundary, -np.inf), boundary, np.nextafter(boundary, np.inf)):
+        start, end = (-1., y, 2.5), (1., y, 2.5)
+        assert original.line_free(start, end) == screened.line_free(start, end)

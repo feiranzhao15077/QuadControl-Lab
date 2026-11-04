@@ -22,10 +22,24 @@ class ScreenedObservedMap(ObservedMap):
         if (self._line_geometry is None or self._line_geometry[0] is not self.boxes
                 or self._line_geometry[1] != self.inflation):
             boxes, inflation = self.boxes, self.inflation
+            all_indices = frozenset(range(len(boxes)))
+            expanded = tuple(tuple((box.low[axis] - inflation, box.high[axis] + inflation)
+                                   for box in boxes) for axis in range(3))
+
+            @lru_cache(maxsize=512)
+            def parallel_candidates(axis, coordinate):
+                return frozenset(i for i, (low, high) in enumerate(expanded[axis])
+                                 if low <= coordinate <= high)
 
             @lru_cache(maxsize=4096)
             def blocked(a, b):
-                return any(intersects(a, b, box, inflation) for box in boxes)
+                candidates = all_indices
+                for axis in range(3):
+                    if abs(b[axis] - a[axis]) < 1e-15:
+                        candidates = candidates & parallel_candidates(axis, a[axis])
+                        if not candidates:
+                            return False
+                return any(intersects(a, b, boxes[i], inflation) for i in candidates)
 
             self._line_geometry = boxes, inflation
             self._line_blocked = blocked
@@ -34,7 +48,7 @@ class ScreenedObservedMap(ObservedMap):
 
     def _screen_views(self, lo, hi):
         views = tuple(super().evidence_views)
-        if not views or not np.all(np.abs(np.r_[lo, hi]) <= 1e3):
+        if not views or not (np.maximum(np.abs(lo), np.abs(hi)) <= 1e3).all():
             return views
         cached = self._projection
         if (cached is None or len(views) != len(cached[0])
@@ -71,7 +85,10 @@ class ScreenedObservedMap(ObservedMap):
         corners = low[:, None, :] + OCTANTS * (high - low)[:, None, :]
         covered = np.zeros(len(low), dtype=bool)
         for center, radius in self.spheres:
-            covered |= np.max(np.linalg.norm(corners - center, axis=2), axis=1) <= radius - 1e-10
+            # The farthest corner combines the farthest endpoint on each axis.
+            # Use the same constructed endpoints as the eight-corner test.
+            farthest = np.maximum(np.abs(corners[:, 0] - center), np.abs(corners[:, -1] - center))
+            covered |= np.linalg.norm(farthest, axis=1) <= radius - 1e-10
         if self.volume_v2:
             for start, end in self.certified_capsules:
                 # A capsule's coordinate envelope is necessary for all corners.

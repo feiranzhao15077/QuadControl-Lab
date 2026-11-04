@@ -25,6 +25,7 @@ def snapshot(path: Path, choose):
     space = ObservedMap(navigator_settings(protocol))
     packets = {e["sequence"]: e for e in rows(path.with_name("depth.jsonl"))}
     prior = takeoff_end = None
+    visits = {}
     for event in rows(path.with_name("events.jsonl")):
         kind = event["kind"]
         if choose(event):
@@ -34,8 +35,9 @@ def snapshot(path: Path, choose):
             assert proof["frame_sequences"] == [v.packet.sequence for v in space.evidence_views]
             curve = CurveSegment(proof["start_s"], proof["duration_s"], proof["controls_enu_m"])
             return SimpleNamespace(
-                space=space, curve=curve, previous_end=np.array(prior["controls_enu_m"][-1]),
+                space=space, curve=curve, prior=prior, previous_end=np.array(prior["controls_enu_m"][-1]),
                 goal=np.array(protocol["reachable"][0]["goal_m"]), planner=protocol["planner"],
+                visits=visits,
                 stop_s=proof["stop_duration_s"], depth=proof["spatial_depth"], event=event,
                 map_settings=navigator_settings(protocol),
             )
@@ -60,12 +62,14 @@ def snapshot(path: Path, choose):
             start, end = np.array(event["start_enu_m"]), np.array(event["target_enu_m"])
             assert space.certify(start, end, 7)[0]
             space.spheres.append((end, space.radius))
+            visits[tuple(end)] = visits.get(tuple(end), 0) + 1
             prior = None
         elif kind == "curve_plan_committed":
             prior = event["proof"]
             start, end = np.array(prior["controls_enu_m"])[[0, -1]]
             space.certified_capsules.append((start.copy(), end.copy()))
             space.spheres.append((end.copy(), space.radius))
+            visits[tuple(end)] = visits.get(tuple(end), 0) + 1
     raise ValueError("Declared proposal was not found")
 
 
