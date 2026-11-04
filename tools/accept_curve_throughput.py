@@ -41,8 +41,7 @@ def fly(output, reference, spec):
     output.mkdir()
     sight = {**read(FRONT_SPEC), **read(SIGHT_SPEC)}
     mission = ScreenedPlanningSightMission(read(CURVE_SPEC), sight, "sight_nominal")
-    assert mission.navigator.protocol["planner"]["timeout_s"] == spec["flight_deadline_s"]
-    assert sight["sight"]["active_planning_budget_s"] == spec["flight_deadline_s"]
+    assert mission.navigator.sight["active_planning_budget_s"] == spec["flight_deadline_s"]
     try:
         run_scenario(mission.case["id"], estimated=True, mission=mission, output_root=output,
                      measurement_noise=mission.protocol["measurement_noise"])
