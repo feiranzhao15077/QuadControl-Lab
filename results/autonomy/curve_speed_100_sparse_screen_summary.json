@@ -1,0 +1,84 @@
+{
+  "status": "OFFLINE_SCREEN_COMPLETE_NO_TURN_ADMISSION",
+  "scope": "One recorded L1 route at 0.50 m/s tier. 6 m rerendered simulated depth with estimated poses; proposed high-speed references only.",
+  "l1_source": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-050-tracking-gains-v1-fdac1813368a420e9a1cbb0ec15f131b\\curve-050-sparse\\estimated-nav-1b9a7aec81174bf08c573c8a1d050d7e\\manifest.json",
+    "sha256": "ac7b0a28f07ea314bbae5ad454d0180b839e582db76e4da50a79e435fd753f7e"
+  },
+  "evidence": {
+    "inputs": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\l1-six-observation-screen-939328da0bf44751a8ea77bd1e214743\\inputs.json",
+      "sha256": "915e8c991a512ee87e82aa191bf06bc0454b58ae81fb0f06665366d74eaea642"
+    },
+    "results": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\l1-six-observation-screen-939328da0bf44751a8ea77bd1e214743\\result.json",
+      "sha256": "4db8c911493b0b20f7b39ada97ea6f6abe135dce3184aa6ce4fe537b5bd8368d"
+    },
+    "open_control": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\l1-six-observation-screen-939328da0bf44751a8ea77bd1e214743\\open_control.json",
+      "sha256": "c080c29a24caa0df71a28e609fc6b341fd9e39f0c521c2c20550fa6f323960fa"
+    },
+    "postrun_geometry_audit": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\l1-six-observation-screen-939328da0bf44751a8ea77bd1e214743\\postrun-geometry-audit.json",
+      "sha256": "dc8a3c8b05512936f3f945d135f5ecc26fbea8adb9f04bbdf4bef993be466d84"
+    }
+  },
+  "preserved_earlier_attempts": [
+    {
+      "status": "REPLAY_ASSERTION_FAILED",
+      "reason": "Estimated source occurs more than once in the manifest.",
+      "inputs": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\l1-six-observation-screen-abdb9a5d6011424f96527c3c2581b9af\\inputs.json",
+        "sha256": "2f57b7394c864e5b1adfb33925c89b85b8dbc8229d5f02dd1d4fea37c85ac1ea"
+      }
+    },
+    {
+      "status": "REPLAY_SENSOR_CONTRACT_REJECTED",
+      "reason": "Sensor requires an archived committed-state token.",
+      "error": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\l1-six-observation-screen-753642fe5dc04a38ae5eff409bffa2b5\\error.txt",
+        "sha256": "9987fa562433ecd4c7d7b3764db3209234661ee77ac71ecd8583aba2da20d044"
+      }
+    },
+    {
+      "status": "NO_HISTORY_COMPARISON",
+      "results": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\l1-six-observation-screen-a7e2aab38bc94130968d10d0d1ef7413\\result.json",
+        "sha256": "75e9d5ae97cf429bee3e59bc2a3e86ed37293c932c1bf15559bcf0935aa02b33"
+      }
+    },
+    {
+      "status": "RECERTIFIED_HISTORY_INITIAL_SCREEN",
+      "results": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\l1-six-observation-screen-ea8df415de8d4fa49952bfd254868afb\\result.json",
+        "sha256": "3bff5b1264a3da4f87805c33c1aaf6ea15e8e8e96ee9800792c89feb12d5e6bc"
+      }
+    }
+  ],
+  "open_identical_scan_packets": 613,
+  "open_reproduced_certificate_sha256": "d6dbaf9590dd1d5fa6dd772221f476b35d815512777d6d2842948418478d0428",
+  "historical_certificates_recomputed": 18,
+  "settled_outcomes": {
+    "GOAL_BLOCKED": 4,
+    "FULL_VOLUME_COVERED": 9,
+    "UNKNOWN_VOLUME": 1,
+    "ROUTE_REQUIRES_BEND": 2
+  },
+  "lane_outcomes": {
+    "FULL_VOLUME_COVERED": 3
+  },
+  "turn_forward_outcomes": {
+    "MEASURED_FORWARD_PROBE": 12
+  },
+  "turn_proposal_outcomes": {
+    "TIME_BUDGET": 12
+  },
+  "offline_split_outcomes": {
+    "TIME_BUDGET": 7
+  },
+  "offline_whole_outcomes": {
+    "TIME_BUDGET": 7
+  },
+  "whole_rounded_boxes_intersect_tree": 7,
+  "split_rejected_rounded_boxes_intersect_tree": 6
+}
