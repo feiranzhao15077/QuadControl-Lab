@@ -9,6 +9,7 @@ import traceback
 import uuid
 import zipfile
 from collections import Counter
+from itertools import islice
 from pathlib import Path
 
 import numpy as np
@@ -148,11 +149,17 @@ def audit_tracking_retries(path, protocol, events, policy):
 
 def audit(path, tier, task, continuous, sight):
     m = read(path)
-    if not task["inject_stale_depth"]:
+    denied = task.get("deny_turn", False)
+    if not task["inject_stale_depth"] and not denied:
         assert m["status"] == "COMPLETED", m["reason"]
     protocol = m["known_map_protocol"]
     runway = tier.get("runway")
+    turn = tier.get("runway_turn")
     assert protocol.get("runway") == runway
+    assert protocol.get("runway_turn") == turn
+    if turn:
+        continuous = {**continuous, "settings": {**continuous["settings"],
+                                                  "maximum_lookahead_m": turn["maximum_lookahead_m"]}}
     if runway:
         assert protocol["sensor"]["range_m"] == runway["sensor_range_m"]
         for key, value in runway.get("scan_resolution", {}).items():
@@ -184,7 +191,7 @@ def audit(path, tier, task, continuous, sight):
     states = samples(path)
     assert len(states) == m["sample_count"]
     assert np.linalg.norm(states[:, 1:], axis=1).max() <= m["protocol"]["gates"]["maximum_speed_mps"]
-    events, proofs, stop = [], [], None
+    events, proofs, stop, denials = [], [], None, []
     for event, space, prior, _ in observed_events(path, protocol):
         events.append(event)
         if event["kind"] == "curve_plan_committed":
@@ -198,6 +205,11 @@ def audit(path, tier, task, continuous, sight):
                 assert (verified["reference_stop_displacement_bound_m"]
                         + 2 * protocol["tracking_budget_m"] <= runway["stop_distance_m"])
             proofs.append(verified)
+        if event["kind"] == "active_curve_decision" and event["outcome"] == "ACTIVE_CURVE_ADMISSION_DENIED_KEEP_PRIOR":
+            assert prior["certificate_sha256"] == event["retained_certificate_sha256"]
+            denials.append({"time_s": event["time_s"], "retained_certificate_sha256": prior["certificate_sha256"],
+                            "candidate_certificate_sha256": event["proof"]["certificate_sha256"],
+                            "audit": verify(space, event["proof"], limits)})
         if event["kind"] == "mission_fault" and task["inject_stale_depth"]:
             assert prior is not None
             stop = audit_stop(path, m, event, prior, states, protocol["mission"],
@@ -234,7 +246,7 @@ def audit(path, tier, task, continuous, sight):
             assert context["certificate_sha256"] == m["observed_navigation"]["mission"]["fault"][
                 "curve_certificate_sha256"]
             stop["trigger_estimated_speed_mps"] = context["estimate_speed_mps"]
-    else:
+    elif not denied:
         if not runway:
             assert max((x["maximum_heading_change_deg"] for x in turns), default=0.) >= gates["minimum_turn_degrees"]
         assert cruise_peak >= gates["minimum_cruise_physical_speed_mps"]
@@ -255,8 +267,9 @@ def audit(path, tier, task, continuous, sight):
             "deadline_fallbacks": [e for e in events if timeout_event(e)
                                    or e.get("outcome") == "ACTIVE_CURVE_TIMEOUT_KEEP_PRIOR"]}
     if runway:
-        committed, = [e for e in events if e["kind"] == "curve_plan_committed"]
-        proof = committed["proof"]
+        commits = [e for e in events if e["kind"] == "curve_plan_committed"]
+        assert len(commits) == (2 if turn and not denied else 1)
+        proof = commits[0]["proof"]
         start_s, end_s = proof["start_s"], proof["start_s"] + proof["duration_s"]
         start, end = np.asarray(proof["controls_enu_m"])[[0, -1]]
         leg_m = float(np.linalg.norm(end - start))
@@ -278,6 +291,37 @@ def audit(path, tier, task, continuous, sight):
             "required_forward_m": [min(e["required_forward_m"] for e in probes),
                                    max(e["required_forward_m"] for e in probes)],
         }
+        if turn and not denied:
+            accepted = commits[-1]
+            assert active == 1 and accepted["planning_wall_s"] <= sight["sight"]["active_planning_budget_s"]
+            join = accepted["time_s"]
+            entry = float(np.linalg.norm(states[np.searchsorted(states[:, 0], join - 1e-10), 1:3]))
+            assert entry >= turn["minimum_join_physical_speed_mps"]
+            observed_turn, = [item for item in turns if item["start_s"] == join]
+            assert observed_turn["maximum_heading_change_deg"] >= tier["gates"]["minimum_turn_degrees"]
+            result["runway_turn"] = {"join_speed_mps": entry,
+                                     "join_wall_s": accepted["planning_wall_s"], **observed_turn}
+        if denied:
+            denial, = denials
+            assert active == 0 and denial["retained_certificate_sha256"] == proof["certificate_sha256"]
+            fault = m["observed_navigation"]["mission"]["fault"]
+            assert m["status"] == "FAILED" and not m["completed_landing"]
+            assert fault["reason"] == "RUNWAY_TURN_NOT_ADMITTED" and fault["time_s"] >= end_s
+            assert fault["policy"] == "CERTIFIED_STOP_HOVER_THEN_TERMINATE"
+            assert fault["hover_verified_at_s"] >= fault["time_s"] + runway["stop_duration_s"] - 1e-10
+            assert np.linalg.norm(np.array(m["final_state"][:3]) - end) <= protocol["tracking_budget_m"]
+            assert np.linalg.norm(m["final_state"][3:6]) <= protocol["mission"]["stop_speed_mps"]
+            assert spatial["braking_displacement_m"] <= runway["stop_distance_m"]
+            reference = Path(turn["straight_reference"]["manifest"])
+            assert sha(reference) == turn["straight_reference"]["manifest_sha256"]
+            count = round(end_s / m["dt_physics_s"]) + 1  # Include the CSV header.
+            with path.with_name("samples.csv").open("rb") as actual, +                    reference.with_name("samples.csv").open("rb") as expected:
+                for a, b in zip(islice(actual, count), islice(expected, count), strict=True):
+                    assert a == b
+            assert m["sample_count"] >= count - 1
+            result["denied_turn"] = {**denial, "old_end_s": end_s,
+                                     "physical_prefix_samples_identical": count - 1,
+                                     "hover_verified_at_s": fault["hover_verified_at_s"]}
     if "continuity_reference" in tier:
         policy = tier.get("tracking_retry")
         retries = audit_tracking_retries(path, protocol, events, policy) if policy else []

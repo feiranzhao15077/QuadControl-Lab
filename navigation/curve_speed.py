@@ -10,6 +10,7 @@ from navigation.braking_sight import LimitedFrontCamera
 from navigation.curve_certificate import CurveSegment
 from navigation.curve_mission import CurveCoordinator, CurveMission
 from navigation.curve_runway import RunwayCurveNavigator
+from navigation.curve_runway_turn import RunwayTurnNavigator
 from navigation.forest import ForestMission
 from navigation.forest import configuration as forest_configuration
 from navigation.forward_curve import SOURCE, ForwardCurveMission
@@ -105,9 +106,17 @@ class SpeedCurveMission(ForwardCurveMission):
             protocol["tracking_retry"] = retry
         elif runway is not None:
             navigator_class, options = RunwayCurveNavigator, {"runway": runway}
+        continuous_settings = continuous["settings"]
+        if turn := tier.get("runway_turn"):
+            if runway is None:
+                raise ValueError("A runway turn requires the open runway envelope")
+            protocol["runway_turn"] = turn
+            navigator_class = RunwayTurnNavigator
+            options.update(turn=turn, deny_turn=task.get("deny_turn", False))
+            continuous_settings = {**continuous_settings, "maximum_lookahead_m": turn["maximum_lookahead_m"]}
         self.navigator = navigator_class(
             old.protocol, case["start_m"], case["goal_m"], old.source, old.plan.limits,
-            rolling=tier["rolling"], curve_settings=tier["rolling"], settings=continuous["settings"],
+            rolling=tier["rolling"], curve_settings=tier["rolling"], settings=continuous_settings,
             stop_s=protocol["mission"]["stop_duration_s"], role="nominal", front=self.front,
             sight=sight["sight"], calibration_settings=self.front_camera.config, **options,
         )
