@@ -1,0 +1,509 @@
+{
+  "status": "PASS",
+  "scope": "One L1 forest simulation with a relocated takeoff on the south approach and the original landing goal.",
+  "sensor_range_m": 6,
+  "flight_source_commit": "e5cdea4426b5a574e5af9908cb377886f14fb1d0",
+  "result": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-v1-bbb9446ab40d4d2aaf2f0a115509fce5\\result.json",
+    "sha256": "3565c7c9975f4168c67c30e4661f6302afd2bd40e6350c3e2f05b72a568b2ae6"
+  },
+  "manifest": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-v1-bbb9446ab40d4d2aaf2f0a115509fce5\\curve-100-sparse-turn\\estimated-nav-30a78917c45d4dd48550a5f10919a06c\\manifest.json",
+    "sha256": "c592e4f44d1493a41f20c7e0c5bce921aa007a79917bcadfd5a8a75bbe9e16ce"
+  },
+  "outer_candidate_sweeps": [
+    {
+      "span_count": 1,
+      "results": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\l1-six-outer-turn-22821178187b42138f31a92d327ddd76\\result.json",
+        "sha256": "e9672be3febf17ebc67b42ebe31d34accce40ccf6a187096f4013fa448389f23"
+      },
+      "inputs": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\l1-six-outer-turn-22821178187b42138f31a92d327ddd76\\inputs.json",
+        "sha256": "e0cd68a6ccf8d04d59e48248f030df4c9acbc9c92b8ba676f1b149690c5a6bae"
+      },
+      "outcomes": {
+        "TIME_BUDGET": 35,
+        "TARGET": 10
+      },
+      "candidates_with_certified_recovery": []
+    },
+    {
+      "span_count": 2,
+      "results": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\l1-six-outer-turn-b0693b56a1b645a28a0a113a1624626c\\result.json",
+        "sha256": "888438b6f8a5bed2e0dad2ffe1beb200c638b4ce4d77e22ffe6a5b611954664f"
+      },
+      "inputs": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\l1-six-outer-turn-b0693b56a1b645a28a0a113a1624626c\\inputs.json",
+        "sha256": "cb43fe4c9372b82875c44d3bc83cfcd5d01f3009732e01e71779d89bdacbc10e"
+      },
+      "outcomes": {
+        "TIME_BUDGET": 31,
+        "TARGET": 10,
+        "REFERENCE_TURN_BELOW_SCREEN": 4
+      },
+      "candidates_with_certified_recovery": []
+    },
+    {
+      "span_count": 4,
+      "results": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\l1-six-outer-turn-1a6ee438788b436293ff6b57f26f1f14\\result.json",
+        "sha256": "ecea8a05cfe83e567bd8bcfdbdb65e14e814723efec10c2976944ffaa489dcfc"
+      },
+      "inputs": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\l1-six-outer-turn-1a6ee438788b436293ff6b57f26f1f14\\inputs.json",
+        "sha256": "cb43fe4c9372b82875c44d3bc83cfcd5d01f3009732e01e71779d89bdacbc10e"
+      },
+      "outcomes": {
+        "REFERENCE_TURN_BELOW_SCREEN": 11,
+        "TIME_BUDGET": 20,
+        "TARGET": 10,
+        "UNKNOWN_VOLUME": 1,
+        "FULL_VOLUME_COVERED": 3
+      },
+      "candidates_with_certified_recovery": [
+        {
+          "target_enu_m": [
+            3.5,
+            -1.0,
+            2.5
+          ],
+          "wall_s": 0.07956149999517947,
+          "reference_heading_change_deg": 44.12425446413077,
+          "recovery": {
+            "outcome": "FULL_VOLUME_COVERED",
+            "path_enu_m": [
+              [
+                3.5,
+                -1.0,
+                2.5
+              ],
+              [
+                3.0,
+                0.0,
+                2.5
+              ]
+            ],
+            "segments": [
+              {
+                "accepted": true,
+                "cells": 49
+              }
+            ]
+          }
+        },
+        {
+          "target_enu_m": [
+            4.0,
+            -1.0,
+            2.5
+          ],
+          "wall_s": 0.0736553999595344,
+          "reference_heading_change_deg": 36.405285842507666,
+          "recovery": {
+            "outcome": "FULL_VOLUME_COVERED",
+            "path_enu_m": [
+              [
+                4.0,
+                -1.0,
+                2.5
+              ],
+              [
+                3.0,
+                0.0,
+                2.5
+              ]
+            ],
+            "segments": [
+              {
+                "accepted": true,
+                "cells": 57
+              }
+            ]
+          }
+        },
+        {
+          "target_enu_m": [
+            4.5,
+            -1.0,
+            2.5
+          ],
+          "wall_s": 0.07060620002448559,
+          "reference_heading_change_deg": 30.648450185074484,
+          "recovery": {
+            "outcome": "FULL_VOLUME_COVERED",
+            "path_enu_m": [
+              [
+                4.5,
+                -1.0,
+                2.5
+              ],
+              [
+                3.0,
+                0.0,
+                2.5
+              ]
+            ],
+            "segments": [
+              {
+                "accepted": true,
+                "cells": 71
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "span_count": 8,
+      "results": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\l1-six-outer-turn-f599e908b9784c4894931d4ff8bed22d\\result.json",
+        "sha256": "d78af87a0695aa4fdea752541a77bb4d3793cf5dfdbaa19a790055aba4d075f7"
+      },
+      "inputs": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\l1-six-outer-turn-f599e908b9784c4894931d4ff8bed22d\\inputs.json",
+        "sha256": "cb43fe4c9372b82875c44d3bc83cfcd5d01f3009732e01e71779d89bdacbc10e"
+      },
+      "outcomes": {
+        "REFERENCE_TURN_BELOW_SCREEN": 8,
+        "TIME_BUDGET": 17,
+        "TARGET": 10,
+        "UNKNOWN_VOLUME": 3,
+        "FULL_VOLUME_COVERED": 7
+      },
+      "candidates_with_certified_recovery": [
+        {
+          "target_enu_m": [
+            3.5,
+            -1.0,
+            2.5
+          ],
+          "wall_s": 0.09570499998517334,
+          "reference_heading_change_deg": 44.12425446413077,
+          "recovery": {
+            "outcome": "FULL_VOLUME_COVERED",
+            "path_enu_m": [
+              [
+                3.5,
+                -1.0,
+                2.5
+              ],
+              [
+                3.0,
+                0.0,
+                2.5
+              ]
+            ],
+            "segments": [
+              {
+                "accepted": true,
+                "cells": 49
+              }
+            ]
+          }
+        },
+        {
+          "target_enu_m": [
+            3.5,
+            -0.5,
+            2.5
+          ],
+          "wall_s": 0.09416520001832396,
+          "reference_heading_change_deg": 61.18085907320339,
+          "recovery": {
+            "outcome": "FULL_VOLUME_COVERED",
+            "path_enu_m": [
+              [
+                3.5,
+                -0.5,
+                2.5
+              ],
+              [
+                3.0,
+                0.0,
+                2.5
+              ]
+            ],
+            "segments": [
+              {
+                "accepted": true,
+                "cells": 47
+              }
+            ]
+          }
+        },
+        {
+          "target_enu_m": [
+            3.5,
+            0.0,
+            2.5
+          ],
+          "wall_s": 0.0964119000127539,
+          "reference_heading_change_deg": 73.81236718892593,
+          "recovery": {
+            "outcome": "FULL_VOLUME_COVERED",
+            "path_enu_m": [
+              [
+                3.5,
+                0.0,
+                2.5
+              ],
+              [
+                3.0,
+                0.0,
+                2.5
+              ]
+            ],
+            "segments": [
+              {
+                "accepted": true,
+                "cells": 33
+              }
+            ]
+          }
+        },
+        {
+          "target_enu_m": [
+            4.0,
+            -0.5,
+            2.5
+          ],
+          "wall_s": 0.09648599999491125,
+          "reference_heading_change_deg": 51.230993974321756,
+          "recovery": {
+            "outcome": "FULL_VOLUME_COVERED",
+            "path_enu_m": [
+              [
+                4.0,
+                -0.5,
+                2.5
+              ],
+              [
+                3.0,
+                0.0,
+                2.5
+              ]
+            ],
+            "segments": [
+              {
+                "accepted": true,
+                "cells": 55
+              }
+            ]
+          }
+        },
+        {
+          "target_enu_m": [
+            4.0,
+            0.0,
+            2.5
+          ],
+          "wall_s": 0.09050950000528246,
+          "reference_heading_change_deg": 61.839842237892455,
+          "recovery": {
+            "outcome": "FULL_VOLUME_COVERED",
+            "path_enu_m": [
+              [
+                4.0,
+                0.0,
+                2.5
+              ],
+              [
+                3.0,
+                0.0,
+                2.5
+              ]
+            ],
+            "segments": [
+              {
+                "accepted": true,
+                "cells": 33
+              }
+            ]
+          }
+        },
+        {
+          "target_enu_m": [
+            4.5,
+            -0.5,
+            2.5
+          ],
+          "wall_s": 0.09825730009470135,
+          "reference_heading_change_deg": 43.39696053624481,
+          "recovery": {
+            "outcome": "FULL_VOLUME_COVERED",
+            "path_enu_m": [
+              [
+                4.5,
+                -0.5,
+                2.5
+              ],
+              [
+                3.0,
+                0.0,
+                2.5
+              ]
+            ],
+            "segments": [
+              {
+                "accepted": true,
+                "cells": 65
+              }
+            ]
+          }
+        },
+        {
+          "target_enu_m": [
+            4.5,
+            0.0,
+            2.5
+          ],
+          "wall_s": 0.0991675000404939,
+          "reference_heading_change_deg": 54.23413987348028,
+          "recovery": {
+            "outcome": "FULL_VOLUME_COVERED",
+            "path_enu_m": [
+              [
+                4.5,
+                0.0,
+                2.5
+              ],
+              [
+                3.0,
+                0.0,
+                2.5
+              ]
+            ],
+            "segments": [
+              {
+                "accepted": true,
+                "cells": 33
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "flight": {
+    "physical_status": "COMPLETED",
+    "sim_s": 74.041,
+    "wall_s": 96.39100000006147,
+    "rtf": 0.7681318795318316,
+    "cruise_peak_mps": 0.9728836749055534,
+    "active_splices": 1,
+    "runway": {
+      "leg_m": 4.0,
+      "reference_duration_s": 7.75,
+      "sustained_speed_threshold_mps": 0.9,
+      "longest_sustained_s": 2.9290000000000003,
+      "front_probe_count": 79,
+      "required_forward_m": [
+        3.3728220345111004,
+        3.4958415712833393
+      ]
+    },
+    "runway_turn": {
+      "join_speed_mps": 0.9510839966326926,
+      "join_wall_s": 0.08235199993941933,
+      "start_s": 34.87,
+      "maximum_heading_change_deg": 37.78875934053545,
+      "minimum_physical_speed_mps": 0.6001777114453667
+    },
+    "minimum_clearance_m": 1.4258241324283136,
+    "metrics": {
+      "tracking_rms_m": 0.00847188021361378,
+      "tracking_max_m": 0.021637478694869913,
+      "maximum_speed_mps": 0.9728836844221536,
+      "maximum_airborne_acceleration_mps2": 0.49088511717141964,
+      "maximum_tilt_deg": 2.866625255145767,
+      "maximum_attitude_error_deg": 2.7049125460195254,
+      "maximum_pad_penetration_m": 0.0019613299999999972,
+      "landing_contact_speed_mps": 0.03599452860280649,
+      "maximum_continuous_saturation_s": 0.0,
+      "allocation_failures": 0,
+      "reference_speed_mps": 0.967741935483871,
+      "reference_acceleration_mps2": 0.4775304488181577,
+      "reference_jerk_mps3": 0.9377830936287758,
+      "arrival_error_m": 0.004722791523340097,
+      "arrival_speed_mps": 0.00414823154227367,
+      "hover_tail_rms_m": 0.00415221637242215,
+      "estimate_position_max_m": 0.008874214669251148,
+      "estimate_velocity_max_mps": 0.012532049545127762,
+      "estimate_attitude_max_deg": 0.11393904671830139,
+      "estimate_angular_velocity_max_radps": 0.0031646579074426917,
+      "estimate_position_rms_m": 0.0025265810306350877,
+      "estimate_velocity_rms_mps": 0.002921132550536702,
+      "estimate_attitude_rms_deg": 0.013476361441877588,
+      "quaternion_norm_error": 1.1102230246251565e-16,
+      "invalid_consumer_acceptances": 0,
+      "truth_fallback_count": 0,
+      "landing_final_rotor_speed_radps": 0.016642128537380993,
+      "landing_missing_contact_pads": 0
+    }
+  },
+  "committed_trajectory": [
+    {
+      "time_s": 21.35,
+      "kind": "certified_local_plan",
+      "target_enu_m": [
+        -1.0,
+        -2.0,
+        2.5
+      ],
+      "duration_s": null,
+      "proof_sha256": null,
+      "planning_wall_s": 0.025802899966947734
+    },
+    {
+      "time_s": 30.6,
+      "kind": "curve_plan_committed",
+      "target_enu_m": [
+        3.0,
+        -2.0,
+        2.5
+      ],
+      "duration_s": 7.75,
+      "proof_sha256": "a06bee1f3323a038c307cfd3ca4472580058a664def57379dc609af925df945e",
+      "planning_wall_s": 0.05684739991556853
+    },
+    {
+      "time_s": 34.87,
+      "kind": "curve_plan_committed",
+      "target_enu_m": [
+        4.0,
+        -1.0,
+        2.5
+      ],
+      "duration_s": 4.5,
+      "proof_sha256": "419bb17c99bceadc4aed096e88d82e879c3484d590b69e23924014886b63e9b4",
+      "planning_wall_s": 0.08235199993941933
+    },
+    {
+      "time_s": 42.37,
+      "kind": "certified_local_plan",
+      "target_enu_m": [
+        3.5,
+        -0.5,
+        2.5
+      ],
+      "duration_s": null,
+      "proof_sha256": null,
+      "planning_wall_s": 0.023566899937577546
+    },
+    {
+      "time_s": 49.82,
+      "kind": "certified_local_plan",
+      "target_enu_m": [
+        3.0,
+        0.0,
+        2.5
+      ],
+      "duration_s": null,
+      "proof_sha256": null,
+      "planning_wall_s": 0.021452899905852973
+    }
+  ],
+  "related_unit_tests_passed": 55
+}
