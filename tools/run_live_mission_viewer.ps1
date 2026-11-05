@@ -4,18 +4,21 @@ param(
     [switch]$ScreenedClearance,
     [switch]$RollingStraight,
     [switch]$Once,
-    [switch]$RollingCurve
+    [switch]$RollingCurve,
+    [switch]$CurveSpeed100
 )
 $ErrorActionPreference = 'Stop'
-if ($RollingStraight -and $RollingCurve) { throw 'Choose a single rolling mode.' }
+if (([int]$RollingStraight.IsPresent + [int]$RollingCurve.IsPresent + [int]$CurveSpeed100.IsPresent) -gt 1) { throw 'Choose a single rolling mode.' }
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $python = Join-Path $repoRoot '.venv\Scripts\python.exe'
 if (-not (Test-Path -LiteralPath $python)) { throw 'Create the documented Python 3.11 environment first.' }
-$arguments = @('-m', 'visualization', 'serve', '--live-mission', 'forest_l2_medium', '--port', $Port)
+$caseId = if ($CurveSpeed100) { 'forest_l1_medium' } else { 'forest_l2_medium' }
+$arguments = @('-m', 'visualization', 'serve', '--live-mission', $caseId, '--port', $Port)
 if ($Autoplay) { $arguments += '--autoplay' }
 if ($ScreenedClearance) { $arguments += '--screened-clearance' }
 if ($RollingStraight) { $arguments += '--rolling-straight' }
 if ($RollingCurve) { $arguments += '--rolling-curve' }
+if ($CurveSpeed100) { $arguments += '--curve-speed-100' }
 if ($Once) { $arguments += '--once' }
 $threadVariables = @('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS')
 $previousThreads = @{}

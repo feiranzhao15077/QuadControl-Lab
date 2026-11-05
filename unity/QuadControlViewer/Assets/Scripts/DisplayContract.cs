@@ -51,7 +51,8 @@ namespace QuadControl.Viewer
         public double reference_speed_mps;
         public bool preset_only;
         public SelectedReferenceDisplay selected_reference;
-        public bool Curved => model == "OBSERVED_CURVED_ROLLING_EXPERIMENT_V1";
+        public bool SpeedTier => model == "OBSERVED_CURVE_SPEED_100_EXPERIMENT_V1";
+        public bool Curved => model == "OBSERVED_CURVED_ROLLING_EXPERIMENT_V1" || SpeedTier;
     }
 
     [Serializable] public sealed class SelectedReferenceDisplay
@@ -157,7 +158,7 @@ namespace QuadControl.Viewer
         {
             if (p == null || p.authority != "REFERENCE_PLANNING_ONLY" || !p.preset_only
                 || p.attempts < 0 || p.commits < 0 || p.commits > p.attempts
-                || !Finite(p.reference_speed_mps) || Math.Abs(p.reference_speed_mps - .15) >= 1e-12)
+                || !Finite(p.reference_speed_mps) || Math.Abs(p.reference_speed_mps - (p.SpeedTier ? 1.0 : .15)) >= 1e-12)
                 return false;
             bool line = p.status == "ROLLING_SEGMENT" || p.status == "STOP_TO_STOP_SEGMENT";
             bool idle = p.status == "INITIALIZING" || p.status == "HOLD_OR_VERTICAL";

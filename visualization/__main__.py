@@ -45,7 +45,11 @@ class ViewerSession:
         self.playback_rate = getattr(args, "playback_rate", 1.0)
         self.live_case = getattr(args, "live_mission", None)
         self.rolling_straight = bool(getattr(args, "rolling_straight", False))
-        self.rolling_curve = bool(getattr(args, "rolling_curve", False))
+        self.curve_speed_100 = bool(getattr(args, "curve_speed_100", False))
+        self.rolling_curve = bool(getattr(args, "rolling_curve", False)) or self.curve_speed_100
+        if self.curve_speed_100 and (getattr(args, "rolling_curve", False)
+                                     or self.live_case != "forest_l1_medium"):
+            raise ValueError("The 1.0 m/s preset requires an explicit L1 live mission")
         if self.rolling_straight and self.rolling_curve:
             raise ValueError("Choose a single rolling mode")
         self.screened_clearance = (getattr(args, "screened_clearance", False)
@@ -272,7 +276,9 @@ class ViewerSession:
         if self.live_case:
             from visualization.live_autonomy import LiveAutonomyFlight
 
-            if self.rolling_curve:
+            if self.curve_speed_100:
+                self.live_flight = LiveAutonomyFlight(self.live_case, curve_speed_100=True)
+            elif self.rolling_curve:
                 self.live_flight = LiveAutonomyFlight(self.live_case, rolling_curve=True)
             elif self.rolling_straight:
                 self.live_flight = LiveAutonomyFlight(self.live_case, rolling_straight=True)
@@ -335,6 +341,7 @@ class ViewerSession:
                     mission_task=self.live_flight.task_display(False),
                     rolling_straight=self.rolling_straight,
                     rolling_curve=self.rolling_curve,
+                    curve_speed_100=self.curve_speed_100,
                 )
             try:
                 if self.recompute_enabled:
@@ -434,7 +441,7 @@ def main() -> None:
     serve.add_argument("--attitude-step", action="store_true")
     serve.add_argument("--once", action="store_true", help="exit after one terminal run")
     serve.add_argument(
-        "--live-mission", choices=("forest_l2_medium",),
+        "--live-mission", choices=("forest_l2_medium", "forest_l1_medium"),
         help="run the guarded estimated L2 forest mission, not an artifact replay",
     )
     serve.add_argument("--screened-clearance", action="store_true",
@@ -444,6 +451,8 @@ def main() -> None:
                          help="preset-only .15 m/s collinear rolling; requires live mission")
     rolling.add_argument("--rolling-curve", action="store_true",
                          help="preset-only .15 m/s curve and collinear joins; requires live mission")
+    rolling.add_argument("--curve-speed-100", action="store_true",
+                         help="original-start L1 near-1 m/s preset; requires explicit L1 live mission")
     serve.add_argument(
         "--monitor-recompute",
         action="store_true",

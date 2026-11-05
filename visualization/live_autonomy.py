@@ -17,15 +17,27 @@ from navigation.operator_task import (
     validate_task,
 )
 
-LIVE_CASES = ("forest_l2_medium",)
+LIVE_CASES = ("forest_l2_medium", "forest_l1_medium")
 
 
 class LiveAutonomyFlight:
     def __init__(self, case_id: str, *, screened_clearance: bool = False,
                  mission_task: MissionTask | None = None, source_request_id: str = "",
-                 rolling_straight: bool = False, rolling_curve: bool = False):
+                 rolling_straight: bool = False, rolling_curve: bool = False,
+                 curve_speed_100: bool = False):
         if case_id not in LIVE_CASES:
             raise ValueError("Unsupported live mission")
+        if curve_speed_100 and (case_id != "forest_l1_medium" or rolling_straight or rolling_curve):
+            raise ValueError("The 1.0 m/s preset requires L1 and a single live mode")
+        self.curve_speed_100 = curve_speed_100
+        rolling_curve = rolling_curve or curve_speed_100
+        self.speed_spec = None
+        if curve_speed_100:
+            spec_path = Path(__file__).resolve().parents[1] / "configs/autonomy/curve_speed_100_sparse_original_start_v1.json"
+            self.speed_spec = json.loads(spec_path.read_bytes())
+            for name, digest in self.speed_spec["dependencies"].items():
+                if hashlib.sha256((spec_path.parents[2] / name).read_bytes()).hexdigest() != digest:
+                    raise ValueError("Frozen speed dependency changed: " + name)
         self.case_id = case_id
         self.rolling_straight = rolling_straight
         self.rolling_curve = rolling_curve
@@ -52,7 +64,8 @@ class LiveAutonomyFlight:
                  **({"rolling_model": "OBSERVED_COLLINEAR_C2_ROLLING_V1"}
                     if rolling_straight else {}),
                  **({"rolling_model": "OBSERVED_CURVED_ROLLING_EXPERIMENT_V1"}
-                    if rolling_curve else {})},
+                    if rolling_curve else {}),
+                 **({"speed_preset": self.speed_spec} if curve_speed_100 else {})},
                 sort_keys=True,
                 separators=(",", ":"),
                 allow_nan=False,
@@ -132,18 +145,29 @@ class LiveAutonomyFlight:
         curves = nav.curve_commits if nav is not None else 0
         commits = nav.rolling_commits if nav is not None else 0
         return {
-            "schema": "quadcontrol.rolling-display.v2", "model": MODEL,
+            "schema": "quadcontrol.rolling-display.v2",
+            "model": "OBSERVED_CURVE_SPEED_100_EXPERIMENT_V1" if self.curve_speed_100 else MODEL,
             "authority": "REFERENCE_PLANNING_ONLY", "preset_only": True,
             "attempts": nav.rolling_attempts if nav is not None else 0,
             "commits": commits, "curve_commits": curves, "straight_commits": commits - curves,
-            "reference_speed_mps": .15, "status": status, "selected_reference": reference,
+            "reference_speed_mps": 1.0 if self.curve_speed_100 else .15,
+            "status": status, "selected_reference": reference,
         }
 
     def run(self, *, on_sample, output_folder: Path) -> dict:
         # Fresh mission/map/coordinator/estimator/controller for every new run.
         protocol, case = copy.deepcopy((self.protocol, self.case))
         try:
-            if self.rolling_curve:
+            if self.curve_speed_100:
+                from navigation.curve_runway_approach import ApproachRunwayMission
+                root = Path(__file__).resolve().parents[1]
+                load = lambda name: json.loads((root / "configs/autonomy" / name).read_bytes())
+                mission = ApproachRunwayMission(
+                    self.speed_spec, self.speed_spec["tasks"][0], load("phase2_truth_navigation.json"),
+                    load("continuous_curve_v1.json"),
+                    load("curve_forward_v1.json") | load("curve_braking_sight_v1.json"),
+                )
+            elif self.rolling_curve:
                 from navigation.curve_mission import CurveMission
 
                 mission = CurveMission("nominal")

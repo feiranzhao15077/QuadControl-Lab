@@ -90,3 +90,24 @@ def test_denial_adapter_restores_legacy_proofs_and_has_no_truth_owner():
     adapter.deny = False
     assert adapter.certify(1, 2, 3) == (True, 9)
     assert adapter.revision == 3 and not hasattr(adapter, "world")
+
+
+def test_speed_preset_is_explicit_l1_and_has_its_own_identity():
+    speed = LiveAutonomyFlight("forest_l1_medium", curve_speed_100=True)
+    assert speed.rolling_curve and speed.screened_clearance
+    assert speed.case["start_m"] == [-3., 0., 2.5]
+    assert speed.task.waypoints == ((3., 0., 2.5),)
+    display = speed.rolling_display(.001)
+    assert display["reference_speed_mps"] == 1.
+    assert display["model"] == "OBSERVED_CURVE_SPEED_100_EXPERIMENT_V1"
+    assert speed.configuration_sha256 != LiveAutonomyFlight("forest_l2_medium", rolling_curve=True).configuration_sha256
+
+
+def test_speed_preset_rejects_incompatible_modes_and_custom_route():
+    with pytest.raises(ValueError, match="L1"):
+        LiveAutonomyFlight("forest_l2_medium", curve_speed_100=True)
+    with pytest.raises(ValueError, match="single"):
+        LiveAutonomyFlight("forest_l1_medium", curve_speed_100=True, rolling_curve=True)
+    with pytest.raises(ValueError, match="preset"):
+        LiveAutonomyFlight("forest_l1_medium", curve_speed_100=True,
+                           mission_task=MissionTask(((3., 0., 2.5),)))

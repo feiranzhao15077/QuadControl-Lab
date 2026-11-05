@@ -1,0 +1,17 @@
+{
+  "protocol_id": "m5-actual-unity-near-1mps-l1-v1",
+  "declared_before_editor": "2026-11-05",
+  "baseline": {
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-original-start-v1-bf9ed7d55e1d47618c4b8111927fbc31\\curve-100-sparse-original-start\\estimated-nav-365568214e794ad48148a29139378877\\manifest.json",
+    "manifest_sha256": "3c9659b7ad181f3dfb0e7a00eb53ae8dccd01637e3eb7ecc7471843e19fda4ae"
+  },
+  "editor_wall_timeout_s": 600,
+  "minimum_display_samples": 100,
+  "acceptance": [
+    "Actual Editor buttons for Play, Pause, Reset and a complete second flight.",
+    "Independent original-start flight audit and exact physical sample equivalence.",
+    "Rendered poses and selected curve vertices match committed states and references.",
+    "No playback acceleration. Python remains the physical and simulation-time authority."
+  ],
+  "failure_policy": "Retain every attempt and its source. Diagnose failures before a new identity."
+}

@@ -317,14 +317,14 @@ namespace QuadControl.Viewer
             if (rolling)
             {
                 var p = current.rolling_planner;
-                Set("rollingTitle", p.Curved ? "CURVE ROLLING / EXPERIMENTAL" : "COLLINEAR ROLLING / EXPERIMENTAL");
+                Set("rollingTitle", p.SpeedTier ? "CURVE ROLLING / 1.00 m/s EXPERIMENT" : p.Curved ? "CURVE ROLLING / EXPERIMENTAL" : "COLLINEAR ROLLING / EXPERIMENTAL");
                 Set("rollingState", p.Curved
                     ? $"{p.status} / {p.curve_commits} curves + {p.straight_commits} straight joins"
                     : $"{p.status} / {p.commits} continuous joins from {p.attempts} attempts");
                 var v = current.velocity_enu_mps;
                 double speed = current.velocity_valid ? Math.Sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2]) : 0;
                 Set("rollingDetail", p.Curved
-                    ? $"Plant speed {speed:F3} m/s · reference cap 0.15 m/s\nCyan: selected reference · green: flown history\nPreset route · stops at curve ends"
+                    ? $"Plant speed {speed:F3} m/s 路 reference cap {p.reference_speed_mps:F2} m/s\nCyan: selected reference 路 green: flown history\nPreset route 路 stops at curve ends"
                     : "0.15 m/s reference. Collinear joins only; corners keep stops. Preset route; waypoint editing unavailable in this mode.");
             }
             if (current == null)
@@ -345,7 +345,7 @@ namespace QuadControl.Viewer
             Set("mode", forest
                 ? $"{(worldDisplay.Scene.forest.level == 1 ? "Irregular sparse trees" : worldDisplay.Scene.forest.level == 2 ? "Mixed-density tree clusters" : worldDisplay.Scene.forest.level == 3 ? "Turns and dead ends" : "Three inspections and return home")}. Feedback: {current.observation_source}; body: Python plant truth. Solid trunks + canopies. Debug: sensed voxels and safety bounds."
                 : observedMap
-                ? "Sensor-observed map navigation / recorded Python plant states. Red: truth audit only; blue: observed voxels; amber: committed path. Ideal depth 120° / 4 m."
+                ? "Sensor-observed map navigation / recorded Python plant states. Red: truth audit only; blue: observed voxels; amber: committed path. Ideal depth 120掳 / 4 m."
                 : !string.IsNullOrEmpty(current.world_sha256)
                 ? "Known-map static obstacle navigation / recorded Python plant states. "
                     + (current.observation_source == "ESTIMATED" ? "Estimated feedback with simulated aiding. " : "Truth feedback. ")
@@ -364,14 +364,16 @@ namespace QuadControl.Viewer
                 Set("mode", "LIVE AUTONOMOUS FLIGHT / L2 forest. Python runs noisy sensor estimation, observed-map planning and flight control. Pause holds simulation time; Reset starts a new simulation.");
             Set("position", current.position_valid ? VectorText(current.position_enu_m) : "NOT RECORDED");
             if (rolling) Set("mode", current.rolling_planner.Curved
-                ? "LIVE AUTONOMOUS FLIGHT / OPTIONAL CURVE ROLLING. Python plant and clock; estimated feedback and observed-map planning."
+                ? (current.rolling_planner.SpeedTier
+                    ? "LIVE AUTONOMOUS FLIGHT / L1 near-1 m/s preset. Python plant and clock; estimated feedback and 6 m simulated depth."
+                    : "LIVE AUTONOMOUS FLIGHT / OPTIONAL CURVE ROLLING. Python plant and clock; estimated feedback and observed-map planning.")
                 : "LIVE AUTONOMOUS FLIGHT / OPTIONAL COLLINEAR ROLLING. Python owns physics, clock and control; Unity displays committed states.");
             Set("velocity", current.velocity_valid ? VectorText(current.velocity_enu_mps) : "NOT RECORDED");
             double[] q = current.attitude_wxyz;
             double roll = Math.Atan2(2 * (q[0] * q[1] + q[2] * q[3]), 1 - 2 * (q[1] * q[1] + q[2] * q[2]));
             double pitch = Math.Asin(Math.Max(-1, Math.Min(1, 2 * (q[0] * q[2] - q[3] * q[1]))));
             double yaw = Math.Atan2(2 * (q[0] * q[3] + q[1] * q[2]), 1 - 2 * (q[2] * q[2] + q[3] * q[3]));
-            Set("attitude", $"{roll * 180 / Math.PI:F2}°   {pitch * 180 / Math.PI:F2}°   {yaw * 180 / Math.PI:F2}°");
+            Set("attitude", $"{roll * 180 / Math.PI:F2}掳   {pitch * 180 / Math.PI:F2}掳   {yaw * 180 / Math.PI:F2}掳");
             string navigation = string.IsNullOrEmpty(current.scenario_id) ? ""
                 : $"Task: {current.scenario_id} / {current.mission_state}\n"
                   + (current.reference_enu_m != null && current.reference_enu_m.Length == 3
