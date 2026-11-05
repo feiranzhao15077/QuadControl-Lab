@@ -57,6 +57,8 @@ class SpeedCurveMission(ForwardCurveMission):
             protocol["horizontal_feedforward"] = self.horizontal_feedforward
         if "vertical_reference_limits" in tier:
             protocol["vertical_reference_limits"] = tier["vertical_reference_limits"]
+        if "horizontal_tracking_gains" in tier:
+            protocol["horizontal_tracking_gains"] = tier["horizontal_tracking_gains"]
         protocol.update(protocol_id=tier["protocol_id"], reachable=[case], curve_speed_experiment=task)
         if task["layout"] == "open":
             FullMission.__init__(self, case, protocol, True, base)

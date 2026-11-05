@@ -81,6 +81,10 @@ def run_scenario(
                 **mission.protocol.get("reference_limit_overrides", {}),
             },
         }
+        if "horizontal_tracking_gains" in mission.protocol:
+            gains = mission.protocol["horizontal_tracking_gains"]
+            protocol["outer"] = {**protocol["outer"], "horizontal_kp": gains["kp"],
+                                 "horizontal_kd": gains["kd"]}
     estimated_protocol = None
     if estimated:
         estimated_protocol = json.loads(

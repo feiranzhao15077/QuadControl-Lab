@@ -153,6 +153,10 @@ def audit(path, tier, task, continuous, sight):
     assert protocol.get("horizontal_feedforward") == tier.get("horizontal_feedforward")
     assert protocol.get("vertical_reference_limits") == tier.get("vertical_reference_limits")
     assert protocol.get("tracking_retry") == tier.get("tracking_retry")
+    assert protocol.get("horizontal_tracking_gains") == tier.get("horizontal_tracking_gains")
+    if gains := tier.get("horizontal_tracking_gains"):
+        assert m["protocol"]["outer"]["horizontal_kp"] == gains["kp"]
+        assert m["protocol"]["outer"]["horizontal_kd"] == gains["kd"]
     states = samples(path)
     assert len(states) == m["sample_count"]
     assert np.linalg.norm(states[:, 1:], axis=1).max() <= m["protocol"]["gates"]["maximum_speed_mps"]
@@ -204,7 +208,8 @@ def audit(path, tier, task, continuous, sight):
     else:
         assert max((x["maximum_heading_change_deg"] for x in turns), default=0.) >= gates["minimum_turn_degrees"]
         assert cruise_peak >= gates["minimum_cruise_physical_speed_mps"]
-        assert active >= 1
+        if "continuity_reference" not in tier:
+            assert active >= 1
         assert m["metrics"]["arrival_speed_mps"] <= m["protocol"]["gates"]["arrival_speed_mps"]
         audit_physics(path)
     result = {"status": "PASS", "manifest": str(path), "manifest_sha256": sha(path),
@@ -219,8 +224,9 @@ def audit(path, tier, task, continuous, sight):
                                                e["kind"] == "rolling_attempt" and not e["accepted"])),
             "deadline_fallbacks": [e for e in events if timeout_event(e)
                                    or e.get("outcome") == "ACTIVE_CURVE_TIMEOUT_KEEP_PRIOR"]}
-    if "tracking_retry" in tier:
-        retries = audit_tracking_retries(path, protocol, events, tier["tracking_retry"])
+    if "continuity_reference" in tier:
+        policy = tier.get("tracking_retry")
+        retries = audit_tracking_retries(path, protocol, events, policy) if policy else []
         baseline = tier["continuity_reference"]
         baseline_path = Path(baseline["manifest"])
         assert sha(baseline_path) == baseline["manifest_sha256"]
@@ -237,7 +243,8 @@ def audit(path, tier, task, continuous, sight):
         result["continuity_comparison"] = {"reference": baseline, "original_sim_s": before_s,
                                            "original_holds": previous_holds, "candidate_holds": holds,
                                            "accepted_retries": accepted, "retries": retries}
-        if not (accepted and holds["total_s"] < previous_holds["total_s"] and result["sim_s"] < before_s):
+        if ((policy and not accepted) or active < tier.get("minimum_active_splices", 1)
+                or holds["total_s"] >= previous_holds["total_s"] or result["sim_s"] >= before_s):
             result["status"] = "FAIL_CONTINUITY_TARGET"
     return result
 
