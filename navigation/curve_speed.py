@@ -9,6 +9,7 @@ import numpy as np
 from navigation.braking_sight import LimitedFrontCamera
 from navigation.curve_certificate import CurveSegment
 from navigation.curve_mission import CurveCoordinator, CurveMission
+from navigation.curve_runway import RunwayCurveNavigator
 from navigation.forest import ForestMission
 from navigation.forest import configuration as forest_configuration
 from navigation.forward_curve import SOURCE, ForwardCurveMission
@@ -59,6 +60,15 @@ class SpeedCurveMission(ForwardCurveMission):
             protocol["vertical_reference_limits"] = tier["vertical_reference_limits"]
         if "horizontal_tracking_gains" in tier:
             protocol["horizontal_tracking_gains"] = tier["horizontal_tracking_gains"]
+        runway = tier.get("runway")
+        if runway is not None:
+            if task["layout"] != "open" or "tracking_retry" in tier:
+                raise ValueError("The runway envelope is restricted to the open fixture")
+            protocol["runway"] = runway
+            protocol["sensor"]["range_m"] = runway["sensor_range_m"]
+            for key in ("stop_duration_s", "stop_distance_m", "stop_deadline_s"):
+                protocol["mission"][key] = runway[key]
+            protocol["flight_gate_overrides"]["reference_speed_mps"] = tier["reference_speed_mps"]
         protocol.update(protocol_id=tier["protocol_id"], reachable=[case], curve_speed_experiment=task)
         if task["layout"] == "open":
             FullMission.__init__(self, case, protocol, True, base)
@@ -70,6 +80,8 @@ class SpeedCurveMission(ForwardCurveMission):
         self.fault_at = None
         camera_role = sight["roles"]["sight_nominal"]
         self.front = sight["front"]
+        if runway is not None:
+            self.front = {**self.front, "camera": {**self.front["camera"], "range_m": runway["sensor_range_m"]}}
         self.delay_s = camera_role["transport_delay_s"]
         self.stride = round(self.front["period_s"] / .001)
         if abs(self.stride * .001 - self.front["period_s"]) > 1e-12:
@@ -89,6 +101,8 @@ class SpeedCurveMission(ForwardCurveMission):
         if retry is not None:
             navigator_class, options = TrackingRetryNavigator, {"tracking_retry": retry}
             protocol["tracking_retry"] = retry
+        elif runway is not None:
+            navigator_class, options = RunwayCurveNavigator, {"runway": runway}
         self.navigator = navigator_class(
             old.protocol, case["start_m"], case["goal_m"], old.source, old.plan.limits,
             rolling=tier["rolling"], curve_settings=tier["rolling"], settings=continuous["settings"],

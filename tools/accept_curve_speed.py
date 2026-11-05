@@ -137,6 +137,14 @@ def audit(path, tier, task, continuous, sight):
     if not task["inject_stale_depth"]:
         assert m["status"] == "COMPLETED", m["reason"]
     protocol = m["known_map_protocol"]
+    runway = tier.get("runway")
+    assert protocol.get("runway") == runway
+    if runway:
+        assert protocol["sensor"]["range_m"] == runway["sensor_range_m"]
+        for key in ("stop_duration_s", "stop_distance_m", "stop_deadline_s"):
+            assert protocol["mission"][key] == runway[key]
+        front = sight["front"]
+        sight = {**sight, "front": {**front, "camera": {**front["camera"], "range_m": runway["sensor_range_m"]}}}
     assert m["dt_physics_s"] == .001 and m["physical_state_authority"] == "FORMAL_PYTHON_PLANT"
     assert set(m["accepted_controller_sources"]) == {"ESTIMATED"}
     assert m["observed_navigation"]["truth_geometry_input"] == "ABSENT_FROM_NAVIGATOR_INTERFACE"
@@ -165,9 +173,14 @@ def audit(path, tier, task, continuous, sight):
         events.append(event)
         if event["kind"] == "curve_plan_committed":
             proof = event["proof"]
+            assert proof["stop_duration_s"] == protocol["mission"]["stop_duration_s"]
             verified = {"sha256": proof["certificate_sha256"], "audit": verify(space, proof, limits)}
             if tier.get("report_reference_stop_displacement"):
                 verified["reference_stop_displacement_bound_m"] = reference_stop_displacement_bound(proof)
+            if runway:
+                assert event["runway"] is True
+                assert (verified["reference_stop_displacement_bound_m"]
+                        + 2 * protocol["tracking_budget_m"] <= runway["stop_distance_m"])
             proofs.append(verified)
         if event["kind"] == "mission_fault" and task["inject_stale_depth"]:
             assert prior is not None
@@ -206,9 +219,10 @@ def audit(path, tier, task, continuous, sight):
                 "curve_certificate_sha256"]
             stop["trigger_estimated_speed_mps"] = context["estimate_speed_mps"]
     else:
-        assert max((x["maximum_heading_change_deg"] for x in turns), default=0.) >= gates["minimum_turn_degrees"]
+        if not runway:
+            assert max((x["maximum_heading_change_deg"] for x in turns), default=0.) >= gates["minimum_turn_degrees"]
         assert cruise_peak >= gates["minimum_cruise_physical_speed_mps"]
-        if "continuity_reference" not in tier:
+        if not runway and "continuity_reference" not in tier:
             assert active >= 1
         assert m["metrics"]["arrival_speed_mps"] <= m["protocol"]["gates"]["arrival_speed_mps"]
         audit_physics(path)
@@ -224,6 +238,30 @@ def audit(path, tier, task, continuous, sight):
                                                e["kind"] == "rolling_attempt" and not e["accepted"])),
             "deadline_fallbacks": [e for e in events if timeout_event(e)
                                    or e.get("outcome") == "ACTIVE_CURVE_TIMEOUT_KEEP_PRIOR"]}
+    if runway:
+        committed, = [e for e in events if e["kind"] == "curve_plan_committed"]
+        proof = committed["proof"]
+        start_s, end_s = proof["start_s"], proof["start_s"] + proof["duration_s"]
+        start, end = np.asarray(proof["controls_enu_m"])[[0, -1]]
+        leg_m = float(np.linalg.norm(end - start))
+        assert leg_m >= runway["minimum_certified_leg_m"]
+        probes = [e for e in events if e["kind"] == "front_depth_gate"]
+        assert probes and all(e["outcome"] == "MEASURED_FORWARD_PROBE" for e in probes)
+        if stop is not None:
+            assert 0 <= stop["time_s"] - probes[-1]["time_s"] <= sight["front"]["period_s"] + 1e-10
+        actual = states[(states[:, 0] >= start_s) & (states[:, 0] < end_s), 1:3]
+        fast = np.linalg.norm(actual, axis=1) >= runway["sustained_speed_mps"]
+        edges = np.flatnonzero(np.diff(np.r_[False, fast, False]))
+        sustained = float((edges[1::2] - edges[::2]).max(initial=0) * m["dt_physics_s"])
+        if stop is None:
+            assert sustained >= runway["minimum_sustained_s"]
+        result["runway"] = {
+            "leg_m": leg_m, "reference_duration_s": proof["duration_s"],
+            "sustained_speed_threshold_mps": runway["sustained_speed_mps"],
+            "longest_sustained_s": sustained, "front_probe_count": len(probes),
+            "required_forward_m": [min(e["required_forward_m"] for e in probes),
+                                   max(e["required_forward_m"] for e in probes)],
+        }
     if "continuity_reference" in tier:
         policy = tier.get("tracking_retry")
         retries = audit_tracking_retries(path, protocol, events, policy) if policy else []
