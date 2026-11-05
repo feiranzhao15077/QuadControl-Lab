@@ -66,6 +66,8 @@ class SpeedCurveMission(ForwardCurveMission):
                 raise ValueError("The runway envelope is restricted to the open fixture")
             protocol["runway"] = runway
             protocol["sensor"]["range_m"] = runway["sensor_range_m"]
+            if "scan_resolution" in runway:
+                protocol["sensor"].update(runway["scan_resolution"])
             for key in ("stop_duration_s", "stop_distance_m", "stop_deadline_s"):
                 protocol["mission"][key] = runway[key]
             protocol["flight_gate_overrides"]["reference_speed_mps"] = tier["reference_speed_mps"]

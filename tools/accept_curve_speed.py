@@ -141,6 +141,8 @@ def audit(path, tier, task, continuous, sight):
     assert protocol.get("runway") == runway
     if runway:
         assert protocol["sensor"]["range_m"] == runway["sensor_range_m"]
+        for key, value in runway.get("scan_resolution", {}).items():
+            assert protocol["sensor"][key] == value
         for key in ("stop_duration_s", "stop_distance_m", "stop_deadline_s"):
             assert protocol["mission"][key] == runway[key]
         front = sight["front"]
