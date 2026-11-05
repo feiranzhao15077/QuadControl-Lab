@@ -2,11 +2,20 @@
 
 | Field | Value |
 | --- | --- |
-| **Status** | Draft Pending Review |
+| **Decision status** | Draft Pending Review; not retroactively ratified |
+| **Implementation status** | Field-level contract and complete-only `ObservationAdapter` implemented |
 | **Phase** | Phase 6-6-4-c contract correction |
 | **Decision type** | Observation contract extension |
 | **Implementation scope** | Contract and adapter semantics only |
-| **Estimator implementation** | Not authorized |
+| **Original scope** | This proposal did not authorize an estimator; later phases implemented one separately |
+
+The decision status and implementation status are separate. As of 2026-09-24,
+`core/contracts/observation.py` implements field validity and aggregate validity,
+`core/contracts/observation_adapter.py` retains the complete-only behavior described
+here, and `core/contracts/consumer_observation_adapter.py` separately implements the
+D-068 attitude-only consumer boundary. The minimal estimator and the standalone
+estimated inner-loop assembly also exist. None of those implementations proves an
+`ESTIMATED` formal-plant flight run. See [D-069](D-069-estimated-attitude-formal-plant-boundary.md).
 
 ## 🧭 1. Context
 
@@ -69,12 +78,18 @@ declare partial estimates without changing `QuadState` or fabricating state sema
 
 ### 2.1 Field semantics
 
+`VALID` means that this observation source supplies a usable value for the named
+field. It does not mean "estimated": `IDEAL_BENCHMARK` supplies explicitly labelled
+truth, while `ESTIMATED` supplies an estimate. Whether the observation satisfies a
+particular consumer is a separate check against that consumer's required fields
+under D-068.
+
 | Field | `VALID` means | `INVALID` means |
 | --- | --- | --- |
-| `position` | Current provider supplies an estimated position | No position estimate is available |
-| `velocity` | Current provider supplies an estimated velocity | No velocity estimate is available |
-| `attitude` | Current provider supplies an estimated quaternion | Attitude is unavailable or unusable |
-| `angular_velocity` | Current provider supplies an estimated body rate | Body rate is unavailable or unusable |
+| `position` | Source supplies usable position | Position unavailable or unusable |
+| `velocity` | Source supplies usable velocity | Velocity unavailable or unusable |
+| `attitude` | Source supplies usable attitude quaternion | Attitude unavailable or unusable |
+| `angular_velocity` | Source supplies usable body angular velocity | Body rate unavailable or unusable |
 
 The numeric `QuadState` carrier values for fields marked `INVALID` have no observation
 semantics. They are not estimates, and consumers must not use them.
@@ -101,9 +116,10 @@ The contract forbids:
 - reusing an old field without an explicit validity and freshness policy;
 - automatically switching an `ESTIMATED` observation to `IDEAL_BENCHMARK`;
 - making the adapter infer validity from numeric values;
-- using a partial state as a complete `ControllerPipeline` input.
+- using a partial state as a complete `ControllerPipeline` input without a
+  consumer-specific validity decision.
 
-The adapter exposes `controller_state` only when aggregate validity is true and every
+The complete-only `ObservationAdapter` exposes `controller_state` only when aggregate validity is true and every
 field is `VALID`. For a partial observation it preserves metadata and returns no state
 for the controller boundary. No field is completed by the adapter.
 
@@ -121,7 +137,7 @@ The allowed meanings are now:
 | --- | --- |
 | `None` | No observation payload exists yet, typically during initialization |
 | Full observation | `validity=True`; all field-validity values are `VALID` |
-| Partial observation | `validity=False`; at least one field is `INVALID` and no controller state may be exposed |
+| Partial observation | `validity=False`; at least one field is `INVALID`; the complete-only adapter exposes no controller state |
 | Invalid observation | `validity=False`; provider declares the available payload unusable |
 
 The provider still owns measurement-to-observation transformation, may retain private
@@ -205,18 +221,23 @@ estimator, controller connection, or sensor-feedback experiment.
 
 ### Deferred decisions
 
-- whether an attitude-specific controller boundary should later consume partial state;
+- whether an attitude-specific controller boundary should later consume partial state
+  (resolved in implementation by D-068's consumer-scoped adapter);
 - how a future estimator obtains position and velocity;
-- stale policy for individual fields;
-- controller action for partial or invalid observations;
-- estimator implementation and bias/covariance reporting.
+- stale policy for individual fields (still open; D-069 freezes whole-observation
+  freshness for the first formal-plant experiment only);
+- controller action for partial or invalid observations (D-069 freezes fail-fast
+  rejection for the first formal-plant experiment only);
+- further estimator and bias/covariance reporting.
 
 ## 🛑 10. Status and scope gate
 
-**D-067 status: Draft Pending Review.**
+**D-067 decision status: Draft Pending Review.** Its field-validity contract is
+already implemented; this document has not been retroactively approved.
 
-This proposal authorizes only the observation contract extension and its tests. It does
-not authorize:
+The original proposal scoped only the observation contract extension and its tests.
+The following list records what that proposal did not authorize at the time; it is
+not a claim that later phases never implemented those items:
 
 - `estimation/**` implementation;
 - EKF or any estimator;

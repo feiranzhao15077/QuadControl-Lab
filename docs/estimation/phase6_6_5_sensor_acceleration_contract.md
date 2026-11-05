@@ -14,11 +14,13 @@ an `ESTIMATED` observation provider can be placed in the formal simulation runne
 | **Frozen** | Sensor models produce `ImuMeasurement`, not `QuadState` |
 | **Frozen** | Estimators consume measurements and produce observations |
 | **Frozen** | Estimators do not read truth or reimplement dynamics |
-| **Design** | How the committed-state acceleration context reaches a future sensor boundary |
+| **Design frozen by D-069** | Immutable context carries committed state, previous held input, timestamp, and world acceleration |
 | **Not implemented** | Scheduler callback changes, runner wiring, and dynamic estimated feedback |
 
-No sensor implementation is changed by this document. It defines the future handoff only;
-it does not authorize `ESTIMATED` closed-loop control.
+No sensor implementation is changed by this document. The later
+[D-069 architecture decision](../architecture/D-069-estimated-attitude-formal-plant-boundary.md)
+freezes the handoff, initialization, and freshness rules for the first formal-plant
+experiment. Runtime wiring remains unimplemented.
 
 ## 🎯 2. Required physical meaning
 
@@ -81,8 +83,11 @@ acceleration context stop at the sensor model. After measurement creation:
 ImuMeasurement -> estimator/provider -> ControllerObservation
 ```
 
-No estimator or observation adapter may request `QuadState`, `Wrench`, rotor state, or a
-dynamics derivative.
+No estimator or observation adapter may request the plant-truth `QuadState`, a plant
+`Wrench`, rotor state, or a dynamics derivative. The observation contract may use
+`QuadState` as a structural carrier: the estimator may output estimated fields in
+that carrier, and the adapter may inspect its observation fields and validity.
+Those permissions do not grant access to plant truth or dynamics inputs.
 
 ## ⚙️ 4. Source and ownership rules
 
@@ -139,24 +144,27 @@ The scheduler remains the only owner of sample timing. Sensor bias advancement, 
 enabled, occurs once at its explicit sensor-state boundary and never inside an RK4
 derivative callback.
 
-## 🧩 6. Context candidate for future implementation
+## 🧩 6. Context transport for future implementation
 
-The future implementation needs a runner-owned context with at least these values:
+The future implementation needs a runner-owned immutable context with at least these values:
 
 | Field | Required meaning | Owner |
 | --- | --- | --- |
 | `state` | Read-only committed `QuadState` at `t_k` | Scheduler |
 | `acceleration_world_mps2` | Read-only World ENU acceleration at `t_k` | Dynamics/plant boundary |
 | `time_s` | Exact `SimulationClock` timestamp | Scheduler |
-| `held_plant_input` | Input used to evaluate the committed acceleration | Plant/scheduler boundary |
+| `sample_step_index` | Integer physics step index of this sensor event | Scheduler |
+| `previous_held_plant_input` | Input held over `[t_(k-1), t_k)`, or the explicit initial input at `t_0` | Plant/scheduler boundary |
 
-This is a design candidate, not a request to add a new production type in Phase 6-6-5-c.
-The context may instead be transported through an explicitly reviewed callback signature
-if that preserves the same ownership and timing semantics.
+The context is frozen as the transport design by D-069. This historical Phase 6-6-5
+document did not add a production type; the implementation still needs to choose a
+concrete internal name and representation without growing positional callback arguments.
 
-At `t_0`, the assembly must define an explicit initial held-input rule. It may not infer
-the input from a future controller update, use an RK4 stage, or silently substitute a
-wall-clock or zero-acceleration assumption for a dynamic run.
+At `t_0`, D-069 first purely constructs the initial `PlantInput` from the explicit
+initial rotor/actuator state, then purely evaluates dynamics at `x_0, t_0` using
+that input. Neither operation integrates, advances actuator state, produces a
+controller output, or creates a hidden physics step. The input may not be inferred
+from the first controller update, an RK4 stage, or a zero-acceleration assumption.
 
 ## 🚫 7. Prohibited shortcuts
 
@@ -177,13 +185,17 @@ feedback integration.
 
 ## 🔍 8. Implementation gate and test plan
 
-Before implementation, the following choices must be reviewed:
+The earlier open choices now have these D-069 resolutions; implementation remains
+subject to human review:
 
-1. the exact transport for committed acceleration and held plant input
-2. the initial `t_0` acceleration/input rule
-3. whether the scheduler sensor callback signature changes
-4. the explicit failure result when acceleration context is unavailable or non-finite
-5. the interaction with provider initialization and stale observation policy
+1. Transport a coherent immutable simulation/sensor context containing committed
+   state, previous held input, simulation time, and world acceleration.
+2. Evaluate `t_0` acceleration from explicit initial rotor/actuator state before
+   controller output exists.
+3. Do not proliferate scheduler callback parameters; choose a context boundary.
+4. Reject unavailable, non-finite, or inconsistent context before sensor sampling.
+5. Apply D-069's fail-fast initialization, freshness, and source policy before
+   controller and plant updates.
 
 Future tests should prove:
 

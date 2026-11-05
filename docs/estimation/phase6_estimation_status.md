@@ -2,16 +2,16 @@
 
 | Field | Value |
 | --- | --- |
-| **Phase** | Phase 6-6-6-d consumer validity contract implementation |
-| **Status** | Consumer requirements and pure satisfaction check implemented; adapter and benchmark remain unchanged |
+| **Phase** | Phase 6-6-7c implementation; D-069 formal-plant design freeze |
+| **Status** | Estimated observation reaches the attitude/rate controller in a fixed-state harness; formal estimated plant feedback remains unimplemented |
 | **Current observation source** | `IDEAL_BENCHMARK` in the formal V1 runner |
 | **Estimator source** | `ESTIMATED`, partial observation only |
-| **Controller connection** | Not implemented |
+| **Controller connection** | Implemented for the standalone attitude/rate path; not connected to the formal plant |
 
 ## 🧭 Current boundary
 
-The implemented estimation path is contract-complete but intentionally not connected to
-the formal controller loop:
+The implemented estimated path reaches the unchanged attitude/rate controller through
+`ConsumerObservationAdapter`, but it does not integrate the formal plant:
 
 ```mermaid
 flowchart LR
@@ -20,8 +20,9 @@ flowchart LR
 
     imu[ImuMeasurement] --> estimator[MinimalAttitudeEstimator]
     estimator --> estimated[ControllerObservation<br/>ESTIMATED<br/>partial validity]
-    estimated --> adapter[ObservationAdapter]
-    adapter --> blocked[Controller connection<br/>not enabled]
+    estimated --> adapter[ConsumerObservationAdapter<br/>ATTITUDE_INNER_LOOP]
+    adapter --> inner_controller[Attitude and rate controller]
+    inner_controller --> blocked[Formal estimated plant feedback<br/>not enabled]
 
     truth[Committed true QuadState] --> benchmark[ControllerObservation<br/>IDEAL_BENCHMARK<br/>all fields valid]
     benchmark --> v1_adapter[ObservationAdapter]
@@ -33,9 +34,9 @@ flowchart LR
     classDef deferred fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d
 
     class imu measurement
-    class estimator,estimated estimated
-    class truth,benchmark benchmark
-    class adapter,v1_adapter,v1_controller,blocked deferred
+    class estimator,estimated,adapter,inner_controller estimated
+    class truth,benchmark,v1_adapter,v1_controller benchmark
+    class blocked deferred
 ```
 
 The two sources are deliberately not interchangeable:
@@ -43,11 +44,12 @@ The two sources are deliberately not interchangeable:
 | Source | Field validity | Meaning | Current use |
 | --- | --- | --- | --- |
 | `IDEAL_BENCHMARK` | position, velocity, attitude, angular velocity all `VALID` | Explicit committed-truth benchmark observation | Formal V1 runner |
-| `ESTIMATED` | attitude and angular velocity `VALID`; position and velocity `INVALID` | Minimal IMU-derived partial estimate | Contract and boundary tests only |
+| `ESTIMATED` | attitude and angular velocity `VALID`; position and velocity `INVALID` | Minimal IMU-derived partial estimate | Standalone attitude inner-loop assembly, without state integration |
 
 `ControllerObservation.state` remains a `QuadState` structural carrier. For an estimated
-partial observation, invalid carrier fields are not estimates and are blocked by the
-adapter from reaching a controller.
+partial observation, invalid carrier fields are not estimates. The complete-only
+`ObservationAdapter` blocks the carrier; `ConsumerObservationAdapter` may expose it
+only to the attitude/rate consumer after checking its required fields.
 
 ## ✅ Completed
 
@@ -69,6 +71,9 @@ adapter from reaching a controller.
 - Consumer validity contract: provider `FieldValidity` is evaluated against explicit consumer requirements
 - `ATTITUDE_INNER_LOOP` and `FULL_STATE_OUTER_LOOP` requirement profiles
 - Pure `observation_satisfies()` decision without source fallback or field filling
+- `ConsumerObservationAdapter` with explicit consumer-scoped acceptance
+- Estimated observation path reaching the existing attitude/rate controller
+- Fixed-state comparison harness recording `state_was_integrated=False`
 
 Relevant implementation commits:
 
@@ -85,18 +90,11 @@ fb36f3a  feat(contracts): add field-level observation validity
 - EKF or UKF
 - General sensor fusion
 - GPS, magnetometer, or barometer integration
-- Estimator-to-controller connection
-- Replacing `IDEAL_BENCHMARK` in the formal runner
-- Estimator closed-loop experiments
-- Formal provider composition in the runner
-- Runtime switching between observation paths
-- Runner integration
-- Controller integration
-- Estimated closed-loop execution
-- ControllerPipeline integration
-- Estimated closed-loop control
-- Consumer-aware `ObservationAdapter` acceptance
-- Estimated inner-loop controller integration
+- `ESTIMATED` feedback driving the formal plant
+- Dynamic IMU acceleration context and explicit initial held input in the runner
+- Formal-runner freshness/source/field rejection policy
+- Persisted estimated formal-plant experiment artifacts
+- Runtime switching between observation paths (excluded by D-069)
 - Controller retuning or gain changes
 
 ## 🔒 Audit conclusions
@@ -110,22 +108,23 @@ The current estimator satisfies the intended boundary:
 - it does not import `simulation`, `experiments`, or `controllers`;
 - `ObservationAdapter` does not supplement invalid fields;
 - the existing V1 benchmark remains unchanged;
-- the composition root, not a provider or estimator, owns construction and injection of
-  the sensor, provider/estimator, and adapter graph;
+- the experiments assembly layer combines sensor, estimator, provider, adapter,
+  controller, and plant; the provider composition root selects and injects the
+  provider/estimator but does not independently construct the entire graph;
 - `IDEAL_BENCHMARK` and `ESTIMATED` are mutually exclusive assembly-time paths, and
   estimated failure never falls back to the benchmark path.
 - The composition skeleton injects the estimator into the estimated provider; the provider
   does not create a sensor or controller.
-- The standalone production-path harness is the only component that connects truth to
-  `IdealImu`; the estimator and estimated provider receive measurements only.
+- The standalone estimated inner-loop assembly passes truth only to `IdealImu`;
+  the estimator and estimated provider receive measurements only.
 
-Passing these audits proves provenance and contract separation only. It does not prove
-full-state observability, estimator accuracy, controller performance, convergence, or
-flight readiness.
+These audits prove provenance, contract separation, and controller-boundary assembly.
+They do not prove formal-plant estimated-feedback performance, full-state
+observability, convergence, or flight readiness.
 
-The consumer validity contract is implemented, but the current `ObservationAdapter`
-still rejects partial observations. No estimator replacement or closed-loop connection
-is authorized by this status document.
+The complete-only `ObservationAdapter` still rejects partial observations. The newer
+`ConsumerObservationAdapter` accepts a partial observation for `ATTITUDE_INNER_LOOP`
+when its required fields are valid. The formal V1 runner remains benchmark-only.
 
 ## 🔗 Integration status
 
@@ -137,6 +136,7 @@ is authorized by this status document.
 - `ESTIMATED` provenance and partial field-validity propagation
 - Deterministic replay and timestamp-boundary checks
 - Explicit separation from the existing benchmark provider
+- Consumer-scoped adapter and standalone attitude/rate controller connection
 
 ## 🧩 Consumer validity design
 
@@ -148,22 +148,23 @@ loop.
 The D-068 boundary now has an implemented pure contract separating provider field
 validity from consumer requirements. A partial ESTIMATED observation satisfies the
 ATTITUDE_INNER_LOOP requirement when attitude and angular velocity are valid, but its
-aggregate observation validity remains False. The current adapter still rejects partial
-observations under D-067; no controller-facing runtime semantics have been changed.
+aggregate observation validity remains False. The consumer-scoped adapter and
+standalone controller path are implemented; the complete-only D-067 adapter retains
+its original behavior.
 
-The proposed design is documented in
+The historical design is documented in
 [phase6_6_6_consumer_validity_design.md](phase6_6_6_consumer_validity_design.md) and
-[D-068-proposal.md](../architecture/D-068-proposal.md). Both remain pending review.
+[D-068-proposal.md](../architecture/D-068-proposal.md). Their decision review remains
+pending despite later implementation. The first formal-plant boundary is frozen in
+[D-069](../architecture/D-069-estimated-attitude-formal-plant-boundary.md).
 
 ### ⏳ Not done
 
-- Controller integration
-- Flight closed loop
+- Estimated feedback driving the formal plant
 - Full-state estimation
-- Replacing `IDEAL_BENCHMARK` in the formal runner
-- Provider composition and runner integration
-- Estimated closed-loop control
+- Dynamic sensor context and freshness gate in the formal runner
+- Estimated formal-plant comparison and persisted results
 
-The standalone pipeline is an independent contract verification chain. It does not call
-`ControllerPipeline`, advance a simulation, modify a `QuadState` input, or authorize
-Phase 6-6-5.
+The standalone attitude path does call `ControllerPipeline`, but its comparison
+harness does not advance a simulation state. It cannot be cited as formal-plant
+estimated-feedback evidence.
