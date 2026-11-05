@@ -18,6 +18,7 @@ import numpy as np
 from navigation.benchmark import run_scenario
 from navigation.continuous_curve import ROOT, SPEC as CONTINUOUS_SPEC
 from navigation.curve_speed import SpeedCurveMission
+from navigation.curve_sparse_safety import SparseSafetyMission
 from tools.accept_braking_sight import SPEC as SIGHT_SPEC
 from tools.accept_continuous_curve import audit_handoffs, cruise_holds, pva
 from tools.accept_curve_coverage import write
@@ -256,11 +257,16 @@ def audit(path, tier, task, continuous, sight):
             assert prior["certificate_sha256"] == event["retained_certificate_sha256"]
             denials.append({"time_s": event["time_s"], "retained_certificate_sha256": prior["certificate_sha256"],
                             "candidate_certificate_sha256": event["proof"]["certificate_sha256"],
-                            "audit": verify(space, event["proof"], limits)})
+                            "audit": (verify_runway_spans(space, event["proof"], limits,
+                                                          turn["turn_split_depth"], require_axis=False)
+                                      if "span_certificates" in event["proof"]
+                                      else verify(space, event["proof"], limits))})
         if event["kind"] == "mission_fault" and task["inject_stale_depth"]:
             assert prior is not None
             stop = audit_stop(path, m, event, prior, states, protocol["mission"],
-                              tier["gates"]["minimum_fault_entry_speed_mps"])
+                              tier["gates"]["minimum_turn_fault_entry_speed_mps"]
+                              if "fault_after_active_splice_s" in task
+                              else tier["gates"]["minimum_fault_entry_speed_mps"])
     assert proofs and len(proofs) == m["observed_navigation"]["rolling"]["curve_commits"]
     handoffs = audit_handoffs(path, continuous, m)
     active = m["observed_navigation"]["rolling"]["active_curve_splices"]
@@ -281,6 +287,23 @@ def audit(path, tier, task, continuous, sight):
     if task["inject_stale_depth"]:
         assert stop is not None
         injection, = [e for e in events if e["kind"] == "mission_fault_injection"]
+        if "fault_after_active_splice_s" in task:
+            accepted_turn, = [event for event in events if event["kind"] == "curve_plan_committed"
+                              and "prior_certificate_sha256" in event]
+            context = injection["context"]
+            assert active == 1 and len(proofs) == 2
+            assert context["certificate_sha256"] == accepted_turn["proof"]["certificate_sha256"]
+            scheduled = accepted_turn["time_s"] + task["fault_after_active_splice_s"]
+            assert context["scheduled_fault_s"] == scheduled
+            assert scheduled - 1e-10 <= stop["time_s"] < scheduled + protocol["sensor"]["period_s"] + 1e-10
+            assert context["curve_start_s"] == accepted_turn["time_s"]
+            fault_velocity = states[np.searchsorted(states[:, 0], stop["time_s"] - 1e-10), 1:3]
+            join_velocity = states[np.searchsorted(states[:, 0], accepted_turn["time_s"] - 1e-10), 1:3]
+            heading = float(np.degrees(np.arccos(np.clip(
+                fault_velocity @ join_velocity / (np.linalg.norm(fault_velocity) * np.linalg.norm(join_velocity)),
+                -1., 1.))))
+            assert heading >= tier["gates"]["minimum_fault_heading_change_deg"]
+            stop["heading_change_before_fault_deg"] = heading
         if "fault_trigger_estimated_speed_mps" in task:
             context = injection["context"]
             assert injection["time_s"] == stop["time_s"]
@@ -315,7 +338,8 @@ def audit(path, tier, task, continuous, sight):
                                    or e.get("outcome") == "ACTIVE_CURVE_TIMEOUT_KEEP_PRIOR"]}
     if runway:
         commits = [e for e in events if e["kind"] == "curve_plan_committed"]
-        assert len(commits) == (2 if turn and not denied and stop is None else 1)
+        turn_fault = "fault_after_active_splice_s" in task
+        assert len(commits) == (2 if turn and not denied and (stop is None or turn_fault) else 1)
         proof = commits[0]["proof"]
         start_s, end_s = proof["start_s"], proof["start_s"] + proof["duration_s"]
         start, end = np.asarray(proof["controls_enu_m"])[[0, -1]]
@@ -381,6 +405,25 @@ def audit(path, tier, task, continuous, sight):
                 retained["maximum_retained_tracking_error_m"] = float(max(retained_errors))
                 assert retained["maximum_retained_tracking_error_m"] <= protocol["tracking_budget_m"]
             result["denied_turn"] = retained
+    if reference := tier.get("nominal_reference"):
+        baseline = Path(reference["manifest"])
+        assert sha(baseline) == reference["manifest_sha256"]
+        expected_events = list(rows(baseline.with_name("events.jsonl")))
+        expected, = [e["proof"] for e in expected_events if e["kind"] == "curve_plan_committed"
+                     and "prior_certificate_sha256" in e]
+        proposed_sha = (denials[0]["candidate_certificate_sha256"] if denied else proofs[-1]["sha256"])
+        assert proposed_sha == expected["certificate_sha256"]
+        until = denials[0]["time_s"] if denied else stop["time_s"]
+        count = round(until / m["dt_physics_s"])
+        with path.with_name("samples.csv").open("rb") as actual, baseline.with_name("samples.csv").open("rb") as before:
+            pairs = zip(islice(actual, count + 1), islice(before, count + 1), strict=True)
+            compared = 0
+            for a, b in pairs:
+                assert a == b
+                compared += 1
+        assert compared == count + 1
+        result["nominal_comparison"] = {"physical_samples_identical": count, "until_s": until,
+                                         "identical_turn_certificate": proposed_sha}
     if "continuity_reference" in tier:
         policy = tier.get("tracking_retry")
         retries = audit_tracking_retries(path, protocol, events, policy) if policy else []
@@ -453,7 +496,8 @@ def main():
             path = Path(archived[identity]["manifest"])
         else:
             try:
-                mission = SpeedCurveMission(tier, task, base, continuous, sight)
+                mission_class = SparseSafetyMission if tier.get("sparse_safety") else SpeedCurveMission
+                mission = mission_class(tier, task, base, continuous, sight)
                 run_scenario(identity, estimated=True, mission=mission, output_root=folder,
                              measurement_noise=mission.protocol["measurement_noise"])
             except Exception:
