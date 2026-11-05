@@ -10,12 +10,14 @@ from navigation.braking_sight import LimitedFrontCamera
 from navigation.curve_certificate import CurveSegment
 from navigation.curve_mission import CurveCoordinator, CurveMission
 from navigation.curve_runway import RunwayCurveNavigator
+from navigation.curve_runway_limited import LimitedRunwayTurnNavigator
 from navigation.curve_runway_turn import RunwayTurnNavigator
 from navigation.forest import ForestMission
 from navigation.forest import configuration as forest_configuration
 from navigation.forward_curve import SOURCE, ForwardCurveMission
 from navigation.full_mission import FullMission
 from navigation.guarded_forest_development import configuration
+from navigation.mission import StopSegment
 from navigation.online import NavigationRejected
 from navigation.runtime_curve import PreparedCurveNavigator
 from navigation.screened_clearance import MODEL as CLEARANCE_MODEL, ScreenedContinuousAudit
@@ -38,6 +40,22 @@ class VerticalLimitedCurveCoordinator(CurveCoordinator):
             super()._move(step, target, phase)
         finally:
             plan.limits = cruise_limits
+
+    def begin_stop(self, step, state, reason):
+        current, reference = self.reference.at(step.time_s)
+        proof = self.nav.active_curve_proof
+        if isinstance(current, CurveSegment) and proof and "span_certificates" in proof:
+            stop = StopSegment.from_reference(step.time_s, self.settings["stop_duration_s"], reference)
+            covering = any(
+                part["accepted"] and part["start_s"] - 1e-10 <= step.time_s
+                <= part["start_s"] + part["duration_s"] + 1e-10
+                and np.all(stop.points >= part["center_low_enu_m"])
+                and np.all(stop.points <= part["center_high_enu_m"])
+                for part in proof["span_certificates"]
+            )
+            if not covering:
+                self.terminate(step, reason + ": STOP_OUTSIDE_RUNWAY_SPAN")
+        return super().begin_stop(step, state, reason)
 
 
 class SpeedCurveMission(ForwardCurveMission):
@@ -108,10 +126,10 @@ class SpeedCurveMission(ForwardCurveMission):
             navigator_class, options = RunwayCurveNavigator, {"runway": runway}
         continuous_settings = continuous["settings"]
         if turn := tier.get("runway_turn"):
-            if runway is None:
+            if runway is None or ("split_depth" in turn and "vertical_reference_limits" not in tier):
                 raise ValueError("A runway turn requires the open runway envelope")
             protocol["runway_turn"] = turn
-            navigator_class = RunwayTurnNavigator
+            navigator_class = LimitedRunwayTurnNavigator if "split_depth" in turn else RunwayTurnNavigator
             options.update(turn=turn, deny_turn=task.get("deny_turn", False))
             continuous_settings = {**continuous_settings, "maximum_lookahead_m": turn["maximum_lookahead_m"]}
         self.navigator = navigator_class(

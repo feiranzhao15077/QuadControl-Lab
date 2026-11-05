@@ -77,6 +77,11 @@ def audit_stop(path, m, fault, prior, states, settings, minimum_entry):
     points = np.array(fault["stop_control_points_enu_m"])
     assert np.max(np.abs(points - expected)) <= 1e-10
     assert np.all(points >= prior["center_low_enu_m"]) and np.all(points <= prior["center_high_enu_m"])
+    if "span_certificates" in prior:
+        assert any(part["start_s"] - 1e-10 <= t <= part["start_s"] + part["duration_s"] + 1e-10
+                   and np.all(points >= part["center_low_enu_m"])
+                   and np.all(points <= part["center_high_enu_m"])
+                   for part in prior["span_certificates"])
     index = np.searchsorted(states[:, 0], t - 1e-10)
     entry_speed = float(np.linalg.norm(states[index, 1:]))
     assert entry_speed >= minimum_entry
@@ -122,6 +127,35 @@ def reference_stop_displacement_bound(proof):
     restrictions = np.array([restrict_matrix(5, i / 8, (i + 1) / 8) for i in range(8)])
     patches = np.einsum("aij,jkd,blk->abild", restrictions, relative, restrictions)
     return float(np.linalg.norm(patches, axis=-1).max()) + 1e-9
+
+
+def verify_runway_spans(space, proof, limits, depth):
+    pieces = proof["span_certificates"]
+    assert proof["accepted"] and proof["reason"] == "FULL_VOLUME_COVERED"
+    assert len(pieces) == 2**depth
+    assert proof["map_revision"] == space.revision
+    assert proof["frame_sequences"] == [v.packet.sequence for v in space.evidence_views]
+    assert proof["original_envelope_radius_m"] == space.radius
+    identity = {k: v for k, v in proof.items() if k not in {"wall_s", "certificate_sha256"}}
+    assert hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(",", ":"), allow_nan=False)
+                          .encode()).hexdigest() == proof["certificate_sha256"]
+    controls = np.array(proof["controls_enu_m"])
+    duration = proof["duration_s"] / len(pieces)
+    assert np.count_nonzero(controls[0] - controls[-1]) == 1
+    audits = []
+    for i, part in enumerate(pieces):
+        u, v = i / len(pieces), (i + 1) / len(pieces)
+        assert part["start_s"] == proof["start_s"] + i * duration
+        assert part["duration_s"] == duration and part["stop_duration_s"] == proof["stop_duration_s"]
+        assert np.max(np.abs(restrict_matrix(5, u, v) @ controls - part["controls_enu_m"])) <= 1e-10
+        assert np.all(np.array(part["center_low_enu_m"]) >= proof["center_low_enu_m"])
+        assert np.all(np.array(part["center_high_enu_m"]) <= proof["center_high_enu_m"])
+        checked = verify(space, part, limits)
+        for key in limits:
+            assert checked["independent_motion_extrema"][key] <= proof["motion_bounds"][key] + 1e-10
+            assert checked["independent_brake_family_bounds"][key] <= proof["brake_family_bounds"][key] + 1e-10
+        audits.append(checked)
+    return {"status": "PASS", "continuous_parameter_partition": True, "spans": audits}
 
 
 def audit_tracking_retries(path, protocol, events, policy):
@@ -197,7 +231,9 @@ def audit(path, tier, task, continuous, sight):
         if event["kind"] == "curve_plan_committed":
             proof = event["proof"]
             assert proof["stop_duration_s"] == protocol["mission"]["stop_duration_s"]
-            verified = {"sha256": proof["certificate_sha256"], "audit": verify(space, proof, limits)}
+            certificate_audit = (verify_runway_spans(space, proof, limits, turn["split_depth"])
+                                 if "span_certificates" in proof else verify(space, proof, limits))
+            verified = {"sha256": proof["certificate_sha256"], "audit": certificate_audit}
             if tier.get("report_reference_stop_displacement"):
                 verified["reference_stop_displacement_bound_m"] = reference_stop_displacement_bound(proof)
             if runway:
@@ -268,7 +304,7 @@ def audit(path, tier, task, continuous, sight):
                                    or e.get("outcome") == "ACTIVE_CURVE_TIMEOUT_KEEP_PRIOR"]}
     if runway:
         commits = [e for e in events if e["kind"] == "curve_plan_committed"]
-        assert len(commits) == (2 if turn and not denied else 1)
+        assert len(commits) == (2 if turn and not denied and stop is None else 1)
         proof = commits[0]["proof"]
         start_s, end_s = proof["start_s"], proof["start_s"] + proof["duration_s"]
         start, end = np.asarray(proof["controls_enu_m"])[[0, -1]]
@@ -291,7 +327,7 @@ def audit(path, tier, task, continuous, sight):
             "required_forward_m": [min(e["required_forward_m"] for e in probes),
                                    max(e["required_forward_m"] for e in probes)],
         }
-        if turn and not denied:
+        if turn and not denied and stop is None:
             accepted = commits[-1]
             assert active == 1 and accepted["planning_wall_s"] <= sight["sight"]["active_planning_budget_s"]
             join = accepted["time_s"]
@@ -312,17 +348,28 @@ def audit(path, tier, task, continuous, sight):
             assert np.linalg.norm(np.array(m["final_state"][:3]) - end) <= protocol["tracking_budget_m"]
             assert np.linalg.norm(m["final_state"][3:6]) <= protocol["mission"]["stop_speed_mps"]
             assert spatial["braking_displacement_m"] <= runway["stop_distance_m"]
-            reference = Path(turn["straight_reference"]["manifest"])
-            assert sha(reference) == turn["straight_reference"]["manifest_sha256"]
-            count = round(end_s / m["dt_physics_s"]) + 1  # Include the CSV header.
-            with (path.with_name("samples.csv").open("rb") as actual,
-                  reference.with_name("samples.csv").open("rb") as expected):
-                for a, b in zip(islice(actual, count), islice(expected, count), strict=True):
-                    assert a == b
-            assert m["sample_count"] >= count - 1
-            result["denied_turn"] = {**denial, "old_end_s": end_s,
-                                     "physical_prefix_samples_identical": count - 1,
-                                     "hover_verified_at_s": fault["hover_verified_at_s"]}
+            retained = {**denial, "old_end_s": end_s, "hover_verified_at_s": fault["hover_verified_at_s"]}
+            if "straight_reference" in turn:
+                reference = Path(turn["straight_reference"]["manifest"])
+                assert sha(reference) == turn["straight_reference"]["manifest_sha256"]
+                count = round(end_s / m["dt_physics_s"]) + 1
+                with (path.with_name("samples.csv").open("rb") as actual,
+                      reference.with_name("samples.csv").open("rb") as expected):
+                    for a, b in zip(islice(actual, count), islice(expected, count), strict=True):
+                        assert a == b
+                assert m["sample_count"] >= count - 1
+                retained["physical_prefix_samples_identical"] = count - 1
+            else:
+                with path.with_name("samples.csv").open(newline="", encoding="utf-8") as stream:
+                    retained_errors = [
+                        np.linalg.norm(np.array([float(row[k]) for k in ("px", "py", "pz")])
+                                       - pva(proof, t)[0])
+                        for row in csv.DictReader(stream)
+                        if (t := float(row["sim_time_s"])) >= denial["time_s"] and t <= end_s
+                    ]
+                retained["maximum_retained_tracking_error_m"] = float(max(retained_errors))
+                assert retained["maximum_retained_tracking_error_m"] <= protocol["tracking_budget_m"]
+            result["denied_turn"] = retained
     if "continuity_reference" in tier:
         policy = tier.get("tracking_retry")
         retries = audit_tracking_retries(path, protocol, events, policy) if policy else []
