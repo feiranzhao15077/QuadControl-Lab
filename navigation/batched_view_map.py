@@ -2,12 +2,16 @@
 
 import numpy as np
 
-from navigation.free_volume import balls_in_view
+from navigation.prepared_free_volume import PreparedBeamVolume
 from navigation.observed_map import OCTANTS
 from navigation.screened_observed_map import ScreenedObservedMap
 
 
 class BatchedViewObservedMap(ScreenedObservedMap):
+    def __init__(self, protocol):
+        super().__init__(protocol)
+        self._beam_volume = PreparedBeamVolume(self.ul, self.uh, self.vl, self.vh)
+
     def _covered(self, low, high):
         if not len(low):
             return super()._covered(low, high)
@@ -88,6 +92,7 @@ class BatchedViewObservedMap(ScreenedObservedMap):
                 if not wanted.any():
                     continue
                 indices = remaining[wanted]
-                covered[indices] |= balls_in_view(camera[wanted], radii[indices], view.packet.free_radius_m,
-                                                  self.ul, self.uh, self.vl, self.vh)
+                covered[indices] |= self._beam_volume.balls_in_view(
+                    camera[wanted], radii[indices], view.packet.free_radius_m,
+                )
         return covered

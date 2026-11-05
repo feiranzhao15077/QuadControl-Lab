@@ -62,6 +62,7 @@ class ViewerRunwayNavigator(ApproachRunwayNavigator):
             return reject("ACTIVE_CURVE_TARGET_KEEP_PRIOR")
         decision["target_enu_m"] = target.tolist()
         deadline = started + self.sight["active_planning_budget_s"]
+        route_started = time.perf_counter()
         try:
             route = plan_path(self.map, previous.end_m, target,
                               {**self.protocol["planner"], "timeout_s": max(0., deadline - time.perf_counter())})
@@ -70,6 +71,8 @@ class ViewerRunwayNavigator(ApproachRunwayNavigator):
         if len(route["points_enu_m"]) != 2:
             return reject("ACTIVE_CURVE_TARGET_KEEP_PRIOR")
 
+        route_wall = time.perf_counter() - route_started
+        dynamic_started = time.perf_counter()
         limits = self.plan.limits
         first = math.ceil(max(1., distance / limits["speed_mps"]) / .25)
         for tick in range(first, first + options["maximum_duration_trials"]):
@@ -97,17 +100,22 @@ class ViewerRunwayNavigator(ApproachRunwayNavigator):
         stop_bound = norm_bound(net - curve.controls[:, None, :], (3, 3))
         if stop_bound + 2 * self.protocol["tracking_budget_m"] > self.runway["stop_distance_m"]:
             return reject("ACTIVE_CURVE_STOP_DISTANCE_KEEP_PRIOR")
+        dynamic_wall = time.perf_counter() - dynamic_started
         depth = self.settings["certificate_subdivision_depth"]
+        proof_started = time.perf_counter()
         proof = split_runway_proof(self.map, curve, self.stop_s, limits, depth,
                                    self.turn["turn_split_depth"], deadline)
         if not proof["accepted"] or time.perf_counter() >= deadline:
             return reject("ACTIVE_CURVE_PROOF_REJECTED_KEEP_PRIOR", proof=proof)
         # A union of curved spans does not certify the direct chord used by the
         # inherited commit. Test it separately without mutating retained evidence.
+        proof_wall = time.perf_counter() - proof_started
+        chord_started = time.perf_counter()
         scratch = copy(self.map)
         scratch.certified_capsules = self.map.certified_capsules.copy()
         if not scratch.certify(curve.start_m, target, depth)[0]:
             return reject("ACTIVE_CURVE_CHORD_KEEP_PRIOR", proof=proof)
+        chord_wall = time.perf_counter() - chord_started
         old_charge = polygon_length(previous.controls)
         prefix = executed_prefix_length(previous, t)
         charge = polygon_length(curve.controls)
@@ -118,7 +126,9 @@ class ViewerRunwayNavigator(ApproachRunwayNavigator):
         if time.perf_counter() >= deadline:
             return reject("ACTIVE_CURVE_TIMEOUT_KEEP_PRIOR", proof=proof)
         decision.update(runway=True, reference_stop_displacement_bound_m=stop_bound,
-                        independently_certified_chord=True)
+                        independently_certified_chord=True,
+                        planning_components_wall_s={"route": route_wall, "dynamic_screen": dynamic_wall,
+                                                    "family_proof": proof_wall, "chord": chord_wall})
         self._commit_active_curve(step, state, previous, route["lattice_path_enu_m"],
                                   prepared, proof, charge, budget, prefix, old_charge, decision, started)
         self.last_runway_front = self.latest_front[0].sequence

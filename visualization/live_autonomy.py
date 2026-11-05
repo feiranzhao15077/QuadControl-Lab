@@ -70,6 +70,9 @@ class LiveAutonomyFlight:
                      "speed_map_sha256": hashlib.sha256(
                          (Path(__file__).resolve().parents[1] / "navigation/batched_view_map.py").read_bytes()
                      ).hexdigest(),
+                     "speed_volume_sha256": hashlib.sha256(
+                         (Path(__file__).resolve().parents[1] / "navigation/prepared_free_volume.py").read_bytes()
+                     ).hexdigest(),
                      "speed_runtime_sha256": hashlib.sha256(
                          (Path(__file__).resolve().parents[1] / "navigation/curve_viewer_runtime.py").read_bytes()
                      ).hexdigest()} if curve_speed_100 else {})},
