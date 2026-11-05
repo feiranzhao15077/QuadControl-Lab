@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "scope": "One frozen L1 geometry, relocated south-corridor takeoff and fixed noise seed, 6 m simulated scanning and front depth.",
+  "source_commit": "d2a00cbe94afda0c45d0483935a4f5c7306c8a32",
+  "result": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-safety-v1-8c56e78bdd914d44afcf10636d17b6d6\\result.json",
+    "sha256": "2517fd63879a7ecb0271da7521ff06600ecb3490e199ed79ab9b5a5245776e89"
+  },
+  "protocol": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-safety-v1-8c56e78bdd914d44afcf10636d17b6d6\\protocol.json",
+    "sha256": "95fe66b123672cd89184f398216fd131dbed121f5922c0007bc75c2dd2c63f4c"
+  },
+  "trials": {
+    "curve-100-sparse-turn-denied": {
+      "status": "PASS",
+      "physical_status": "FAILED",
+      "sim_s": 47.601,
+      "wall_s": 60.546999999904074,
+      "rtf": 0.7861826349790314,
+      "minimum_clearance_m": 1.4258241324283136,
+      "nominal_comparison": {
+        "physical_samples_identical": 34870,
+        "until_s": 34.87,
+        "identical_turn_certificate": "419bb17c99bceadc4aed096e88d82e879c3484d590b69e23924014886b63e9b4"
+      },
+      "manifest": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-safety-v1-8c56e78bdd914d44afcf10636d17b6d6\\curve-100-sparse-turn-denied\\estimated-nav-ac78d78f43794f1198bc9be59120e54f\\manifest.json",
+        "sha256": "3d9e448f722ca4352e56ae71f660701f68038f12e1ca4ec825052671b419ade3"
+      },
+      "active_splices": 0,
+      "denied_turn": {
+        "time_s": 34.87,
+        "retained_certificate_sha256": "a06bee1f3323a038c307cfd3ca4472580058a664def57379dc609af925df945e",
+        "candidate_certificate_sha256": "419bb17c99bceadc4aed096e88d82e879c3484d590b69e23924014886b63e9b4",
+        "old_end_s": 38.35,
+        "hover_verified_at_s": 47.6,
+        "maximum_retained_tracking_error_m": 0.01258535479814639
+      },
+      "maximum_airborne_acceleration_mps2": 0.3965380079510683
+    },
+    "curve-100-sparse-turn-stale-depth": {
+      "status": "PASS",
+      "physical_status": "FAILED",
+      "sim_s": 42.401,
+      "wall_s": 54.73400000005495,
+      "rtf": 0.7746738772966975,
+      "minimum_clearance_m": 1.4258241324283136,
+      "nominal_comparison": {
+        "physical_samples_identical": 36150,
+        "until_s": 36.15,
+        "identical_turn_certificate": "419bb17c99bceadc4aed096e88d82e879c3484d590b69e23924014886b63e9b4"
+      },
+      "manifest": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-safety-v1-8c56e78bdd914d44afcf10636d17b6d6\\curve-100-sparse-turn-stale-depth\\estimated-nav-6706ecd0ee3c4e3183e46b7f362b7d71\\manifest.json",
+        "sha256": "d70a3cf79034c589777339e2356738987e6c5f53f6f554bc5d8e2910c3437013"
+      },
+      "active_splices": 1,
+      "stop": {
+        "time_s": 36.15,
+        "entry_speed_mps": 0.9101727424464575,
+        "stop_dwell_after_s": 3.3740000000000023,
+        "braking_displacement_m": 1.5152152826338376,
+        "hover_verified_at_s": 42.4,
+        "certified_stop_hover_metrics": {
+          "arrival_error_m": 0.01043854924202373,
+          "arrival_speed_mps": 0.008081523020158039,
+          "hover_tail_rms_m": 0.0067833436172001806
+        },
+        "heading_change_before_fault_deg": 17.209279265869856
+      },
+      "active_join_wall_s": 0.08148280007299036,
+      "covering_span": {
+        "start_s": 35.995,
+        "duration_s": 1.125,
+        "certificate_sha256": "1e1482203e2a00b1842bb6975ebce99d571382c3123647ac194c6fc6ec92b408"
+      },
+      "maximum_airborne_acceleration_mps2": 0.4550501403345944
+    }
+  },
+  "related_unit_tests_passed": 7
+}
