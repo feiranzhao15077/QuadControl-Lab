@@ -315,7 +315,8 @@ def audit(path, tier, task, continuous, sight):
             reference = Path(turn["straight_reference"]["manifest"])
             assert sha(reference) == turn["straight_reference"]["manifest_sha256"]
             count = round(end_s / m["dt_physics_s"]) + 1  # Include the CSV header.
-            with path.with_name("samples.csv").open("rb") as actual, +                    reference.with_name("samples.csv").open("rb") as expected:
+            with (path.with_name("samples.csv").open("rb") as actual,
+                  reference.with_name("samples.csv").open("rb") as expected):
                 for a, b in zip(islice(actual, count), islice(expected, count), strict=True):
                     assert a == b
             assert m["sample_count"] >= count - 1
