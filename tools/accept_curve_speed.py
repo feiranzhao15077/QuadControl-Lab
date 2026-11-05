@@ -17,7 +17,7 @@ from navigation.benchmark import run_scenario
 from navigation.continuous_curve import ROOT, SPEC as CONTINUOUS_SPEC
 from navigation.curve_speed import SpeedCurveMission
 from tools.accept_braking_sight import SPEC as SIGHT_SPEC
-from tools.accept_continuous_curve import audit_handoffs, pva
+from tools.accept_continuous_curve import audit_handoffs, cruise_holds, pva
 from tools.accept_curve_coverage import write
 from tools.accept_curve_forward import SPEC as FRONT_SPEC, audit_front
 from tools.accept_rolling import read, rows, sha
@@ -109,6 +109,29 @@ def reference_stop_displacement_bound(proof):
     return float(np.linalg.norm(patches, axis=-1).max()) + 1e-9
 
 
+def audit_tracking_retries(path, protocol, events, policy):
+    retries = [e for e in events if e["kind"] == "tracking_retry"]
+    attempts = {e["time_s"]: e for e in events if e["kind"] == "rolling_attempt"}
+    indices = {round(e["time_s"] * 1000) for e in retries}
+    estimates = {e["sample_index"]: e for e in rows(path.with_name("estimation.jsonl"))
+                 if e["sample_index"] in indices}
+    assert len({e["first_rejected_at_s"] for e in retries}) == len(retries)
+    for event in retries:
+        t = event["time_s"]
+        first = event["first_rejected_at_s"]
+        assert attempts[first]["reason"] == "TRACKING_NOT_READY"
+        assert attempts[t]["reason"] == event["outcome"]
+        assert 0 < t - first <= policy["window_s"] + 1e-10
+        assert event["segment_end_s"] - t >= policy["minimum_remaining_s"]
+        assert event["reference_speed_mps"] >= policy["minimum_reference_speed_mps"]
+        estimate = estimates[round(t * 1000)]
+        assert estimate["source"] == event["source"] == "ESTIMATED"
+        error = np.linalg.norm(np.array(estimate["estimate_state"][:3]) - event["reference_position_enu_m"])
+        assert abs(error - event["position_error_m"]) <= 1e-10
+        assert error <= protocol["navigation"]["settled_error_m"] + 1e-10
+    return retries
+
+
 def audit(path, tier, task, continuous, sight):
     m = read(path)
     if not task["inject_stale_depth"]:
@@ -129,6 +152,7 @@ def audit(path, tier, task, continuous, sight):
         assert m["protocol"]["gates"]["maximum_speed_mps"] == tier["maximum_physical_speed_mps"]
     assert protocol.get("horizontal_feedforward") == tier.get("horizontal_feedforward")
     assert protocol.get("vertical_reference_limits") == tier.get("vertical_reference_limits")
+    assert protocol.get("tracking_retry") == tier.get("tracking_retry")
     states = samples(path)
     assert len(states) == m["sample_count"]
     assert np.linalg.norm(states[:, 1:], axis=1).max() <= m["protocol"]["gates"]["maximum_speed_mps"]
@@ -183,7 +207,7 @@ def audit(path, tier, task, continuous, sight):
         assert active >= 1
         assert m["metrics"]["arrival_speed_mps"] <= m["protocol"]["gates"]["arrival_speed_mps"]
         audit_physics(path)
-    return {"status": "PASS", "manifest": str(path), "manifest_sha256": sha(path),
+    result = {"status": "PASS", "manifest": str(path), "manifest_sha256": sha(path),
             "physical_status": m["status"], "sim_s": m["mission_physical_final"]["time_s"],
             "wall_s": m["elapsed_wall_s"], "rtf": m["mission_physical_final"]["time_s"]/m["elapsed_wall_s"],
             "cruise_peak_mps": cruise_peak, "curves": proofs, "active_splices": active,
@@ -195,6 +219,27 @@ def audit(path, tier, task, continuous, sight):
                                                e["kind"] == "rolling_attempt" and not e["accepted"])),
             "deadline_fallbacks": [e for e in events if timeout_event(e)
                                    or e.get("outcome") == "ACTIVE_CURVE_TIMEOUT_KEEP_PRIOR"]}
+    if "tracking_retry" in tier:
+        retries = audit_tracking_retries(path, protocol, events, tier["tracking_retry"])
+        baseline = tier["continuity_reference"]
+        baseline_path = Path(baseline["manifest"])
+        assert sha(baseline_path) == baseline["manifest_sha256"]
+        before = read(baseline_path)
+        assert before["status"] == "COMPLETED"
+        original = before["known_map_protocol"]
+        for key in ("reachable", "sensor", "navigation", "measurement_noise", "flight_gate_overrides",
+                    "reference_limit_overrides", "horizontal_feedforward", "vertical_reference_limits"):
+            assert original[key] == protocol[key], key
+        holds = cruise_holds(m)
+        previous_holds = cruise_holds(before)
+        before_s = before["mission_physical_final"]["time_s"]
+        accepted = sum(e["outcome"] == "ACCEPTED" for e in retries)
+        result["continuity_comparison"] = {"reference": baseline, "original_sim_s": before_s,
+                                           "original_holds": previous_holds, "candidate_holds": holds,
+                                           "accepted_retries": accepted, "retries": retries}
+        if not (accepted and holds["total_s"] < previous_holds["total_s"] and result["sim_s"] < before_s):
+            result["status"] = "FAIL_CONTINUITY_TARGET"
+    return result
 
 
 def main():

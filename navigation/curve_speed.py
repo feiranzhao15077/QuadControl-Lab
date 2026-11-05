@@ -19,6 +19,7 @@ from navigation.runtime_curve import PreparedCurveNavigator
 from navigation.screened_clearance import MODEL as CLEARANCE_MODEL, ScreenedContinuousAudit
 from navigation.screened_depth import ScreenedDepth
 from navigation.screened_observed_map import ScreenedObservedMap
+from navigation.tracking_retry import TrackingRetryNavigator
 
 
 class VerticalLimitedCurveCoordinator(CurveCoordinator):
@@ -81,11 +82,16 @@ class SpeedCurveMission(ForwardCurveMission):
         self.front_pending, self.front_in_flight = None, deque()
         self.audit = ScreenedContinuousAudit(self.world)
         old = self.navigator
-        self.navigator = PreparedCurveNavigator(
+        retry = tier.get("tracking_retry")
+        navigator_class, options = PreparedCurveNavigator, {}
+        if retry is not None:
+            navigator_class, options = TrackingRetryNavigator, {"tracking_retry": retry}
+            protocol["tracking_retry"] = retry
+        self.navigator = navigator_class(
             old.protocol, case["start_m"], case["goal_m"], old.source, old.plan.limits,
             rolling=tier["rolling"], curve_settings=tier["rolling"], settings=continuous["settings"],
             stop_s=protocol["mission"]["stop_duration_s"], role="nominal", front=self.front,
-            sight=sight["sight"], calibration_settings=self.front_camera.config,
+            sight=sight["sight"], calibration_settings=self.front_camera.config, **options,
         )
         self.navigator.map = ScreenedObservedMap(old.protocol)
         protocol.update(
