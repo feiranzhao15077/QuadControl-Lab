@@ -62,7 +62,7 @@ def moving_turns(events, states, floor):
     return turns
 
 
-def audit_stop(m, fault, prior, states, settings, minimum_entry):
+def audit_stop(path, m, fault, prior, states, settings, minimum_entry):
     assert m["status"] == "FAILED" and not m["completed_landing"]
     assert fault["reason"] == "DEPTH_TIMESTAMP_REJECTED"
     assert fault["policy"] == "CERTIFIED_STOP_HOVER_THEN_TERMINATE"
@@ -88,14 +88,28 @@ def audit_stop(m, fault, prior, states, settings, minimum_entry):
     hover_time = recorded_fault["hover_verified_at_s"]
     assert hover_time >= t + stop + settings["stop_hold_s"] - 1e-9
     assert np.linalg.norm(m["final_state"][3:6]) <= settings["stop_speed_mps"]
-    for key, cap in m["protocol"]["gates"].items():
-        if key in m["metrics"]:
-            assert m["metrics"][key] <= cap + 1e-10, key
+    gates = m["protocol"]["gates"]
+    # A fault is supposed to stop at its certified endpoint. Compute the
+    # arrival and hover metrics there, rather than at the abandoned goal.
+    with path.with_name("samples.csv").open(newline="", encoding="utf-8") as stream:
+        tail = np.array([[float(row[key]) for key in ("px", "py", "pz", "vx", "vy", "vz")]
+                         for row in csv.DictReader(stream)
+                         if hover_time - gates["arrival_dwell_s"] <= float(row["sim_time_s"])
+                         <= hover_time + 1e-10])
+    assert len(tail) >= round(gates["arrival_dwell_s"] / m["dt_physics_s"])
+    errors = np.linalg.norm(tail[:, :3] - points[-1], axis=1)
+    hover_metrics = {"arrival_error_m": float(errors.max()),
+                     "arrival_speed_mps": float(np.linalg.norm(tail[:, 3:], axis=1).max()),
+                     "hover_tail_rms_m": float(np.sqrt(np.mean(errors**2)))}
+    measured = m["metrics"] | hover_metrics
+    for key, cap in gates.items():
+        if key in measured:
+            assert measured[key] <= cap + 1e-10, key
     for key, value in m["estimation_metrics"].items():
         assert value <= m["estimated_protocol"]["gates"][key] + 1e-10, key
     return {"time_s": t, "entry_speed_mps": entry_speed, "stop_dwell_after_s": dwell,
             "braking_displacement_m": continuous["braking_displacement_m"],
-            "hover_verified_at_s": hover_time}
+            "hover_verified_at_s": hover_time, "certified_stop_hover_metrics": hover_metrics}
 
 
 def reference_stop_displacement_bound(proof):
@@ -186,7 +200,7 @@ def audit(path, tier, task, continuous, sight):
             proofs.append(verified)
         if event["kind"] == "mission_fault" and task["inject_stale_depth"]:
             assert prior is not None
-            stop = audit_stop(m, event, prior, states, protocol["mission"],
+            stop = audit_stop(path, m, event, prior, states, protocol["mission"],
                               tier["gates"]["minimum_fault_entry_speed_mps"])
     assert proofs and len(proofs) == m["observed_navigation"]["rolling"]["curve_commits"]
     handoffs = audit_handoffs(path, continuous, m)
