@@ -492,3 +492,5 @@ landing in 187.171 s; a mid-curve stale-depth trial passed the family-box guard 
 original physical stop/hover gates. 41 related tests passed. Existing live modes
 remain unchanged; curves end at rest and coverage is still one known seed/map.
 See [curve delivery](curve_certificate_delivery.md).
+
+An explicit prepared state/IMU execution path now reuses validated immutable stage norms and owned RK4 quadrature buffers. Alternating component replay improved about 1.05x with exact state/IMU digests. One actual Editor flight retained all 102241 physical samples and seven complete numeric files; observed RTF was 0.539 and its active join took 83.19 ms. Real-time operation remains unmet; the short profiler window did not improve overall. See [delivery and limits](curve_speed_100_viewer_state_imu_delivery.md).

@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "scope": "Explicit prepared state/IMU mode; one original-start L1 actual Editor flight. Component timing is separate from full-flight throughput.",
+  "source_commit": "bb69036adb0dc37e330d4e5ab6badf189209b726",
+  "result": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-09392aff6e8544eb8ac6720f68666ead\\result.json",
+    "sha256": "9b0f2f4a4f8fb18087e5b68274fe9bee8e9892a38805b1b71c5fea671d9604d8"
+  },
+  "protocol": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-09392aff6e8544eb8ac6720f68666ead\\protocol.json",
+    "sha256": "9eca487d3e053bc77947eaa481308e37aa7b4a1e92862e8f21912462cb367f1c"
+  },
+  "source": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-09392aff6e8544eb8ac6720f68666ead\\source.zip",
+    "sha256": "507b88f0f408182fef7aad2ab259ffe7ebec429f71bb5fcb266c4bc7856404ac"
+  },
+  "component_replay": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\prepared-state-imu-4df5e85abed44e768bbe8a8494f2fe6d\\result.json",
+    "sha256": "1193802e6b7db4c2d4181e477243c70b7d083828860eab6e5040a0f5fe2c4c5b"
+  },
+  "cpu_profiles": {
+    "baseline": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\viewer-prefix-profile-d6c4f2b27f0445a8a506bdad84be90e5\\result.json",
+      "sha256": "8c704846b5af3f381a9de0dad2bd87ba67caec797ab30e555536c8697f1daaa1"
+    },
+    "prepared": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\viewer-prefix-profile-ea8f33be5efa4dd385487071841d70f3\\result.json",
+      "sha256": "02a8fbafe249964166cf1568a29ab8e326da95e3bf4262a77bcc0d6c46fbc645"
+    }
+  },
+  "component": {
+    "samples": 438,
+    "alternating_measurements": 12,
+    "median_us": {
+      "baseline": 388.9501141552512,
+      "prepared": 370.2898401826484
+    },
+    "speedup": 1.050393696903481
+  },
+  "diagnostic_window": {
+    "scope": "Headless, profiler overhead, 30-32 simulated seconds; independent runs.",
+    "baseline_wall_s": 3.61870039999485,
+    "prepared_wall_s": 3.6704584999242797,
+    "baseline_thread_cpu_s": 3.609375,
+    "prepared_thread_cpu_s": 3.625,
+    "prepared_numeric_prefix": {
+      "samples.csv": {
+        "bytes": 10085041,
+        "identical": true
+      },
+      "controls.jsonl": {
+        "bytes": 1559673,
+        "identical": true
+      },
+      "depth.jsonl": {
+        "bytes": 3039018,
+        "identical": true
+      },
+      "front-depth.jsonl": {
+        "bytes": 762442,
+        "identical": true
+      },
+      "estimation.jsonl": {
+        "bytes": 10881926,
+        "identical": true
+      },
+      "measurement-noise.jsonl": {
+        "bytes": 4330337,
+        "identical": true
+      },
+      "clearance.csv": {
+        "bytes": 1503173,
+        "identical": true
+      }
+    }
+  },
+  "observed_editor_comparison": {
+    "scope": "Two separately measured Editor flights, not a controlled statistical speedup estimate.",
+    "previous_wall_s": 193.0,
+    "current_wall_s": 189.56299999996554,
+    "observed_wall_reduction_fraction": 0.01780829015561891,
+    "previous_rtf": 0.5297461139896373,
+    "current_rtf": 0.5393510336933821,
+    "previous_join_wall_s": 0.09042559994850308,
+    "current_join_wall_s": 0.08319070003926754
+  },
+  "numeric_file_equality": {
+    "samples.csv": true,
+    "controls.jsonl": true,
+    "depth.jsonl": true,
+    "front-depth.jsonl": true,
+    "estimation.jsonl": true,
+    "measurement-noise.jsonl": true,
+    "clearance.csv": true
+  },
+  "identical_physical_samples": 102241,
+  "display_samples": 4726,
+  "physical": {
+    "sim_s": 102.241,
+    "wall_s": 189.56299999996554,
+    "rtf": 0.5393510336933821,
+    "runway_turn": {
+      "join_speed_mps": 0.950516381813208,
+      "join_wall_s": 0.08319070003926754,
+      "start_s": 59.02,
+      "maximum_heading_change_deg": 38.00407455085037,
+      "minimum_physical_speed_mps": 0.6002922911234388
+    },
+    "minimum_clearance_m": 1.4271696131354605
+  },
+  "measured_cruise_peak_mps": 0.9750196607729944,
+  "engineering_rtf_target": 1.0,
+  "engineering_rtf_target_met": false,
+  "related_tests_passed": 38,
+  "scope_limits": [
+    "One known L1 route and one Editor flight; no wider deadline reliability claim.",
+    "Default historical paths remain available; prepared execution is an explicit option.",
+    "Existing stationary-heading audit emitted its prior invalid-divide warning; no historical auditor or flight gate was changed."
+  ]
+}
