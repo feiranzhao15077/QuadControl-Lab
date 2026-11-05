@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "scope": "Actual Unity Editor, original-start L1 preset, single noise seed, Python sole physics and simulation time.",
+  "accepted_result": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-fe5ef58a3bd546c59984a0e4afaa119f\\result.json",
+    "sha256": "3543af62e471a8f5e30c18f15b966ffd739770640d8a201f63e8164f8f123a38"
+  },
+  "accepted_source": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-fe5ef58a3bd546c59984a0e4afaa119f\\source.zip",
+    "sha256": "88a3c4091bc136a1ee9eda76dce32b5f399578df7840a20e9e8b3d4c7295ee92"
+  },
+  "source_commit": "b9a2be7cbc627d8273ac49670d248fe13c4e3d89",
+  "failed_attempts": [
+    {
+      "result": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-43bc7ce1d2724cff8881f8b4c8c6985b\\result.json",
+        "sha256": "1dc789a518dab1ba5fa2b43a0d8a53a83f45fbdc2b60154f5b48fc5070d8f91a"
+      },
+      "protocol": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-43bc7ce1d2724cff8881f8b4c8c6985b\\protocol.json",
+        "sha256": "a2b7cf39dfe4fa544f75d1ce0164cb9ddee0a4853c8b836fd1762abdc7550b0b"
+      },
+      "source_archive": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-43bc7ce1d2724cff8881f8b4c8c6985b\\source.zip",
+        "sha256": "f958e79eac1177add5364b59b1aa3634f692ab6f8d84b08bb363a05fb05df6d4"
+      },
+      "unity_verdict": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-43bc7ce1d2724cff8881f8b4c8c6985b\\unity-live-verdict.json",
+        "sha256": "c923cb7fa57849dbcaf87f232a2a4d41faec57466273664f42d6e9d0c00c83fa"
+      },
+      "physical_manifest": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-43bc7ce1d2724cff8881f8b4c8c6985b\\runs\\viewer-a57154a191384932908f026dfcade3eb\\flight\\estimated-nav-33c438daa93d4e7bb2329d2292293c35\\manifest.json",
+        "sha256": "19691a48402ae306a8abb3274a2d65987269a88e0aa9285e150fe246665b09d1"
+      },
+      "outcome": "ACTIVE_CURVE_TIMEOUT_KEEP_PRIOR",
+      "active_attempt_wall_s": 0.11390250001568347,
+      "hover_verified_at_s": 71.75
+    },
+    {
+      "result": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-f540b96404064551b4a73e27e58b9c03\\result.json",
+        "sha256": "1dc789a518dab1ba5fa2b43a0d8a53a83f45fbdc2b60154f5b48fc5070d8f91a"
+      },
+      "protocol": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-f540b96404064551b4a73e27e58b9c03\\protocol.json",
+        "sha256": "6dfb26e4ab88a0b0f5af2cd63ac8699e8916a2ef56a6b35ee921ffd9a1050a94"
+      },
+      "source_archive": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-f540b96404064551b4a73e27e58b9c03\\source.zip",
+        "sha256": "0a20eac38febf6b82ecf56d9c8f5294b45c9c7a65d3038670481f389e378201c"
+      },
+      "unity_verdict": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-f540b96404064551b4a73e27e58b9c03\\unity-live-verdict.json",
+        "sha256": "c923cb7fa57849dbcaf87f232a2a4d41faec57466273664f42d6e9d0c00c83fa"
+      },
+      "physical_manifest": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-f540b96404064551b4a73e27e58b9c03\\runs\\viewer-423f7cda86134937a2dfdc17f127873f\\flight\\estimated-nav-ff2369fcc27344d6a5f02c056bee0cd0\\manifest.json",
+        "sha256": "e9017f9f55e53bf422e4a63607bfaf9a9c66ad79596558e364aa97ffd09143ec"
+      },
+      "outcome": "ACTIVE_CURVE_PROOF_REJECTED_KEEP_PRIOR",
+      "active_attempt_wall_s": 0.10076619999017566,
+      "hover_verified_at_s": 71.75
+    },
+    {
+      "result": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-c3869ec4805146f59f832393c2d94c8f\\result.json",
+        "sha256": "1dc789a518dab1ba5fa2b43a0d8a53a83f45fbdc2b60154f5b48fc5070d8f91a"
+      },
+      "protocol": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-c3869ec4805146f59f832393c2d94c8f\\protocol.json",
+        "sha256": "5deaf605ef3f1f37fc64b67556f8a82b4f33921cb9892944f8b76949e8a8aaa3"
+      },
+      "source_archive": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-c3869ec4805146f59f832393c2d94c8f\\source.zip",
+        "sha256": "06eb39b938064407b0ee5035a0190a90333a8f3e9aca874b1d0d5ae0d17159db"
+      },
+      "unity_verdict": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-c3869ec4805146f59f832393c2d94c8f\\unity-live-verdict.json",
+        "sha256": "c923cb7fa57849dbcaf87f232a2a4d41faec57466273664f42d6e9d0c00c83fa"
+      },
+      "physical_manifest": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-c3869ec4805146f59f832393c2d94c8f\\runs\\viewer-192e5bc2f6894177856579607751d9bd\\flight\\estimated-nav-dfb2f88bbed84c73b1e5430756964e1d\\manifest.json",
+        "sha256": "bae15512031cebfc23b5c0d593004672a1faef3bc16abfac3c827227f6bfdbdd"
+      },
+      "outcome": "ACTIVE_CURVE_TIMEOUT_KEEP_PRIOR",
+      "active_attempt_wall_s": 0.10328979999758303,
+      "hover_verified_at_s": 71.75
+    }
+  ],
+  "offline_diagnostics": [
+    {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-endpoint-design-c49370934d794be1be12dd78f285b272\\result.json",
+      "sha256": "14cbe36f677b4ef95a0d90a9a32ef5960d44447bcf98eafcc76922e2f70d9b0a"
+    },
+    {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-chord-first-design-ce2115d485214635bceb0c7783293804\\result.json",
+      "sha256": "7cc3d9fb9336cb3b5a2e8c2a5a580c25d7e4404c51ec536b537cd577e8132dfb"
+    },
+    {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-span-cache-design-9d488d618efc48a290c3b658a38bc3eb\\result.json",
+      "sha256": "581554524b766b51f01608161aeea2dd9f57b9513be834c350a1b48ccacecc8b"
+    },
+    {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-batched-view-design-7156c430dc2144259ebc59df970a204f\\result.json",
+      "sha256": "376ac249d930706fd5ab83e9f89252a2ccfc1292429e79fb0ac90d767bf3fedf"
+    }
+  ],
+  "unrun_designs": [
+    {
+      "protocol": "configs/autonomy/curve_speed_100_viewer_v4.json",
+      "reason": "Chord-first replay showed no meaningful speedup."
+    }
+  ],
+  "display": {
+    "display_samples": 5033,
+    "maximum_position_error_m": 2.63647279844543e-07,
+    "maximum_reference_vertex_error_m": 1.1842162273012491e-07,
+    "identical_physical_samples": 102241
+  },
+  "physical": {
+    "sim_s": 102.241,
+    "wall_s": 219.39099999994505,
+    "rtf": 0.4660218513978495,
+    "runway_turn": {
+      "join_speed_mps": 0.950516381813208,
+      "join_wall_s": 0.09583180001936853,
+      "start_s": 59.02,
+      "maximum_heading_change_deg": 38.00407455085037,
+      "minimum_physical_speed_mps": 0.6002922911234388
+    },
+    "minimum_clearance_m": 1.4271696131354605
+  },
+  "screenshot": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-fe5ef58a3bd546c59984a0e4afaa119f\\04-curve-follow-camera.png",
+    "sha256": "5bf5f5e2f34dab8dac0e64095b011cf73885d4cbe9dd93d638937ce6244396de"
+  },
+  "unit_tests_passed": 38,
+  "rendering": "One render per two Unity updates in the near-1 m/s mode."
+}
