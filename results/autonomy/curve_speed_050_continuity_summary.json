@@ -1,0 +1,311 @@
+{
+  "milestone": "M5",
+  "status": "PASS_050_TRACKING_CONTINUITY_AND_BRAKING",
+  "baseline": {
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-050-l1-v1-f46ad57bbf254ed185e5967e2a9b3665\\curve-050-sparse\\estimated-nav-07538a52098c44f3868b22f7ad896fbd\\manifest.json",
+    "manifest_sha256": "66380b330db037e310016a4b9c08aafd1ee90aa6740dc63175f86031f0e6f0ef",
+    "sim_s": 102.241,
+    "active_splices": 2,
+    "holds": {
+      "count": 7,
+      "total_s": 21.0,
+      "holds": [
+        {
+          "start_s": 25.3,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        },
+        {
+          "start_s": 32.25,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        },
+        {
+          "start_s": 42.36,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        },
+        {
+          "start_s": 49.31,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        },
+        {
+          "start_s": 56.26,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        },
+        {
+          "start_s": 63.22,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        },
+        {
+          "start_s": 74.09,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        }
+      ]
+    },
+    "cruise": {
+      "interval_sim_s": [
+        21.35,
+        83.59
+      ],
+      "mean_horizontal_speed_mps": 0.15368985003904312,
+      "fraction_at_or_above_030_mps": 0.23738753213367608
+    }
+  },
+  "retry_rejected": {
+    "result": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-050-tracking-retry-v1-84d7c2cf28e848e4b2fdb6e920c7dd95\\result.json",
+      "sha256": "bfa74b99dc771449a887a39674080c190e6fdab3e2026fe21370883ab77eddaf"
+    },
+    "audit_error": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-050-tracking-retry-v1-84d7c2cf28e848e4b2fdb6e920c7dd95\\curve-050-sparse\\audit-error.txt",
+      "sha256": "076b8e809e21a4e697285e04e08354f433b605bb9d41c1e54d742978096c4d0c"
+    },
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-050-tracking-retry-v1-84d7c2cf28e848e4b2fdb6e920c7dd95\\curve-050-sparse\\estimated-nav-ed67e6a4020c43f7a576f4f365839bb7\\manifest.json",
+    "manifest_sha256": "3936e925354be82169e8a515fcf7816759d21bfdb9b3346eb3901d86d7bc6eed",
+    "sim_s": 102.241,
+    "physical_status": "COMPLETED",
+    "physical_audit": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-050-tracking-retry-v1-84d7c2cf28e848e4b2fdb6e920c7dd95\\curve-050-sparse\\estimated-nav-ed67e6a4020c43f7a576f4f365839bb7\\mission-audit.json",
+      "sha256": "dc63b50b758dc901ea010eaa87302bab487ea6d1850843eaad19fe9aeea0b505"
+    },
+    "holds": {
+      "count": 8,
+      "total_s": 24.0,
+      "holds": [
+        {
+          "start_s": 27.11,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        },
+        {
+          "start_s": 34.06,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        },
+        {
+          "start_s": 40.56,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        },
+        {
+          "start_s": 47.51,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        },
+        {
+          "start_s": 54.47,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        },
+        {
+          "start_s": 64.8,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        },
+        {
+          "start_s": 71.31,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        },
+        {
+          "start_s": 77.81,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        }
+      ]
+    },
+    "cruise": {
+      "interval_sim_s": [
+        21.35,
+        86.96000000000001
+      ],
+      "mean_horizontal_speed_mps": 0.13840798000123178,
+      "fraction_at_or_above_030_mps": 0.20623380582228318
+    },
+    "active_splices": 0,
+    "retries": [
+      {
+        "kind": "tracking_retry",
+        "time_s": 23.61,
+        "source": "ESTIMATED",
+        "first_rejected_at_s": 23.53,
+        "segment_end_s": 25.3,
+        "outcome": "ACCEPTED",
+        "reference_position_enu_m": [
+          -2.3665815339688487,
+          0.0,
+          2.5
+        ],
+        "reference_speed_mps": 0.4551201502238051,
+        "position_error_m": 0.029918406431447678
+      },
+      {
+        "kind": "tracking_retry",
+        "time_s": 59.9,
+        "source": "ESTIMATED",
+        "first_rejected_at_s": 59.660000000000004,
+        "segment_end_s": 61.43000000000001,
+        "outcome": "ACCEPTED",
+        "reference_position_enu_m": [
+          1.204193840195333,
+          -2.0,
+          2.5
+        ],
+        "reference_speed_mps": 0.4277099663781637,
+        "position_error_m": 0.029199664907686156
+      }
+    ]
+  },
+  "tracking_design": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-050-tracking-retry-v1-84d7c2cf28e848e4b2fdb6e920c7dd95\\tracking-design.json",
+    "sha256": "a548afb6bec7e8dc0af9c019af53a9f53ec6447e4d7de8e92cc9d96950b48e2e"
+  },
+  "tracking_gains_trial": {
+    "result": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-050-tracking-gains-v1-fdac1813368a420e9a1cbb0ec15f131b\\curve-050-sparse\\result.json",
+      "sha256": "9abf887a15da987021266290b3d26cff84ea0e18b8c3131605dcb0a6dfe37d73"
+    },
+    "source_commit": "323149bd5a0e9311346e7d370ce9b24111f62ea0",
+    "status": "PASS",
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-050-tracking-gains-v1-fdac1813368a420e9a1cbb0ec15f131b\\curve-050-sparse\\estimated-nav-1b9a7aec81174bf08c573c8a1d050d7e\\manifest.json",
+    "manifest_sha256": "ac7b0a28f07ea314bbae5ad454d0180b839e582db76e4da50a79e435fd753f7e",
+    "sim_s": 84.001,
+    "wall_s": 97.25,
+    "rtf": 0.8637634961439589,
+    "active_splices": 8,
+    "cruise_peak_mps": 0.49708291584044667,
+    "minimum_clearance_m": 1.3774062539242398,
+    "rolling_rejections": {
+      "FRONT_DEPTH_KEEP_PRIOR_CERTIFIED_CURVE": 3
+    },
+    "deadline_fallbacks": [],
+    "stop": null,
+    "tracking_max_m": 0.0277425114541141,
+    "peak_acceleration_mps2": 0.40916398813173266,
+    "audited_curve_count": 11,
+    "maximum_reference_stop_displacement_bound_m": 0.4316055304246823,
+    "cruise": {
+      "interval_sim_s": [
+        21.35,
+        67.95
+      ],
+      "mean_horizontal_speed_mps": 0.202460371046682,
+      "fraction_at_or_above_030_mps": 0.3193562231759657
+    },
+    "holds": {
+      "count": 3,
+      "total_s": 9.0,
+      "holds": [
+        {
+          "start_s": 27.03,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        },
+        {
+          "start_s": 50.52,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        },
+        {
+          "start_s": 58.45,
+          "duration_s": 3.0,
+          "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+          "next_phase": "REPLAN"
+        }
+      ]
+    }
+  },
+  "tracking_gains_brake_trial": {
+    "result": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-050-tracking-gains-brake-v1-c3058045005549478603e06ad02978a7\\curve-050-open-stale-depth\\result.json",
+      "sha256": "a9e9f5fa68606aea6aba730e1c45d2c48636606e1c1dfd7f85fafa9c4d507922"
+    },
+    "source_commit": "8d8d4377e68c94d6eefac26d2b5ff699087fa0fa",
+    "status": "PASS",
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-050-tracking-gains-brake-v1-c3058045005549478603e06ad02978a7\\curve-050-open-stale-depth\\estimated-nav-a5b8f37f0848435cb92a82ac9cba9655\\manifest.json",
+    "manifest_sha256": "09779db02d239d01cc4ae82d5ce51d915a9ceba9981f8c7355288da185d78874",
+    "sim_s": 28.651,
+    "wall_s": 30.844000000040978,
+    "rtf": 0.928900272336984,
+    "active_splices": 0,
+    "cruise_peak_mps": 0.49192058247040615,
+    "minimum_clearance_m": 3.147751849904754,
+    "rolling_rejections": {},
+    "deadline_fallbacks": [],
+    "stop": {
+      "time_s": 23.650000000000002,
+      "entry_speed_mps": 0.4703565797703544,
+      "stop_dwell_after_s": 2.157,
+      "braking_displacement_m": 0.4121828983618109,
+      "hover_verified_at_s": 28.650000000000002,
+      "trigger_estimated_speed_mps": 0.47193284123840534
+    },
+    "tracking_max_m": 0.019104873195371772,
+    "peak_acceleration_mps2": 0.38219565786405757,
+    "audited_curve_count": 1,
+    "maximum_reference_stop_displacement_bound_m": 0.4040035809681825
+  },
+  "one_mps_design": {
+    "scope": "Analytical preliminary bounds, zero entry acceleration, not flight evidence",
+    "physical_acceleration_limit_mps2": 0.5,
+    "minimum_standard_stop_duration_s": 3.0,
+    "required_reference_horizon_m_at_acceleration_045_mps2": 3.649423923766524,
+    "candidate_stop_times": [
+      {
+        "duration_s": 2.0,
+        "reference_displacement_m": 1.0,
+        "peak_acceleration_mps2": 0.75,
+        "endpoint_jerk_mps3": 1.5,
+        "forward_probe_center_m": 2.345,
+        "range_budget_with_probe_and_noise_m": 2.5148122839869913
+      },
+      {
+        "duration_s": 3.0,
+        "reference_displacement_m": 1.5,
+        "peak_acceleration_mps2": 0.5,
+        "endpoint_jerk_mps3": 0.6666666666666666,
+        "forward_probe_center_m": 3.345,
+        "range_budget_with_probe_and_noise_m": 3.5148122839869913
+      },
+      {
+        "duration_s": 3.25,
+        "reference_displacement_m": 1.625,
+        "peak_acceleration_mps2": 0.46153846153846156,
+        "endpoint_jerk_mps3": 0.5680473372781065,
+        "forward_probe_center_m": 3.595,
+        "range_budget_with_probe_and_noise_m": 3.7648122839869913
+      },
+      {
+        "duration_s": 3.5,
+        "reference_displacement_m": 1.75,
+        "peak_acceleration_mps2": 0.42857142857142855,
+        "endpoint_jerk_mps3": 0.4897959183673469,
+        "forward_probe_center_m": 3.845,
+        "range_budget_with_probe_and_noise_m": 4.014812283986991
+      }
+    ]
+  },
+  "targeted_tests_passed": 55
+}
