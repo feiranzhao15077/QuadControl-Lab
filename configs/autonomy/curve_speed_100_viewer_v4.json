@@ -1,0 +1,23 @@
+{
+  "protocol_id": "m5-actual-unity-near-1mps-l1-v4",
+  "declared_before_editor": "2026-11-05",
+  "baseline": {
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-original-start-v1-bf9ed7d55e1d47618c4b8111927fbc31\\curve-100-sparse-original-start\\estimated-nav-365568214e794ad48148a29139378877\\manifest.json",
+    "manifest_sha256": "3c9659b7ad181f3dfb0e7a00eb53ae8dccd01637e3eb7ecc7471843e19fda4ae"
+  },
+  "editor_wall_timeout_s": 600,
+  "minimum_display_samples": 100,
+  "acceptance": [
+    "Actual Editor buttons for Play, Pause, Reset and a complete second flight.",
+    "Independent original-start flight audit and exact physical sample equivalence.",
+    "Rendered poses and selected curve vertices match committed states and references.",
+    "No playback acceleration. Python remains the physical and simulation-time authority."
+  ],
+  "failure_policy": "Retain every attempt and its source. Diagnose failures before a new identity.",
+  "revision": "Certify the direct chord on a scratch observation map before the complete curve spans. Independently reconstruct that prerequisite before verifying every span. Retain identical physical samples, all dynamics and the 100 ms admission gate.",
+  "prior_failed_attempts": [
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-43bc7ce1d2724cff8881f8b4c8c6985b",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-f540b96404064551b4a73e27e58b9c03",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c3869ec4805146f59f832393c2d94c8f"
+  ]
+}

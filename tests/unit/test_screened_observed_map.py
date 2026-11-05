@@ -6,16 +6,18 @@ import pytest
 from core.contracts.depth_measurement import DepthFrame, view_rotation
 from navigation.observed_map import LocatedView, ObservedMap
 from navigation.screened_observed_map import ScreenedObservedMap
+from navigation.batched_view_map import BatchedViewObservedMap
 from navigation.unknown import configuration, navigator_settings
 from navigation.world import Box
 
 
 @pytest.mark.parametrize("volume_v2", [False, True])
-def test_screened_coverage_preserves_padded_corner_and_ball_results(volume_v2):
+@pytest.mark.parametrize("map_cls", [ScreenedObservedMap, BatchedViewObservedMap])
+def test_screened_coverage_preserves_padded_corner_and_ball_results(map_cls, volume_v2):
     settings = navigator_settings(configuration())
     if volume_v2:
         settings["navigation"]["certificate_model"] = "EUCLIDEAN_BEAM_UNION_V2"
-    original, screened = (cls(settings) for cls in (ObservedMap, ScreenedObservedMap))
+    original, screened = (cls(settings) for cls in (ObservedMap, map_cls))
     rng = np.random.default_rng(481)
     for round_index in range(2):
         for index in range(6):
@@ -37,10 +39,11 @@ def test_screened_coverage_preserves_padded_corner_and_ball_results(volume_v2):
             assert len(list(screened.evidence_views)) == 6
 
 
-def test_screened_capsules_keep_boundary_and_degenerate_coverage():
+@pytest.mark.parametrize("map_cls", [ScreenedObservedMap, BatchedViewObservedMap])
+def test_screened_capsules_keep_boundary_and_degenerate_coverage(map_cls):
     settings = navigator_settings(configuration())
     settings["navigation"]["certificate_model"] = "EUCLIDEAN_BEAM_UNION_V2"
-    original, screened = (cls(settings) for cls in (ObservedMap, ScreenedObservedMap))
+    original, screened = (cls(settings) for cls in (ObservedMap, map_cls))
     start, end = np.array([0., 0., 2.5]), np.array([2., 0., 2.5])
     for space in (original, screened):
         space.certified_capsules = [(start, start), (start, end)]
@@ -52,8 +55,9 @@ def test_screened_capsules_keep_boundary_and_degenerate_coverage():
     assert np.array_equal(expected, screened._covered(points, points))
 
 
-def test_line_cache_is_invalidated_by_new_observed_columns():
-    space = ScreenedObservedMap(navigator_settings(configuration()))
+@pytest.mark.parametrize("map_cls", [ScreenedObservedMap, BatchedViewObservedMap])
+def test_line_cache_is_invalidated_by_new_observed_columns(map_cls):
+    space = map_cls(navigator_settings(configuration()))
     start, end = (-1., 0., 2.5), (1., 0., 2.5)
     assert space.line_free(start, end) and space.line_free(start, end)
     space.boxes = (Box("new", (-.1, -.1, 0.), (.1, .1, 4.)),)
@@ -62,9 +66,10 @@ def test_line_cache_is_invalidated_by_new_observed_columns():
     assert space.line_free(start, end)
 
 
-def test_sphere_farthest_corner_and_parallel_slab_keep_inclusive_boundaries():
+@pytest.mark.parametrize("map_cls", [ScreenedObservedMap, BatchedViewObservedMap])
+def test_sphere_farthest_corner_and_parallel_slab_keep_inclusive_boundaries(map_cls):
     settings = navigator_settings(configuration())
-    original, screened = (cls(settings) for cls in (ObservedMap, ScreenedObservedMap))
+    original, screened = (cls(settings) for cls in (ObservedMap, map_cls))
     center = np.array([0.5, 0., 2.5])
     low = np.array([[.0, -.3, 2.4], [.2, -.1, 2.49], [.48, -.05, 2.4]])
     high = np.array([[.3, .1, 2.8], [.7, .12, 2.51], [.57, .06, 2.6]])

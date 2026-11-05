@@ -66,7 +66,10 @@ class LiveAutonomyFlight:
                  **({"rolling_model": "OBSERVED_CURVED_ROLLING_EXPERIMENT_V1"}
                     if rolling_curve else {}),
                  **({"speed_preset": self.speed_spec,
-                     "speed_execution": "NECESSARY_ENDPOINT_SCREEN_V1",
+                     "speed_execution": "ENDPOINT_AND_BATCHED_VIEW_SCREEN_V1",
+                     "speed_map_sha256": hashlib.sha256(
+                         (Path(__file__).resolve().parents[1] / "navigation/batched_view_map.py").read_bytes()
+                     ).hexdigest(),
                      "speed_runtime_sha256": hashlib.sha256(
                          (Path(__file__).resolve().parents[1] / "navigation/curve_viewer_runtime.py").read_bytes()
                      ).hexdigest()} if curve_speed_100 else {})},

@@ -1,6 +1,7 @@
 """Necessary derivative screening before the unchanged complete turn proof."""
 
 from copy import copy
+from navigation.batched_view_map import BatchedViewObservedMap
 import math
 import time
 
@@ -134,5 +135,5 @@ class ViewerRunwayMission(ApproachRunwayMission):
             stop_s=old.stop_s, role="nominal", front=old.front, sight=old.sight,
             calibration_settings=self.front_camera.config, runway=old.runway, turn=old.turn,
         )
-        self.navigator.map = old.map
+        self.navigator.map = BatchedViewObservedMap(old.protocol)
         self._scene(force=True)

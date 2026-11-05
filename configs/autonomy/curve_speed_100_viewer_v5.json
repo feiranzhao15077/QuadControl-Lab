@@ -1,0 +1,33 @@
+{
+  "protocol_id": "m5-actual-unity-near-1mps-l1-v5",
+  "declared_before_editor": "2026-11-05",
+  "baseline": {
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-original-start-v1-bf9ed7d55e1d47618c4b8111927fbc31\\curve-100-sparse-original-start\\estimated-nav-365568214e794ad48148a29139378877\\manifest.json",
+    "manifest_sha256": "3c9659b7ad181f3dfb0e7a00eb53ae8dccd01637e3eb7ecc7471843e19fda4ae"
+  },
+  "editor_wall_timeout_s": 600,
+  "minimum_display_samples": 100,
+  "acceptance": [
+    "Actual Editor buttons for Play, Pause, Reset and a complete second flight.",
+    "Independent original-start flight audit and exact physical sample equivalence.",
+    "Rendered poses and selected curve vertices match committed states and references.",
+    "No playback acceleration. Python remains the physical and simulation-time authority."
+  ],
+  "failure_policy": "Retain every attempt and its source. Diagnose failures before a new identity.",
+  "revision": "Batch necessary per-view FOV screening before the original exact volume query. Endpoint derivative screening and reduced render cadence are retained. Require identical final physical samples and complete independent original certificate audit.",
+  "prior_failed_attempts": [
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-43bc7ce1d2724cff8881f8b4c8c6985b",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-f540b96404064551b4a73e27e58b9c03",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c3869ec4805146f59f832393c2d94c8f"
+  ],
+  "unrun_designs": [
+    {
+      "protocol": "curve_speed_100_viewer_v4.json",
+      "reason": "Chord-first offline replay did not improve latency."
+    }
+  ],
+  "map_design_evidence": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-batched-view-design-7156c430dc2144259ebc59df970a204f\\result.json",
+    "sha256": "376ac249d930706fd5ab83e9f89252a2ccfc1292429e79fb0ac90d767bf3fedf"
+  }
+}
