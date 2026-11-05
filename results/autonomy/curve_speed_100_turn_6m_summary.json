@@ -1,0 +1,153 @@
+{
+  "status": "PASS",
+  "scope": "One empty layout, one configured noise seed, 6 m simulated scanning and front depth, Python 1 ms plant with estimated feedback and observation-only planning.",
+  "accepted_source_commit": "1114679aa112626e6a5ee1d987bfda8652051ccd",
+  "unit_tests_passed": 55,
+  "straight_coverage_replay": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\runway-six-diagnostic-5920bad534a146d0a1da29d7ff4a2886\\result.json",
+    "sha256": "8b81f17a15058145b26cd3f93ee4fbd0afc50c8721ced71e348cbd00fe59255c"
+  },
+  "turn_observation_replay": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\turn-six-replay-32817b6a86fe47b1b9f9f26543188e44\\result.json",
+    "sha256": "80eb2e96f8e5a2622a6a45e9fee05f27652036f7894cbeb452b4559d24940666"
+  },
+  "v1_failure": {
+    "result": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-turn-6m-v1-a55377656cbc4e158c23bfd35a64901f\\result.json",
+      "sha256": "0d50552554a80965a3a18270535be78fbf8716d65135272a73c36909a4c7218e"
+    },
+    "manifest": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-turn-6m-v1-a55377656cbc4e158c23bfd35a64901f\\curve-100-turn-6m\\estimated-nav-833432b1db8246489623a55850bf8aa3\\manifest.json",
+      "sha256": "453cfb38d889226e91d00c00a918809e7ad0fd9a67d0477f6c3e2d7cb711bb97"
+    },
+    "unrun": [
+      "curve-100-turn-6m-denied",
+      "curve-100-turn-6m-stale-depth"
+    ],
+    "outcome": "ACTIVE_CURVE_PROOF_REJECTED_KEEP_PRIOR",
+    "proof_reason": "TIME_BUDGET",
+    "proof_wall_s": 0.1864935999037698,
+    "failure_reason": "RUNWAY_TURN_NOT_ADMITTED",
+    "hover_verified_at_s": 47.6
+  },
+  "v2_acceptance": {
+    "result": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-turn-6m-v2-cba0cdb04ac8490bbfce6e3dc6551972\\result.json",
+      "sha256": "32bf366547c5a2580e29c28fc8f3081a6b973c225b834fc54ad8d31085a19b4b"
+    },
+    "trials": {
+      "curve-100-turn-6m": {
+        "status": "PASS",
+        "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-turn-6m-v2-cba0cdb04ac8490bbfce6e3dc6551972\\curve-100-turn-6m\\estimated-nav-83232688e9c147689737b2c74eaeb45d\\manifest.json",
+        "manifest_sha256": "b60ba8c53d47747fd8f5b9ae30e92a4e62dad3177bfc1bb612bf95cc5dec8077",
+        "physical_status": "COMPLETED",
+        "sim_s": 57.391,
+        "wall_s": 62.29700000002049,
+        "rtf": 0.9212482141994177,
+        "cruise_peak_mps": 0.9728836749055539,
+        "active_splices": 1,
+        "runway": {
+          "leg_m": 4.0,
+          "reference_duration_s": 7.75,
+          "sustained_speed_threshold_mps": 0.9,
+          "longest_sustained_s": 1.621,
+          "front_probe_count": 84,
+          "required_forward_m": [
+            3.3728220345110995,
+            3.49584157128334
+          ]
+        },
+        "certificate_sha256": [
+          "d6dbaf9590dd1d5fa6dd772221f476b35d815512777d6d2842948418478d0428",
+          "b1e6711f15e574350bcf90d0be49b73837ca20aa1efafecf8904228aa272413b"
+        ]
+      },
+      "curve-100-turn-6m-denied": {
+        "status": "PASS",
+        "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-turn-6m-v2-cba0cdb04ac8490bbfce6e3dc6551972\\curve-100-turn-6m-denied\\estimated-nav-dc0e6f86a0234f36a42c7663e5276a76\\manifest.json",
+        "manifest_sha256": "7897ec00f616c6351e32e16967ec4d49e34ca26332bdf9eb453aff03fecdc740",
+        "physical_status": "FAILED",
+        "sim_s": 47.601,
+        "wall_s": 50.81299999996554,
+        "rtf": 0.9367878298866881,
+        "cruise_peak_mps": 0.9728836749055539,
+        "active_splices": 0,
+        "runway": {
+          "leg_m": 4.0,
+          "reference_duration_s": 7.75,
+          "sustained_speed_threshold_mps": 0.9,
+          "longest_sustained_s": 1.5070000000000001,
+          "front_probe_count": 49,
+          "required_forward_m": [
+            3.4571318938639464,
+            3.49584157128334
+          ]
+        },
+        "certificate_sha256": [
+          "d6dbaf9590dd1d5fa6dd772221f476b35d815512777d6d2842948418478d0428"
+        ]
+      },
+      "curve-100-turn-6m-stale-depth": {
+        "status": "PASS",
+        "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-turn-6m-v2-cba0cdb04ac8490bbfce6e3dc6551972\\curve-100-turn-6m-stale-depth\\estimated-nav-269dae63746341e8bf321c5c2b9bab11\\manifest.json",
+        "manifest_sha256": "ac9b33e6e5aeaa784360d5ceb10e7e778bc52c2b7255d0762326375212fa9569",
+        "physical_status": "FAILED",
+        "sim_s": 40.251,
+        "wall_s": 43.56200000003446,
+        "rtf": 0.9239933887325688,
+        "cruise_peak_mps": 0.9593035027441666,
+        "active_splices": 0,
+        "runway": {
+          "leg_m": 4.0,
+          "reference_duration_s": 7.75,
+          "sustained_speed_threshold_mps": 0.9,
+          "longest_sustained_s": 0.965,
+          "front_probe_count": 15,
+          "required_forward_m": [
+            3.457131893863953,
+            3.4861641519285005
+          ]
+        },
+        "certificate_sha256": [
+          "d6dbaf9590dd1d5fa6dd772221f476b35d815512777d6d2842948418478d0428"
+        ]
+      }
+    },
+    "nominal_turn": {
+      "join_speed_mps": 0.9510839966326954,
+      "join_wall_s": 0.03085730003658682,
+      "start_s": 34.87,
+      "maximum_heading_change_deg": 52.46078702272265,
+      "minimum_physical_speed_mps": 0.6000310706779959,
+      "certificate_cells": 387
+    },
+    "forced_denial": {
+      "time_s": 34.87,
+      "retained_certificate_sha256": "d6dbaf9590dd1d5fa6dd772221f476b35d815512777d6d2842948418478d0428",
+      "candidate_certificate_sha256": "b1e6711f15e574350bcf90d0be49b73837ca20aa1efafecf8904228aa272413b",
+      "old_end_s": 38.35,
+      "hover_verified_at_s": 47.6,
+      "maximum_retained_tracking_error_m": 0.01258535479813965,
+      "candidate_identical_to_nominal": true,
+      "physical_samples_identical_to_v1_through_original_endpoint": 38350
+    },
+    "stale_depth": {
+      "time_s": 34.0,
+      "entry_speed_mps": 0.9453695423012001,
+      "stop_dwell_after_s": 3.402000000000001,
+      "braking_displacement_m": 1.633854098661748,
+      "hover_verified_at_s": 40.25,
+      "certified_stop_hover_metrics": {
+        "arrival_error_m": 0.008305494298113053,
+        "arrival_speed_mps": 0.005412818521188987,
+        "hover_tail_rms_m": 0.00719674922271779
+      },
+      "trigger_estimated_speed_mps": 0.94228742734968,
+      "covering_span": {
+        "start_s": 32.5375,
+        "duration_s": 1.9375,
+        "certificate_sha256": "6aa29afac7eaa6db4c9539da4aae7df0ac87969cba5c98508ed7453c396c8cc4"
+      }
+    }
+  }
+}
