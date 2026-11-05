@@ -24,7 +24,7 @@ from visualization.__main__ import ROOT, ViewerSession
 from visualization.journal import source_snapshot
 from visualization.transport import DisplayServer
 
-SPEC = ROOT / "configs/autonomy/curve_speed_100_viewer_v1.json"
+SPEC = ROOT / "configs/autonomy/curve_speed_100_viewer_v2.json"
 TIER = ROOT / "configs/autonomy/curve_speed_100_sparse_original_start_v1.json"
 
 
@@ -167,7 +167,7 @@ def main():
     parser.add_argument("--editor", type=Path, default=Path("E:/Unity/Editor/6000.3.15f1/Editor/Unity.exe"))
     parser.add_argument("--audit-only", type=Path)
     args = parser.parse_args()
-    spec = read(SPEC)
+    spec = read(args.audit_only / "protocol.json" if args.audit_only else SPEC)
     output = args.audit_only or args.output_root / ("speed-viewer-" + uuid.uuid4().hex)
     if not args.audit_only:
         for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
