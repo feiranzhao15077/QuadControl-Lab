@@ -1,0 +1,257 @@
+{
+  "milestone": "M5",
+  "status": "PASS_100_MPS_OPEN_TURN_AND_DENIAL",
+  "scope": "One matched nominal/denied empty-scene task, 9 m simulated depth, 16x12 scan, 12x8 front. Finite range evidence is sensor-only replay at one join.",
+  "reaudited_result": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-turn-v1-08b36279cf844598a9ab0f386c8149fe\\result.json",
+    "sha256": "a357ffa50fe9db4a326d90cf835f6b40079eee13a613dd746e872d2896398473"
+  },
+  "trials": {
+    "curve-100-turn": {
+      "status": "PASS",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-turn-v1-d61d503c1f1245c3ab463e4274a33d6e\\curve-100-turn\\estimated-nav-40221774d2a14e93a8b4a6af1e9e53d4\\manifest.json",
+      "manifest_sha256": "8dead06500ca69fcb16263540afb2f63895f50126e9dc2e584beed674f0c9e75",
+      "physical_status": "COMPLETED",
+      "sim_s": 58.301,
+      "wall_s": 69.56299999996554,
+      "rtf": 0.8381035895523321,
+      "cruise_peak_mps": 0.996141490087991,
+      "minimum_clearance_m": 3.145899453996222,
+      "runway": {
+        "leg_m": 4.5,
+        "reference_duration_s": 8.5,
+        "sustained_speed_threshold_mps": 0.9,
+        "longest_sustained_s": 3.751,
+        "front_probe_count": 91,
+        "required_forward_m": [
+          3.456531804374422,
+          3.560345344942854
+        ]
+      },
+      "front": {
+        "captured_frames": 318,
+        "released_frames": 318,
+        "release_delay_sim_s": [
+          0.02999999999999403,
+          0.030000000000001137
+        ],
+        "gate_age_sim_s": [
+          0.02999999999999403,
+          0.04999999999999716
+        ],
+        "outcomes": {
+          "MEASURED_FORWARD_PROBE": 91
+        },
+        "front_supported_active_commit_times_s": [
+          35.28
+        ]
+      },
+      "curves": [
+        {
+          "sha256": "91b6376e484835b02c3a754a80d5bbcecfc927303e62b4a7550e3433f59dcc06",
+          "audit": {
+            "status": "PASS",
+            "independent_motion_extrema": {
+              "speed_mps": 0.9926470588235284,
+              "acceleration_mps2": 0.35959532337071426,
+              "jerk_mps3": 0.4396499084062691
+            },
+            "independent_brake_family_bounds": {
+              "speed_mps": 0.997391327854672,
+              "acceleration_mps2": 0.4814123012044182,
+              "jerk_mps3": 0.7945322577342804
+            },
+            "exact_prefix_free_partition": true,
+            "verified_covered_leaves": 2894
+          },
+          "reference_stop_displacement_bound_m": 1.6751223247456757
+        },
+        {
+          "sha256": "d4a47617a06a4b9f18a68d66ff7ea1b2e3f11c7cb40d9d5af4aae76117bef695",
+          "audit": {
+            "status": "PASS",
+            "independent_motion_extrema": {
+              "speed_mps": 0.9724282608764121,
+              "acceleration_mps2": 0.46692533597610614,
+              "jerk_mps3": 0.8648415432603794
+            },
+            "independent_brake_family_bounds": {
+              "speed_mps": 0.9724282608764122,
+              "acceleration_mps2": 0.468807931296119,
+              "jerk_mps3": 0.7061090608696099
+            },
+            "exact_prefix_free_partition": true,
+            "verified_covered_leaves": 450
+          },
+          "reference_stop_displacement_bound_m": 1.5681566356653116
+        }
+      ],
+      "active_splices": 1,
+      "runway_turn": {
+        "join_speed_mps": 0.9732102718166428,
+        "join_wall_s": 0.032646400039084256,
+        "start_s": 35.28,
+        "maximum_heading_change_deg": 49.33863867507079,
+        "minimum_physical_speed_mps": 0.6001503234917279
+      },
+      "physical_source_commit": "772106fc4999d5d986fd75591babbf22b9b2c894",
+      "state_sha256": "1d38491e9e3d817a9b18ee1fc922fbb91eb0292237eac59949c91c3ef0d0d32a",
+      "curve_durations_s": [
+        8.5,
+        5.0
+      ],
+      "maximum_tracking_error_m": 0.02089625341849948,
+      "maximum_airborne_acceleration_mps2": 0.4785011353884323
+    },
+    "curve-100-turn-denied": {
+      "status": "PASS",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-turn-v1-d61d503c1f1245c3ab463e4274a33d6e\\curve-100-turn-denied\\estimated-nav-bf1b9d52514949ce829a80054a27688c\\manifest.json",
+      "manifest_sha256": "97d9211111dd6969ee35a9c62c94e7251173be00bd663bc6f273d03687ebec00",
+      "physical_status": "FAILED",
+      "sim_s": 48.351,
+      "wall_s": 55.20299999997951,
+      "rtf": 0.8758763110703757,
+      "cruise_peak_mps": 0.996141490087991,
+      "minimum_clearance_m": 3.146984152012823,
+      "runway": {
+        "leg_m": 4.5,
+        "reference_duration_s": 8.5,
+        "sustained_speed_threshold_mps": 0.9,
+        "longest_sustained_s": 1.8820000000000001,
+        "front_probe_count": 56,
+        "required_forward_m": [
+          3.5404924037663608,
+          3.560345344942854
+        ]
+      },
+      "front": {
+        "captured_frames": 295,
+        "released_frames": 295,
+        "release_delay_sim_s": [
+          0.02999999999999403,
+          0.030000000000001137
+        ],
+        "gate_age_sim_s": [
+          0.02999999999999403,
+          0.04999999999999716
+        ],
+        "outcomes": {
+          "MEASURED_FORWARD_PROBE": 56
+        },
+        "front_supported_active_commit_times_s": []
+      },
+      "curves": [
+        {
+          "sha256": "91b6376e484835b02c3a754a80d5bbcecfc927303e62b4a7550e3433f59dcc06",
+          "audit": {
+            "status": "PASS",
+            "independent_motion_extrema": {
+              "speed_mps": 0.9926470588235284,
+              "acceleration_mps2": 0.35959532337071426,
+              "jerk_mps3": 0.4396499084062691
+            },
+            "independent_brake_family_bounds": {
+              "speed_mps": 0.997391327854672,
+              "acceleration_mps2": 0.4814123012044182,
+              "jerk_mps3": 0.7945322577342804
+            },
+            "exact_prefix_free_partition": true,
+            "verified_covered_leaves": 2894
+          },
+          "reference_stop_displacement_bound_m": 1.6751223247456757
+        }
+      ],
+      "active_splices": 0,
+      "denied_turn": {
+        "time_s": 35.28,
+        "retained_certificate_sha256": "91b6376e484835b02c3a754a80d5bbcecfc927303e62b4a7550e3433f59dcc06",
+        "candidate_certificate_sha256": "d4a47617a06a4b9f18a68d66ff7ea1b2e3f11c7cb40d9d5af4aae76117bef695",
+        "audit": {
+          "status": "PASS",
+          "independent_motion_extrema": {
+            "speed_mps": 0.9724282608764121,
+            "acceleration_mps2": 0.46692533597610614,
+            "jerk_mps3": 0.8648415432603794
+          },
+          "independent_brake_family_bounds": {
+            "speed_mps": 0.9724282608764122,
+            "acceleration_mps2": 0.468807931296119,
+            "jerk_mps3": 0.7061090608696099
+          },
+          "exact_prefix_free_partition": true,
+          "verified_covered_leaves": 450
+        },
+        "old_end_s": 39.1,
+        "physical_prefix_samples_identical": 39100,
+        "hover_verified_at_s": 48.35
+      },
+      "physical_source_commit": "772106fc4999d5d986fd75591babbf22b9b2c894",
+      "state_sha256": "01dba60b1ad8b7ea59666b3e83765246eb7a69bb470811a9e7d920809fed8127",
+      "curve_durations_s": [
+        8.5
+      ],
+      "maximum_tracking_error_m": 0.011165313169830588,
+      "maximum_airborne_acceleration_mps2": 0.3676934939838928
+    }
+  },
+  "finite_range_diagnostic": {
+    "result": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\turn-coverage-e7c4bd13685346018f606a60705d8961\\result.json",
+      "sha256": "0507eb74796678f1e8a93b369220f3a290ec24f396524b08468bfac842cca870"
+    },
+    "source_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-open-v2-a90a0aa6bde444fd81c115c769af499e\\curve-100-runway\\estimated-nav-cef81f10cc0a4399a0973519f94b0f79\\manifest.json",
+    "source_sha256": "839c5e588b95507f770330e7bd1f8fdf8e5d79686c30daff8290a394ba8431b8",
+    "scope": "Offline sensor-only recalibration with archived physical states and estimated view poses; includes recorded prior certificates, not a shorter-range flight.",
+    "time_s": 35.28,
+    "goal_enu_m": [
+      2.5,
+      1.5,
+      2.5
+    ],
+    "duration_s": 5.0,
+    "ranges": [
+      {
+        "range_m": 4.0,
+        "reason": "CELL_BUDGET",
+        "checked_cells": 10911,
+        "wall_s": 1.9506386999273673
+      },
+      {
+        "range_m": 5.0,
+        "reason": "TIME_BUDGET",
+        "checked_cells": 16859,
+        "wall_s": 3.3668324999744073
+      },
+      {
+        "range_m": 6.0,
+        "reason": "FULL_VOLUME_COVERED",
+        "checked_cells": 455,
+        "wall_s": 0.02278829994611442
+      },
+      {
+        "range_m": 7.0,
+        "reason": "FULL_VOLUME_COVERED",
+        "checked_cells": 395,
+        "wall_s": 0.015310099930502474
+      },
+      {
+        "range_m": 9.0,
+        "reason": "FULL_VOLUME_COVERED",
+        "checked_cells": 523,
+        "wall_s": 0.01803549996111542
+      }
+    ]
+  },
+  "retained_initial_audit_failure": {
+    "result": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-turn-v1-d61d503c1f1245c3ab463e4274a33d6e\\result.json",
+      "sha256": "f0bcade05ea94a31b94340daedb0063695dfceac3fc4d9520b79330e360d96c8"
+    },
+    "error": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-turn-v1-d61d503c1f1245c3ab463e4274a33d6e\\curve-100-turn-denied\\audit-error.txt",
+      "sha256": "227fa238c0f73b4ff897e417ecfec50066bece253792af45062e6054df8c7f1b"
+    },
+    "same_physical_runs_reaudited": true
+  },
+  "targeted_tests_passed": 55
+}
