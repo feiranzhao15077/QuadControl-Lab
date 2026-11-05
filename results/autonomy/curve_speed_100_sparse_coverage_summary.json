@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "scope": "Two additional predeclared Gaussian measurement-noise seeds on the same relocated L1 south-corridor route.",
+  "baseline": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-v1-bbb9446ab40d4d2aaf2f0a115509fce5\\result.json",
+    "sha256": "3565c7c9975f4168c67c30e4661f6302afd2bd40e6350c3e2f05b72a568b2ae6"
+  },
+  "baseline_seed": 20261021082,
+  "baseline_turn": {
+    "join_speed_mps": 0.9510839966326926,
+    "join_wall_s": 0.08235199993941933,
+    "start_s": 34.87,
+    "maximum_heading_change_deg": 37.78875934053545,
+    "minimum_physical_speed_mps": 0.6001777114453667
+  },
+  "equal_scene_and_control_configuration": true,
+  "actual_estimator_noise_seeds_verified": true,
+  "trials": [
+    {
+      "seed": 20261021083,
+      "status": "PASS",
+      "result": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-seed2-v1-98415f85c6f6435bbdef6c138499391e\\result.json",
+        "sha256": "ab3168990fc8205817c6a7c86cfe90ca8bf44d6cdde64de7eaf7bb3d0c4f1321"
+      },
+      "manifest": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-seed2-v1-98415f85c6f6435bbdef6c138499391e\\curve-100-sparse-seed2\\estimated-nav-0225201ee63449228a21b748740bf8d7\\manifest.json",
+        "sha256": "f13fd5981bd7320b2175a0448e00819d0785f8b3349a1a4e274d1f1300f5cf83"
+      },
+      "source_commit": "f78ca34ba91dd496ddc9756a41f9e0390b68bfd7",
+      "cruise_peak_mps": 0.9670023704826219,
+      "runway_turn": {
+        "join_speed_mps": 0.9477159945095703,
+        "join_wall_s": 0.0779272000072524,
+        "start_s": 34.57,
+        "maximum_heading_change_deg": 38.03176340399354,
+        "minimum_physical_speed_mps": 0.60023380120968
+      },
+      "runway": {
+        "leg_m": 4.0,
+        "reference_duration_s": 7.75,
+        "sustained_speed_threshold_mps": 0.9,
+        "longest_sustained_s": 2.939,
+        "front_probe_count": 79,
+        "required_forward_m": [
+          3.3728220345110986,
+          3.4958415712833464
+        ]
+      },
+      "minimum_clearance_m": 1.4219241430415965,
+      "sim_s": 71.891,
+      "wall_s": 91.04700000002049,
+      "rtf": 0.7896031719879164,
+      "active_splices": 1,
+      "active_rejections": {},
+      "tracking_max_m": 0.020219277981203668,
+      "maximum_airborne_acceleration_mps2": 0.48631629951374566
+    },
+    {
+      "seed": 20261021084,
+      "status": "PASS",
+      "result": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-seed3-v1-cb4b37809b5348769dd4d4f1637a1e3f\\result.json",
+        "sha256": "2ffadbaab5b49562deb8b9d25c9926a81cb7e05f1f18aa7da08b9ca935c79b5a"
+      },
+      "manifest": {
+        "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-seed3-v1-cb4b37809b5348769dd4d4f1637a1e3f\\curve-100-sparse-seed3\\estimated-nav-feca0dd2d3be4a5297f5251d55d5b8a5\\manifest.json",
+        "sha256": "fd3dd7a88cad7f0ab36f95a1d18317ce4d4a0ead053cc2d7faba0e6292c48abf"
+      },
+      "source_commit": "f78ca34ba91dd496ddc9756a41f9e0390b68bfd7",
+      "cruise_peak_mps": 0.9694359489142755,
+      "runway_turn": {
+        "join_speed_mps": 0.9480165675684296,
+        "join_wall_s": 0.07563600002322346,
+        "start_s": 34.67,
+        "maximum_heading_change_deg": 37.81787569860346,
+        "minimum_physical_speed_mps": 0.6000189157609168
+      },
+      "runway": {
+        "leg_m": 4.0,
+        "reference_duration_s": 7.75,
+        "sustained_speed_threshold_mps": 0.9,
+        "longest_sustained_s": 2.963,
+        "front_probe_count": 79,
+        "required_forward_m": [
+          3.3728220345110986,
+          3.4958415712833464
+        ]
+      },
+      "minimum_clearance_m": 1.4213924934287212,
+      "sim_s": 74.501,
+      "wall_s": 96.54699999990407,
+      "rtf": 0.7716552559900777,
+      "active_splices": 1,
+      "active_rejections": {},
+      "tracking_max_m": 0.023593794783014297,
+      "maximum_airborne_acceleration_mps2": 0.48938375037707094
+    }
+  ],
+  "unrun": []
+}
