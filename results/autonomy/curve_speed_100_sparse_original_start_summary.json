@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "scope": "Original L1 start, observed low-speed approach, one near-1 m/s acceleration and turn, original goal and landing, one configured noise seed.",
+  "source_commit": "47fb206472a497d4dbb6cf42f8d49cd595a814bd",
+  "result": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-original-start-v1-bf9ed7d55e1d47618c4b8111927fbc31\\result.json",
+    "sha256": "e16d2e73ee75066b2a983300a7b0c5598141d986216218dcf2c4aa646d51526e"
+  },
+  "manifest": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-original-start-v1-bf9ed7d55e1d47618c4b8111927fbc31\\curve-100-sparse-original-start\\estimated-nav-365568214e794ad48148a29139378877\\manifest.json",
+    "sha256": "3c9659b7ad181f3dfb0e7a00eb53ae8dccd01637e3eb7ecc7471843e19fda4ae"
+  },
+  "protocol": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-original-start-v1-bf9ed7d55e1d47618c4b8111927fbc31\\protocol.json",
+    "sha256": "ec2ca0377d7aff0e9459b8d6dd7ff849c81aaadf85f745a2b454d1b8cad74df4"
+  },
+  "flight": {
+    "sim_s": 102.241,
+    "wall_s": 131.60899999993853,
+    "rtf": 0.7768541665087323,
+    "cruise_peak_mps": 0.9750196607729944,
+    "approach": {
+      "certified_segments": 4,
+      "completed_at_s": 54.75,
+      "reference_budget_m": 3.414213562373095,
+      "launch_enu_m": [
+        -1.0,
+        -2.0,
+        2.5
+      ]
+    },
+    "runway": {
+      "leg_m": 4.0,
+      "reference_duration_s": 7.75,
+      "sustained_speed_threshold_mps": 0.9,
+      "longest_sustained_s": 2.952,
+      "front_probe_count": 79,
+      "required_forward_m": [
+        3.3728220345110946,
+        3.4958415712833464
+      ]
+    },
+    "runway_turn": {
+      "join_speed_mps": 0.950516381813208,
+      "join_wall_s": 0.09095790004357696,
+      "start_s": 59.02,
+      "maximum_heading_change_deg": 38.00407455085037,
+      "minimum_physical_speed_mps": 0.6002922911234388
+    },
+    "minimum_clearance_m": 1.4271696131354605,
+    "metrics": {
+      "tracking_rms_m": 0.008839583221789125,
+      "tracking_max_m": 0.026382455211159936,
+      "maximum_speed_mps": 0.975020604036993,
+      "maximum_airborne_acceleration_mps2": 0.49132411823294436,
+      "maximum_tilt_deg": 2.8697105775638074,
+      "maximum_attitude_error_deg": 2.6918060889519295,
+      "maximum_pad_penetration_m": 0.0019613299999999972,
+      "landing_contact_speed_mps": 0.04082638778376449,
+      "maximum_continuous_saturation_s": 0.0,
+      "allocation_failures": 0,
+      "reference_speed_mps": 0.967741935483871,
+      "reference_acceleration_mps2": 0.47753044881815676,
+      "reference_jerk_mps3": 0.9377830936287666,
+      "arrival_error_m": 0.008267520359083673,
+      "arrival_speed_mps": 0.006065326158688313,
+      "hover_tail_rms_m": 0.00782796226292967,
+      "estimate_position_max_m": 0.008874214669250953,
+      "estimate_velocity_max_mps": 0.012532049545131754,
+      "estimate_attitude_max_deg": 0.11393904671830139,
+      "estimate_angular_velocity_max_radps": 0.0031646579074426917,
+      "estimate_position_rms_m": 0.0024544254425202584,
+      "estimate_velocity_rms_mps": 0.0027667230639710576,
+      "estimate_attitude_rms_deg": 0.012474307662740358,
+      "quaternion_norm_error": 1.1102230246251565e-16,
+      "invalid_consumer_acceptances": 0,
+      "truth_fallback_count": 0,
+      "landing_final_rotor_speed_radps": 0.01664033543677363,
+      "landing_missing_contact_pads": 0
+    }
+  },
+  "approach_stage_event": {
+    "kind": "approach_complete",
+    "time_s": 54.75,
+    "source": "ESTIMATED",
+    "launch_enu_m": [
+      -1.0,
+      -2.0,
+      2.5
+    ],
+    "prior_plans": 4,
+    "retained_map_revision": 603,
+    "reference_budget_before_m": 3.414213562373095,
+    "position_used_enu_m": [
+      -1.0024248552516584,
+      -2.002637945062734,
+      2.499445209666188
+    ],
+    "velocity_used_enu_mps": [
+      0.004322657908580474,
+      0.0025351802260171682,
+      0.0004380947558979514
+    ]
+  },
+  "observed_route": [
+    {
+      "time_s": 21.35,
+      "start_enu_m": [
+        -3.0,
+        0.0,
+        2.5
+      ],
+      "target_enu_m": [
+        -2.5,
+        -0.5,
+        2.5
+      ]
+    },
+    {
+      "time_s": 28.8,
+      "start_enu_m": [
+        -2.5,
+        -0.5,
+        2.5
+      ],
+      "target_enu_m": [
+        -2.0,
+        -1.0,
+        2.5
+      ]
+    },
+    {
+      "time_s": 36.25,
+      "start_enu_m": [
+        -2.0,
+        -1.0,
+        2.5
+      ],
+      "target_enu_m": [
+        -2.0,
+        -2.0,
+        2.5
+      ]
+    },
+    {
+      "time_s": 45.5,
+      "start_enu_m": [
+        -2.0,
+        -2.0,
+        2.5
+      ],
+      "target_enu_m": [
+        -1.0,
+        -2.0,
+        2.5
+      ]
+    },
+    {
+      "time_s": 66.53,
+      "start_enu_m": [
+        4.0,
+        -1.0,
+        2.5
+      ],
+      "target_enu_m": [
+        3.5,
+        -0.5,
+        2.5
+      ]
+    },
+    {
+      "time_s": 73.98,
+      "start_enu_m": [
+        3.5,
+        -0.5,
+        2.5
+      ],
+      "target_enu_m": [
+        3.0,
+        0.0,
+        2.5
+      ]
+    }
+  ],
+  "reference_budget_m": 10.237858718154023,
+  "related_unit_tests_passed": 10
+}
