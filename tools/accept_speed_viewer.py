@@ -24,7 +24,7 @@ from visualization.__main__ import ROOT, ViewerSession
 from visualization.journal import source_snapshot
 from visualization.transport import DisplayServer
 
-SPEC = ROOT / "configs/autonomy/curve_speed_100_viewer_v6.json"
+SPEC = ROOT / "configs/autonomy/curve_speed_100_viewer_v7.json"
 TIER = ROOT / "configs/autonomy/curve_speed_100_sparse_original_start_v1.json"
 
 
@@ -108,9 +108,15 @@ def audit(output, spec):
     assert complete is not None
     tier = read(TIER)
     physical_report = audit_flight(physical_path, tier, tier["tasks"][0], read(CONTINUOUS), read(FRONT) | read(SIGHT))
+    if spec.get("rigid_body_execution"):
+        assert read(physical_path)["rigid_body_execution"] == spec["rigid_body_execution"]
     baseline = Path(spec["baseline"]["manifest"])
     assert sha(baseline) == spec["baseline"]["manifest_sha256"]
     assert sha(physical_path.with_name("samples.csv")) == sha(baseline.with_name("samples.csv"))
+    numeric_equality = {}
+    for name in spec.get("equivalent_numeric_files", []):
+        numeric_equality[name] = sha(physical_path.with_name(name)) == sha(baseline.with_name(name))
+        assert numeric_equality[name], name
     events = list(rows(physical_path.with_name("events.jsonl")))
     plans = {e["time_s"]: (e, *planned_reference(e, tier["runway"]["entry_reference_limits"]))
              for e in events if e["kind"] in ("curve_plan_committed", "certified_local_plan")}
@@ -155,6 +161,7 @@ def audit(output, spec):
     assert count >= spec["minimum_display_samples"] and last_frame > first_frame
     assert len(seen) == 2 and max_position <= 1e-4 and max_line <= 1e-4
     return dict(status="PASS", physical=physical_report, unity=verdict, display_samples=count,
+                numeric_file_equality=numeric_equality,
                 maximum_position_error_m=max_position, maximum_reference_vertex_error_m=max_line,
                 identical_physical_samples=read(physical_path)["sample_count"],
                 displayed_curve_certificates=sorted(seen),

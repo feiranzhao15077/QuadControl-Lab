@@ -138,6 +138,8 @@ class ViewerRunwayNavigator(ApproachRunwayNavigator):
 class ViewerRunwayMission(ApproachRunwayMission):
     def __init__(self, tier, task, base, continuous, sight):
         super().__init__(tier, task, base, continuous, sight)
+        from simulation.dynamics.prepared import MODEL
+        self.protocol["rigid_body_execution"] = MODEL
         old = self.navigator
         self.navigator = ViewerRunwayNavigator(
             old.protocol, self.case["start_m"], self.case["goal_m"], old.source, old.plan.limits,

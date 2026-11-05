@@ -282,12 +282,19 @@ def run_scenario(
         params.frame.rotor_count,
         0 if scenario["start_on_ground"] else hover_rotor_speed_squared_radps2(params),
     )
+    rigid_body = RigidBodyDynamics()
+    rigid_execution = mission.protocol.get("rigid_body_execution") if mission else None
+    if rigid_execution is not None:
+        from simulation.dynamics.prepared import MODEL as PREPARED_MODEL, PreparedRigidBodyDynamics
+        if rigid_execution != PREPARED_MODEL:
+            raise ValueError("Unknown rigid-body execution")
+        rigid_body = PreparedRigidBodyDynamics(params)
     plant = SimulationPlant(
         params=params,
         rotor_model=FirstOrderRotorModel(spec=RotorDynamicsSpec(tau_m_s=protocol["motor_tau_s"])),
         initial_rotor_state=RotorState.from_command(RotorCommand(initial_speeds)),
         rotor_positions_body_m=rotor_positions_body_m(params),
-        dynamics=RigidBodyDynamics(),
+        dynamics=rigid_body,
         environment=ground,
         prepared_rotor_wrench=plant_execution != "STAGE_WRENCH_V1",
         compact_stage_state=plant_execution in {"COMPACT_STAGE_STATE_V2", "SHARED_RK_STAGE_V3"},
@@ -300,6 +307,8 @@ def run_scenario(
         run_id=run_id,
         mode="ESTIMATED_NAVIGATION" if estimated else "TRUTH_NAVIGATION_BENCHMARK",
     )
+    if rigid_execution is not None:
+        journal.manifest["rigid_body_execution"] = rigid_execution
     journal.manifest.update(
         experiment_kind=estimated_protocol["experiment_kind"]
         if estimated

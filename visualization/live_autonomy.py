@@ -70,6 +70,11 @@ class LiveAutonomyFlight:
                      "speed_map_sha256": hashlib.sha256(
                          (Path(__file__).resolve().parents[1] / "navigation/batched_view_map.py").read_bytes()
                      ).hexdigest(),
+                     "rigid_body_execution": "PREPARED_SCALAR_CROSS_V1",
+                     "rigid_body_source_sha256": hashlib.sha256(
+                         (Path(__file__).resolve().parents[1] / "core/dynamics/prepared_rigid_body.py").read_bytes()
+                         + (Path(__file__).resolve().parents[1] / "simulation/dynamics/prepared.py").read_bytes()
+                     ).hexdigest(),
                      "speed_volume_sha256": hashlib.sha256(
                          (Path(__file__).resolve().parents[1] / "navigation/prepared_free_volume.py").read_bytes()
                      ).hexdigest(),
