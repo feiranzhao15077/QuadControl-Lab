@@ -24,7 +24,7 @@ from visualization.__main__ import ROOT, ViewerSession
 from visualization.journal import source_snapshot
 from visualization.transport import DisplayServer
 
-SPEC = ROOT / "configs/autonomy/curve_speed_100_viewer_v2.json"
+SPEC = ROOT / "configs/autonomy/curve_speed_100_viewer_v3.json"
 TIER = ROOT / "configs/autonomy/curve_speed_100_sparse_original_start_v1.json"
 
 

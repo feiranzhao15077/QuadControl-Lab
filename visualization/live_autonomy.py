@@ -65,7 +65,11 @@ class LiveAutonomyFlight:
                     if rolling_straight else {}),
                  **({"rolling_model": "OBSERVED_CURVED_ROLLING_EXPERIMENT_V1"}
                     if rolling_curve else {}),
-                 **({"speed_preset": self.speed_spec} if curve_speed_100 else {})},
+                 **({"speed_preset": self.speed_spec,
+                     "speed_execution": "NECESSARY_ENDPOINT_SCREEN_V1",
+                     "speed_runtime_sha256": hashlib.sha256(
+                         (Path(__file__).resolve().parents[1] / "navigation/curve_viewer_runtime.py").read_bytes()
+                     ).hexdigest()} if curve_speed_100 else {})},
                 sort_keys=True,
                 separators=(",", ":"),
                 allow_nan=False,
@@ -159,10 +163,10 @@ class LiveAutonomyFlight:
         protocol, case = copy.deepcopy((self.protocol, self.case))
         try:
             if self.curve_speed_100:
-                from navigation.curve_runway_approach import ApproachRunwayMission
+                from navigation.curve_viewer_runtime import ViewerRunwayMission
                 root = Path(__file__).resolve().parents[1]
                 load = lambda name: json.loads((root / "configs/autonomy" / name).read_bytes())
-                mission = ApproachRunwayMission(
+                mission = ViewerRunwayMission(
                     self.speed_spec, self.speed_spec["tasks"][0], load("phase2_truth_navigation.json"),
                     load("continuous_curve_v1.json"),
                     load("curve_forward_v1.json") | load("curve_braking_sight_v1.json"),
