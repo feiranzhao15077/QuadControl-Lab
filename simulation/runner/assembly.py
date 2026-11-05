@@ -126,6 +126,7 @@ class SimulationPlant:
         environment: EnvironmentModelProtocol,
         prepared_rotor_wrench: bool = False,
         compact_stage_state: bool = False,
+        prepared_stage_state: bool = False,
     ) -> None:
         expected_count = int(params.frame.rotor_count)
         if initial_rotor_state.rotor_count != expected_count:
@@ -156,6 +157,12 @@ class SimulationPlant:
         self._prepared_rotor_wrench = prepared_rotor_wrench
         self._last_wrench = None
         self._stage_state = QuadState.from_vector_compact if compact_stage_state else QuadState.from_vector
+        self._shared_stage_state = _SharedStageState._compact_snapshot
+        if prepared_stage_state:
+            if not compact_stage_state:
+                raise ValueError("Prepared stage state requires compact stage execution")
+            from simulation.runner.prepared_state import PreparedStageState
+            self._shared_stage_state = PreparedStageState._compact_snapshot
 
     @property
     def rotor_state(self) -> RotorState:
@@ -257,7 +264,7 @@ class SimulationPlant:
         """Evaluate the same dynamics and return the stage to the IMU quadrature."""
         if not isinstance(plant_input, PlantInput):
             raise TypeError("state_derivative requires the PlantInput held for this step")
-        state = _SharedStageState._compact_snapshot(stage_state)
+        state = self._shared_stage_state(stage_state)
         return self._derivative_for_state(step, state, plant_input), state
 
     def _derivative_for_state(self, step, state, plant_input):

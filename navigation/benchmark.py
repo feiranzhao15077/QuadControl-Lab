@@ -283,6 +283,11 @@ def run_scenario(
         0 if scenario["start_on_ground"] else hover_rotor_speed_squared_radps2(params),
     )
     rigid_body = RigidBodyDynamics()
+    state_imu_execution = mission.protocol.get("state_imu_execution") if mission else None
+    if state_imu_execution is not None:
+        from navigation.prepared_imu import MODEL as STATE_IMU_MODEL
+        if state_imu_execution != STATE_IMU_MODEL or not share_rk_stage or not estimated:
+            raise ValueError("Unsupported state/IMU execution")
     rigid_execution = mission.protocol.get("rigid_body_execution") if mission else None
     if rigid_execution is not None:
         from simulation.dynamics.prepared import MODEL as PREPARED_MODEL, PreparedRigidBodyDynamics
@@ -298,6 +303,7 @@ def run_scenario(
         environment=ground,
         prepared_rotor_wrench=plant_execution != "STAGE_WRENCH_V1",
         compact_stage_state=plant_execution in {"COMPACT_STAGE_STATE_V2", "SHARED_RK_STAGE_V3"},
+        prepared_stage_state=state_imu_execution is not None,
     )
     run_id = ("estimated-nav-" if estimated else "truth-nav-") + uuid.uuid4().hex
     journal = RunJournal(
@@ -309,6 +315,8 @@ def run_scenario(
     )
     if rigid_execution is not None:
         journal.manifest["rigid_body_execution"] = rigid_execution
+    if state_imu_execution is not None:
+        journal.manifest["state_imu_execution"] = state_imu_execution
     journal.manifest.update(
         experiment_kind=estimated_protocol["experiment_kind"]
         if estimated
@@ -374,7 +382,11 @@ def run_scenario(
         from estimation.navigation.gate import EstimatedNavigationGate
         from navigation.sensing import EstimatedNavigationStream
 
-        estimated_stream = EstimatedNavigationStream(
+        stream_type = EstimatedNavigationStream
+        if state_imu_execution is not None:
+            from navigation.prepared_imu import PreparedNavigationStream
+            stream_type = PreparedNavigationStream
+        estimated_stream = stream_type(
             plant=plant,
             environment=ground,
             protocol=estimated_protocol,

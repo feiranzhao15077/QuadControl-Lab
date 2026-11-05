@@ -5,9 +5,11 @@ param(
     [switch]$RollingStraight,
     [switch]$Once,
     [switch]$RollingCurve,
-    [switch]$CurveSpeed100
+    [switch]$CurveSpeed100,
+    [switch]$PreparedStateImu
 )
 $ErrorActionPreference = 'Stop'
+if ($PreparedStateImu -and -not $CurveSpeed100) { throw 'PreparedStateImu requires CurveSpeed100.' }
 if (([int]$RollingStraight.IsPresent + [int]$RollingCurve.IsPresent + [int]$CurveSpeed100.IsPresent) -gt 1) { throw 'Choose a single rolling mode.' }
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $python = Join-Path $repoRoot '.venv\Scripts\python.exe'
@@ -19,6 +21,7 @@ if ($ScreenedClearance) { $arguments += '--screened-clearance' }
 if ($RollingStraight) { $arguments += '--rolling-straight' }
 if ($RollingCurve) { $arguments += '--rolling-curve' }
 if ($CurveSpeed100) { $arguments += '--curve-speed-100' }
+if ($PreparedStateImu) { $arguments += '--prepared-state-imu' }
 if ($Once) { $arguments += '--once' }
 $threadVariables = @('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS')
 $previousThreads = @{}

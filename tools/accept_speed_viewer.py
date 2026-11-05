@@ -29,10 +29,15 @@ TIER = ROOT / "configs/autonomy/curve_speed_100_sparse_original_start_v1.json"
 
 
 def run_editor(output, spec, editor):
+    prepared = spec.get("state_imu_execution")
+    if prepared:
+        from navigation.prepared_imu import MODEL
+        assert prepared == MODEL
     server = DisplayServer(port=0)
     server.start()
     session = ViewerSession(argparse.Namespace(
         source=None, live_mission="forest_l1_medium", curve_speed_100=True, autoplay=False,
+        prepared_state_imu=bool(prepared),
         output_root=output / "runs", duration=10, attitude_step=False, once=False,
     ), server)
     errors = []
@@ -110,6 +115,8 @@ def audit(output, spec):
     physical_report = audit_flight(physical_path, tier, tier["tasks"][0], read(CONTINUOUS), read(FRONT) | read(SIGHT))
     if spec.get("rigid_body_execution"):
         assert read(physical_path)["rigid_body_execution"] == spec["rigid_body_execution"]
+    if spec.get("state_imu_execution"):
+        assert read(physical_path)["state_imu_execution"] == spec["state_imu_execution"]
     baseline = Path(spec["baseline"]["manifest"])
     assert sha(baseline) == spec["baseline"]["manifest_sha256"]
     assert sha(physical_path.with_name("samples.csv")) == sha(baseline.with_name("samples.csv"))
@@ -173,14 +180,15 @@ def main():
     parser.add_argument("--output-root", required=True, type=Path)
     parser.add_argument("--editor", type=Path, default=Path("E:/Unity/Editor/6000.3.15f1/Editor/Unity.exe"))
     parser.add_argument("--audit-only", type=Path)
+    parser.add_argument("--spec", type=Path, default=SPEC)
     args = parser.parse_args()
-    spec = read(args.audit_only / "protocol.json" if args.audit_only else SPEC)
+    spec = read(args.audit_only / "protocol.json" if args.audit_only else args.spec)
     output = args.audit_only or args.output_root / ("speed-viewer-" + uuid.uuid4().hex)
     if not args.audit_only:
         for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
             assert os.environ.get(name) == "1"
         output.mkdir(parents=True)
-        (output / "protocol.json").write_bytes(SPEC.read_bytes())
+        (output / "protocol.json").write_bytes(args.spec.read_bytes())
         write(output / "source.json", source_snapshot(ROOT, output / "source.zip"))
     print(output, flush=True)
     try:

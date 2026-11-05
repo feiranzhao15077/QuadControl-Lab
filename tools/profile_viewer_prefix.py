@@ -45,18 +45,21 @@ class ProfiledSession(ViewerSession):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-root", required=True, type=Path)
+    parser.add_argument("--prepared-state-imu", action="store_true")
     args = parser.parse_args()
     for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
         assert os.environ.get(name) == "1"
     output = args.output_root / ("viewer-prefix-profile-" + uuid.uuid4().hex)
     output.mkdir(parents=True)
     write(output / "protocol.json", dict(scope="Headless live-viewer diagnostic prefix with profiler overhead.",
-                                          interval_s=[START, END], interruption_s=END))
+                                          interval_s=[START, END], interruption_s=END,
+                                          prepared_state_imu=args.prepared_state_imu))
     print(output, flush=True)
     server = DisplayServer(port=0)
     server.start()
     session = ProfiledSession(argparse.Namespace(
         source=None, live_mission="forest_l1_medium", curve_speed_100=True, autoplay=True,
+        prepared_state_imu=args.prepared_state_imu,
         output_root=output / "runs", duration=10, attitude_step=False, once=True,
     ), server)
     try:
@@ -79,13 +82,23 @@ def main():
             assert a == b
             count += 1
     assert count == 32001
+    numeric_prefix = {}
+    for name in ("samples.csv", "controls.jsonl", "depth.jsonl", "front-depth.jsonl",
+                 "estimation.jsonl", "measurement-noise.jsonl", "clearance.csv"):
+        with manifest.with_name(name).open("rb") as actual, baseline.with_name(name).open("rb") as expected:
+            size = 0
+            while block := actual.read(262144):
+                assert expected.read(len(block)) == block, name
+                size += len(block)
+        numeric_prefix[name] = dict(bytes=size, identical=True)
     stats = pstats.Stats(session.profiler)
     functions = [dict(file=key[0], line=key[1], function=key[2], calls=value[1],
                       self_s=value[2], cumulative_s=value[3]) for key, value in stats.stats.items()]
     write(output / "result.json", dict(
         scope="Profile diagnostic, no Editor load, includes profiler overhead.",
         physical_manifest=str(manifest), identical_prefix_samples=32000,
-        interval_s=[START, END], wall_s=session.profile_wall, process_cpu_s=session.profile_cpu,
+        interval_s=[START, END], prepared_state_imu=args.prepared_state_imu,
+        numeric_prefix=numeric_prefix, wall_s=session.profile_wall, process_cpu_s=session.profile_cpu,
         thread_cpu_s=session.profile_thread, functions=sorted(functions, key=lambda x:x["cumulative_s"], reverse=True)))
     print(dict(wall_s=session.profile_wall, thread_cpu_s=session.profile_thread), flush=True)
     for row in sorted(functions, key=lambda x:x["cumulative_s"], reverse=True)[:18]:

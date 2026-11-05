@@ -24,12 +24,15 @@ class LiveAutonomyFlight:
     def __init__(self, case_id: str, *, screened_clearance: bool = False,
                  mission_task: MissionTask | None = None, source_request_id: str = "",
                  rolling_straight: bool = False, rolling_curve: bool = False,
-                 curve_speed_100: bool = False):
+                 curve_speed_100: bool = False, prepared_state_imu: bool = False):
         if case_id not in LIVE_CASES:
             raise ValueError("Unsupported live mission")
         if curve_speed_100 and (case_id != "forest_l1_medium" or rolling_straight or rolling_curve):
             raise ValueError("The 1.0 m/s preset requires L1 and a single live mode")
         self.curve_speed_100 = curve_speed_100
+        if prepared_state_imu and not curve_speed_100:
+            raise ValueError("Prepared state/IMU execution requires the 1.0 m/s preset")
+        self.prepared_state_imu = prepared_state_imu
         rolling_curve = rolling_curve or curve_speed_100
         self.speed_spec = None
         if curve_speed_100:
@@ -58,6 +61,13 @@ class LiveAutonomyFlight:
         self.configuration_sha256 = hashlib.sha256(
             json.dumps(
                 {"case_id": case_id, "protocol": self.protocol, "case": self.case,
+                 **({"state_imu_execution": "PREPARED_STATE_AND_IMU_V1",
+                     "state_imu_source_sha256": hashlib.sha256(b"".join(
+                         (Path(__file__).resolve().parents[1] / name).read_bytes()
+                         for name in ("simulation/runner/prepared_state.py", "navigation/prepared_imu.py",
+                                      "navigation/prepared_viewer_runtime.py", "simulation/runner/assembly.py",
+                                      "navigation/benchmark.py"))).hexdigest()}
+                    if prepared_state_imu else {}),
                  **({"clearance_execution": "SCREENED_EXACT_CLEARANCE_V1"}
                     if self.screened_clearance else {}),
                  **({"operator_task": self.task.payload()} if mission_task is not None else {}),
@@ -175,6 +185,9 @@ class LiveAutonomyFlight:
         try:
             if self.curve_speed_100:
                 from navigation.curve_viewer_runtime import ViewerRunwayMission
+                if self.prepared_state_imu:
+                    from navigation.prepared_viewer_runtime import PreparedViewerRunwayMission
+                    ViewerRunwayMission = PreparedViewerRunwayMission
                 root = Path(__file__).resolve().parents[1]
                 load = lambda name: json.loads((root / "configs/autonomy" / name).read_bytes())
                 mission = ViewerRunwayMission(
