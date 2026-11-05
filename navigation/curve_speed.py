@@ -12,6 +12,7 @@ from navigation.curve_mission import CurveCoordinator, CurveMission
 from navigation.curve_runway import RunwayCurveNavigator
 from navigation.curve_runway_limited import LimitedRunwayTurnNavigator
 from navigation.curve_runway_turn import RunwayTurnNavigator
+from navigation.curve_runway_sparse import SparseRunwayTurnNavigator
 from navigation.forest import ForestMission
 from navigation.forest import configuration as forest_configuration
 from navigation.forward_curve import SOURCE, ForwardCurveMission
@@ -65,7 +66,10 @@ class SpeedCurveMission(ForwardCurveMission):
         if task["layout"] == "open":
             case.update(start_m=tier["open_start_enu_m"],
                         goal_m=task.get("goal_enu_m", tier["open_goal_enu_m"]), obstacles=[])
-        elif task["layout"] != "sparse":
+        elif task["layout"] == "sparse":
+            if "turn_split_depth" in tier.get("runway_turn", {}):
+                case["start_m"] = tier["sparse_start_enu_m"]
+        else:
             raise ValueError("Unknown speed-tier layout")
         protocol["reference_limit_overrides"]["speed_mps"] = tier["reference_speed_mps"]
         protocol["reference_limit_overrides"].update(tier.get("reference_dynamics_overrides", {}))
@@ -80,9 +84,11 @@ class SpeedCurveMission(ForwardCurveMission):
         if "horizontal_tracking_gains" in tier:
             protocol["horizontal_tracking_gains"] = tier["horizontal_tracking_gains"]
         runway = tier.get("runway")
+        sparse_turn = False
         if runway is not None:
-            if task["layout"] != "open" or "tracking_retry" in tier:
-                raise ValueError("The runway envelope is restricted to the open fixture")
+            sparse_turn = task["layout"] == "sparse" and "turn_split_depth" in tier.get("runway_turn", {})
+            if (task["layout"] != "open" and not sparse_turn) or "tracking_retry" in tier:
+                raise ValueError("The runway envelope requires a declared fixture")
             protocol["runway"] = runway
             protocol["sensor"]["range_m"] = runway["sensor_range_m"]
             if "scan_resolution" in runway:
@@ -129,7 +135,10 @@ class SpeedCurveMission(ForwardCurveMission):
             if runway is None or ("split_depth" in turn and "vertical_reference_limits" not in tier):
                 raise ValueError("A runway turn requires the open runway envelope")
             protocol["runway_turn"] = turn
-            navigator_class = LimitedRunwayTurnNavigator if "split_depth" in turn else RunwayTurnNavigator
+            if sparse_turn:
+                navigator_class = SparseRunwayTurnNavigator
+            else:
+                navigator_class = LimitedRunwayTurnNavigator if "split_depth" in turn else RunwayTurnNavigator
             options.update(turn=turn, deny_turn=task.get("deny_turn", False))
             continuous_settings = {**continuous_settings, "maximum_lookahead_m": turn["maximum_lookahead_m"]}
         self.navigator = navigator_class(

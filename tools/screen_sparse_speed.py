@@ -69,7 +69,8 @@ def screen_runway(space, curve, protocol, tier, limits):
     return result
 
 
-def screen_turn(space, latest, step, runway_curve, reference, target, protocol, tier, continuous, front):
+def screen_turn(space, latest, step, runway_curve, reference, target, protocol, tier, continuous, front,
+                *, proof_builder=certify_family, proof_audit=verify):
     stop_s = tier["runway"]["stop_duration_s"]
     limits = {"speed_mps": tier["reference_speed_mps"], **tier["reference_dynamics_overrides"]}
     sight = protocol["braking_sight"]
@@ -103,7 +104,7 @@ def screen_turn(space, latest, step, runway_curve, reference, target, protocol, 
         if remaining <= 0:
             return {**result, "outcome": "TIME_BUDGET"}
         curve = make_curve(reference, step.time_s, target, tick * .25)
-        proof = certify_family(space, curve, stop_s=stop_s, limits=limits,
+        proof = proof_builder(space, curve, stop_s=stop_s, limits=limits,
                                depth=protocol["navigation"]["certificate_subdivision_depth"],
                                timeout_s=remaining)
         if proof["reason"] == "DYNAMIC_BOUND":
@@ -127,7 +128,7 @@ def screen_turn(space, latest, step, runway_curve, reference, target, protocol, 
                 outcome = probe[0]["outcome"]
             elif turn_deg < tier["gates"]["minimum_turn_degrees"]:
                 outcome = "REFERENCE_TURN_BELOW_SCREEN"
-            result["independent_audit"] = verify(space, proof, limits)
+            result["independent_audit"] = proof_audit(space, proof, limits)
         return {**result, "outcome": outcome, "proof": proof, "wall_s": elapsed,
                 "reference_heading_change_deg": turn_deg, "stop_displacement_bound_m": stop_bound}
     return {**result, "outcome": "DYNAMIC_BOUND"}
@@ -163,7 +164,7 @@ def runway(start, direction, t):
     return make_curve(rest, t, start + 4 * direction, 7.75)
 
 
-def replay(manifest, tier, continuous, *, open_control=False):
+def replay(manifest, tier, continuous, *, open_control=False, turn_screen=None):
     record = read(manifest)
     assert record["status"] == "COMPLETED" and set(record["accepted_controller_sources"]) == {"ESTIMATED"}
     protocol = record["known_map_protocol"]
@@ -250,7 +251,7 @@ def replay(manifest, tier, continuous, *, open_control=False):
             assert check["proof"]["certificate_sha256"] == original["certificate_sha256"]
             return {"identical_packet_count": matched_scan_count,
                     "recertified_history": result["recertified_history"], **check}
-        if not open_control and i in starts:
+        if not open_control and turn_screen is None and i in starts:
             for direction in AXES:
                 curve = runway(starts[i], direction, t)
                 result["settled"].append({"time_s": t, "start_enu_m": curve.start_m.tolist(),
@@ -293,10 +294,14 @@ def replay(manifest, tier, continuous, *, open_control=False):
             ref = curve.evaluate(t)
             error = float(np.linalg.norm(position - ref.position_ref_world_m))
             if error <= ANCHOR_TOLERANCE_M:
-                candidates = [screen_turn(space, previous_frame, step, curve, ref, np.array(target),
-                                          protocol, tier, continuous, front) for target in TURN_TARGETS]
                 launch = launches.get(index)
-                if launch and launch["outcome"] == "FULL_VOLUME_COVERED":
+                if turn_screen is None:
+                    candidates = [screen_turn(space, previous_frame, step, curve, ref, np.array(target),
+                                              protocol, tier, continuous, front) for target in TURN_TARGETS]
+                else:
+                    candidates = turn_screen(space, previous_frame, step, curve, ref,
+                                             protocol, tier, continuous, front, launch)
+                if turn_screen is None and launch and launch["outcome"] == "FULL_VOLUME_COVERED":
                     for candidate in candidates:
                         if (candidate["outcome"] == "TIME_BUDGET" and "proof" in candidate
                                 and candidate["forward"]["outcome"] == "MEASURED_FORWARD_PROBE"

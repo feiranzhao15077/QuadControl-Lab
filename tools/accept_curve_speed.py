@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from copy import copy
 import hashlib
 import json
 import os
@@ -129,7 +130,7 @@ def reference_stop_displacement_bound(proof):
     return float(np.linalg.norm(patches, axis=-1).max()) + 1e-9
 
 
-def verify_runway_spans(space, proof, limits, depth):
+def verify_runway_spans(space, proof, limits, depth, *, require_axis=True):
     pieces = proof["span_certificates"]
     assert proof["accepted"] and proof["reason"] == "FULL_VOLUME_COVERED"
     assert len(pieces) == 2**depth
@@ -141,7 +142,8 @@ def verify_runway_spans(space, proof, limits, depth):
                           .encode()).hexdigest() == proof["certificate_sha256"]
     controls = np.array(proof["controls_enu_m"])
     duration = proof["duration_s"] / len(pieces)
-    assert np.count_nonzero(controls[0] - controls[-1]) == 1
+    if require_axis:
+        assert np.count_nonzero(controls[0] - controls[-1]) == 1
     audits = []
     for i, part in enumerate(pieces):
         u, v = i / len(pieces), (i + 1) / len(pieces)
@@ -231,8 +233,17 @@ def audit(path, tier, task, continuous, sight):
         if event["kind"] == "curve_plan_committed":
             proof = event["proof"]
             assert proof["stop_duration_s"] == protocol["mission"]["stop_duration_s"]
-            certificate_audit = (verify_runway_spans(space, proof, limits, turn["split_depth"])
-                                 if "span_certificates" in proof else verify(space, proof, limits))
+            if "span_certificates" in proof:
+                curved_spans = event.get("independently_certified_chord", False)
+                depth = turn["turn_split_depth"] if curved_spans else turn["split_depth"]
+                certificate_audit = verify_runway_spans(space, proof, limits, depth, require_axis=not curved_spans)
+                if curved_spans:
+                    scratch = copy(space)
+                    scratch.certified_capsules = space.certified_capsules.copy()
+                    start, end = np.array(proof["controls_enu_m"])[[0, -1]]
+                    assert scratch.certify(start, end, proof["spatial_depth"])[0]
+            else:
+                certificate_audit = verify(space, proof, limits)
             verified = {"sha256": proof["certificate_sha256"], "audit": certificate_audit}
             if tier.get("report_reference_stop_displacement"):
                 verified["reference_stop_displacement_bound_m"] = reference_stop_displacement_bound(proof)
