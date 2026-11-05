@@ -19,6 +19,7 @@ from navigation.benchmark import run_scenario
 from navigation.continuous_curve import ROOT, SPEC as CONTINUOUS_SPEC
 from navigation.curve_speed import SpeedCurveMission
 from navigation.curve_sparse_safety import SparseSafetyMission
+from navigation.curve_runway_approach import ApproachRunwayMission
 from tools.accept_braking_sight import SPEC as SIGHT_SPEC
 from tools.accept_continuous_curve import audit_handoffs, cruise_holds, pva
 from tools.accept_curve_coverage import write
@@ -405,6 +406,32 @@ def audit(path, tier, task, continuous, sight):
                 retained["maximum_retained_tracking_error_m"] = float(max(retained_errors))
                 assert retained["maximum_retained_tracking_error_m"] <= protocol["tracking_budget_m"]
             result["denied_turn"] = retained
+    if tier.get("sparse_approach"):
+        from navigation.forest import configuration as forest_configuration
+        forest, _, _ = forest_configuration(1)
+        case, = protocol["reachable"]
+        assert case["start_m"] == forest["start_m"] and case["goal_m"] == forest["goal_m"]
+        entry, = [e for e in events if e["kind"] == "approach_complete"]
+        assert entry["source"] == "ESTIMATED"
+        assert entry["launch_enu_m"] == turn["launch_enu_m"]
+        entry_index = round(entry["time_s"] / m["dt_physics_s"])
+        estimate = next(e for e in rows(path.with_name("estimation.jsonl")) if e["sample_index"] == entry_index)
+        assert entry["position_used_enu_m"] == estimate["estimate_state"][:3]
+        assert entry["velocity_used_enu_mps"] == estimate["estimate_state"][3:6]
+        assert np.linalg.norm(np.array(entry["position_used_enu_m"]) - entry["launch_enu_m"]) <= protocol["navigation"]["settled_error_m"]
+        assert np.linalg.norm(entry["velocity_used_enu_mps"]) <= protocol["navigation"]["settled_speed_mps"]
+        approach = [e for e in events if e["kind"] == "certified_local_plan" and e["time_s"] < entry["time_s"]]
+        assert len(approach) == entry["prior_plans"] and len(approach) >= 1
+        assert approach[0]["start_enu_m"] == forest["start_m"]
+        assert approach[-1]["target_enu_m"] == turn["launch_enu_m"]
+        budget_before = sum(np.linalg.norm(np.array(e["target_enu_m"]) - e["start_enu_m"]) for e in approach)
+        assert abs(budget_before - entry["reference_budget_before_m"]) < 1e-10
+        for before, after in zip(approach, approach[1:]):
+            assert before["target_enu_m"] == after["start_enu_m"]
+        commit, = [e for e in events if e["kind"] == "curve_plan_committed" and e["time_s"] == entry["time_s"]]
+        assert entry["retained_map_revision"] == commit["proof"]["map_revision"]
+        result["approach"] = {"certified_segments": len(approach), "completed_at_s": entry["time_s"],
+                              "reference_budget_m": budget_before, "launch_enu_m": entry["launch_enu_m"]}
     if reference := tier.get("nominal_reference"):
         baseline = Path(reference["manifest"])
         assert sha(baseline) == reference["manifest_sha256"]
@@ -496,7 +523,10 @@ def main():
             path = Path(archived[identity]["manifest"])
         else:
             try:
-                mission_class = SparseSafetyMission if tier.get("sparse_safety") else SpeedCurveMission
+                if tier.get("sparse_approach"):
+                    mission_class = ApproachRunwayMission
+                else:
+                    mission_class = SparseSafetyMission if tier.get("sparse_safety") else SpeedCurveMission
                 mission = mission_class(tier, task, base, continuous, sight)
                 run_scenario(identity, estimated=True, mission=mission, output_root=folder,
                              measurement_noise=mission.protocol["measurement_noise"])
