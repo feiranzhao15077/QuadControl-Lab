@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "scope": "One actual original-start L1 Unity flight and three recorded observation snapshots.",
+  "result": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-422d22deed5b4b249f1db37cd8c16715\\result.json",
+    "sha256": "f0c54c11616fdd3cd2876dbacc1c9cdbfe785cb37f4ce2252947297c82f02d74"
+  },
+  "source": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-422d22deed5b4b249f1db37cd8c16715\\source.zip",
+    "sha256": "2cf703d504541ce1f6c1e8dda82324dc86a018a329cc5f343f91190cd2479cf3"
+  },
+  "source_commit": "4ba4d4737d0c87f1854086cc027860b02043c13f",
+  "protocol": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-422d22deed5b4b249f1db37cd8c16715\\protocol.json",
+    "sha256": "9d5bd980c8ad1aff8667b466771c64cad488f62aed521b810ad0dba62465d9b5"
+  },
+  "baseline_index": {
+    "path": "results\\autonomy\\curve_speed_100_viewer_summary.json",
+    "sha256": "df77b5948df37a30240aa10123d1b3c70f2550af92f5f406b1bbb82aa572e844"
+  },
+  "initial_preparation_replay": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\prepared-volume-replay-ff59399b0a124008915bb6a3015c6ca7\\result.json",
+    "sha256": "f845c27e284eabaeea85a09680b7c8633dbe1e54a85642efe19d1f7536363713"
+  },
+  "complete_tail_screen_replay": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\prepared-volume-replay-3ccae4d6e4034c97a797d2be16f380cf\\result.json",
+    "sha256": "591806bf040b3d26c299a8416e27dc4fa57be1f485e76978e92291bedf226a34"
+  },
+  "active_join": {
+    "previous_wall_s": 0.09583180001936853,
+    "current_wall_s": 0.08274559990968555,
+    "previous_margin_s": 0.004168199980631476,
+    "current_margin_s": 0.017254400090314453,
+    "components_wall_s": {
+      "route": 0.0010006000520661473,
+      "dynamic_screen": 0.003541399957612157,
+      "family_proof": 0.061531699961051345,
+      "chord": 0.015860200044699013
+    }
+  },
+  "physical": {
+    "sim_s": 102.241,
+    "wall_s": 216.10899999993853,
+    "rtf": 0.473099223077378,
+    "runway_turn": {
+      "join_speed_mps": 0.950516381813208,
+      "join_wall_s": 0.08274559990968555,
+      "start_s": 59.02,
+      "maximum_heading_change_deg": 38.00407455085037,
+      "minimum_physical_speed_mps": 0.6002922911234388
+    },
+    "minimum_clearance_m": 1.4271696131354605
+  },
+  "display": {
+    "display_samples": 5017,
+    "identical_physical_samples": 102241,
+    "maximum_position_error_m": 2.63647279844543e-07,
+    "maximum_reference_vertex_error_m": 1.1842162273012491e-07
+  },
+  "unit_tests_passed": 41
+}
