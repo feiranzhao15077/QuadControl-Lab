@@ -1,0 +1,288 @@
+{
+  "schema": "quadcontrol.reused-depth-delivery.v1",
+  "status": "PASS",
+  "date": "2026-11-06",
+  "scope": "Explicit optional mode; one known original-start L1 actual Editor flight. Component timing is separate from full-flight speedup.",
+  "source_commit": "d05f964dc91460653516961020a7b3796210c4a9",
+  "result": {
+    "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/result.json",
+    "sha256": "97a6d91eb55b1d931647021c8057d44ae3e3f95909575b65b73acca5d9aab7a9"
+  },
+  "protocol": {
+    "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/protocol.json",
+    "sha256": "13f0c2ddf39b7bb5ceb40e2cc336156b41cd463b0b38fd0a738d2e66e60e4953"
+  },
+  "source": {
+    "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/source.zip",
+    "sha256": "2f286a6c5425f87e386ef03612368e305cd5475ef78558a715da9d6c58ef8b9b"
+  },
+  "physical_manifest": {
+    "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/runs/viewer-5cb49028b4904aa2a0d63ab4dc505cd3/flight/estimated-nav-659d386aeebf4d4c99f0bc23b0712b44/manifest.json",
+    "sha256": "009e1a62ec4aced7c49256440cfae73eb504b86d47753d7b1b88045971a0067a"
+  },
+  "component": {
+    "result": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-reused-cross-7be6a314c113485fa7a4be97981f909e/result.json",
+      "sha256": "9468c6ebc32d3a607748751fa060ba7a785ff6d56b0da7886c13f0b5eda5eca5"
+    },
+    "protocol": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-reused-cross-7be6a314c113485fa7a4be97981f909e/protocol.json",
+      "sha256": "2ff952d76a59ac2430037cf2f9c48a144d9d15f0542410e86c76ddfa9e52ad02"
+    },
+    "source": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-reused-cross-7be6a314c113485fa7a4be97981f909e/source.zip",
+      "sha256": "4b2dbe476fac71a018e2744f69e7b36b2adeb0b2f7cac6669d2c743f46030640"
+    },
+    "cameras": {
+      "scan": {
+        "frames": 2045,
+        "ray_count": 392640,
+        "packet_and_hit_sha256": "81dd08e6f1866aa54a878178b4fb3b2cb9b936d5897ae35257d8771a0df3aa21",
+        "wall_s": {
+          "baseline": {
+            "count": 2045,
+            "min": 0.0007573,
+            "p50": 0.004535,
+            "p95": 0.009468559999999999,
+            "p99": 0.010696307999999998,
+            "max": 0.0148721
+          },
+          "candidate": {
+            "count": 2045,
+            "min": 0.0007872,
+            "p50": 0.0040372,
+            "p95": 0.00837406,
+            "p99": 0.009379268,
+            "max": 0.0153113
+          }
+        },
+        "total_s": {
+          "baseline": 10.223473599999995,
+          "candidate": 9.148180100000014
+        }
+      },
+      "front": {
+        "frames": 781,
+        "ray_count": 74976,
+        "packet_and_hit_sha256": "0a9c01ddec3c62327500e9d76d2c082a337c3075b034a227dc27d27131ce0bfe",
+        "wall_s": {
+          "baseline": {
+            "count": 781,
+            "min": 0.0019501,
+            "p50": 0.003799,
+            "p95": 0.0047381,
+            "p99": 0.005152200000000004,
+            "max": 0.0060006
+          },
+          "candidate": {
+            "count": 781,
+            "min": 0.0018672,
+            "p50": 0.0034889,
+            "p95": 0.0043136,
+            "p99": 0.004781320000000005,
+            "max": 0.0068176
+          }
+        },
+        "total_s": {
+          "baseline": 2.951892999999999,
+          "candidate": 2.7055196999999995
+        }
+      }
+    },
+    "combined_speedup": 1.1114982513729577,
+    "combined_total_s": {
+      "baseline": 13.175366599999993,
+      "candidate": 11.853699800000014
+    },
+    "required_speedup": 1.1
+  },
+  "diagnostic": {
+    "result": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/viewer-prefix-profile-e144f1e2f669408481b8d00b2e044dd7/result.json",
+      "sha256": "92f76b7a564c3afc8ed4c103bd817d350fd5f57a4db2e96625460a5a58bee65a"
+    },
+    "prefix_samples": 32000,
+    "numeric_prefix": {
+      "samples.csv": {
+        "bytes": 10085041,
+        "identical": true
+      },
+      "controls.jsonl": {
+        "bytes": 1559673,
+        "identical": true
+      },
+      "depth.jsonl": {
+        "bytes": 3039018,
+        "identical": true
+      },
+      "front-depth.jsonl": {
+        "bytes": 762442,
+        "identical": true
+      },
+      "estimation.jsonl": {
+        "bytes": 10881926,
+        "identical": true
+      },
+      "measurement-noise.jsonl": {
+        "bytes": 4330337,
+        "identical": true
+      },
+      "clearance.csv": {
+        "bytes": 1503173,
+        "identical": true
+      }
+    },
+    "wall_s": 3.5327952000079677,
+    "thread_cpu_s": 3.5,
+    "scope": "No Editor load; profiler overhead; independent 30-32 simulated-second window, not a controlled full-flight comparison."
+  },
+  "physical": {
+    "sim_s": 102.241,
+    "wall_s": 187.85900000005495,
+    "rtf": 0.5442432888494567,
+    "cruise_peak_mps": 0.9750196607729944,
+    "minimum_clearance_m": 1.4271696131354605,
+    "active_splices": 1,
+    "front": {
+      "captured_frames": 781,
+      "released_frames": 781,
+      "release_delay_sim_s": [
+        0.029999999999986926,
+        0.030000000000001137
+      ],
+      "gate_age_sim_s": [
+        0.02999999999999403,
+        0.07000000000000028
+      ],
+      "outcomes": {
+        "MEASURED_FORWARD_PROBE": 79
+      },
+      "front_supported_active_commit_times_s": [
+        59.02
+      ]
+    }
+  },
+  "join_wall_s": [
+    0.08953949995338917
+  ],
+  "join_components_wall_s": [
+    {
+      "route": 0.0007769999792799354,
+      "dynamic_screen": 0.003183600027114153,
+      "family_proof": 0.062321100034751,
+      "chord": 0.022590199951082468
+    }
+  ],
+  "numeric_file_equality": {
+    "samples.csv": true,
+    "controls.jsonl": true,
+    "depth.jsonl": true,
+    "front-depth.jsonl": true,
+    "estimation.jsonl": true,
+    "measurement-noise.jsonl": true,
+    "clearance.csv": true
+  },
+  "identical_physical_samples": 102241,
+  "display_samples": 4730,
+  "maximum_position_error_m": 2.550118427408494e-07,
+  "maximum_reference_vertex_error_m": 1.1842162273012491e-07,
+  "actual_editor": {
+    "status": "PASS",
+    "unity_version": "6000.3.15f1",
+    "checks": [
+      "Real estimated first commit shown paused in authoritative 7-tree forest",
+      "Python rejects custom task even before first Play in preset-only rolling mode",
+      "Actual Pause holds committed state and sensor clock while UI continues",
+      "Reset creates a new run identity and a new paused physical/estimator instance",
+      "Actual live rolling commit displayed with authoritative progress",
+      "Fresh live mission displays takeoff, sensor-map navigation, landing and completion"
+    ],
+    "errors": [],
+    "phases": [
+      "READY",
+      "TAKEOFF",
+      "HOVER",
+      "NAVIGATE",
+      "REPLAN",
+      "LAND",
+      "COMPLETED"
+    ]
+  },
+  "screenshots": {
+    "00-first-commit.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/00-first-commit.png",
+      "sha256": "24d1cbd20dbe8933e68c49ca85a3397706ac4f3ebe1f728e0d4a2ffab99ee9c6"
+    },
+    "01-paused.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/01-paused.png",
+      "sha256": "ee6bd1af8e9a68299613e086aabb2367e0d9be037e902b23e3e2b97d905a96fe"
+    },
+    "02-new-run.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/02-new-run.png",
+      "sha256": "8fe6107a668af65d6e46c584d8f5c4fd1fffdc501c060bb0d19c315149d4bf23"
+    },
+    "03-completed.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/03-completed.png",
+      "sha256": "ccf74f06efd7ba6335c205e6ed1253e826fa999674990ab59f43297e47e81834"
+    },
+    "04-curve-follow-camera.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/04-curve-follow-camera.png",
+      "sha256": "a29fe6d26b675bb16fae7dc7fcd045367bde9052040670ee92ddac200ed6fe6b"
+    },
+    "phase-COMPLETED.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/phase-COMPLETED.png",
+      "sha256": "3f3de92069abb79fddc789170bd4ee2bd5c68fbf513a7098a68b493834973865"
+    },
+    "phase-HOVER.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/phase-HOVER.png",
+      "sha256": "77f104a62cb4223f53fbf49f5db94bfe89ddf10b33d4225f5c6a16998517ceaa"
+    },
+    "phase-LAND.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/phase-LAND.png",
+      "sha256": "4f5a9e6601d6899a7564bd38c1911b91b9d345adb7ff8aa29ac65b80b6e0b175"
+    },
+    "phase-NAVIGATE.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/phase-NAVIGATE.png",
+      "sha256": "38c7bde3869196f79a19bf5ab40d5b2ecc45e4f99771a41dca76839124f5cb4b"
+    },
+    "phase-READY.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/phase-READY.png",
+      "sha256": "20d930c783d56bcaf44adbd9f00c0e6c820ba7b1009f077f9a8558feea20d1cb"
+    },
+    "phase-REPLAN.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/phase-REPLAN.png",
+      "sha256": "2aa9e4f87383472ca7c3409e58250532fddab3aa6874e8c668b16d415d1afe13"
+    },
+    "phase-TAKEOFF.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/phase-TAKEOFF.png",
+      "sha256": "15fd52ff4622cd80c249e7cc6c9582ae21b28c5580c4470d4d6e7f62abfa70ca"
+    }
+  },
+  "comparison": {
+    "previous_result": {
+      "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-viewer-09392aff6e8544eb8ac6720f68666ead\\result.json",
+      "sha256": "9b0f2f4a4f8fb18087e5b68274fe9bee8e9892a38805b1b71c5fea671d9604d8"
+    },
+    "previous_wall_s": 189.56299999996554,
+    "previous_rtf": 0.5393510336933821,
+    "wall_reduction_fraction": 0.008989095972900318,
+    "scope": "Two independent single Editor flights; no statistically controlled end-to-end speedup claim."
+  },
+  "tests": {
+    "passed": 43,
+    "command": ".venv/Scripts/python.exe -m pytest tests/unit/test_reused_beam.py tests/unit/test_reused_depth.py tests/unit/test_prepared_state_imu.py tests/unit/test_live_autonomy.py tests/integration/test_live_autonomy_reset.py -q",
+    "ruff": "Six added Python files passed.",
+    "powershell": "Updated launcher parsed successfully."
+  },
+  "known_audit_observation": {
+    "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/audit-observation.txt",
+    "sha256": "0047f648e2453e25e7d6dc1d63904f41db0866dff84b421cab8ae795efe800bf"
+  },
+  "retention": "All prior failed/rejected designs retained. New raw data retained locally, not deleted or automatically uploaded.",
+  "limitations": [
+    "RTF remains below one.",
+    "One active join and one known L1 route; no tail-latency or unseen-forest guarantee.",
+    "Sensor generation and independent audit use simulation truth; planner and controller use the existing observation map and estimated feedback."
+  ],
+  "launch": ".\\tools\\run_live_mission_viewer.ps1 -CurveSpeed100 -ReuseDepthCrosses"
+}
