@@ -152,7 +152,9 @@ class SimulationPlant:
         self._dynamics = dynamics
         self._environment = environment
         from simulation.dynamics.prepared import PreparedRigidBodyDynamics
-        if prepared_rotor_wrench and type(dynamics) not in (RigidBodyDynamics, PreparedRigidBodyDynamics):
+        from simulation.dynamics.admitted_inertia import AdmittedInertiaDynamics
+        if prepared_rotor_wrench and type(dynamics) not in (
+                RigidBodyDynamics, PreparedRigidBodyDynamics, AdmittedInertiaDynamics):
             raise TypeError("Prepared rotor wrench requires the formal RigidBodyDynamics")
         self._prepared_rotor_wrench = prepared_rotor_wrench
         self._last_wrench = None

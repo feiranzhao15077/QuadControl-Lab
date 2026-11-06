@@ -7,11 +7,13 @@ param(
     [switch]$RollingCurve,
     [switch]$CurveSpeed100,
     [switch]$PreparedStateImu,
-    [switch]$ReuseDepthCrosses
+    [switch]$ReuseDepthCrosses,
+    [switch]$PreparedInertia
 )
 $ErrorActionPreference = 'Stop'
 if ($PreparedStateImu -and -not $CurveSpeed100) { throw 'PreparedStateImu requires CurveSpeed100.' }
 if ($ReuseDepthCrosses -and -not $CurveSpeed100) { throw 'ReuseDepthCrosses requires CurveSpeed100.' }
+if ($PreparedInertia -and -not $CurveSpeed100) { throw 'PreparedInertia requires CurveSpeed100.' }
 if (([int]$RollingStraight.IsPresent + [int]$RollingCurve.IsPresent + [int]$CurveSpeed100.IsPresent) -gt 1) { throw 'Choose a single rolling mode.' }
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $python = Join-Path $repoRoot '.venv\Scripts\python.exe'
@@ -25,6 +27,7 @@ if ($RollingCurve) { $arguments += '--rolling-curve' }
 if ($CurveSpeed100) { $arguments += '--curve-speed-100' }
 if ($PreparedStateImu) { $arguments += '--prepared-state-imu' }
 if ($ReuseDepthCrosses) { $arguments += '--reuse-depth-crosses' }
+if ($PreparedInertia) { $arguments += '--prepared-inertia' }
 if ($Once) { $arguments += '--once' }
 $threadVariables = @('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS')
 $previousThreads = @{}

@@ -1,0 +1,42 @@
+{
+  "protocol_id": "m5-admitted-diagonal-inertia-component-v5",
+  "scope": "Recorded isolated RK4/IMU steps and captured actual solver RHS; not a flight.",
+  "declared_before_timing": "2026-11-06",
+  "reference": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-original-start-v1-bf9ed7d55e1d47618c4b8111927fbc31\\curve-100-sparse-original-start\\estimated-nav-365568214e794ad48148a29139378877\\manifest.json",
+    "sha256": "3c9659b7ad181f3dfb0e7a00eb53ae8dccd01637e3eb7ecc7471843e19fda4ae"
+  },
+  "order": [
+    "baseline",
+    "admitted",
+    "admitted",
+    "baseline",
+    "baseline",
+    "admitted",
+    "admitted",
+    "baseline",
+    "baseline",
+    "admitted",
+    "admitted",
+    "baseline"
+  ],
+  "required_primitive_speedup": 1.2,
+  "minimum_rk4_imu_speedup": 1.0,
+  "acceptance": "All state/IMU and solve digests match; primitive must improve at least 20%, enclosing RK4/IMU median must not regress. Full-flight throughput remains separate.",
+  "admission": "Exact immutable positive float64 3x3 diagonal inertia <=1, normal finite bounded nonzero RHS. All other cases use original NumPy solver without zero normalization.",
+  "prior_design_screen": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/inertia-solve-design-4415f0b45b8e4098b7b3884349cf2b68",
+  "failure_policy": "Retain mismatches, failed runs and original thresholds.",
+  "dependencies": {
+    "simulation/dynamics/admitted_inertia.py": "0f7e642a541b7cc50622ededb9ac4df5fe4f1d8bac7fcba10337f249569e02b9",
+    "core/dynamics/prepared_rigid_body.py": "f22e7c2206e84d7060798febb50a5ac533f0d962ee9e3da0b45b3ffc2d1c5ec6",
+    "navigation/prepared_imu.py": "914eed53ec5d6bd7b4097c98c76b21af47763a36ea12dbb6fc76c270f7749974",
+    "tools/benchmark_admitted_inertia.py": "24870f97df6aa4f126f167a9b876ad005589019e3d6d1758d6c417496fd3edda",
+    "simulation/runner/assembly.py": "3de3ca9716d02c540384b724d44b88166754baf4fa75831b35a8c707e849217d",
+    "core/dynamics/admitted_inertia.py": "64c7241edf4304cb5f62d001443466b97e1a1f0f8834d60062776b513b91b8ef"
+  },
+  "revision": "Final export-list ordering for lint; candidate arithmetic, admission and gates unchanged.",
+  "prior_setup_failure": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-5cc2dee0feec498886c9a50e2cd3c9c6",
+  "prior_candidate_admission_failure": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-cf1ac43ece8e4a3a9546a0d114e82f76",
+  "prior_passed_prototype": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-dbdd4b2dee1442a2ac979ff3213124d2",
+  "prior_passed_core_split": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ef8d9f7e64cb436097c764d5a5c4039f"
+}

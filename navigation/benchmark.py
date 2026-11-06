@@ -302,6 +302,13 @@ def run_scenario(
         if rigid_execution != PREPARED_MODEL:
             raise ValueError("Unknown rigid-body execution")
         rigid_body = PreparedRigidBodyDynamics(params)
+    angular_execution = mission.protocol.get("angular_solve_execution") if mission else None
+    if angular_execution is not None:
+        from simulation.dynamics.admitted_inertia import MODEL as ANGULAR_MODEL, AdmittedInertiaDynamics
+        if (angular_execution != ANGULAR_MODEL or rigid_execution is None
+                or state_imu_execution is None or beam_execution is None):
+            raise ValueError("Unsupported angular solve execution")
+        rigid_body = AdmittedInertiaDynamics(params)
     plant = SimulationPlant(
         params=params,
         rotor_model=FirstOrderRotorModel(spec=RotorDynamicsSpec(tau_m_s=protocol["motor_tau_s"])),
@@ -327,6 +334,8 @@ def run_scenario(
         journal.manifest["state_imu_execution"] = state_imu_execution
     if beam_execution is not None:
         journal.manifest["beam_clip_execution"] = beam_execution
+    if angular_execution is not None:
+        journal.manifest["angular_solve_execution"] = angular_execution
     journal.manifest.update(
         experiment_kind=estimated_protocol["experiment_kind"]
         if estimated

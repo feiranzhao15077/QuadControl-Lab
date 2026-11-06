@@ -46,7 +46,8 @@ class ViewerSession:
         self.live_case = getattr(args, "live_mission", None)
         self.rolling_straight = bool(getattr(args, "rolling_straight", False))
         self.curve_speed_100 = bool(getattr(args, "curve_speed_100", False))
-        self.reuse_depth_crosses = bool(getattr(args, "reuse_depth_crosses", False))
+        self.prepared_inertia = bool(getattr(args, "prepared_inertia", False))
+        self.reuse_depth_crosses = bool(getattr(args, "reuse_depth_crosses", False)) or self.prepared_inertia
         self.prepared_state_imu = bool(getattr(args, "prepared_state_imu", False)) or self.reuse_depth_crosses
         if self.prepared_state_imu and not self.curve_speed_100:
             raise ValueError("Prepared state/IMU execution requires the 1.0 m/s preset")
@@ -283,7 +284,8 @@ class ViewerSession:
             if self.curve_speed_100:
                 self.live_flight = LiveAutonomyFlight(
                     self.live_case, curve_speed_100=True, prepared_state_imu=self.prepared_state_imu,
-                    reuse_depth_crosses=self.reuse_depth_crosses)
+                    reuse_depth_crosses=self.reuse_depth_crosses,
+                    prepared_inertia=self.prepared_inertia)
             elif self.rolling_curve:
                 self.live_flight = LiveAutonomyFlight(self.live_case, rolling_curve=True)
             elif self.rolling_straight:
@@ -463,6 +465,8 @@ def main() -> None:
                        help="reuse immutable stage validation and owned IMU buffers in the 1.0 m/s preset")
     serve.add_argument("--reuse-depth-crosses", action="store_true",
                        help="reuse directed plane crosses; requires near-1 m/s mode and includes prepared state/IMU")
+    serve.add_argument("--prepared-inertia", action="store_true",
+                       help="admit diagonal inertia division; includes depth reuse and prepared state/IMU")
     serve.add_argument(
         "--monitor-recompute",
         action="store_true",

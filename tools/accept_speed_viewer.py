@@ -37,12 +37,17 @@ def run_editor(output, spec, editor):
     if beam:
         from navigation.reused_beam import MODEL as BEAM_MODEL
         assert beam == BEAM_MODEL and prepared
+    angular = spec.get("angular_solve_execution")
+    if angular:
+        from simulation.dynamics.admitted_inertia import MODEL as ANGULAR_MODEL
+        assert angular == ANGULAR_MODEL and beam and prepared
     server = DisplayServer(port=0)
     server.start()
     session = ViewerSession(argparse.Namespace(
         source=None, live_mission="forest_l1_medium", curve_speed_100=True, autoplay=False,
         prepared_state_imu=bool(prepared),
         reuse_depth_crosses=bool(beam),
+        prepared_inertia=bool(angular),
         output_root=output / "runs", duration=10, attitude_step=False, once=False,
     ), server)
     errors = []
@@ -124,6 +129,8 @@ def audit(output, spec):
         assert read(physical_path)["state_imu_execution"] == spec["state_imu_execution"]
     if spec.get("beam_clip_execution"):
         assert read(physical_path)["beam_clip_execution"] == spec["beam_clip_execution"]
+    if spec.get("angular_solve_execution"):
+        assert read(physical_path)["angular_solve_execution"] == spec["angular_solve_execution"]
     baseline = Path(spec["baseline"]["manifest"])
     assert sha(baseline) == spec["baseline"]["manifest_sha256"]
     assert sha(physical_path.with_name("samples.csv")) == sha(baseline.with_name("samples.csv"))
