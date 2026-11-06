@@ -1,0 +1,79 @@
+{
+  "protocol_id": "m5-observed-async-future-curve-v6",
+  "declared_before_flights": "2026-11-06",
+  "scope": "New asynchronous reference capability, same L1 world, near-1m/s limits and original estimated feedback. Not an exact-trajectory throughput experiment.",
+  "settings": {
+    "targets_enu_m": [
+      [
+        4.0,
+        -1.0,
+        2.5
+      ],
+      [
+        5.0,
+        -1.0,
+        2.5
+      ],
+      [
+        5.5,
+        0.5,
+        2.5
+      ]
+    ],
+    "lead_physics_steps": 200,
+    "splice_fraction": 0.2,
+    "late_worker_delay_s": 0.16,
+    "fault_after_splices": 3,
+    "fault_after_last_join_s": 2.0,
+    "parallel_spans": true
+  },
+  "gates": {
+    "minimum_active_splices": 3,
+    "minimum_chain_speed_mps": 0.6,
+    "minimum_heading_change_deg": 30.0,
+    "maximum_planning_service_wall_s": 0.1,
+    "maximum_tracking_error_m": 0.1,
+    "minimum_clearance_m": 0.25
+  },
+  "timing_policy": "One warmed proposal coordinator, four warmed independent certifier processes, one sealed observed-only request. Every certifier receives the identical snapshot and original partition/deadline. Physics and control never wait on any future. Same <100ms receive/arm and aggregate service gates; fixed 200-physics-step future start reported separately. Startup and shutdown are outside the formal plant clock.",
+  "certificate_policy": "Keep unchanged curve and complete braking-family proof. Compare new observations before activation. Do not register an uncertified curved chord as free space; only the endpoint ball is retained from the swept proof.",
+  "roles": [
+    "nominal",
+    "stale",
+    "late",
+    "reject",
+    "disabled"
+  ],
+  "failure_policy": "Preserve every attempt and its source. No post-failure threshold relaxation. Late, malformed, superseded, conflicting or untracked proposals retain the prior certificate. New routes are independently audited, not required to equal old numerical trajectories.",
+  "dependencies": {
+    "navigation/async_curve.py": "f05534d822e19be31ede935a0ac286d84fd7f915a3350bc54f68b62161b431e8",
+    "navigation/async_curve_worker.py": "3468a1b08502574414748956922828bc7d52106bc5c03f0a3dbac864ecdbed4d",
+    "navigation/async_curve_mission.py": "e9a962679b5692238ec903bc8c85f0e29cc9a9fbea6b6fefabc16e1531253dd5",
+    "tools/accept_async_curve.py": "1fbb891d6c16eaddaaba8addb4a1c7ccde7a097bd7ecbf2be40c6c36eb836302",
+    "tools/audit_async_curve.py": "60771b3ea8823dccef6903e161840bedccc01ea5dd72d9496e8bc25bc507f0eb",
+    "configs/autonomy/curve_speed_100_sparse_original_start_v1.json": "ec2ca0377d7aff0e9459b8d6dd7ff849c81aaadf85f745a2b454d1b8cad74df4",
+    "navigation/async_curve_spans.py": "075da02653163b9cd1c2078beca4948afe9d3053bfbccb74e2eef7e393561f75"
+  },
+  "revision": "Actual Editor V11 naturally exceeded the 100ms deadline and correctly retained the prior curve. Serial exact certificate replay identified spatial coverage as dominant. Four independent certifier processes preserve every proof byte and speed up four observed requests by 1.62-1.70x in offline prototype. Preserve all gates, original worlds, references, full braking family and deterministic partition order.",
+  "reference_only_screen": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-reference-design-7ccf5a312ee147bf8ea8fa738acfa7a4",
+  "moving_window": "First future activation through the last uninterrupted >=0.6m/s physical interval on the final curve; must include all three activations and >=0.3s after the last.",
+  "prior_failed_attempts": [
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-curve-02a3faf74cef4ec6b640f82e374e79bf",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-curve-34354b4a96d643dc8bafaf2f9f950401",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-curve-56f11aaa4a334324a9ebee56b9d8e4e4",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-7cedc6dc4abf48838e0a1768eea6a92a"
+  ],
+  "observed_only_designs": [
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-observed-design-18c5f8459d9546a2b8be014954f810b1",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-observed-design-cff8026f11284198bfa8b3dd59c70926"
+  ],
+  "development_route_policy": "These fixed proposal endpoints were developed on the known L1 sensor-only observations. Original mission start/final goal unchanged. This is not a held-out forest or arbitrary goal guarantee.",
+  "nominal_v3_evidence": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-curve-9a22595791bd404487a4db2cda2a4caa",
+  "prior_backend_evidence": {
+    "nominal_v3": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-curve-9a22595791bd404487a4db2cda2a4caa",
+    "stale_v4": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-curve-8a4b07758b1c4489a721c949150bbda4",
+    "reject_v4": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-curve-5aba56d7731f4f128cafb544d1c14dda"
+  },
+  "parallel_span_design": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-parallel-proof-9d2ab4329cb64674b8b0d076ae35f014",
+  "parallel_span_production": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-parallel-production-30fad7918d0844ffa4d8639074e38def"
+}

@@ -234,7 +234,8 @@ namespace QuadControl.Viewer.Editor
                     if (frame.playback_state == "COMPLETED")
                     {
                         Require(capturedRolling && (curved
-                            ? frame.rolling_planner.curve_commits == 2 && frame.rolling_planner.straight_commits == 0
+                            ? frame.rolling_planner.curve_commits == (frame.rolling_planner.AsyncRolling ? 4 : 2)
+                                && frame.rolling_planner.straight_commits == 0
                             : frame.rolling_planner.commits == 9), "Frozen rolling primary progress mismatch");
                         foreach (string phase in new[] { "READY", "TAKEOFF", "HOVER", "NAVIGATE", "LAND", "COMPLETED" })
                             Require(phases.Contains(phase), "Missing observed mission phase " + phase);

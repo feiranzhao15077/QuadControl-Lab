@@ -6,6 +6,7 @@ import multiprocessing
 import pickle
 import time
 from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
 
 import numpy as np
 
@@ -21,6 +22,7 @@ from navigation.curve_runway_limited import split_runway_proof
 from navigation.planner import PlanningRejected, plan_path
 
 MODEL = "OBSERVED_FUTURE_JOIN_PROCESS_V1"
+_SPAN_CERTIFIERS = None
 MAP_FIELDS = (
     "cells",
     "views",
@@ -76,6 +78,21 @@ def restore_map(data):
 
 def ping():
     return MODEL
+
+
+def initialize_worker(parallel_spans):
+    global _SPAN_CERTIFIERS
+    if parallel_spans:
+        from navigation.async_curve_spans import SpanCertifiers
+
+        _SPAN_CERTIFIERS = SpanCertifiers()
+
+
+def close_worker():
+    global _SPAN_CERTIFIERS
+    if _SPAN_CERTIFIERS is not None:
+        _SPAN_CERTIFIERS.close()
+        _SPAN_CERTIFIERS = None
 
 
 def solve_message(data):
@@ -151,14 +168,18 @@ def solve(request):
     stop_bound = norm_bound(net - curve.controls[:, None, :], (3, 3))
     if stop_bound + 2 * request["tracking_budget_m"] > request["stop_distance_m"]:
         return reject("STOP_DISTANCE")
-    proof = split_runway_proof(
-        space,
+    arguments = (
         curve,
         request["stop_s"],
         limits,
         request["certificate_depth"],
         request["split_depth"],
         deadline,
+    )
+    proof = (
+        split_runway_proof(space, *arguments)
+        if _SPAN_CERTIFIERS is None
+        else _SPAN_CERTIFIERS.proof(request["map_bytes"], *arguments)
     )
     if not proof["accepted"] or time.perf_counter() >= deadline:
         return reject("PROOF_" + proof["reason"])
@@ -174,13 +195,21 @@ def solve(request):
 
 
 class ProposalProcess:
-    def __init__(self):
+    def __init__(self, *, parallel_spans=False):
         self.pool = ProcessPoolExecutor(
-            max_workers=1, mp_context=multiprocessing.get_context("spawn")
+            max_workers=1,
+            mp_context=multiprocessing.get_context("spawn"),
+            initializer=initialize_worker,
+            initargs=(parallel_spans,),
         )
-        # Initialization precedes the formal plant clock. Never wait on a plan in control().
-        if self.pool.submit(ping).result(timeout=15) != MODEL:
-            raise RuntimeError("Proposal process failed initialization")
+        self.closed = False
+        try:
+            # Initialization precedes the formal plant clock. Never wait on a plan in control().
+            if self.pool.submit(ping).result(timeout=30) != MODEL:
+                raise RuntimeError("Proposal process failed initialization")
+        except BaseException:
+            self.close()
+            raise
         self.future = None
 
     def submit(self, request):
@@ -191,4 +220,13 @@ class ProposalProcess:
         return self.future
 
     def close(self):
-        self.pool.shutdown(wait=False, cancel_futures=True)
+        if self.closed:
+            return
+        self.closed = True
+        # The queued teardown follows the sole proposal, without blocking the owner.
+        try:
+            self.pool.submit(close_worker)
+        except BrokenProcessPool:
+            pass
+        finally:
+            self.pool.shutdown(wait=False, cancel_futures=False)

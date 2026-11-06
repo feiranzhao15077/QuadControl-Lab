@@ -49,7 +49,11 @@ class AsyncCurveNavigator(ViewerRunwayNavigator):
             or async_settings["lead_physics_steps"] % 10
         ):
             raise ValueError("Future join must align to a later control boundary")
-        self.broker = broker if broker is not None else ProposalProcess()
+        self.broker = (
+            broker
+            if broker is not None
+            else ProposalProcess(parallel_spans=async_settings.get("parallel_spans", False))
+        )
         self.transaction = None
         self.proposal_directory = None
         self.async_requests = self.async_rejections = 0

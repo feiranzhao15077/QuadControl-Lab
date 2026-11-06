@@ -202,7 +202,8 @@ def test_future_candidate_requires_exact_boundary_and_revalidation(tmp_path, out
         )
 
 
-def test_real_plant_advances_during_late_process_proposal():
+@pytest.mark.parametrize("parallel_spans", [False, True])
+def test_real_plant_advances_during_late_process_proposal(parallel_spans):
     params = load_params("configs/quad_params.yaml")
     command = RotorCommand(np.full(4, hover_rotor_speed_squared_radps2(params)))
     plant = SimulationPlant(
@@ -229,7 +230,7 @@ def test_real_plant_advances_during_late_process_proposal():
         on_plant_input=plant.advance_input,
         on_dynamics=plant.state_derivative,
     )
-    broker = ProposalProcess()
+    broker = ProposalProcess(parallel_spans=parallel_spans)
     try:
         future = broker.submit(
             {
@@ -258,3 +259,31 @@ def test_real_plant_advances_during_late_process_proposal():
         assert len(records) > 20 and counts["sensor"] > 2 and counts["control"] > 1
     finally:
         broker.close()
+
+
+def test_parallel_spans_retain_exact_serial_certificate():
+    from navigation.async_curve_spans import SpanCertifiers
+    from navigation.curve_runway_limited import split_runway_proof
+    from tools.accept_depth_batch import make_mission
+
+    mission = make_mission("baseline")
+    space = BatchedViewObservedMap(navigator_settings(mission.protocol))
+    # An explicit free-space test fixture, unrelated to any flight/world geometry.
+    space.spheres.append((np.array([0.0, 0.0, 2.5]), 5.0))
+    curve = PreparedCurve(1.0, 8.0, [[0.0, 0.0, 2.5]] * 3 + [[1.0, 0.5, 2.5]] * 3)
+    limits = {"speed_mps": 1.0, "acceleration_mps2": 0.485, "jerk_mps3": 0.99}
+    args = (curve, 3.25, limits, 7, 2)
+    serial = split_runway_proof(space, *args, time.perf_counter() + 10.0)
+    assert serial["accepted"]
+    pool = SpanCertifiers()
+    try:
+        parallel = pool.proof(
+            capture_map(space, mission.protocol), *args, time.perf_counter() + 10.0
+        )
+        assert {k: v for k, v in serial.items() if k != "wall_s"} == {
+            k: v for k, v in parallel.items() if k != "wall_s"
+        }
+        expired = pool.proof(capture_map(space, mission.protocol), *args, time.perf_counter() - 1.0)
+        assert not expired["accepted"]
+    finally:
+        pool.close()

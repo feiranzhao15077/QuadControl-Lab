@@ -16,7 +16,7 @@ from tools.audit_async_curve import audit
 from visualization.journal import source_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = ROOT / "configs/autonomy/async_curve_v5.json"
+SPEC = ROOT / "configs/autonomy/async_curve_v6.json"
 
 
 def make_mission(spec, role):

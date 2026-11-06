@@ -33,7 +33,7 @@ def test_each_live_run_composes_the_frozen_async_mission(monkeypatch, tmp_path):
 
     class Mission:
         def __init__(self, tier, task, base, continuous, sight, **options):
-            assert tier["protocol_id"] == "m5-observed-async-future-curve-v5"
+            assert tier["protocol_id"] == "m5-observed-async-future-curve-v6"
             assert options["role"] == "nominal"
             assert len(options["async_settings"]["targets_enu_m"]) == 3
             self.case = {"id": task["id"]}
