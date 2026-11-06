@@ -1,0 +1,436 @@
+{
+  "schema": "quadcontrol.sensor-boundary-screen.v1",
+  "date": "2026-11-06",
+  "status": "NOT_ADMITTED",
+  "scope": "Component-only construction benchmark; no new flight or end-to-end realtime claim.",
+  "minimum_speedup": 1.1,
+  "final_speedup": 1.0660367734063156,
+  "final_time_reduction_fraction": 0.061946055758759444,
+  "decision": "Keep all production sensor/plant/viewer paths unchanged. Both candidates fail the fixed 5:1 component gate. Prototype is isolated under tools.",
+  "fixture": {
+    "states": 438,
+    "actuator_input": "Fixed formal initial input, constructed from first recorded rotor command.",
+    "acceleration_world_mps2": [
+      0.2,
+      -0.1,
+      0.3
+    ],
+    "time": "Scheduler-issued t0 committed tokens; fixture preparation and digesting excluded from timings.",
+    "rate_ratio": "Five input constructions per sensor context, modelling 1000 Hz / 200 Hz; not actual flight timing."
+  },
+  "measurement_order": "legacy,candidate,candidate,legacy repeated three times; one thread for BLAS.",
+  "tests": {
+    "passed": 20,
+    "command": ".venv/Scripts/python.exe -m pytest tests/unit/test_prepared_sensor_boundary.py tests/unit/test_sensor_context.py -q",
+    "ruff": "All three new Python files passed."
+  },
+  "retention": "All setup errors, rejected designs, protocols, exact measured source closures and results retained locally. No new large raw upload or deletion.",
+  "runs": [
+    {
+      "name": "setup",
+      "directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-99bbf884ae2a4fd99d555183fac71764",
+      "files": {
+        "protocol.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-99bbf884ae2a4fd99d555183fac71764/protocol.json",
+          "sha256": "84c07fe1a383ecaf04be2ac686fa2e0a40d856c2ff0daec6c24922830567601d"
+        },
+        "source.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-99bbf884ae2a4fd99d555183fac71764/source.json",
+          "sha256": "b89a9df457558b5daa0a5cda63368c4b9d9842b160c7f2ec740b1cbd5eb42bd1"
+        },
+        "source.zip": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-99bbf884ae2a4fd99d555183fac71764/source.zip",
+          "sha256": "7569ee608d5393f06e1f1a5da323ab43d8af5ecf4109b882094604871aed506a"
+        },
+        "design-error.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-99bbf884ae2a4fd99d555183fac71764/design-error.json",
+          "sha256": "dbc89490b6604853c041b8cbf6673137f34e1ba3a3531a9e766b5b9d8c270447"
+        }
+      }
+    },
+    {
+      "name": "packed_1_to_1_diagnostic",
+      "directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-f498e100c817403c9b42242208a1c97b",
+      "files": {
+        "protocol.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-f498e100c817403c9b42242208a1c97b/protocol.json",
+          "sha256": "84c07fe1a383ecaf04be2ac686fa2e0a40d856c2ff0daec6c24922830567601d"
+        },
+        "source.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-f498e100c817403c9b42242208a1c97b/source.json",
+          "sha256": "bda2f5b5ca77563195d58d5acba53b0dde284d8db7561cefb49b69272d73ed10"
+        },
+        "source.zip": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-f498e100c817403c9b42242208a1c97b/source.zip",
+          "sha256": "1d9fcff542cb001fdc2ecb61bec84243d18d28035686c7fcde840ff4030d3c7c"
+        },
+        "result.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-f498e100c817403c9b42242208a1c97b/result.json",
+          "sha256": "16d1d503d783fc4504b0c1fab894bf2f31bb43eca31efe082efd8f427909d8d6"
+        }
+      },
+      "result": {
+        "status": "PASS",
+        "scope": "Paired actuator/context/ideal-IMU construction, not a simulated flight.",
+        "samples": 438,
+        "results": [
+          {
+            "mode": "legacy",
+            "us_per_boundary": 91.19337899543379,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "packed",
+            "us_per_boundary": 76.30821917808218,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "packed",
+            "us_per_boundary": 75.46027397260274,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 93.25365296803653,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 90.75570776255708,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "packed",
+            "us_per_boundary": 75.72579908675799,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "packed",
+            "us_per_boundary": 78.87237442922374,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 92.69109589041096,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 88.52283105022832,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "packed",
+            "us_per_boundary": 74.96666666666667,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "packed",
+            "us_per_boundary": 76.59178082191781,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 90.7541095890411,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          }
+        ],
+        "median_us": {
+          "legacy": 90.97454337899543,
+          "packed": 76.01700913242009
+        },
+        "speedup": 1.1967656241318259
+      }
+    },
+    {
+      "name": "packed_5_to_1_rejected",
+      "directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-48839195fb1548a7b36cb0bd3109c0e2",
+      "files": {
+        "protocol.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-48839195fb1548a7b36cb0bd3109c0e2/protocol.json",
+          "sha256": "9215e439ca3609ac951f5ded5bcb931c38a5add974f7f389dca839bf436c40c5"
+        },
+        "source.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-48839195fb1548a7b36cb0bd3109c0e2/source.json",
+          "sha256": "da8514295e420fd201c65582fe9c2ea11388ea41aedf62b560caae8225119daa"
+        },
+        "source.zip": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-48839195fb1548a7b36cb0bd3109c0e2/source.zip",
+          "sha256": "98f8bba36e70284e0f4f998771e27afa498900b8dee4fc2d6e5580d0805cae3b"
+        },
+        "result.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-48839195fb1548a7b36cb0bd3109c0e2/result.json",
+          "sha256": "c4ee53adb7e460e7db2277b0dc94a8ce61dec5b494f190b0dd3f80d135e67476"
+        },
+        "candidate-decision.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-48839195fb1548a7b36cb0bd3109c0e2/candidate-decision.json",
+          "sha256": "9e735eef5132b404b25cb79a17d2c8f4a6515102c5535777b8ac1cefe96c0c3d"
+        }
+      },
+      "result": {
+        "status": "EXACT_NO_SPEEDUP_GATE",
+        "scope": "Paired actuator/context/ideal-IMU construction, not a simulated flight.",
+        "samples": 438,
+        "results": [
+          {
+            "mode": "legacy",
+            "us_per_boundary": 149.60365296803653,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "packed",
+            "us_per_boundary": 157.18173515981735,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "packed",
+            "us_per_boundary": 156.00776255707763,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 151.48059360730593,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 150.47351598173518,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "packed",
+            "us_per_boundary": 160.16324200913243,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "packed",
+            "us_per_boundary": 159.9148401826484,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 156.5566210045662,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 150.16438356164383,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "packed",
+            "us_per_boundary": 156.24497716894976,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "packed",
+            "us_per_boundary": 155.00045662100456,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 148.75981735159817,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          }
+        ],
+        "plant_snapshots_per_sensor": 5,
+        "median_us": {
+          "legacy": 150.31894977168952,
+          "packed": 156.71335616438355
+        },
+        "speedup": 0.9591968001375284
+      }
+    },
+    {
+      "name": "context_only_5_to_1_rejected",
+      "directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-9e8d7d26427a4d9db51cd9df1d82c480",
+      "files": {
+        "protocol.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-9e8d7d26427a4d9db51cd9df1d82c480/protocol.json",
+          "sha256": "e91bf2dee32a8d294f450e0676fbe8eea9c5351962388cc41c4a29815fe2ee30"
+        },
+        "source.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-9e8d7d26427a4d9db51cd9df1d82c480/source.json",
+          "sha256": "6995fdc7e57371f0d181662ae591c2647bb60b37dd0780b8cf77cc206d4dfba7"
+        },
+        "source.zip": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-9e8d7d26427a4d9db51cd9df1d82c480/source.zip",
+          "sha256": "88f2710b6592b5be1082af669dd5caedca28df3f06910b35e535f3d3eba1b34e"
+        },
+        "result.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-9e8d7d26427a4d9db51cd9df1d82c480/result.json",
+          "sha256": "42849e2445a3ff01b425bf765b0f18a6816653e685736e92525caaf9fbe5b3fb"
+        }
+      },
+      "result": {
+        "status": "EXACT_NO_SPEEDUP_GATE",
+        "scope": "Paired actuator/context/ideal-IMU construction, not a simulated flight.",
+        "samples": 438,
+        "results": [
+          {
+            "mode": "legacy",
+            "us_per_boundary": 151.2052511415525,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "prepared_context",
+            "us_per_boundary": 142.08607305936073,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "prepared_context",
+            "us_per_boundary": 141.3936073059361,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 151.01643835616437,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 149.7107305936073,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "prepared_context",
+            "us_per_boundary": 138.39680365296803,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "prepared_context",
+            "us_per_boundary": 145.13675799086758,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 151.2808219178082,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 150.12054794520546,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "prepared_context",
+            "us_per_boundary": 144.69497716894975,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "prepared_context",
+            "us_per_boundary": 144.04680365296804,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 150.27922374429224,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          }
+        ],
+        "plant_snapshots_per_sensor": 5,
+        "median_us": {
+          "prepared_context": 143.06643835616438,
+          "legacy": 150.64783105022832
+        },
+        "speedup": 1.0529921117850858
+      }
+    },
+    {
+      "name": "isolated_context_5_to_1_rejected",
+      "directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-e3a06c2ce3b245c197927b9eed2845a8",
+      "files": {
+        "protocol.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-e3a06c2ce3b245c197927b9eed2845a8/protocol.json",
+          "sha256": "e91bf2dee32a8d294f450e0676fbe8eea9c5351962388cc41c4a29815fe2ee30"
+        },
+        "source.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-e3a06c2ce3b245c197927b9eed2845a8/source.json",
+          "sha256": "e379270785df633402fac3ed67877954ec4877340660dfac63d04afa75239a9f"
+        },
+        "source.zip": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-e3a06c2ce3b245c197927b9eed2845a8/source.zip",
+          "sha256": "c72a233da32f0e9542e73af8f3283e387abfb088e64ee0910cdb947e1476135e"
+        },
+        "result.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/sensor-boundary-e3a06c2ce3b245c197927b9eed2845a8/result.json",
+          "sha256": "2b3f5476552412b10270fc5f0f046b4a695867b61ca54db8d2ddefccae339ac5"
+        }
+      },
+      "result": {
+        "status": "EXACT_NO_SPEEDUP_GATE",
+        "scope": "Paired actuator/context/ideal-IMU construction, not a simulated flight.",
+        "samples": 438,
+        "results": [
+          {
+            "mode": "legacy",
+            "us_per_boundary": 151.91780821917808,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "prepared_context",
+            "us_per_boundary": 142.09931506849315,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "prepared_context",
+            "us_per_boundary": 141.31849315068493,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 152.18424657534246,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 150.75753424657535,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "prepared_context",
+            "us_per_boundary": 142.42922374429224,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "prepared_context",
+            "us_per_boundary": 140.72054794520548,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 151.2365296803653,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 151.748401826484,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "prepared_context",
+            "us_per_boundary": 142.56598173515982,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "prepared_context",
+            "us_per_boundary": 142.11689497716893,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          },
+          {
+            "mode": "legacy",
+            "us_per_boundary": 150.78424657534245,
+            "input_state_imu_sha256": "a6e52ca9e16687c0d2d5cf49627a5fac4c6226e7c3f37a37350e690eeca444ef"
+          }
+        ],
+        "plant_snapshots_per_sensor": 5,
+        "median_us": {
+          "prepared_context": 142.10810502283104,
+          "legacy": 151.49246575342465
+        },
+        "speedup": 1.0660367734063156
+      }
+    }
+  ],
+  "next_focus": "Depth beam clipping and sensor geometry, followed by paired complete-loop throughput and deadline stability."
+}
