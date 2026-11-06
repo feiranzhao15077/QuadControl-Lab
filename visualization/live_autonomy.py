@@ -38,7 +38,7 @@ class LiveAutonomyFlight:
         self.async_spec = None
         if async_rolling:
             root = Path(__file__).resolve().parents[1]
-            async_path = root / "configs/autonomy/async_curve_v6.json"
+            async_path = root / "configs/autonomy/async_curve_v7.json"
             self.async_spec = json.loads(async_path.read_bytes())
             for name, digest in self.async_spec["dependencies"].items():
                 if hashlib.sha256((root / name).read_bytes()).hexdigest() != digest:

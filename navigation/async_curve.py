@@ -8,7 +8,7 @@ import uuid
 
 import numpy as np
 
-from navigation.async_curve_worker import ProposalProcess, capture_map
+from navigation.async_curve_worker import ProposalProcess, capture_map, seal_protocol
 from navigation.continuous_curve import executed_prefix_length, polygon_length
 from navigation.curve_certificate import CurveSegment
 from navigation.curve_viewer_runtime import ViewerRunwayNavigator
@@ -52,7 +52,10 @@ class AsyncCurveNavigator(ViewerRunwayNavigator):
         self.broker = (
             broker
             if broker is not None
-            else ProposalProcess(parallel_spans=async_settings.get("parallel_spans", False))
+            else ProposalProcess(
+                parallel_spans=async_settings.get("parallel_spans", False),
+                warm_protocol=seal_protocol(self.protocol),
+            )
         )
         self.transaction = None
         self.proposal_directory = None
@@ -345,8 +348,10 @@ class AsyncCurveNavigator(ViewerRunwayNavigator):
             except Exception as error:
                 return self._reject(step, "RESULT_ERROR", error=repr(error))
         proof = tx["result"]["proof"]
-        if any(conflicts(proof, hits, self.map.radius - self.map.margin) for hits in tx["hits"]):
+        new_hits = tx["hits"][tx.get("checked_hit_batches", 0) :]
+        if any(conflicts(proof, hits, self.map.radius - self.map.margin) for hits in new_hits):
             return self._reject(step, "NEW_OBSERVATION_CONTRADICTION")
+        tx["checked_hit_batches"] = len(tx["hits"])
         if step.step_index < tx["join_step"]:
             return
         if step.step_index != tx["join_step"]:

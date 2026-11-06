@@ -21,9 +21,13 @@ from navigation.runtime_curve import PreparedCurve
 MODEL = "FOUR_PREWARMED_SPAN_CERTIFIERS_V1"
 
 
-def initialize_span(ready):
+def initialize_span(ready, warm_protocol):
     # Cold numerical initialization is paid before the formal plant starts.
     norm_bound(np.zeros((6, 6, 3)), (3, 3))
+    if warm_protocol is not None:
+        from navigation.async_curve_worker import _map_template
+
+        _map_template(warm_protocol)
     ready.put(os.getpid())
 
 
@@ -46,14 +50,14 @@ def certify_span(data, start, duration, controls, stop, limits, depth, deadline)
 
 
 class SpanCertifiers:
-    def __init__(self):
+    def __init__(self, *, warm_protocol=None):
         context = multiprocessing.get_context("spawn")
         ready = context.Queue()
         self.pool = ProcessPoolExecutor(
             max_workers=4,
             mp_context=context,
             initializer=initialize_span,
-            initargs=(ready,),
+            initargs=(ready, warm_protocol),
         )
         try:
             futures = [self.pool.submit(warm_span) for _ in range(4)]
@@ -69,7 +73,19 @@ class SpanCertifiers:
     def close(self):
         self.pool.shutdown(wait=True, cancel_futures=True)
 
-    def proof(self, data, curve, stop, limits, depth, split_depth, deadline):
+    def proof(
+        self,
+        data,
+        curve,
+        stop,
+        limits,
+        depth,
+        split_depth,
+        deadline,
+        *,
+        motion_bounds=None,
+        braking_bounds=None,
+    ):
         if split_depth != 2:
             raise ValueError("This execution requires the original four-span partition")
         pieces = [curve.controls]
@@ -107,8 +123,10 @@ class SpanCertifiers:
             "duration_s": curve.duration_s,
             "controls_enu_m": curve.controls.tolist(),
             "span_certificates": proofs,
-            "motion_bounds": curve.motion_bounds(),
-            "brake_family_bounds": family_bounds(brake_family(curve, stop), stop),
+            "motion_bounds": curve.motion_bounds() if motion_bounds is None else motion_bounds,
+            "brake_family_bounds": family_bounds(brake_family(curve, stop), stop)
+            if braking_bounds is None
+            else braking_bounds,
             "center_low_enu_m": np.min([p["center_low_enu_m"] for p in proofs], axis=0).tolist(),
             "center_high_enu_m": np.max([p["center_high_enu_m"] for p in proofs], axis=0).tolist(),
             "checked_cells": sum(p["checked_cells"] for p in proofs),

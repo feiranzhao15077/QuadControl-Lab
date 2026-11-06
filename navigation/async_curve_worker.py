@@ -7,6 +7,8 @@ import pickle
 import time
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
+from copy import copy
+from functools import lru_cache
 
 import numpy as np
 
@@ -70,9 +72,21 @@ def restore_map(data):
         raise ValueError("Invalid observed-map snapshot")
     if set(document["fields"]) != set(MAP_FIELDS):
         raise ValueError("Invalid observed-map fields")
-    space = BatchedViewObservedMap(document["protocol"])
+    space = copy(_map_template(pickle.dumps(document["protocol"], protocol=5)))
     for key, value in document["fields"].items():
         setattr(space, key, value)
+    return space
+
+
+def seal_protocol(protocol):
+    return pickle.dumps({key: protocol[key] for key in PROTOCOL_FIELDS}, protocol=5)
+
+
+@lru_cache(maxsize=4)
+def _map_template(protocol_bytes):
+    space = BatchedViewObservedMap(pickle.loads(protocol_bytes))
+    for key in ("ul", "uh", "vl", "vh", "rays"):
+        getattr(space, key).setflags(write=False)
     return space
 
 
@@ -80,12 +94,14 @@ def ping():
     return MODEL
 
 
-def initialize_worker(parallel_spans):
+def initialize_worker(parallel_spans, warm_protocol):
     global _SPAN_CERTIFIERS
+    if warm_protocol is not None:
+        _map_template(warm_protocol)
     if parallel_spans:
         from navigation.async_curve_spans import SpanCertifiers
 
-        _SPAN_CERTIFIERS = SpanCertifiers()
+        _SPAN_CERTIFIERS = SpanCertifiers(warm_protocol=warm_protocol)
 
 
 def close_worker():
@@ -179,7 +195,9 @@ def solve(request):
     proof = (
         split_runway_proof(space, *arguments)
         if _SPAN_CERTIFIERS is None
-        else _SPAN_CERTIFIERS.proof(request["map_bytes"], *arguments)
+        else _SPAN_CERTIFIERS.proof(
+            request["map_bytes"], *arguments, motion_bounds=motion, braking_bounds=braking
+        )
     )
     if not proof["accepted"] or time.perf_counter() >= deadline:
         return reject("PROOF_" + proof["reason"])
@@ -195,12 +213,12 @@ def solve(request):
 
 
 class ProposalProcess:
-    def __init__(self, *, parallel_spans=False):
+    def __init__(self, *, parallel_spans=False, warm_protocol=None):
         self.pool = ProcessPoolExecutor(
             max_workers=1,
             mp_context=multiprocessing.get_context("spawn"),
             initializer=initialize_worker,
-            initargs=(parallel_spans,),
+            initargs=(parallel_spans, warm_protocol),
         )
         self.closed = False
         try:

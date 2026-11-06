@@ -12,7 +12,7 @@ from core.motor import hover_rotor_speed_squared_radps2
 from core.params import load_params
 from core.state import stationary_state
 from navigation.async_curve import AsyncCurveNavigator, conflicts, proof_identity
-from navigation.async_curve_worker import ProposalProcess, capture_map, restore_map
+from navigation.async_curve_worker import ProposalProcess, capture_map, restore_map, seal_protocol
 from navigation.batched_view_map import BatchedViewObservedMap
 from navigation.curve_certificate import make_curve
 from navigation.runtime_curve import PreparedCurve
@@ -34,8 +34,13 @@ def test_observed_snapshot_isolated_and_prohibits_truth_boxes():
     space.spheres.append((np.array([1.0, 2.0, 3.0]), 1.0))
     data = capture_map(space, mission.protocol)
     restored = restore_map(data)
+    again = restore_map(data)
     space.spheres[0][0][:] = 100.0
     assert np.array_equal(restored.spheres[0][0], [1.0, 2.0, 3.0])
+    restored.spheres[0][0][:] = 200.0
+    assert np.array_equal(again.spheres[0][0], [1.0, 2.0, 3.0])
+    with pytest.raises(ValueError, match="read-only"):
+        restored.rays[0, 0] = 0.0
     space.boxes = (SimpleNamespace(id="truth-tree"),)
     with pytest.raises(ValueError, match="truth"):
         capture_map(space, protocol)
@@ -183,6 +188,9 @@ def test_future_candidate_requires_exact_boundary_and_revalidation(tmp_path, out
         return
     assert events[-1]["kind"] == "async_candidate_armed"
     if outcome == "new_hit":
+        nav.transaction["hits"].append(np.array([[100.0, 0.0, 2.5]]))
+        nav._poll(SimpleNamespace(step_index=100, time_s=0.1), None)
+        assert nav.transaction["checked_hit_batches"] == 1
         nav.transaction["hits"].append(np.array([[1.0, 0.0, 2.5]]))
     state = stationary_state(altitude_m=2.5)
     nav._poll(SimpleNamespace(step_index=200, time_s=0.2), state)
@@ -275,7 +283,7 @@ def test_parallel_spans_retain_exact_serial_certificate():
     args = (curve, 3.25, limits, 7, 2)
     serial = split_runway_proof(space, *args, time.perf_counter() + 10.0)
     assert serial["accepted"]
-    pool = SpanCertifiers()
+    pool = SpanCertifiers(warm_protocol=seal_protocol(mission.protocol))
     try:
         parallel = pool.proof(
             capture_map(space, mission.protocol), *args, time.perf_counter() + 10.0
