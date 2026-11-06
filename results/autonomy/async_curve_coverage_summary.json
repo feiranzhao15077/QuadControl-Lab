@@ -1,0 +1,551 @@
+{
+  "schema": "quadcontrol.async-curve-coverage-delivery.v1",
+  "date": "2026-11-06",
+  "status": "PARTIAL_PASS_DURATION_GATE_FAILED",
+  "scope": "Two extra existing L1 medium-noise seeds pass on qualified async mode. Four-join extension completes with explicit contact unit-view repair, but original6s continuity gate FAILS at5.945s. Same known L1, no higher speed or unseen-forest claim.",
+  "source_commits": {
+    "coverage_protocol": "3f4bf75",
+    "contact_view": "61763ed",
+    "audited_admission_and_cleanup": "0410f98940efce5cc71eb4eaa680d60df20dd9a5"
+  },
+  "attempts": [
+    {
+      "directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f",
+      "note": "V1 full matrix FAIL: seed2 and seed3 PASS; four joins committed but ground-contact quaternion precondition failed during landing at117.196s.",
+      "files": {
+        "protocol.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/protocol.json",
+          "sha256": "c89764ac9e3ec89bd9315275175ff242d89f7e9b230e788bb6e6da43da5b46e0"
+        },
+        "source.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/source.json",
+          "sha256": "bac8f2d43bc29754ac01eedca63153411384ad3a71e39da93e0c9aab7a3504b5"
+        },
+        "source.zip": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/source.zip",
+          "sha256": "1d2be18c203a6320cf15be8ee02ca03631bf83c356ed752b0ebe7163dbaa989b"
+        },
+        "result.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/result.json",
+          "sha256": "da6a7ec8e7f48ac616ed8b1c26543b7f2f5818cfbb06090295cc89a76bfd2494"
+        }
+      },
+      "cases": [
+        {
+          "id": "async-l1-fourth-join-extension",
+          "files": {
+            "task.json": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/async-l1-fourth-join-extension/task.json",
+              "sha256": "bc757e17c7fb5a9304b6ee7bb1991f0ae1ee4827ff94bd4ba6f7a32fed68dd48"
+            },
+            "effective-async-protocol.json": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/async-l1-fourth-join-extension/effective-async-protocol.json",
+              "sha256": "88f8ff70f9a84b3d95b4bf6a3c62877b7cdc4de330940bc7676a7e84d53d9648"
+            },
+            "result.json": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/async-l1-fourth-join-extension/result.json",
+              "sha256": "4b114dfe60c26a0949489abb7e9ffe4e571567842f618324d1f06c8ec0d17d32"
+            },
+            "flight-exception.txt": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/async-l1-fourth-join-extension/flight-exception.txt",
+              "sha256": "08c7b94a203c70688a858aa96ce54c707c4f5ac06b8865835c146bb70257eaea"
+            },
+            "audit-error.txt": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/async-l1-fourth-join-extension/audit-error.txt",
+              "sha256": "cfb7ca6f3047dc1e78abfecdcfe3a36a57101f117fc62c068051d62a8ac1fd05"
+            },
+            "fallback-audit-error.txt": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/async-l1-fourth-join-extension/fallback-audit-error.txt",
+              "sha256": "2c3ea9c09ac422cad5f680239c9baa86775e436ef0e335d04c7e581645b8625e"
+            }
+          },
+          "manifests": [
+            {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/async-l1-fourth-join-extension/flight/estimated-nav-4f8f3572ceba4139bc67176fb92675d1/manifest.json",
+              "sha256": "fb6e16f988010a4552b25772acc77199caacab11bc63459129a25ad8ad86f622"
+            }
+          ]
+        },
+        {
+          "id": "async-l1-medium-seed2",
+          "files": {
+            "task.json": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/async-l1-medium-seed2/task.json",
+              "sha256": "d60ac568ac9362ba6a010f790160eaf5165f8d5303b7eaa136aed4cc248b949b"
+            },
+            "effective-async-protocol.json": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/async-l1-medium-seed2/effective-async-protocol.json",
+              "sha256": "9b84e8599d82a8b46c6a4ee54d1665eb44806b3d582c657fec5be13215f9b2d9"
+            },
+            "result.json": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/async-l1-medium-seed2/result.json",
+              "sha256": "1a1f343732269123bbaff11ee15f4ecd9463e7cec22547db6147d6eb71c556c9"
+            }
+          },
+          "manifests": [
+            {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/async-l1-medium-seed2/flight/estimated-nav-564710c903c44953a92dbc7881614701/manifest.json",
+              "sha256": "dcc6ef0ff0cdabc2cacf630a0d3655e76b4616a563462cb28b105bef5e187b11"
+            }
+          ]
+        },
+        {
+          "id": "async-l1-medium-seed3",
+          "files": {
+            "task.json": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/async-l1-medium-seed3/task.json",
+              "sha256": "20e58c47c0e6f0c75ed2bb6f7d62f677199c5ef55d60601d99b0de2afe8ae1ae"
+            },
+            "effective-async-protocol.json": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/async-l1-medium-seed3/effective-async-protocol.json",
+              "sha256": "d1bf91c724e5eb154393e018018313f4349bf7b8845804d5bd250b30207fbecc"
+            },
+            "result.json": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/async-l1-medium-seed3/result.json",
+              "sha256": "a1d93b009b847cf27123ea5b3cac5ea43b4633afd007955dbf589023f265839c"
+            }
+          },
+          "manifests": [
+            {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/async-l1-medium-seed3/flight/estimated-nav-e63708ce4ee44d458deb457e48b4ace4/manifest.json",
+              "sha256": "494f48578c6ea53f8212bd499c81b7551e0d38f3e6360404d5b43ebbff0ca0f1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-508d5f8939424b6c8a963872bf890d6e",
+      "note": "V2 FAIL before first physical step: sensing boundary rejected new environment exact type. Partial RUNNING manifest retained; identified failed process tree stopped and cleanup recorded.",
+      "files": {
+        "protocol.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-508d5f8939424b6c8a963872bf890d6e/protocol.json",
+          "sha256": "48e8d03122347b1aafabbdd3d4566468ee429c5a3f3e93d4d5b5ab02a2274036"
+        },
+        "source.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-508d5f8939424b6c8a963872bf890d6e/source.json",
+          "sha256": "e3d690d55b7c7857c88d5652f6b112afaef1a0750eee85b57ac582e394d1eb1d"
+        },
+        "source.zip": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-508d5f8939424b6c8a963872bf890d6e/source.zip",
+          "sha256": "2e122fd0972bc0f3867bbed34f657dd76eea538ba84e271c8b13e5e3179cc30f"
+        },
+        "result.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-508d5f8939424b6c8a963872bf890d6e/result.json",
+          "sha256": "3726a2b00a4c49ce21dde1a37c3f69412a35fee17ef95ca1d7c5a2d0d55ed082"
+        },
+        "setup-cleanup.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-508d5f8939424b6c8a963872bf890d6e/setup-cleanup.json",
+          "sha256": "7940333c5cc5e1568649d1b35966ef99ce329e0c86896355fcd74670dd31fc5d"
+        }
+      },
+      "cases": [
+        {
+          "id": "async-l1-fourth-join-extension",
+          "files": {
+            "task.json": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-508d5f8939424b6c8a963872bf890d6e/async-l1-fourth-join-extension/task.json",
+              "sha256": "bc757e17c7fb5a9304b6ee7bb1991f0ae1ee4827ff94bd4ba6f7a32fed68dd48"
+            },
+            "effective-async-protocol.json": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-508d5f8939424b6c8a963872bf890d6e/async-l1-fourth-join-extension/effective-async-protocol.json",
+              "sha256": "78cb8f56c86b3fabebf49e1d41a397d24eed98784de83b0f695163649efac2dd"
+            },
+            "result.json": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-508d5f8939424b6c8a963872bf890d6e/async-l1-fourth-join-extension/result.json",
+              "sha256": "35681380022c45c3fef928cecfcbb8526c0e449c18393e0af61ad716309abef1"
+            },
+            "flight-exception.txt": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-508d5f8939424b6c8a963872bf890d6e/async-l1-fourth-join-extension/flight-exception.txt",
+              "sha256": "412b35821a43528d3837e1bf8a83916741eec4b80f277fc0a6771f82c492d9c1"
+            },
+            "audit-error.txt": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-508d5f8939424b6c8a963872bf890d6e/async-l1-fourth-join-extension/audit-error.txt",
+              "sha256": "664906cc3a2c732fec443828dfb936db90dfb46937547a53763e4507b836cef7"
+            },
+            "fallback-audit-error.txt": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-508d5f8939424b6c8a963872bf890d6e/async-l1-fourth-join-extension/fallback-audit-error.txt",
+              "sha256": "8d38e6e259e5800d7e56196595f6540e3857812da53674e7c511507610e0954d"
+            }
+          },
+          "manifests": [
+            {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-508d5f8939424b6c8a963872bf890d6e/async-l1-fourth-join-extension/flight/estimated-nav-e014f09c077b4d9c83ddb6b2ef0d13d0/manifest.json",
+              "sha256": "995e83f072567e2afa06f3724fa7d5e29b9d45c3df8b7385b4d7136f66e6cca5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-cec47bf0dcca43e5b5791f0b7e352db8",
+      "note": "V3 physical landing, full curve/brake/front audits PASS, four joins. Overall capability FAIL:5.945s is below the unchanged6s gate. Supplemental contact/prefix audit saved separately.",
+      "files": {
+        "protocol.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-cec47bf0dcca43e5b5791f0b7e352db8/protocol.json",
+          "sha256": "63016be0a95d2c07b41961c1ca917634e86d358e7edd3b14d063c76acedd4fde"
+        },
+        "source.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-cec47bf0dcca43e5b5791f0b7e352db8/source.json",
+          "sha256": "113b48ef28aae0cbeaa4208a1a3850090136ae1080c9e2eaebd7de1c3105f765"
+        },
+        "source.zip": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-cec47bf0dcca43e5b5791f0b7e352db8/source.zip",
+          "sha256": "032622a060c9594aa2bac8e363914e4376075a894696aae0f1c3a0896849a7dc"
+        },
+        "result.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-cec47bf0dcca43e5b5791f0b7e352db8/result.json",
+          "sha256": "509a0a92b1be1988f397f5236674fb2c7a1480b4b732f00f2a55a0b36346c779"
+        },
+        "supplemental-component-and-prefix-audit.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-cec47bf0dcca43e5b5791f0b7e352db8/supplemental-component-and-prefix-audit.json",
+          "sha256": "67b4fd4678c971d6f2c1091f35ff8eaa5063f94e97f7eaea320557e359f1ac21"
+        }
+      },
+      "cases": [
+        {
+          "id": "async-l1-fourth-join-extension",
+          "files": {
+            "task.json": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-cec47bf0dcca43e5b5791f0b7e352db8/async-l1-fourth-join-extension/task.json",
+              "sha256": "bc757e17c7fb5a9304b6ee7bb1991f0ae1ee4827ff94bd4ba6f7a32fed68dd48"
+            },
+            "effective-async-protocol.json": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-cec47bf0dcca43e5b5791f0b7e352db8/async-l1-fourth-join-extension/effective-async-protocol.json",
+              "sha256": "b5cfc26875cd7d39422afebc3064c8ddcf796bf71d718c22c96277655c0f642a"
+            },
+            "result.json": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-cec47bf0dcca43e5b5791f0b7e352db8/async-l1-fourth-join-extension/result.json",
+              "sha256": "99c68bd7d2bcbfa9903fc1c3ad574e2e222453836cdd9710c7ca5d4211cca5c3"
+            },
+            "audit-error.txt": {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-cec47bf0dcca43e5b5791f0b7e352db8/async-l1-fourth-join-extension/audit-error.txt",
+              "sha256": "9920befab077779544e0cb2aa7ef94e15806fa104c7d0cb8ecc958a13ebf7944"
+            }
+          },
+          "manifests": [
+            {
+              "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-cec47bf0dcca43e5b5791f0b7e352db8/async-l1-fourth-join-extension/flight/estimated-nav-d9b575fa1f63488bbb71d7f915b83c1c/manifest.json",
+              "sha256": "1da1c37b03cba54a9b70aa0dcbee33a61bdc941132ea79e79126d5e24e0cc34d"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "unit_tests": 15,
+    "legacy_admitted_ground_force_cases": 400,
+    "ground_force_outputs_exact": true,
+    "standalone_core_C13_threshold_unchanged": true,
+    "new_modules_ruff": "PASS"
+  },
+  "default_viewer": "Existing three-join AsyncRolling preset retained. New four-join and contact-view evidence is Python-only in this delivery.",
+  "data_policy": "Preserve all complete/partial failures, source archives and raw data locally. Push source/docs/compact index only. No raw-data deletion.",
+  "additional_seed_results": [
+    {
+      "id": "async-l1-medium-seed2",
+      "status": "PASS",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\async-coverage-b5235d948a70440e80c1d46b607f0a2f\\async-l1-medium-seed2\\flight\\estimated-nav-564710c903c44953a92dbc7881614701\\manifest.json",
+      "physical_status": "COMPLETED",
+      "sim_s": 109.291,
+      "wall_s": 114.15700000000652,
+      "rtf": 0.9573744930227122,
+      "active_splices": 3,
+      "moving_chain": {
+        "start_s": 58.92,
+        "end_s": 64.089,
+        "minimum_physical_speed_mps": 0.6002409595696102,
+        "maximum_heading_change_deg": 63.28596827800762,
+        "duration_s": 5.168999999999997
+      },
+      "certified_stop": null,
+      "metrics": {
+        "tracking_rms_m": 0.006914624231457098,
+        "tracking_max_m": 0.02570632451206011,
+        "maximum_speed_mps": 0.973721977989052,
+        "maximum_airborne_acceleration_mps2": 0.45555519024272095,
+        "maximum_tilt_deg": 2.660630528018765,
+        "maximum_attitude_error_deg": 2.300091282290379,
+        "maximum_pad_penetration_m": 0.001961330000000136,
+        "landing_contact_speed_mps": 0.0735747560669499,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.967741935483871,
+        "reference_acceleration_mps2": 0.4442278951512453,
+        "reference_jerk_mps3": 0.8166197359864835,
+        "arrival_error_m": 0.00863802045861864,
+        "arrival_speed_mps": 0.009620286830923142,
+        "hover_tail_rms_m": 0.004908764846593496,
+        "estimate_position_max_m": 0.006267376577127081,
+        "estimate_velocity_max_mps": 0.014557265696400645,
+        "estimate_attitude_max_deg": 0.2033073002665183,
+        "estimate_angular_velocity_max_radps": 0.0034730783311194965,
+        "estimate_position_rms_m": 0.0024896342678470823,
+        "estimate_velocity_rms_mps": 0.002940814746809468,
+        "estimate_attitude_rms_deg": 0.01801694216512629,
+        "quaternion_norm_error": 1.1102230246251565e-16,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 1.2382352087665697e-09,
+        "landing_missing_contact_pads": 0
+      },
+      "join_service_wall_s": [
+        0.04518610006198287,
+        0.07536350004374981,
+        0.06843810004647821
+      ],
+      "request_to_activation_wall_s": [
+        0.22922770003788173,
+        0.24763009999878705,
+        0.23940309998579323
+      ],
+      "front": {
+        "captured_frames": 994,
+        "released_frames": 994,
+        "release_delay_sim_s": [
+          0.029999999999986926,
+          0.030000000000001137
+        ],
+        "gate_age_sim_s": [
+          0.02999999999999403,
+          0.07000000000000028
+        ],
+        "outcomes": {
+          "MEASURED_FORWARD_PROBE": 6
+        },
+        "front_supported_active_commit_times_s": [
+          58.92,
+          60.03,
+          61.08
+        ]
+      },
+      "minimum_clearance_m": 1.4265107293329486
+    },
+    {
+      "id": "async-l1-medium-seed3",
+      "status": "PASS",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\async-coverage-b5235d948a70440e80c1d46b607f0a2f\\async-l1-medium-seed3\\flight\\estimated-nav-e63708ce4ee44d458deb457e48b4ace4\\manifest.json",
+      "physical_status": "COMPLETED",
+      "sim_s": 111.791,
+      "wall_s": 117.70300000009593,
+      "rtf": 0.9497718834686362,
+      "active_splices": 3,
+      "moving_chain": {
+        "start_s": 59.02,
+        "end_s": 64.194,
+        "minimum_physical_speed_mps": 0.6000095574960154,
+        "maximum_heading_change_deg": 63.44623801821148,
+        "duration_s": 5.1739999999999995
+      },
+      "certified_stop": null,
+      "metrics": {
+        "tracking_rms_m": 0.007660463319515691,
+        "tracking_max_m": 0.020100859674611664,
+        "maximum_speed_mps": 0.971781934126999,
+        "maximum_airborne_acceleration_mps2": 0.46379486102422895,
+        "maximum_tilt_deg": 2.7096045683355694,
+        "maximum_attitude_error_deg": 2.342393479021479,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.041027418048263556,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.967741935483871,
+        "reference_acceleration_mps2": 0.44422789515124533,
+        "reference_jerk_mps3": 0.8166197359864769,
+        "arrival_error_m": 0.007379896362870839,
+        "arrival_speed_mps": 0.00478049500244693,
+        "hover_tail_rms_m": 0.005668015217408423,
+        "estimate_position_max_m": 0.006918354703572109,
+        "estimate_velocity_max_mps": 0.0124820488009285,
+        "estimate_attitude_max_deg": 0.11296872632274135,
+        "estimate_angular_velocity_max_radps": 0.0037271681286552678,
+        "estimate_position_rms_m": 0.0024180599303143513,
+        "estimate_velocity_rms_mps": 0.0028129377198856166,
+        "estimate_attitude_rms_deg": 0.011886764231078099,
+        "quaternion_norm_error": 1.1102230246251565e-16,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 0.016641163275094507,
+        "landing_missing_contact_pads": 0
+      },
+      "join_service_wall_s": [
+        0.05596619995776564,
+        0.06993370002601296,
+        0.059543899609707296
+      ],
+      "request_to_activation_wall_s": [
+        0.2300588000798598,
+        0.24063889996614307,
+        0.2421234999783337
+      ],
+      "front": {
+        "captured_frames": 994,
+        "released_frames": 994,
+        "release_delay_sim_s": [
+          0.029999999999986926,
+          0.030000000000001137
+        ],
+        "gate_age_sim_s": [
+          0.030000000000001137,
+          0.07000000000000028
+        ],
+        "outcomes": {
+          "MEASURED_FORWARD_PROBE": 6
+        },
+        "front_supported_active_commit_times_s": [
+          59.02,
+          60.13,
+          61.18
+        ]
+      },
+      "minimum_clearance_m": 1.4266214827930626
+    }
+  ],
+  "fourth_join_supplement": {
+    "status": "FULL_TASK_FAIL_DURATION_GATE",
+    "scope": "Supplemental component and repair audit. Original V3 result remains FAIL. Original6s threshold is unchanged.",
+    "component_audit": {
+      "status": "PASS",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\async-coverage-cec47bf0dcca43e5b5791f0b7e352db8\\async-l1-fourth-join-extension\\flight\\estimated-nav-d9b575fa1f63488bbb71d7f915b83c1c\\manifest.json",
+      "physical_status": "COMPLETED",
+      "sim_s": 117.70100000000001,
+      "wall_s": 122.14100000006147,
+      "rtf": 0.9636485700947329,
+      "active_splices": 4,
+      "moving_chain": {
+        "start_s": 59.22,
+        "end_s": 65.165,
+        "minimum_physical_speed_mps": 0.6002205045912221,
+        "maximum_heading_change_deg": 56.81588593681472
+      },
+      "certified_stop": null,
+      "metrics": {
+        "tracking_rms_m": 0.0072161440507201614,
+        "tracking_max_m": 0.02583459267907793,
+        "maximum_speed_mps": 0.975020604036993,
+        "maximum_airborne_acceleration_mps2": 0.4781270070588951,
+        "maximum_tilt_deg": 2.792279823439833,
+        "maximum_attitude_error_deg": 2.387781296852859,
+        "maximum_pad_penetration_m": 0.0019613300000862754,
+        "landing_contact_speed_mps": 0.06256195604287977,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.967741935483871,
+        "reference_acceleration_mps2": 0.4713392967630583,
+        "reference_jerk_mps3": 0.8432349746647293,
+        "arrival_error_m": 0.011526654083553202,
+        "arrival_speed_mps": 0.00927968212150568,
+        "hover_tail_rms_m": 0.0074234430778671034,
+        "estimate_position_max_m": 0.008874214669250953,
+        "estimate_velocity_max_mps": 0.012532049545131754,
+        "estimate_attitude_max_deg": 0.11393904671830139,
+        "estimate_angular_velocity_max_radps": 0.003478122766674534,
+        "estimate_position_rms_m": 0.002431231161866795,
+        "estimate_velocity_rms_mps": 0.0027159116359405577,
+        "estimate_attitude_rms_deg": 0.011855924892251634,
+        "quaternion_norm_error": 1.1102230246251565e-16,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 1.2382687533529037e-09,
+        "landing_missing_contact_pads": 0
+      },
+      "join_service_wall_s": [
+        0.05189069965854287,
+        0.07399809989146888,
+        0.0572142000310123,
+        0.04851539991796017
+      ],
+      "request_to_activation_wall_s": [
+        0.2215622999938205,
+        0.2644206000259146,
+        0.24160479998681694,
+        0.22873149998486042
+      ],
+      "front": {
+        "captured_frames": 1097,
+        "released_frames": 1097,
+        "release_delay_sim_s": [
+          0.029999999999986926,
+          0.030000000000001137
+        ],
+        "gate_age_sim_s": [
+          0.02999999999999403,
+          0.07000000000000028
+        ],
+        "outcomes": {
+          "MEASURED_FORWARD_PROBE": 8
+        },
+        "front_supported_active_commit_times_s": [
+          59.22,
+          60.32,
+          61.43,
+          62.58
+        ]
+      }
+    },
+    "ground_repair": {
+      "model": "EXPLICIT_UNIT_ATTITUDE_GROUND_VIEW_V1",
+      "normalized_consumer_views": 3,
+      "maximum_raw_quaternion_norm_error": 1.3231441498007257e-09,
+      "first_normalized_view": {
+        "time_s": 117.196,
+        "raw_state": [
+          2.9976195891006654,
+          0.0005314726748026664,
+          0.11990554151776182,
+          -0.005068227529098368,
+          -0.00042496953659459735,
+          -0.07661734862257855,
+          0.9999999675982792,
+          6.423516756558385e-06,
+          0.0002508448608740961,
+          6.255774765119851e-05,
+          0.0009340011325342397,
+          -0.20736934936158427,
+          0.0009906443287142493
+        ],
+        "raw_quaternion_norm_error": 1.03721853328409e-09,
+        "view_quaternion_norm_error": 0.0
+      },
+      "raw_plant_and_integrator_states_modified": false,
+      "policy": "ORIGINAL_C13_CHECK_THEN_EXPLICIT_S2_CONSUMER_VIEW_ONLY"
+    },
+    "original_failed_sample_count": 117196,
+    "seven_numeric_prefixes": {
+      "samples.csv": {
+        "bytes": 37658521,
+        "equal": true
+      },
+      "controls.jsonl": {
+        "bytes": 5888732,
+        "equal": true
+      },
+      "depth.jsonl": {
+        "bytes": 12054762,
+        "equal": true
+      },
+      "front-depth.jsonl": {
+        "bytes": 5922040,
+        "equal": true
+      },
+      "estimation.jsonl": {
+        "bytes": 39969262,
+        "equal": true
+      },
+      "measurement-noise.jsonl": {
+        "bytes": 15858052,
+        "equal": true
+      },
+      "clearance.csv": {
+        "bytes": 5607479,
+        "equal": true
+      }
+    },
+    "continuous_duration_s": 5.945000000000007,
+    "required_duration_s": 6.0,
+    "duration_gate": "FAIL",
+    "minimum_clearance_m": 1.4271696131354605
+  },
+  "next_scope": "Do not tune endpoints or lower6s to relabel this task. Investigate reference terminal deceleration and genuinely longer continuous horizons under observed-space/braking constraints; freeze new development/held-out roles before changing planning behavior. Four-join UI integration remains unrun."
+}
