@@ -320,7 +320,7 @@ namespace QuadControl.Viewer
             if (rolling)
             {
                 var p = current.rolling_planner;
-                Set("rollingTitle", p.SpeedTier ? "CURVE ROLLING / 1.00 m/s EXPERIMENT" : p.Curved ? "CURVE ROLLING / EXPERIMENTAL" : "COLLINEAR ROLLING / EXPERIMENTAL");
+                Set("rollingTitle", p.AsyncRolling ? "CURVE ROLLING / ASYNC 1.00 m/s EXPERIMENT" : p.SpeedTier ? "CURVE ROLLING / 1.00 m/s EXPERIMENT" : p.Curved ? "CURVE ROLLING / EXPERIMENTAL" : "COLLINEAR ROLLING / EXPERIMENTAL");
                 Set("rollingState", p.Curved
                     ? $"{p.status} / {p.curve_commits} curves + {p.straight_commits} straight joins"
                     : $"{p.status} / {p.commits} continuous joins from {p.attempts} attempts");

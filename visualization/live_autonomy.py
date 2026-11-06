@@ -25,12 +25,25 @@ class LiveAutonomyFlight:
                  mission_task: MissionTask | None = None, source_request_id: str = "",
                  rolling_straight: bool = False, rolling_curve: bool = False,
                  curve_speed_100: bool = False, prepared_state_imu: bool = False,
-                 reuse_depth_crosses: bool = False, prepared_inertia: bool = False):
+                 reuse_depth_crosses: bool = False, prepared_inertia: bool = False,
+                 async_rolling: bool = False):
         if case_id not in LIVE_CASES:
             raise ValueError("Unsupported live mission")
         if curve_speed_100 and (case_id != "forest_l1_medium" or rolling_straight or rolling_curve):
             raise ValueError("The 1.0 m/s preset requires L1 and a single live mode")
         self.curve_speed_100 = curve_speed_100
+        if async_rolling and not curve_speed_100:
+            raise ValueError("Async rolling requires the 1.0 m/s preset")
+        self.async_rolling = async_rolling
+        self.async_spec = None
+        if async_rolling:
+            root = Path(__file__).resolve().parents[1]
+            async_path = root / "configs/autonomy/async_curve_v5.json"
+            self.async_spec = json.loads(async_path.read_bytes())
+            for name, digest in self.async_spec["dependencies"].items():
+                if hashlib.sha256((root / name).read_bytes()).hexdigest() != digest:
+                    raise ValueError("Frozen async dependency changed: " + name)
+        prepared_inertia = prepared_inertia or async_rolling
         if prepared_inertia and not curve_speed_100:
             raise ValueError("Prepared inertia requires the 1.0 m/s preset")
         self.prepared_inertia = prepared_inertia
@@ -70,6 +83,8 @@ class LiveAutonomyFlight:
         self.configuration_sha256 = hashlib.sha256(
             json.dumps(
                 {"case_id": case_id, "protocol": self.protocol, "case": self.case,
+                 **({"async_planning_execution": "OBSERVED_FUTURE_JOIN_PROCESS_V1",
+                     "async_protocol": self.async_spec} if async_rolling else {}),
                  **({"angular_solve_execution": "ADMITTED_DIAGONAL_INERTIA_V1",
                      "angular_solve_source_sha256": hashlib.sha256(b"".join(
                          (Path(__file__).resolve().parents[1] / name).read_bytes()
@@ -194,7 +209,8 @@ class LiveAutonomyFlight:
         commits = nav.rolling_commits if nav is not None else 0
         return {
             "schema": "quadcontrol.rolling-display.v2",
-            "model": "OBSERVED_CURVE_SPEED_100_EXPERIMENT_V1" if self.curve_speed_100 else MODEL,
+            "model": "OBSERVED_FUTURE_JOIN_PROCESS_V1" if self.async_rolling else
+            "OBSERVED_CURVE_SPEED_100_EXPERIMENT_V1" if self.curve_speed_100 else MODEL,
             "authority": "REFERENCE_PLANNING_ONLY", "preset_only": True,
             "attempts": nav.rolling_attempts if nav is not None else 0,
             "commits": commits, "curve_commits": curves, "straight_commits": commits - curves,
@@ -217,12 +233,20 @@ class LiveAutonomyFlight:
                 if self.prepared_inertia:
                     from navigation.inertia_viewer_runtime import InertiaViewerMission
                     ViewerRunwayMission = InertiaViewerMission
+                mission_tier, options = self.speed_spec, {}
+                if self.async_rolling:
+                    from navigation.async_curve_mission import AsyncCurveMission
+                    ViewerRunwayMission = AsyncCurveMission
+                    mission_tier = copy.deepcopy(self.speed_spec)
+                    mission_tier["protocol_id"] = self.async_spec["protocol_id"]
+                    options = {"async_settings": self.async_spec["settings"], "role": "nominal"}
                 root = Path(__file__).resolve().parents[1]
                 load = lambda name: json.loads((root / "configs/autonomy" / name).read_bytes())
                 mission = ViewerRunwayMission(
-                    self.speed_spec, self.speed_spec["tasks"][0], load("phase2_truth_navigation.json"),
+                    mission_tier, mission_tier["tasks"][0], load("phase2_truth_navigation.json"),
                     load("continuous_curve_v1.json"),
                     load("curve_forward_v1.json") | load("curve_braking_sight_v1.json"),
+                    **options,
                 )
             elif self.rolling_curve:
                 from navigation.curve_mission import CurveMission

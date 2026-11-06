@@ -46,7 +46,10 @@ class ViewerSession:
         self.live_case = getattr(args, "live_mission", None)
         self.rolling_straight = bool(getattr(args, "rolling_straight", False))
         self.curve_speed_100 = bool(getattr(args, "curve_speed_100", False))
-        self.prepared_inertia = bool(getattr(args, "prepared_inertia", False))
+        self.async_rolling = bool(getattr(args, "async_rolling", False))
+        if self.async_rolling and not self.curve_speed_100:
+            raise ValueError("Async rolling requires the 1.0 m/s preset")
+        self.prepared_inertia = bool(getattr(args, "prepared_inertia", False)) or self.async_rolling
         self.reuse_depth_crosses = bool(getattr(args, "reuse_depth_crosses", False)) or self.prepared_inertia
         self.prepared_state_imu = bool(getattr(args, "prepared_state_imu", False)) or self.reuse_depth_crosses
         if self.prepared_state_imu and not self.curve_speed_100:
@@ -285,7 +288,7 @@ class ViewerSession:
                 self.live_flight = LiveAutonomyFlight(
                     self.live_case, curve_speed_100=True, prepared_state_imu=self.prepared_state_imu,
                     reuse_depth_crosses=self.reuse_depth_crosses,
-                    prepared_inertia=self.prepared_inertia)
+                    prepared_inertia=self.prepared_inertia, async_rolling=self.async_rolling)
             elif self.rolling_curve:
                 self.live_flight = LiveAutonomyFlight(self.live_case, rolling_curve=True)
             elif self.rolling_straight:
@@ -350,6 +353,7 @@ class ViewerSession:
                     rolling_straight=self.rolling_straight,
                     rolling_curve=self.rolling_curve,
                     curve_speed_100=self.curve_speed_100,
+                    async_rolling=self.async_rolling,
                 )
             try:
                 if self.recompute_enabled:
@@ -467,6 +471,8 @@ def main() -> None:
                        help="reuse directed plane crosses; requires near-1 m/s mode and includes prepared state/IMU")
     serve.add_argument("--prepared-inertia", action="store_true",
                        help="admit diagonal inertia division; includes depth reuse and prepared state/IMU")
+    serve.add_argument("--async-rolling", action="store_true",
+                       help="future-join preset; requires near-1 m/s; includes prepared inertia")
     serve.add_argument(
         "--monitor-recompute",
         action="store_true",

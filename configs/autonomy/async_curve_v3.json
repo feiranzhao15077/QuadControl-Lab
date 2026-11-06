@@ -1,0 +1,66 @@
+{
+  "protocol_id": "m5-observed-async-future-curve-v3",
+  "declared_before_flights": "2026-11-06",
+  "scope": "New asynchronous reference capability, same L1 world, near-1m/s limits and original estimated feedback. Not an exact-trajectory throughput experiment.",
+  "settings": {
+    "targets_enu_m": [
+      [
+        4.0,
+        -1.0,
+        2.5
+      ],
+      [
+        5.0,
+        -1.0,
+        2.5
+      ],
+      [
+        5.5,
+        0.5,
+        2.5
+      ]
+    ],
+    "lead_physics_steps": 200,
+    "splice_fraction": 0.2,
+    "late_worker_delay_s": 0.16,
+    "fault_after_splices": 3
+  },
+  "gates": {
+    "minimum_active_splices": 3,
+    "minimum_chain_speed_mps": 0.6,
+    "minimum_heading_change_deg": 30.0,
+    "maximum_planning_service_wall_s": 0.1,
+    "maximum_tracking_error_m": 0.1,
+    "minimum_clearance_m": 0.25
+  },
+  "timing_policy": "One warmed process, one sealed observed-only request in flight. Physics and control never wait on a future. Candidate must be received and armed within 100ms wall time; aggregate service plus activation validation must remain within 100ms. Deliberate wait to a future reference start is separately reported, fixed at 200 physics steps, never represented as calculation speedup.",
+  "certificate_policy": "Keep unchanged curve and complete braking-family proof. Compare new observations before activation. Do not register an uncertified curved chord as free space; only the endpoint ball is retained from the swept proof.",
+  "roles": [
+    "nominal",
+    "stale",
+    "late",
+    "reject",
+    "disabled"
+  ],
+  "failure_policy": "Preserve every attempt and its source. No post-failure threshold relaxation. Late, malformed, superseded, conflicting or untracked proposals retain the prior certificate. New routes are independently audited, not required to equal old numerical trajectories.",
+  "dependencies": {
+    "navigation/async_curve.py": "44e1310f5808fa7dafb8d586da88d2c9bba42f37b3c2eafdbef39ee12d3e36bb",
+    "navigation/async_curve_worker.py": "6cb1e1e41edee584bc2e90762e55be7bdccecc83a74dd34521f32a420b6ee0a4",
+    "navigation/async_curve_mission.py": "115d593a402d1ca3c6940eb64fd324f6a37cff6708804032c86c61fe39a23fc8",
+    "tools/accept_async_curve.py": "6f67fcfe1ba120a29cbbfe3c3d55001671a7aeb1d9ae860f140119d697076684",
+    "tools/audit_async_curve.py": "a66d6548cccd8f22d8fd3e8cd7ba5faaf0e1fb7c2f6d3b90746aadaa8eef6dfe",
+    "configs/autonomy/curve_speed_100_sparse_original_start_v1.json": "ec2ca0377d7aff0e9459b8d6dd7ff849c81aaadf85f745a2b454d1b8cad74df4"
+  },
+  "revision": "Use endpoints certified with recorded observed-only snapshots after V2 ROUTE_GOAL_BLOCKED. Harden future-boundary, stop-bound admission and independent stop audit; numerical, safety, speed and timing gates unchanged.",
+  "reference_only_screen": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-reference-design-7ccf5a312ee147bf8ea8fa738acfa7a4",
+  "moving_window": "First future activation through the last uninterrupted >=0.6m/s physical interval on the final curve; must include all three activations and >=0.3s after the last.",
+  "prior_failed_attempts": [
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-curve-02a3faf74cef4ec6b640f82e374e79bf",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-curve-34354b4a96d643dc8bafaf2f9f950401"
+  ],
+  "observed_only_designs": [
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-observed-design-18c5f8459d9546a2b8be014954f810b1",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-observed-design-cff8026f11284198bfa8b3dd59c70926"
+  ],
+  "development_route_policy": "These fixed proposal endpoints were developed on the known L1 sensor-only observations. Original mission start/final goal unchanged. This is not a held-out forest or arbitrary goal guarantee."
+}

@@ -1,0 +1,58 @@
+{
+  "protocol_id": "m5-observed-async-future-curve-v2",
+  "declared_before_flights": "2026-11-06",
+  "scope": "New asynchronous reference capability, same L1 world, near-1m/s limits and original estimated feedback. Not an exact-trajectory throughput experiment.",
+  "settings": {
+    "targets_enu_m": [
+      [
+        4.0,
+        -1.0,
+        2.5
+      ],
+      [
+        5.0,
+        -2.0,
+        2.5
+      ],
+      [
+        6.0,
+        0.0,
+        2.5
+      ]
+    ],
+    "lead_physics_steps": 200,
+    "splice_fraction": 0.2,
+    "late_worker_delay_s": 0.16,
+    "fault_after_splices": 3
+  },
+  "gates": {
+    "minimum_active_splices": 3,
+    "minimum_chain_speed_mps": 0.6,
+    "minimum_heading_change_deg": 30.0,
+    "maximum_planning_service_wall_s": 0.1,
+    "maximum_tracking_error_m": 0.1,
+    "minimum_clearance_m": 0.25
+  },
+  "timing_policy": "One warmed process, one sealed observed-only request in flight. Physics and control never wait on a future. Candidate must be received and armed within 100ms wall time; aggregate service plus activation validation must remain within 100ms. Deliberate wait to a future reference start is separately reported, fixed at 200 physics steps, never represented as calculation speedup.",
+  "certificate_policy": "Keep unchanged curve and complete braking-family proof. Compare new observations before activation. Do not register an uncertified curved chord as free space; only the endpoint ball is retained from the swept proof.",
+  "roles": [
+    "nominal",
+    "stale",
+    "late",
+    "reject",
+    "disabled"
+  ],
+  "failure_policy": "Preserve every attempt and its source. No post-failure threshold relaxation. Late, malformed, superseded, conflicting or untracked proposals retain the prior certificate. New routes are independently audited, not required to equal old numerical trajectories.",
+  "dependencies": {
+    "navigation/async_curve.py": "d4854bd575c517d881c0e073678e6167dfe9a2083e4a09cdc65721c0e4b7e565",
+    "navigation/async_curve_worker.py": "6cb1e1e41edee584bc2e90762e55be7bdccecc83a74dd34521f32a420b6ee0a4",
+    "navigation/async_curve_mission.py": "115d593a402d1ca3c6940eb64fd324f6a37cff6708804032c86c61fe39a23fc8",
+    "tools/accept_async_curve.py": "9d8eb5888f2c1f05356c919ff48ea963222399996bf601d05cdc5671480225fe",
+    "tools/audit_async_curve.py": "0fd5fa13e4ad879ae8fc80488738d1f783fbaca8a7a6f6d53cd25520cbdd7c96",
+    "configs/autonomy/curve_speed_100_sparse_original_start_v1.json": "ec2ca0377d7aff0e9459b8d6dd7ff849c81aaadf85f745a2b454d1b8cad74df4"
+  },
+  "revision": "Use forward S-course task targets and earlier subsequent proposals after the V1 northbound probe rejection. Snapshot audit now uses the formal normalized QuadState rotation. Include all post-arm monitoring CPU in the service sum, bind proof metadata and retain every numerical/safety gate.",
+  "prior_failed_attempt": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-curve-02a3faf74cef4ec6b640f82e374e79bf",
+  "reference_only_screen": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-reference-design-7ccf5a312ee147bf8ea8fa738acfa7a4",
+  "moving_window": "First future activation through the last uninterrupted >=0.6m/s physical interval on the final curve; must include all three activations and >=0.3s after the last."
+}

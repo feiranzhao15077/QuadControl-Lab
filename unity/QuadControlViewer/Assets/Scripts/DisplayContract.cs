@@ -51,7 +51,8 @@ namespace QuadControl.Viewer
         public double reference_speed_mps;
         public bool preset_only;
         public SelectedReferenceDisplay selected_reference;
-        public bool SpeedTier => model == "OBSERVED_CURVE_SPEED_100_EXPERIMENT_V1";
+        public bool AsyncRolling => model == "OBSERVED_FUTURE_JOIN_PROCESS_V1";
+        public bool SpeedTier => model == "OBSERVED_CURVE_SPEED_100_EXPERIMENT_V1" || AsyncRolling;
         public bool Curved => model == "OBSERVED_CURVED_ROLLING_EXPERIMENT_V1" || SpeedTier;
     }
 

@@ -48,6 +48,7 @@ def run_editor(output, spec, editor):
         prepared_state_imu=bool(prepared),
         reuse_depth_crosses=bool(beam),
         prepared_inertia=bool(angular),
+        async_rolling=bool(spec.get("async_rolling")),
         output_root=output / "runs", duration=10, attitude_step=False, once=False,
     ), server)
     errors = []
@@ -113,6 +114,7 @@ def audit(output, spec):
     for path, run in journals:
         physical, = (path.parent / "flight").glob("*/manifest.json")
         assert run["curve_speed_100"] and run["rolling_curve"] and not run["rolling_straight"]
+        assert run.get("async_rolling", False) == bool(spec.get("async_rolling"))
         assert run["simulation_clock_authority"] == "FORMAL_PYTHON_PLANT"
         assert sha(path.with_name("samples.csv")) == sha(physical.with_name("samples.csv"))
         committed[run["run_id"]] = samples(physical.with_name("samples.csv"))
@@ -122,7 +124,27 @@ def audit(output, spec):
             assert read(physical)["status"] == "INTERRUPTED"
     assert complete is not None
     tier = read(TIER)
-    physical_report = audit_flight(physical_path, tier, tier["tasks"][0], read(CONTINUOUS), read(FRONT) | read(SIGHT))
+    if spec.get("async_rolling"):
+        from navigation.async_curve_worker import MODEL as ASYNC_MODEL
+        from tools.audit_async_curve import audit as audit_async
+
+        entry = spec["async_protocol"]
+        async_path = ROOT / entry["path"]
+        assert sha(async_path) == entry["sha256"]
+        async_spec = read(async_path)
+        record = read(physical_path)["known_map_protocol"]["async_planning"]
+        assert record == {
+            "model": ASYNC_MODEL, "settings": async_spec["settings"], "role": "nominal"
+        }
+        sight = read(FRONT) | read(SIGHT)
+        sight["front"]["camera"]["range_m"] = tier["runway"]["sensor_range_m"]
+        physical_report = audit_async(physical_path, async_spec, "nominal", sight)
+        assert spec["require_physical_equivalence"] is False
+        assert spec["equivalent_numeric_files"] == []
+    else:
+        physical_report = audit_flight(
+            physical_path, tier, tier["tasks"][0], read(CONTINUOUS), read(FRONT) | read(SIGHT)
+        )
     if spec.get("rigid_body_execution"):
         assert read(physical_path)["rigid_body_execution"] == spec["rigid_body_execution"]
     if spec.get("state_imu_execution"):
@@ -133,7 +155,8 @@ def audit(output, spec):
         assert read(physical_path)["angular_solve_execution"] == spec["angular_solve_execution"]
     baseline = Path(spec["baseline"]["manifest"])
     assert sha(baseline) == spec["baseline"]["manifest_sha256"]
-    assert sha(physical_path.with_name("samples.csv")) == sha(baseline.with_name("samples.csv"))
+    if spec.get("require_physical_equivalence", True):
+        assert sha(physical_path.with_name("samples.csv")) == sha(baseline.with_name("samples.csv"))
     numeric_equality = {}
     for name in spec.get("equivalent_numeric_files", []):
         numeric_equality[name] = sha(physical_path.with_name(name)) == sha(baseline.with_name(name))
@@ -180,11 +203,14 @@ def audit(output, spec):
         if identity:
             seen.add(identity)
     assert count >= spec["minimum_display_samples"] and last_frame > first_frame
-    assert len(seen) == 2 and max_position <= 1e-4 and max_line <= 1e-4
+    assert len(seen) == spec.get("expected_curve_certificates", 2)
+    assert max_position <= 1e-4 and max_line <= 1e-4
     return dict(status="PASS", physical=physical_report, unity=verdict, display_samples=count,
                 numeric_file_equality=numeric_equality,
                 maximum_position_error_m=max_position, maximum_reference_vertex_error_m=max_line,
-                identical_physical_samples=read(physical_path)["sample_count"],
+                physical_samples=read(physical_path)["sample_count"],
+                identical_physical_samples=read(physical_path)["sample_count"]
+                if spec.get("require_physical_equivalence", True) else None,
                 displayed_curve_certificates=sorted(seen),
                 screenshots={p.name: sha(p) for p in output.glob("*.png")})
 

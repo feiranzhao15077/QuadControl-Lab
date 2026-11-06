@@ -325,3 +325,12 @@ tools/accept_curve_coverage.py -text
 navigation/depth.py -text
 navigation/continuous_curve.py -text
 navigation/forward_curve.py -text
+
+# Sealed observed-only future-join process and exact experiment sources.
+navigation/async_curve*.py -text
+tools/accept_async_curve.py -text
+tools/audit_async_curve.py -text
+tools/accept_speed_viewer.py -text
+tests/unit/test_async_curve*.py -text
+docs/navigation/async_curve_delivery.md -text
+results/autonomy/async_curve_summary.json -text

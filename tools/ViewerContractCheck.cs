@@ -145,6 +145,13 @@ public static class ViewerContractCheck
         rolling.selected_reference.points_enu_m[7] = 0;
         rolling.selected_reference.certificate_sha256 = "";
         Require(!DisplayContract.ValidRolling(rolling), "Curve without certificate identity accepted");
+        rolling.selected_reference.certificate_sha256 = new string('b', 64);
+        rolling.model = "OBSERVED_FUTURE_JOIN_PROCESS_V1";
+        rolling.reference_speed_mps = 1.0;
+        Require(rolling.AsyncRolling && rolling.SpeedTier && rolling.Curved
+            && DisplayContract.ValidRolling(rolling), "Async curve display rejected");
+        rolling.model = "UNKNOWN_FUTURE_JOIN";
+        Require(!DisplayContract.ValidRolling(rolling), "Unknown async model accepted");
         var absent = Sample("C", 0, 0, 0);
         absent.position_valid = false; absent.position_enu_m = new double[0];
         Require(DisplayContract.Validate(absent), "Absent position rejected");
