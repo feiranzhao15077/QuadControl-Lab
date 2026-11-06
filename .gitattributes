@@ -335,3 +335,7 @@ tests/unit/test_async_curve*.py -text
 docs/navigation/async_curve_delivery.md -text
 results/autonomy/async_curve_summary.json -text
 unity/QuadControlViewer/Assets/Editor/ViewerSpeedAcceptance.cs -text
+tools/accept_async_curve_coverage.py -text
+tests/unit/test_async_curve_coverage.py -text
+docs/navigation/async_curve_coverage_delivery.md -text
+results/autonomy/async_curve_coverage_summary.json -text

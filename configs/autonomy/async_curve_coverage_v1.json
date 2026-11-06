@@ -1,0 +1,94 @@
+{
+  "protocol_id": "m5-async-curve-seed-and-extension-coverage-v1",
+  "declared_before_flights": "2026-11-06",
+  "backend_protocol": "configs/autonomy/async_curve_v7.json",
+  "scope": "Two additional existing medium-noise seeds for the newly qualified near-1m/s async mode, followed by a predeclared fourth-join route extension not screened against observations or truth. Same known L1 geometry. Not a held-out forest or arbitrary-goal claim.",
+  "composition": "Qualified async runtime, physics, estimation, sensors, braking families, map and service budget unchanged. Only base noise case and fixed proposal-target list vary. Additional continuity-duration gates tighten the existing capability requirements.",
+  "tasks": [
+    {
+      "id": "async-l1-medium-seed2",
+      "base_case_id": "forest_l1_medium_seed2",
+      "noise_seed": 20261021083,
+      "targets_enu_m": [
+        [
+          4.0,
+          -1.0,
+          2.5
+        ],
+        [
+          5.0,
+          -1.0,
+          2.5
+        ],
+        [
+          5.5,
+          0.5,
+          2.5
+        ]
+      ],
+      "minimum_active_splices": 3,
+      "minimum_chain_duration_s": 5.0
+    },
+    {
+      "id": "async-l1-medium-seed3",
+      "base_case_id": "forest_l1_medium_seed3",
+      "noise_seed": 20261021084,
+      "targets_enu_m": [
+        [
+          4.0,
+          -1.0,
+          2.5
+        ],
+        [
+          5.0,
+          -1.0,
+          2.5
+        ],
+        [
+          5.5,
+          0.5,
+          2.5
+        ]
+      ],
+      "minimum_active_splices": 3,
+      "minimum_chain_duration_s": 5.0
+    },
+    {
+      "id": "async-l1-fourth-join-extension",
+      "base_case_id": "forest_l1_medium",
+      "noise_seed": 20261021082,
+      "targets_enu_m": [
+        [
+          4.0,
+          -1.0,
+          2.5
+        ],
+        [
+          5.0,
+          -1.0,
+          2.5
+        ],
+        [
+          5.5,
+          0.5,
+          2.5
+        ],
+        [
+          6.0,
+          1.0,
+          2.5
+        ]
+      ],
+      "minimum_active_splices": 4,
+      "minimum_chain_duration_s": 6.0
+    }
+  ],
+  "failure_policy": "Run each declared task once, sequentially, stop after the first failed capability audit. Preserve full records, safety-only fallback reports, source and all unrun IDs. No replacing seeds, moving endpoints, relaxing100ms/clearance/tracking/braking/continuity gates after failure. No automatic speed increase.",
+  "dependencies": {
+    "tools/accept_async_curve_coverage.py": "8681fc3a32593fc35422fc84932e59f04656b760e5c073de3e7f82080c39ff74",
+    "configs/autonomy/async_curve_v7.json": "3b5ad383ca0a3d4324ab012869cb24916109912ba3d46701624212c6971e3e33",
+    "configs/autonomy/curve_speed_100_sparse_original_start_v1.json": "ec2ca0377d7aff0e9459b8d6dd7ff849c81aaadf85f745a2b454d1b8cad74df4",
+    "configs/autonomy/guarded_forest_v1.json": "3913ee4ec3579c8a71be6717613fc168775495b3b15b23b5a81a39d3405f8db9",
+    "configs/autonomy/forest_level1.json": "17cd5dc2b843231fbbdb1932c6f7b7134fb99dd5577ddf9f237a07d256fd6284"
+  }
+}
