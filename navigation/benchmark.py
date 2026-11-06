@@ -217,6 +217,13 @@ def run_scenario(
         raise ValueError(f"Unknown plant execution: {plant_execution}")
     share_rk_stage = plant_execution == "SHARED_RK_STAGE_V3"
     ground = CompliantGround(protocol["ground"], params.body.mass_kg, cache_airborne=share_rk_stage)
+    ground_execution = mission.protocol.get("ground_attitude_execution") if mission else None
+    if ground_execution is not None:
+        from navigation.unit_attitude_ground import MODEL as GROUND_MODEL, UnitAttitudeGround
+
+        if ground_execution != GROUND_MODEL or not estimated or not share_rk_stage:
+            raise ValueError("Unsupported ground attitude execution")
+        ground = UnitAttitudeGround(protocol["ground"], params.body.mass_kg, cache_airborne=True)
     initial_p = np.array(scenario["initial_position_m"], dtype=float)
     if scenario["start_on_ground"]:
         initial_p[2] = (
@@ -336,6 +343,8 @@ def run_scenario(
         journal.manifest["beam_clip_execution"] = beam_execution
     if angular_execution is not None:
         journal.manifest["angular_solve_execution"] = angular_execution
+    if ground_execution is not None:
+        journal.manifest["ground_attitude_execution"] = ground_execution
     journal.manifest.update(
         experiment_kind=estimated_protocol["experiment_kind"]
         if estimated
@@ -867,6 +876,8 @@ def run_scenario(
         reason = repr(error)
         raise
     finally:
+        if ground_execution is not None:
+            journal.manifest["ground_attitude_report"] = ground.report()
         trajectory.close()
         controls.close()
         if clearance_stream is not None:

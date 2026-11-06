@@ -18,7 +18,7 @@ from tools.audit_async_curve import audit
 from visualization.journal import source_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = ROOT / "configs/autonomy/async_curve_coverage_v1.json"
+SPEC = ROOT / "configs/autonomy/async_curve_coverage_v2.json"
 
 
 def validate_dependencies(spec):
@@ -54,6 +54,8 @@ def make_mission(spec, task):
         role="nominal",
     )
     assert mission.protocol["measurement_noise"]["seed"] == task["noise_seed"]
+    if spec.get("ground_attitude_execution") is not None:
+        mission.protocol["ground_attitude_execution"] = spec["ground_attitude_execution"]
     mission.protocol["async_coverage"] = {
         "protocol_id": spec["protocol_id"],
         "task": task,
@@ -79,6 +81,23 @@ def audit_case(manifest, spec, task):
     result["minimum_clearance_m"] = record["continuous_audit"][
         "minimum_surface_clearance_lower_bound_m"
     ]
+    if spec.get("ground_attitude_execution") is not None:
+        assert record["ground_attitude_execution"] == spec["ground_attitude_execution"]
+        ground = record["ground_attitude_report"]
+        assert ground["normalized_consumer_views"] > 0
+        assert not ground["raw_plant_and_integrator_states_modified"]
+        assert ground["first_normalized_view"]["view_quaternion_norm_error"] <= 1e-9
+        result["ground_attitude_report"] = ground
+    if prefix := spec.get("repair_prefix"):
+        previous = Path(prefix["manifest"])
+        assert sha(previous) == prefix["manifest_sha256"]
+        equal = {}
+        for name in prefix["files"]:
+            before = previous.with_name(name).read_bytes()
+            with manifest.with_name(name).open("rb") as stream:
+                equal[name] = stream.read(len(before)) == before
+            assert equal[name], name
+        result["failed_attempt_numeric_prefix_equal"] = equal
     return result
 
 
@@ -138,14 +157,15 @@ def run_case(output, spec, task):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-root", type=Path, required=True)
+    parser.add_argument("--spec", type=Path, default=SPEC)
     args = parser.parse_args()
     for key in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
         assert os.environ.get(key) == "1", key
-    spec = read(SPEC)
+    spec = read(args.spec)
     validate_dependencies(spec)
     output = args.output_root / ("async-coverage-" + uuid.uuid4().hex)
     output.mkdir(parents=True)
-    (output / "protocol.json").write_bytes(SPEC.read_bytes())
+    (output / "protocol.json").write_bytes(args.spec.read_bytes())
     write(output / "source.json", source_snapshot(ROOT, output / "source.zip"))
     print(output, flush=True)
     results = []
