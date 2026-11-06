@@ -1,0 +1,65 @@
+{
+  "protocol_id": "m5-certified-reference-speed-loss-schedule-v1",
+  "declared_before_flights": "2026-11-06",
+  "backend_protocol": "configs/autonomy/async_curve_v7.json",
+  "scope": "Scheduling development on the already exposed four-join L1 route, followed by two predeclared noise validation conditions excluded from scheduler tuning. No new map or speed tier.",
+  "targets_enu_m": [
+    [
+      4.0,
+      -1.0,
+      2.5
+    ],
+    [
+      5.0,
+      -1.0,
+      2.5
+    ],
+    [
+      5.5,
+      0.5,
+      2.5
+    ],
+    [
+      6.0,
+      1.0,
+      2.5
+    ]
+  ],
+  "ground_attitude_execution": "EXPLICIT_UNIT_ATTITUDE_GROUND_VIEW_V1",
+  "schedule": {
+    "minimum_ownership_s": 0.5,
+    "retained_peak_speed_fraction": 0.9
+  },
+  "minimum_chain_duration_s": 6.0,
+  "rules": "Initial acceleration uses the previously qualified .55 launch fraction. Later curves retain ownership >=0.5s and submit when reference speed predicted at the fixed200-physics-step future join has lost10% from its observed reference peak. Inputs are certified reference PVA only. Previous endpoint-zero fallback, fixed endpoints, all-time braking family, estimated tracking and measured front gates remain unchanged. The same100ms snapshot-to-arm plus post-arm/activation service budget is used; periodic scheduling cost remains included in full wall time/RTF.",
+  "tasks": [
+    {
+      "id": "cruise-schedule-development",
+      "role": "development_known_route",
+      "base_case_id": "forest_l1_medium",
+      "noise_seed": 20261021082
+    },
+    {
+      "id": "cruise-schedule-validation-seed2",
+      "role": "validation_not_for_schedule_tuning",
+      "base_case_id": "forest_l1_medium_seed2",
+      "noise_seed": 20261021083
+    },
+    {
+      "id": "cruise-schedule-validation-seed3",
+      "role": "validation_not_for_schedule_tuning",
+      "base_case_id": "forest_l1_medium_seed3",
+      "noise_seed": 20261021084
+    }
+  ],
+  "failure_policy": "Each condition once in order. Stop at first failed audit, preserve all raw/source/partial records and unrun IDs. No6s/100ms/safety threshold relaxation, endpoint edits or seed replacement. If the rule is changed after development failure, use a new identity; do not tune on the reserved noise validation conditions. Original failed coverage protocols/results remain unchanged.",
+  "dependencies": {
+    "navigation/cruise_schedule.py": "623eb15ddb051667c076a13569e2b80dac4a2d0c500e098d9051c729efa24ea0",
+    "tools/accept_cruise_schedule.py": "9bb9ca46f79973e3fc263bc84bfb12016a9e8238e39a4369b1185fc266372842",
+    "configs/autonomy/async_curve_v7.json": "3b5ad383ca0a3d4324ab012869cb24916109912ba3d46701624212c6971e3e33",
+    "configs/autonomy/async_curve_coverage_v3.json": "63016be0a95d2c07b41961c1ca917634e86d358e7edd3b14d063c76acedd4fde",
+    "navigation/unit_attitude_ground.py": "4c953f740a80f1c3015704ee192ab09c7b3327982a1b19e4109b4178a5e2d18a",
+    "navigation/benchmark.py": "1cd2372da279043cbeab7c5ea600613990deeb798f029851fa13152988f266d1",
+    "navigation/sensing.py": "4bc9e0976ec486527189f3d49904598bad6f08b28271565eca57c53c51147201"
+  }
+}

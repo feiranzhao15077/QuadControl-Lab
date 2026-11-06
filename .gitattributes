@@ -49,6 +49,11 @@ configs/autonomy/heading_development_v1.json -text whitespace=blank-at-eol,blank
 navigation/heading*.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 navigation/benchmark.py -text
 navigation/sensing.py -text
+navigation/cruise_schedule.py -text
+tools/accept_cruise_schedule.py -text
+tests/unit/test_cruise_schedule.py -text
+docs/navigation/cruise_schedule_delivery.md -text
+results/autonomy/cruise_schedule_summary.json -text
 navigation/measurement_noise.py -text
 navigation/covariance_matching.py -text
 estimation/navigation/filter.py -text
