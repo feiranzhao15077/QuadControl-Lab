@@ -334,3 +334,4 @@ tools/accept_speed_viewer.py -text
 tests/unit/test_async_curve*.py -text
 docs/navigation/async_curve_delivery.md -text
 results/autonomy/async_curve_summary.json -text
+unity/QuadControlViewer/Assets/Editor/ViewerSpeedAcceptance.cs -text

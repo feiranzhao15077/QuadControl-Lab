@@ -327,7 +327,9 @@ namespace QuadControl.Viewer
                 var v = current.velocity_enu_mps;
                 double speed = current.velocity_valid ? Math.Sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2]) : 0;
                 Set("rollingDetail", p.Curved
-                    ? $"Plant speed {speed:F3} m/s · reference cap {p.reference_speed_mps:F2} m/s\nCyan: selected reference · green: flown history\nPreset route · stops at curve ends"
+                    ? $"Plant speed {speed:F3} m/s · reference cap {p.reference_speed_mps:F2} m/s\nCyan: selected reference · green: flown history\n"
+                        + (p.AsyncRolling ? "Preset route · future joins; certified stop fallback"
+                            : "Preset route · stops at curve ends")
                     : "0.15 m/s reference. Collinear joins only; corners keep stops. Preset route; waypoint editing unavailable in this mode.");
             }
             if (current == null)
