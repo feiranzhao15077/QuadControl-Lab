@@ -1,0 +1,889 @@
+{
+  "schema": "quadcontrol.admitted-inertia-delivery.v1",
+  "status": "PASS",
+  "date": "2026-11-06",
+  "scope": "Explicit optional inertia solver; one known L1 original-start actual Editor flight. Component timings and independent single-flight measurements are separate.",
+  "source_commit": "299c4bcc6d2a010a2d08160c56bf4537fd5bb74c",
+  "result": {
+    "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/result.json",
+    "sha256": "baf8102570050436ac26f2f4b673e74c6e82985c1e0e91378faa16e80699834f"
+  },
+  "protocol": {
+    "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/protocol.json",
+    "sha256": "ee4cc2f22866a933cae19f74ed5541157cd55c1daf04e6090343f1b8aa38e6cc"
+  },
+  "source": {
+    "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/source.zip",
+    "sha256": "f17790c3835c9a421227d28ba6b9131f438b31f1293bb90f7ea6f02c1ef94c0a"
+  },
+  "physical_manifest": {
+    "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/runs/viewer-3fd7f570d5a64e0ba07cd40bebc5c28d/flight/estimated-nav-5bfffc9bdb5c402881315f742e07295e/manifest.json",
+    "sha256": "ec109a77730a77b0e566ed69b9bd97bb2f93f73ba4fe3e1d7fae510f896bdc55"
+  },
+  "component": {
+    "result": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ee67fe190e5a4f8c97b47fc0430a593b/result.json",
+      "sha256": "23c6a52e12bfb1f7884689ddbf106bc3f1a862275b77113f41616f3ec9b07730"
+    },
+    "source": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ee67fe190e5a4f8c97b47fc0430a593b/source.zip",
+      "sha256": "367404f952f4f39d5f5b1734e987d90e4a9baa92cb5c99a78f68fcd1eeff80e5"
+    },
+    "protocol": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ee67fe190e5a4f8c97b47fc0430a593b/protocol.json",
+      "sha256": "8f50de4df90376abd9616a7200310d01224ef34452f51e5804501baf53ef71cb"
+    },
+    "samples": 438,
+    "solver_vectors": 1752,
+    "median_us": {
+      "admitted": 342.4905251141553,
+      "baseline": 378.06084474885847
+    },
+    "speedup": 1.1038578209509513,
+    "primitive_median_us": {
+      "admitted": 1.6021404109589041,
+      "baseline": 3.9514269406392692
+    },
+    "primitive_speedup": 2.466342471365717,
+    "gates": {
+      "minimum_rk4_imu_speedup": 1.0,
+      "required_primitive_speedup": 1.2
+    }
+  },
+  "profile": {
+    "result": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/viewer-prefix-profile-414a204a1b0d4183be23eeb212b1f4fa/result.json",
+      "sha256": "92d035455b40c7baac02ca7d0d3e77779cea925b2677dbecfb7a6e1c98cfc5e4"
+    },
+    "source": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/viewer-prefix-profile-414a204a1b0d4183be23eeb212b1f4fa/runs/viewer-1cf4d2661d2a4979b8f9d4f3377f2661/source.zip",
+      "sha256": "9ed90b63a8e77eec625e67d31dea85a23b152ad8306c499dcdc53ce56290b332"
+    },
+    "identical_prefix_samples": 32000,
+    "numeric_prefix": {
+      "samples.csv": {
+        "bytes": 10085041,
+        "identical": true
+      },
+      "controls.jsonl": {
+        "bytes": 1559673,
+        "identical": true
+      },
+      "depth.jsonl": {
+        "bytes": 3039018,
+        "identical": true
+      },
+      "front-depth.jsonl": {
+        "bytes": 762442,
+        "identical": true
+      },
+      "estimation.jsonl": {
+        "bytes": 10881926,
+        "identical": true
+      },
+      "measurement-noise.jsonl": {
+        "bytes": 4330337,
+        "identical": true
+      },
+      "clearance.csv": {
+        "bytes": 1503173,
+        "identical": true
+      }
+    },
+    "wall_s": 3.3697634000563994,
+    "thread_cpu_s": 3.375,
+    "scope": "Pre-core-split diagnostic, same candidate arithmetic; profiler overhead, no Editor load."
+  },
+  "physical": {
+    "sim_s": 102.241,
+    "wall_s": 176.204000000027,
+    "rtf": 0.5802422192457851,
+    "cruise_peak_mps": 0.9750196607729944,
+    "minimum_clearance_m": 1.4271696131354605,
+    "active_splices": 1,
+    "front": {
+      "captured_frames": 781,
+      "released_frames": 781,
+      "release_delay_sim_s": [
+        0.029999999999986926,
+        0.030000000000001137
+      ],
+      "gate_age_sim_s": [
+        0.02999999999999403,
+        0.07000000000000028
+      ],
+      "outcomes": {
+        "MEASURED_FORWARD_PROBE": 79
+      },
+      "front_supported_active_commit_times_s": [
+        59.02
+      ]
+    }
+  },
+  "join_wall_s": [
+    0.08655190002173185
+  ],
+  "join_components_wall_s": [
+    {
+      "route": 0.0006359999533742666,
+      "dynamic_screen": 0.0041322000324726105,
+      "family_proof": 0.06466119992546737,
+      "chord": 0.01659260003361851
+    }
+  ],
+  "numeric_file_equality": {
+    "samples.csv": true,
+    "controls.jsonl": true,
+    "depth.jsonl": true,
+    "front-depth.jsonl": true,
+    "estimation.jsonl": true,
+    "measurement-noise.jsonl": true,
+    "clearance.csv": true
+  },
+  "identical_physical_samples": 102241,
+  "display_samples": 4608,
+  "maximum_position_error_m": 2.63647279844543e-07,
+  "maximum_reference_vertex_error_m": 1.1842162273012491e-07,
+  "actual_editor": {
+    "status": "PASS",
+    "unity_version": "6000.3.15f1",
+    "checks": [
+      "Real estimated first commit shown paused in authoritative 7-tree forest",
+      "Python rejects custom task even before first Play in preset-only rolling mode",
+      "Actual Pause holds committed state and sensor clock while UI continues",
+      "Reset creates a new run identity and a new paused physical/estimator instance",
+      "Actual live rolling commit displayed with authoritative progress",
+      "Fresh live mission displays takeoff, sensor-map navigation, landing and completion"
+    ],
+    "errors": [],
+    "phases": [
+      "READY",
+      "TAKEOFF",
+      "HOVER",
+      "NAVIGATE",
+      "REPLAN",
+      "LAND",
+      "COMPLETED"
+    ]
+  },
+  "comparison": {
+    "previous_result": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-8cd73f0a478f4c5fa3c5e0d3b648a57d/result.json",
+      "sha256": "97a6d91eb55b1d931647021c8057d44ae3e3f95909575b65b73acca5d9aab7a9"
+    },
+    "previous_wall_s": 187.85900000005495,
+    "previous_rtf": 0.5442432888494567,
+    "wall_reduction_fraction": 0.062041211760014314,
+    "scope": "Independent single flights; not a controlled end-to-end speedup estimate."
+  },
+  "tests": {
+    "distinct_related_passed": 42,
+    "post_core_split_subset_passed": 16,
+    "ruff": "Six added Python files passed.",
+    "powershell": "Updated launcher parsed successfully.",
+    "equation_cases": "600 random and signed-zero derivative cases, including coupled inertia, inside the physics test."
+  },
+  "designs_and_failures": [
+    {
+      "directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/inertia-solve-design-4415f0b45b8e4098b7b3884349cf2b68",
+      "files": {
+        "protocol.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/inertia-solve-design-4415f0b45b8e4098b7b3884349cf2b68/protocol.json",
+          "sha256": "76befcba7c5b6b0715dc04195e0a80ba2d92c169ea7476f85f67a109a54d15bb"
+        },
+        "source.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/inertia-solve-design-4415f0b45b8e4098b7b3884349cf2b68/source.json",
+          "sha256": "194dd8b884739f49e9563ba8ce4f6b28f31ebd1244c007b33a408bea03b626e3"
+        },
+        "source.zip": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/inertia-solve-design-4415f0b45b8e4098b7b3884349cf2b68/source.zip",
+          "sha256": "d7c02e27f94e0ea97a19f7513c79aa046e05850775b15ca81dbba72ecf399282"
+        },
+        "result.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/inertia-solve-design-4415f0b45b8e4098b7b3884349cf2b68/result.json",
+          "sha256": "22f888426aa620a87d3738ceb87d0143d84be89dbd33cb8b3cd3fcfcdda0d6bb"
+        },
+        "vectors.npz": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/inertia-solve-design-4415f0b45b8e4098b7b3884349cf2b68/vectors.npz",
+          "sha256": "2564132e62817954630e1561bf7c8bd83e5a75fe74a9bfb0fbc60538e93432c0"
+        }
+      },
+      "result": {
+        "inertia": [
+          [
+            0.0073367,
+            -0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            0.0073367,
+            -0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            0.01446
+          ]
+        ],
+        "results": {
+          "divide": {
+            "identical_vectors": 4096,
+            "total": 4098,
+            "status": "NUMERICAL_MISMATCH",
+            "first_mismatch": {
+              "rhs": [
+                0.0,
+                -0.0,
+                0.0
+              ],
+              "original": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "candidate": [
+                0.0,
+                -0.0,
+                0.0
+              ]
+            }
+          },
+          "reciprocal_multiply": {
+            "identical_vectors": 2232,
+            "total": 4098,
+            "status": "NUMERICAL_MISMATCH",
+            "first_mismatch": {
+              "rhs": [
+                1.4838088833984577,
+                -0.052306908979610246,
+                -0.5983231960167362
+              ],
+              "original": [
+                202.24472629362762,
+                -7.129487232626419,
+                -41.377814385666404
+              ],
+              "candidate": [
+                202.24472629362762,
+                -7.12948723262642,
+                -41.377814385666404
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-5cc2dee0feec498886c9a50e2cd3c9c6",
+      "files": {
+        "protocol.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-5cc2dee0feec498886c9a50e2cd3c9c6/protocol.json",
+          "sha256": "6c1a010448c6198f0dc42ddbd5659957a9fbf62e6165120b875c1f33ade67fdb"
+        },
+        "source.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-5cc2dee0feec498886c9a50e2cd3c9c6/source.json",
+          "sha256": "86be31c46440124c2f64763c3a9ee83bddaf8e621d7c57aad326d4022dd23dd4"
+        },
+        "source.zip": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-5cc2dee0feec498886c9a50e2cd3c9c6/source.zip",
+          "sha256": "440b40e9e39e9b8b595ea4ca38cc924c6b6d832891cd49499ea172cab4464724"
+        },
+        "partial-results.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-5cc2dee0feec498886c9a50e2cd3c9c6/partial-results.json",
+          "sha256": "57fa306d6ad55dadcaf2dde495c9c4a14eda31a934173f1d231884f5ba1d46ac"
+        },
+        "error.txt": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-5cc2dee0feec498886c9a50e2cd3c9c6/error.txt",
+          "sha256": "364a490bd527a192475bfcef2eaf3c6a36e64f15d2f537c283cd415f2254a9f1"
+        }
+      }
+    },
+    {
+      "directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-cf1ac43ece8e4a3a9546a0d114e82f76",
+      "files": {
+        "protocol.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-cf1ac43ece8e4a3a9546a0d114e82f76/protocol.json",
+          "sha256": "105cd46e24ba70b4f59afa4682ee6f4a78d429feb0854e7683d8e66cb7bf9f99"
+        },
+        "source.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-cf1ac43ece8e4a3a9546a0d114e82f76/source.json",
+          "sha256": "768bb0bdeb8b5f1aa571928e71c49e1e1f01959f5ac4235eb46dfc07d826c322"
+        },
+        "source.zip": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-cf1ac43ece8e4a3a9546a0d114e82f76/source.zip",
+          "sha256": "9b8cc77b43abf1cb5a15dae0ed73fc532b50b65ecb741ce9a5cbf69aa1dee09f"
+        },
+        "partial-results.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-cf1ac43ece8e4a3a9546a0d114e82f76/partial-results.json",
+          "sha256": "a087086fa3a33dfccf5fb2cbabe689deac11e5a757ac56f608c625d60708e8a2"
+        },
+        "error.txt": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-cf1ac43ece8e4a3a9546a0d114e82f76/error.txt",
+          "sha256": "dbf77ab9b112547f47cd2464021f5f649232e4755f9d430bc51643aa71cd13dc"
+        },
+        "solver-inputs.npz": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-cf1ac43ece8e4a3a9546a0d114e82f76/solver-inputs.npz",
+          "sha256": "0672c7ce5b5e424877413aaa687c5d52f17df77408b30f22549df406db51a53f"
+        }
+      }
+    },
+    {
+      "directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-dbdd4b2dee1442a2ac979ff3213124d2",
+      "files": {
+        "protocol.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-dbdd4b2dee1442a2ac979ff3213124d2/protocol.json",
+          "sha256": "6c8d04b2b485c327420697660fe8252e2f7572eaf106f65b9b058b39ce764776"
+        },
+        "source.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-dbdd4b2dee1442a2ac979ff3213124d2/source.json",
+          "sha256": "31f32f406e284666507a68c4b6d2bf93da04be0471bb89fa34d87c1e82929130"
+        },
+        "source.zip": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-dbdd4b2dee1442a2ac979ff3213124d2/source.zip",
+          "sha256": "76b7c6ca80387f652346f0abdf7f4afb460d4fa84b3702b8802e1ff338206619"
+        },
+        "result.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-dbdd4b2dee1442a2ac979ff3213124d2/result.json",
+          "sha256": "2102e37fee3170b8fdbc73a2600a40b8dfc47abd03f6fddb0e7b1dc60f1af2f0"
+        },
+        "solver-inputs.npz": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-dbdd4b2dee1442a2ac979ff3213124d2/solver-inputs.npz",
+          "sha256": "0672c7ce5b5e424877413aaa687c5d52f17df77408b30f22549df406db51a53f"
+        }
+      },
+      "result": {
+        "status": "PASS",
+        "samples": 438,
+        "solver_vectors": 1752,
+        "rk4_results": [
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 374.35,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 346.5511415525114,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 342.89018264840183,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 373.06050228310505,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 370.35684931506853,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 356.35639269406397,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 343.30867579908676,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 374.8575342465753,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 370.84520547945203,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 342.22191780821913,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 344.5420091324201,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 375.70547945205476,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          }
+        ],
+        "primitive_results": [
+          {
+            "mode": "baseline",
+            "us_per_solve": 4.010159817351598,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.611244292237443,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.6297374429223743,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "baseline",
+            "us_per_solve": 3.9454908675799087,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "baseline",
+            "us_per_solve": 3.9093036529680365,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.5934931506849317,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.704052511415525,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "baseline",
+            "us_per_solve": 3.990296803652968,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "baseline",
+            "us_per_solve": 3.9970890410958906,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.618892694063927,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.602796803652968,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "baseline",
+            "us_per_solve": 3.961700913242009,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          }
+        ],
+        "median_us": {
+          "baseline": 373.70525114155254,
+          "admitted": 343.92534246575343
+        },
+        "speedup": 1.0865882940242022,
+        "primitive_median_us": {
+          "baseline": 3.975998858447489,
+          "admitted": 1.6150684931506851
+        },
+        "primitive_speedup": 2.4618143907266044
+      }
+    },
+    {
+      "directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ef8d9f7e64cb436097c764d5a5c4039f",
+      "files": {
+        "protocol.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ef8d9f7e64cb436097c764d5a5c4039f/protocol.json",
+          "sha256": "88703163584ac598a58e0274f9cdcdc950e83ae2c739779c035628ba88fd2670"
+        },
+        "source.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ef8d9f7e64cb436097c764d5a5c4039f/source.json",
+          "sha256": "790a78c9c6ba52bbdb32d88a6398b78e78ddd88f92038f6237b09f97db79de4a"
+        },
+        "source.zip": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ef8d9f7e64cb436097c764d5a5c4039f/source.zip",
+          "sha256": "1f725500f45a7e3213e17350bb38e564ba3479dbb1e34a8448c87130faa1983a"
+        },
+        "result.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ef8d9f7e64cb436097c764d5a5c4039f/result.json",
+          "sha256": "97533ce82346af67aa5a24118b1a03e4d6210feab1e53ccd1c03bc26817d02ab"
+        },
+        "solver-inputs.npz": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ef8d9f7e64cb436097c764d5a5c4039f/solver-inputs.npz",
+          "sha256": "0672c7ce5b5e424877413aaa687c5d52f17df77408b30f22549df406db51a53f"
+        }
+      },
+      "result": {
+        "status": "PASS",
+        "samples": 438,
+        "solver_vectors": 1752,
+        "rk4_results": [
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 389.9577625570776,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 347.64817351598174,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 340.1376712328767,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 373.69794520547947,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 376.7200913242009,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 340.15228310502283,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 342.898401826484,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 375.6502283105023,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 379.0490867579909,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 338.954794520548,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 343.6997716894977,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 379.6333333333333,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          }
+        ],
+        "primitive_results": [
+          {
+            "mode": "baseline",
+            "us_per_solve": 3.8558789954337898,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.6670662100456621,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.6905251141552513,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "baseline",
+            "us_per_solve": 3.945662100456621,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "baseline",
+            "us_per_solve": 3.9174657534246577,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.643835616438356,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.6730593607305937,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "baseline",
+            "us_per_solve": 3.961586757990868,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "baseline",
+            "us_per_solve": 4.094520547945206,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.6648401826484018,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.6886986301369864,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "baseline",
+            "us_per_solve": 3.9178082191780823,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          }
+        ],
+        "median_us": {
+          "baseline": 377.88458904109586,
+          "admitted": 341.5253424657534
+        },
+        "speedup": 1.1064613428474592,
+        "primitive_median_us": {
+          "baseline": 3.9317351598173516,
+          "admitted": 1.670062785388128
+        },
+        "primitive_speedup": 2.3542439207778667
+      }
+    },
+    {
+      "directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ee67fe190e5a4f8c97b47fc0430a593b",
+      "files": {
+        "protocol.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ee67fe190e5a4f8c97b47fc0430a593b/protocol.json",
+          "sha256": "8f50de4df90376abd9616a7200310d01224ef34452f51e5804501baf53ef71cb"
+        },
+        "source.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ee67fe190e5a4f8c97b47fc0430a593b/source.json",
+          "sha256": "f09091dbc358f9ed13892620655b548acaa001bcb7f69d1047fd4cea5c2a17c6"
+        },
+        "source.zip": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ee67fe190e5a4f8c97b47fc0430a593b/source.zip",
+          "sha256": "367404f952f4f39d5f5b1734e987d90e4a9baa92cb5c99a78f68fcd1eeff80e5"
+        },
+        "result.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ee67fe190e5a4f8c97b47fc0430a593b/result.json",
+          "sha256": "23c6a52e12bfb1f7884689ddbf106bc3f1a862275b77113f41616f3ec9b07730"
+        },
+        "solver-inputs.npz": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ee67fe190e5a4f8c97b47fc0430a593b/solver-inputs.npz",
+          "sha256": "0672c7ce5b5e424877413aaa687c5d52f17df77408b30f22549df406db51a53f"
+        },
+        "verification-observations.txt": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/admitted-inertia-ee67fe190e5a4f8c97b47fc0430a593b/verification-observations.txt",
+          "sha256": "22340b873f956e1c30912962558a1e2a8ef6028e2bd303dea9be73cc16a639d6"
+        }
+      },
+      "result": {
+        "status": "PASS",
+        "samples": 438,
+        "solver_vectors": 1752,
+        "rk4_results": [
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 379.16872146118726,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 349.82374429223745,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 343.42785388127857,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 378.6543378995434,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 372.4365296803653,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 341.68036529680364,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 343.30068493150685,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 378.31461187214614,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 377.80707762557074,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 339.7632420091324,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "admitted",
+            "us_per_rk4_imu_step": 340.2673515981735,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          },
+          {
+            "mode": "baseline",
+            "us_per_rk4_imu_step": 376.53470319634704,
+            "state_imu_sha256": "68f3d2561fcd6562a4f8f9b9ec470f19154a6e802ce4168b9881b692940abd69"
+          }
+        ],
+        "primitive_results": [
+          {
+            "mode": "baseline",
+            "us_per_solve": 4.716095890410959,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.5878995433789955,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.5998287671232876,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "baseline",
+            "us_per_solve": 3.9203196347031963,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "baseline",
+            "us_per_solve": 3.8698630136986303,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.601541095890411,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.6258561643835616,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "baseline",
+            "us_per_solve": 3.8508561643835613,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "baseline",
+            "us_per_solve": 3.9825342465753426,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.615867579908676,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "admitted",
+            "us_per_solve": 1.6027397260273972,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          },
+          {
+            "mode": "baseline",
+            "us_per_solve": 3.984189497716895,
+            "sha256": "63785693b5503667e6031abe3d6d4a877324227b32b68289e4326e7c3102cc47"
+          }
+        ],
+        "median_us": {
+          "admitted": 342.4905251141553,
+          "baseline": 378.06084474885847
+        },
+        "speedup": 1.1038578209509513,
+        "primitive_median_us": {
+          "admitted": 1.6021404109589041,
+          "baseline": 3.9514269406392692
+        },
+        "primitive_speedup": 2.466342471365717
+      }
+    }
+  ],
+  "audit_observation": {
+    "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/audit-observation.txt",
+    "sha256": "26dd2a1694780f3be2f0f9798dd806ef5f08ac61e43692889e5adc950786ec1f"
+  },
+  "screenshots": {
+    "00-first-commit.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/00-first-commit.png",
+      "sha256": "550b8dc04148f9660961de0fe98d78a71a14c4cf35666f14e520d733193fc426"
+    },
+    "01-paused.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/01-paused.png",
+      "sha256": "4b0d298c12c4f2604798c4d358ba8f86948dc69f85a679da97127d44681ef277"
+    },
+    "02-new-run.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/02-new-run.png",
+      "sha256": "0fdea82a5601f398aca7955b6b08cf123d4d0828c7538370000d4a0d8560e8bd"
+    },
+    "03-completed.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/03-completed.png",
+      "sha256": "61df076cf85685bfc6ee051f1a5cab983d91bf300990098450546f024da76279"
+    },
+    "04-curve-follow-camera.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/04-curve-follow-camera.png",
+      "sha256": "fdbda673cb755de23d4fab70d40f1131bb92c6a5fa34b010df8f1d64095b7e79"
+    },
+    "phase-COMPLETED.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/phase-COMPLETED.png",
+      "sha256": "d598a256759aec40bcfeb3721c16e4f730f26336c321e45e22866095bb2c1530"
+    },
+    "phase-HOVER.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/phase-HOVER.png",
+      "sha256": "0476a9a2eb9edbccf96969d6f8c5dee1f637f49cbcc5c208e9f5418ec595f034"
+    },
+    "phase-LAND.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/phase-LAND.png",
+      "sha256": "d2fe9d3c2cef7c164ade0fdd441e29817739f98bcf00a6ebb1f2554aeb205df4"
+    },
+    "phase-NAVIGATE.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/phase-NAVIGATE.png",
+      "sha256": "194b2199463d93d926692794dbfac9355658104b726ea14626c355be61ea3a84"
+    },
+    "phase-READY.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/phase-READY.png",
+      "sha256": "ebb95d1b423117c5953c688b6dfaebcd0aae5496ac2359137cf3ee09e0ec0341"
+    },
+    "phase-REPLAN.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/phase-REPLAN.png",
+      "sha256": "3d19bfddbf62872c05bf3a2a1eeacf6b6cba25127183cb920c82b6b3909e317f"
+    },
+    "phase-TAKEOFF.png": {
+      "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c6671330924c402084baee4670954725/phase-TAKEOFF.png",
+      "sha256": "2cdbe077fe005de44b31b9b23195acd6492d22177c037cb7ea2db6f74f673f2f"
+    }
+  },
+  "limitations": [
+    "RTF remains below one.",
+    "One active join and one known L1 route do not establish tail latency or unseen-forest capability.",
+    "Bitwise evidence applies to the recorded NumPy 2.4.6 environment; numerical backend changes require revalidation."
+  ],
+  "retention": "Keep all design failures, setup errors, sources and raw results. New raw data remains local; source and compact evidence index are pushed.",
+  "launch": ".\\tools\\run_live_mission_viewer.ps1 -CurveSpeed100 -PreparedInertia"
+}
