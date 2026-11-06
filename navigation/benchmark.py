@@ -288,6 +288,14 @@ def run_scenario(
         from navigation.prepared_imu import MODEL as STATE_IMU_MODEL
         if state_imu_execution != STATE_IMU_MODEL or not share_rk_stage or not estimated:
             raise ValueError("Unsupported state/IMU execution")
+    beam_execution = mission.protocol.get("beam_clip_execution") if mission else None
+    if beam_execution is not None:
+        from navigation.reused_beam import MODEL as BEAM_MODEL
+        from navigation.reused_depth import ReusedScreenedDepth
+        if (beam_execution != BEAM_MODEL or state_imu_execution is None
+                or type(mission.depth_sensor) is not ReusedScreenedDepth
+                or type(mission.front_camera.sensor) is not ReusedScreenedDepth):
+            raise ValueError("Unsupported beam clipping execution")
     rigid_execution = mission.protocol.get("rigid_body_execution") if mission else None
     if rigid_execution is not None:
         from simulation.dynamics.prepared import MODEL as PREPARED_MODEL, PreparedRigidBodyDynamics
@@ -317,6 +325,8 @@ def run_scenario(
         journal.manifest["rigid_body_execution"] = rigid_execution
     if state_imu_execution is not None:
         journal.manifest["state_imu_execution"] = state_imu_execution
+    if beam_execution is not None:
+        journal.manifest["beam_clip_execution"] = beam_execution
     journal.manifest.update(
         experiment_kind=estimated_protocol["experiment_kind"]
         if estimated

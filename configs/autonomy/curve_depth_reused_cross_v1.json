@@ -1,0 +1,33 @@
+{
+  "protocol_id": "m5-depth-reused-directed-cross-v1",
+  "declared_before_replay": "2026-11-06",
+  "scope": "Complete known L1 original-start scan and independent forward camera replay; no flight speed claim.",
+  "reference": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-original-start-v1-bf9ed7d55e1d47618c4b8111927fbc31\\curve-100-sparse-original-start\\estimated-nav-365568214e794ad48148a29139378877\\manifest.json",
+    "sha256": "3c9659b7ad181f3dfb0e7a00eb53ae8dccd01637e3eb7ecc7471843e19fda4ae"
+  },
+  "reference_files": {
+    "samples.csv": "14e5b327bbf4ec8fdbb6a684f1b0154c9c4801624d8f59d4e866cfed07d6c6ea",
+    "depth.jsonl": "4c64d6a100e1f7581f870532198e9b78a1cba43700ebba3ee0ddb8d5786ed65c",
+    "depth-audit.jsonl": "815bc56c040dca8365faab962820f572f5f4cb3067b0425989a937285878bbef",
+    "front-depth.jsonl": "7c735d996ec89f592f8e33da8b6d53de8fe5437a99c0adafc933c0b5f4d4b6f9"
+  },
+  "minimum_speedup": 1.1,
+  "require_each_camera_p50_improvement": true,
+  "equality": "Every packet, ideal front radius, first-hit ID and scan pose audit equals archived records; JSON spelling preserves signed zero.",
+  "failure_policy": "Keep all attempts; no deadline, feasibility tolerance, guard or acceptance threshold relaxation.",
+  "pair_order": "Alternate baseline/candidate order each frame, full camera streams.",
+  "dependencies": {
+    "navigation/reused_beam.py": "359345c67b6e362a708927618b83451d221d7d035a9ee9daddcf1f5538e2d903",
+    "navigation/reused_depth.py": "963e579d82c58227b8ae04d5c4cf7845d3787858e13318bde9ef15c6758036db",
+    "navigation/beam_volume.py": "a24075e05c654b47d9132a8b2d6ca4fed199e3541ce0f94e2e00d097f2cf6d92",
+    "navigation/depth.py": "9332f31f89b4c748b3e4f8ed63340aa5fd882ab0808251f5c013345f56265bc8",
+    "navigation/screened_depth.py": "39c52ce2176d28820bd0b4d38222ee348020596746d8711e8e13908669947726",
+    "tools/accept_reused_depth.py": "1f0704540d6d1a98f987fb11e23d51a1b435a164307580d90c82b9bb91347673"
+  },
+  "revision": "Original per-box clip/update priority. Reuse identical directed cross products and squared normal lengths, preserving every operation order, tolerance and guard.",
+  "prior_failed_attempts": [
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-batch-5df4846e11934055a4022a2718179330",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-batch-cd78be342e894fc2afa6739b6c0c249b"
+  ]
+}

@@ -33,11 +33,16 @@ def run_editor(output, spec, editor):
     if prepared:
         from navigation.prepared_imu import MODEL
         assert prepared == MODEL
+    beam = spec.get("beam_clip_execution")
+    if beam:
+        from navigation.reused_beam import MODEL as BEAM_MODEL
+        assert beam == BEAM_MODEL and prepared
     server = DisplayServer(port=0)
     server.start()
     session = ViewerSession(argparse.Namespace(
         source=None, live_mission="forest_l1_medium", curve_speed_100=True, autoplay=False,
         prepared_state_imu=bool(prepared),
+        reuse_depth_crosses=bool(beam),
         output_root=output / "runs", duration=10, attitude_step=False, once=False,
     ), server)
     errors = []
@@ -117,6 +122,8 @@ def audit(output, spec):
         assert read(physical_path)["rigid_body_execution"] == spec["rigid_body_execution"]
     if spec.get("state_imu_execution"):
         assert read(physical_path)["state_imu_execution"] == spec["state_imu_execution"]
+    if spec.get("beam_clip_execution"):
+        assert read(physical_path)["beam_clip_execution"] == spec["beam_clip_execution"]
     baseline = Path(spec["baseline"]["manifest"])
     assert sha(baseline) == spec["baseline"]["manifest_sha256"]
     assert sha(physical_path.with_name("samples.csv")) == sha(baseline.with_name("samples.csv"))

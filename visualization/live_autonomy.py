@@ -24,12 +24,17 @@ class LiveAutonomyFlight:
     def __init__(self, case_id: str, *, screened_clearance: bool = False,
                  mission_task: MissionTask | None = None, source_request_id: str = "",
                  rolling_straight: bool = False, rolling_curve: bool = False,
-                 curve_speed_100: bool = False, prepared_state_imu: bool = False):
+                 curve_speed_100: bool = False, prepared_state_imu: bool = False,
+                 reuse_depth_crosses: bool = False):
         if case_id not in LIVE_CASES:
             raise ValueError("Unsupported live mission")
         if curve_speed_100 and (case_id != "forest_l1_medium" or rolling_straight or rolling_curve):
             raise ValueError("The 1.0 m/s preset requires L1 and a single live mode")
         self.curve_speed_100 = curve_speed_100
+        if reuse_depth_crosses and not curve_speed_100:
+            raise ValueError("Depth cross reuse requires the 1.0 m/s preset")
+        self.reuse_depth_crosses = reuse_depth_crosses
+        prepared_state_imu = prepared_state_imu or reuse_depth_crosses
         if prepared_state_imu and not curve_speed_100:
             raise ValueError("Prepared state/IMU execution requires the 1.0 m/s preset")
         self.prepared_state_imu = prepared_state_imu
@@ -61,6 +66,12 @@ class LiveAutonomyFlight:
         self.configuration_sha256 = hashlib.sha256(
             json.dumps(
                 {"case_id": case_id, "protocol": self.protocol, "case": self.case,
+                 **({"beam_clip_execution": "REUSED_DIRECTED_PLANE_CROSSES_V1",
+                     "beam_clip_source_sha256": hashlib.sha256(b"".join(
+                         (Path(__file__).resolve().parents[1] / name).read_bytes()
+                         for name in ("navigation/reused_beam.py", "navigation/reused_depth.py",
+                                      "navigation/reused_viewer_runtime.py"))).hexdigest()}
+                    if reuse_depth_crosses else {}),
                  **({"state_imu_execution": "PREPARED_STATE_AND_IMU_V1",
                      "state_imu_source_sha256": hashlib.sha256(b"".join(
                          (Path(__file__).resolve().parents[1] / name).read_bytes()
@@ -188,6 +199,9 @@ class LiveAutonomyFlight:
                 if self.prepared_state_imu:
                     from navigation.prepared_viewer_runtime import PreparedViewerRunwayMission
                     ViewerRunwayMission = PreparedViewerRunwayMission
+                if self.reuse_depth_crosses:
+                    from navigation.reused_viewer_runtime import ReusedDepthViewerMission
+                    ViewerRunwayMission = ReusedDepthViewerMission
                 root = Path(__file__).resolve().parents[1]
                 load = lambda name: json.loads((root / "configs/autonomy" / name).read_bytes())
                 mission = ViewerRunwayMission(

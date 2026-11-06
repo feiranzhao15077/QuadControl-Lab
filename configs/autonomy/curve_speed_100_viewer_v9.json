@@ -1,0 +1,75 @@
+{
+  "protocol_id": "m5-actual-unity-reused-depth-cross-v9",
+  "declared_before_editor": "2026-11-06",
+  "baseline": {
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\m5-curve-speed-100-sparse-original-start-v1-bf9ed7d55e1d47618c4b8111927fbc31\\curve-100-sparse-original-start\\estimated-nav-365568214e794ad48148a29139378877\\manifest.json",
+    "manifest_sha256": "3c9659b7ad181f3dfb0e7a00eb53ae8dccd01637e3eb7ecc7471843e19fda4ae"
+  },
+  "editor_wall_timeout_s": 600,
+  "minimum_display_samples": 100,
+  "acceptance": [
+    "Actual Editor buttons for Play, Pause, Reset and a complete second flight.",
+    "Independent original-start flight audit and exact physical sample equivalence.",
+    "Rendered poses and selected curve vertices match committed states and references.",
+    "No playback acceleration. Python remains the physical and simulation-time authority."
+  ],
+  "failure_policy": "Retain every attempt and its source. Diagnose failures before a new identity.",
+  "revision": "Explicit per-call directed-plane cross and normal norm reuse in both ideal depth sensors. Original clipping priority, arithmetic, feasibility tolerances, guard, noise, timing, planner, braking certificates, seven numeric-file equality gates and 100 ms join deadline remain unchanged.",
+  "prior_failed_attempts": [
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-43bc7ce1d2724cff8881f8b4c8c6985b",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-f540b96404064551b4a73e27e58b9c03",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/speed-viewer-c3869ec4805146f59f832393c2d94c8f"
+  ],
+  "unrun_designs": [
+    {
+      "protocol": "curve_speed_100_viewer_v4.json",
+      "reason": "Chord-first offline replay did not improve latency."
+    }
+  ],
+  "map_design_evidence": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\speed-batched-view-design-7156c430dc2144259ebc59df970a204f\\result.json",
+    "sha256": "376ac249d930706fd5ab83e9f89252a2ccfc1292429e79fb0ac90d767bf3fedf"
+  },
+  "comparison_baseline": "results/autonomy/curve_speed_100_viewer_state_imu_summary.json",
+  "expected_gain": "Measure actual full-flight throughput and join deadline margin. Component speedup is not an end-to-end speedup claim.",
+  "prepared_volume_design": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\prepared-volume-replay-3ccae4d6e4034c97a797d2be16f380cf\\result.json",
+    "sha256": "591806bf040b3d26c299a8416e27dc4fa57be1f485e76978e92291bedf226a34"
+  },
+  "rigid_body_execution": "PREPARED_SCALAR_CROSS_V1",
+  "equivalent_numeric_files": [
+    "samples.csv",
+    "controls.jsonl",
+    "depth.jsonl",
+    "front-depth.jsonl",
+    "estimation.jsonl",
+    "measurement-noise.jsonl",
+    "clearance.csv"
+  ],
+  "rigid_body_design": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\prepared-rigid-replay-45199036c01c4ff0a66c237f7e32eb46\\result.json",
+    "sha256": "507a1233d9b05093fe90cb4d12b1e85040d0da967d9411143a4847f457b8008c"
+  },
+  "cpu_profile": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\viewer-prefix-profile-0b4b050e0c6c4bc3a6f3ac4c42538c23\\result.json",
+    "scope": "Headless diagnostic window 30-32 s, with profiler overhead."
+  },
+  "state_imu_execution": "PREPARED_STATE_AND_IMU_V1",
+  "state_imu_component_design": {
+    "path": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\prepared-state-imu-4df5e85abed44e768bbe8a8494f2fe6d\\result.json",
+    "sha256": "1193802e6b7db4c2d4181e477243c70b7d083828860eab6e5040a0f5fe2c4c5b"
+  },
+  "optimized_cpu_profile": {
+    "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/viewer-prefix-profile-e144f1e2f669408481b8d00b2e044dd7/result.json",
+    "sha256": "92f76b7a564c3afc8ed4c103bd817d350fd5f57a4db2e96625460a5a58bee65a"
+  },
+  "beam_clip_execution": "REUSED_DIRECTED_PLANE_CROSSES_V1",
+  "beam_component_replay": {
+    "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-reused-cross-7be6a314c113485fa7a4be97981f909e/result.json",
+    "sha256": "9468c6ebc32d3a607748751fa060ba7a785ff6d56b0da7886c13f0b5eda5eca5"
+  },
+  "prior_rejected_depth_designs": [
+    "configs/autonomy/curve_depth_batch_v1.json",
+    "configs/autonomy/curve_depth_geometry_prepare_v1.json"
+  ]
+}

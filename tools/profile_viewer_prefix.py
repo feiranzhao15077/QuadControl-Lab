@@ -46,20 +46,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-root", required=True, type=Path)
     parser.add_argument("--prepared-state-imu", action="store_true")
+    parser.add_argument("--reuse-depth-crosses", action="store_true")
     args = parser.parse_args()
+    args.prepared_state_imu = args.prepared_state_imu or args.reuse_depth_crosses
     for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
         assert os.environ.get(name) == "1"
     output = args.output_root / ("viewer-prefix-profile-" + uuid.uuid4().hex)
     output.mkdir(parents=True)
     write(output / "protocol.json", dict(scope="Headless live-viewer diagnostic prefix with profiler overhead.",
                                           interval_s=[START, END], interruption_s=END,
-                                          prepared_state_imu=args.prepared_state_imu))
+                                          prepared_state_imu=args.prepared_state_imu,
+                                          reuse_depth_crosses=args.reuse_depth_crosses))
     print(output, flush=True)
     server = DisplayServer(port=0)
     server.start()
     session = ProfiledSession(argparse.Namespace(
         source=None, live_mission="forest_l1_medium", curve_speed_100=True, autoplay=True,
         prepared_state_imu=args.prepared_state_imu,
+        reuse_depth_crosses=args.reuse_depth_crosses,
         output_root=output / "runs", duration=10, attitude_step=False, once=True,
     ), server)
     try:
@@ -98,6 +102,7 @@ def main():
         scope="Profile diagnostic, no Editor load, includes profiler overhead.",
         physical_manifest=str(manifest), identical_prefix_samples=32000,
         interval_s=[START, END], prepared_state_imu=args.prepared_state_imu,
+        reuse_depth_crosses=args.reuse_depth_crosses,
         numeric_prefix=numeric_prefix, wall_s=session.profile_wall, process_cpu_s=session.profile_cpu,
         thread_cpu_s=session.profile_thread, functions=sorted(functions, key=lambda x:x["cumulative_s"], reverse=True)))
     print(dict(wall_s=session.profile_wall, thread_cpu_s=session.profile_thread), flush=True)
