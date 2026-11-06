@@ -1,6 +1,7 @@
 """Ground uses an explicit unit view without weakening C-13 or mutating RK states."""
 
 import json
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -8,6 +9,7 @@ import pytest
 from core.state import QuadState, rotation_from_quaternion
 from core.state.errors import QuaternionError
 from navigation.ground import CompliantGround
+from navigation.sensing import EstimatedNavigationStream
 from navigation.unit_attitude_ground import UnitAttitudeGround
 from simulation.runner.prepared_state import PreparedStageState
 
@@ -55,3 +57,24 @@ def test_explicit_view_preserves_raw_drift_and_matches_legacy_on_normalized_stat
     assert state.quaternion_norm_error > 1e-9
     assert new.report()["normalized_consumer_views"] == 1
     assert new.report()["first_normalized_view"]["time_s"] == 117.196
+
+
+def test_sensing_admits_only_the_exact_audited_ground_types(tmp_path):
+    class UnknownGround(UnitAttitudeGround):
+        pass
+
+    with pytest.raises(TypeError, match="audited pure environment"):
+        EstimatedNavigationStream(
+            plant=None, environment=ground(UnknownGround), protocol={}, params=None, journal=None
+        )
+    with open("configs/autonomy/phase3_estimated_navigation.json", encoding="utf-8") as source:
+        protocol = json.load(source)
+    stream = EstimatedNavigationStream(
+        plant=object(),
+        environment=ground(UnitAttitudeGround),
+        protocol=protocol,
+        params=SimpleNamespace(environment=SimpleNamespace(gravity_mps2=9.80665)),
+        journal=SimpleNamespace(path=tmp_path, event=lambda event: None, manifest={}),
+        share_rk_stage=True,
+    )
+    stream.close()

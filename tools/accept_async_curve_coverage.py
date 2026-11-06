@@ -18,7 +18,7 @@ from tools.audit_async_curve import audit
 from visualization.journal import source_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = ROOT / "configs/autonomy/async_curve_coverage_v2.json"
+SPEC = ROOT / "configs/autonomy/async_curve_coverage_v3.json"
 
 
 def validate_dependencies(spec):
@@ -118,6 +118,9 @@ def run_case(output, spec, task):
             )
         except BaseException:
             (folder / "flight-exception.txt").write_text(traceback.format_exc(), encoding="utf-8")
+        finally:
+            # Runner setup can fail before its own stream/mission cleanup begins.
+            mission.navigator.close()
         (manifest,) = (folder / "flight").glob("*/manifest.json")
         result = audit_case(manifest, spec, task)
     except BaseException:

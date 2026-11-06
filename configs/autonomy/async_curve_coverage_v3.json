@@ -1,0 +1,76 @@
+{
+  "protocol_id": "m5-async-curve-contact-unit-view-admission-v3",
+  "declared_before_flights": "2026-11-06",
+  "backend_protocol": "configs/autonomy/async_curve_v7.json",
+  "scope": "Repeat only the unchanged V1 fourth-join extension after a ground-contact consumer quaternion precondition failure at117.196s. Preserve the two successful seed runs and the original failed matrix.",
+  "composition": "Qualified async runtime, physics, estimation, sensors, braking families, map and service budget unchanged. Only base noise case and fixed proposal-target list vary. Additional continuity-duration gates tighten the existing capability requirements.",
+  "tasks": [
+    {
+      "id": "async-l1-fourth-join-extension",
+      "base_case_id": "forest_l1_medium",
+      "noise_seed": 20261021082,
+      "targets_enu_m": [
+        [
+          4.0,
+          -1.0,
+          2.5
+        ],
+        [
+          5.0,
+          -1.0,
+          2.5
+        ],
+        [
+          5.5,
+          0.5,
+          2.5
+        ],
+        [
+          6.0,
+          1.0,
+          2.5
+        ]
+      ],
+      "minimum_active_splices": 4,
+      "minimum_chain_duration_s": 6.0
+    }
+  ],
+  "failure_policy": "Run each declared task once, sequentially, stop after the first failed capability audit. Preserve full records, safety-only fallback reports, source and all unrun IDs. No replacing seeds, moving endpoints, relaxing100ms/clearance/tracking/braking/continuity gates after failure. No automatic speed increase.",
+  "dependencies": {
+    "tools/accept_async_curve_coverage.py": "016d9278c6cdd5f9c78b8c0ba44585f36ee356293cc799f69494ae4ab0051930",
+    "configs/autonomy/async_curve_v7.json": "3b5ad383ca0a3d4324ab012869cb24916109912ba3d46701624212c6971e3e33",
+    "configs/autonomy/curve_speed_100_sparse_original_start_v1.json": "ec2ca0377d7aff0e9459b8d6dd7ff849c81aaadf85f745a2b454d1b8cad74df4",
+    "configs/autonomy/guarded_forest_v1.json": "3913ee4ec3579c8a71be6717613fc168775495b3b15b23b5a81a39d3405f8db9",
+    "configs/autonomy/forest_level1.json": "17cd5dc2b843231fbbdb1932c6f7b7134fb99dd5577ddf9f237a07d256fd6284",
+    "navigation/unit_attitude_ground.py": "4c953f740a80f1c3015704ee192ab09c7b3327982a1b19e4109b4178a5e2d18a",
+    "navigation/benchmark.py": "1cd2372da279043cbeab7c5ea600613990deeb798f029851fa13152988f266d1",
+    "navigation/ground.py": "b7705a83c0bbe49ba40afbee18fa9102dcc1c0bdca164c9247dad5be6e3d348b",
+    "core/state/state.py": "fe785debac61b52bd40f0c4d3dd7467ba4c32151c64347d2908b183ac0c8db0c",
+    "core/state/quaternion.py": "db210e0feda27146cd0a29b5d6d2995dadbc4cad6da7cdb27ce5070ca53a18c6",
+    "configs/autonomy/async_curve_coverage_v1.json": "c89764ac9e3ec89bd9315275175ff242d89f7e9b230e788bb6e6da43da5b46e0",
+    "navigation/sensing.py": "4bc9e0976ec486527189f3d49904598bad6f08b28271565eca57c53c51147201",
+    "configs/autonomy/async_curve_coverage_v2.json": "48e8d03122347b1aafabbdd3d4566468ee429c5a3f3e93d4d5b5ab02a2274036"
+  },
+  "ground_attitude_execution": "EXPLICIT_UNIT_ATTITUDE_GROUND_VIEW_V1",
+  "repair_policy": "Do not change core C13 tolerance or integrator/plant states. Preserve original ground equations and exact outputs for every originally admitted quaternion. For a non-unit temporary contact input, explicitly construct the existing S2-normalised consumer view, retain raw state/drift, and record every use. Same physics/time/controller/navigation/braking/safety/continuity gates.",
+  "prior_failed_attempt": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f",
+  "repair_prefix": {
+    "manifest": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-b5235d948a70440e80c1d46b607f0a2f/async-l1-fourth-join-extension/flight/estimated-nav-4f8f3572ceba4139bc67176fb92675d1/manifest.json",
+    "manifest_sha256": "fb6e16f988010a4552b25772acc77199caacab11bc63459129a25ad8ad86f622",
+    "files": [
+      "samples.csv",
+      "controls.jsonl",
+      "depth.jsonl",
+      "front-depth.jsonl",
+      "estimation.jsonl",
+      "measurement-noise.jsonl",
+      "clearance.csv"
+    ]
+  },
+  "inherited_seed_passes": [
+    "async-l1-medium-seed2",
+    "async-l1-medium-seed3"
+  ],
+  "revision": "V2 failed before its first physical step because the sensing boundary correctly rejected an unregistered environment type. Admit only the exact new audited UnitAttitudeGround type, keep unknown subclasses rejected, and close the proposal broker even if runner setup fails before normal mission cleanup. Preserve V1 failed flight and V2 zero-step setup/cleanup evidence; no gate or task changes.",
+  "prior_setup_failure": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/async-coverage-508d5f8939424b6c8a963872bf890d6e"
+}

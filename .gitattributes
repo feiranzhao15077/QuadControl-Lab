@@ -342,3 +342,4 @@ results/autonomy/async_curve_coverage_summary.json -text
 navigation/unit_attitude_ground.py -text
 navigation/benchmark.py -text
 tests/unit/test_unit_attitude_ground.py -text
+navigation/sensing.py -text

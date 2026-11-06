@@ -16,6 +16,7 @@ from core.contracts.navigation_measurement import HeadingFix, NavigationMeasurem
 from core.state import QuadState, euler_zyx_from_quaternion
 from estimation.navigation.delayed import navigation_estimator
 from navigation.ground import CompliantGround
+from navigation.unit_attitude_ground import UnitAttitudeGround
 from navigation.heading_shadow_log import write_record as write_shadow_record
 from simulation.runner import SensorContext
 from simulation.sensors import IdealImu
@@ -24,7 +25,8 @@ from simulation.sensors import IdealImu
 class EstimatedNavigationStream:
     def __init__(self, *, plant, environment, protocol, params, journal, fault=None,
                  share_rk_stage=False):
-        if type(environment) is not CompliantGround or not environment.pure_acceleration_evaluation:
+        if type(environment) not in (CompliantGround, UnitAttitudeGround) \
+                or not environment.pure_acceleration_evaluation:
             raise TypeError("Navigation sensing requires an audited pure environment")
         if fault is not None and fault not in protocol["faults"]["cases"]:
             raise ValueError("Unknown frozen navigation fault")
