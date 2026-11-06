@@ -1,0 +1,201 @@
+{
+  "schema": "quadcontrol.depth-geometry-screen.v1",
+  "date": "2026-11-06",
+  "status": "NOT_ADMITTED",
+  "scope": "Paired complete recorded L1 sensor streams; no new flight.",
+  "minimum_speedup": 1.1,
+  "scanning_frames": 2045,
+  "forward_frames": 781,
+  "total_rays_per_arm": 467616,
+  "decision": "Both candidates reproduce all recorded packets and first-hit outputs but fail the fixed total speedup gate. No formal mission, viewer entry, physics, clock, map, controller or braking certificate changed.",
+  "tests": {
+    "passed": 29,
+    "ruff": "All six new Python files passed.",
+    "command": ".venv/Scripts/python.exe -m pytest tests/unit/test_batched_beam.py tests/unit/test_prepared_depth.py tests/unit/test_free_volume.py tests/unit/test_prepared_free_volume.py -q"
+  },
+  "retention": "Both original protocols, source closures, all frame timings and rejected results retained. No new large raw upload or cleanup.",
+  "runs": [
+    {
+      "candidate": "deferred_batch",
+      "directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-batch-5df4846e11934055a4022a2718179330",
+      "files": {
+        "frame-timings.jsonl": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-batch-5df4846e11934055a4022a2718179330/frame-timings.jsonl",
+          "sha256": "0d70008526da723cac160ccb6ba7354b79148eddd4e592627e983a13216ea342"
+        },
+        "protocol.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-batch-5df4846e11934055a4022a2718179330/protocol.json",
+          "sha256": "0e5cccf2a047dac4d564c7c8e1b3cccc5eea35602fb093e46badb4c9f831b452"
+        },
+        "result.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-batch-5df4846e11934055a4022a2718179330/result.json",
+          "sha256": "73c51bcc91483f81f2622c949f86798c3da203b0aab81103adf6d5ecfcb23807"
+        },
+        "source.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-batch-5df4846e11934055a4022a2718179330/source.json",
+          "sha256": "9dfaec4c78b16d5e785ef6ecdde3bdcda42eb7acab3b3afb9ce710e9505f47ec"
+        },
+        "source.zip": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-batch-5df4846e11934055a4022a2718179330/source.zip",
+          "sha256": "d2c7cb96e5bcbc9e54ef1768a728a49ec0259f6af14fd6a0c3814d0a57d38aeb"
+        }
+      },
+      "result": {
+        "status": "EXACT_NO_SPEEDUP_GATE",
+        "cameras": {
+          "scan": {
+            "frames": 2045,
+            "ray_count": 392640,
+            "packet_and_hit_sha256": "81dd08e6f1866aa54a878178b4fb3b2cb9b936d5897ae35257d8771a0df3aa21",
+            "wall_s": {
+              "baseline": {
+                "count": 2045,
+                "min": 0.0007703,
+                "p50": 0.0047755,
+                "p95": 0.00946824,
+                "p99": 0.010711088,
+                "max": 0.0143556
+              },
+              "candidate": {
+                "count": 2045,
+                "min": 0.0008236,
+                "p50": 0.0048371,
+                "p95": 0.01057954,
+                "p99": 0.012173883999999998,
+                "max": 0.0160661
+              }
+            },
+            "total_s": {
+              "baseline": 10.529592800000001,
+              "candidate": 11.198568499999999
+            }
+          },
+          "front": {
+            "frames": 781,
+            "ray_count": 74976,
+            "packet_and_hit_sha256": "0a9c01ddec3c62327500e9d76d2c082a337c3075b034a227dc27d27131ce0bfe",
+            "wall_s": {
+              "baseline": {
+                "count": 781,
+                "min": 0.0019517,
+                "p50": 0.0040442,
+                "p95": 0.0050755,
+                "p99": 0.0058823400000000015,
+                "max": 0.0089886
+              },
+              "candidate": {
+                "count": 781,
+                "min": 0.0018942,
+                "p50": 0.0040883,
+                "p95": 0.0051439,
+                "p99": 0.005703680000000001,
+                "max": 0.006719
+              }
+            },
+            "total_s": {
+              "baseline": 3.112007999999998,
+              "candidate": 3.0587170000000024
+            }
+          }
+        },
+        "combined_speedup": 0.9568161344598168,
+        "combined_total_s": {
+          "baseline": 13.641600799999999,
+          "candidate": 14.257285500000002
+        }
+      }
+    },
+    {
+      "candidate": "prepared_geometry",
+      "directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-batch-cd78be342e894fc2afa6739b6c0c249b",
+      "files": {
+        "frame-timings.jsonl": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-batch-cd78be342e894fc2afa6739b6c0c249b/frame-timings.jsonl",
+          "sha256": "8f53c6a8e6de6c5fc3d958c3ccb1e10bb6c5209a7b294f45d8c65daa37c6da20"
+        },
+        "protocol.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-batch-cd78be342e894fc2afa6739b6c0c249b/protocol.json",
+          "sha256": "e858c0f65e0f24f796a853c99e214c7ab14f1d28c3656c099201abc8114aacc7"
+        },
+        "result.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-batch-cd78be342e894fc2afa6739b6c0c249b/result.json",
+          "sha256": "eb199ddf83079f37dabf7d0782f70bc8fbd9e6f534bcb312c4701e972b130616"
+        },
+        "source.json": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-batch-cd78be342e894fc2afa6739b6c0c249b/source.json",
+          "sha256": "dec2c0cf323294696dd8d880df55110c1fee6b84681f9fddf06e70d67a40a0fd"
+        },
+        "source.zip": {
+          "path": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/depth-batch-cd78be342e894fc2afa6739b6c0c249b/source.zip",
+          "sha256": "917cbe21a7d0043aabf37d042065a2375a376a3a428e65533e9ae1167db40afd"
+        }
+      },
+      "result": {
+        "status": "EXACT_NO_SPEEDUP_GATE",
+        "cameras": {
+          "scan": {
+            "frames": 2045,
+            "ray_count": 392640,
+            "packet_and_hit_sha256": "81dd08e6f1866aa54a878178b4fb3b2cb9b936d5897ae35257d8771a0df3aa21",
+            "wall_s": {
+              "baseline": {
+                "count": 2045,
+                "min": 0.0007708,
+                "p50": 0.0045878,
+                "p95": 0.00953974,
+                "p99": 0.010720623999999998,
+                "max": 0.0147053
+              },
+              "candidate": {
+                "count": 2045,
+                "min": 0.0007298,
+                "p50": 0.0044131,
+                "p95": 0.00928882,
+                "p99": 0.010424251999999998,
+                "max": 0.0143851
+              }
+            },
+            "total_s": {
+              "baseline": 10.38968430000001,
+              "candidate": 10.103051699999977
+            }
+          },
+          "front": {
+            "frames": 781,
+            "ray_count": 74976,
+            "packet_and_hit_sha256": "0a9c01ddec3c62327500e9d76d2c082a337c3075b034a227dc27d27131ce0bfe",
+            "wall_s": {
+              "baseline": {
+                "count": 781,
+                "min": 0.0019831,
+                "p50": 0.0038303,
+                "p95": 0.0046611,
+                "p99": 0.0048950800000000004,
+                "max": 0.0055777
+              },
+              "candidate": {
+                "count": 781,
+                "min": 0.0018329,
+                "p50": 0.0036639,
+                "p95": 0.0045344,
+                "p99": 0.0048807200000000025,
+                "max": 0.0057788
+              }
+            },
+            "total_s": {
+              "baseline": 2.9362701999999996,
+              "candidate": 2.8335966999999957
+            }
+          }
+        },
+        "combined_speedup": 1.0300932736179207,
+        "combined_total_s": {
+          "baseline": 13.325954500000009,
+          "candidate": 12.936648399999973
+        }
+      }
+    }
+  ],
+  "current_accepted_runtime": "Unchanged: optional PREPARED_STATE_AND_IMU_V1; prior single Editor RTF 0.539351.",
+  "next_focus": "Direct active-constraint clipping work, preserving exact output and screening priority; consider implementation acceleration only with declared dependencies and fallback."
+}
