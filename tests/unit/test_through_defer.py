@@ -94,3 +94,25 @@ def test_original_continuous_bridge_requirement_still_fails():
     report = moving_window(states, commits, require_bridge=False)
     assert not report['bridges_last_commit_plus_0_3_s']
     assert report['duration_s'] == .5
+
+
+def test_activation_overrun_records_total_without_changing_owner():
+    nav = navigator()
+    old = nav.plan
+    old.goal, old.limits, old.settings = [3., 0., 2.5], {}, {}
+    old.arrivals = []
+    nav.settings['maximum_executed_path_m'] = 20.
+    nav.sight = {'active_planning_budget_s': .1}
+    rejected = []
+    nav._reject = lambda step, reason, **extra: rejected.append((reason, extra))
+    tx = {'through_leg': old.leg, 'service_wall_s': .097, 'monitor_wall_s': .004}
+    nav._activate(SimpleNamespace(time_s=12.), None, tx, old.leg.charge,
+                  old.leg.charge, 0., 0., .101)
+    assert nav.plan is old and nav.active_splices == 1
+    reason, timing = rejected[0]
+    assert reason == 'MAIN_TAIL_ACTIVATION_SERVICE_BUDGET'
+    assert timing['planning_service_wall_s'] >= .101
+    assert timing['armed_service_wall_s'] == .097
+    assert timing['prior_monitor_wall_s'] == .004
+    assert timing['activation_preparation_wall_s'] >= 0.
+    assert timing['service_budget_s'] == .1

@@ -1,0 +1,121 @@
+{
+  "schema": "quadcontrol.through-defer.delivery.v1",
+  "date": "2026-11-07",
+  "status": "FAIL_INITIAL_MAIN_TAIL_ACTIVATION_SERVICE_BUDGET",
+  "flight_source_commit": "9811a0d",
+  "artifact_root": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-chain-b1944ea99caf4fa99f50de3f2c9e422d",
+  "manifest": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-chain-b1944ea99caf4fa99f50de3f2c9e422d/nominal/flight/estimated-nav-2c3be5b8e35c4b068a1b4161fc9c2cdc/manifest.json",
+  "physical_status": "COMPLETED",
+  "samples": 102241,
+  "wall_s": 121.40600000007544,
+  "state_sha256": "58c0b564a58ca2ee59fcbb7ed38556ccc2fb6580c5ef4e170b8ab12d6cc1e0f2",
+  "formal_result": {
+    "status": "FAIL",
+    "results": [
+      {
+        "role": "nominal",
+        "status": "FAIL",
+        "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-b1944ea99caf4fa99f50de3f2c9e422d\\nominal\\flight\\estimated-nav-2c3be5b8e35c4b068a1b4161fc9c2cdc\\manifest.json"
+      }
+    ],
+    "unrun": []
+  },
+  "sha256": {
+    "protocol.json": "546ce407a584635efbc910fdf907da73d45a94d7a8d31738123362d92093903a",
+    "source.zip": "cd244c040a79b2046ae151b907f9e92dfec6657e24ee3731e0f8f7e7303b31ff",
+    "result.json": "f02c0e14705f80b2b8b1fd65976d3fb1311a117adcd13f8a8e8c2ea6d253fe4b",
+    "supplemental-fallback-diagnostic.json": "40c0515e28a39ee963f77b7ce5ffc01580d06020d31a344f9bb652ef8e8a47a6"
+  },
+  "supplemental_fallback": {
+    "scope": "SUPPLEMENTAL_FALLBACK_DIAGNOSTIC_NOT_TWO_MAIN_ACCEPTANCE",
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-b1944ea99caf4fa99f50de3f2c9e422d\\nominal\\flight\\estimated-nav-2c3be5b8e35c4b068a1b4161fc9c2cdc\\manifest.json",
+    "baseline": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-fallback-08ea7d2b9e974cd5a3a304c96c795efc\\through-disabled-baseline\\flight\\estimated-nav-fdcc29b7537642599822a9b7a73f9af8\\manifest.json",
+    "baseline_sha256": "db3d2373536d3cc1c6bf46397d53a2ef78de6eec8599378b03a54e23d95e748e",
+    "numeric_equality": {
+      "samples.csv": "2bdf74e718cafa7a33e3e13a412ad744599b09b01ac051c5d6f9392ddd63997a",
+      "controls.jsonl": "90f050bcf62d78fa6c13f0ae46c85ba312fe989f1acd32aee39d60afe3b12f3f",
+      "depth.jsonl": "95fa758b07ebad17cf180061954ddc02358409a7d988ea221a5be7596388a870",
+      "front-depth.jsonl": "86fe3d2682c29dfb2e35bf60fd7770f1ff9c185a3b0b6cad51816b3c8a5fdc3c",
+      "estimation.jsonl": "74f7d11315871d7ce8a8784c3c9baf81f10d7e2ad8eb7cba6f2366997a81fff9",
+      "measurement-noise.jsonl": "ceaed97b41d9fdcecc20dce8d05d2c7e126c8a78f5b5e520acb10339e7740f4f",
+      "clearance.csv": "5d8901e6111b611bb952827d031c6eb788f73781e74eb17238a92a9bd6347cf0"
+    },
+    "controller_sources": {
+      "accepted_sources": {
+        "ESTIMATED": 10225
+      },
+      "truth_fallback_count": 0,
+      "independently_counted_control_records": 10225
+    },
+    "events": [
+      {
+        "kind": "async_request",
+        "time_s": 59.02,
+        "request_step": 59020,
+        "request_id": "922635bd3d6847b297ac78d0aa94b7a7",
+        "snapshot_sha256": "90d303e49b4feb4c2e334940b2e328909311f44dffa5f9b7540312d796a21397",
+        "request_sha256": "81bbc57cc88612400400816948980b589e90289f028bb18d0c58dba9935e3d99",
+        "request_file": "922635bd3d6847b297ac78d0aa94b7a7.request.pkl",
+        "source": "ESTIMATED",
+        "prior_certificate_sha256": "16d3c6b5e647a1362efddcbda766579b82e9efd70a117ad10efb9200919144a9",
+        "future_start_s": 59.22,
+        "map_revision": 653
+      },
+      {
+        "kind": "async_candidate_armed",
+        "time_s": 59.08,
+        "request_id": "922635bd3d6847b297ac78d0aa94b7a7",
+        "planning_service_wall_s": 0.09692499996162951,
+        "physics_steps_advanced": 60,
+        "control_boundaries_advanced": 6,
+        "future_start_s": 59.22
+      },
+      {
+        "kind": "async_rejected",
+        "time_s": 59.22,
+        "request_id": "922635bd3d6847b297ac78d0aa94b7a7",
+        "reason": "MAIN_TAIL_ACTIVATION_SERVICE_BUDGET",
+        "retained_certificate_sha256": "16d3c6b5e647a1362efddcbda766579b82e9efd70a117ad10efb9200919144a9",
+        "physics_steps_advanced": 200
+      }
+    ],
+    "worker_results": [
+      {
+        "file": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-b1944ea99caf4fa99f50de3f2c9e422d\\nominal\\flight\\estimated-nav-2c3be5b8e35c4b068a1b4161fc9c2cdc\\async-proposals\\922635bd3d6847b297ac78d0aa94b7a7.result.pkl",
+        "sha256": "467cd0d60beb07881163d91719ebb40e85ae91a29f545bef929b4c08c12af02d",
+        "accepted": true,
+        "reason": "CERTIFIED_MAIN_AND_TAIL",
+        "worker_wall_s": 0.0504170999629423
+      }
+    ],
+    "total_activation_service_s": null,
+    "timing_limitation": "Existing rejection event did not persist the total service; exact overrun and stage attribution unavailable.",
+    "second_main_tested": false
+  },
+  "design_screen": {
+    "artifact_root": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-defer-screen-53f99d326180414382428de42ff5a3f3",
+    "result": {
+      "status": "DESIGN_SCREEN_ONLY",
+      "first_eligible_s": 60.34,
+      "ready_s": 61.38,
+      "join_s": 61.580000000000005,
+      "accepted": true,
+      "reason": "CERTIFIED_MAIN_AND_TAIL",
+      "prior_minimum_reference_speed_mps": 0.5953535728052587,
+      "new_main_minimum_reference_speed_mps": 0.5920875445471823,
+      "main_duration_s": 4.25
+    },
+    "result_sha256": "0832d3a6aa4bf1ff2174ec4be7b124403d2a4d7ecc279125b92dce1c45519037"
+  },
+  "verification": {
+    "preflight_related_tests": 21,
+    "postflight_timing_patch_targeted_tests": 5,
+    "ruff": "PASS"
+  },
+  "postflight_patch": "Persists total service, arm service, prior monitor, activation preparation and budget on rejection. Unit-tested only; not flown. V2 dependencies remain frozen to flight source.",
+  "second_main_wait_flight_verified": false,
+  "performance_qualified": false,
+  "unity_promoted": false,
+  "raw_uploaded": false,
+  "raw_deleted": false
+}

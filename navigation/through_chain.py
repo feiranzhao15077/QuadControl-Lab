@@ -172,9 +172,15 @@ class ThroughChainNavigator(ThroughLiveNavigator):
                                   historical_charge_m=budget - charge, maximum_time_s=old.time)
         plan.goal, plan.limits, plan.settings = old.goal, old.limits, old.settings
         plan.arrivals, plan.segments = old.arrivals, old.segments + plan.segments
-        service += time.perf_counter() - began
+        preparation = time.perf_counter() - began
+        service += preparation
         if service >= self.sight["active_planning_budget_s"]:
-            return self._reject(step, "MAIN_TAIL_ACTIVATION_SERVICE_BUDGET")
+            return self._reject(
+                step, "MAIN_TAIL_ACTIVATION_SERVICE_BUDGET", planning_service_wall_s=service,
+                armed_service_wall_s=tx["service_wall_s"],
+                prior_monitor_wall_s=tx.get("monitor_wall_s", 0.),
+                activation_preparation_wall_s=preparation,
+                service_budget_s=self.sight["active_planning_budget_s"])
         AsyncCurveNavigator._activate(
             self, step, state, tx, charge, budget, prefix, old_charge, service)
         self.plan, self.through_leg, plan.nav = plan, leg, self
