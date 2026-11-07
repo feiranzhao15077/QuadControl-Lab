@@ -396,3 +396,10 @@ tools/audit_through_defer.py -text
 tests/unit/test_through_defer.py -text
 docs/navigation/through_defer_delivery.md -text
 results/autonomy/through_defer_summary.json -text
+
+# Paired main/tail proof scheduling with unchanged certificate contents.
+navigation/through_service.py -text
+tools/profile_through_service.py -text
+tests/unit/test_through_service.py -text
+docs/navigation/through_service_delivery.md -text
+results/autonomy/through_service_summary.json -text

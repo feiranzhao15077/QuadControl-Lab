@@ -86,6 +86,22 @@ class SpanCertifiers:
         motion_bounds=None,
         braking_bounds=None,
     ):
+        futures, started = self._submit(data, curve, stop, limits, depth, split_depth, deadline)
+        return self._collect(futures, started, curve, stop, deadline,
+                             motion_bounds=motion_bounds, braking_bounds=braking_bounds)
+
+    def proof_pair(self, data, curves, stop, limits, depth, split_depth, deadline, *, bounds):
+        """Queue both four-span families before waiting; same workers, witnesses and order."""
+        if len(curves) != 2 or len(bounds) != 2:
+            raise ValueError("Expected a main/tail pair")
+        jobs = [self._submit(data, curve, stop, limits, depth, split_depth, deadline)
+                for curve in curves]
+        return [self._collect(futures, started, curve, stop, deadline,
+                              motion_bounds=motion, braking_bounds=braking)
+                for (futures, started), curve, (motion, braking, _) in
+                zip(jobs, curves, bounds, strict=True)]
+
+    def _submit(self, data, curve, stop, limits, depth, split_depth, deadline):
         if split_depth != 2:
             raise ValueError("This execution requires the original four-span partition")
         pieces = [curve.controls]
@@ -107,6 +123,9 @@ class SpanCertifiers:
             )
             for i, points in enumerate(pieces)
         ]
+        return futures, started
+
+    def _collect(self, futures, started, curve, stop, deadline, *, motion_bounds, braking_bounds):
         proofs = []
         for future in futures:
             try:

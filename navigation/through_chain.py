@@ -107,6 +107,12 @@ class ThroughChainNavigator(ThroughLiveNavigator):
                 return
             try:
                 result = tx["future"].result(timeout=0)
+                if "service_timing" in result:
+                    delivered = getattr(tx["future"], "delivery_wall", None)
+                    tx["service_timing"] = {
+                        **result["service_timing"], "parent_delivery_wall": delivered,
+                        "owner_poll_wall": poll_started, "request_started_wall": tx["started"],
+                        "worker_wall_s": result["worker_wall_s"]}
                 if any(result[k] != request[k] for k in
                        ("request_id", "snapshot_sha256", "prior_sha256", "join_s")):
                     return self._reject(step, "RESULT_IDENTITY")
@@ -130,6 +136,11 @@ class ThroughChainNavigator(ThroughLiveNavigator):
                     return self._reject(step, "ADMISSION_DEADLINE")
                 tx.update(result=result, curve=curve, through_leg=leg,
                           service_wall_s=service, armed_at_wall=tx["started"] + service)
+                if "service_timing" in tx:
+                    tx["service_timing"]["armed_wall"] = tx["armed_at_wall"]
+                    self.event({"kind": "through_service_timing", "time_s": step.time_s,
+                                "request_id": request["request_id"], **tx["service_timing"]})
+                    tx["service_timing_logged"] = True
                 self.event({"kind": "async_candidate_armed", "time_s": step.time_s,
                             "request_id": request["request_id"], "planning_service_wall_s": service,
                             "physics_steps_advanced": step.step_index - tx["step"],
@@ -161,6 +172,14 @@ class ThroughChainNavigator(ThroughLiveNavigator):
         self._activate(step, state, tx, tx["through_leg"].charge, budget, prefix, retired, service)
         self.transaction = None
 
+    def _reject(self, step, reason, **extra):
+        tx = self.transaction
+        if "service_timing" in tx and not tx.get("service_timing_logged", False):
+            self.event({"kind": "through_service_timing", "time_s": step.time_s,
+                        "request_id": tx["request"]["request_id"],
+                        "admission_rejected": True, **tx["service_timing"]})
+        return super()._reject(step, reason, **extra)
+
     def _activate(self, step, state, tx, charge, budget, prefix, old_charge, service):
         began = time.perf_counter()
         old, leg = self.plan, tx["through_leg"]
@@ -191,6 +210,9 @@ class ThroughChainNavigator(ThroughLiveNavigator):
                     "source": self.source, "request_id": tx["request"]["request_id"],
                     "bundle": leg.certificate, "chain_ordinal": self.active_splices,
                     "planning_wall_s": service, "retired_bundle_sha256": retired_id,
+                    "armed_service_wall_s": tx["service_wall_s"],
+                    "prior_monitor_wall_s": tx.get("monitor_wall_s", 0.),
+                    "activation_preparation_wall_s": preparation,
                     "retired_full_main_tail_charge_m": old_charge,
                     "executed_prefix_charge_m": prefix,
                     "charged_main_and_tail_m": charge, "cumulative_reference_budget_m": budget})
@@ -210,6 +232,10 @@ class ThroughChainMission(ThroughLiveMission):
         super().__init__(*args, role="nominal", **kwargs)
         old = self.navigator
         try:
+            broker = old.broker
+            if chain_settings.get("paired_span_service", False):
+                from navigation.through_service import PairedServiceBroker
+                broker = PairedServiceBroker(broker)
             self.navigator = ThroughChainNavigator(
                 old.protocol, self.case["start_m"], self.case["goal_m"], old.source,
                 old.plan.limits,
@@ -217,7 +243,7 @@ class ThroughChainMission(ThroughLiveMission):
                 stop_s=old.stop_s, front=old.front, sight=old.sight,
                 calibration_settings=self.front_camera.config, runway=old.runway, turn=old.turn,
                 async_settings=old.async_settings, through_settings=old.through_settings,
-                broker=old.broker, chain_settings=chain_settings, chain_role=chain_role)
+                broker=broker, chain_settings=chain_settings, chain_role=chain_role)
         except BaseException:
             old.close()
             raise

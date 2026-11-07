@@ -1,0 +1,126 @@
+{
+  "through_settings": {
+    "terminal_velocity_mps": [
+      0.6153846153846154,
+      0.0,
+      0.0
+    ],
+    "expected_stop_enu_m": [
+      5.0,
+      -1.0,
+      2.5
+    ],
+    "tail_fault_delay_s": 0.5
+  },
+  "certificate_settings": {
+    "limits": {
+      "speed_mps": 1.0,
+      "acceleration_mps2": 0.485,
+      "jerk_mps3": 0.99
+    },
+    "tracking_budget_m": 0.1,
+    "stop_distance_m": 2.05,
+    "stop_duration_s": 3.25,
+    "split_depth": 2,
+    "spatial_depth": 7
+  },
+  "gates": {
+    "minimum_physical_speed_at_tail_mps": 0.5,
+    "minimum_tail_fault_entry_speed_mps": 0.45,
+    "maximum_tracking_error_m": 0.1,
+    "maximum_planning_service_wall_s": 0.1,
+    "minimum_surface_clearance_m": 0.25
+  },
+  "protocol_id": "m5-two-through-chain-v3-paired-span-service",
+  "declared_before_flights": "2026-11-07",
+  "scope": "Same known L1 route, targets, tracking wait, physics/estimation/depth and original 100ms/all performance gates as V2. Submit all eight full main/tail certificate spans to the same four existing workers before collecting. Record process-delivery/owner-poll/admission timing. One actual nominal flight; no default or Unity promotion on component-only pass.",
+  "roles": [
+    "nominal"
+  ],
+  "async_settings": {
+    "targets_enu_m": [
+      [
+        4.0,
+        -1.0,
+        2.5
+      ],
+      [
+        5.5,
+        0.5,
+        2.5
+      ]
+    ],
+    "lead_physics_steps": 200,
+    "splice_fraction": 0.2,
+    "late_worker_delay_s": 0.16,
+    "fault_after_splices": 1,
+    "parallel_spans": true
+  },
+  "chain_settings": {
+    "minimum_ownership_s": 0.5,
+    "stop_points_enu_m": [
+      [
+        5.0,
+        -1.0,
+        2.5
+      ],
+      [
+        6.5,
+        0.5,
+        2.5
+      ]
+    ],
+    "request_rule": "Same V1 geometry/ownership. From first eligible boundary wait at most 1.2 simulation seconds for original estimated tracking gate, while continuing owned reference and map ingest. At first jointly eligible boundary submit once through original binding/current forward gate. No retry after forward denial, worker refusal, timeout or activation denial. Never request from tail.",
+    "maximum_tracking_defer_s": 1.2,
+    "paired_span_service": true
+  },
+  "qualified_single_baseline": {
+    "manifest": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/nominal/flight/estimated-nav-2963940fe53c451f8883d105c5573577/manifest.json",
+    "sha256": "a6ba906a2a88a99d32f4b8670a4d83ed6809bf47b33863b1aae4d7917a61172c"
+  },
+  "numeric_files": [
+    "samples.csv",
+    "controls.jsonl",
+    "depth.jsonl",
+    "front-depth.jsonl",
+    "estimation.jsonl",
+    "measurement-noise.jsonl",
+    "clearance.csv"
+  ],
+  "performance_gates": {
+    "duration_s": 6.0,
+    "sampled_arc_length_m": 5.346150404853052,
+    "mean_physical_speed_mps": 0.85,
+    "net_progress_toward_final_proposal_m": 4.984639574368922,
+    "maximum_heading_change_deg": 30.0
+  },
+  "design_screen": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-defer-screen-53f99d326180414382428de42ff5a3f3",
+  "failure_policy": "One nominal flight, no rerun within this protocol. Preserve errors, source closure, candidate and complete physical records. Baseline is retained historical single-main flight; independently compare every physical sample before second activation. Audit safety/two commits, then report every original performance and continuous-bridge gate. Component PASS never grants overall qualification. New low-speed valley remains FAIL, not softened by component reporting.",
+  "dependencies": {
+    "navigation/through_chain.py": "9e2f6eb6dd0335cea9e09b67bcf47d9eff5886b160d07bf07e4ab91fefd786be",
+    "navigation/through_live.py": "3d887ee672a289394d20de26c05211578740a29736a752cf1aa0d20d4574baa5",
+    "navigation/through_live_worker.py": "39e885e047f57958cb71f55d69526bfd4a554777bc2fdfac5bc244b655792470",
+    "navigation/through_runtime.py": "0c46694ac0cbe8089aeaf8061c21ea537752225a0f321ceeed544c3e97e75e65",
+    "navigation/through_curve.py": "0a363a84b39b8055a3451250498137101ead4ccc4ebea559796d29fefc9a0fec",
+    "navigation/async_curve.py": "7d2b9744d38baedc0fc0de8170feadb613e870a6f9bdbde48bc39daaa8080c21",
+    "tools/accept_through_chain.py": "4c9f7538e93d36674f25bc00b7dc85652327bfb1c3e42eaf0ae1cdb053552011",
+    "tools/audit_through_chain.py": "e46bd4e3aef05f1e750a3c5d815e1eab382212137af8564cf6c442e52df388ec",
+    "tools/audit_through_live.py": "9a91c29885dcc7ef909b7178c5cba54670738431212d25e1408766dfe870cd70",
+    "tools/accept_cruise_schedule.py": "6ac2a5bc39d9cd3da7ab782cd3113974f12c73f86e2ab670e7a396978907dacc",
+    "tools/audit_through_defer.py": "4d17faff29ff7f011a613ae7a40a2f0de73997bdd14b7b3e36862dcac884f1ac",
+    "tools/screen_through_defer.py": "a596353783c82ec7224fa176cc2e96da75d09b9b106456a121c19bd377cdbed0",
+    "navigation/async_curve_spans.py": "517ae1c1251a3667f4018c8fec6306b4a03e4e6f46f7fcbdc7f0fbfa9aca6142",
+    "navigation/through_service.py": "8dd0e0a7a8674aebbcd47542c50dc59fd135cae9baea3a9e160f50bc74aa1db7",
+    "tools/profile_through_service.py": "4c704a43b8836bf8a662ecfaf9b7fb9e3403a17eff1e503c51f65408c291bae8"
+  },
+  "report_components_before_continuity": true,
+  "retained_baseline": {
+    "manifest": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-chain-2b4cf311674c46c095ab0a42490ddff5/baseline/flight/estimated-nav-f65cdf1a452545338945e0cb1051cd17/manifest.json",
+    "sha256": "e43540fa95f20675a7d07051ec2b5d3bbd085dfaec5a0ce782ea661fb7443099"
+  },
+  "offline_timing_screens": [
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-service-profile-1460550b9b3d48d3ad8511e5fa163697",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-service-profile-48d3be6aa6a249b598ccf86792ffe0db"
+  ],
+  "execution_equivalence": "Same four prewarmed span workers, four unchanged main spans plus four unchanged tail spans, same deadline, full proofs and order; exact certificate identities match original two-round scheduling on both saved observed requests. No skipped certificate checks; offline timings are not a realtime guarantee."
+}

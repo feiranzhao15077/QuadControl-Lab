@@ -44,7 +44,7 @@ def solve_message(data):
     return solve(pickle.loads(data))
 
 
-def solve(request):
+def solve(request, *, paired_spans=False):
     identity = {key: request[key] for key in
                 ("request_id", "snapshot_sha256", "prior_sha256", "join_s")}
     started = time.perf_counter()
@@ -107,9 +107,14 @@ def solve(request):
     else:
         return reject("MAIN_OR_TAIL_DYNAMIC_OR_DISTANCE_BOUND")
     proofs = {}
-    for name, segment, (motion, braking, _) in zip(("main", "tail"), (curve, tail), bounds,
-                                                  strict=True):
-        proof = _SPANS.proof(request["map_bytes"], segment, request["stop_s"], limits,
+    paired = (_SPANS.proof_pair(
+        request["map_bytes"], (curve, tail), request["stop_s"], limits,
+        request["certificate_depth"], request["split_depth"], deadline, bounds=bounds)
+        if paired_spans else None)
+    for index, (name, segment, (motion, braking, _)) in enumerate(zip(
+            ("main", "tail"), (curve, tail), bounds, strict=True)):
+        proof = paired[index] if paired is not None else _SPANS.proof(
+                             request["map_bytes"], segment, request["stop_s"], limits,
                              request["certificate_depth"], request["split_depth"], deadline,
                              motion_bounds=motion, braking_bounds=braking)
         proofs[name] = proof
