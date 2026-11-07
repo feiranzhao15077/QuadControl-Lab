@@ -1,0 +1,190 @@
+{
+  "schema": "quadcontrol.through-fallback.delivery.v1",
+  "date": "2026-11-07",
+  "status": "PASS",
+  "artifact_root": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-fallback-08ea7d2b9e974cd5a3a304c96c795efc",
+  "protocol_sha256": "0010d8a3c5dd547d5acd6c582ef8a8beb5378f0843e1fda09659b9b5d595987f",
+  "result_sha256": "fea3605143eb17ba84c822a0c7d716d4cce5f4c8a2c3c269e927603f60a77418",
+  "source_zip_sha256": "280c0f5d13f9006ccbacb84767218e9fb04dafe642706c38da16f90535160d3e",
+  "source_json_sha256": "157bcaaea246aa4e2b249ee59a967fce7f1bee8bbea7bdf45353597f425a46b2",
+  "unrun": [],
+  "results": [
+    {
+      "id": "through-disabled-baseline",
+      "status": "PASS",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-fallback-08ea7d2b9e974cd5a3a304c96c795efc\\through-disabled-baseline\\flight\\estimated-nav-fdcc29b7537642599822a9b7a73f9af8\\manifest.json",
+      "physical_status": "COMPLETED",
+      "samples": 102241,
+      "state_sha256": "58c0b564a58ca2ee59fcbb7ed38556ccc2fb6580c5ef4e170b8ab12d6cc1e0f2",
+      "sim_s": 102.241,
+      "wall_s": 111.25,
+      "rejections": [],
+      "numeric_file_sha256_equal_to_baseline": null,
+      "front": {
+        "captured_frames": 833,
+        "released_frames": 833,
+        "proposal_gates": 0,
+        "scope": "DISABLED_PLANNER_MEASUREMENT_STREAM_ONLY"
+      },
+      "controller_sources": {
+        "accepted_sources": {
+          "ESTIMATED": 10225
+        },
+        "truth_fallback_count": 0,
+        "independently_counted_control_records": 10225
+      },
+      "maximum_tracking_error_m": 0.020337806624100365,
+      "minimum_clearance_m": 1.4271696131354605,
+      "manifest_sha256": "db3d2373536d3cc1c6bf46397d53a2ef78de6eec8599378b03a54e23d95e748e"
+    },
+    {
+      "id": "through-certified-proposal-rejected",
+      "status": "PASS",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-fallback-08ea7d2b9e974cd5a3a304c96c795efc\\through-certified-proposal-rejected\\flight\\estimated-nav-16381b676fc54480ad8bc5ca18be415d\\manifest.json",
+      "physical_status": "COMPLETED",
+      "samples": 102241,
+      "state_sha256": "58c0b564a58ca2ee59fcbb7ed38556ccc2fb6580c5ef4e170b8ab12d6cc1e0f2",
+      "sim_s": 102.241,
+      "wall_s": 110.95299999997951,
+      "rejections": [
+        {
+          "kind": "async_rejected",
+          "time_s": 59.07,
+          "request_id": "abe1a3612bef462d8dc509b57ea79fb5",
+          "reason": "INJECTED_ADMISSION_DENIAL",
+          "retained_certificate_sha256": "16d3c6b5e647a1362efddcbda766579b82e9efd70a117ad10efb9200919144a9",
+          "physics_steps_advanced": 50
+        }
+      ],
+      "numeric_file_sha256_equal_to_baseline": {
+        "samples.csv": "2bdf74e718cafa7a33e3e13a412ad744599b09b01ac051c5d6f9392ddd63997a",
+        "controls.jsonl": "90f050bcf62d78fa6c13f0ae46c85ba312fe989f1acd32aee39d60afe3b12f3f",
+        "depth.jsonl": "95fa758b07ebad17cf180061954ddc02358409a7d988ea221a5be7596388a870",
+        "front-depth.jsonl": "86fe3d2682c29dfb2e35bf60fd7770f1ff9c185a3b0b6cad51816b3c8a5fdc3c",
+        "estimation.jsonl": "74f7d11315871d7ce8a8784c3c9baf81f10d7e2ad8eb7cba6f2366997a81fff9",
+        "measurement-noise.jsonl": "ceaed97b41d9fdcecc20dce8d05d2c7e126c8a78f5b5e520acb10339e7740f4f",
+        "clearance.csv": "5d8901e6111b611bb952827d031c6eb788f73781e74eb17238a92a9bd6347cf0"
+      },
+      "front": {
+        "captured_frames": 833,
+        "released_frames": 833,
+        "release_delay_sim_s": [
+          0.029999999999986926,
+          0.030000000000001137
+        ],
+        "gate_age_sim_s": [
+          0.07000000000000028,
+          0.07000000000000028
+        ],
+        "outcomes": {
+          "MEASURED_FORWARD_PROBE": 1
+        },
+        "front_supported_active_commit_times_s": []
+      },
+      "controller_sources": {
+        "accepted_sources": {
+          "ESTIMATED": 10225
+        },
+        "truth_fallback_count": 0,
+        "independently_counted_control_records": 10225
+      },
+      "maximum_tracking_error_m": 0.020337806624100365,
+      "minimum_clearance_m": 1.4271696131354605,
+      "manifest_sha256": "db0cc1ad9fa8b5823640928c7259c3fee39f912715c0834bae76c68667e4cbef",
+      "actual_worker_reply": {
+        "accepted": true,
+        "reason": "CERTIFIED_MAIN_AND_TAIL",
+        "worker_wall_s": 0.040044200024567544,
+        "sha256": "ad3a5f8daef574bf7f9b234374a9fd9e2f7c728e9386eba1fc21f3e2e62015ef"
+      },
+      "candidate_audit": {
+        "status": "PASS",
+        "c2_join": true,
+        "original_stop_law": true,
+        "tail_terminal_rest": true,
+        "terminal_velocity_mps": [
+          0.6153846153846078,
+          0.0,
+          0.0
+        ],
+        "main_and_tail_independently_covered": true
+      }
+    },
+    {
+      "id": "through-worker-late",
+      "status": "PASS",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-fallback-08ea7d2b9e974cd5a3a304c96c795efc\\through-worker-late\\flight\\estimated-nav-a1011f0d40f74cc680d3ffe8284dce74\\manifest.json",
+      "physical_status": "COMPLETED",
+      "samples": 102241,
+      "state_sha256": "58c0b564a58ca2ee59fcbb7ed38556ccc2fb6580c5ef4e170b8ab12d6cc1e0f2",
+      "sim_s": 102.241,
+      "wall_s": 110.40600000007544,
+      "rejections": [
+        {
+          "kind": "async_rejected",
+          "time_s": 59.120000000000005,
+          "request_id": "6ffc2efe27fc4d5b9b5f08e4667628e3",
+          "reason": "RESULT_DEADLINE",
+          "retained_certificate_sha256": "16d3c6b5e647a1362efddcbda766579b82e9efd70a117ad10efb9200919144a9",
+          "physics_steps_advanced": 100
+        }
+      ],
+      "numeric_file_sha256_equal_to_baseline": {
+        "samples.csv": "2bdf74e718cafa7a33e3e13a412ad744599b09b01ac051c5d6f9392ddd63997a",
+        "controls.jsonl": "90f050bcf62d78fa6c13f0ae46c85ba312fe989f1acd32aee39d60afe3b12f3f",
+        "depth.jsonl": "95fa758b07ebad17cf180061954ddc02358409a7d988ea221a5be7596388a870",
+        "front-depth.jsonl": "86fe3d2682c29dfb2e35bf60fd7770f1ff9c185a3b0b6cad51816b3c8a5fdc3c",
+        "estimation.jsonl": "74f7d11315871d7ce8a8784c3c9baf81f10d7e2ad8eb7cba6f2366997a81fff9",
+        "measurement-noise.jsonl": "ceaed97b41d9fdcecc20dce8d05d2c7e126c8a78f5b5e520acb10339e7740f4f",
+        "clearance.csv": "5d8901e6111b611bb952827d031c6eb788f73781e74eb17238a92a9bd6347cf0"
+      },
+      "front": {
+        "captured_frames": 833,
+        "released_frames": 833,
+        "release_delay_sim_s": [
+          0.029999999999986926,
+          0.030000000000001137
+        ],
+        "gate_age_sim_s": [
+          0.07000000000000028,
+          0.07000000000000028
+        ],
+        "outcomes": {
+          "MEASURED_FORWARD_PROBE": 1
+        },
+        "front_supported_active_commit_times_s": []
+      },
+      "controller_sources": {
+        "accepted_sources": {
+          "ESTIMATED": 10225
+        },
+        "truth_fallback_count": 0,
+        "independently_counted_control_records": 10225
+      },
+      "maximum_tracking_error_m": 0.020337806624100365,
+      "minimum_clearance_m": 1.4271696131354605,
+      "manifest_sha256": "b71ea8b88740436596f6e310e0ad77906c88f329677f8005c6d1186838f1da81",
+      "actual_worker_reply": {
+        "accepted": false,
+        "reason": "WORKER_DEADLINE",
+        "worker_wall_s": 0.16023479995783418,
+        "sha256": "c12eadcf61e9a5e5277142fcc36a3a944a6467eb93d3cfcb0542c59afff72f71"
+      }
+    }
+  ],
+  "verification": {
+    "unit_tests": {
+      "count": 3,
+      "status": "PASS",
+      "command": "python -m pytest tests/unit/test_through_fallback.py -q",
+      "output_origin": "Execution tool output before frozen flights:3passedin0.58s;final unused import removal changed formatting only."
+    },
+    "ruff": "PASS before formal flights",
+    "test_source_sha256": "d3a408fa5f382c842db30e0b5141fbc99298782a9723922241ef76cd038c3ea6",
+    "formal_runtime_or_config_changes_during_matrix": false
+  },
+  "verification_sha256": "161557b98d75770348c46631b4604bf50dae61cbb8cdef86abcab4fcbe74aad5",
+  "scope": "Known L1 and same noise seed, one optional moving-main/tail proposal rejected or late before initial activation. Complete-flight baseline equivalence. Not an after-first-through-chain rejection test, unseen forest, new speed tier or Unity qualification.",
+  "next": "Freeze two moving-main segments with certified full stop tails, correct replacement prefix/task-budget accounting, original measured-forward and new-hit gates, then validate real continuity and physical progress.",
+  "raw_records": "All raw data, full worker replies, source archives and previous failures retained locally. New raw data not uploaded or deleted."
+}

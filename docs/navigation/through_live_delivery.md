@@ -45,3 +45,5 @@ V1 是已经执行的历史冻结协议；审计修复后其依赖哈希保护�
 [原飞行协议](../../configs/autonomy/through_live_v1.json) · [补充审计协议](../../configs/autonomy/through_live_audit_v2.json) · [成功、失败与原始证据索引](../../results/autonomy/through_live_summary.json)
 
 全部原始记录、失败和源码归档继续保留本地；仅代码、协议、文档与紧凑索引推送 GitHub。本轮没有上传或删除原始数据。
+
+后续补充（2026-11-07）：[首次提案的实际拒绝和迟到回退](through_fallback_delivery.md)已完成三项完整飞行验证，七份数值记录与新基线完全相同；上述原始审计 FAIL 和补充审计结果仍保留。当前下一步是两个带速主段及其在役尾段的实际接续。
