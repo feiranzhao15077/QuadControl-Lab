@@ -372,3 +372,10 @@ tests/unit/test_through_live.py -text
 docs/navigation/through_live_delivery.md -text
 results/autonomy/through_live_summary.json -text
 tools/audit_through_live_repair.py -text
+
+# Full-flight moving-proposal refusal/late fallback comparison.
+tools/accept_through_fallback.py -text
+tools/audit_through_fallback.py -text
+tests/unit/test_through_fallback.py -text
+docs/navigation/through_fallback_delivery.md -text
+results/autonomy/through_fallback_summary.json -text

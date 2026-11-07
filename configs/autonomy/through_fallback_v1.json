@@ -1,0 +1,97 @@
+{
+  "protocol_id": "m5-through-fallback-v1",
+  "declared_before_flights": "2026-11-07",
+  "scope": "Fresh complete-flight disabled-proposal baseline, rejection of a fully certified moving-main/tail proposal and genuinely late worker. Same known L1 layout,20261021082 noise seed, original start/final goal, measured depth, estimated feedback, Python plant/time and all original flight/brake gates. No new trajectory capability or speed tier.",
+  "mission": {
+    "async_settings": {
+      "targets_enu_m": [
+        [
+          4.0,
+          -1.0,
+          2.5
+        ]
+      ],
+      "lead_physics_steps": 200,
+      "splice_fraction": 0.2,
+      "late_worker_delay_s": 0.16,
+      "fault_after_splices": 1,
+      "parallel_spans": true
+    },
+    "through_settings": {
+      "terminal_velocity_mps": [
+        0.6153846153846154,
+        0.0,
+        0.0
+      ],
+      "expected_stop_enu_m": [
+        5.0,
+        -1.0,
+        2.5
+      ],
+      "tail_fault_delay_s": 0.5
+    },
+    "certificate_settings": {
+      "limits": {
+        "speed_mps": 1.0,
+        "acceleration_mps2": 0.485,
+        "jerk_mps3": 0.99
+      },
+      "tracking_budget_m": 0.1,
+      "stop_distance_m": 2.05,
+      "stop_duration_s": 3.25,
+      "split_depth": 2,
+      "spatial_depth": 7
+    },
+    "protocol_id": "m5-through-fallback-v1"
+  },
+  "noise_seed": 20261021082,
+  "tasks": [
+    {
+      "id": "through-disabled-baseline",
+      "role": "disabled",
+      "expected_reasons": []
+    },
+    {
+      "id": "through-certified-proposal-rejected",
+      "role": "reject",
+      "expected_reasons": [
+        "INJECTED_ADMISSION_DENIAL"
+      ]
+    },
+    {
+      "id": "through-worker-late",
+      "role": "late",
+      "expected_reasons": [
+        "RESULT_DEADLINE",
+        "WORKER_DEADLINE"
+      ]
+    }
+  ],
+  "numeric_files": [
+    "samples.csv",
+    "controls.jsonl",
+    "depth.jsonl",
+    "front-depth.jsonl",
+    "estimation.jsonl",
+    "measurement-noise.jsonl",
+    "clearance.csv"
+  ],
+  "comparison_policy": "Both rejected and late flights must complete landing and equal the fresh disabled baseline in full physical state hash/count and every byte of all seven numeric files. Empty moving-reference log, no optional armed or activated curve. Request, actual parent refusal and actual complete worker reply retained. Rejected proposal must independently pass both main and tail certificates.",
+  "clock_policy": "Late role adds the existing160ms delay to the worker only, forcing original100ms result deadline. Physics does not wait or alter timestep. No deliberate load, retries or changed caps. All roles sequential and idle during timed flight.",
+  "failure_policy": "Each role once in order; stop at first failure, preserve raw/source/error and unrun IDs. Baseline has no proposal depth gate but every actual forward frame/release is verified, with no fabricated gates. All active attempts retain original fresh measured-forward admission. A changed retry requires a new identity. No threshold relaxation or overwriting historical failure.",
+  "dependencies": {
+    "navigation/through_live.py": "3d887ee672a289394d20de26c05211578740a29736a752cf1aa0d20d4574baa5",
+    "navigation/through_live_worker.py": "0fd3f3a5ba6ca60bdb6aa0831f4cdeb18652dc2a51a5d945df824e3d7f6197e9",
+    "navigation/through_runtime.py": "0c46694ac0cbe8089aeaf8061c21ea537752225a0f321ceeed544c3e97e75e65",
+    "navigation/through_curve.py": "0a363a84b39b8055a3451250498137101ead4ccc4ebea559796d29fefc9a0fec",
+    "navigation/async_curve.py": "7d2b9744d38baedc0fc0de8170feadb613e870a6f9bdbde48bc39daaa8080c21",
+    "navigation/async_curve_worker.py": "5265a10b361dc71f55d59fb4b88884973f8c4ab44b82d554d94c530ac23082b8",
+    "navigation/async_curve_spans.py": "1b35b3f5dba2ff5122b205ab90f1185cbc594939f4237483c303c7db9e15cc41",
+    "navigation/unit_attitude_ground.py": "4c953f740a80f1c3015704ee192ab09c7b3327982a1b19e4109b4178a5e2d18a",
+    "tools/accept_through_live.py": "c16cc9252272d747eb2ace39950e497ee713e7b31433621fd88a2d9b8073600e",
+    "tools/audit_through_live.py": "9a91c29885dcc7ef909b7178c5cba54670738431212d25e1408766dfe870cd70",
+    "tools/accept_through_fallback.py": "9f0339f0ccbedfdd53dd6ad3203ef96248d4926db5c0b15d8a80a4a579de3829",
+    "tools/audit_through_fallback.py": "91ccb0ed2ea457995a0d80dbfc8a0887f1051fd17b80b453d4ad7d12ea8f12fb",
+    "configs/autonomy/through_live_v1.json": "643071015bacb0c2428cfbbf9be35a229fb8289b029fe8227250e9b5841155f0"
+  }
+}
