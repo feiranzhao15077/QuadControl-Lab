@@ -1,0 +1,72 @@
+{
+  "protocol_id": "m5-single-through-live-v1",
+  "declared_before_flights": "2026-11-07",
+  "scope": "One moving main endpoint plus independently certified original standard-stop tail; real estimated-feedback L1 takeoff, tail, lattice recovery and original goal landing. No multi-through chain, new speed tier, unseen layout or Unity claim.",
+  "roles": [
+    "nominal",
+    "stale_tail"
+  ],
+  "async_settings": {
+    "targets_enu_m": [
+      [
+        4.0,
+        -1.0,
+        2.5
+      ]
+    ],
+    "lead_physics_steps": 200,
+    "splice_fraction": 0.2,
+    "late_worker_delay_s": 0.16,
+    "fault_after_splices": 1,
+    "parallel_spans": true
+  },
+  "through_settings": {
+    "terminal_velocity_mps": [
+      0.6153846153846154,
+      0.0,
+      0.0
+    ],
+    "expected_stop_enu_m": [
+      5.0,
+      -1.0,
+      2.5
+    ],
+    "tail_fault_delay_s": 0.5
+  },
+  "certificate_settings": {
+    "limits": {
+      "speed_mps": 1.0,
+      "acceleration_mps2": 0.485,
+      "jerk_mps3": 0.99
+    },
+    "tracking_budget_m": 0.1,
+    "stop_distance_m": 2.05,
+    "stop_duration_s": 3.25,
+    "split_depth": 2,
+    "spatial_depth": 7
+  },
+  "gates": {
+    "minimum_physical_speed_at_tail_mps": 0.5,
+    "minimum_tail_fault_entry_speed_mps": 0.45,
+    "maximum_tracking_error_m": 0.1,
+    "maximum_planning_service_wall_s": 0.1,
+    "minimum_surface_clearance_m": 0.25
+  },
+  "terminal_policy": "The unchanged3.25s standard stop from zero terminal acceleration moves by1.625*8/13=1m, ending on the existing0.5m recovery lattice. No snapping, state reset, new goal or planner lattice relaxation. Both main and full tail/all-time stop families must pass before activation.",
+  "clock_policy": "Original1ms Python physics,200-step future join, estimated feedback and measured observation maps. One warmed coordinator/four warmed certifiers. Entire snapshot-to-arm and accumulated postarm/activation service <100ms; future simulation waiting reported separately. Actual control-selected reference logged before existing lag feedforward, controller acceleration logged separately.",
+  "failure_policy": "Each frozen role once in order; stop at first failure, retain source, all raw/partial records and unrun roles. No changes during flights, no cap relaxation, seed replacement or endpoint edits. Any changed retry gets a new protocol identity. Rejection/late actual physical coverage remains a later qualification; inherited checks and synthetic tests are not claimed as that flight coverage.",
+  "dependencies": {
+    "navigation/through_live.py": "3d887ee672a289394d20de26c05211578740a29736a752cf1aa0d20d4574baa5",
+    "navigation/through_live_worker.py": "0fd3f3a5ba6ca60bdb6aa0831f4cdeb18652dc2a51a5d945df824e3d7f6197e9",
+    "navigation/through_runtime.py": "0c46694ac0cbe8089aeaf8061c21ea537752225a0f321ceeed544c3e97e75e65",
+    "navigation/through_curve.py": "0a363a84b39b8055a3451250498137101ead4ccc4ebea559796d29fefc9a0fec",
+    "navigation/async_curve.py": "7d2b9744d38baedc0fc0de8170feadb613e870a6f9bdbde48bc39daaa8080c21",
+    "navigation/async_curve_spans.py": "1b35b3f5dba2ff5122b205ab90f1185cbc594939f4237483c303c7db9e15cc41",
+    "navigation/async_curve_worker.py": "5265a10b361dc71f55d59fb4b88884973f8c4ab44b82d554d94c530ac23082b8",
+    "tools/audit_through_live.py": "04bb5ab3c8acbfcfb9a0ca3364d9eb3ead8128b65aa1e4b5681d5b7a53679b6d",
+    "tools/accept_through_live.py": "c16cc9252272d747eb2ace39950e497ee713e7b31433621fd88a2d9b8073600e",
+    "navigation/unit_attitude_ground.py": "4c953f740a80f1c3015704ee192ab09c7b3327982a1b19e4109b4178a5e2d18a",
+    "configs/autonomy/curve_speed_100_sparse_original_start_v1.json": "ec2ca0377d7aff0e9459b8d6dd7ff849c81aaadf85f745a2b454d1b8cad74df4",
+    "configs/autonomy/async_curve_v7.json": "3b5ad383ca0a3d4324ab012869cb24916109912ba3d46701624212c6971e3e33"
+  }
+}

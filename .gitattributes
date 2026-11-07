@@ -363,3 +363,11 @@ tools/accept_through_runtime.py -text
 tests/unit/test_through_runtime.py -text
 docs/navigation/through_runtime_delivery.md -text
 results/autonomy/through_runtime_summary.json -text
+
+# Explicit single moving-endpoint closed loop; retain legacy entries.
+navigation/through_live*.py -text
+tools/accept_through_live.py -text
+tools/audit_through_live.py -text
+tests/unit/test_through_live.py -text
+docs/navigation/through_live_delivery.md -text
+results/autonomy/through_live_summary.json -text
