@@ -24,7 +24,7 @@ from tools.audit_curve_certificate import restrict_matrix
 from tools.audit_through_curve import verify
 
 
-def audit(path, spec, role):
+def audit(path, spec, role, *, require_continuous_bridge=True):
     m = read(path)
     protocol = m["known_map_protocol"]
     assert protocol["through_live"]["settings"] == spec["through_settings"]
@@ -217,7 +217,8 @@ def audit(path, spec, role):
     return {"status": "PASS", "active_splices": len(commits),
             "commit_times_s": [c["time_s"] for c in commits],
             "services_s": [c["planning_wall_s"] for c in commits],
-            "motion_window": moving_window(states, commits),
+            "motion_window": moving_window(
+                states, commits, require_bridge=require_continuous_bridge),
             "manifest": str(path), "physical_status": m["status"],
             "samples": m["sample_count"], "sim_s": m["sample_count"] * .001,
             "wall_s": m["elapsed_wall_s"], "tail_boundary_physical_speed_mps": speed,
@@ -252,7 +253,7 @@ def audit_sources(path, manifest):
             "independently_counted_control_records": sum(actual.values())}
 
 
-def moving_window(states, commits):
+def moving_window(states, commits, *, require_bridge=True):
     start = commits[0]["time_s"]
     final = commits[-1]["proof"]
     window = states[(states[:, 0] >= start) & (states[:, 0] <= final["start_s"]
@@ -261,11 +262,15 @@ def moving_window(states, commits):
     slow = np.flatnonzero(speeds < .6)
     if len(slow):
         window, speeds = window[:slow[0]], speeds[:slow[0]]
-    assert len(window) > 1 and window[-1, 0] >= commits[-1]["time_s"] + .3
+    assert len(window) > 1
+    bridge = bool(window[-1, 0] >= commits[-1]["time_s"] + .3)
+    if require_bridge:
+        assert bridge, "Physical >=0.6m/s window does not bridge the second commit +0.3s"
     vectors = window[:, 1:3]
     angle = np.degrees(np.arccos(np.clip(vectors @ vectors[0] / (
         np.linalg.norm(vectors, axis=1) * np.linalg.norm(vectors[0])), -1., 1.)))
     return {"start_s": float(window[0, 0]), "end_s": float(window[-1, 0]),
+            "bridges_last_commit_plus_0_3_s": bridge,
             "duration_s": float(window[-1, 0] - window[0, 0]),
             "minimum_physical_speed_mps": float(speeds.min()),
             "maximum_heading_change_deg": float(angle.max())}

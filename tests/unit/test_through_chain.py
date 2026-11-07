@@ -74,6 +74,7 @@ def test_only_eligible_active_main_can_request_one_following_segment(role, phase
                           "targets_enu_m": [[1.5, 1., 2.5], [3., 1., 2.5]]}
     nav.continuous = {"minimum_remaining_s": .5, "maximum_lookahead_m": 3.75}
     nav.transaction, nav.attempted_segment = None, None
+    nav.chain_defer = None
     nav.async_control_boundaries = nav.rolling_attempts = 0
     nav.ingest = lambda *args: None
     nav.event = lambda event: None

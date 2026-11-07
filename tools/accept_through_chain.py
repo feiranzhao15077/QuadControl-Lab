@@ -36,15 +36,16 @@ def make_mission(spec, role):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-root", type=Path, required=True)
+    parser.add_argument("--protocol", type=Path, default=SPEC)
     args = parser.parse_args()
     for key in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
         assert os.environ.get(key) == "1"
-    spec = read(SPEC)
+    spec = read(args.protocol)
     for name, digest in spec["dependencies"].items():
         assert sha(ROOT / name) == digest, name
     output = args.output_root / ("through-chain-" + uuid.uuid4().hex)
     output.mkdir()
-    (output / "protocol.json").write_bytes(SPEC.read_bytes())
+    (output / "protocol.json").write_bytes(args.protocol.read_bytes())
     write(output / "source.json", source_snapshot(ROOT, output / "source.zip"))
     print(output, flush=True)
     results = []
@@ -64,7 +65,11 @@ def main():
             finally:
                 mission.navigator.close()
             (path,) = (folder / "flight").glob("*/manifest.json")
-            result = audit(path, spec, role)
+            reporting = spec.get("report_components_before_continuity", False)
+            result = audit(path, spec, role, require_continuous_bridge=not reporting)
+            if reporting:
+                from tools.audit_through_defer import audit_defer
+                result["bounded_tracking_defer"] = audit_defer(path, spec)
             result["moving_progress"] = moving_metrics(
                 path, result["motion_window"], spec["async_settings"]["targets_enu_m"][-1])
             write(folder / "component-audit.json", result)
@@ -75,6 +80,14 @@ def main():
                     path, baseline, spec["numeric_files"])
             else:
                 performance = {**result["moving_progress"], **result["motion_window"]}
+                if reporting:
+                    verdicts = {key: {"actual": performance[key], "floor": floor,
+                                      "passed": performance[key] >= floor}
+                                for key, floor in spec["performance_gates"].items()}
+                    verdicts["continuous_bridge"] = {
+                        "passed": performance["bridges_last_commit_plus_0_3_s"]}
+                    write(folder / "performance-audit.json", verdicts)
+                    assert all(v["passed"] for v in verdicts.values()), verdicts
                 for key, floor in spec["performance_gates"].items():
                     assert performance[key] >= floor, (key, performance[key], floor)
         except BaseException:

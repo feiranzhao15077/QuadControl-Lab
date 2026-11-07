@@ -35,6 +35,7 @@ class ThroughChainNavigator(ThroughLiveNavigator):
     def __init__(self, *args, chain_settings, chain_role, **kwargs):
         super().__init__(*args, **kwargs)
         self.chain_settings, self.chain_role = chain_settings, chain_role
+        self.chain_defer = None
 
     def control(self, step, state, source):
         if self.active_splices == 0 or not isinstance(self.plan, ThroughRuntimePlan):
@@ -50,6 +51,15 @@ class ThroughChainNavigator(ThroughLiveNavigator):
             return
         if self.attempted_segment is segment:
             return
+        if self.chain_defer is not None:
+            waiting, began = self.chain_defer
+            if waiting is not segment:
+                self.chain_defer = None
+            elif step.time_s - began > self.chain_settings["maximum_tracking_defer_s"] + 1e-10:
+                self.event({"kind": "through_chain_defer_expired", "time_s": step.time_s,
+                            "first_eligible_s": began, "reason": "BOUNDED_TRACKING_WAIT"})
+                self.attempted_segment, self.chain_defer = segment, None
+                return
         join_s = (step.step_index + self.async_settings["lead_physics_steps"]) * step.dt_physics_s
         target = np.array(self.async_settings["targets_enu_m"][self.active_splices])
         future = segment.evaluate(join_s)
@@ -59,6 +69,22 @@ class ThroughChainNavigator(ThroughLiveNavigator):
                 or np.linalg.norm(delta) > self.continuous["maximum_lookahead_m"]
                 or delta @ future.velocity_ref_world_mps <= 0):
             return
+        if self.chain_settings.get("maximum_tracking_defer_s") is not None:
+            if not self._tracking(state, reference):
+                if self.chain_defer is None:
+                    self.chain_defer = segment, step.time_s
+                    self.event({"kind": "through_chain_tracking_deferred", "time_s": step.time_s,
+                                "reason": "TRACKING", "source": source,
+                                "retained_certificate_sha256":
+                                    self.active_curve_proof["certificate_sha256"],
+                                "maximum_defer_s": self.chain_settings["maximum_tracking_defer_s"]})
+                return
+            if self.chain_defer is not None:
+                self.event({"kind": "through_chain_tracking_ready", "time_s": step.time_s,
+                            "first_eligible_s": self.chain_defer[1], "source": source})
+                self.chain_defer = None
+        # Only a real admission attempt consumes this main's opportunity. A failed
+        # forward gate, worker result or activation still remains a one-shot attempt.
         self.attempted_segment = segment
         self.rolling_attempts += 1
         self.event({"kind": "through_chain_request_trigger", "time_s": step.time_s,
@@ -172,6 +198,9 @@ class ThroughChainMission(ThroughLiveMission):
                 or len(chain_settings["stop_points_enu_m"]) != 2
                 or chain_settings["minimum_ownership_s"] < .01):
             raise ValueError("Invalid two-moving-main settings")
+        defer = chain_settings.get("maximum_tracking_defer_s")
+        if defer is not None and (not np.isfinite(defer) or defer <= 0):
+            raise ValueError("Tracking defer must have a finite positive bound")
         super().__init__(*args, role="nominal", **kwargs)
         old = self.navigator
         try:

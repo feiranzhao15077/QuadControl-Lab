@@ -389,3 +389,10 @@ tests/unit/test_through_chain.py -text
 docs/navigation/through_chain_delivery.md -text
 results/autonomy/through_chain_summary.json -text
 docs/navigation/through_chain_astra_handoff.md -text
+
+# Bounded tracking deferral; retain the original failed V1 protocol.
+tools/screen_through_defer.py -text
+tools/audit_through_defer.py -text
+tests/unit/test_through_defer.py -text
+docs/navigation/through_defer_delivery.md -text
+results/autonomy/through_defer_summary.json -text
