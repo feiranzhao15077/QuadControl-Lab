@@ -1,0 +1,162 @@
+{
+  "schema": "quadcontrol.through-runtime.delivery.v1",
+  "date": "2026-11-07",
+  "status": "PASS_DISPATCH_REPLAY_ONLY",
+  "artifact_root": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-runtime-00d50296cb544f77a31b11a317f80326",
+  "protocol_sha256": "f62c4a45e31e0d818b2009fd09e8cb84f27a66db5d609d4791c1440b1f42856f",
+  "source_json_sha256": "4c96ce2862c5293641d7513da83f9a563a6a80d3f9217ee7faa76e12db0efede",
+  "source_zip_sha256": "a6c093f596adb1d78f6f12e6e415c1c5835134c03077da0d8adf92a48ac5c04f",
+  "result_sha256": "15a99a1a0fa68eda9e318b9c18bd852505e6c39fb42cd4d67168fa9cb12c5cd7",
+  "results": [
+    {
+      "status": "PASS_DISPATCH_REPLAY_ONLY",
+      "rows": 7755,
+      "independent_pva_max_absolute_error": 7.105427357601002e-15,
+      "variants": [
+        {
+          "role": "rejected",
+          "status": "PASS",
+          "reference_max_absolute_difference": 0.0,
+          "total_charge_m": 4.576205471093102
+        },
+        {
+          "role": "late",
+          "status": "PASS",
+          "reference_max_absolute_difference": 0.0,
+          "total_charge_m": 4.576205471093102
+        },
+        {
+          "role": "accepted",
+          "status": "PASS",
+          "reference_max_absolute_difference": 7.105427357601002e-15,
+          "total_charge_m": 3.8143886269921046
+        }
+      ],
+      "fault_dispatches": [
+        "main",
+        "boundary",
+        "tail",
+        "hold"
+      ]
+    },
+    {
+      "status": "PASS_DISPATCH_REPLAY_ONLY",
+      "rows": 8005,
+      "independent_pva_max_absolute_error": 1.7763568394002505e-14,
+      "variants": [
+        {
+          "role": "rejected",
+          "status": "PASS",
+          "reference_max_absolute_difference": 0.0,
+          "total_charge_m": 4.882157326579836
+        },
+        {
+          "role": "late",
+          "status": "PASS",
+          "reference_max_absolute_difference": 0.0,
+          "total_charge_m": 4.882157326579836
+        },
+        {
+          "role": "accepted",
+          "status": "PASS",
+          "reference_max_absolute_difference": 1.7763568394002505e-14,
+          "total_charge_m": 4.247769591113426
+        }
+      ],
+      "fault_dispatches": [
+        "main",
+        "boundary",
+        "tail",
+        "hold"
+      ]
+    },
+    {
+      "status": "PASS_DISPATCH_REPLAY_ONLY",
+      "rows": 7755,
+      "independent_pva_max_absolute_error": 1.4210854715202004e-14,
+      "variants": [
+        {
+          "role": "rejected",
+          "status": "PASS",
+          "reference_max_absolute_difference": 0.0,
+          "total_charge_m": 4.234532551550029
+        },
+        {
+          "role": "late",
+          "status": "PASS",
+          "reference_max_absolute_difference": 0.0,
+          "total_charge_m": 4.234532551550029
+        },
+        {
+          "role": "accepted",
+          "status": "PASS",
+          "reference_max_absolute_difference": 1.4210854715202004e-14,
+          "total_charge_m": 3.602138346511274
+        }
+      ],
+      "fault_dispatches": [
+        "main",
+        "boundary",
+        "tail",
+        "hold"
+      ]
+    },
+    {
+      "status": "PASS_DISPATCH_REPLAY_ONLY",
+      "rows": 7755,
+      "independent_pva_max_absolute_error": 7.993605777301127e-15,
+      "variants": [
+        {
+          "role": "rejected",
+          "status": "PASS",
+          "reference_max_absolute_difference": 0.0,
+          "total_charge_m": 3.948361183340323
+        },
+        {
+          "role": "late",
+          "status": "PASS",
+          "reference_max_absolute_difference": 0.0,
+          "total_charge_m": 3.948361183340323
+        },
+        {
+          "role": "accepted",
+          "status": "PASS",
+          "reference_max_absolute_difference": 7.105427357601002e-15,
+          "total_charge_m": 3.677213970311692
+        }
+      ],
+      "fault_dispatches": [
+        "main",
+        "boundary",
+        "tail",
+        "hold"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "PASS",
+    "unit_tests": 25,
+    "unit_log": "unit-tests.txt",
+    "ruff_log": "ruff.txt",
+    "test_source_sha256": {
+      "test_through_runtime.py": "7907bac19ddd913b1dca5bfe86f3f04750b8a867761d3d9a855a755a77c246de",
+      "test_through_curve.py": "0b9469b816854874b7c3b96cabef1e4f2c43f13cb3fd8e98c6ee060c434c84d2",
+      "test_curve_mission.py": "1b8045b31b42d5fbe4b3703ce34584d173f9ca84b44adefb22d2e8ee5070dbdc"
+    },
+    "note": "Standard source_snapshot excludes tests; final test sources retained separately. Runtime/config sources unchanged after formal replay."
+  },
+  "verification_sha256": "3a0a3a5ba76a8182ebc658430aebb247990291d6c536b0075388c40793bb5431",
+  "scope_limits": [
+    "Offline1ms reference queries, not physical simulation samples.",
+    "Accepted cutover is an equivalent original quintic suffix, not new trajectory performance.",
+    "Fault inputs in this harness are explicit logical fixtures; no physical stop/hover claim.",
+    "Wall-clock boundary tests use controlled clocks; full100ms service, current/activation depth gates and tracking are unqualified.",
+    "No mission, existing navigator or Unity entry selects this runtime yet."
+  ],
+  "next_required": [
+    "Integrate into separately identified opt-in estimated-feedback mission without bypassing current/activation depth and new-hit checks.",
+    "Produce and arm main+tail proofs within original full service budget, reserving both main and tail task distance.",
+    "Freeze and run nominal, rejection, late/missed join and stale-depth fault-in-tail physical missions before broader coverage or Unity."
+  ],
+  "raw_records": "Retained locally; no raw upload or deletion."
+}

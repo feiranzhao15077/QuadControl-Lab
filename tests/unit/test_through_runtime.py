@@ -191,3 +191,22 @@ def test_invalid_tail_binding_cannot_authorize_a_fault_stop():
                             velocity_world_mps=ref.velocity_ref_world_mps)
     with pytest.raises(MissionTerminated, match="THROUGH_CERTIFICATE_BINDING"):
         c.begin_stop(SimpleNamespace(time_s=16., step_index=16000), state, "DEPTH_STALE")
+
+
+def test_fault_cancels_armed_replacement_and_admission_cannot_be_bypassed():
+    with pytest.raises(TypeError, match="independent"):
+        VerifiedThroughLeg()
+    plan, nav, events, _ = setup()
+    original = plan.leg
+    assert arm(plan, suffix(plan, 14.))
+    c = ThroughRuntimeCoordinator(nav, {"stop_duration_s": 3.25},
+                                  plan.leg.main.start_m.copy(), 0.)
+    c.segment, c.state = None, "NAVIGATE"
+    _, ref = plan.at(12.)
+    state = SimpleNamespace(position_world_m=ref.position_ref_world_m,
+                            velocity_world_mps=ref.velocity_ref_world_mps)
+    c.begin_stop(SimpleNamespace(time_s=12., step_index=12000), state, "DEPTH_STALE")
+    assert plan.pending is None
+    assert any(e.get("reason") == "MISSION_FAULT" for e in events)
+    plan.at(14.)
+    assert plan.leg is original
