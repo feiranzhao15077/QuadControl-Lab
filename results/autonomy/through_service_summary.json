@@ -1,0 +1,552 @@
+{
+  "schema": "quadcontrol.through-service.delivery.v1",
+  "date": "2026-11-07",
+  "status": "PASS_TWO_MAIN_SAFETY_AND_TIMING_COMPONENTS_FAIL_ORIGINAL_PERFORMANCE",
+  "overall_status": "FAIL",
+  "flight_source_commit": "587f8ef",
+  "artifact_root": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-aae4d6b28deb4ce5a119759c2510ec55",
+  "sha256": {
+    "protocol.json": "f27f658838d83bdab027677a5e4836dd629e53a058276281a5ffa912a2d6e66c",
+    "source.zip": "82759bac43dab827df1649a97223529dd2045af264c8ca22caa1905967728f39",
+    "result.json": "f15ca43e1a2df9956dfc21a42005f636633d5336d8960079d3cb8c9a7a743591",
+    "nominal/component-audit.json": "066c42702240a8d60269a9ad931ad406aac45559d698ca1402c46df7b8a78cfc",
+    "nominal/performance-audit.json": "1b64ef75045444e493aee8285d9f3aa307f420ad8c4a37453ae0b9d4afdb6f34"
+  },
+  "components": {
+    "status": "PASS",
+    "active_splices": 2,
+    "commit_times_s": [
+      59.22,
+      61.58
+    ],
+    "services_s": [
+      0.08496320014819503,
+      0.08598509978037328
+    ],
+    "motion_window": {
+      "start_s": 59.22,
+      "end_s": 66.092,
+      "bridges_last_commit_plus_0_3_s": true,
+      "duration_s": 6.872,
+      "minimum_physical_speed_mps": 0.6000401869644936,
+      "maximum_heading_change_deg": 49.53898866681918
+    },
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-aae4d6b28deb4ce5a119759c2510ec55\\nominal\\flight\\estimated-nav-e238951091a244cfa7c3678d39a9e65b\\manifest.json",
+    "physical_status": "COMPLETED",
+    "samples": 130101,
+    "sim_s": 130.101,
+    "wall_s": 139.21900000004098,
+    "tail_boundary_physical_speed_mps": 0.6069236128601502,
+    "selected_reference_records": 986,
+    "independent_main_tail_tracking_max_m": 0.040680079631561554,
+    "planning_service_s": 0.08598509978037328,
+    "tail_start_s": 65.83,
+    "metrics": {
+      "tracking_rms_m": 0.00838009081542489,
+      "tracking_max_m": 0.04068007963156175,
+      "maximum_speed_mps": 0.975020604036993,
+      "maximum_airborne_acceleration_mps2": 0.46321009980793554,
+      "maximum_tilt_deg": 2.7054727065168054,
+      "maximum_attitude_error_deg": 2.7613645549796715,
+      "maximum_pad_penetration_m": 0.0019613299999999972,
+      "landing_contact_speed_mps": 0.03498941669491556,
+      "maximum_continuous_saturation_s": 0.0,
+      "allocation_failures": 0,
+      "reference_speed_mps": 0.967741935483871,
+      "reference_acceleration_mps2": 0.4460280775101745,
+      "reference_jerk_mps3": 0.9855351646742101,
+      "arrival_error_m": 0.0066173519697924656,
+      "arrival_speed_mps": 0.007240588374018181,
+      "hover_tail_rms_m": 0.006021620020725203,
+      "estimate_position_max_m": 0.008874214669250953,
+      "estimate_velocity_max_mps": 0.012532049545131754,
+      "estimate_attitude_max_deg": 0.11393904671830139,
+      "estimate_angular_velocity_max_radps": 0.003478122766674534,
+      "estimate_position_rms_m": 0.002442451676905687,
+      "estimate_velocity_rms_mps": 0.0027088363183036157,
+      "estimate_attitude_rms_deg": 0.011658715006768199,
+      "quaternion_norm_error": 1.1102230246251565e-16,
+      "invalid_consumer_acceptances": 0,
+      "truth_fallback_count": 0,
+      "landing_final_rotor_speed_radps": 0.009963623423141728,
+      "landing_missing_contact_pads": 0
+    },
+    "certified_tail_fault_stop": null,
+    "controller_sources": {
+      "accepted_sources": {
+        "ESTIMATED": 13011
+      },
+      "truth_fallback_count": 0,
+      "independently_counted_control_records": 13011
+    },
+    "front": {
+      "captured_frames": 1233,
+      "released_frames": 1233,
+      "release_delay_sim_s": [
+        0.029999999999986926,
+        0.030000000000001137
+      ],
+      "gate_age_sim_s": [
+        0.02999999999999403,
+        0.07000000000000028
+      ],
+      "outcomes": {
+        "MEASURED_FORWARD_PROBE": 4
+      },
+      "front_supported_active_commit_times_s": [
+        59.22,
+        61.58
+      ]
+    },
+    "bounded_tracking_defer": {
+      "status": "PASS",
+      "first_eligible_s": 60.34,
+      "request_s": 61.38,
+      "waiting_s": 1.0399999999999991,
+      "precommit_numeric_rows_equal": 61579,
+      "baseline_manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-2b4cf311674c46c095ab0a42490ddff5\\baseline\\flight\\estimated-nav-f65cdf1a452545338945e0cb1051cd17\\manifest.json",
+      "actual_second_join_s": 61.58
+    },
+    "moving_progress": {
+      "sampled_arc_length_m": 5.060983017906013,
+      "mean_physical_speed_mps": 0.7364643506848098,
+      "net_progress_toward_final_proposal_m": 4.791679302186968
+    }
+  },
+  "performance": {
+    "duration_s": {
+      "actual": 6.872,
+      "floor": 6.0,
+      "passed": true
+    },
+    "sampled_arc_length_m": {
+      "actual": 5.060983017906013,
+      "floor": 5.346150404853052,
+      "passed": false
+    },
+    "mean_physical_speed_mps": {
+      "actual": 0.7364643506848098,
+      "floor": 0.85,
+      "passed": false
+    },
+    "net_progress_toward_final_proposal_m": {
+      "actual": 4.791679302186968,
+      "floor": 4.984639574368922,
+      "passed": false
+    },
+    "maximum_heading_change_deg": {
+      "actual": 49.53898866681918,
+      "floor": 30.0,
+      "passed": true
+    },
+    "continuous_bridge": {
+      "passed": true
+    }
+  },
+  "service_timing": [
+    {
+      "time_s": 59.09,
+      "raw": {
+        "kind": "through_service_timing",
+        "time_s": 59.09,
+        "request_id": "f1d7d5122acb412abf81264daaa05a3e",
+        "child_enter_wall": 1040591.264729,
+        "child_exit_wall": 1040591.3018691,
+        "parent_delivery_wall": 1040591.3113376,
+        "owner_poll_wall": 1040591.3162512,
+        "request_started_wall": 1040591.242119,
+        "worker_wall_s": 0.03692430001683533,
+        "armed_wall": 1040591.3227829
+      },
+      "derived": {
+        "request_to_child_ms": 22.610000101849437,
+        "child_elapsed_ms": 37.140099913813174,
+        "child_to_parent_ms": 9.468500036746264,
+        "owner_poll_wait_ms": 4.913600045256317,
+        "parent_admission_ms": 6.531699909828603
+      }
+    },
+    {
+      "time_s": 61.43,
+      "raw": {
+        "kind": "through_service_timing",
+        "time_s": 61.43,
+        "request_id": "f5341805b3064a1896d55f7bf71e7aaf",
+        "child_enter_wall": 1040594.0762836,
+        "child_exit_wall": 1040594.1125525,
+        "parent_delivery_wall": 1040594.1277629,
+        "owner_poll_wall": 1040594.1286136,
+        "request_started_wall": 1040594.0573857,
+        "worker_wall_s": 0.03599369991570711,
+        "armed_wall": 1040594.1357993
+      },
+      "derived": {
+        "request_to_child_ms": 18.897899892181158,
+        "child_elapsed_ms": 36.268900032155216,
+        "child_to_parent_ms": 15.210399986244738,
+        "owner_poll_wait_ms": 0.8507000748068094,
+        "parent_admission_ms": 7.1857000002637506
+      }
+    }
+  ],
+  "offline_profiles": [
+    {
+      "artifact_root": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-service-profile-040a565d3e764290a78f464834a009f1",
+      "status": "FAIL_DIAGNOSTIC_ASSERTION",
+      "result_sha256": "64ae2e46089ab9e3a42973a7b501fbc60c6e9df2a6633f3d35ae99d902058952",
+      "source_zip_sha256": "2b556a9f75a832a33fa172f4664fe6baa8e122a1c62f2e92d0e4b897f01a9b45"
+    },
+    {
+      "artifact_root": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-service-profile-af4eee638f5a44e983d4fb689084ce23",
+      "status": "DIAGNOSTIC_ONLY",
+      "result_sha256": "d42114888dd93f2396fff5eb8c5190cf7e9f908bbe55431e21f2a420f916e814",
+      "source_zip_sha256": "4203c41a59ca6ad487ac487d1545eeebde23d2c8fd39ccc661bb373ea3712877",
+      "trials": [
+        {
+          "capture_map_s": 0.0008019000524654984,
+          "request_pickle_s": 2.6700086891651154e-05,
+          "request_write_s": 0.0006155000301077962,
+          "child_enter_wall": 1040185.295825,
+          "child_exit_wall": 1040185.3380542,
+          "restore_map": 0.0023195999674499035,
+          "plan_path": 0.00185629993211478,
+          "proof_rounds_s": [
+            0.019873599987477064,
+            0.010764200007542968
+          ],
+          "dispatch_to_child_s": 0.00040490005630999804,
+          "child_to_parent_s": 0.0010788999497890472,
+          "worker_s": 0.041976300068199635,
+          "parent_admission_s": 0.004335499950684607,
+          "runtime_construction_s": 0.002702199970372021,
+          "offline_total_s": 0.05328039999585599,
+          "certificate_sha256": "47fd0389533002fb3abbe95d3cac7889c76f73df19705324961ca323d5267641"
+        },
+        {
+          "capture_map_s": 0.0009068000363186002,
+          "request_pickle_s": 2.4700071662664413e-05,
+          "request_write_s": 0.0005162999732419848,
+          "child_enter_wall": 1040185.3491199,
+          "child_exit_wall": 1040185.3843497,
+          "restore_map": 0.0008718000026419759,
+          "plan_path": 0.0005943999858573079,
+          "proof_rounds_s": [
+            0.01688740006648004,
+            0.010339600034058094
+          ],
+          "dispatch_to_child_s": 0.00041310000233352184,
+          "child_to_parent_s": 0.0008280000183731318,
+          "worker_s": 0.03490650001913309,
+          "parent_admission_s": 0.0036895000375807285,
+          "runtime_construction_s": 0.002838800079189241,
+          "offline_total_s": 0.04522920004092157,
+          "certificate_sha256": "47fd0389533002fb3abbe95d3cac7889c76f73df19705324961ca323d5267641"
+        },
+        {
+          "capture_map_s": 0.000811200006864965,
+          "request_pickle_s": 2.5399960577487946e-05,
+          "request_write_s": 0.0006550000980496407,
+          "child_enter_wall": 1040185.3944377,
+          "child_exit_wall": 1040185.4285385,
+          "restore_map": 0.0008046000730246305,
+          "plan_path": 0.0005350999999791384,
+          "proof_rounds_s": [
+            0.01655990001745522,
+            0.009690199978649616
+          ],
+          "dispatch_to_child_s": 0.00045510008931159973,
+          "child_to_parent_s": 0.0007097000489011407,
+          "worker_s": 0.0338269000640139,
+          "parent_admission_s": 0.004711699904873967,
+          "runtime_construction_s": 0.0026596999960020185,
+          "offline_total_s": 0.04501000000163913,
+          "certificate_sha256": "47fd0389533002fb3abbe95d3cac7889c76f73df19705324961ca323d5267641"
+        }
+      ],
+      "median_worker_s": {
+        "False": 0.03490650001913309
+      }
+    },
+    {
+      "artifact_root": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-service-profile-1460550b9b3d48d3ad8511e5fa163697",
+      "status": "DIAGNOSTIC_ONLY",
+      "result_sha256": "56c19f785d4f60fb45cec7bdc5ba16aeda5379f208d12c2deea6de13bf89adcd",
+      "source_zip_sha256": "5de125a4ab8ceaa7cb232ba8c281b4b4b793ec829d043225c92e674a8df5db8f",
+      "trials": [
+        {
+          "paired": false,
+          "capture_map_s": 0.000799400033429265,
+          "request_pickle_s": 2.8499984182417393e-05,
+          "request_write_s": 0.0005787999834865332,
+          "child_enter_wall": 1040408.6031041,
+          "child_exit_wall": 1040408.6427193,
+          "restore_map": 0.002103199949488044,
+          "plan_path": 0.0006587000098079443,
+          "proof_rounds_s": [
+            0.01854239997919649,
+            0.010800299933180213
+          ],
+          "dispatch_to_child_s": 0.000609499984420836,
+          "child_to_parent_s": 0.0008523999713361263,
+          "worker_s": 0.03935549990274012,
+          "parent_admission_s": 0.004148700041696429,
+          "runtime_construction_s": 0.0026317000156268477,
+          "offline_total_s": 0.05028460000175983,
+          "certificate_sha256": "47fd0389533002fb3abbe95d3cac7889c76f73df19705324961ca323d5267641"
+        },
+        {
+          "paired": true,
+          "capture_map_s": 0.0009417000692337751,
+          "request_pickle_s": 2.619996666908264e-05,
+          "request_write_s": 0.0006137000164017081,
+          "child_enter_wall": 1040408.6534475,
+          "child_exit_wall": 1040408.686217,
+          "restore_map": 0.0010893000289797783,
+          "plan_path": 0.0005714999279007316,
+          "proof_rounds_s": [
+            0.024232600000686944
+          ],
+          "dispatch_to_child_s": 0.0004906000103801489,
+          "child_to_parent_s": 0.0009341000113636255,
+          "worker_s": 0.032384200021624565,
+          "parent_admission_s": 0.0036651999689638615,
+          "runtime_construction_s": 0.002743300050497055,
+          "offline_total_s": 0.043075700057670474,
+          "certificate_sha256": "47fd0389533002fb3abbe95d3cac7889c76f73df19705324961ca323d5267641"
+        },
+        {
+          "paired": false,
+          "capture_map_s": 0.0007796999998390675,
+          "request_pickle_s": 2.4700071662664413e-05,
+          "request_write_s": 0.00056900002527982,
+          "child_enter_wall": 1040408.696302,
+          "child_exit_wall": 1040408.7351287,
+          "restore_map": 0.000867399969138205,
+          "plan_path": 0.0005511000053957105,
+          "proof_rounds_s": [
+            0.0171703000087291,
+            0.013878799974918365
+          ],
+          "dispatch_to_child_s": 0.00047690002247691154,
+          "child_to_parent_s": 0.0008270000107586384,
+          "worker_s": 0.038561100023798645,
+          "parent_admission_s": 0.004086399916559458,
+          "runtime_construction_s": 0.0026952000334858894,
+          "offline_total_s": 0.049498199950903654,
+          "certificate_sha256": "47fd0389533002fb3abbe95d3cac7889c76f73df19705324961ca323d5267641"
+        },
+        {
+          "paired": true,
+          "capture_map_s": 0.0007709999335929751,
+          "request_pickle_s": 3.490003291517496e-05,
+          "request_write_s": 0.0005707000382244587,
+          "child_enter_wall": 1040408.7457802,
+          "child_exit_wall": 1040408.7772764,
+          "restore_map": 0.0010047999676316977,
+          "plan_path": 0.0005758000770583749,
+          "proof_rounds_s": [
+            0.023468200000934303
+          ],
+          "dispatch_to_child_s": 0.00045000005047768354,
+          "child_to_parent_s": 0.0007773999823257327,
+          "worker_s": 0.03119659994263202,
+          "parent_admission_s": 0.003674300038255751,
+          "runtime_construction_s": 0.0029021999798715115,
+          "offline_total_s": 0.0415692999958992,
+          "certificate_sha256": "47fd0389533002fb3abbe95d3cac7889c76f73df19705324961ca323d5267641"
+        },
+        {
+          "paired": false,
+          "capture_map_s": 0.0008688999805599451,
+          "request_pickle_s": 2.6799971237778664e-05,
+          "request_write_s": 0.0006214999593794346,
+          "child_enter_wall": 1040408.7874734,
+          "child_exit_wall": 1040408.829331,
+          "restore_map": 0.0008769999258220196,
+          "plan_path": 0.0005542000290006399,
+          "proof_rounds_s": [
+            0.019301900058053434,
+            0.014719200087711215
+          ],
+          "dispatch_to_child_s": 0.0004288000054657459,
+          "child_to_parent_s": 0.0007689000340178609,
+          "worker_s": 0.041566899977624416,
+          "parent_admission_s": 0.004057499929331243,
+          "runtime_construction_s": 0.0027362999971956015,
+          "offline_total_s": 0.05221949995029718,
+          "certificate_sha256": "47fd0389533002fb3abbe95d3cac7889c76f73df19705324961ca323d5267641"
+        },
+        {
+          "paired": true,
+          "capture_map_s": 0.0007906999671831727,
+          "request_pickle_s": 2.8999987989664078e-05,
+          "request_write_s": 0.0006339999381452799,
+          "child_enter_wall": 1040408.8397151,
+          "child_exit_wall": 1040408.8866633,
+          "restore_map": 0.0009632000001147389,
+          "plan_path": 0.0005514000076800585,
+          "proof_rounds_s": [
+            0.038731500040739775
+          ],
+          "dispatch_to_child_s": 0.0005117000546306372,
+          "child_to_parent_s": 0.0008081999840214849,
+          "worker_s": 0.04656509996857494,
+          "parent_admission_s": 0.003631400060839951,
+          "runtime_construction_s": 0.002977200085297227,
+          "offline_total_s": 0.057215800043195486,
+          "certificate_sha256": "47fd0389533002fb3abbe95d3cac7889c76f73df19705324961ca323d5267641"
+        }
+      ],
+      "median_worker_s": {
+        "False": 0.03935549990274012,
+        "True": 0.032384200021624565
+      }
+    },
+    {
+      "artifact_root": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-service-profile-48d3be6aa6a249b598ccf86792ffe0db",
+      "status": "DIAGNOSTIC_ONLY",
+      "result_sha256": "3fe55c411a41772cad945c9ec706516f89af6a06f9413fe89e8047208980a3ab",
+      "source_zip_sha256": "9c6be74e328c7d63e8cefdcc7a59dec869f477953d3777506a69610f87afe04c",
+      "trials": [
+        {
+          "paired": false,
+          "capture_map_s": 0.001177300000563264,
+          "request_pickle_s": 3.2499898225069046e-05,
+          "request_write_s": 0.0005458000814542174,
+          "child_enter_wall": 1040446.4172598,
+          "child_exit_wall": 1040446.4649698,
+          "restore_map": 0.0019941000500693917,
+          "plan_path": 0.0010275000240653753,
+          "proof_rounds_s": [
+            0.02007440000306815,
+            0.017334999982267618
+          ],
+          "dispatch_to_child_s": 0.0005608999636024237,
+          "child_to_parent_s": 0.0008655000710859895,
+          "worker_s": 0.0474701999919489,
+          "parent_admission_s": 0.005066499928943813,
+          "runtime_construction_s": 0.0038380000041797757,
+          "offline_total_s": 0.060599799966439605,
+          "certificate_sha256": "ae6668182cac0df234d6f5a82b9bf8bb7fae246797f94da435b8814f7a0274d8"
+        },
+        {
+          "paired": true,
+          "capture_map_s": 0.0010473999427631497,
+          "request_pickle_s": 5.789997521787882e-05,
+          "request_write_s": 0.0006125000072643161,
+          "child_enter_wall": 1040446.477845,
+          "child_exit_wall": 1040446.5121645,
+          "restore_map": 0.0008975999662652612,
+          "plan_path": 0.0010529999854043126,
+          "proof_rounds_s": [
+            0.025331499986350536
+          ],
+          "dispatch_to_child_s": 0.0005193999968469143,
+          "child_to_parent_s": 0.0007332999957725406,
+          "worker_s": 0.03401960001792759,
+          "parent_admission_s": 0.005296899937093258,
+          "runtime_construction_s": 0.004037100006826222,
+          "offline_total_s": 0.04757389996666461,
+          "certificate_sha256": "ae6668182cac0df234d6f5a82b9bf8bb7fae246797f94da435b8814f7a0274d8"
+        },
+        {
+          "paired": false,
+          "capture_map_s": 0.0012172000715509057,
+          "request_pickle_s": 2.8499984182417393e-05,
+          "request_write_s": 0.000632900046184659,
+          "child_enter_wall": 1040446.525514,
+          "child_exit_wall": 1040446.562717,
+          "restore_map": 0.0008356999605894089,
+          "plan_path": 0.001258599921129644,
+          "proof_rounds_s": [
+            0.01578210003208369,
+            0.01259049994405359
+          ],
+          "dispatch_to_child_s": 0.0005151999648660421,
+          "child_to_parent_s": 0.00928959995508194,
+          "worker_s": 0.03695560002233833,
+          "parent_admission_s": 0.005012699984945357,
+          "runtime_construction_s": 0.003854599897749722,
+          "offline_total_s": 0.05924069997854531,
+          "certificate_sha256": "ae6668182cac0df234d6f5a82b9bf8bb7fae246797f94da435b8814f7a0274d8"
+        },
+        {
+          "paired": true,
+          "capture_map_s": 0.0009962000185623765,
+          "request_pickle_s": 2.2099935449659824e-05,
+          "request_write_s": 0.0006629000417888165,
+          "child_enter_wall": 1040446.5845832,
+          "child_exit_wall": 1040446.6192435,
+          "restore_map": 0.0009709000587463379,
+          "plan_path": 0.0009071000386029482,
+          "proof_rounds_s": [
+            0.0261115999892354
+          ],
+          "dispatch_to_child_s": 0.0005386000266298652,
+          "child_to_parent_s": 0.0010401998879387975,
+          "worker_s": 0.03437949996441603,
+          "parent_admission_s": 0.005057399976067245,
+          "runtime_construction_s": 0.003877100069075823,
+          "offline_total_s": 0.047815200057812035,
+          "certificate_sha256": "ae6668182cac0df234d6f5a82b9bf8bb7fae246797f94da435b8814f7a0274d8"
+        },
+        {
+          "paired": false,
+          "capture_map_s": 0.0010282000293955207,
+          "request_pickle_s": 2.1699932403862476e-05,
+          "request_write_s": 0.0006278000073507428,
+          "child_enter_wall": 1040446.6323973,
+          "child_exit_wall": 1040446.6900459,
+          "restore_map": 0.0009916999842971563,
+          "plan_path": 0.0009051000233739614,
+          "proof_rounds_s": [
+            0.028570199967361987,
+            0.020391899975948036
+          ],
+          "dispatch_to_child_s": 0.000534399994648993,
+          "child_to_parent_s": 0.000798500026576221,
+          "worker_s": 0.05738280003424734,
+          "parent_admission_s": 0.0051108000334352255,
+          "runtime_construction_s": 0.004015499958768487,
+          "offline_total_s": 0.0711994000012055,
+          "certificate_sha256": "ae6668182cac0df234d6f5a82b9bf8bb7fae246797f94da435b8814f7a0274d8"
+        },
+        {
+          "paired": true,
+          "capture_map_s": 0.0009018999990075827,
+          "request_pickle_s": 2.1699932403862476e-05,
+          "request_write_s": 0.0006141000194475055,
+          "child_enter_wall": 1040446.7035447,
+          "child_exit_wall": 1040446.7378245,
+          "restore_map": 0.000965900020673871,
+          "plan_path": 0.0015501000452786684,
+          "proof_rounds_s": [
+            0.025126000051386654
+          ],
+          "dispatch_to_child_s": 0.0006192000582814217,
+          "child_to_parent_s": 0.0009249000577256083,
+          "worker_s": 0.03398459998425096,
+          "parent_admission_s": 0.005474400008097291,
+          "runtime_construction_s": 0.003956800093874335,
+          "offline_total_s": 0.048105200054124,
+          "certificate_sha256": "ae6668182cac0df234d6f5a82b9bf8bb7fae246797f94da435b8814f7a0274d8"
+        }
+      ],
+      "median_worker_s": {
+        "False": 0.0474701999919489,
+        "True": 0.03401960001792759
+      }
+    }
+  ],
+  "verification": {
+    "related_unit_tests": 26,
+    "ruff": "PASS",
+    "formal_nominal_flights": 1,
+    "source_check": "PASS"
+  },
+  "second_main_defer_verified": true,
+  "in_role_second_proposal_refusal_and_late_verified": false,
+  "unity_promoted": false,
+  "raw_uploaded": false,
+  "raw_deleted": false
+}
