@@ -54,7 +54,8 @@ def main():
         source_check(output)
         write(output / "result.json", {"status": "PASS_SUPPLEMENTAL_AUDIT_ONLY",
                                         "results": results, "new_flights": 0,
-                                        "original_matrix_status": read(original / "result.json")["status"],
+                                        "original_matrix_status":
+                                            read(original / "result.json")["status"],
                                         "unchanged_recorded_data": True})
     except BaseException:
         (output / "error.txt").write_text(traceback.format_exc(), encoding="utf-8")

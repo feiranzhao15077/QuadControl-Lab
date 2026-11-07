@@ -1,0 +1,199 @@
+{
+  "schema": "quadcontrol.through-live.delivery.v1",
+  "date": "2026-11-07",
+  "delivery_status": "NORMAL_AND_TAIL_FAULT_PASS_WITH_SEPARATE_SUPPLEMENTAL_AUDIT",
+  "scope": "One moving main endpoint, full certified stop tail, existing L1 route and original goal. Not a moving-endpoint chain or new speed tier.",
+  "original_experiment": {
+    "root": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef",
+    "status": "FAIL",
+    "protocol_sha256": "643071015bacb0c2428cfbbf9be35a229fb8289b029fe8227250e9b5841155f0",
+    "result_sha256": "5fd18dee9a217a6f8688ed3fe1a6709249768331823751972b629be7f7cd2fe5",
+    "source_zip_sha256": "837192b3b6aba892dbe1617be67ad38581bb42a49e75905ca3f34222cc3ebc18",
+    "failure_reason": "Fault manifest has canonical controller source counters, but truth_fallback_count is not merged into success-only metrics. Original audit KeyError and matrix FAIL retained. Physical stale termination was expected."
+  },
+  "supplemental_audit": {
+    "root": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-audit-a8e08dfeb8d54fc7b5bea733d30ad077",
+    "status": "PASS_SUPPLEMENTAL_AUDIT_ONLY",
+    "protocol_sha256": "911312e6476126ce06bde883b45d6516586edccbfd0a18e8b5fe77830cfbee20",
+    "result_sha256": "9db24c536851a82df82d571f2c2e46b501fc2cb1f3908ad55a841c7839b5dfc8",
+    "source_zip_sha256": "175fb25f4d7ba1175fbf3f635be5fc4d43a738813569ffaee825a4afa35494f1",
+    "result": {
+      "status": "PASS_SUPPLEMENTAL_AUDIT_ONLY",
+      "results": [
+        {
+          "role": "nominal",
+          "status": "PASS",
+          "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-live-5f846ea6041f43daa1b17cac0a9a77ef\\nominal\\flight\\estimated-nav-2963940fe53c451f8883d105c5573577\\manifest.json",
+          "physical_status": "COMPLETED",
+          "samples": 117041,
+          "sim_s": 117.041,
+          "wall_s": 126.25,
+          "tail_boundary_physical_speed_mps": 0.6226871832143701,
+          "selected_reference_records": 750,
+          "independent_main_tail_tracking_max_m": 0.040680079631561554,
+          "planning_service_s": 0.08375369990244508,
+          "tail_start_s": 63.47,
+          "metrics": {
+            "tracking_rms_m": 0.008763247647880484,
+            "tracking_max_m": 0.04068007963156175,
+            "maximum_speed_mps": 0.975020604036993,
+            "maximum_airborne_acceleration_mps2": 0.46321009980793554,
+            "maximum_tilt_deg": 2.7054727065168054,
+            "maximum_attitude_error_deg": 2.5262882313613018,
+            "maximum_pad_penetration_m": 0.0019613299999999972,
+            "landing_contact_speed_mps": 0.04314960940908146,
+            "maximum_continuous_saturation_s": 0.0,
+            "allocation_failures": 0,
+            "reference_speed_mps": 0.967741935483871,
+            "reference_acceleration_mps2": 0.4460280775101745,
+            "reference_jerk_mps3": 0.8980869523859217,
+            "arrival_error_m": 0.007839349063845374,
+            "arrival_speed_mps": 0.00898957581481426,
+            "hover_tail_rms_m": 0.005766122416758521,
+            "estimate_position_max_m": 0.008874214669250953,
+            "estimate_velocity_max_mps": 0.012532049545131754,
+            "estimate_attitude_max_deg": 0.11393904671830139,
+            "estimate_angular_velocity_max_radps": 0.003478122766674534,
+            "estimate_position_rms_m": 0.0024325226282146508,
+            "estimate_velocity_rms_mps": 0.002717335243645571,
+            "estimate_attitude_rms_deg": 0.011860845377892058,
+            "quaternion_norm_error": 1.1102230246251565e-16,
+            "invalid_consumer_acceptances": 0,
+            "truth_fallback_count": 0,
+            "landing_final_rotor_speed_radps": 0.016640582486860497,
+            "landing_missing_contact_pads": 0
+          },
+          "certified_tail_fault_stop": null,
+          "controller_sources": {
+            "accepted_sources": {
+              "ESTIMATED": 11705
+            },
+            "truth_fallback_count": 0,
+            "independently_counted_control_records": 11705
+          },
+          "front": {
+            "captured_frames": 1025,
+            "released_frames": 1025,
+            "release_delay_sim_s": [
+              0.029999999999986926,
+              0.030000000000001137
+            ],
+            "gate_age_sim_s": [
+              0.07000000000000028,
+              0.07000000000000028
+            ],
+            "outcomes": {
+              "MEASURED_FORWARD_PROBE": 2
+            },
+            "front_supported_active_commit_times_s": [
+              59.22
+            ]
+          }
+        },
+        {
+          "role": "stale_tail",
+          "status": "PASS",
+          "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-live-5f846ea6041f43daa1b17cac0a9a77ef\\stale_tail\\flight\\estimated-nav-99e7b42da4f94465ab3c59215fea7bb6\\manifest.json",
+          "physical_status": "FAILED",
+          "samples": 70251,
+          "sim_s": 70.251,
+          "wall_s": 74.60999999998603,
+          "tail_boundary_physical_speed_mps": 0.6226871832143701,
+          "selected_reference_records": 478,
+          "independent_main_tail_tracking_max_m": 0.040680079631561554,
+          "planning_service_s": 0.08743979991413653,
+          "tail_start_s": 63.47,
+          "metrics": {
+            "tracking_rms_m": 0.009051961570972395,
+            "tracking_max_m": 0.04068007963156175,
+            "maximum_speed_mps": 0.975020604036993,
+            "maximum_airborne_acceleration_mps2": 0.46321009980793554,
+            "maximum_tilt_deg": 2.7054727065168054,
+            "maximum_attitude_error_deg": 2.5262882313613018,
+            "maximum_pad_penetration_m": 0.0019613299999999972,
+            "landing_contact_speed_mps": 2.3355452446348232e-05,
+            "maximum_continuous_saturation_s": 0.0,
+            "allocation_failures": 0,
+            "reference_speed_mps": 0.967741935483871,
+            "reference_acceleration_mps2": 0.4460280775101745,
+            "reference_jerk_mps3": 0.8980869523859217,
+            "arrival_error_m": 0.0,
+            "arrival_speed_mps": 0.0,
+            "hover_tail_rms_m": 0.0,
+            "exception": "MissionTerminated('DEPTH_TIMESTAMP_REJECTED')"
+          },
+          "certified_tail_fault_stop": {
+            "time_s": 64.0,
+            "entry_speed_mps": 0.5884386909176754,
+            "stop_dwell_after_s": 3.2339999999999947,
+            "braking_displacement_m": 0.7864643301492291,
+            "hover_verified_at_s": 70.25,
+            "certified_stop_hover_metrics": {
+              "arrival_error_m": 0.004969732901590679,
+              "arrival_speed_mps": 0.009237047589121418,
+              "hover_tail_rms_m": 0.0024690620891400067
+            }
+          },
+          "controller_sources": {
+            "accepted_sources": {
+              "ESTIMATED": 7026
+            },
+            "truth_fallback_count": 0,
+            "independently_counted_control_records": 7026
+          },
+          "front": {
+            "captured_frames": 613,
+            "released_frames": 613,
+            "release_delay_sim_s": [
+              0.02999999999999403,
+              0.030000000000001137
+            ],
+            "gate_age_sim_s": [
+              0.07000000000000028,
+              0.07000000000000028
+            ],
+            "outcomes": {
+              "MEASURED_FORWARD_PROBE": 2
+            },
+            "front_supported_active_commit_times_s": [
+              59.22
+            ]
+          }
+        }
+      ],
+      "new_flights": 0,
+      "original_matrix_status": "FAIL",
+      "unchanged_recorded_data": true
+    }
+  },
+  "verification": {
+    "pre_flight_related_tests": {
+      "count": 28,
+      "status": "PASS",
+      "command": "python -m pytest tests/unit/test_through_live.py tests/unit/test_through_runtime.py tests/unit/test_curve_mission.py -q",
+      "output_origin": "Execution tool output before frozen flight;28passedin6.04s"
+    },
+    "post_audit_repair_targeted_tests": {
+      "count": 9,
+      "status": "PASS",
+      "command": "python -m pytest tests/unit/test_through_live.py -q",
+      "output_origin": "Execution tool output after source-counter regression added;9passedin0.82s"
+    },
+    "unique_related_test_count": 29,
+    "ruff": "PASS on final newly added modules",
+    "test_sources_sha256": {
+      "test_through_live.py": "b9485648fa3676f75c79865df375aeb35ab8030995294a77036753b8999990c8",
+      "test_through_runtime.py": "7907bac19ddd913b1dca5bfe86f3f04750b8a867761d3d9a855a755a77c246de",
+      "test_curve_mission.py": "1b8045b31b42d5fbe4b3703ce34584d173f9ca84b44adefb22d2e8ee5070dbdc"
+    },
+    "final_format_only_change": "One long dictionary line in supplemental audit runner wrapped after successful audit; archived executed source preserved."
+  },
+  "minimum_clearance_lower_bound_m": 1.4271696131354605,
+  "unqualified": [
+    "Actual rejected/late moving-main+tail flight and unchanged-fallback comparison.",
+    "Multiple moving endpoints and longer physical-distance/mean-speed gates.",
+    "Additional noise seeds, unseen layouts and Unity integration."
+  ],
+  "next": "Freeze and complete actual rejected/late proposal fallback coverage first, then two moving main segments with independently certified tails and frozen physical-progress/service gates.",
+  "raw_records": "All original raw/source/failure and supplemental records retained locally; new raw records not uploaded or deleted."
+}
