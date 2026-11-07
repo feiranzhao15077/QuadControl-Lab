@@ -356,3 +356,10 @@ tools/accept_through_curve_component.py -text
 tests/unit/test_through_curve.py -text
 docs/navigation/through_curve_component_delivery.md -text
 results/autonomy/through_curve_component_summary.json -text
+
+# Isolated owner-time main/tail dispatch, before mission integration.
+navigation/through_runtime.py -text
+tools/accept_through_runtime.py -text
+tests/unit/test_through_runtime.py -text
+docs/navigation/through_runtime_delivery.md -text
+results/autonomy/through_runtime_summary.json -text

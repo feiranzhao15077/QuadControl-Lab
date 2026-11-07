@@ -1,0 +1,28 @@
+{
+  "protocol_id": "m5-through-runtime-dispatch-v1",
+  "declared_before_replay": "2026-11-07",
+  "scope": "Offline reference owner dispatch only. Four historical observed snapshots and original CurveCoordinator stop dispatch. No new physical flight, front-depth gate, controller tracking, hover, complete mission,100ms full service or Unity qualification.",
+  "component_root": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-component-d76056ec5d9940e783d5683508a58039",
+  "component_protocol_sha256": "4b8acf5aa5b795d642d891fe5c579fcacea26a7e9a6592a01a955efd427d1aa3",
+  "certificate_sha256": [
+    "f1fac6b53e140b586c239bbd964c36e5a8431e6c8148b5ac9e1f23cffa18b593",
+    "ce82e6ece562dab3a54dad9b37acc2d36c275fa4a75daf9b6b5fe188429e5b82",
+    "68ff0a8d4c290e36e06490a11b9fb3a604fb1bb288494f24f25213a4bf457eb2",
+    "82afc10a81a8c07588c33340ee62689812f8e8d3534b7e636c266f16d502deda"
+  ],
+  "variants": [
+    "rejected",
+    "late",
+    "accepted"
+  ],
+  "maximum_path_m": 20.0,
+  "pva_absolute_tolerance": 1e-10,
+  "fault_settings": {
+    "stop_duration_s": 3.25,
+    "stop_speed_mps": 0.02,
+    "stop_hold_s": 0.1,
+    "stop_dwell_s": 0.02,
+    "stop_deadline_s": 6.0
+  },
+  "failure_policy": "Freeze before replay. Each snapshot once. Stop at first error, retain partial outputs and original failures. No thresholds relaxed. Accepted replacement is an equivalent quintic suffix, not claimed route or speed improvement."
+}
