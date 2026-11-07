@@ -1,0 +1,94 @@
+{
+  "protocol_id": "m5-chain-anchored-measured-sight-schedule-v3",
+  "declared_before_flights": "2026-11-07",
+  "backend_protocol": "configs/autonomy/async_curve_v7.json",
+  "scope": "Scheduling development on the already exposed four-join L1 route, followed by two predeclared noise validation conditions excluded from scheduler tuning. No new map or speed tier.",
+  "targets_enu_m": [
+    [
+      4.0,
+      -1.0,
+      2.5
+    ],
+    [
+      5.0,
+      -1.0,
+      2.5
+    ],
+    [
+      5.5,
+      0.5,
+      2.5
+    ],
+    [
+      6.0,
+      1.0,
+      2.5
+    ]
+  ],
+  "ground_attitude_execution": "EXPLICIT_UNIT_ATTITUDE_GROUND_VIEW_V1",
+  "schedule": {
+    "minimum_ownership_s": 0.5,
+    "retained_peak_speed_fraction": 0.9,
+    "visibility_guard_horizon_s": 0.4,
+    "speed_peak_scope": "CHAIN"
+  },
+  "minimum_chain_duration_s": 6.0,
+  "rules": "Initial acceleration uses the previously qualified .55 launch fraction. Later curves retain ownership >=0.5s and submit when reference speed predicted at the fixed200-physics-step future join has lost10% from its observed reference peak. Inputs are certified reference PVA only. Previous endpoint-zero fallback, fixed endpoints, all-time braking family, estimated tracking and measured front gates remain unchanged. The same100ms snapshot-to-arm plus post-arm/activation service budget is used; periodic scheduling cost remains included in full wall time/RTF.",
+  "tasks": [
+    {
+      "id": "cruise-schedule-development",
+      "role": "development_known_route",
+      "base_case_id": "forest_l1_medium",
+      "noise_seed": 20261021082
+    },
+    {
+      "id": "cruise-schedule-validation-seed2",
+      "role": "repeat_noise_validation_not_for_chain_rule_tuning",
+      "base_case_id": "forest_l1_medium_seed2",
+      "noise_seed": 20261021083
+    },
+    {
+      "id": "cruise-schedule-validation-seed3",
+      "role": "repeat_noise_validation_not_for_chain_rule_tuning",
+      "base_case_id": "forest_l1_medium_seed3",
+      "noise_seed": 20261021084
+    }
+  ],
+  "failure_policy": "Each condition once in order. Stop at first failed audit, preserve all raw/source/partial records and unrun IDs. No6s/100ms/safety threshold relaxation, endpoint edits or seed replacement. If the rule is changed after development failure, use a new identity; do not tune on the reserved noise validation conditions. Original failed coverage protocols/results remain unchanged.",
+  "dependencies": {
+    "navigation/cruise_schedule.py": "ea466d0a718405777a6e83b7f5e9e4a1d91015431ae8d31fc2f426cabc3eb5eb",
+    "tools/accept_cruise_schedule.py": "6ac2a5bc39d9cd3da7ab782cd3113974f12c73f86e2ab670e7a396978907dacc",
+    "configs/autonomy/async_curve_v7.json": "3b5ad383ca0a3d4324ab012869cb24916109912ba3d46701624212c6971e3e33",
+    "configs/autonomy/async_curve_coverage_v3.json": "63016be0a95d2c07b41961c1ca917634e86d358e7edd3b14d063c76acedd4fde",
+    "navigation/unit_attitude_ground.py": "4c953f740a80f1c3015704ee192ab09c7b3327982a1b19e4109b4178a5e2d18a",
+    "navigation/benchmark.py": "1cd2372da279043cbeab7c5ea600613990deeb798f029851fa13152988f266d1",
+    "navigation/sensing.py": "4bc9e0976ec486527189f3d49904598bad6f08b28271565eca57c53c51147201",
+    "configs/autonomy/cruise_schedule_v1.json": "50347e8e2fe29734d62d26aefad3193dc8336f8ceba170473e64935169219824",
+    "configs/autonomy/cruise_schedule_v2.json": "59a0afb3728b57adf6e9c52d5b4c983efd7ac26cda575bb908c14d528089e948"
+  },
+  "revision": "V2 met6s but physical moving distance and mean speed regressed, so its Viewer prototype was withheld. Preserve the achieved certified-reference peak across the whole chain instead of resetting it down at every new curve. Same90% threshold,0.5s ownership,0.4s measured sight preview, endpoints and original gates. Add frozen real-progress gates before this trial, not duration alone.",
+  "prior_failed_attempt": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/cruise-schedule-a12fb0e9cc5d4810be33748fd1e2e3a6",
+  "progress_baseline": {
+    "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\async-coverage-cec47bf0dcca43e5b5791f0b7e352db8\\async-l1-fourth-join-extension\\flight\\estimated-nav-d9b575fa1f63488bbb71d7f915b83c1c\\manifest.json",
+    "manifest_sha256": "1da1c37b03cba54a9b70aa0dcbee33a61bdc941132ea79e79126d5e24e0cc34d",
+    "window": {
+      "start_s": 59.22,
+      "end_s": 65.165,
+      "minimum_physical_speed_mps": 0.6002205045912221,
+      "maximum_heading_change_deg": 56.81588593681472
+    },
+    "metrics": {
+      "sampled_arc_length_m": 5.241323926326522,
+      "mean_physical_speed_mps": 0.881635647826159,
+      "net_progress_toward_final_proposal_m": 4.984639574368922
+    }
+  },
+  "progress_gates": {
+    "sampled_arc_length_m": 5.346150404853052,
+    "mean_physical_speed_mps": 0.85,
+    "net_progress_toward_final_proposal_m": 4.984639574368922
+  },
+  "validation_scope": "These are previously exposed noise validation conditions, repeated without using their results to select this chain-anchor rule. They are not pristine held-out scenes.",
+  "prior_duration_only_pass": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/cruise-schedule-fabc82193e274e3c8340047288c5d358",
+  "withheld_ui": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/cruise-ui-withheld-ccf9511422634a4bb87c6adad9c1352b"
+}

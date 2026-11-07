@@ -21,6 +21,8 @@ def validate_schedule(schedule):
     horizon = schedule.get("visibility_guard_horizon_s")
     if horizon is not None and (not np.isfinite(horizon) or horizon < 0.01):
         raise ValueError("Invalid visibility guard horizon")
+    if schedule.get("speed_peak_scope", "SEGMENT") not in {"SEGMENT", "CHAIN"}:
+        raise ValueError("Invalid speed peak scope")
 
 
 class CruiseScheduleNavigator(AsyncCurveNavigator):
@@ -37,7 +39,8 @@ class CruiseScheduleNavigator(AsyncCurveNavigator):
         speed = float(np.linalg.norm(segment.evaluate(future_s).velocity_ref_world_mps))
         if self.schedule_segment is not segment:
             self.schedule_segment = segment
-            self.future_peak_speed = speed
+            if self.schedule.get("speed_peak_scope", "SEGMENT") == "SEGMENT":
+                self.future_peak_speed = speed
         self.future_peak_speed = max(self.future_peak_speed, speed)
         if not self.active_splices:
             eligible = age / segment.duration_s >= self.rolling["splice_fraction"]

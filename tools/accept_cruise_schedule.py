@@ -2,6 +2,7 @@
 
 import argparse
 import copy
+import csv
 import json
 import os
 import traceback
@@ -23,7 +24,33 @@ from tools.audit_async_curve import audit
 from visualization.journal import source_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = ROOT / "configs/autonomy/cruise_schedule_v2.json"
+SPEC = ROOT / "configs/autonomy/cruise_schedule_v3.json"
+
+
+def moving_metrics(path, window, target):
+    arc = 0.0
+    previous = first = last = None
+    with path.with_name("samples.csv").open(newline="") as stream:
+        for row in csv.DictReader(stream):
+            time_s = float(row["sim_time_s"])
+            if not window["start_s"] <= time_s <= window["end_s"]:
+                continue
+            speed = float(np.linalg.norm([float(row[k]) for k in ("vx", "vy", "vz")]))
+            point = np.array([float(row[k]) for k in ("px", "py", "pz")])
+            if previous is not None:
+                arc += (speed + previous[1]) * 0.5 * (time_s - previous[0])
+            else:
+                first = point
+            previous, last = (time_s, speed), point
+    duration = window["end_s"] - window["start_s"]
+    direction = np.array(target) - first
+    return {
+        "sampled_arc_length_m": arc,
+        "mean_physical_speed_mps": arc / duration,
+        "net_progress_toward_final_proposal_m": float(
+            (last - first) @ direction / np.linalg.norm(direction)
+        ),
+    }
 
 
 def effective(spec, task):
@@ -78,6 +105,7 @@ def audit_case(path, spec, task):
     }
     assert len(triggers) == 4
     frames = {f["packet"]["sequence"]: f for f in rows(path.with_name("front-depth.jsonl"))}
+    chain_peak = 0.0
     for event in triggers:
         expected_source = (
             "ESTIMATED_FORWARD_DEPTH_AND_CERTIFIED_REFERENCE"
@@ -91,6 +119,9 @@ def audit_case(path, spec, task):
             + 0.2
         )
         peak = max(float(np.linalg.norm(pva(proof, t)[1])) for t in times)
+        chain_peak = max(chain_peak, peak)
+        if spec["schedule"].get("speed_peak_scope") == "CHAIN":
+            peak = chain_peak
         assert abs(peak - event["future_peak_reference_speed_mps"]) < 1e-10
         predicted = float(np.linalg.norm(pva(proof, event["future_time_s"])[1]))
         assert abs(predicted - event["future_reference_speed_mps"]) < 1e-10
@@ -163,7 +194,14 @@ def audit_case(path, spec, task):
     result["schedule_triggers"] = triggers
     result["ground_attitude_report"] = m["ground_attitude_report"]
     result["minimum_clearance_m"] = m["continuous_audit"]["minimum_surface_clearance_lower_bound_m"]
+    result["moving_progress"] = moving_metrics(
+        path, result["moving_chain"], spec["targets_enu_m"][-1]
+    )
+    write(path.parents[2] / "component-audit.json", {**result, "status": "COMPONENT_PASS_ONLY"})
     assert result["moving_chain"]["duration_s"] >= spec["minimum_chain_duration_s"]
+    if gates := spec.get("progress_gates"):
+        for key, floor in gates.items():
+            assert result["moving_progress"][key] >= floor, (key, result["moving_progress"][key])
     return result
 
 
@@ -176,6 +214,8 @@ def main():
     spec = read(SPEC)
     for name, digest in spec["dependencies"].items():
         assert sha(ROOT / name) == digest, name
+    if baseline := spec.get("progress_baseline"):
+        assert sha(Path(baseline["manifest"])) == baseline["manifest_sha256"]
     backend = read(ROOT / spec["backend_protocol"])
     for name, digest in backend["dependencies"].items():
         assert sha(ROOT / name) == digest, name
@@ -218,6 +258,10 @@ def main():
                     for e in rows(paths[0].with_name("events.jsonl"))
                     if e["kind"] in {"async_rejected", "async_precondition_denied"}
                 ]
+            if (folder / "component-audit.json").exists():
+                component = read(folder / "component-audit.json")
+                result["moving_chain"] = component["moving_chain"]
+                result["moving_progress"] = component["moving_progress"]
         write(folder / "result.json", result)
         results.append({"id": task["id"], **result})
         print(json.dumps(results[-1]), flush=True)

@@ -40,6 +40,12 @@ def test_hysteresis_and_ownership_do_not_depend_on_vehicle_state():
     assert not nav.ready(step(1.0), newer)[0]
     assert nav.future_peak_speed == 0.85
 
+    nav.schedule["speed_peak_scope"] = "CHAIN"
+    nav.future_peak_speed = 1.0
+    another = SimpleNamespace(start_s=1.0, duration_s=4.0, evaluate=reference)
+    assert nav.ready(step(1.5), another)[0]
+    assert nav.future_peak_speed == 1.0
+
 
 def test_invalid_schedule_rejected_before_any_broker_creation():
     with pytest.raises(ValueError, match="Invalid reference-speed"):
