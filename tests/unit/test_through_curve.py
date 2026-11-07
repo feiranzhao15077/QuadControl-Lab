@@ -10,7 +10,11 @@ import pytest
 
 from controllers.reference import PositionReference
 from navigation.curve_certificate import CurveSegment, brake_family
-from navigation.through_curve import certify_through_and_tail, make_through_curve, standard_stop_tail
+from navigation.through_curve import (
+    certify_through_and_tail,
+    make_through_curve,
+    standard_stop_tail,
+)
 from tools.accept_rolling import read
 from tools.audit_through_curve import verify
 
@@ -34,7 +38,8 @@ def certify(observed, curve, deadline=None):
     return certify_through_and_tail(
         observed, curve, stop_s=s["stop_duration_s"], limits=s["limits"],
         depth=s["spatial_depth"], split_depth=s["split_depth"],
-        deadline=time.perf_counter() + SPEC["component_timeout_s"] if deadline is None else deadline,
+        deadline=(time.perf_counter() + SPEC["component_timeout_s"]
+                  if deadline is None else deadline),
         tracking_budget=s["tracking_budget_m"], stop_distance=s["stop_distance_m"],
     )
 
@@ -101,10 +106,9 @@ def test_dynamic_and_stop_distance_budgets_still_reject():
     fast = CurveSegment(0., 5., np.column_stack((np.linspace(0., 8., 6),
                                                np.zeros(6), np.full(6, 2.5))))
     assert certify(space(), fast)["reason"] == "MAIN_STOP_DISTANCE_BUDGET"
-    # High acceleration can fail the unchanged dynamic limits while still
-    # satisfying the displacement budget, even in completely known free space.
-    controls = turning_curve().controls.copy()
-    curve = CurveSegment(0., 1.5, controls)
+    # A 1.05m/s line fits the original stop displacement budget but still fails
+    # the unchanged 1m/s reference bound in completely known free space.
+    curve = CurveSegment(0., 5., np.column_stack((np.linspace(0., 5.25, 6),
+                                                np.zeros(6), np.full(6, 2.5))))
     result = certify(space(), curve)
-    assert not result["accepted"]
-    assert result["reason"] in {"MAIN_STOP_DISTANCE_BUDGET", "MAIN_DYNAMIC_BOUND"}
+    assert not result["accepted"] and result["reason"] == "MAIN_DYNAMIC_BOUND"

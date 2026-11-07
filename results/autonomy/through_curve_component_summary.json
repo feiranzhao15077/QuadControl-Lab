@@ -1,0 +1,124 @@
+{
+  "schema": "quadcontrol.through-curve.component.delivery.v1",
+  "date": "2026-11-07",
+  "status": "PASS_COMPONENT_ONLY",
+  "artifact_root": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-component-d76056ec5d9940e783d5683508a58039",
+  "result": {
+    "status": "PASS_COMPONENT_ONLY",
+    "synthetic": [
+      {
+        "id": "moving_turn_known_free",
+        "status": "PASS",
+        "accepted": true,
+        "reason": "MAIN_AND_TAIL_FULL_VOLUME_COVERED",
+        "wall_s": 0.019740200019441545
+      },
+      {
+        "id": "main_fits_but_tail_restop_unknown",
+        "status": "PASS",
+        "accepted": false,
+        "reason": "TAIL_UNKNOWN_VOLUME",
+        "wall_s": 0.016383199952542782
+      },
+      {
+        "id": "expired_deadline",
+        "status": "PASS",
+        "accepted": false,
+        "reason": "TIME_BUDGET",
+        "wall_s": 0.0002592999953776598
+      }
+    ],
+    "observed_screen": [
+      {
+        "request_file": "365b4ddb847f45c99d9f8e808d87c5c4.request.pkl",
+        "accepted": true,
+        "reason": "MAIN_AND_TAIL_FULL_VOLUME_COVERED",
+        "wall_s": 0.06434030004311353,
+        "terminal_velocity_mps": [
+          0.6,
+          0.0,
+          0.0
+        ],
+        "snapshot_sha256": "90d303e49b4feb4c2e334940b2e328909311f44dffa5f9b7540312d796a21397",
+        "independent_audit": "PASS"
+      },
+      {
+        "request_file": "942a4820d6e54f6c8fa66f6e12d267d9.request.pkl",
+        "accepted": true,
+        "reason": "MAIN_AND_TAIL_FULL_VOLUME_COVERED",
+        "wall_s": 0.07660709996707737,
+        "terminal_velocity_mps": [
+          0.18973665961010275,
+          0.5692099788303082,
+          0.0
+        ],
+        "snapshot_sha256": "79132ab90574e517a7bf08207a3512a860706c5f9931bea04e273236b3fd7321",
+        "independent_audit": "PASS"
+      },
+      {
+        "request_file": "b358a25440934da68b3e7a1adbc370d3.request.pkl",
+        "accepted": true,
+        "reason": "MAIN_AND_TAIL_FULL_VOLUME_COVERED",
+        "wall_s": 0.05754440010059625,
+        "terminal_velocity_mps": [
+          0.42426406871192845,
+          0.42426406871192845,
+          0.0
+        ],
+        "snapshot_sha256": "c21bfbeafbbcba0d3cd8818eb78e5a2d5eb7bc2d9ffb8a29f1900039014395dd",
+        "independent_audit": "PASS"
+      },
+      {
+        "request_file": "d46e04f41073402d84ed16efea55dc7d.request.pkl",
+        "accepted": true,
+        "reason": "MAIN_AND_TAIL_FULL_VOLUME_COVERED",
+        "wall_s": 0.06592930003535002,
+        "terminal_velocity_mps": [
+          0.42426406871192845,
+          0.42426406871192845,
+          0.0
+        ],
+        "snapshot_sha256": "0826cebca2f624f2d45b83076fbbaba4836de57e5f57fbee78e09ce6dabe50f0",
+        "independent_audit": "PASS"
+      }
+    ],
+    "flight_executed": false,
+    "runtime_promoted": false
+  },
+  "source_zip_sha256": "8d904ab0f25807520389d5bbd89eee0144752d39c76e21a300c2026904c4db07",
+  "source_json_sha256": "1e17d9ccb0a0cf34eb45e45116fdfd320ca5da4acbae45a8cd9b7c72ad19b687",
+  "protocol_sha256": "4b8acf5aa5b795d642d891fe5c579fcacea26a7e9a6592a01a955efd427d1aa3",
+  "result_sha256": "4a421cc36d6a061842f79b6f7dabc967ef74d08a4f1b55839c5b036f2149beb8",
+  "limits": {
+    "limits": {
+      "speed_mps": 1.0,
+      "acceleration_mps2": 0.485,
+      "jerk_mps3": 0.99
+    },
+    "stop_duration_s": 3.25,
+    "stop_distance_m": 2.05,
+    "tracking_budget_m": 0.1,
+    "split_depth": 2,
+    "spatial_depth": 7
+  },
+  "qualification_limits": [
+    "Independent offline candidates on four historical estimated-observation maps, not a stitched flight.",
+    "Component2s diagnostic budget; measured57.54-76.61ms excludes broker, activation, tracker, front-depth service and audits; no100ms runtime pass.",
+    "No controller, navigator, mission, plant, protocol default or Viewer promotion."
+  ],
+  "next_required": [
+    "Explicit moving-main to certified-tail time and fault dispatch.",
+    "Reference-only future-splice compatibility with tail and task-wide path budget.",
+    "Separate closed-loop nominal, rejection, timeout and tail-fault flights with original gates."
+  ],
+  "raw_records": "Retained locally; no raw upload or deletion.",
+  "verification": {
+    "status": "PASS",
+    "tests": 9,
+    "test_source_sha256": "0b9469b816854874b7c3b96cabef1e4f2c43f13cb3fd8e98c6ee060c434c84d2",
+    "unit_test_log": "unit-tests-final.txt",
+    "ruff_log": "ruff-final.txt",
+    "note": "Final unit-test source archived separately because standard source_snapshot excludes tests. Runtime/config sources unchanged after component run."
+  },
+  "verification_sha256": "51f6c5426350665e4dfd6cb61050ac632e7515f016e02fdb13d849f08e0553be"
+}

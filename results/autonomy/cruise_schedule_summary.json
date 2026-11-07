@@ -1,0 +1,644 @@
+{
+  "schema": "quadcontrol.cruise-schedule.delivery.v1",
+  "date": "2026-11-07",
+  "status": "NOT_PROMOTED",
+  "reason": "V1 forward probe refusal; V2 duration-only pass regressed physical arc and mean speed; V3 actual arc gain1.7% failed frozen2%gate. Original outcomes preserved.",
+  "records": [
+    {
+      "version": 1,
+      "artifact_root": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/cruise-schedule-a12fb0e9cc5d4810be33748fd1e2e3a6",
+      "original_status": "FAIL",
+      "delivery_status": "FAIL_NOT_PROMOTED",
+      "unrun": [
+        "cruise-schedule-validation-seed2",
+        "cruise-schedule-validation-seed3"
+      ],
+      "original_result_sha256": "560c5ba81cc316106ed5ae93b57808fe5314aaad7e0ef6982b3ff59f696f16fa",
+      "source_zip_sha256": "1e1c3614a6e2955ab9123b9399fbb512a512f9d2ebe1d3e7d44327ca9990f259",
+      "protocol_sha256": "50347e8e2fe29734d62d26aefad3193dc8336f8ceba170473e64935169219824",
+      "results": [
+        {
+          "id": "cruise-schedule-development",
+          "status": "FAIL",
+          "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\cruise-schedule-a12fb0e9cc5d4810be33748fd1e2e3a6\\cruise-schedule-development\\flight\\estimated-nav-7d1af1bc616e4df4b513f96669ca1435\\manifest.json",
+          "physical_status": "COMPLETED",
+          "outcomes": [
+            {
+              "kind": "async_precondition_denied",
+              "time_s": 64.77,
+              "reason": "FORWARD_PROBE",
+              "retained_certificate_sha256": "e2076c2c73a9589c91e5238627e7fd403d28cd47f2df60970dbd3cc3a4c14174"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "artifact_root": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/cruise-schedule-fabc82193e274e3c8340047288c5d358",
+      "original_status": "PASS",
+      "delivery_status": "PASS_NARROW_SCOPE_WITHHELD_PROGRESS_REGRESSION",
+      "unrun": [],
+      "original_result_sha256": "1fffe831d50101246748030b989843d591380f6c7423e1bb05ad1b07fe1c44f3",
+      "source_zip_sha256": "e86a71702af089beadfa18d62a2358881957ba148815fb3db0dfa4075416167e",
+      "protocol_sha256": "59a0afb3728b57adf6e9c52d5b4c983efd7ac26cda575bb908c14d528089e948",
+      "results": [
+        {
+          "id": "cruise-schedule-development",
+          "status": "PASS",
+          "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\cruise-schedule-fabc82193e274e3c8340047288c5d358\\cruise-schedule-development\\flight\\estimated-nav-21015fbe452d4c05a8931ac3d0dc63b0\\manifest.json",
+          "physical_status": "COMPLETED",
+          "sim_s": 118.991,
+          "wall_s": 124.875,
+          "rtf": 0.9528808808808809,
+          "active_splices": 4,
+          "moving_chain": {
+            "start_s": 59.22,
+            "end_s": 66.099,
+            "minimum_physical_speed_mps": 0.6001252114383908,
+            "maximum_heading_change_deg": 61.46367006445644,
+            "duration_s": 6.879000000000005
+          },
+          "certified_stop": null,
+          "metrics": {
+            "tracking_rms_m": 0.00733407641479917,
+            "tracking_max_m": 0.02651502443271962,
+            "maximum_speed_mps": 0.975020604036993,
+            "maximum_airborne_acceleration_mps2": 0.40654397451791924,
+            "maximum_tilt_deg": 2.3749859149501855,
+            "maximum_attitude_error_deg": 2.5902066352226356,
+            "maximum_pad_penetration_m": 0.00196133000000287,
+            "landing_contact_speed_mps": 0.09747777993312107,
+            "maximum_continuous_saturation_s": 0.0,
+            "allocation_failures": 0,
+            "reference_speed_mps": 0.967741935483871,
+            "reference_acceleration_mps2": 0.39971326503056526,
+            "reference_jerk_mps3": 0.9326257400788209,
+            "arrival_error_m": 0.006515053803398701,
+            "arrival_speed_mps": 0.00632030796588491,
+            "hover_tail_rms_m": 0.004341927614356269,
+            "estimate_position_max_m": 0.008874214669250953,
+            "estimate_velocity_max_mps": 0.012532049545131754,
+            "estimate_attitude_max_deg": 0.11393904671830139,
+            "estimate_angular_velocity_max_radps": 0.003478122766674534,
+            "estimate_position_rms_m": 0.0024358503362883364,
+            "estimate_velocity_rms_mps": 0.0027155177342804925,
+            "estimate_attitude_rms_deg": 0.011797959370385597,
+            "quaternion_norm_error": 1.1102230246251565e-16,
+            "invalid_consumer_acceptances": 0,
+            "truth_fallback_count": 0,
+            "landing_final_rotor_speed_radps": 7.414523179539112e-10,
+            "landing_missing_contact_pads": 0
+          },
+          "join_service_wall_s": [
+            0.07214189996011555,
+            0.055897100013680756,
+            0.050994299817830324,
+            0.049823300214484334
+          ],
+          "request_to_activation_wall_s": [
+            0.2312368000857532,
+            0.2410656000720337,
+            0.22807680000551045,
+            0.2269770000129938
+          ],
+          "front": {
+            "captured_frames": 1121,
+            "released_frames": 1121,
+            "release_delay_sim_s": [
+              0.029999999999986926,
+              0.030000000000001137
+            ],
+            "gate_age_sim_s": [
+              0.030000000000001137,
+              0.07000000000000028
+            ],
+            "outcomes": {
+              "MEASURED_FORWARD_PROBE": 8
+            },
+            "front_supported_active_commit_times_s": [
+              59.22,
+              61.21,
+              62.36,
+              64.28
+            ]
+          },
+          "schedule_triggers": [
+            {
+              "kind": "cruise_schedule_trigger",
+              "time_s": 59.02,
+              "source": "CERTIFIED_REFERENCE_ONLY",
+              "active_splices_before": 0,
+              "prior_certificate_sha256": "16d3c6b5e647a1362efddcbda766579b82e9efd70a117ad10efb9200919144a9",
+              "reason": "INITIAL_LAUNCH_FRACTION",
+              "age_s": 4.270000000000003,
+              "future_time_s": 59.220000000000006,
+              "future_reference_speed_mps": 0.9226467731834861,
+              "future_peak_reference_speed_mps": 0.9677387130368205
+            },
+            {
+              "kind": "cruise_schedule_trigger",
+              "time_s": 61.01,
+              "source": "CERTIFIED_REFERENCE_ONLY",
+              "active_splices_before": 1,
+              "prior_certificate_sha256": "2ee2e6c70ec786ce1692103d418c219674a367edeb1d378b7e5e08be2faa0fd3",
+              "reason": "PREDICTED_REFERENCE_SPEED_LOSS",
+              "age_s": 1.7899999999999991,
+              "future_time_s": 61.21,
+              "future_reference_speed_mps": 0.805232880706286,
+              "future_peak_reference_speed_mps": 0.8963669017426659,
+              "forward_reserve": {
+                "time_s": 61.41,
+                "outcome": "MEASURED_FORWARD_RESERVE",
+                "frame_sequence": 551,
+                "capture_age_s": 0.05999999999999517,
+                "reaction_s": 0.16999999999999515,
+                "required_forward_m": 3.3154519642909417,
+                "probe_center_enu_m": [
+                  6.135169465253899,
+                  0.2680553092616891,
+                  2.5
+                ],
+                "probe_radius_m": 0.18471842598048724
+              }
+            },
+            {
+              "kind": "cruise_schedule_trigger",
+              "time_s": 62.160000000000004,
+              "source": "CERTIFIED_REFERENCE_ONLY",
+              "active_splices_before": 2,
+              "prior_certificate_sha256": "77869664843079df91f36a039a6db4c63e14d59bee8b6397d451c4cda06a365b",
+              "reason": "PREDICTED_REFERENCE_SPEED_LOSS",
+              "age_s": 0.9500000000000028,
+              "future_time_s": 62.36000000000001,
+              "future_reference_speed_mps": 0.7000251388219678,
+              "future_peak_reference_speed_mps": 0.7788015613939644,
+              "forward_reserve": {
+                "time_s": 62.56,
+                "outcome": "MEASURED_FORWARD_RESERVE",
+                "frame_sequence": 574,
+                "capture_age_s": 0.060000000000002274,
+                "reaction_s": 0.17000000000000226,
+                "required_forward_m": 2.9138964520189217,
+                "probe_center_enu_m": [
+                  6.830846060223296,
+                  -0.1485785311308594,
+                  2.5
+                ],
+                "probe_radius_m": 0.18471842598048724
+              }
+            },
+            {
+              "kind": "cruise_schedule_trigger",
+              "time_s": 64.08,
+              "source": "ESTIMATED_FORWARD_DEPTH_AND_CERTIFIED_REFERENCE",
+              "active_splices_before": 3,
+              "prior_certificate_sha256": "e2076c2c73a9589c91e5238627e7fd403d28cd47f2df60970dbd3cc3a4c14174",
+              "reason": "PREDICTED_FORWARD_RESERVE_LOSS",
+              "age_s": 1.7199999999999989,
+              "future_time_s": 64.28,
+              "future_reference_speed_mps": 0.6950313667872605,
+              "future_peak_reference_speed_mps": 0.6958974053154451,
+              "forward_reserve": {
+                "time_s": 64.48,
+                "outcome": "PREDICTED_FORWARD_RESERVE_LOSS",
+                "frame_sequence": 613,
+                "capture_age_s": 0.030000000000001137,
+                "reaction_s": 0.14000000000000115,
+                "required_forward_m": 2.533085220609862,
+                "probe_center_enu_m": [
+                  6.509258499433063,
+                  1.7517253582294212,
+                  2.5
+                ],
+                "probe_radius_m": 0.18471842598048724
+              }
+            }
+          ],
+          "ground_attitude_report": {
+            "model": "EXPLICIT_UNIT_ATTITUDE_GROUND_VIEW_V1",
+            "normalized_consumer_views": 0,
+            "maximum_raw_quaternion_norm_error": 0.0,
+            "first_normalized_view": null,
+            "raw_plant_and_integrator_states_modified": false,
+            "policy": "ORIGINAL_C13_CHECK_THEN_EXPLICIT_S2_CONSUMER_VIEW_ONLY"
+          },
+          "minimum_clearance_m": 1.4271696131354605
+        },
+        {
+          "id": "cruise-schedule-validation-seed2",
+          "status": "PASS",
+          "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\cruise-schedule-fabc82193e274e3c8340047288c5d358\\cruise-schedule-validation-seed2\\flight\\estimated-nav-4ce7b29fae9d47578ec0709897c008ae\\manifest.json",
+          "physical_status": "COMPLETED",
+          "sim_s": 119.491,
+          "wall_s": 125.625,
+          "rtf": 0.9511721393034825,
+          "active_splices": 4,
+          "moving_chain": {
+            "start_s": 58.92,
+            "end_s": 65.824,
+            "minimum_physical_speed_mps": 0.6001407188536886,
+            "maximum_heading_change_deg": 61.02624961842712,
+            "duration_s": 6.903999999999996
+          },
+          "certified_stop": null,
+          "metrics": {
+            "tracking_rms_m": 0.007601966088932874,
+            "tracking_max_m": 0.026246778441481062,
+            "maximum_speed_mps": 0.973721977989052,
+            "maximum_airborne_acceleration_mps2": 0.41491200167165576,
+            "maximum_tilt_deg": 2.423537266233,
+            "maximum_attitude_error_deg": 2.6366588742195125,
+            "maximum_pad_penetration_m": 0.0019613299999999972,
+            "landing_contact_speed_mps": 0.03679371758911232,
+            "maximum_continuous_saturation_s": 0.0,
+            "allocation_failures": 0,
+            "reference_speed_mps": 0.967741935483871,
+            "reference_acceleration_mps2": 0.39971326503056526,
+            "reference_jerk_mps3": 0.9326257400788283,
+            "arrival_error_m": 0.005280028056089735,
+            "arrival_speed_mps": 0.004628367163621953,
+            "hover_tail_rms_m": 0.003979110194272787,
+            "estimate_position_max_m": 0.006267376577127081,
+            "estimate_velocity_max_mps": 0.014557265696400645,
+            "estimate_attitude_max_deg": 0.2033073002665183,
+            "estimate_angular_velocity_max_radps": 0.0034730783311194965,
+            "estimate_position_rms_m": 0.0024512220780892155,
+            "estimate_velocity_rms_mps": 0.0029078568971504827,
+            "estimate_attitude_rms_deg": 0.017591921461943712,
+            "quaternion_norm_error": 1.1102230246251565e-16,
+            "invalid_consumer_acceptances": 0,
+            "truth_fallback_count": 0,
+            "landing_final_rotor_speed_radps": 0.01664317073482497,
+            "landing_missing_contact_pads": 0
+          },
+          "join_service_wall_s": [
+            0.053542600129731,
+            0.05875440000090748,
+            0.05465139984153211,
+            0.048966199974529445
+          ],
+          "request_to_activation_wall_s": [
+            0.2346226000227034,
+            0.2446498000063002,
+            0.24063560005743057,
+            0.2236944999312982
+          ],
+          "front": {
+            "captured_frames": 1121,
+            "released_frames": 1121,
+            "release_delay_sim_s": [
+              0.029999999999986926,
+              0.030000000000001137
+            ],
+            "gate_age_sim_s": [
+              0.030000000000001137,
+              0.07000000000000028
+            ],
+            "outcomes": {
+              "MEASURED_FORWARD_PROBE": 8
+            },
+            "front_supported_active_commit_times_s": [
+              58.92,
+              60.910000000000004,
+              62.06,
+              63.980000000000004
+            ]
+          },
+          "schedule_triggers": [
+            {
+              "kind": "cruise_schedule_trigger",
+              "time_s": 58.72,
+              "source": "CERTIFIED_REFERENCE_ONLY",
+              "active_splices_before": 0,
+              "prior_certificate_sha256": "293bea4c51966fa4b75c76f1fafe51d68018f80663a537fb7af84c1ed88d823e",
+              "reason": "INITIAL_LAUNCH_FRACTION",
+              "age_s": 4.269999999999996,
+              "future_time_s": 58.92,
+              "future_reference_speed_mps": 0.9226467731834871,
+              "future_peak_reference_speed_mps": 0.9677387130368205
+            },
+            {
+              "kind": "cruise_schedule_trigger",
+              "time_s": 60.71,
+              "source": "CERTIFIED_REFERENCE_ONLY",
+              "active_splices_before": 1,
+              "prior_certificate_sha256": "93d64eed2d872883e490c3fddcbc52d300e9b81daa1d172d7cf4406430012913",
+              "reason": "PREDICTED_REFERENCE_SPEED_LOSS",
+              "age_s": 1.7899999999999991,
+              "future_time_s": 60.910000000000004,
+              "future_reference_speed_mps": 0.805232880706286,
+              "future_peak_reference_speed_mps": 0.8963669017426668,
+              "forward_reserve": {
+                "time_s": 61.11,
+                "outcome": "MEASURED_FORWARD_RESERVE",
+                "frame_sequence": 551,
+                "capture_age_s": 0.060000000000002274,
+                "reaction_s": 0.17000000000000226,
+                "required_forward_m": 3.3154519642909484,
+                "probe_center_enu_m": [
+                  6.135169465253904,
+                  0.26805530926169285,
+                  2.5
+                ],
+                "probe_radius_m": 0.18471842598048724
+              }
+            },
+            {
+              "kind": "cruise_schedule_trigger",
+              "time_s": 61.86,
+              "source": "CERTIFIED_REFERENCE_ONLY",
+              "active_splices_before": 2,
+              "prior_certificate_sha256": "67b6c635c0ab37560fa9c2d2468674c37bd1900644141cc41949d5e8cb01f19c",
+              "reason": "PREDICTED_REFERENCE_SPEED_LOSS",
+              "age_s": 0.9499999999999957,
+              "future_time_s": 62.06,
+              "future_reference_speed_mps": 0.7000251388219685,
+              "future_peak_reference_speed_mps": 0.7788015613939644,
+              "forward_reserve": {
+                "time_s": 62.26,
+                "outcome": "MEASURED_FORWARD_RESERVE",
+                "frame_sequence": 574,
+                "capture_age_s": 0.05999999999999517,
+                "reaction_s": 0.16999999999999515,
+                "required_forward_m": 2.913896452018916,
+                "probe_center_enu_m": [
+                  6.8308460602232834,
+                  -0.1485785311308575,
+                  2.5
+                ],
+                "probe_radius_m": 0.18471842598048724
+              }
+            },
+            {
+              "kind": "cruise_schedule_trigger",
+              "time_s": 63.78,
+              "source": "ESTIMATED_FORWARD_DEPTH_AND_CERTIFIED_REFERENCE",
+              "active_splices_before": 3,
+              "prior_certificate_sha256": "257058bf4a7ddc5fd6c7a89794b211c85a9ead09f9b87320b7d1ebd504c401de",
+              "reason": "PREDICTED_FORWARD_RESERVE_LOSS",
+              "age_s": 1.7199999999999989,
+              "future_time_s": 63.980000000000004,
+              "future_reference_speed_mps": 0.6950313667872605,
+              "future_peak_reference_speed_mps": 0.6958974053154452,
+              "forward_reserve": {
+                "time_s": 64.18,
+                "outcome": "PREDICTED_FORWARD_RESERVE_LOSS",
+                "frame_sequence": 613,
+                "capture_age_s": 0.030000000000001137,
+                "reaction_s": 0.14000000000000115,
+                "required_forward_m": 2.533085220609862,
+                "probe_center_enu_m": [
+                  6.509258499433063,
+                  1.7517253582294212,
+                  2.5
+                ],
+                "probe_radius_m": 0.18471842598048724
+              }
+            }
+          ],
+          "ground_attitude_report": {
+            "model": "EXPLICIT_UNIT_ATTITUDE_GROUND_VIEW_V1",
+            "normalized_consumer_views": 0,
+            "maximum_raw_quaternion_norm_error": 0.0,
+            "first_normalized_view": null,
+            "raw_plant_and_integrator_states_modified": false,
+            "policy": "ORIGINAL_C13_CHECK_THEN_EXPLICIT_S2_CONSUMER_VIEW_ONLY"
+          },
+          "minimum_clearance_m": 1.4265107293329486
+        },
+        {
+          "id": "cruise-schedule-validation-seed3",
+          "status": "PASS",
+          "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\cruise-schedule-fabc82193e274e3c8340047288c5d358\\cruise-schedule-validation-seed3\\flight\\estimated-nav-44c3c023fec94f288cad5107c20cdc7c\\manifest.json",
+          "physical_status": "COMPLETED",
+          "sim_s": 119.70100000000001,
+          "wall_s": 125.34399999992456,
+          "rtf": 0.954979895328632,
+          "active_splices": 4,
+          "moving_chain": {
+            "start_s": 59.02,
+            "end_s": 65.898,
+            "minimum_physical_speed_mps": 0.6001761257286392,
+            "maximum_heading_change_deg": 60.987017167956324,
+            "duration_s": 6.877999999999993
+          },
+          "certified_stop": null,
+          "metrics": {
+            "tracking_rms_m": 0.007984087502018122,
+            "tracking_max_m": 0.024773591343551067,
+            "maximum_speed_mps": 0.971781934126999,
+            "maximum_airborne_acceleration_mps2": 0.4113445796046353,
+            "maximum_tilt_deg": 2.402288840153536,
+            "maximum_attitude_error_deg": 2.6166264747444505,
+            "maximum_pad_penetration_m": 0.0019613299999999972,
+            "landing_contact_speed_mps": 0.04235459422169904,
+            "maximum_continuous_saturation_s": 0.0,
+            "allocation_failures": 0,
+            "reference_speed_mps": 0.967741935483871,
+            "reference_acceleration_mps2": 0.39971326503056714,
+            "reference_jerk_mps3": 0.9326257400788289,
+            "arrival_error_m": 0.012754501140595474,
+            "arrival_speed_mps": 0.010929933832294429,
+            "hover_tail_rms_m": 0.009874855385548303,
+            "estimate_position_max_m": 0.006918354703572109,
+            "estimate_velocity_max_mps": 0.0124820488009285,
+            "estimate_attitude_max_deg": 0.11296872632274135,
+            "estimate_angular_velocity_max_radps": 0.0037271681286552678,
+            "estimate_position_rms_m": 0.002444892386441422,
+            "estimate_velocity_rms_mps": 0.00281798128316904,
+            "estimate_attitude_rms_deg": 0.011597939938418008,
+            "quaternion_norm_error": 1.1102230246251565e-16,
+            "invalid_consumer_acceptances": 0,
+            "truth_fallback_count": 0,
+            "landing_final_rotor_speed_radps": 0.009964455406180217,
+            "landing_missing_contact_pads": 0
+          },
+          "join_service_wall_s": [
+            0.05290349991992116,
+            0.05393399985041469,
+            0.06053699983749539,
+            0.04793159989640117
+          ],
+          "request_to_activation_wall_s": [
+            0.2262087999843061,
+            0.23769780003931373,
+            0.23601499991491437,
+            0.2314220000989735
+          ],
+          "front": {
+            "captured_frames": 1121,
+            "released_frames": 1121,
+            "release_delay_sim_s": [
+              0.029999999999986926,
+              0.030000000000001137
+            ],
+            "gate_age_sim_s": [
+              0.030000000000001137,
+              0.07000000000000028
+            ],
+            "outcomes": {
+              "MEASURED_FORWARD_PROBE": 8
+            },
+            "front_supported_active_commit_times_s": [
+              59.02,
+              61.01,
+              62.160000000000004,
+              64.08
+            ]
+          },
+          "schedule_triggers": [
+            {
+              "kind": "cruise_schedule_trigger",
+              "time_s": 58.82,
+              "source": "CERTIFIED_REFERENCE_ONLY",
+              "active_splices_before": 0,
+              "prior_certificate_sha256": "7744cca3b4e69272239c4561a3870940d1297f0c7f1bdc8765ecf8439bb862cb",
+              "reason": "INITIAL_LAUNCH_FRACTION",
+              "age_s": 4.269999999999996,
+              "future_time_s": 59.02,
+              "future_reference_speed_mps": 0.9226467731834871,
+              "future_peak_reference_speed_mps": 0.9677387130368205
+            },
+            {
+              "kind": "cruise_schedule_trigger",
+              "time_s": 60.81,
+              "source": "CERTIFIED_REFERENCE_ONLY",
+              "active_splices_before": 1,
+              "prior_certificate_sha256": "424ded5069abc1b8670768921bca5c9a110d200326b157ffbb7956c639067e85",
+              "reason": "PREDICTED_REFERENCE_SPEED_LOSS",
+              "age_s": 1.7899999999999991,
+              "future_time_s": 61.010000000000005,
+              "future_reference_speed_mps": 0.805232880706286,
+              "future_peak_reference_speed_mps": 0.8963669017426668,
+              "forward_reserve": {
+                "time_s": 61.21,
+                "outcome": "MEASURED_FORWARD_RESERVE",
+                "frame_sequence": 551,
+                "capture_age_s": 0.060000000000002274,
+                "reaction_s": 0.17000000000000226,
+                "required_forward_m": 3.3154519642909484,
+                "probe_center_enu_m": [
+                  6.135169465253904,
+                  0.26805530926169285,
+                  2.5
+                ],
+                "probe_radius_m": 0.18471842598048724
+              }
+            },
+            {
+              "kind": "cruise_schedule_trigger",
+              "time_s": 61.96,
+              "source": "CERTIFIED_REFERENCE_ONLY",
+              "active_splices_before": 2,
+              "prior_certificate_sha256": "05a6c0217ba4b7ddcc398ca2d529283f802df0713314490cd1abd5aeb889b45c",
+              "reason": "PREDICTED_REFERENCE_SPEED_LOSS",
+              "age_s": 0.9500000000000028,
+              "future_time_s": 62.160000000000004,
+              "future_reference_speed_mps": 0.7000251388219701,
+              "future_peak_reference_speed_mps": 0.7788015613939651,
+              "forward_reserve": {
+                "time_s": 62.36,
+                "outcome": "MEASURED_FORWARD_RESERVE",
+                "frame_sequence": 574,
+                "capture_age_s": 0.060000000000002274,
+                "reaction_s": 0.17000000000000226,
+                "required_forward_m": 2.9138964520189243,
+                "probe_center_enu_m": [
+                  6.830846060223296,
+                  -0.14857853113085806,
+                  2.5
+                ],
+                "probe_radius_m": 0.18471842598048724
+              }
+            },
+            {
+              "kind": "cruise_schedule_trigger",
+              "time_s": 63.88,
+              "source": "ESTIMATED_FORWARD_DEPTH_AND_CERTIFIED_REFERENCE",
+              "active_splices_before": 3,
+              "prior_certificate_sha256": "87f37d9f07198d25d3791c668a529c5a7c1aba9b2b1df8d01bbfe8456bff44fa",
+              "reason": "PREDICTED_FORWARD_RESERVE_LOSS",
+              "age_s": 1.7199999999999989,
+              "future_time_s": 64.08,
+              "future_reference_speed_mps": 0.6950313667872602,
+              "future_peak_reference_speed_mps": 0.6958974053154448,
+              "forward_reserve": {
+                "time_s": 64.28,
+                "outcome": "PREDICTED_FORWARD_RESERVE_LOSS",
+                "frame_sequence": 613,
+                "capture_age_s": 0.030000000000001137,
+                "reaction_s": 0.14000000000000115,
+                "required_forward_m": 2.53308522060987,
+                "probe_center_enu_m": [
+                  6.5092584994330664,
+                  1.7517253582294237,
+                  2.5
+                ],
+                "probe_radius_m": 0.18471842598048724
+              }
+            }
+          ],
+          "ground_attitude_report": {
+            "model": "EXPLICIT_UNIT_ATTITUDE_GROUND_VIEW_V1",
+            "normalized_consumer_views": 0,
+            "maximum_raw_quaternion_norm_error": 0.0,
+            "first_normalized_view": null,
+            "raw_plant_and_integrator_states_modified": false,
+            "policy": "ORIGINAL_C13_CHECK_THEN_EXPLICIT_S2_CONSUMER_VIEW_ONLY"
+          },
+          "minimum_clearance_m": 1.4266214827930626
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "artifact_root": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/cruise-schedule-12a445c1e13c46079b34e82e34bb20f6",
+      "original_status": "FAIL",
+      "delivery_status": "FAIL_NOT_PROMOTED",
+      "unrun": [
+        "cruise-schedule-validation-seed2",
+        "cruise-schedule-validation-seed3"
+      ],
+      "original_result_sha256": "615159a55880233079babdffe1edeab359f3f3f372492dbc306c00fd16f1d3ba",
+      "source_zip_sha256": "babad14301a83c455ead7ddda2b480c2c2363b107bf2bfc3d386318b50a988f5",
+      "protocol_sha256": "0000fee4c78943b0d77d4e462d6ea8be892bb8bff1d34192ca5c6344f8601729",
+      "results": [
+        {
+          "id": "cruise-schedule-development",
+          "status": "FAIL",
+          "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\cruise-schedule-12a445c1e13c46079b34e82e34bb20f6\\cruise-schedule-development\\flight\\estimated-nav-9a80d47a965a46e480fbe22b7b228985\\manifest.json",
+          "physical_status": "COMPLETED",
+          "outcomes": [],
+          "moving_chain": {
+            "start_s": 59.22,
+            "end_s": 65.487,
+            "minimum_physical_speed_mps": 0.6003680487536603,
+            "maximum_heading_change_deg": 63.62440550477275,
+            "duration_s": 6.266999999999996
+          },
+          "moving_progress": {
+            "sampled_arc_length_m": 5.330381893323365,
+            "mean_physical_speed_mps": 0.8505476134232277,
+            "net_progress_toward_final_proposal_m": 4.990966870698954
+          }
+        }
+      ]
+    }
+  ],
+  "moving_comparison": {
+    "old_fourth": {
+      "duration_s": 5.945000000000007,
+      "sampled_arc_length_m": 5.241323926326522,
+      "mean_physical_speed_mps": 0.881635647826159
+    },
+    "new_schedule": {
+      "duration_s": 6.879000000000005,
+      "sampled_arc_length_m": 5.147370071945961,
+      "mean_physical_speed_mps": 0.7482730152559903
+    }
+  },
+  "withheld_unrun_ui_artifact": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/cruise-ui-withheld-ccf9511422634a4bb87c6adad9c1352b",
+  "runtime_entry_unchanged": "-CurveSpeed100 -AsyncRolling (previously qualified three joins)",
+  "raw_records": "Retained locally; new raw flight records have not been uploaded or deleted."
+}
