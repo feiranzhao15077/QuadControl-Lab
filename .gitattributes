@@ -348,3 +348,11 @@ navigation/unit_attitude_ground.py -text
 navigation/benchmark.py -text
 tests/unit/test_unit_attitude_ground.py -text
 navigation/sensing.py -text
+
+# Isolated moving-endpoint component; existing frozen runtime remains unchanged.
+navigation/through_curve.py -text
+tools/audit_through_curve.py -text
+tools/accept_through_curve_component.py -text
+tests/unit/test_through_curve.py -text
+docs/navigation/through_curve_component_delivery.md -text
+results/autonomy/through_curve_component_summary.json -text

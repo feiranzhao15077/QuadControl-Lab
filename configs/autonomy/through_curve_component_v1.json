@@ -1,0 +1,86 @@
+{
+  "protocol_id": "m5-through-curve-independent-tail-component-v1",
+  "declared_before_component_run": "2026-11-07",
+  "scope": "Synthetic known-free/unknown halfspace component fixtures only. No flight, map observation, runtime cutover, 100ms service or Unity claim.",
+  "settings": {
+    "limits": {
+      "speed_mps": 1.0,
+      "acceleration_mps2": 0.485,
+      "jerk_mps3": 0.99
+    },
+    "stop_duration_s": 3.25,
+    "stop_distance_m": 2.05,
+    "tracking_budget_m": 0.1,
+    "split_depth": 2,
+    "spatial_depth": 7
+  },
+  "component_timeout_s": 2.0,
+  "fixture_envelope_radius_m": 1.2,
+  "fixture_world_min_enu_m": [
+    -10.0,
+    -10.0,
+    0.0
+  ],
+  "fixture_world_max_enu_m": [
+    10.0,
+    10.0,
+    6.0
+  ],
+  "cases": [
+    "moving_turn_known_free",
+    "main_fits_but_tail_restop_unknown",
+    "expired_deadline"
+  ],
+  "failure_policy": "Retain every result and source snapshot. No promotion without separate closed-loop, tail-fault and realtime qualification. Unknown tail must reject even if main passes.",
+  "observed_screen": {
+    "scope": "Offline fixed candidates on previously audited, estimated-observation-only saved snapshots. No flight nor capability improvement claim. Preserve rejection reasons; do not tune durations, direction or terminal speed after screen.",
+    "flight_directory": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/cruise-schedule-12a445c1e13c46079b34e82e34bb20f6/cruise-schedule-development/flight/estimated-nav-9a80d47a965a46e480fbe22b7b228985",
+    "original_manifest_sha256": "e6f39176ff5cf22d7ffe477507cc9f886c11d4fb67ae12259dd205bcaba2052d",
+    "terminal_speed_mps": 0.6,
+    "duration_rule": "Use original accepted endpoint-zero curve duration without search. Terminal direction toward the next fixed proposal; last proposal continues the prior-endpoint to target direction. Zero terminal acceleration.",
+    "targets_enu_m": [
+      [
+        4.0,
+        -1.0,
+        2.5
+      ],
+      [
+        5.0,
+        -1.0,
+        2.5
+      ],
+      [
+        5.5,
+        0.5,
+        2.5
+      ],
+      [
+        6.0,
+        1.0,
+        2.5
+      ]
+    ],
+    "requests": [
+      {
+        "file": "365b4ddb847f45c99d9f8e808d87c5c4.request.pkl",
+        "sha256": "27b96aa2450654b58cc5106b9595c2c6d2ecf48bdd9337919a18a3d9fb178431",
+        "original_result_sha256": "5130562c1cce6b3827e1ee410522cb1c606b23b9edf127e9c4ba327a3a6566d8"
+      },
+      {
+        "file": "942a4820d6e54f6c8fa66f6e12d267d9.request.pkl",
+        "sha256": "a509ace0d4a41317e47829eb3dc73289d5e9d3d89006d2ee92a1033d4f0c1a2f",
+        "original_result_sha256": "e992f695793b0f241ac37a0eb9b358c40dcc79b901bdab52a641e5c62523d482"
+      },
+      {
+        "file": "b358a25440934da68b3e7a1adbc370d3.request.pkl",
+        "sha256": "bb8d249003c94ed48a1c50a3d599c0f6dadf62fce3a9c0ce036bcbdbaf866323",
+        "original_result_sha256": "ff0f8b514b2487e66f7a85e2947c5688d833590a754062c30c22929e4d218ecf"
+      },
+      {
+        "file": "d46e04f41073402d84ed16efea55dc7d.request.pkl",
+        "sha256": "15d2c474777e97896da21ccb57598cdc75c3967470849793abf57b59ea13511f",
+        "original_result_sha256": "95d2cf896d5ec2c88d0527437022c1e54d00c4120984fa31af68311368a4ec1c"
+      }
+    ]
+  }
+}
