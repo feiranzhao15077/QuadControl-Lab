@@ -388,3 +388,4 @@ tools/screen_through_chain.py -text
 tests/unit/test_through_chain.py -text
 docs/navigation/through_chain_delivery.md -text
 results/autonomy/through_chain_summary.json -text
+docs/navigation/through_chain_astra_handoff.md -text

@@ -1,0 +1,193 @@
+{
+  "schema": "quadcontrol.through-chain.delivery.v1",
+  "date": "2026-11-07",
+  "status": "FAIL_TWO_MAIN_INTEGRATION_TRACKING_PRECONDITION",
+  "original_matrix_status": "FAIL",
+  "artifact_root": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-chain-2b4cf311674c46c095ab0a42490ddff5",
+  "protocol_sha256": "949683141cad63064af77b51b5b9f9caac8c8dffd089d061bfb8ad6012a2ce6d",
+  "result_sha256": "a1243610da4f84f6a42891e373268ba85243c5b1b2c772819a5c0a4398a2dcfe",
+  "source_zip_sha256": "8fbbd8e24858ccdcc773b7a063ec42a9476ce8d7e7f49ff0e5be934e0407a85d",
+  "unrun": [],
+  "results": [
+    {
+      "role": "baseline",
+      "status": "PASS",
+      "active_splices": 1,
+      "commit_times_s": [
+        59.22
+      ],
+      "services_s": [
+        0.09299080015625805
+      ],
+      "motion_window": {
+        "start_s": 59.22,
+        "end_s": 61.705,
+        "duration_s": 2.4849999999999994,
+        "minimum_physical_speed_mps": 0.6000303697757148,
+        "maximum_heading_change_deg": 49.38874184635181
+      },
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-2b4cf311674c46c095ab0a42490ddff5\\baseline\\flight\\estimated-nav-f65cdf1a452545338945e0cb1051cd17\\manifest.json",
+      "physical_status": "COMPLETED",
+      "samples": 117041,
+      "sim_s": 117.041,
+      "wall_s": 126.67200000002049,
+      "tail_boundary_physical_speed_mps": 0.6226871832143701,
+      "selected_reference_records": 750,
+      "independent_main_tail_tracking_max_m": 0.040680079631561554,
+      "planning_service_s": 0.09299080015625805,
+      "tail_start_s": 63.47,
+      "metrics": {
+        "tracking_rms_m": 0.008763247647880484,
+        "tracking_max_m": 0.04068007963156175,
+        "maximum_speed_mps": 0.975020604036993,
+        "maximum_airborne_acceleration_mps2": 0.46321009980793554,
+        "maximum_tilt_deg": 2.7054727065168054,
+        "maximum_attitude_error_deg": 2.5262882313613018,
+        "maximum_pad_penetration_m": 0.0019613299999999972,
+        "landing_contact_speed_mps": 0.04314960940908146,
+        "maximum_continuous_saturation_s": 0.0,
+        "allocation_failures": 0,
+        "reference_speed_mps": 0.967741935483871,
+        "reference_acceleration_mps2": 0.4460280775101745,
+        "reference_jerk_mps3": 0.8980869523859217,
+        "arrival_error_m": 0.007839349063845374,
+        "arrival_speed_mps": 0.00898957581481426,
+        "hover_tail_rms_m": 0.005766122416758521,
+        "estimate_position_max_m": 0.008874214669250953,
+        "estimate_velocity_max_mps": 0.012532049545131754,
+        "estimate_attitude_max_deg": 0.11393904671830139,
+        "estimate_angular_velocity_max_radps": 0.003478122766674534,
+        "estimate_position_rms_m": 0.0024325226282146508,
+        "estimate_velocity_rms_mps": 0.002717335243645571,
+        "estimate_attitude_rms_deg": 0.011860845377892058,
+        "quaternion_norm_error": 1.1102230246251565e-16,
+        "invalid_consumer_acceptances": 0,
+        "truth_fallback_count": 0,
+        "landing_final_rotor_speed_radps": 0.016640582486860497,
+        "landing_missing_contact_pads": 0
+      },
+      "certified_tail_fault_stop": null,
+      "controller_sources": {
+        "accepted_sources": {
+          "ESTIMATED": 11705
+        },
+        "truth_fallback_count": 0,
+        "independently_counted_control_records": 11705
+      },
+      "front": {
+        "captured_frames": 1025,
+        "released_frames": 1025,
+        "release_delay_sim_s": [
+          0.029999999999986926,
+          0.030000000000001137
+        ],
+        "gate_age_sim_s": [
+          0.07000000000000028,
+          0.07000000000000028
+        ],
+        "outcomes": {
+          "MEASURED_FORWARD_PROBE": 2
+        },
+        "front_supported_active_commit_times_s": [
+          59.22
+        ]
+      },
+      "moving_progress": {
+        "sampled_arc_length_m": 1.7483359136046022,
+        "mean_physical_speed_mps": 0.7035556996396791,
+        "net_progress_toward_final_proposal_m": 1.6323680034116026
+      },
+      "previous_single_numeric_equality": {
+        "samples.csv": "799b1ca1b0e21d5704ae065ee2d5424e4b0876efdd0b7c56f4e861bbf61f93bc",
+        "controls.jsonl": "ab950c711a7afcc24e9e955984d6304bae0d3713713c0c988a2b506c8c7f6dd9",
+        "depth.jsonl": "fdec57a1d59f254b5d3934ba7c2485439a0c7ccc13541555ade8cad40cc93750",
+        "front-depth.jsonl": "69295730685620dbe047f5a07604caa43a0057581d0c3844a96ed5009b6a2f33",
+        "estimation.jsonl": "ae2553dd69ec80c5e945dd3e01b3f137d2d10d81bf432d4b5802d1f8d35eaeda",
+        "measurement-noise.jsonl": "a3a283907ca02cd2c79a9eb144268effe074f5cdb2e0cb25ddf97d4ec535d998",
+        "clearance.csv": "171fc5d67e005acffba22e121839711816e178e665b4bf74f1997c67ae67c551"
+      }
+    },
+    {
+      "role": "nominal",
+      "status": "FAIL",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-2b4cf311674c46c095ab0a42490ddff5\\nominal\\flight\\estimated-nav-11470423548b42288023e09f4dff8735\\manifest.json"
+    }
+  ],
+  "supplemental_failure_diagnostic": {
+    "file": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-chain-2b4cf311674c46c095ab0a42490ddff5/supplemental-failure-diagnostic.json",
+    "sha256": "1e46d5202409df26fca1eb85ef7be62ab8a8f711b7e4bd575baf4cfba06b9950",
+    "scope": "SUPPLEMENTAL_FAILURE_DIAGNOSTIC_NOT_REPLACEMENT_ACCEPTANCE",
+    "denied_boundary": {
+      "time_s": 60.34,
+      "position_error_m": 0.030548871318870463,
+      "velocity_error_mps": 0.018975103663166962,
+      "reference_speed_mps": 0.6716528067225633,
+      "future_target_distance_m": 3.74614656383638,
+      "future_reference_speed_mps": 0.6475315846399181,
+      "tracking_ready": false,
+      "geometry_ready": true
+    },
+    "first_later_joint_tracking_and_geometry_ready": {
+      "time_s": 61.38,
+      "position_error_m": 0.029964303924648068,
+      "velocity_error_mps": 0.029493830392909058,
+      "reference_speed_mps": 0.6076780026655815,
+      "future_target_distance_m": 3.1045057234038484,
+      "future_reference_speed_mps": 0.5953535728052552,
+      "tracking_ready": true,
+      "geometry_ready": true
+    },
+    "seven_numeric_files_equal_to_baseline": {
+      "samples.csv": "799b1ca1b0e21d5704ae065ee2d5424e4b0876efdd0b7c56f4e861bbf61f93bc",
+      "controls.jsonl": "ab950c711a7afcc24e9e955984d6304bae0d3713713c0c988a2b506c8c7f6dd9",
+      "depth.jsonl": "fdec57a1d59f254b5d3934ba7c2485439a0c7ccc13541555ade8cad40cc93750",
+      "front-depth.jsonl": "69295730685620dbe047f5a07604caa43a0057581d0c3844a96ed5009b6a2f33",
+      "estimation.jsonl": "ae2553dd69ec80c5e945dd3e01b3f137d2d10d81bf432d4b5802d1f8d35eaeda",
+      "measurement-noise.jsonl": "a3a283907ca02cd2c79a9eb144268effe074f5cdb2e0cb25ddf97d4ec535d998",
+      "clearance.csv": "171fc5d67e005acffba22e121839711816e178e665b4bf74f1997c67ae67c551"
+    }
+  },
+  "design_screen": {
+    "root": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-chain-design-055fb89f812549a7a85d2793cb40fd0d",
+    "result_sha256": "8961eafa9401198118a6059cd45961e47ccfcd58b5a864753ba480714dcf7fca",
+    "result": {
+      "status": "DESIGN_SCREEN_ONLY",
+      "results": [
+        {
+          "terminal_speed_mps": 0.6153846153846154,
+          "accepted": true,
+          "reason": "CERTIFIED_MAIN_AND_TAIL",
+          "duration_s": 4.25,
+          "minimum_reference_speed_before_next_join_mps": 0.5814728284001323,
+          "next_join_s": 61.760000000000005,
+          "next_join_position_m": [
+            3.1167837164820416,
+            -1.321513797262436,
+            2.5
+          ],
+          "next_target_distance_m": 3.7016702241586787
+        },
+        {
+          "terminal_speed_mps": 0.9230769230769231,
+          "accepted": false,
+          "reason": "TAIL_PROOF_UNKNOWN_VOLUME"
+        }
+      ]
+    }
+  },
+  "verification": {
+    "unit_tests": {
+      "count": 17,
+      "status": "PASS",
+      "command": "python -m pytest tests/unit/test_through_chain.py tests/unit/test_through_live.py -q",
+      "output_origin": "Preflight execution tool output:17passedin1.39s"
+    },
+    "ruff": "PASS before frozen flights",
+    "test_source_sha256": "f8ab760a962f7f3564462909e5e47325e0eee64ed90ed304b4f531f31e175b5a",
+    "runtime_or_config_changed_during_flights": false
+  },
+  "runtime_promoted": false,
+  "unity_changed": false,
+  "next": "Astra review of bounded precondition deferral and observed-only local endpoint/terminal-velocity selection; preserve gates and distinguish two-segment functional validation from longer-route performance qualification. New attempt needs a new protocol identity.",
+  "raw_records": "All formal/diagnostic/source/error and historical failures retained locally; no new raw upload or deletion."
+}
