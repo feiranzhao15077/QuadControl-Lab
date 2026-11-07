@@ -1,0 +1,28 @@
+{
+  "protocol_id": "m5-through-live-supplemental-audit-v2",
+  "declared_before_supplemental_audit": "2026-11-07",
+  "scope": "Re-audit unchanged original normal and intentional tail-stale flights only. Fix missing success-summary truth_fallback_count assumption by checking actual controller source distribution and independently counting every control record. Original fault FAIL and all data/protocols preserved; no new flight or threshold change.",
+  "original_experiment": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef",
+  "original_protocol_sha256": "643071015bacb0c2428cfbbf9be35a229fb8289b029fe8227250e9b5841155f0",
+  "original_result_sha256": "5fd18dee9a217a6f8688ed3fe1a6709249768331823751972b629be7f7cd2fe5",
+  "replacement_auditor_sha256": "9a91c29885dcc7ef909b7178c5cba54670738431212d25e1408766dfe870cd70",
+  "raw_files_sha256": {
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/nominal/flight/estimated-nav-2963940fe53c451f8883d105c5573577/manifest.json": "a6ba906a2a88a99d32f4b8670a4d83ed6809bf47b33863b1aae4d7917a61172c",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/nominal/flight/estimated-nav-2963940fe53c451f8883d105c5573577/samples.csv": "799b1ca1b0e21d5704ae065ee2d5424e4b0876efdd0b7c56f4e861bbf61f93bc",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/nominal/flight/estimated-nav-2963940fe53c451f8883d105c5573577/controls.jsonl": "ab950c711a7afcc24e9e955984d6304bae0d3713713c0c988a2b506c8c7f6dd9",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/nominal/flight/estimated-nav-2963940fe53c451f8883d105c5573577/depth.jsonl": "fdec57a1d59f254b5d3934ba7c2485439a0c7ccc13541555ade8cad40cc93750",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/nominal/flight/estimated-nav-2963940fe53c451f8883d105c5573577/front-depth.jsonl": "69295730685620dbe047f5a07604caa43a0057581d0c3844a96ed5009b6a2f33",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/nominal/flight/estimated-nav-2963940fe53c451f8883d105c5573577/estimation.jsonl": "ae2553dd69ec80c5e945dd3e01b3f137d2d10d81bf432d4b5802d1f8d35eaeda",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/nominal/flight/estimated-nav-2963940fe53c451f8883d105c5573577/events.jsonl": "ce5d9eafbadb12014a24765884bcad1b1f3e4447b264a90da0939daa74b4909a",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/nominal/flight/estimated-nav-2963940fe53c451f8883d105c5573577/through-reference.jsonl": "73fce15a706363c5d76c31584e5f9fb3c7a8e80709049b0167046b669d822f05",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/stale_tail/flight/estimated-nav-99e7b42da4f94465ab3c59215fea7bb6/manifest.json": "541bdaf24571b44e7466815fd84703ac825b6ffff4ae37af8af732f879e5afba",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/stale_tail/flight/estimated-nav-99e7b42da4f94465ab3c59215fea7bb6/samples.csv": "ef415dc8d4fe755065831cee5d120c85d3e7301b6d9853f1ecddfc942225e1e3",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/stale_tail/flight/estimated-nav-99e7b42da4f94465ab3c59215fea7bb6/controls.jsonl": "d2c41d90831a50ac1ad0614e45be417509837c6d5b9da87be04478824ed6204f",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/stale_tail/flight/estimated-nav-99e7b42da4f94465ab3c59215fea7bb6/depth.jsonl": "20f28900961d466281eeff77ad657060b80727af0b7e7316c4cb0511052f7b1c",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/stale_tail/flight/estimated-nav-99e7b42da4f94465ab3c59215fea7bb6/front-depth.jsonl": "b261da08cfc63ca1e8b553feff750a1e7e2380f351e91e2fed3f9baa399f206b",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/stale_tail/flight/estimated-nav-99e7b42da4f94465ab3c59215fea7bb6/estimation.jsonl": "c08a170655d0e8d637dbe78b262aa0c61dda917b4018056470b04ea1a4087b4d",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/stale_tail/flight/estimated-nav-99e7b42da4f94465ab3c59215fea7bb6/events.jsonl": "1fdeb6c56a246abf81d1b5cc1eab41a3405dbef86d3f03004dacc190801b1507",
+    "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/stale_tail/flight/estimated-nav-99e7b42da4f94465ab3c59215fea7bb6/through-reference.jsonl": "66821e603df8fea60b3fbbfb0dc6c255903db506770e9920dd63326e7bf51198"
+  },
+  "failure_policy": "Only the named auditor may differ from the original frozen source closure. All original runtime/config sources and raw logs must match. Record separate supplemental status; never rewrite the original matrix result."
+}

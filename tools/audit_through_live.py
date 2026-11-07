@@ -4,6 +4,7 @@ import copy
 import csv
 import hashlib
 import pickle
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -29,8 +30,7 @@ def audit(path, spec, role):
     assert protocol["through_live"]["settings"] == spec["through_settings"]
     assert protocol["through_live"]["role"] == role
     assert m["physical_state_authority"] == "FORMAL_PYTHON_PLANT"
-    assert set(m["accepted_controller_sources"]) == {"ESTIMATED"}
-    assert m["metrics"]["truth_fallback_count"] == 0
+    source_audit = audit_sources(path, m)
     assert m["ground_attitude_execution"] == "EXPLICIT_UNIT_ATTITUDE_GROUND_VIEW_V1"
     events = list(rows(path.with_name("events.jsonl")))
     packets = {p["sequence"]: p for p in rows(path.with_name("depth.jsonl"))}
@@ -200,6 +200,7 @@ def audit(path, spec, role):
             "independent_main_tail_tracking_max_m": tracking,
             "planning_service_s": commit["planning_wall_s"],
             "tail_start_s": boundary, "metrics": m["metrics"], "certified_tail_fault_stop": stop,
+            "controller_sources": source_audit,
             "front": front}
 
 
@@ -208,3 +209,19 @@ def no_hits(proof, hits, radius):
         gap = np.maximum(np.maximum(np.array(part["center_low_enu_m"]) - hits,
                                     hits - np.array(part["center_high_enu_m"])), 0.)
         assert not np.any(np.linalg.norm(gap, axis=1) < radius - 1e-6)
+
+
+def audit_sources(path, manifest):
+    # Successful runs merge truth_fallback_count into metrics; the existing
+    # exception/fault path retains canonical source counters without that merge.
+    # Reconstruct from every actual control record, never default a missing key.
+    actual = Counter(row["source"] for row in rows(path.with_name("controls.jsonl")))
+    assert dict(actual) == manifest["accepted_controller_sources"]
+    assert sum(actual.values()) == manifest["accepted_controller_count"] > 0
+    assert set(actual) == {"ESTIMATED"}
+    fallbacks = sum(count for source, count in actual.items() if source != "ESTIMATED")
+    assert fallbacks == 0
+    if "truth_fallback_count" in manifest["metrics"]:
+        assert manifest["metrics"]["truth_fallback_count"] == fallbacks
+    return {"accepted_sources": dict(actual), "truth_fallback_count": fallbacks,
+            "independently_counted_control_records": sum(actual.values())}

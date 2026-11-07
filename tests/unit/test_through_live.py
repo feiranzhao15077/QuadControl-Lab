@@ -2,6 +2,7 @@
 
 import copy
 import hashlib
+import json
 import time
 from types import SimpleNamespace
 
@@ -134,3 +135,18 @@ def test_real_mission_composition_keeps_one_broker_and_original_vertical_guard(m
     assert mission.navigator.source == "ESTIMATED"
     assert not hasattr(mission.navigator, "world")
     mission.navigator.close()
+
+
+def test_fault_source_audit_uses_control_records_without_assuming_success_metrics(tmp_path):
+    from tools.audit_through_live import audit_sources
+
+    path = tmp_path / "manifest.json"
+    controls = path.with_name("controls.jsonl")
+    controls.write_text(json.dumps({"source": "ESTIMATED"}) + "\n", encoding="utf-8")
+    manifest = {"accepted_controller_sources": {"ESTIMATED": 1},
+                "accepted_controller_count": 1, "metrics": {"exception": "intentional fault"}}
+    assert audit_sources(path, manifest)["truth_fallback_count"] == 0
+    controls.write_text(json.dumps({"source": "TRUTH"}) + "\n", encoding="utf-8")
+    manifest["accepted_controller_sources"] = {"TRUTH": 1}
+    with pytest.raises(AssertionError):
+        audit_sources(path, manifest)
