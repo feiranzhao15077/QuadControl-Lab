@@ -10,8 +10,11 @@ from pathlib import Path
 
 import numpy as np
 
+from core.contracts.depth_measurement import DepthFrame, calibration
+from core.state import rotation_from_quaternion
 from navigation.benchmark import run_scenario
 from navigation.cruise_schedule import MODEL, CruiseScheduleMission
+from navigation.free_volume import balls_in_view
 from tools.accept_continuous_curve import pva
 from tools.accept_curve_coverage import write
 from tools.accept_rolling import read, rows, sha
@@ -20,7 +23,7 @@ from tools.audit_async_curve import audit
 from visualization.journal import source_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = ROOT / "configs/autonomy/cruise_schedule_v1.json"
+SPEC = ROOT / "configs/autonomy/cruise_schedule_v2.json"
 
 
 def effective(spec, task):
@@ -74,8 +77,14 @@ def audit_case(path, spec, task):
         if e["kind"] == "curve_plan_committed"
     }
     assert len(triggers) == 4
+    frames = {f["packet"]["sequence"]: f for f in rows(path.with_name("front-depth.jsonl"))}
     for event in triggers:
-        assert event["source"] == "CERTIFIED_REFERENCE_ONLY"
+        expected_source = (
+            "ESTIMATED_FORWARD_DEPTH_AND_CERTIFIED_REFERENCE"
+            if event["reason"] == "PREDICTED_FORWARD_RESERVE_LOSS"
+            else "CERTIFIED_REFERENCE_ONLY"
+        )
+        assert event["source"] == expected_source
         proof = proofs[event["prior_certificate_sha256"]]
         times = (
             np.arange(round(proof["start_s"] / 0.01) + 1, round(event["time_s"] / 0.01) + 1) * 0.01
@@ -87,10 +96,67 @@ def audit_case(path, spec, task):
         assert abs(predicted - event["future_reference_speed_mps"]) < 1e-10
         if event["active_splices_before"]:
             assert event["age_s"] >= spec["schedule"]["minimum_ownership_s"]
-            assert event["future_reference_speed_mps"] <= (
-                spec["schedule"]["retained_peak_speed_fraction"]
-                * event["future_peak_reference_speed_mps"]
-            )
+            if event["reason"] == "PREDICTED_REFERENCE_SPEED_LOSS":
+                assert event["future_reference_speed_mps"] <= (
+                    spec["schedule"]["retained_peak_speed_fraction"]
+                    * event["future_peak_reference_speed_mps"]
+                )
+            else:
+                assert event["reason"] == "PREDICTED_FORWARD_RESERVE_LOSS"
+                guard = event["forward_reserve"]
+                assert guard["outcome"] == "PREDICTED_FORWARD_RESERVE_LOSS"
+                horizon = spec["schedule"]["visibility_guard_horizon_s"]
+                assert abs(guard["time_s"] - event["time_s"] - horizon) < 1e-10
+                released = [
+                    e["frame_sequence"]
+                    for e in events
+                    if e["kind"] == "front_depth_release" and e["time_s"] <= event["time_s"]
+                ]
+                assert guard["frame_sequence"] == released[-1]
+                frame = frames[guard["frame_sequence"]]
+                packet = DepthFrame(**frame["packet"])
+                age = event["time_s"] - packet.timestamp_s
+                assert 0 <= age <= sight["front"]["maximum_age_s"] + 1e-10
+                assert abs(guard["capture_age_s"] - age) < 1e-10
+                reaction = (
+                    age
+                    + sight["sight"]["control_period_s"]
+                    + sight["sight"]["active_planning_budget_s"]
+                )
+                required = (
+                    proof["motion_bounds"]["speed_mps"] * reaction
+                    + proof["brake_family_bounds"]["speed_mps"] * proof["stop_duration_s"]
+                    + sight["sight"]["forward_reserve_m"]
+                )
+                pos, vel, _ = pva(proof, guard["time_s"])
+                speed = np.linalg.norm(vel)
+                center = pos + required * vel / speed if speed > 0 else pos
+                assert abs(required - guard["required_forward_m"]) < 1e-10
+                assert np.max(np.abs(center - guard["probe_center_enu_m"])) < 1e-10
+                sensor = m["known_map_protocol"]["sensor"]
+                radius = (
+                    sight["front"]["probe_radius_m"]
+                    + sensor["position_budget_m"]
+                    + 2 * sensor["range_m"] * np.sin(np.deg2rad(sensor["attitude_budget_deg"]) / 2)
+                )
+                assert abs(radius - guard["probe_radius_m"]) < 1e-10
+                q = np.array(frame["attitude_wxyz"])
+                rotation = rotation_from_quaternion(q / np.linalg.norm(q))
+                bounds = calibration({**sensor, **sight["front"]["camera"]})[:4]
+                minimum_speed = read(ROOT / "configs/autonomy/continuous_curve_v1.json")[
+                    "settings"
+                ]["minimum_reference_speed_mps"]
+                visible = (
+                    speed >= minimum_speed
+                    and guard["time_s"] + reaction < proof["start_s"] + proof["duration_s"]
+                    and balls_in_view(
+                        ((center - frame["position_enu_m"]) @ rotation)[None],
+                        np.array([radius]),
+                        packet.free_radius_m,
+                        *bounds,
+                    )[0]
+                )
+                assert not visible
     result["moving_chain"]["duration_s"] = (
         result["moving_chain"]["end_s"] - result["moving_chain"]["start_s"]
     )

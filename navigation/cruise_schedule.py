@@ -5,6 +5,7 @@ import numpy as np
 from navigation.async_curve import AsyncCurveNavigator
 from navigation.async_curve_mission import AsyncCurveMission
 from navigation.curve_certificate import CurveSegment
+from navigation.free_volume import balls_in_view
 
 MODEL = "CERTIFIED_REFERENCE_SPEED_LOSS_SCHEDULE_V1"
 
@@ -17,6 +18,9 @@ def validate_schedule(schedule):
         or schedule["minimum_ownership_s"] < 0.01
     ):
         raise ValueError("Invalid reference-speed schedule")
+    horizon = schedule.get("visibility_guard_horizon_s")
+    if horizon is not None and (not np.isfinite(horizon) or horizon < 0.01):
+        raise ValueError("Invalid visibility guard horizon")
 
 
 class CruiseScheduleNavigator(AsyncCurveNavigator):
@@ -45,13 +49,72 @@ class CruiseScheduleNavigator(AsyncCurveNavigator):
                 and speed <= self.schedule["retained_peak_speed_fraction"] * self.future_peak_speed
             )
             reason = "PREDICTED_REFERENCE_SPEED_LOSS"
-        return eligible, {
+        decision = {
             "reason": reason,
             "age_s": age,
             "future_time_s": future_s,
             "future_reference_speed_mps": speed,
             "future_peak_reference_speed_mps": self.future_peak_speed,
         }
+        if (
+            self.active_splices
+            and age >= self.schedule["minimum_ownership_s"]
+            and self.schedule.get("visibility_guard_horizon_s") is not None
+        ):
+            guard = self.forward_reserve(step, segment)
+            decision["forward_reserve"] = guard
+            if not eligible and guard["outcome"] == "PREDICTED_FORWARD_RESERVE_LOSS":
+                eligible = True
+                decision["reason"] = "PREDICTED_FORWARD_RESERVE_LOSS"
+        return eligible, decision
+
+    def forward_reserve(self, step, segment):
+        frame = self.latest_front
+        future_s = step.time_s + self.schedule["visibility_guard_horizon_s"]
+        result = {
+            "time_s": future_s,
+            "outcome": "MEASUREMENT_UNAVAILABLE",
+            "frame_sequence": frame[0].sequence if frame else None,
+        }
+        if frame is None:
+            return result
+        packet, origin, rotation = frame
+        age = step.time_s - packet.timestamp_s
+        result["capture_age_s"] = age
+        if not 0.0 <= age <= self.front["maximum_age_s"] + 1e-10:
+            return result
+        prior = self.active_curve_proof
+        reaction = age + self.sight["control_period_s"] + self.sight["active_planning_budget_s"]
+        distance = (
+            prior["motion_bounds"]["speed_mps"] * reaction
+            + prior["brake_family_bounds"]["speed_mps"] * prior["stop_duration_s"]
+            + self.sight["forward_reserve_m"]
+        )
+        reference = segment.evaluate(future_s)
+        velocity = reference.velocity_ref_world_mps
+        speed = float(np.linalg.norm(velocity))
+        center = reference.position_ref_world_m
+        if speed > 0.0:
+            center = center + distance * velocity / speed
+        radius = self.front["probe_radius_m"] + self.map.margin
+        visible = (
+            speed >= self.continuous["minimum_reference_speed_mps"]
+            and future_s + reaction < segment.end_s
+            and balls_in_view(
+                ((center - origin) @ rotation)[None],
+                np.array([radius]),
+                packet.free_radius_m,
+                *self.camera_bounds,
+            )[0]
+        )
+        result.update(
+            outcome="MEASURED_FORWARD_RESERVE" if visible else "PREDICTED_FORWARD_RESERVE_LOSS",
+            reaction_s=reaction,
+            required_forward_m=distance,
+            probe_center_enu_m=center.tolist(),
+            probe_radius_m=radius,
+        )
+        return result
 
     def control(self, step, state, source):
         segment, reference = self.plan.at(step.time_s)
@@ -75,7 +138,9 @@ class CruiseScheduleNavigator(AsyncCurveNavigator):
             {
                 "kind": "cruise_schedule_trigger",
                 "time_s": step.time_s,
-                "source": "CERTIFIED_REFERENCE_ONLY",
+                "source": "ESTIMATED_FORWARD_DEPTH_AND_CERTIFIED_REFERENCE"
+                if decision["reason"] == "PREDICTED_FORWARD_RESERVE_LOSS"
+                else "CERTIFIED_REFERENCE_ONLY",
                 "active_splices_before": self.active_splices,
                 "prior_certificate_sha256": self.active_curve_proof["certificate_sha256"],
                 **decision,

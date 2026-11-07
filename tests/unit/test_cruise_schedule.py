@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from controllers.reference import PositionReference
+from core.contracts.depth_measurement import calibration
 from navigation.cruise_schedule import CruiseScheduleNavigator
 
 
@@ -67,3 +68,44 @@ def test_composition_reuses_one_broker_and_keeps_the_original_endpoints(monkeypa
     assert mission.case["start_m"] == [-3.0, 0.0, 2.5]
     assert mission.case["goal_m"] == [3.0, 0.0, 2.5]
     assert mission.navigator.async_settings["targets_enu_m"] == spec["targets_enu_m"]
+
+
+def test_forward_reserve_uses_current_measured_volume_and_never_promotes_stale_data():
+    nav = object.__new__(CruiseScheduleNavigator)
+    nav.schedule = {"visibility_guard_horizon_s": 0.4}
+    nav.front = {"maximum_age_s": 0.075, "probe_radius_m": 0.03}
+    nav.sight = {
+        "control_period_s": 0.01,
+        "active_planning_budget_s": 0.1,
+        "forward_reserve_m": 0.16,
+    }
+    nav.continuous = {"minimum_reference_speed_mps": 0.02}
+    nav.map = SimpleNamespace(margin=0.15)
+    nav.camera_bounds = calibration(
+        {"width": 12, "height": 8, "horizontal_fov_deg": 120, "vertical_fov_deg": 120}
+    )[:4]
+    nav.active_curve_proof = {
+        "motion_bounds": {"speed_mps": 1.0},
+        "brake_family_bounds": {"speed_mps": 0.8},
+        "stop_duration_s": 3.25,
+    }
+    packet = SimpleNamespace(timestamp_s=0.0, sequence=7, free_radius_m=np.full(96, 6.0))
+    nav.latest_front = packet, np.array([0.0, 0.0, 2.5]), np.eye(3)
+    step = SimpleNamespace(time_s=0.03)
+    direction = [np.array([1.0, 0.0, 0.0])]
+    segment = SimpleNamespace(
+        end_s=10.0,
+        evaluate=lambda t: PositionReference(
+            np.array([0.0, 0.0, 2.5]), 0.0, direction[0], np.zeros(3)
+        ),
+    )
+    assert nav.forward_reserve(step, segment)["outcome"] == "MEASURED_FORWARD_RESERVE"
+    direction[0] = np.array([np.cos(np.deg2rad(70.0)), np.sin(np.deg2rad(70.0)), 0.0])
+    result = nav.forward_reserve(step, segment)
+    assert result["outcome"] == "PREDICTED_FORWARD_RESERVE_LOSS"
+    assert result["frame_sequence"] == 7
+    assert result["time_s"] == pytest.approx(0.43, abs=1e-15)
+    packet.timestamp_s = -1.0
+    assert nav.forward_reserve(step, segment)["outcome"] == "MEASUREMENT_UNAVAILABLE"
+    nav.latest_front = None
+    assert nav.forward_reserve(step, segment)["outcome"] == "MEASUREMENT_UNAVAILABLE"
