@@ -1,0 +1,110 @@
+{
+  "through_settings": {
+    "terminal_velocity_mps": [
+      0.6153846153846154,
+      0.0,
+      0.0
+    ],
+    "expected_stop_enu_m": [
+      5.0,
+      -1.0,
+      2.5
+    ],
+    "tail_fault_delay_s": 0.5
+  },
+  "certificate_settings": {
+    "limits": {
+      "speed_mps": 1.0,
+      "acceleration_mps2": 0.485,
+      "jerk_mps3": 0.99
+    },
+    "tracking_budget_m": 0.1,
+    "stop_distance_m": 2.05,
+    "stop_duration_s": 3.25,
+    "split_depth": 2,
+    "spatial_depth": 7
+  },
+  "gates": {
+    "minimum_physical_speed_at_tail_mps": 0.5,
+    "minimum_tail_fault_entry_speed_mps": 0.45,
+    "maximum_tracking_error_m": 0.1,
+    "maximum_planning_service_wall_s": 0.1,
+    "minimum_surface_clearance_m": 0.25
+  },
+  "protocol_id": "m5-two-through-chain-v1",
+  "declared_before_flights": "2026-11-07",
+  "scope": "Known L1 development route, two moving main segments with complete independently certified stop tails. Original Python physics/clock, estimated feedback, observed map, speed tier and service/safety gates. No held-out/Unity claim.",
+  "roles": [
+    "baseline",
+    "nominal"
+  ],
+  "async_settings": {
+    "targets_enu_m": [
+      [
+        4.0,
+        -1.0,
+        2.5
+      ],
+      [
+        5.5,
+        0.5,
+        2.5
+      ]
+    ],
+    "lead_physics_steps": 200,
+    "splice_fraction": 0.2,
+    "late_worker_delay_s": 0.16,
+    "fault_after_splices": 1,
+    "parallel_spans": true
+  },
+  "chain_settings": {
+    "minimum_ownership_s": 0.5,
+    "stop_points_enu_m": [
+      [
+        5.0,
+        -1.0,
+        2.5
+      ],
+      [
+        6.5,
+        0.5,
+        2.5
+      ]
+    ],
+    "request_rule": "After initial qualified .55 launch, submit the next fixed target at the first control boundary >=0.5s ownership with future200-step reference target distance<=original3.75m, forward dot>0, remaining>=original0.5s; actual estimate tracking/current measured depth gates still mandatory. One attempt per main, none from tail."
+  },
+  "qualified_single_baseline": {
+    "manifest": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-live-5f846ea6041f43daa1b17cac0a9a77ef/nominal/flight/estimated-nav-2963940fe53c451f8883d105c5573577/manifest.json",
+    "sha256": "a6ba906a2a88a99d32f4b8670a4d83ed6809bf47b33863b1aae4d7917a61172c"
+  },
+  "numeric_files": [
+    "samples.csv",
+    "controls.jsonl",
+    "depth.jsonl",
+    "front-depth.jsonl",
+    "estimation.jsonl",
+    "measurement-noise.jsonl",
+    "clearance.csv"
+  ],
+  "performance_gates": {
+    "duration_s": 6.0,
+    "sampled_arc_length_m": 5.346150404853052,
+    "mean_physical_speed_mps": 0.85,
+    "net_progress_toward_final_proposal_m": 4.984639574368922,
+    "maximum_heading_change_deg": 30.0
+  },
+  "design_screen": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-chain-design-055fb89f812549a7a85d2793cb40fd0d",
+  "failure_policy": "Run baseline and nominal sequentially once each; first failed audit stops the matrix, raw/source/error and unrun retained. Save passing safety/integration components before applying unchanged6s/0.85mean/+2%old-distance/net-progress performance gates. No limits, goals or seeds changed after failure. Baseline must equal qualified previous single-through flight in seven complete numeric files. No default or Unity promotion on component-only or performance failure.",
+  "dependencies": {
+    "navigation/through_chain.py": "a2068bb3f1e72d577d15bb8031ce533ec9f4ade0e14f326aa1f93dfdee7095d8",
+    "navigation/through_live.py": "3d887ee672a289394d20de26c05211578740a29736a752cf1aa0d20d4574baa5",
+    "navigation/through_live_worker.py": "0fd3f3a5ba6ca60bdb6aa0831f4cdeb18652dc2a51a5d945df824e3d7f6197e9",
+    "navigation/through_runtime.py": "0c46694ac0cbe8089aeaf8061c21ea537752225a0f321ceeed544c3e97e75e65",
+    "navigation/through_curve.py": "0a363a84b39b8055a3451250498137101ead4ccc4ebea559796d29fefc9a0fec",
+    "navigation/async_curve.py": "7d2b9744d38baedc0fc0de8170feadb613e870a6f9bdbde48bc39daaa8080c21",
+    "tools/accept_through_chain.py": "7f27b926f9c1d18f068a843f8b380cc8fea010f57cb2f0633f3f801fd34313a5",
+    "tools/audit_through_chain.py": "adcd3486433c2ae3b5b67b0aa4cd07f92d9eae6b06a4b7bdedd8a78dcd210ccc",
+    "tools/audit_through_live.py": "9a91c29885dcc7ef909b7178c5cba54670738431212d25e1408766dfe870cd70",
+    "tools/accept_cruise_schedule.py": "6ac2a5bc39d9cd3da7ab782cd3113974f12c73f86e2ab670e7a396978907dacc"
+  }
+}

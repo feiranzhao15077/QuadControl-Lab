@@ -379,3 +379,12 @@ tools/audit_through_fallback.py -text
 tests/unit/test_through_fallback.py -text
 docs/navigation/through_fallback_delivery.md -text
 results/autonomy/through_fallback_summary.json -text
+
+# Two moving-main reference and complete retired-tail accounting.
+navigation/through_chain.py -text
+tools/accept_through_chain.py -text
+tools/audit_through_chain.py -text
+tools/screen_through_chain.py -text
+tests/unit/test_through_chain.py -text
+docs/navigation/through_chain_delivery.md -text
+results/autonomy/through_chain_summary.json -text
