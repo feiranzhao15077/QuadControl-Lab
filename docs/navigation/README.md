@@ -494,3 +494,5 @@ remain unchanged; curves end at rest and coverage is still one known seed/map.
 See [curve delivery](curve_certificate_delivery.md).
 
 An explicit prepared state/IMU execution path now reuses validated immutable stage norms and owned RK4 quadrature buffers. Alternating component replay improved about 1.05x with exact state/IMU digests. One actual Editor flight retained all 102241 physical samples and seven complete numeric files; observed RTF was 0.539 and its active join took 83.19 ms. Real-time operation remains unmet; the short profiler window did not improve overall. See [delivery and limits](curve_speed_100_viewer_state_imu_delivery.md).
+
+Independent observed pillar/wide-opening baseline passed one full flight at the 0.5 m/s tier: start/final goal only, 4 x 4 m opening, two intermediate 3 s holds. Both holds followed body-forward FOV refusal. See [delivery and limits](pillar_gate_delivery.md).

@@ -419,3 +419,4 @@ tools/accept_pillar_gate.py -text
 tests/unit/test_pillar_gate.py -text
 docs/navigation/pillar_gate_delivery.md -text
 results/autonomy/pillar_gate_summary.json -text
+tools/review_pillar_gate.py -text

@@ -1,0 +1,201 @@
+{
+  "protocol_id": "pillar-wide-gate-observed-050-v1",
+  "date": "2026-11-08",
+  "status": "PASS",
+  "scope": "One independent observed-only wide-opening passage baseline; stops allowed. Not a nonstop, narrow-gap, single-front-camera-only or 1m/s qualification.",
+  "runtime_commit": "3562de9d2b0ed6aa9c9d9dc6967c3967abe165aa",
+  "raw_root": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\pillar-gate-0e95c09e582d4ceb824405eac937409f",
+  "noise_seed": 20261021082,
+  "sample_count": 102241,
+  "simulated_s": 102.241,
+  "wall_s": 140.2819999998901,
+  "real_time_factor": 0.7288247957690943,
+  "state_sha256": "4b38a6efd7f4588aed3e859ee690608e4f7ad3b2426e2c9e8e60fb8439f138b9",
+  "metrics": {
+    "tracking_rms_m": 0.01332751272000584,
+    "tracking_max_m": 0.03227204777115506,
+    "maximum_speed_mps": 0.49380943726624166,
+    "maximum_airborne_acceleration_mps2": 0.3889177703800099,
+    "maximum_tilt_deg": 2.2719696687166016,
+    "maximum_attitude_error_deg": 2.5680096368891805,
+    "maximum_pad_penetration_m": 0.0019613299999999972,
+    "landing_contact_speed_mps": 0.038591730981358346,
+    "maximum_continuous_saturation_s": 0.0,
+    "allocation_failures": 0,
+    "reference_speed_mps": 0.4789905716571829,
+    "reference_acceleration_mps2": 0.3742839001058518,
+    "reference_jerk_mps3": 0.9720753746899425,
+    "arrival_error_m": 0.005636937699475006,
+    "arrival_speed_mps": 0.009504177982252993,
+    "hover_tail_rms_m": 0.004389166018584271,
+    "estimate_position_max_m": 0.008874214669250953,
+    "estimate_velocity_max_mps": 0.012532049545121566,
+    "estimate_attitude_max_deg": 0.11393904671830139,
+    "estimate_angular_velocity_max_radps": 0.0031646579074426917,
+    "estimate_position_rms_m": 0.002455330482632868,
+    "estimate_velocity_rms_mps": 0.002766800363265085,
+    "estimate_attitude_rms_deg": 0.012509175999314427,
+    "quaternion_norm_error": 1.1102230246251565e-16,
+    "invalid_consumer_acceptances": 0,
+    "truth_fallback_count": 0,
+    "landing_final_rotor_speed_radps": 0.01663963425058191,
+    "landing_missing_contact_pads": 0
+  },
+  "crossing": {
+    "time_s": 66.94498524866017,
+    "position_m": [
+      3.0,
+      0.003612830402767589,
+      2.4996119613620937
+    ],
+    "speed_mps": 0.2950663671051087
+  },
+  "continuous_audit": {
+    "interval_count": 102241,
+    "minimum_surface_clearance_lower_bound_m": 1.283895206037537,
+    "maximum_dense_curve_chord_deviation_bound_m": 8.556970359181799e-07,
+    "collision_count": 0,
+    "clearance_violations": 0
+  },
+  "cruise_holds": {
+    "count": 2,
+    "total_s": 5.9999999999999964,
+    "holds": [
+      {
+        "start_s": 29.12,
+        "duration_s": 2.9999999999999964,
+        "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+        "next_phase": "REPLAN"
+      },
+      {
+        "start_s": 52.620000000000005,
+        "duration_s": 3.0,
+        "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+        "next_phase": "REPLAN"
+      }
+    ]
+  },
+  "front": {
+    "captured_frames": 1003,
+    "released_frames": 1003,
+    "release_delay_sim_s": [
+      0.029999999999986926,
+      0.030000000000001137
+    ],
+    "gate_age_sim_s": [
+      0.030000000000001137,
+      0.07000000000000739
+    ],
+    "outcomes": {
+      "UNOBSERVED_PROBE": 2,
+      "MEASURED_FORWARD_PROBE": 17
+    },
+    "front_supported_active_commit_times_s": [
+      37.76,
+      39.410000000000004,
+      41.07,
+      42.730000000000004,
+      44.39,
+      46.050000000000004,
+      47.71,
+      49.370000000000005,
+      61.25,
+      62.910000000000004,
+      64.57000000000001,
+      66.23,
+      67.89,
+      69.54,
+      71.2,
+      72.85000000000001,
+      74.51
+    ]
+  },
+  "curve_proofs": 20,
+  "longest_chain_splices": 9,
+  "chain_window": {
+    "start_s": 59.46,
+    "end_s": 74.51,
+    "maximum_heading_change_deg": 94.62967758976177,
+    "minimum_reference_speed_mps": 0.2010617458499341,
+    "minimum_physical_speed_mps": 0.18319364250654976,
+    "physical_samples": 15051
+  },
+  "controller_sources": {
+    "accepted_sources": {
+      "ESTIMATED": 10225
+    },
+    "truth_fallback_count": 0,
+    "independently_counted_control_records": 10225
+  },
+  "maximum_planning_wall_s": 0.06335790012963116,
+  "audits": {
+    "mission": "PASS",
+    "takeoff": "PASS",
+    "bootstrap": "PASS"
+  },
+  "source_check": "PASS_AT_FORMAL_RUN_COMPLETION",
+  "post_flight_fov_diagnosis": [
+    {
+      "time_s": 27.66,
+      "frame_sequence": 124,
+      "capture_age_s": 0.05999999999999872,
+      "probe_body_xyz_m": [
+        0.05918647236837351,
+        -1.05306600219848,
+        -0.0048949793573823275
+      ],
+      "probe_horizontal_angle_deg": -86.78313507237195,
+      "camera_horizontal_half_fov_deg": 60.0,
+      "minimum_fov_plane_distance_m": -0.4752760124678429,
+      "required_probe_radius_m": 0.18471842598048724,
+      "probe_visible_with_recorded_depth": false,
+      "probe_visible_with_unlimited_depth": false,
+      "time_remains_after_reaction_s": 1.2900000000000023,
+      "following_hold": {
+        "start_s": 29.12,
+        "duration_s": 2.9999999999999964,
+        "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+        "next_phase": "REPLAN"
+      }
+    },
+    {
+      "time_s": 51.160000000000004,
+      "frame_sequence": 534,
+      "capture_age_s": 0.060000000000002274,
+      "probe_body_xyz_m": [
+        -0.06083770439829284,
+        0.8243368255191784,
+        -0.0038721807797883327
+      ],
+      "probe_horizontal_angle_deg": 94.22089072227541,
+      "camera_horizontal_half_fov_deg": 60.0,
+      "minimum_fov_plane_distance_m": -0.4648554102764392,
+      "required_probe_radius_m": 0.18471842598048724,
+      "probe_visible_with_recorded_depth": false,
+      "probe_visible_with_unlimited_depth": false,
+      "time_remains_after_reaction_s": 1.2899999999999987,
+      "following_hold": {
+        "start_s": 52.620000000000005,
+        "duration_s": 3.0,
+        "trigger": "NAVIGATION_SEGMENT_COMPLETE",
+        "next_phase": "REPLAN"
+      }
+    }
+  ],
+  "validation": {
+    "unit_tests_passed": 11,
+    "ruff_new_files": "PASS",
+    "legacy_curve_speed_style_findings": 10
+  },
+  "next_step": "Offline heading/forward-FOV coordination design; preserve front refusal and complete brake-family certification. New control changes need a new frozen protocol.",
+  "evidence_sha256": {
+    "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\pillar-gate-0e95c09e582d4ceb824405eac937409f\\protocol.json": "5f92c3b87a453aa7de7f34092e41d2ac6bb2b122275822bf77bdd59fc5c5114a",
+    "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\pillar-gate-0e95c09e582d4ceb824405eac937409f\\source.json": "4994999054cfe5a4078c47e8b22efd0f0beea7282dcafe38175b2f4ad7a7a280",
+    "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\pillar-gate-0e95c09e582d4ceb824405eac937409f\\result.json": "88530919a0b61e87ab1d4b89646b4872ae9a7941e75a9b1a6295e6038bea74c9",
+    "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\pillar-gate-0e95c09e582d4ceb824405eac937409f\\geometry-screen.json": "5e4f23c651c9d81f81c7acd04d35464431d4a3cbfaeadc191c18435cbbdcf6f7",
+    "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\pillar-gate-0e95c09e582d4ceb824405eac937409f\\flight\\estimated-nav-6673a606fb73446eb946c3843beacb36\\manifest.json": "e4f7a94ec0bac19f467b939af4ed4af988e9bb8128f827eee93b89bbc64f7556",
+    "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\pillar-gate-0e95c09e582d4ceb824405eac937409f\\review\\diagnosis.json": "876b65c134e4ab04e2ca8f8f617cedf86780855d32338fa8cfd31aa0746f67a5",
+    "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\pillar-gate-0e95c09e582d4ceb824405eac937409f\\review\\trajectory-and-speed.png": "c0e8da5b8bb858bdfbe669b53a50af1c631c46b39d564acf8ad2b1ca9e5fb672",
+    "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\pillar-gate-0e95c09e582d4ceb824405eac937409f\\review\\trajectory-and-speed.svg": "cdc97a769238d209541a9ca3c573f7f9edb71574cddb5e1a45b9807c80e00de7"
+  }
+}
