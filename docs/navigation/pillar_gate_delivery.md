@@ -79,3 +79,18 @@
 绘图库安装在独立 artifact 目录 `quadcontrol-plot-deps`，正式仿真虚拟环境未加依赖。
 图中障碍为独立评估用真值截面，轨迹为真实物理记录和当时选定的参考；图按每 10 个
 物理样本取一点显示，指标来自完整数据。不要用再次飞行来代替已有记录复查。
+
+
+## 原速展示视频（2026-11-08）
+
+已用本机 Unity Editor 离线渲染正式记录的 20.500–80.500 s 导航片段，
+30 fps、1801 帧，视频长 60.033 s，保留两次停车。全景＋近景小窗；绿色线为已飞行的
+实际轨迹。画面明确标注 RECORDED PYTHON FLIGHT / ORIGINAL SPEED 1x。
+每帧输入位置和姿态逐项等于原 1 ms samples.csv 的已提交状态，无状态插值；
+Unity JSON 序列化回读误差小于 1e-14。MP4 完整解码通过。
+这只是既有成功记录的展示，不是新增飞行验收，片段不包含起飞和降落。
+
+交付文件：`E:/Quadcontrol/videos/pillar_gate_crossing_1x_2026-11-08.mp4`。
+原图、帧状态和编码记录保留在原始根目录的
+`video-44fcd08e0d244c2caa80f18f9155b728/`。
+视频不加入 Git；精简索引见 `results/autonomy/pillar_gate_video_summary.json`。
