@@ -1,0 +1,36 @@
+{
+  "protocol_id": "pillar-heading-causal-screen-v1",
+  "declared_before_analysis": "2026-11-08",
+  "scope": "Offline causal kinematic heading candidate on retained estimated velocities; FOV orientation counterfactual only. Existing depth is NOT rotated or reused as new evidence. Not actual heading tracking, new sensing, flight qualification or proof that stops disappear. Recorded trajectory and gate times are held fixed.",
+  "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\pillar-gate-0e95c09e582d4ceb824405eac937409f\\flight\\estimated-nav-6673a606fb73446eb946c3843beacb36\\manifest.json",
+  "candidate": {
+    "minimum_horizontal_speed_mps": 0.06,
+    "angle_gain_per_s": 2.0,
+    "rate_cap_radps": 0.15,
+    "acceleration_cap_radps2": 0.3
+  },
+  "curve_sample_period_s": 0.01,
+  "curve_minimum_speed_mps": 0.02,
+  "existing_controller": {
+    "kp_att_yaw_per_s": 2.0,
+    "maximum_yaw_rate_radps": 2.0,
+    "angular_velocity_feedforward": "ZERO_IN_POSITION_CONTROLLER",
+    "maximum_attitude_error_deg": 5.0
+  },
+  "failure_policy": "One fixed candidate, retain all outputs; no post-analysis tuning or new flight under this identity.",
+  "dependencies": {
+    "tools/screen_pillar_heading.py": "17acb08d9ef93a5e922fd5fe5e3bb143b9ae02ed8acc45eaa32e232983fc1995",
+    "controllers/position/controller.py": "59280902aa7650f1de9d72a0c18d3357d9a913eacbe450cf8de28e051abcca75",
+    "configs/quad_params.yaml": "8999c46f08e5486e04227fd2f5f31fd72367b62c6ffaa62b1f49b20bc1cf00ce",
+    "navigation/mission.py": "c57f99da012a1e54e287bcc706af2b28d1acf1e174af84ddf24c6c1c64beda97",
+    "navigation/runtime_curve.py": "b679faa96f47e2fa4cdfd3d37443eab5286e3e31ede506d511eff68b15d55110",
+    "tools/audit_curve_certificate.py": "75b318e74bb9f80eafceb5b8c5b82e32a13350dee019389408de1603c82aae42",
+    "navigation/free_volume.py": "61a10be3d78051fb61baa22c14326fdf0a96af78f79c9fbb269b04af5b154de2"
+  },
+  "record_dependencies": {
+    "manifest.json": "e4f7a94ec0bac19f467b939af4ed4af988e9bb8128f827eee93b89bbc64f7556",
+    "estimation.jsonl": "ef15479eca2559d833c9a9c1dc143890063a9077668e26d38b4ee00b4a2808fc",
+    "events.jsonl": "5946a1d4a1e4b24a6f36fa8abda707d510fad1852c80fb61a9e6fa1ba3dd348e",
+    "front-depth.jsonl": "29b589c22486b53c1543baeb297bdfd66ce103d5dbfe875ecfdc1f73bc900df4"
+  }
+}

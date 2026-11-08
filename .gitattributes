@@ -420,3 +420,9 @@ tests/unit/test_pillar_gate.py -text
 docs/navigation/pillar_gate_delivery.md -text
 results/autonomy/pillar_gate_summary.json -text
 tools/review_pillar_gate.py -text
+
+# Offline causal heading/FOV screen; no flight authority.
+tools/screen_pillar_heading.py -text
+tests/unit/test_pillar_heading_screen.py -text
+docs/navigation/pillar_heading_screen_delivery.md -text
+results/autonomy/pillar_heading_screen_summary.json -text

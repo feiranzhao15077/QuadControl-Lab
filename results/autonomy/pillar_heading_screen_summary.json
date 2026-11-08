@@ -1,0 +1,199 @@
+{
+  "status": "OFFLINE_SCREEN_COMPLETE",
+  "scope": "Offline causal kinematic heading candidate on retained estimated velocities; FOV orientation counterfactual only. Existing depth is NOT rotated or reused as new evidence. Not actual heading tracking, new sensing, flight qualification or proof that stops disappear. Recorded trajectory and gate times are held fixed.",
+  "candidate_maximum_command_rate_radps": 0.15,
+  "candidate_maximum_command_acceleration_radps2": 0.3000000000000022,
+  "sampled_velocity_heading_peak": {
+    "time_s": 36.65999999999986,
+    "speed_mps": 0.20118737938806505,
+    "velocity_heading_rate_radps": 1.827776716776774
+  },
+  "sampled_curve_points": 3737,
+  "gates": [
+    {
+      "time_s": 27.66,
+      "actual_outcome": "UNOBSERVED_PROBE",
+      "candidate_command_yaw_deg": -12.402111864222407,
+      "original_fov_margin_m": -0.6599944394483301,
+      "hypothetical_fov_margin_m": -0.4467285086149739,
+      "hypothetical_fov_only_covered": false
+    },
+    {
+      "time_s": 37.76,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": -56.40527053026964,
+      "original_fov_margin_m": 0.5713692711454916,
+      "hypothetical_fov_margin_m": -0.19807890196112138,
+      "hypothetical_fov_only_covered": false
+    },
+    {
+      "time_s": 39.410000000000004,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": -42.224565100781746,
+      "original_fov_margin_m": 0.6315902771625957,
+      "hypothetical_fov_margin_m": 0.11376738779427281,
+      "hypothetical_fov_only_covered": true
+    },
+    {
+      "time_s": 41.07,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": -28.043859671293866,
+      "original_fov_margin_m": 0.6119077107621627,
+      "hypothetical_fov_margin_m": 0.30511048875549424,
+      "hypothetical_fov_only_covered": true
+    },
+    {
+      "time_s": 42.730000000000004,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": -13.433435895458183,
+      "original_fov_margin_m": 0.5797595511630527,
+      "hypothetical_fov_margin_m": 0.45644698146164436,
+      "hypothetical_fov_only_covered": true
+    },
+    {
+      "time_s": 44.39,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": -0.9682774773497966,
+      "original_fov_margin_m": 0.5779821834650108,
+      "hypothetical_fov_margin_m": 0.5774442155056213,
+      "hypothetical_fov_only_covered": true
+    },
+    {
+      "time_s": 46.050000000000004,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": -0.31409729331674546,
+      "original_fov_margin_m": 0.5872970404022405,
+      "hypothetical_fov_margin_m": 0.5872989281310228,
+      "hypothetical_fov_only_covered": true
+    },
+    {
+      "time_s": 47.71,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": -0.1408262795049972,
+      "original_fov_margin_m": 0.5933915478544921,
+      "hypothetical_fov_margin_m": 0.5933904892515143,
+      "hypothetical_fov_only_covered": true
+    },
+    {
+      "time_s": 49.370000000000005,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": -0.20363924230605165,
+      "original_fov_margin_m": 0.612191114576296,
+      "hypothetical_fov_margin_m": 0.612183948960266,
+      "hypothetical_fov_only_covered": true
+    },
+    {
+      "time_s": 51.160000000000004,
+      "actual_outcome": "UNOBSERVED_PROBE",
+      "candidate_command_yaw_deg": 11.69323195876004,
+      "original_fov_margin_m": -0.6495738372569264,
+      "hypothetical_fov_margin_m": -0.501466967615473,
+      "hypothetical_fov_only_covered": false
+    },
+    {
+      "time_s": 61.25,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": 55.52450328626787,
+      "original_fov_margin_m": 0.5726974518146624,
+      "hypothetical_fov_margin_m": -0.17466270266333805,
+      "hypothetical_fov_only_covered": false
+    },
+    {
+      "time_s": 62.910000000000004,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": 41.34379785677998,
+      "original_fov_margin_m": 0.6145940460706887,
+      "hypothetical_fov_margin_m": 0.12290509216759843,
+      "hypothetical_fov_only_covered": true
+    },
+    {
+      "time_s": 64.57000000000001,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": 27.163092427291954,
+      "original_fov_margin_m": 0.6019954520915628,
+      "hypothetical_fov_margin_m": 0.3058604157802762,
+      "hypothetical_fov_only_covered": true
+    },
+    {
+      "time_s": 66.23,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": 12.552668651455965,
+      "original_fov_margin_m": 0.5840868466914748,
+      "hypothetical_fov_margin_m": 0.47285137836765295,
+      "hypothetical_fov_only_covered": true
+    },
+    {
+      "time_s": 67.89,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": 1.0444984895014904,
+      "original_fov_margin_m": 0.5871372390996775,
+      "hypothetical_fov_margin_m": 0.5830530838258884,
+      "hypothetical_fov_only_covered": true
+    },
+    {
+      "time_s": 69.54,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": -0.0566845907948574,
+      "original_fov_margin_m": 0.5827648570698667,
+      "hypothetical_fov_margin_m": 0.5827648278663662,
+      "hypothetical_fov_only_covered": true
+    },
+    {
+      "time_s": 71.2,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": -0.004177106014323021,
+      "original_fov_margin_m": 0.5884842783080154,
+      "hypothetical_fov_margin_m": 0.5884844616290635,
+      "hypothetical_fov_only_covered": true
+    },
+    {
+      "time_s": 72.85000000000001,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": -0.3002346698650904,
+      "original_fov_margin_m": 0.5845625567582642,
+      "hypothetical_fov_margin_m": 0.584552261670662,
+      "hypothetical_fov_only_covered": true
+    },
+    {
+      "time_s": 74.51,
+      "actual_outcome": "MEASURED_FORWARD_PROBE",
+      "candidate_command_yaw_deg": 0.306929900730667,
+      "original_fov_margin_m": 0.5931239600717788,
+      "hypothetical_fov_margin_m": 0.5931068132250115,
+      "hypothetical_fov_only_covered": true
+    }
+  ],
+  "original_denials": [
+    {
+      "time_s": 27.66,
+      "actual_outcome": "UNOBSERVED_PROBE",
+      "candidate_command_yaw_deg": -12.402111864222407,
+      "original_fov_margin_m": -0.6599944394483301,
+      "hypothetical_fov_margin_m": -0.4467285086149739,
+      "hypothetical_fov_only_covered": false
+    },
+    {
+      "time_s": 51.160000000000004,
+      "actual_outcome": "UNOBSERVED_PROBE",
+      "candidate_command_yaw_deg": 11.69323195876004,
+      "original_fov_margin_m": -0.6495738372569264,
+      "hypothetical_fov_margin_m": -0.501466967615473,
+      "hypothetical_fov_only_covered": false
+    }
+  ],
+  "hypothetical_fov_only_covered_gates": 15,
+  "total_gates": 19,
+  "rate_over_existing_yaw_gain_proxy_deg": 4.297183463481174,
+  "proxy_scope": "First-order steady yaw lag only; not a dynamic bound or flight gate.",
+  "physical_flight_or_new_depth_validation": "NOT_PERFORMED",
+  "protocol_id": "pillar-heading-causal-screen-v1",
+  "raw_root": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\pillar-heading-screen-64c66360922044a5a0d23a344872553b",
+  "candidate_decision": "INSUFFICIENT: both original FOV failures remain; two original positive FOV tests also lost",
+  "unit_tests_passed": 3,
+  "ruff": "PASS",
+  "next_step": "PAUSE_BEFORE_CONTROL_DESIGN: user requested Astra review at key decisions; review bounded preview yaw and optional attitude feedforward",
+  "evidence_sha256": {
+    "protocol.json": "e94257e7e6c0b0030de5a8fe10bc984475bafc18cc179affe45e38c2fef0e170",
+    "result.json": "d26081c140fe3b8537a1e10d75c183f7537265e8003f50cac5286d0238cc5b00"
+  }
+}
