@@ -219,6 +219,8 @@ class ThroughChainNavigator(ThroughLiveNavigator):
 
 
 class ThroughChainMission(ThroughLiveMission):
+    navigator_type = ThroughChainNavigator
+
     def __init__(self, *args, chain_settings, chain_role, **kwargs):
         if chain_role not in {"baseline", "nominal"}:
             raise ValueError("Unknown two-moving-main role")
@@ -236,7 +238,7 @@ class ThroughChainMission(ThroughLiveMission):
             if chain_settings.get("paired_span_service", False):
                 from navigation.through_service import PairedServiceBroker
                 broker = PairedServiceBroker(broker)
-            self.navigator = ThroughChainNavigator(
+            self.navigator = self.navigator_type(
                 old.protocol, self.case["start_m"], self.case["goal_m"], old.source,
                 old.plan.limits,
                 rolling=old.rolling, curve_settings=old.curve_settings, settings=old.continuous,

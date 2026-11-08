@@ -1,0 +1,125 @@
+{
+  "protocol_id": "m5-in-flight-second-through-fallback-v1",
+  "declared_before_flights": "2026-11-08",
+  "scope": "Known L1 route, estimated feedback, measured depth, unchanged Python physical plant/time, all original flight/braking and100ms service gates. Qualify refusal/delay after first moving-main commit, not new speed or continuous-performance promotion.",
+  "roles": [
+    "baseline",
+    "reject",
+    "late"
+  ],
+  "mission": {
+    "async_settings": {
+      "targets_enu_m": [
+        [
+          4.0,
+          -1.0,
+          2.5
+        ],
+        [
+          5.5,
+          0.5,
+          2.5
+        ]
+      ],
+      "lead_physics_steps": 200,
+      "splice_fraction": 0.2,
+      "late_worker_delay_s": 0.16,
+      "fault_after_splices": 1,
+      "parallel_spans": true
+    },
+    "through_settings": {
+      "terminal_velocity_mps": [
+        0.6153846153846154,
+        0.0,
+        0.0
+      ],
+      "expected_stop_enu_m": [
+        5.0,
+        -1.0,
+        2.5
+      ],
+      "tail_fault_delay_s": 0.5
+    },
+    "chain_settings": {
+      "minimum_ownership_s": 0.5,
+      "stop_points_enu_m": [
+        [
+          5.0,
+          -1.0,
+          2.5
+        ],
+        [
+          6.5,
+          0.5,
+          2.5
+        ]
+      ],
+      "request_rule": "Same V1 geometry/ownership. From first eligible boundary wait at most 1.2 simulation seconds for original estimated tracking gate, while continuing owned reference and map ingest. At first jointly eligible boundary submit once through original binding/current forward gate. No retry after forward denial, worker refusal, timeout or activation denial. Never request from tail.",
+      "maximum_tracking_defer_s": 1.2,
+      "paired_span_service": true
+    },
+    "certificate_settings": {
+      "limits": {
+        "speed_mps": 1.0,
+        "acceleration_mps2": 0.485,
+        "jerk_mps3": 0.99
+      },
+      "tracking_budget_m": 0.1,
+      "stop_distance_m": 2.05,
+      "stop_duration_s": 3.25,
+      "split_depth": 2,
+      "spatial_depth": 7
+    },
+    "gates": {
+      "minimum_physical_speed_at_tail_mps": 0.5,
+      "minimum_tail_fault_entry_speed_mps": 0.45,
+      "maximum_tracking_error_m": 0.1,
+      "maximum_planning_service_wall_s": 0.1,
+      "minimum_surface_clearance_m": 0.25
+    }
+  },
+  "qualified_baseline": {
+    "manifest": "C:/Users/15077/.codex/artifacts/quadcontrol-m5/through-chain-2b4cf311674c46c095ab0a42490ddff5/baseline/flight/estimated-nav-f65cdf1a452545338945e0cb1051cd17/manifest.json",
+    "sha256": "e43540fa95f20675a7d07051ec2b5d3bbd085dfaec5a0ce782ea661fb7443099"
+  },
+  "numeric_files": [
+    "samples.csv",
+    "controls.jsonl",
+    "depth.jsonl",
+    "front-depth.jsonl",
+    "estimation.jsonl",
+    "measurement-noise.jsonl",
+    "clearance.csv"
+  ],
+  "comparison_policy": "Fresh baseline must equal the retained qualified single-main flight in full state hash/count, seven complete numeric files and selected-reference log. Reject and late must equal fresh baseline in the same files and full physical hash/count. Each role must commit exactly the first main/tail, traverse the original main/tail and complete landing.",
+  "reject_policy": "Allow original second current/activation tracking and measured-front gates, identity, PVA, full main/tail candidate admission, new hits and task budget. Deny at second commit boundary only when computed service<100ms. Keep full worker candidate for independent proof audit. First commit never injected.",
+  "late_policy": "Set existing160ms worker delay only on second submitted request. First request remains nominal. Require actual parent RESULT_DEADLINE, actual completed worker WORKER_DEADLINE result and no second activation. Control/physics continue; no sleeping in owner.",
+  "failure_policy": "One sequential baseline,reject,late run each. Stop on first failure and preserve source/raw/error/unrun. No rerun under this identity and no threshold relaxation. Any later changed protocol keeps this outcome.",
+  "historical_performance_gates_unchanged_not_qualified_by_this_fallback_test": {
+    "duration_s": 6.0,
+    "sampled_arc_length_m": 5.346150404853052,
+    "mean_physical_speed_mps": 0.85,
+    "net_progress_toward_final_proposal_m": 4.984639574368922,
+    "maximum_heading_change_deg": 30.0
+  },
+  "dependencies": {
+    "navigation/through_chain.py": "7fda3de7cd85d591405db557d2a4c89e3ca200ed5c1c65e041315f117ae40d1b",
+    "navigation/through_live.py": "3d887ee672a289394d20de26c05211578740a29736a752cf1aa0d20d4574baa5",
+    "navigation/through_live_worker.py": "39e885e047f57958cb71f55d69526bfd4a554777bc2fdfac5bc244b655792470",
+    "navigation/through_runtime.py": "0c46694ac0cbe8089aeaf8061c21ea537752225a0f321ceeed544c3e97e75e65",
+    "navigation/through_curve.py": "0a363a84b39b8055a3451250498137101ead4ccc4ebea559796d29fefc9a0fec",
+    "navigation/async_curve.py": "7d2b9744d38baedc0fc0de8170feadb613e870a6f9bdbde48bc39daaa8080c21",
+    "tools/accept_through_chain.py": "4c9f7538e93d36674f25bc00b7dc85652327bfb1c3e42eaf0ae1cdb053552011",
+    "tools/audit_through_chain.py": "18265e98e1a3142c011aa10ef2ce7e495236f1b75feff30573bd004fcdd7b9a6",
+    "tools/audit_through_live.py": "9a91c29885dcc7ef909b7178c5cba54670738431212d25e1408766dfe870cd70",
+    "tools/accept_cruise_schedule.py": "6ac2a5bc39d9cd3da7ab782cd3113974f12c73f86e2ab670e7a396978907dacc",
+    "tools/audit_through_defer.py": "4d17faff29ff7f011a613ae7a40a2f0de73997bdd14b7b3e36862dcac884f1ac",
+    "tools/screen_through_defer.py": "a596353783c82ec7224fa176cc2e96da75d09b9b106456a121c19bd377cdbed0",
+    "navigation/async_curve_spans.py": "517ae1c1251a3667f4018c8fec6306b4a03e4e6f46f7fcbdc7f0fbfa9aca6142",
+    "navigation/through_service.py": "8dd0e0a7a8674aebbcd47542c50dc59fd135cae9baea3a9e160f50bc74aa1db7",
+    "tools/profile_through_service.py": "4c704a43b8836bf8a662ecfaf9b7fb9e3403a17eff1e503c51f65408c291bae8",
+    "navigation/through_chain_fallback.py": "399c471a0c14e8707fea3bf1d7f9ac93066ce904ed1d07aced9b853bb797bddb",
+    "tools/accept_through_chain_fallback.py": "ed666530b480bb7d68e6d3ea2803961b66b07c24597fc3679ef89ef3e68e73ab",
+    "tools/audit_through_chain_fallback.py": "985e43fdf5a239484e64b5f9b645d8b24ad0045013f2273d702b320c75f98998"
+  }
+}

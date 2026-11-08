@@ -24,7 +24,8 @@ from tools.audit_curve_certificate import restrict_matrix
 from tools.audit_through_curve import verify
 
 
-def audit(path, spec, role, *, require_continuous_bridge=True):
+def audit(path, spec, role, *, require_continuous_bridge=True, expected_commits=None,
+          captured_requests=None):
     m = read(path)
     protocol = m["known_map_protocol"]
     assert protocol["through_live"]["settings"] == spec["through_settings"]
@@ -158,7 +159,8 @@ def audit(path, spec, role, *, require_continuous_bridge=True):
         elif kind == "mission_fault":
             fault = event
     assert bundle is not None and commit is not None, "No moving-main/tail activation"
-    assert len(commits) == len(bundles) == (1 if role == "baseline" else 2)
+    expected = (1 if role == "baseline" else 2) if expected_commits is None else expected_commits
+    assert expected in (1, 2) and len(commits) == len(bundles) == expected
     selected = list(rows(path.with_name("through-reference.jsonl")))
     proof_index = {p["certificate_sha256"]: p for b in bundles for p in b["proofs"].values()}
     assert selected
@@ -214,6 +216,8 @@ def audit(path, spec, role, *, require_continuous_bridge=True):
     sight["front"]["camera"]["range_m"] = 6.
     front = audit_front(path, m, sight, "sight_nominal")
     assert len(front["front_supported_active_commit_times_s"]) == len(commits)
+    if captured_requests is not None:
+        captured_requests.update(requests)
     return {"status": "PASS", "active_splices": len(commits),
             "commit_times_s": [c["time_s"] for c in commits],
             "services_s": [c["planning_wall_s"] for c in commits],

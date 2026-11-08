@@ -403,3 +403,11 @@ tools/profile_through_service.py -text
 tests/unit/test_through_service.py -text
 docs/navigation/through_service_delivery.md -text
 results/autonomy/through_service_summary.json -text
+
+# In-flight second-proposal refusal and actual late-worker coverage.
+navigation/through_chain_fallback.py -text
+tools/accept_through_chain_fallback.py -text
+tools/audit_through_chain_fallback.py -text
+tests/unit/test_through_chain_fallback.py -text
+docs/navigation/through_chain_fallback_delivery.md -text
+results/autonomy/through_chain_fallback_summary.json -text
