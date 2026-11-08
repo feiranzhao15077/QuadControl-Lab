@@ -411,3 +411,11 @@ tools/audit_through_chain_fallback.py -text
 tests/unit/test_through_chain_fallback.py -text
 docs/navigation/through_chain_fallback_delivery.md -text
 results/autonomy/through_chain_fallback_summary.json -text
+
+# Independent observed pillar and wide-opening fixture.
+navigation/curve_speed.py -text
+navigation/pillar_gate.py -text
+tools/accept_pillar_gate.py -text
+tests/unit/test_pillar_gate.py -text
+docs/navigation/pillar_gate_delivery.md -text
+results/autonomy/pillar_gate_summary.json -text

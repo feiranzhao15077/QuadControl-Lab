@@ -60,10 +60,16 @@ class VerticalLimitedCurveCoordinator(CurveCoordinator):
 
 
 class SpeedCurveMission(ForwardCurveMission):
-    def __init__(self, tier, task, base, continuous, sight):
+    def __init__(self, tier, task, base, continuous, sight, *, fixture_case=None):
         _, _, protocol, case = configuration(tier["base_case_id"])
         case = {**case, "id": task["id"]}
-        if task["layout"] == "open":
+        if task["layout"] == "fixture":
+            if fixture_case is None or tier.get("runway") is not None:
+                raise ValueError("Explicit scene fixture requires generic observed planning")
+            case = {**fixture_case, "id": task["id"]}
+        elif fixture_case is not None:
+            raise ValueError("Fixture geometry requires an explicit fixture layout")
+        elif task["layout"] == "open":
             case.update(start_m=tier["open_start_enu_m"],
                         goal_m=task.get("goal_enu_m", tier["open_goal_enu_m"]), obstacles=[])
         elif task["layout"] == "sparse":
@@ -96,8 +102,10 @@ class SpeedCurveMission(ForwardCurveMission):
             for key in ("stop_duration_s", "stop_distance_m", "stop_deadline_s"):
                 protocol["mission"][key] = runway[key]
             protocol["flight_gate_overrides"]["reference_speed_mps"] = tier["reference_speed_mps"]
+        if task["layout"] == "fixture":
+            protocol["sensor"]["range_m"] = tier["fixture_sensor_range_m"]
         protocol.update(protocol_id=tier["protocol_id"], reachable=[case], curve_speed_experiment=task)
-        if task["layout"] == "open":
+        if task["layout"] in {"open", "fixture"}:
             FullMission.__init__(self, case, protocol, True, base)
         else:
             forest, _, _ = forest_configuration(protocol["guarded_forest"]["level"])
@@ -109,6 +117,9 @@ class SpeedCurveMission(ForwardCurveMission):
         self.front = sight["front"]
         if runway is not None:
             self.front = {**self.front, "camera": {**self.front["camera"], "range_m": runway["sensor_range_m"]}}
+        elif task["layout"] == "fixture":
+            self.front = {**self.front, "camera": {**self.front["camera"],
+                          "range_m": tier["fixture_sensor_range_m"]}}
         self.delay_s = camera_role["transport_delay_s"]
         self.stride = round(self.front["period_s"] / .001)
         if abs(self.stride * .001 - self.front["period_s"]) > 1e-12:
