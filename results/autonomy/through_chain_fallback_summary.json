@@ -1,0 +1,533 @@
+{
+  "schema": "quadcontrol.through-chain-fallback.delivery.v1",
+  "date": "2026-11-08",
+  "status": "PASS",
+  "flight_source_commit": "9db808b",
+  "artifact_root": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-fallback-5c0afb96ab6a418280e71f2f9e2376b2",
+  "sha256": {
+    "protocol.json": "f6e80374d83eedd4d5441e39effbbc462e6175b2318ea560ca1031560b141e28",
+    "source.zip": "b0b3c308cc74cb5e5575187771a5e6976e0bf47236233ed6875f0fef63641000",
+    "result.json": "846ac66f1bc7a200f86eda85b6a4c3410bfe63fb5d3ddb0b949452598aa09ba6"
+  },
+  "results": [
+    {
+      "status": "PASS",
+      "role": "baseline",
+      "active_splices": 1,
+      "physical_status": "COMPLETED",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-fallback-5c0afb96ab6a418280e71f2f9e2376b2\\baseline\\flight\\estimated-nav-6dd74de678af4e1382adbba66ada17a2\\manifest.json",
+      "state_sha256": "c603c1b18979d5c88b467f835cf4cfa66523ce1a269d01cf1a810c404e6824d1",
+      "samples": 117041,
+      "wall_s": 125.5,
+      "numeric_equality": {
+        "samples.csv": "799b1ca1b0e21d5704ae065ee2d5424e4b0876efdd0b7c56f4e861bbf61f93bc",
+        "controls.jsonl": "ab950c711a7afcc24e9e955984d6304bae0d3713713c0c988a2b506c8c7f6dd9",
+        "depth.jsonl": "fdec57a1d59f254b5d3934ba7c2485439a0c7ccc13541555ade8cad40cc93750",
+        "front-depth.jsonl": "69295730685620dbe047f5a07604caa43a0057581d0c3844a96ed5009b6a2f33",
+        "estimation.jsonl": "ae2553dd69ec80c5e945dd3e01b3f137d2d10d81bf432d4b5802d1f8d35eaeda",
+        "measurement-noise.jsonl": "a3a283907ca02cd2c79a9eb144268effe074f5cdb2e0cb25ddf97d4ec535d998",
+        "clearance.csv": "171fc5d67e005acffba22e121839711816e178e665b4bf74f1997c67ae67c551"
+      },
+      "selected_reference_sha256": "73fce15a706363c5d76c31584e5f9fb3c7a8e80709049b0167046b669d822f05",
+      "rejections": [],
+      "full_flight_audit": {
+        "status": "PASS",
+        "active_splices": 1,
+        "commit_times_s": [
+          59.22
+        ],
+        "services_s": [
+          0.07026710081845522
+        ],
+        "motion_window": {
+          "start_s": 59.22,
+          "end_s": 61.705,
+          "bridges_last_commit_plus_0_3_s": true,
+          "duration_s": 2.4849999999999994,
+          "minimum_physical_speed_mps": 0.6000303697757148,
+          "maximum_heading_change_deg": 49.38874184635181
+        },
+        "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-fallback-5c0afb96ab6a418280e71f2f9e2376b2\\baseline\\flight\\estimated-nav-6dd74de678af4e1382adbba66ada17a2\\manifest.json",
+        "physical_status": "COMPLETED",
+        "samples": 117041,
+        "sim_s": 117.041,
+        "wall_s": 125.5,
+        "tail_boundary_physical_speed_mps": 0.6226871832143701,
+        "selected_reference_records": 750,
+        "independent_main_tail_tracking_max_m": 0.040680079631561554,
+        "planning_service_s": 0.07026710081845522,
+        "tail_start_s": 63.47,
+        "metrics": {
+          "tracking_rms_m": 0.008763247647880484,
+          "tracking_max_m": 0.04068007963156175,
+          "maximum_speed_mps": 0.975020604036993,
+          "maximum_airborne_acceleration_mps2": 0.46321009980793554,
+          "maximum_tilt_deg": 2.7054727065168054,
+          "maximum_attitude_error_deg": 2.5262882313613018,
+          "maximum_pad_penetration_m": 0.0019613299999999972,
+          "landing_contact_speed_mps": 0.04314960940908146,
+          "maximum_continuous_saturation_s": 0.0,
+          "allocation_failures": 0,
+          "reference_speed_mps": 0.967741935483871,
+          "reference_acceleration_mps2": 0.4460280775101745,
+          "reference_jerk_mps3": 0.8980869523859217,
+          "arrival_error_m": 0.007839349063845374,
+          "arrival_speed_mps": 0.00898957581481426,
+          "hover_tail_rms_m": 0.005766122416758521,
+          "estimate_position_max_m": 0.008874214669250953,
+          "estimate_velocity_max_mps": 0.012532049545131754,
+          "estimate_attitude_max_deg": 0.11393904671830139,
+          "estimate_angular_velocity_max_radps": 0.003478122766674534,
+          "estimate_position_rms_m": 0.0024325226282146508,
+          "estimate_velocity_rms_mps": 0.002717335243645571,
+          "estimate_attitude_rms_deg": 0.011860845377892058,
+          "quaternion_norm_error": 1.1102230246251565e-16,
+          "invalid_consumer_acceptances": 0,
+          "truth_fallback_count": 0,
+          "landing_final_rotor_speed_radps": 0.016640582486860497,
+          "landing_missing_contact_pads": 0
+        },
+        "certified_tail_fault_stop": null,
+        "controller_sources": {
+          "accepted_sources": {
+            "ESTIMATED": 11705
+          },
+          "truth_fallback_count": 0,
+          "independently_counted_control_records": 11705
+        },
+        "front": {
+          "captured_frames": 1025,
+          "released_frames": 1025,
+          "release_delay_sim_s": [
+            0.029999999999986926,
+            0.030000000000001137
+          ],
+          "gate_age_sim_s": [
+            0.07000000000000028,
+            0.07000000000000028
+          ],
+          "outcomes": {
+            "MEASURED_FORWARD_PROBE": 2
+          },
+          "front_supported_active_commit_times_s": [
+            59.22
+          ]
+        }
+      },
+      "candidate_independent_audit": null
+    },
+    {
+      "status": "PASS",
+      "role": "reject",
+      "active_splices": 1,
+      "physical_status": "COMPLETED",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-fallback-5c0afb96ab6a418280e71f2f9e2376b2\\reject\\flight\\estimated-nav-4e3af4080ec54137a07a6a0d5a7545d3\\manifest.json",
+      "state_sha256": "c603c1b18979d5c88b467f835cf4cfa66523ce1a269d01cf1a810c404e6824d1",
+      "samples": 117041,
+      "wall_s": 125.39099999982864,
+      "numeric_equality": {
+        "samples.csv": "799b1ca1b0e21d5704ae065ee2d5424e4b0876efdd0b7c56f4e861bbf61f93bc",
+        "controls.jsonl": "ab950c711a7afcc24e9e955984d6304bae0d3713713c0c988a2b506c8c7f6dd9",
+        "depth.jsonl": "fdec57a1d59f254b5d3934ba7c2485439a0c7ccc13541555ade8cad40cc93750",
+        "front-depth.jsonl": "69295730685620dbe047f5a07604caa43a0057581d0c3844a96ed5009b6a2f33",
+        "estimation.jsonl": "ae2553dd69ec80c5e945dd3e01b3f137d2d10d81bf432d4b5802d1f8d35eaeda",
+        "measurement-noise.jsonl": "a3a283907ca02cd2c79a9eb144268effe074f5cdb2e0cb25ddf97d4ec535d998",
+        "clearance.csv": "171fc5d67e005acffba22e121839711816e178e665b4bf74f1997c67ae67c551"
+      },
+      "selected_reference_sha256": "73fce15a706363c5d76c31584e5f9fb3c7a8e80709049b0167046b669d822f05",
+      "rejections": [
+        {
+          "kind": "async_rejected",
+          "time_s": 61.58,
+          "request_id": "2d8b9489b2b544f396e1c48898a78cf3",
+          "reason": "INJECTED_SECOND_COMMIT_DENIAL",
+          "retained_certificate_sha256": "2fd7bd6b2124c02f8c5b009e2988426de39d4b310d7936cedf8c9091aa948238",
+          "physics_steps_advanced": 200
+        }
+      ],
+      "full_flight_audit": {
+        "status": "PASS",
+        "active_splices": 1,
+        "commit_times_s": [
+          59.22
+        ],
+        "services_s": [
+          0.07680730009451509
+        ],
+        "motion_window": {
+          "start_s": 59.22,
+          "end_s": 61.705,
+          "bridges_last_commit_plus_0_3_s": true,
+          "duration_s": 2.4849999999999994,
+          "minimum_physical_speed_mps": 0.6000303697757148,
+          "maximum_heading_change_deg": 49.38874184635181
+        },
+        "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-fallback-5c0afb96ab6a418280e71f2f9e2376b2\\reject\\flight\\estimated-nav-4e3af4080ec54137a07a6a0d5a7545d3\\manifest.json",
+        "physical_status": "COMPLETED",
+        "samples": 117041,
+        "sim_s": 117.041,
+        "wall_s": 125.39099999982864,
+        "tail_boundary_physical_speed_mps": 0.6226871832143701,
+        "selected_reference_records": 750,
+        "independent_main_tail_tracking_max_m": 0.040680079631561554,
+        "planning_service_s": 0.07680730009451509,
+        "tail_start_s": 63.47,
+        "metrics": {
+          "tracking_rms_m": 0.008763247647880484,
+          "tracking_max_m": 0.04068007963156175,
+          "maximum_speed_mps": 0.975020604036993,
+          "maximum_airborne_acceleration_mps2": 0.46321009980793554,
+          "maximum_tilt_deg": 2.7054727065168054,
+          "maximum_attitude_error_deg": 2.5262882313613018,
+          "maximum_pad_penetration_m": 0.0019613299999999972,
+          "landing_contact_speed_mps": 0.04314960940908146,
+          "maximum_continuous_saturation_s": 0.0,
+          "allocation_failures": 0,
+          "reference_speed_mps": 0.967741935483871,
+          "reference_acceleration_mps2": 0.4460280775101745,
+          "reference_jerk_mps3": 0.8980869523859217,
+          "arrival_error_m": 0.007839349063845374,
+          "arrival_speed_mps": 0.00898957581481426,
+          "hover_tail_rms_m": 0.005766122416758521,
+          "estimate_position_max_m": 0.008874214669250953,
+          "estimate_velocity_max_mps": 0.012532049545131754,
+          "estimate_attitude_max_deg": 0.11393904671830139,
+          "estimate_angular_velocity_max_radps": 0.003478122766674534,
+          "estimate_position_rms_m": 0.0024325226282146508,
+          "estimate_velocity_rms_mps": 0.002717335243645571,
+          "estimate_attitude_rms_deg": 0.011860845377892058,
+          "quaternion_norm_error": 1.1102230246251565e-16,
+          "invalid_consumer_acceptances": 0,
+          "truth_fallback_count": 0,
+          "landing_final_rotor_speed_radps": 0.016640582486860497,
+          "landing_missing_contact_pads": 0
+        },
+        "certified_tail_fault_stop": null,
+        "controller_sources": {
+          "accepted_sources": {
+            "ESTIMATED": 11705
+          },
+          "truth_fallback_count": 0,
+          "independently_counted_control_records": 11705
+        },
+        "front": {
+          "captured_frames": 1025,
+          "released_frames": 1025,
+          "release_delay_sim_s": [
+            0.029999999999986926,
+            0.030000000000001137
+          ],
+          "gate_age_sim_s": [
+            0.02999999999999403,
+            0.07000000000000028
+          ],
+          "outcomes": {
+            "MEASURED_FORWARD_PROBE": 4
+          },
+          "front_supported_active_commit_times_s": [
+            59.22
+          ]
+        }
+      },
+      "candidate_independent_audit": {
+        "status": "PASS",
+        "main_and_tail": {
+          "main": {
+            "status": "PASS",
+            "continuous_parameter_partition": true,
+            "spans": [
+              {
+                "status": "PASS",
+                "independent_motion_extrema": {
+                  "speed_mps": 0.7773063651327419,
+                  "acceleration_mps2": 0.26819070375894527,
+                  "jerk_mps3": 0.8700248827358124
+                },
+                "independent_brake_family_bounds": {
+                  "speed_mps": 0.8256407120245561,
+                  "acceleration_mps2": 0.433932209731331,
+                  "jerk_mps3": 0.7595086456032396
+                },
+                "exact_prefix_free_partition": true,
+                "verified_covered_leaves": 292
+              },
+              {
+                "status": "PASS",
+                "independent_motion_extrema": {
+                  "speed_mps": 0.9195053332762118,
+                  "acceleration_mps2": 0.2597623871898878,
+                  "jerk_mps3": 0.43097251585179003
+                },
+                "independent_brake_family_bounds": {
+                  "speed_mps": 0.9216171115631635,
+                  "acceleration_mps2": 0.4537022574811986,
+                  "jerk_mps3": 0.7604829716374005
+                },
+                "exact_prefix_free_partition": true,
+                "verified_covered_leaves": 203
+              },
+              {
+                "status": "PASS",
+                "independent_motion_extrema": {
+                  "speed_mps": 0.9170515091066208,
+                  "acceleration_mps2": 0.43532497193781605,
+                  "jerk_mps3": 0.43035630312318546
+                },
+                "independent_brake_family_bounds": {
+                  "speed_mps": 0.9170515091066205,
+                  "acceleration_mps2": 0.43532497193781616,
+                  "jerk_mps3": 0.5029076894419018
+                },
+                "exact_prefix_free_partition": true,
+                "verified_covered_leaves": 83
+              },
+              {
+                "status": "PASS",
+                "independent_motion_extrema": {
+                  "speed_mps": 0.7304368003624115,
+                  "acceleration_mps2": 0.4374300213869309,
+                  "jerk_mps3": 0.9868351356066699
+                },
+                "independent_brake_family_bounds": {
+                  "speed_mps": 0.7304368003624118,
+                  "acceleration_mps2": 0.43780687080382696,
+                  "jerk_mps3": 0.5055499024460142
+                },
+                "exact_prefix_free_partition": true,
+                "verified_covered_leaves": 66
+              }
+            ]
+          },
+          "tail": {
+            "status": "PASS",
+            "continuous_parameter_partition": true,
+            "spans": [
+              {
+                "status": "PASS",
+                "independent_motion_extrema": {
+                  "speed_mps": 0.6153846153846154,
+                  "acceleration_mps2": 0.21301775147928995,
+                  "jerk_mps3": 0.34956759217114247
+                },
+                "independent_brake_family_bounds": {
+                  "speed_mps": 0.615384615384616,
+                  "acceleration_mps2": 0.2840236686390531,
+                  "jerk_mps3": 0.3495675921711428
+                },
+                "exact_prefix_free_partition": true,
+                "verified_covered_leaves": 42
+              },
+              {
+                "status": "PASS",
+                "independent_motion_extrema": {
+                  "speed_mps": 0.5192307692307736,
+                  "acceleration_mps2": 0.284023668638838,
+                  "jerk_mps3": 0.1747837960852533
+                },
+                "independent_brake_family_bounds": {
+                  "speed_mps": 0.5192307692307738,
+                  "acceleration_mps2": 0.2840236686388437,
+                  "jerk_mps3": 0.1747837960852617
+                },
+                "exact_prefix_free_partition": true,
+                "verified_covered_leaves": 38
+              },
+              {
+                "status": "PASS",
+                "independent_motion_extrema": {
+                  "speed_mps": 0.3076923076923077,
+                  "acceleration_mps2": 0.28402366863905326,
+                  "jerk_mps3": 0.17478379608461742
+                },
+                "independent_brake_family_bounds": {
+                  "speed_mps": 0.307692307692308,
+                  "acceleration_mps2": 0.28402366863905393,
+                  "jerk_mps3": 0.22019301888946585
+                },
+                "exact_prefix_free_partition": true,
+                "verified_covered_leaves": 32
+              },
+              {
+                "status": "PASS",
+                "independent_motion_extrema": {
+                  "speed_mps": 0.09615384615384616,
+                  "acceleration_mps2": 0.21301775147928995,
+                  "jerk_mps3": 0.34956759217114247
+                },
+                "independent_brake_family_bounds": {
+                  "speed_mps": 0.09615384615384616,
+                  "acceleration_mps2": 0.21301775147928959,
+                  "jerk_mps3": 0.20755575785161492
+                },
+                "exact_prefix_free_partition": true,
+                "verified_covered_leaves": 32
+              }
+            ]
+          }
+        },
+        "c2_join": true,
+        "original_stop_law": true,
+        "tail_terminal_rest": true,
+        "terminal_velocity_mps": [
+          0.6153846153846133,
+          2.4033063121297508e-15,
+          0.0
+        ]
+      }
+    },
+    {
+      "status": "PASS",
+      "role": "late",
+      "active_splices": 1,
+      "physical_status": "COMPLETED",
+      "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-fallback-5c0afb96ab6a418280e71f2f9e2376b2\\late\\flight\\estimated-nav-3824aedfee4e463ba866ce785485e224\\manifest.json",
+      "state_sha256": "c603c1b18979d5c88b467f835cf4cfa66523ce1a269d01cf1a810c404e6824d1",
+      "samples": 117041,
+      "wall_s": 124.0930000001099,
+      "numeric_equality": {
+        "samples.csv": "799b1ca1b0e21d5704ae065ee2d5424e4b0876efdd0b7c56f4e861bbf61f93bc",
+        "controls.jsonl": "ab950c711a7afcc24e9e955984d6304bae0d3713713c0c988a2b506c8c7f6dd9",
+        "depth.jsonl": "fdec57a1d59f254b5d3934ba7c2485439a0c7ccc13541555ade8cad40cc93750",
+        "front-depth.jsonl": "69295730685620dbe047f5a07604caa43a0057581d0c3844a96ed5009b6a2f33",
+        "estimation.jsonl": "ae2553dd69ec80c5e945dd3e01b3f137d2d10d81bf432d4b5802d1f8d35eaeda",
+        "measurement-noise.jsonl": "a3a283907ca02cd2c79a9eb144268effe074f5cdb2e0cb25ddf97d4ec535d998",
+        "clearance.csv": "171fc5d67e005acffba22e121839711816e178e665b4bf74f1997c67ae67c551"
+      },
+      "selected_reference_sha256": "73fce15a706363c5d76c31584e5f9fb3c7a8e80709049b0167046b669d822f05",
+      "rejections": [
+        {
+          "kind": "async_rejected",
+          "time_s": 61.46,
+          "request_id": "d41f045456ca44f3b08c1fc6e0dc80f1",
+          "reason": "RESULT_DEADLINE",
+          "retained_certificate_sha256": "2fd7bd6b2124c02f8c5b009e2988426de39d4b310d7936cedf8c9091aa948238",
+          "physics_steps_advanced": 80
+        }
+      ],
+      "full_flight_audit": {
+        "status": "PASS",
+        "active_splices": 1,
+        "commit_times_s": [
+          59.22
+        ],
+        "services_s": [
+          0.0766300002578646
+        ],
+        "motion_window": {
+          "start_s": 59.22,
+          "end_s": 61.705,
+          "bridges_last_commit_plus_0_3_s": true,
+          "duration_s": 2.4849999999999994,
+          "minimum_physical_speed_mps": 0.6000303697757148,
+          "maximum_heading_change_deg": 49.38874184635181
+        },
+        "manifest": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-fallback-5c0afb96ab6a418280e71f2f9e2376b2\\late\\flight\\estimated-nav-3824aedfee4e463ba866ce785485e224\\manifest.json",
+        "physical_status": "COMPLETED",
+        "samples": 117041,
+        "sim_s": 117.041,
+        "wall_s": 124.0930000001099,
+        "tail_boundary_physical_speed_mps": 0.6226871832143701,
+        "selected_reference_records": 750,
+        "independent_main_tail_tracking_max_m": 0.040680079631561554,
+        "planning_service_s": 0.0766300002578646,
+        "tail_start_s": 63.47,
+        "metrics": {
+          "tracking_rms_m": 0.008763247647880484,
+          "tracking_max_m": 0.04068007963156175,
+          "maximum_speed_mps": 0.975020604036993,
+          "maximum_airborne_acceleration_mps2": 0.46321009980793554,
+          "maximum_tilt_deg": 2.7054727065168054,
+          "maximum_attitude_error_deg": 2.5262882313613018,
+          "maximum_pad_penetration_m": 0.0019613299999999972,
+          "landing_contact_speed_mps": 0.04314960940908146,
+          "maximum_continuous_saturation_s": 0.0,
+          "allocation_failures": 0,
+          "reference_speed_mps": 0.967741935483871,
+          "reference_acceleration_mps2": 0.4460280775101745,
+          "reference_jerk_mps3": 0.8980869523859217,
+          "arrival_error_m": 0.007839349063845374,
+          "arrival_speed_mps": 0.00898957581481426,
+          "hover_tail_rms_m": 0.005766122416758521,
+          "estimate_position_max_m": 0.008874214669250953,
+          "estimate_velocity_max_mps": 0.012532049545131754,
+          "estimate_attitude_max_deg": 0.11393904671830139,
+          "estimate_angular_velocity_max_radps": 0.003478122766674534,
+          "estimate_position_rms_m": 0.0024325226282146508,
+          "estimate_velocity_rms_mps": 0.002717335243645571,
+          "estimate_attitude_rms_deg": 0.011860845377892058,
+          "quaternion_norm_error": 1.1102230246251565e-16,
+          "invalid_consumer_acceptances": 0,
+          "truth_fallback_count": 0,
+          "landing_final_rotor_speed_radps": 0.016640582486860497,
+          "landing_missing_contact_pads": 0
+        },
+        "certified_tail_fault_stop": null,
+        "controller_sources": {
+          "accepted_sources": {
+            "ESTIMATED": 11705
+          },
+          "truth_fallback_count": 0,
+          "independently_counted_control_records": 11705
+        },
+        "front": {
+          "captured_frames": 1025,
+          "released_frames": 1025,
+          "release_delay_sim_s": [
+            0.029999999999986926,
+            0.030000000000001137
+          ],
+          "gate_age_sim_s": [
+            0.030000000000001137,
+            0.07000000000000028
+          ],
+          "outcomes": {
+            "MEASURED_FORWARD_PROBE": 3
+          },
+          "front_supported_active_commit_times_s": [
+            59.22
+          ]
+        }
+      },
+      "candidate_independent_audit": null
+    }
+  ],
+  "worker_replies": [
+    {
+      "role": "baseline",
+      "file": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-fallback-5c0afb96ab6a418280e71f2f9e2376b2\\baseline\\worker-reply.pkl",
+      "sha256": "a6b6a145c6f43cc1607357d8ad8346547a90cbe10432b3c2f625832b296ed3ef",
+      "accepted": true,
+      "reason": "CERTIFIED_MAIN_AND_TAIL",
+      "worker_wall_s": 0.03512729983776808
+    },
+    {
+      "role": "reject",
+      "file": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-fallback-5c0afb96ab6a418280e71f2f9e2376b2\\reject\\worker-reply.pkl",
+      "sha256": "33caca270710b2c205a89b762c0a912d65a39108f2331e9ed5a0cacaf5eda41b",
+      "accepted": true,
+      "reason": "CERTIFIED_MAIN_AND_TAIL",
+      "worker_wall_s": 0.034959400072693825
+    },
+    {
+      "role": "late",
+      "file": "C:\\Users\\15077\\.codex\\artifacts\\quadcontrol-m5\\through-chain-fallback-5c0afb96ab6a418280e71f2f9e2376b2\\late\\worker-reply.pkl",
+      "sha256": "97d367afe804417a691d8d3a8899fb97438e941f5af0308aa9d1707c2391335e",
+      "accepted": false,
+      "reason": "WORKER_DEADLINE",
+      "worker_wall_s": 0.16055040014907718
+    }
+  ],
+  "unrun": [],
+  "verification": {
+    "related_tests": 32,
+    "ruff": "PASS",
+    "source_check": "PASS",
+    "sequential_flights": 3
+  },
+  "scope": "First moving main already owns the reference. Second valid proposal denied or actual worker delayed; entire physical flight and selected references equal fresh first-main baseline.",
+  "performance_promotion": false,
+  "unity_promoted": false,
+  "raw_uploaded": false,
+  "raw_deleted": false,
+  "next_decision": "Pause at completed bounded stage; user requested Astra reminder for key decisions. Choose current-route motion performance versus pillar/wide-door combined scenario."
+}
