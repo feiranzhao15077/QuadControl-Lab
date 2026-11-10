@@ -17,7 +17,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "original-quadrotor closed-loop baseline first run completed; next is conditional fixed-configuration tail-rotor comparison",
+  "next_scope": "A/B closed-loop comparisons completed: original quadrotor and fixed tail assembly OFF; pause before C powered-tail joint allocation for user-requested Astra review; see docs/powered_tail_allocation_review.md",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {"source_commit":"77bd8a32babe648561d2d92be6fe3990ae521d0d", "worktree":"E:/Quadcontrol/research/tail_auxiliary_rotor/quadcontrol_worktree", "branch":"research/tail-aux-maneuver"}
 }

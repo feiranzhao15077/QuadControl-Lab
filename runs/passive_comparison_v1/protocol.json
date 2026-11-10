@@ -1,0 +1,289 @@
+{
+  "protocol_id": "passive_tail_comparison_v1",
+  "user_requirement": "single aft auxiliary rotor, large attitudes/transient inversion, simulation only",
+  "stage": "A/B only: original vehicle versus tail assembly OFF; powered-tail allocation awaits Astra review",
+  "control_fairness": "same original gains, reference schedule and acceptance; updated known mass/inertia for controller and CG-correct mixer; trimmed initial hover",
+  "mass_assumptions": {
+    "main_baseline_unchanged": true,
+    "tail_lengths_m": [
+      0.2,
+      0.25,
+      0.3
+    ],
+    "tail_caps_N": [
+      4,
+      8
+    ],
+    "kappa_sensitivity_m": [
+      0.008,
+      0.012,
+      0.014,
+      0.016,
+      0.02
+    ],
+    "motor_shaft_efficiency_range": [
+      0.7,
+      0.9
+    ],
+    "components_mass_g_low_nominal_high": {
+      "motor": [
+        16.4,
+        16.4,
+        16.4
+      ],
+      "prop": [
+        2.5,
+        4,
+        5
+      ],
+      "tilt_servo": [
+        5.4,
+        6,
+        6.6
+      ],
+      "tilt_pivot_bracket": [
+        5,
+        8,
+        12
+      ],
+      "esc": [
+        6.8,
+        6.8,
+        6.8
+      ],
+      "servo_supply": [
+        2,
+        3,
+        5
+      ],
+      "fold_hinge_lock": [
+        4,
+        8,
+        12
+      ],
+      "extension_slide_lock": [
+        5,
+        10,
+        18
+      ],
+      "wire_connectors": [
+        2,
+        4,
+        6
+      ],
+      "tube_at_0p2m": [
+        4,
+        6.5,
+        12
+      ],
+      "active_extra_actuators": [
+        12,
+        22,
+        35
+      ]
+    },
+    "component_fraction_of_tail_length": {
+      "motor": 1,
+      "prop": 1,
+      "tilt_servo": 1,
+      "tilt_pivot_bracket": 1,
+      "esc": 0,
+      "servo_supply": 0,
+      "fold_hinge_lock": 0.1,
+      "extension_slide_lock": 0.35,
+      "wire_connectors": 0.5,
+      "tube_at_0p2m": 0.5,
+      "active_extra_actuators": 0.2
+    },
+    "uniform_components": [
+      "wire_connectors",
+      "tube_at_0p2m"
+    ],
+    "unmodelled_component_self_inertia": true,
+    "tilt_fixed_before_maneuver": true,
+    "no_total_battery_power_cap_available": true,
+    "common_power_ceiling_sensitivity_W": [
+      300,
+      400,
+      500
+    ],
+    "prop_diameter_m": 0.127,
+    "geometry_clearance_allowance_m": 0.01
+  },
+  "baseline_protocol": {
+    "protocol_id": "original_quad_closed_loop_v1",
+    "scope": "original four-rotor closed-loop maneuver baseline; no tail rotor yet",
+    "provenance": "all maneuver times, tolerances, disturbances and thrust policy below are research assumptions",
+    "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
+    "physics_dt_s": 0.001,
+    "control_dt_s": 0.01,
+    "initial_altitude_m": 8,
+    "prehover_s": 1,
+    "boost_s": 1.5,
+    "boost_velocity_mps": 4,
+    "flip_s": 0.65,
+    "inverted_dwell_s": 0.15,
+    "recovery_s": 12,
+    "maneuver_axis": "world +y; continue another180deg after inverted dwell",
+    "motor_lag_s": 0.03,
+    "collective_policy": "during rotation: mg*max(actual_body_z_world_z,0), projected to torque-feasible interval; position loop during prehover, boost and recovery",
+    "max_collective_N": 20,
+    "nominal_feedback": "ideal state; not sensor-based flight",
+    "acceptance": {
+      "final_window_s": 1,
+      "final_position_error_m": 0.5,
+      "final_speed_mps": 0.25,
+      "final_attitude_error_deg": 3,
+      "final_body_rate_radps": 0.2,
+      "inverted_attitude_error_deg": 8,
+      "inverted_rate_radps": 1.0,
+      "max_altitude_loss_m": 5,
+      "ground_z_m": 0
+    },
+    "cases": [
+      {
+        "id": "hover_check",
+        "hover_only": true,
+        "duration_s": 3,
+        "motor_lag_s": 0
+      },
+      {
+        "id": "nominal",
+        "motor_lag_s": 0.03
+      },
+      {
+        "id": "initial_attitude_offset",
+        "motor_lag_s": 0.03,
+        "initial_roll_deg": 5,
+        "initial_pitch_deg": -3
+      },
+      {
+        "id": "motor_lag_60ms",
+        "motor_lag_s": 0.06
+      },
+      {
+        "id": "drag_and_torque_pulse",
+        "motor_lag_s": 0.03,
+        "CdA_m2": 0.04,
+        "angular_damping_Nm_per_radps": 0.002,
+        "torque_pulse_Nm": [
+          0.025,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "long_inversion",
+        "inverted_dwell_s": 0.5,
+        "motor_lag_s": 0.03
+      },
+      {
+        "id": "fast_rotation_stress",
+        "flip_s": 0.25,
+        "motor_lag_s": 0.06,
+        "expected": "stress case; success not presumed"
+      },
+      {
+        "id": "nominal_dt_half",
+        "physics_dt_s": 0.0005,
+        "motor_lag_s": 0.03
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "baseline_replay",
+      "kind": "baseline",
+      "case_ids": [
+        "nominal"
+      ]
+    },
+    {
+      "id": "ground_locked_low_L020",
+      "kind": "ground_locked",
+      "budget": "low",
+      "length_m": 0.2,
+      "case_ids": [
+        "nominal"
+      ]
+    },
+    {
+      "id": "ground_locked_nominal_L020",
+      "kind": "ground_locked",
+      "budget": "nominal",
+      "length_m": 0.2,
+      "case_ids": [
+        "hover_check",
+        "nominal",
+        "motor_lag_60ms",
+        "long_inversion",
+        "fast_rotation_stress",
+        "nominal_dt_half"
+      ]
+    },
+    {
+      "id": "ground_locked_high_L020",
+      "kind": "ground_locked",
+      "budget": "high",
+      "length_m": 0.2,
+      "case_ids": [
+        "nominal"
+      ]
+    },
+    {
+      "id": "inflight_active_low_L020",
+      "kind": "inflight_active",
+      "budget": "low",
+      "length_m": 0.2,
+      "case_ids": [
+        "nominal"
+      ]
+    },
+    {
+      "id": "inflight_active_nominal_L020",
+      "kind": "inflight_active",
+      "budget": "nominal",
+      "length_m": 0.2,
+      "case_ids": [
+        "nominal"
+      ]
+    },
+    {
+      "id": "inflight_active_high_L020",
+      "kind": "inflight_active",
+      "budget": "high",
+      "length_m": 0.2,
+      "case_ids": [
+        "nominal"
+      ]
+    },
+    {
+      "id": "ground_locked_nominal_L030",
+      "kind": "ground_locked",
+      "budget": "nominal",
+      "length_m": 0.3,
+      "case_ids": [
+        "nominal"
+      ]
+    }
+  ],
+  "exclusions": [
+    "no extra aerodynamic drag from OFF propeller/structure",
+    "no component self inertia except uniform tube and wire",
+    "no rotor gyro or actuator power",
+    "no battery model or matched electrical ceiling",
+    "no movement of extension/folding/tilt"
+  ],
+  "numerical_diagnostic": {
+    "declared_before_running": true,
+    "max_position_difference_m": 0.03,
+    "max_attitude_difference_deg": 0.25,
+    "max_body_rate_difference_radps": 0.1,
+    "compare": "ground_locked_nominal_L020 nominal 1ms vs nominal_dt_half 0.5ms, matched control sample times"
+  },
+  "baseline_regression": {
+    "max_position_difference_m": 1e-07,
+    "max_attitude_difference_deg": 0.0001
+  },
+  "result_policy": "preserve every scheduled run, including failures; no retuning gains or acceptance to change outcomes"
+}

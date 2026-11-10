@@ -1,5 +1,16 @@
 # 实验与失败记录
 
+## 🧪 闭环与尾桨关闭补充登记
+
+原四旋翼闭环基准见 `runs/baseline_closed_loop_dev_v1`、`baseline_closed_loop_coverage_v1`、`baseline_closed_loop_dt_half_v1`；包括原机名义动作及三项压力失败，完整报告见 `docs/closed_loop_baseline_report.md`。
+
+- `runs/passive_comparison_v1`：记录实现失败。有效参数快照包含 WindowsPath，JSON 序列化失败；物理仿真尚未开始。源码、配置、错误栈全部保留。
+- `runs/passive_comparison_v2`：13 项声明的物理运行完成，10 项通过、3 项压力工况失败（60 ms 倒置角速度超限、0.5 s 倒置触地、快速翻转跟踪及恢复失败）。10 项通过包含悬停和步长减半诊断，不能称为10/13飞行成功率。
+- `runs/passive_analysis_v1`：全部轨迹时钟、有限状态、转速边界和新重心实际力矩核对通过；0.5 ms 步长诊断通过。零增重重放与旧基准约0.992微米的最大位置差超出运行前0.1微米回归阈值，按失败保留。
+- `runs/passive_regression_repair_v1`：零重心分支恢复原基准浮点运算顺序，只重放原机名义动作；不重跑非零重心方案。全部物理采样与旧基准逐位一致，原严格回归阈值通过；补充核对在 `runs/passive_regression_verification_v1` 独立保存，不覆盖原回归失败。
+
+本轮没有尾桨工作闭环仿真。代数尾桨受力与矩阵秩仅为联合分配接口审查材料；按用户要求在此关键设计处提醒切换 Astra。质量位置、动作时序和验收阈值继续标为模型参数或研究假设，不提升为用户硬件要求。详见 `docs/passive_comparison_report.md`。
+
 _2026-11-10 · Asia/Shanghai · 全部批次保留_
 
 ## 📋 Material Passport

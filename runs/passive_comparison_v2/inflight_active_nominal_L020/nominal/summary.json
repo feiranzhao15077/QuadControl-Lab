@@ -1,0 +1,48 @@
+{
+  "id": "nominal",
+  "passed": true,
+  "checks": {
+    "completed": true,
+    "recovered_position": true,
+    "recovered_speed": true,
+    "recovered_attitude": true,
+    "recovered_rate": true,
+    "altitude_budget": true,
+    "inverted_attitude": true,
+    "inverted_rate": true
+  },
+  "abort_reason": null,
+  "simulated_duration_s": 15.950000000000001,
+  "physics_steps": 15950,
+  "control_samples": 1595,
+  "final_window_max": {
+    "position_error_m": 0.3696386279217204,
+    "speed_mps": 0.1581336017433439,
+    "attitude_upright_error_deg": 0.11220194623075797,
+    "body_rate_radps": 0.002420490409397022
+  },
+  "inversion_max_error_deg": 2.1145284504902726,
+  "inversion_max_rate_radps": 0.6927096615859645,
+  "max_altitude_loss_m": 3.1050820731437705,
+  "min_altitude_m": 4.8949179268562295,
+  "final_state": [
+    -0.1557401272750032,
+    -0.00016581185281875924,
+    7.804093071922278,
+    0.15156523392183183,
+    -0.00039009443852811726,
+    0.0455095589884612,
+    -0.9999999828742467,
+    3.6844049320085236e-06,
+    0.00018503470549601663,
+    2.988634556961455e-07,
+    -4.968709668224733e-06,
+    -0.0021850434807035007,
+    1.1009653939538613e-07
+  ],
+  "shaft_energy_proxy_J": 1895.955183904808,
+  "peak_shaft_power_proxy_W": 206.93844557170507,
+  "max_quaternion_pre_normalization_error": 2.220446049250313e-16,
+  "torque_scaled_cycles": 0,
+  "semantics": "Python closed-loop simulation, ideal state feedback, not hardware or an optimal baseline"
+}

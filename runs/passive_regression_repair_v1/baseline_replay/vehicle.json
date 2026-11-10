@@ -1,0 +1,38 @@
+{
+  "kind": "baseline",
+  "added_mass_kg": 0.0,
+  "initial_hover_n_radps2": [
+    249999.99999999997,
+    249999.99999999997,
+    249999.99999999997,
+    249999.99999999997
+  ],
+  "effective_body": {
+    "mass_kg": 1.0,
+    "inertia_kgm2": {
+      "Ixx": 0.0073367,
+      "Iyy": 0.0073367,
+      "Izz": 0.01446
+    },
+    "inertia_products_kgm2": {
+      "Ixy": 0.0,
+      "Ixz": 0.0,
+      "Iyz": 0.0
+    },
+    "com_offset_body_m": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "drag_coefficient_linear_body": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "drag_coefficient_angular_body": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    }
+  }
+}

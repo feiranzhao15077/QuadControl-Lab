@@ -1,0 +1,21 @@
+{
+  "matched_physics_samples": 15950,
+  "max_position_difference_m": 0.0,
+  "max_attitude_difference_deg": 0.0,
+  "max_body_rate_difference_radps": 0.0,
+  "checks": {
+    "max_position_difference_m": true,
+    "max_attitude_difference_deg": true
+  },
+  "passed": true,
+  "all_physics_samples_bitwise_equal": true,
+  "failed_check_retained_at": "runs/passive_analysis_v1/validation.json",
+  "rerun_scope": "one zero-mass nominal case only; nonzero CG branches unchanged",
+  "source_commit": "de2e5a1e83c74eec6ddbe55b4a1db8738af06045",
+  "inputs_sha256": {
+    "runs\\passive_regression_repair_v1\\baseline_replay\\nominal\\physics.npz": "21757c0b58f70b8b8b5cbbd935ee5b54b0c8a80a0c96f93c4cff05aa8e846707",
+    "runs\\baseline_closed_loop_dev_v1\\nominal\\physics.npz": "21757c0b58f70b8b8b5cbbd935ee5b54b0c8a80a0c96f93c4cff05aa8e846707",
+    "src\\check_passive_regression.py": "f343ac4535e76cdc7a0a55c0dc2f77c5cc8b428646586fe02fb3a886acf197dd",
+    "src\\analyze_passive.py": "da83bc1cc6ae4c926ff5f93ab0653915555795140d979a40ab026a5f68f55d7b"
+  }
+}

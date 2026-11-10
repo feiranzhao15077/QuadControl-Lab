@@ -1,0 +1,149 @@
+{
+  "kind": "ground_locked",
+  "budget": "high",
+  "length_m": 0.2,
+  "added_mass_kg": 0.09980000000000011,
+  "mass_kg": 1.0998,
+  "cg_relative_original_m": [
+    -0.01027459538097836,
+    0.0,
+    0.0
+  ],
+  "inertia_kgm2": [
+    [
+      0.0073367,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.009153597072194944,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.016276897072194943
+    ]
+  ],
+  "parts": [
+    {
+      "name": "motor",
+      "mass_kg": 0.016399999999999998,
+      "x_m": -0.2,
+      "uniform": false
+    },
+    {
+      "name": "prop",
+      "mass_kg": 0.005,
+      "x_m": -0.2,
+      "uniform": false
+    },
+    {
+      "name": "tilt_servo",
+      "mass_kg": 0.0066,
+      "x_m": -0.2,
+      "uniform": false
+    },
+    {
+      "name": "tilt_pivot_bracket",
+      "mass_kg": 0.012,
+      "x_m": -0.2,
+      "uniform": false
+    },
+    {
+      "name": "esc",
+      "mass_kg": 0.0068,
+      "x_m": -0.0,
+      "uniform": false
+    },
+    {
+      "name": "servo_supply",
+      "mass_kg": 0.005,
+      "x_m": -0.0,
+      "uniform": false
+    },
+    {
+      "name": "fold_hinge_lock",
+      "mass_kg": 0.012,
+      "x_m": -0.020000000000000004,
+      "uniform": false
+    },
+    {
+      "name": "extension_slide_lock",
+      "mass_kg": 0.018,
+      "x_m": -0.06999999999999999,
+      "uniform": false
+    },
+    {
+      "name": "wire_connectors",
+      "mass_kg": 0.006,
+      "x_m": -0.1,
+      "uniform": true
+    },
+    {
+      "name": "tube_at_0p2m",
+      "mass_kg": 0.012,
+      "x_m": -0.1,
+      "uniform": true
+    }
+  ],
+  "rotor_positions_about_new_CoM_m": [
+    [
+      0.18705129067761522,
+      -0.17677669529663687,
+      0.0
+    ],
+    [
+      0.18705129067761522,
+      0.17677669529663687,
+      0.0
+    ],
+    [
+      -0.1665020999156585,
+      0.17677669529663687,
+      0.0
+    ],
+    [
+      -0.1665020999156585,
+      -0.17677669529663687,
+      0.0
+    ]
+  ],
+  "modelling": "fixed rigid assembly, tail OFF; uniform tube/wire, other parts point masses; component self inertia unknown",
+  "parameter_status": "archived research budget; not measured hardware or user dimensional requirements",
+  "initial_hover_n_radps2": [
+    258969.38674518396,
+    258969.3867451841,
+    290930.613254816,
+    290930.61325481604
+  ],
+  "effective_body": {
+    "mass_kg": 1.0998,
+    "inertia_kgm2": {
+      "Ixx": 0.0073367,
+      "Iyy": 0.009153597072194944,
+      "Izz": 0.016276897072194943
+    },
+    "inertia_products_kgm2": {
+      "Ixy": -0.0,
+      "Ixz": -0.0,
+      "Iyz": -0.0
+    },
+    "com_offset_body_m": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "drag_coefficient_linear_body": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "drag_coefficient_angular_body": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    }
+  }
+}

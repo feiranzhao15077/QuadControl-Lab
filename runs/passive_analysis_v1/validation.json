@@ -1,0 +1,198 @@
+{
+  "trace_checks": [
+    {
+      "variant": "baseline_replay",
+      "case": "nominal",
+      "checks": {
+        "finite": true,
+        "physics_clock": true,
+        "commands_bounded": true,
+        "rotor_speeds_bounded": true,
+        "actual_thrust": true,
+        "actual_CoM_torque": true
+      },
+      "max_torque_residual_Nm": 2.7755575615628914e-17
+    },
+    {
+      "variant": "ground_locked_low_L020",
+      "case": "nominal",
+      "checks": {
+        "finite": true,
+        "physics_clock": true,
+        "commands_bounded": true,
+        "rotor_speeds_bounded": true,
+        "actual_thrust": true,
+        "actual_CoM_torque": true
+      },
+      "max_torque_residual_Nm": 2.7755575615628914e-17
+    },
+    {
+      "variant": "ground_locked_nominal_L020",
+      "case": "hover_check",
+      "checks": {
+        "finite": true,
+        "physics_clock": true,
+        "commands_bounded": true,
+        "rotor_speeds_bounded": true,
+        "actual_thrust": true,
+        "actual_CoM_torque": true
+      },
+      "max_torque_residual_Nm": 6.938893903907228e-18
+    },
+    {
+      "variant": "ground_locked_nominal_L020",
+      "case": "nominal",
+      "checks": {
+        "finite": true,
+        "physics_clock": true,
+        "commands_bounded": true,
+        "rotor_speeds_bounded": true,
+        "actual_thrust": true,
+        "actual_CoM_torque": true
+      },
+      "max_torque_residual_Nm": 2.7755575615628914e-17
+    },
+    {
+      "variant": "ground_locked_nominal_L020",
+      "case": "motor_lag_60ms",
+      "checks": {
+        "finite": true,
+        "physics_clock": true,
+        "commands_bounded": true,
+        "rotor_speeds_bounded": true,
+        "actual_thrust": true,
+        "actual_CoM_torque": true
+      },
+      "max_torque_residual_Nm": 2.7755575615628914e-17
+    },
+    {
+      "variant": "ground_locked_nominal_L020",
+      "case": "long_inversion",
+      "checks": {
+        "finite": true,
+        "physics_clock": true,
+        "commands_bounded": true,
+        "rotor_speeds_bounded": true,
+        "actual_thrust": true,
+        "actual_CoM_torque": true
+      },
+      "max_torque_residual_Nm": 2.7755575615628914e-17
+    },
+    {
+      "variant": "ground_locked_nominal_L020",
+      "case": "fast_rotation_stress",
+      "checks": {
+        "finite": true,
+        "physics_clock": true,
+        "commands_bounded": true,
+        "rotor_speeds_bounded": true,
+        "actual_thrust": true,
+        "actual_CoM_torque": true
+      },
+      "max_torque_residual_Nm": 5.551115123125783e-17
+    },
+    {
+      "variant": "ground_locked_nominal_L020",
+      "case": "nominal_dt_half",
+      "checks": {
+        "finite": true,
+        "physics_clock": true,
+        "commands_bounded": true,
+        "rotor_speeds_bounded": true,
+        "actual_thrust": true,
+        "actual_CoM_torque": true
+      },
+      "max_torque_residual_Nm": 2.7755575615628914e-17
+    },
+    {
+      "variant": "ground_locked_high_L020",
+      "case": "nominal",
+      "checks": {
+        "finite": true,
+        "physics_clock": true,
+        "commands_bounded": true,
+        "rotor_speeds_bounded": true,
+        "actual_thrust": true,
+        "actual_CoM_torque": true
+      },
+      "max_torque_residual_Nm": 2.7755575615628914e-17
+    },
+    {
+      "variant": "inflight_active_low_L020",
+      "case": "nominal",
+      "checks": {
+        "finite": true,
+        "physics_clock": true,
+        "commands_bounded": true,
+        "rotor_speeds_bounded": true,
+        "actual_thrust": true,
+        "actual_CoM_torque": true
+      },
+      "max_torque_residual_Nm": 2.7755575615628914e-17
+    },
+    {
+      "variant": "inflight_active_nominal_L020",
+      "case": "nominal",
+      "checks": {
+        "finite": true,
+        "physics_clock": true,
+        "commands_bounded": true,
+        "rotor_speeds_bounded": true,
+        "actual_thrust": true,
+        "actual_CoM_torque": true
+      },
+      "max_torque_residual_Nm": 2.7755575615628914e-17
+    },
+    {
+      "variant": "inflight_active_high_L020",
+      "case": "nominal",
+      "checks": {
+        "finite": true,
+        "physics_clock": true,
+        "commands_bounded": true,
+        "rotor_speeds_bounded": true,
+        "actual_thrust": true,
+        "actual_CoM_torque": true
+      },
+      "max_torque_residual_Nm": 2.7755575615628914e-17
+    },
+    {
+      "variant": "ground_locked_nominal_L030",
+      "case": "nominal",
+      "checks": {
+        "finite": true,
+        "physics_clock": true,
+        "commands_bounded": true,
+        "rotor_speeds_bounded": true,
+        "actual_thrust": true,
+        "actual_CoM_torque": true
+      },
+      "max_torque_residual_Nm": 2.7755575615628914e-17
+    }
+  ],
+  "all_trace_checks_passed": true,
+  "dt_half": {
+    "matched_physics_samples": 15950,
+    "max_position_difference_m": 0.009208693339567043,
+    "max_attitude_difference_deg": 0.1002643526015529,
+    "max_body_rate_difference_radps": 0.015120045031298771,
+    "checks": {
+      "max_position_difference_m": true,
+      "max_attitude_difference_deg": true,
+      "max_body_rate_difference_radps": true
+    },
+    "passed": true
+  },
+  "zero_mass_regression": {
+    "matched_physics_samples": 15950,
+    "max_position_difference_m": 9.917519662818418e-07,
+    "max_attitude_difference_deg": 2.2459278078588164e-05,
+    "max_body_rate_difference_radps": 3.1815721936817306e-06,
+    "checks": {
+      "max_position_difference_m": false,
+      "max_attitude_difference_deg": true
+    },
+    "passed": false
+  },
+  "unit_tests": "9 passed before batch (5 reference/runner, 4 mass/origin/feasibility invariants)"
+}
