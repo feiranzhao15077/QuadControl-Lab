@@ -1,0 +1,9 @@
+{
+  "source_run": "E:\\Quadcontrol\\research\\tail_auxiliary_rotor\\runs\\20261110_141149_parameter_review",
+  "code_sha256": "bdc523def68fd31e30350c3ff060212d2dcf50f8588f62937e2f94c065f03476",
+  "evidence": "manufacturer static data plus conditional calculations; no new flight time integration",
+  "transformations": [
+    "gf to N; second to millisecond; ratios to stage1 baseline; piecewise linear curve interpolation; no extrapolation"
+  ],
+  "limits": "mass ranges are budgets; power curve starts at3.707N; cap search sampled not global; dashed lines connect sampled cases only"
+}

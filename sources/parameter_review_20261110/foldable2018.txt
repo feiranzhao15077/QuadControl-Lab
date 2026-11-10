@@ -1,0 +1,577 @@
+
+=== PDF PAGE 1 ===
+IEEE ROBOTICS AND AUTOMATION LETTERS. PREPRINT VERSION. ACCEPTED NOVEMBER, 2018                                                       1
+
+             The Foldable Drone:
+ A Morphing Quadrotor that can Squeeze and Fly
+
+                 D. Falanga⋆, K. Kleber⋆, S. Mintchev†, D. Floreano† and D. Scaramuzza⋆
+
+
+
+
+  Abstract—The recent advances in state estimation, perception,
+and navigation algorithms have signiﬁcantly contributed to the
+ubiquitous use of quadrotors for inspection, mapping, and aerial
+imaging. To further increase the versatility of quadrotors, recent
+works investigated the use of an adaptive morphology, which
+consists of modifying the shape of the vehicle during ﬂight
+to suit a speciﬁc task or environment. However, these works
+either increase the complexity of the platform or decrease  its
+controllability. In this paper, we propose a novel, simpler, yet     (a) H morphology.      (b) O morphology.      (c) T morphology.
+effective morphing design for quadrotors consisting of a frame
+with four independently rotating arms that fold around the main
+frame. To guarantee stable ﬂight at  all times, we exploit an
+optimal control strategy that adapts on the ﬂy to the drone
+morphology. We demonstrate the  versatility of the proposed
+adaptive morphology in different tasks, such as negotiation of
+narrow gaps, close inspection of vertical surfaces, and object
+grasping and transportation. The experiments are performed on
+an actual, fully autonomous quadrotor relying solely on onboard
+visual-inertial sensors and compute. No external motion tracking
+systems and computers are used. This is the ﬁrst work showing
+stable ﬂight without requiring any symmetry of the morphology.
+
+
+  Index Terms—Aerial Systems: Applications; Aerial Systems:
+                                                                                (d) Traverse of a narrow gap to enter a collapsed building.Mechanics and Control; Robust/Adaptive Control of Robotic
+Systems; Motion Control.                                              Fig. 1: Quadrotor with morphofunctional folding capabilities. The
+                                                                drone can transition from the standard X conﬁguration to task-speciﬁc
+                                                                  morphologies: (a) H conﬁguration to ﬂy through narrow vertical
+           SUPPLEMENTARY MATERIAL                                                                      gaps; (b) O conﬁguration, where the drone  is fully folded to ﬂy
+All the videos of the experiments are available at:              through horizontal gaps; (c) T conﬁguration for proximity inspection
+http://youtu.be/jmKXCdEbF_E                           of vertical surfaces. (d) Traverse of a gap narrower than the vehicle
+                                                                           size using the H morphology. From  right to  left: the quadrotor
+                                                                 approaches the gap with the X conﬁguration; the vehicle initiates the
+                           I. INTRODUCTION                           folding maneuver to reach the H conﬁguration; the gap is traversed
+                                                                    using an elongated morphology to avoid collisions.    UADROTORS are disrupting industries ranging from
+      agriculture to transport, security, infrastructure, enter-Q
+tainment, and search and rescue [1]. Their maneuverability and
+                                                                    in complex scenarios, such as rescue and rescue missions or
+hovering capabilities allow them to navigate through complex
+                                                                inspection of complex structures. For example, pigeons [3]
+structures, inspect damaged buildings, and even explore under-
+                                                       and swifts [4] adapt their wing surface by folding in order to
+ground tunnels and caves. Yet, current quadrotors still lack the
+                                                            optimize gliding efﬁciency over a broad range of speeds. Pi-
+ability to adapt to different ﬂight conditions and tasks, which
+                                                         geons have also been shown to choose different morphologies
+is commonly observed in birds [2]. This would provide useful
+                                                               of their wings to negotiate gaps of different sizes: they fold
+  Manuscript received: August, 22, 2018; Revised October, 22, 2018; Ac-   the wings upward to negotiate relatively large vertical gaps,
+cepted November, 25, 2018. This paper was recommended for publication  and fold them tight and close to their body in order to traverse
+by Editor Jonathan Roberts upon evaluation of the Associate Editor and   narrower gaps [5]. In a similar way, a large drone could fold
+Reviewers’ comments. This work was supported by the Swiss National
+Science Foundation through the National Center of Competence in Research   only when it has to ﬂy in very cluttered environments [6]. In
+(NCCR) Robotics.                                                        this way negotiation of narrow gaps can be achieved without
+  ⋆D. Falanga, K. Kleber and D. Scaramuzza are with the Robotics and                                                                miniaturizing the drone with consequent trade-offs in terms
+Perception Group, Dep. of  Informatics, University of Zurich, and Dep.
+of Neuroinformatics, University of Zurich and ETH Zurich, 8050 Zurich,   of ﬂight time and payload. However, morphing quadrotors
+Switzerland.                                              where the relative position or orientation of propellers can be
+  †S. Mintchev and D. Floreano are with the Laboratory of  Intelligent  modiﬁed during ﬂight in order to extend the ﬂight envelope
+Systems, Institute of Microengineering, School of Engineering, Ecole Poly-
+technique Federale de Lausanne, 1015 Lausanne, Switzerland.             remains a largely unexplored topic. The optimization of the
+   Digital Object Identiﬁer (DOI): see top of this page.                      relative orientation of the propellers [7] or the use of tiltable
+=== PDF PAGE 2 ===
+2                                                   IEEE ROBOTICS AND AUTOMATION LETTERS. PREPRINT VERSION. ACCEPTED NOVEMBER, 2018
+
+
+                                                                    to the main body through a servo motor and, to prevent the
+                                                                  propellers from colliding with each other, adjacent motors have
+                                                           a vertical offset. This simple morphing technique allows our
+                                                                vehicle to preserve the structural simplicity of quadrotors with-
+ (a) Riviere et al. [6].   (b) Zhao et al. [11].    (c) Zhao et al. [12].    out requiring complex folding mechanisms [12] or tailoring it
+                                                                    to speciﬁc applications [11].
+         Fig. 2: Examples of other morphing aerial vehicles.
+                                                                    Differently from [6], our quadrotor is able to guarantee sta-
+                                                                 ble ﬂight independently of the morphology. The key challenge
+                                                                    to do so is the need for an adaptive control scheme able torotors have been investigated to increase the controllability of
+                                                        cope in real-time with the dynamic morphology of the vehicle.hovering platforms [8], [9], [10]. Although these approaches
+                                              Any time a new morphology is adopted, our adaptive controlfacilitate the execution of complex trajectories and manipu-
+                                                                   strategy is updated in real-time to take into account the newlation tasks, they do not entail signiﬁcant shape change of
+                                                        geometry of the robot by  (i) computing the inertia matrixthe frame. Quadrotors with frames that morph during ﬂight
+                                                               of the platform and (ii) solving online an Algebraic Riccatihave been investigated by Zhao et al. [11], [12], Desbiez et
+                                                          Equation (ARE) to optimize the gains of a Linear Quadratical. [13], Riviere et al. [6] and Zhao et al. [14] in order to
+                                                            Regulator (LQR) responsible for controlling the body rates.negotiate narrow gaps or grasp objects, each with their own
+                                                              Also, a morphology-dependent control allocation scheme isadvantages and trade-offs (cf. Fig. 2). For example, the robots
+                                                          used to compute the required propellers speeds.in [6] and [13] can only fold into a narrow and elongated
+                                          We validate the effectiveness of our approach on a small-conﬁguration (Fig. 2a), which allows ﬂying through narrow
+                                                                      scale, autonomous, vision-based  quadrotor. We show  thatvertical gaps, but hampers the negotiation of tight horizontal
+                                                           our adaptive control strategy is able to guarantee stable in-gaps. Once folded, the quadrotor is not able to guarantee a
+                                                               ﬂight morphology transition during hovering and dynamiccontinuous stable ﬂight and resorts to a ballistic motion to
+                                                                       trajectories (up to 2 m/s), without requiring any symmetrytraverse the gaps. Therefore the drone needs a signiﬁcant
+                                                               of the robot geometry. We demonstrate that the proposedspeed at the moment  it negotiates the aperture, requiring a
+                                                      morphing strategy allows a quadrotor to adapt to differentlarge space before and after the gap, which might not be
+                                                                      tasks: (i) negotiation of narrow vertical gaps (Fig. 1a and 1d),available in cluttered environments. Another example is the
+                                                                                      (ii) negotiation of narrow horizontal gaps (Fig. 1b), and (iii)morphing aerial vehicle composed of four serially connected
+                                                                close proximity inspection structures (Fig. 1c). Finally, welinks equipped with propellers proposed in [11]: this robot
+                                                   show that the variable geometry of our quadrotor allows  it(Fig. 2b) is speciﬁcally conceived to wrap around objects and
+                                                                    to grasp and transport an object by wrapping the arms aroundgrasp them without the need of additional gripping device.
+                                                                                                  it. Because our control and perception algorithms run directlyIn [12] the authors improved the morphing versatility of the
+                                                        onboard and do not need external tracking systems, we coulddrone to achieve 3D folding by departing from the standard
+                                                           demonstrate our drone outdoor to traverse a narrow gap andquadrotor structure in favor of a multilink platform (Fig. 2c). In
+                                                                  enter a partially collapsed building (see Fig. 1d).that work a basic assumption is that each joint is actuated very
+slowly. The aerial transformation is time consuming, hence
+hampering the prompt execution of complex maneuvers. Also,   B. Structure of the Paper
+the mechanical design adopted by the authors requires a large                                                     The remainder of this paper  is organized as follows. In
+number of components (i.e., four servo motors and two rotors                                                              Sec.  II we present our foldable quadrotor. In Sec.  III we
+for each actuation unit), increasing the complexity and weight                                                               introduce the adaptive control scheme used to guarantee stable
+of the robot. In [15] a quadrotor able to rotate and shrink its                                                               ﬂight with any morphology. In Sec. IV we  validate our
+arms was presented. However, the approach proposed in that                                                          approach on a real platform and show real-world experiments.
+work is not able to handle non-symmetrical conﬁgurations, and                                                               In Sec. V we draw the conclusions.
+only simulation results are presented. Finally, in [16] a control
+strategy for a ﬂying robot with multiple degrees of freedom                                                                                                   II. MECHANICAL DESIGN
+was proposed, and its application to a ﬂying humanoid robot
+                                                       Morphing systems require compromising between designwas shown.
+                                                           complexity and shape shifting versatility. For instance, while
+                                           3D morphing frames can transition between varied and differ-
+A. Contributions                                                                 ent shapes, the associated mechanical complexity could lead
+  In this manuscript, we show how adaptive morphology can   to cumbersome and heavy drones with limited ﬂight time and
+address the challenge of increasing quadrotors’ versatility by   payload [12]. 2D morphing strategies based on rotating links
+tailoring their shape to different tasks, while limiting trade-   proved to be a reasonable compromise between feasibility and
+offs such as degradation of ﬂight time and maneuverability.   versatility [11], [6]. Avoiding singularities during morphing is
+The morphing approach consists of two elements working in   another important aspect to consider in the selection of the
+synergy: a frame with four independently rotating arms that  morphing strategy to prevent complete control losses during
+fold around the main frame (Fig. 3 and 1) and a control scheme   ﬂight [6]. We therefore decided to adopt the simple yet robust
+able to take into account the current morphology of the vehicle  and versatile planar folding strategy composed of four folding
+to guarantee stable ﬂight at all times. Each arm is connected  arms as illustrated in Fig. 3.
+=== PDF PAGE 3 ===
+FALANGA et al.: THE FOLDABLE DRONE: A MORPHING QUADROTOR THAT CAN SQUEEZE AND FLY                                                    3
+
+
+                                                               Therefore, a control strategy able to take into account these
+                        1                                           structural variations of the system to guarantee stable ﬂight
+                      1′                                            with any morphology is necessary.
+                                                                  2′
+
+                           θ1
+                                                 θ2                     A. Center of Gravity and Inertia
+                                                 2
+                                  xb                                   In standard quadrotors, the Center of Gravity  is  either
+                     b                                yb     zb                              considered to be located at the geometric center of the body or
+                                                                                    its offset with respect to this is estimated [17]. However, this                                                                 l
+                                                          assumption does not hold for our foldable quadrotor, as the           4
+                        θ4                                  arm angles θi, i = 1, ..., 4, can be changed individually. The
+                                             θ3                   CoG, therefore, has to be recomputed when the conﬁguration
+                                                                               is adjusted. Similarly, the  inertia matrix of the vehicle  is                    4′
+                                                                3′                morphology-dependent. Let θi, i = 1, ..., 4, be the four angles
+                                    3                           of the servo motors actuating the arms. The offset rCoG ∈R3                                                       between the CoG and the geometric center of the vehicle is:
+Fig. 3: Schematics of our quadrotor, able to change its morphology
+                                                                           mbodyrbody+P4i=1(marmrarm,i+mmotrmot,i+mrotrrot,i) ,    (1)while ﬂying. Each propeller is connected to the main body through       rCoG=                                                                                mbody+P4i=1(marm,i+mmot,i+mrot,i)
+an arm, which can rotate with respect to the body thanks to a
+servo-motor. Each arm moves independently of the others, allowing  where the position vectors r on the right-hand side of (1) are
+asymmetric conﬁgurations.                                       those of the corresponding part’s own CoG. To simplify the
+                                                             computations, we refer the inertia tensor J of our foldable
+                                                             quadrotor with respect to the MAV’s CoG. Speciﬁcally, J
+  The mechanical design of our foldable quadrotor is com-
+                                                                   consists of the inertia tensors of the individual parts, which can
+posed of two main parts: (i) a central rigid body hosting the
+                                                        be combined using the parallel axis theorem. We model the
+battery and the perception and control systems required for
+                                                         motors and rotors as cylinders. The arms are approximated as
+ﬂight, and (ii) four foldable arms with rotors. Each arm has an
+                                                                 rectangular cuboids of length b, width warm and height harm.
+adjustable angle θi, i = 1, ..., 4, around the body zb axis, which                                                                      Finally, we model the central body as a box having length and
+is controlled by a servomotor hosted in the central body of the
+                                                          width l, and height hbody, resulting in:
+drone (see Fig. 4). The quadrotor can transition during ﬂight
+form a standard X conﬁguration (Fig. 4, θi = π/4, i = 1, ..., 4)            mbody                                            J body =       diag h2body+l2, h2body+l2, l2+l2  ,
+to task-speciﬁc morphologies while trading-off ﬂight time and             12
+                                                   marm
+maneuverability. Once the task is concluded, the quadrotor   J arm =       diag w2arm+h2arm, h2arm+b2, w2arm+b2  ,
+                                                               12re-assumes the X conﬁguration recovering nominal ﬂight efﬁ-                                                      mmot
+ciency and maneuverability. For example, by folding the front   J mot =       diag 3r2mot+h2mot, 3r2mot+h2mot, 6r2mot  ,
+                                                               12
+and rear arms forward and backward respectively, the quadro-            mrot
+                                             J rot =      diag 3r2rot+h2rot, 3r2rot+h2rot, 6r2rot  .tor assumes a narrow H-conﬁguration suited to ﬂy through            12
+narrow vertical gaps (Fig. 1a, θ1 = θ3 = 0, θ2 = θ4 = π/2).
+                                                 As the arms, motors, and rotors are rotated around z with
+However, this conﬁguration has lower maneuverability along
+                                                                 respect to the body frame Ob, their inertia tensors must be
+the roll axis than the standard X morphology. By folding all
+                                                                   rotated as well. Since the inertia tensor of a cylinder does
+the four arms around the central body, the quadrotor undergoes
+                                                              not change when rotated around its z-axis, this rotation can
+a signiﬁcant  size reduction along both the x and y axis
+                                                        be neglected for the motors’ and rotors’ inertia tensors. The
+(Fig. 1b, θi = π, i = 1, ..., 4). This fully folded morphology
+                                                                        inertia tensor of the body does not have to be rotated, as the
+(O conﬁguration) enables to ﬂy through narrow horizontal
+                                                               bodies’ frame of reference is ﬁxed to Ob. Accordingly, the
+gaps at the expense of major efﬁciency and maneuverability
+                                                                        inertia tensors for the arms can be represented as follows:
+reductions. By folding all the arms backward, the quadrotor
+assumes a T conﬁguration with the frontal part of the drone
+                                              J arm,i = Rz(θi) J armRz(θi)T      i ∈(1, 2, 3, 4),    (2)clear from propellers (Fig. 1c, θ1 = θ3 = π/2, θ2 = θ4 = 0).
+This conﬁguration exposes the sensorized central body of the  where Rz  is the rotation matrix around z depending on θi.
+drone, for example for the inspections of vertical surfaces.     With these, we derived J as:
+                                                 J = J body −mbody[rbody −rCoG]2+                           III. CONTROL                                                                                  4
+  The morphology of a quadrotor has a strong impact on its     X(J arm,i −marm[rarm,i −rCoG]2+      (3)mechanical properties. Speciﬁcally, the folding of the arms                i=1
+has a direct impact on (i) the location of the Center of Gravity           J mot −mmot[rmot,i −rCoG]2+(CoG) of the vehicle, (ii) the inertia tensor of the platform, and
+                                                    J rot −mrot[rrot,i −rCoG]2),(iii) the mapping between the single rotor thrusts produced by
+the propellers and the forces and torques acting on the body.   with [r] being the skew-symmetric matrix of the vector r.
+=== PDF PAGE 4 ===
+4                                                   IEEE ROBOTICS AND AUTOMATION LETTERS. PREPRINT VERSION. ACCEPTED NOVEMBER, 2018
+
+
+B. Morphology-dependent Control                         where ˆω and ˆτ are the estimates of ω and τ.
+  Once the center of gravity and the inertia matrix for the     Since a stable controller  is needed for changing system
+current conﬁguration are computed,  it is necessary to adapt   dynamics, we recompute the LQR gains online whenever
+the  control scheme. The morphology-dependent  controller   the momentary conﬁgurations deviates signiﬁcantly from the
+presented in the following assumes the rotational speed of the   linearization point. This guarantees that the system can be
+arms     around the              main                   body                              to be negligible                                                              (i.e., ˙θi                            ≈0                                                                ∀i).   stabilizedfeasible withinin  allthepossiblemotor conﬁgurationssaturation limits.as Theselong assolutionsthis  isThis     assumption               does                     not                          represent                               an issue thanks                                                      to                                                      the fact
+that our adaptive controller continuously updates its parame-   could also be precomputed and applied from a lookup-table
+ters in order to cope with changes in the robot morphology.   (LUT), but our online computation has three main advantages:
+Whenever an arm is required to reach a new position, the    (i) it can adapt to the systems exact momentary state without
+rotation necessary to obtain it is divided into small steps and,   quantization error as in a LUT; (ii) it does not require extensive
+for each step, the controller is adapted.                        re-computation on cost adjustment or other tuning; (iii) it can
+  Since the arms can only rotate around axes parallel to the   handle online cost changes, which might be needed to adapt
+body zb axis, the direction of the thrust produced by each   to many different task scenarios.
+propeller does not depend on the morphology. Therefore, po-    To minimize (8), the following Algebraic Riccati Equation
+sition control, providing the desired collective thrust tdes, can  must be solved:
+be achieved following the standard model derived for ﬁxed-
+geometry quadrotors [18] by using state-of-the-art nonlinear        AT P + P A −P BR−1BT P + Q = 0,      (10)
+controllers [19]. On the contrary, attitude control, providing the
+desired body torques τ des, requires a morphology-dependent   Leading to the optimal gain matrix KLQR = −R−1BT P .
+and adaptive approach, since the conﬁguration has an impact   Since the arm conﬁguration of the MAV substantially changes
+on the rotational dynamics.                                     the inertial tensor, it has a signiﬁcant inﬂuence on the body
+  The body  rate  controller used  in  this work  is inspired   dynamics and therefore in the resulting LQR gain matrix
+by [20]. The dynamics of the quadrotor’s body rates ω are:    KLQR. To guarantee stable ﬂight, the LQR gains must be
+                   −1                                   adapted  in  real-time.  This can be  achieved  using  value
+                    ˙ω = J   (τ −ω × J ω) .               (4)   iteration known from dynamic programming.  Speciﬁcally,
+We model the rotor thrusts fi as ﬁrst order systems:        we use the approach presented in [21] for the case of a
+                                                                      linear system resulting in an iterative algorithm to solve the              1
+                 ˙fi =    (fdes,i             i       2, 3, 4).        (5)   discrete Algebraic Riccati Equation. The  iteration process          α      −fi)     ∈(1,
+                                                         can be summarized as an  iteration over the matrix P  as
+Assuming the coefﬁcient relating the drag torque and the thrust                                        −1
+                                                    Pi+1 = AT Pi + Q    PiB R    PiB   BT PiA.of a single propeller k to be constant, for slowly changing            −AT     −BT                                                            Termination is done upon reaching a threshold in the relative
+geometry (5) leads to a ﬁrst-order dynamics for the body
+                                                  norm of the matrix P between consecutive iterations. Further
+torques:
+                      1                                        details are available in [21]. To solve the problem fast enough
+                                 ˙τ =   (τdes         .                   (6)   to guarantee real-time performances, we can start from the                 α    −τ)
+                                                                            last known value for P and therefore initialize the iterative  Combining (4) and (6), we can estabilish a dynamic system
+                    T                                      algorithm already close to the new solution. To ensure awith  state s = [ωT τ  ]T  and  input u = τdes, which we
+                                                                robust control strategy over  all execute conﬁgurations, welinearize around ω = 0 and τ = 0 obtaining:
+                                                           update  the dynamic model,  linearization and LQR  gains
+              ˙ω    0  J −1  ω     0
+        =          +  1     τdes.        (7)   online based on the work in [22].
+                   ˙τ    0 −1αI3   τ     αI3
+                 |    {zA    }       | {zB }
+We    designed    a    continuous-time    inﬁnite-horizon   C. Control Allocation
+linear-quadratic     regulator    (LQR)     control    law
+                                                         Given the desired collective thrust tdes and torques τ des,
+u = u0 + KLQR (s −sref)  based  on   (7)   in  order   to    it is necessary to convert those into the thrust each propellerminimize the cost function:
+                                                           has to produce. Since our folding scheme does not modify
+                  Z
+            L(s, u) =    ˜sT Q˜s + ˜uT R˜u dt,            (8)   thecollectivedirectionthrustof ttheandthrustthe torqueproducedaroundby theeachbodypropeller,zb axis thedo
+where  ˜s = s −sref, ˜u = u −uref, and Q and R are di-   not depend on the conﬁguration, and their expression followsagonal weight matrices. Furthermore, we added two terms   the standard quadrotor control allocation scheme [18].
+to the resulting control law: (i) a feedback-linearizing term    The roll and pitch torques, τx and τy respectively, can be
+ˆω × J ˆω, which compensates  the coupling terms  in  the   calculated as the ﬁrst two components of the cross product
+bodyrates dynamics (6);  (ii) a feed-forward term J ˙ωdes to  η between the individual rotor’s distance to the CoG and the
+guarantee that ωdes is reached with ˙ω = ˙ωdes. This results in   rotor’s thrust vector as:
+the following control policy:
+                                                                                       4
+                   ωdes                                                      η = X      τdes = KLQR                   −ˆω + ˆω                                                                                                  (rrotor,i −rCoG) × fi ez.          (11)                     τref                    × J ˆω + J ˙ωdes,    (9)                                                                               i=1                    −ˆτ
+=== PDF PAGE 5 ===
+FALANGA et al.: THE FOLDABLE DRONE: A MORPHING QUADROTOR THAT CAN SQUEEZE AND FLY                                                    5
+
+
+This results in the following mapping between the rotor thrusts
+f and the roll and pitch torques:
+
+                      τx
+                = Mx,yf,                 (12)
+                        τy
+
+                          T
+where f =  f1  f2  f3  f4   and:
+
+        l+b sin(θ1)-rCoG,y   -l-b cos(θ1)+rCoG,x T
+                -l-b cos(θ2)-rCoG,y    -l-b sin(θ2)+rCoG,x
+   Mx,y =                                                                    .
+                -l-b sin(θ3)-rCoG,y  l+b cos(θ3)+rCoG,x                                                                                                 
+           l+b cos(θ4)-rCoG,y  l+b sin(θ4)+rCoG,x
+
+Replacing (12) in the control allocation matrix for a ﬁxed-
+morphology quadrotor [18], we can compute the full thrust
+mapping equation and, by solving it with respect to f, we can
+                                                                          Fig. 4: A close-up picture of our foldable drone reporting the main
+compute the desired single rotor thrusts.                                                           component used. (1) The Qualcomm Snapdragon Flight onboard
+                                                                  computer, provided with a quad-core ARM processor, 2 GB of RAM,
+                    IV. EXPERIMENTS                       an IMU and two cameras. (2) The Qualcomm Snapdragon Flight
+                                                           ESCs. (3) The Arduino Nano microcontroller. (4) The servo motors
+  The supplementary video attached to this paper provides a   used to fold the arms.
+summary of the experiments reported in the following. For
+an extended version of the videos reporting the experimental
+results we refer the reader to the project webpage:                All the computations necessary for autonomous ﬂight are
+http://rpg.ifi.uzh.ch/foldable_drone          performed onboard. The state of the quadrotor  (i.e., its po-
+                                                                           sition, orientation, linear and angular velocities) is estimated
+                                                             using the Visual-Inertial Odometry pipeline provided by the
+A. Experimental Platform
+                                                Qualcomm mvSDK. Such state estimate is fed to the ﬂight
+  Our quadrotor is made from a 3D-printed frame accom-   stack described in Sec. III, which runs onboard using ROS.
+modating the electronics necessary to guarantee autonomous
+ﬂight, and the servomotors to fold the arms  (cf. Fig.  4).                                                             B. Morphing Trade-Offs
+At the end of each arm a 3 blades, 5 inch propeller  is
+                                                            For each conﬁguration presented in this work (X, T, H, O)mounted on top of a Gemfan M1806L 2300KV brushless
+                                             we run in-ﬂight experiments and performed ofﬂine evaluationsmotor. The motors are controlled by a Qualcomm Snapdragon
+                                                                    in order to assess their respective advantages and trade-offs.Flight Electronic Speed Controller, which receives the desired
+                                                 More speciﬁcally, we are interested in:rotor speed commands from a Qualcomm Snapdragon Flight
+board having a quad-core 2.26 GHz ARM processor and 2GB     •  Flight time: the time the quadrotor can ﬂy, which  is
+of RAM. The Snapdragon Flight board also provides two        affected by the arm conﬁguration due to the overlap be-
+cameras, one looking forward (used in our experiments to       tween different propellers, as well as between propellers
+detect the vertical gap) and one looking down, tilted at 45◦       and the main body, and due to an asymmetric usage of the
+(used for state estimation and to detect the horizontal gap),       motors leading to over power consumption, for example
+and an Inertial Measurement Unit (IMU). The vehicle has a        in the T conﬁguration;
+take-off weight of 580 g and a tip-to-tip diagonal of 47 cm.       • Maximum angular acceleration as controllability index:
+  The folding mechanism is based on the use of a servomotor       deﬁned as the maximum angular acceleration the robot
+directly connected to each arm. We used HiTech HS-5070MH       can produce in hover around the body xb-yb axes;
+servo motors, which provide a range of about 170◦. The     •  Size: deﬁned as the propeller tip-to-tip distance, for both
+servomotors are commanded through an Arduino Nano micro-        the xb and the yb axes.
+controller, which generates the PWM signal based on the   Fig. 5 provides a comparison among the different morpholo-
+desired angle command received by the ﬂight controller over a   gies in terms of the aforementioned parameters, which are
+USB connection. The mechanics and electronics required for   explained in the following. It is important to notice that the
+morphing have an overall weight of 65g, which correspond to   values reported in Fig. 5 are normalized by those obtained in
+approximately 11% of the total weight of the platform. The   the X conﬁguration. In other words, for each parameter pi in a
+combination of planar folding technique and non-backdrivable   conﬁguration i, Fig. 5 reports the ratio pi (or its inverse, as for                                                                                                             pX
+servomotors confers structural stiffness to the drone as proven   the size), where pX is the same parameter evaluated in the X
+by the lack of deformations and  oscillations of the arms   conﬁguration. This is due to the fact that such a conﬁguration
+during ﬂight. However, the current design is not crash resilient.    is the most commonly used morphology for quadrotors, and,
+Collisions force the arms to fold producing a torque overload   therefore, we took  it as  the reference model  to evaluate
+on the servomotors. This limitation can be overcome with the   advantages and disadvantages of  the other conﬁgurations.
+integration of lightweight dual-stiffness mechanisms [23], [24]   Also, normalizing each value by the one obtained in the X
+to decouple the arms from the servomotors during collisions.   conﬁguration has the additional advantage of providing results
+=== PDF PAGE 6 ===
+6                                                   IEEE ROBOTICS AND AUTOMATION LETTERS. PREPRINT VERSION. ACCEPTED NOVEMBER, 2018
+
+
+                                                                  2) Angular Acceleration: The second parameter we used to
+                                          x-Size
+                                               2.00                               compare the different morphologies is the maximum angular
+                                               1.60                                      acceleration the vehicle can produce around its body xb (roll)
+                                                       and yb (pitch) axes when hovering. This parameter is related to
+                                               1.20                                      the agility and maneuverability of the platform, since it is an
+            Pitch                           0.80                                                                        y-Size    X           indicator of how fast the robot can rotate to accelerate laterally            Acc.
+                                               0.40                              T           or forward. To calculate such acceleration, we ﬁrst computed
+                                               0.00                       H           the maximum torque the vehicle can produce around each
+                                             O           axis while simultaneously guaranteeing the hover thrust and
+                                                                    satisfying the single motor thrust saturations. Then, we divided
+                                                          such torque by the  inertia around the same rotation axis,
+                                                               obtaining the maximum instantaneous angular acceleration
+                        Roll                                    Flight                      the quadrotor can produce. It is important to notice that the
+                      Acc.                           Time
+                                                      morphology of the robot plays a key role for this parameter
+Fig. 5: Radar chart summarizing the comparison among the mor-  and its contribution is twofold. On the one hand, folding or
+phologies. We normalized each parameter to the one obtained for the
+                                                             unfolding each arm around the main body changes the arm of
+X conﬁguration, in order to provide an immediate overview about
+the advantages and disadvantages of each conﬁguration compared to   the force produced by each propeller. This means that, for a
+the classical X morphology.                                        propeller producing the same thrust, it can generate different
+                                                               torques depending on  its position with respect to the ﬁxed
+                                                            body. On the other hand, the inertia of the platform depends
+that are less dependent on the speciﬁc hardware used to build  on how the arms are distributed around the main body and, the
+our platform and allow a more fair and general comparison   farther each propeller is with respect to the geometric center
+among different morphologies.                                 of the vehicle along one axis, the more it contributes to the
+  1) Flight Time: The ﬁrst parameter we are interested in   inertia around the other two.
+is the ﬂight time each conﬁguration is capable of providing.     3) Size:  Finally, we considered as last parameter of our
+Since ﬂight in dynamic conditions  is highly inﬂuenced by   analysis the size of the vehicle. More speciﬁcally, for each
+the kind of trajectory the vehicle ﬂies, we performed our   conﬁguration we computed the tip-to-tip distance along the
+tests in hover conditions. In this regard, we let the vehicle   body’s xb and yb. Fig. 5 reports the results of this analysis. It
+autonomously hover while logging the battery voltage. We per-    is important to note that, only for the size, we considered the
+formed 10 trials for each conﬁguration using a fully charged,   inverse of the ratio pi to guarantee consistency with the other                                                                                         pX
+3-cells, Li-Po battery. It is well known that the discharge curve   parameters, whose normalized values larger than one indicate
+for LiPo batteries is linear only within a certain region [25];   an improvement with respect to the X morphology.
+therefore, we only considered such a region to compute the     4) Conclusions: The ability of switching morphology al-
+ﬂight time. As expected, the X conﬁguration is able to provide   lows a quadrotor to change its shape to optimize the execution
+the best results and allows the vehicle to hover on average for   of tasks that are difﬁcult or impossible with the X conﬁg-
+253 s. Changing the morphology of the drone causes a drop   uration, such as passing through narrow gaps, as shown in
+in the hover time of around 17%, 23%, and 63% for the H,   the next section. However, this comes at a cost: the standard
+T and O conﬁgurations, respectively. In the H conﬁguration,  X morphology is the most efﬁcient and therefore should be
+this loss of endurance is partially due to the overlap between   used as long as a different morphology is not strictly required
+propellers. As shown in [26], when two propellers overlap, the  by the task at hand. Additionally, as shown by the results in
+thrust produced by the lower one depends on the vertical offset   Fig. 5, reducing the size a drone by morphing does not always
+with respect to the upper one and the percentage of overlap.   increase its agility. The T and H conﬁgurations, for example,
+Our foldable quadrotor has a vertical offset between propellers   are capable of providing higher angular accelerations around
+of 2 cm. In the T and H conﬁgurations, the overlap is around  one of the body axes, but sacriﬁce their agility around the
+30% of the propeller radius, resulting in a loss of thrust for the   other axis. The O conﬁguration, despite the signiﬁcant size
+lower propeller of around 5% [26]. The reduced ﬂight time of   reduction, does not bring any advantage in terms of agility
+the T conﬁguration does not depend on propeller overlap, but   since the overall mass of the vehicle does not change.
+rather on the robot geometry. In hover, rotors 1 and 2 need to
+rotate faster than rotors 3 and 4 due to their smaller distance to
+                                                          C. Flight Performancethe CoG along the xb axis (see Fig. 3). This leads to a higher
+power consumption in hover with the T conﬁguration, since    Our foldable quadrotor is able to change its morphology
+in near-hover conditions the power required by each motor   while ﬂying, as shown  in  the attached video, where  the
+scales with the cube of its rotational speed [27]. Finally, in the   quadrotor transitions across the four morphologies previously
+O conﬁguration, the ﬂight time is reduced even more because   reported in hover conditions. Our folding scheme is able to
+each propeller has a 30% overlap with the main frame. Our   provide stable hover ﬂight in all such conﬁgurations, as shown
+results conﬁrm the intuition that morphologies different from   in Tab.  I, where the mean µ and standard deviation σ of
+the X are less efﬁcient, which is especially emphasized with   the position error are shown for a ﬂight of 60 s with each
+the O conﬁguration where the vehicle is fully folded.          conﬁguration. The position error does not show signiﬁcant
+=== PDF PAGE 7 ===
+FALANGA et al.: THE FOLDABLE DRONE: A MORPHING QUADROTOR THAT CAN SQUEEZE AND FLY                                                    7
+
+
+dependence on the conﬁguration, except for the O morphology,
+where the overlap between the propellers and the mainframe
+causes a signiﬁcant loss in the thrust produced by each rotor.
+Additionally, we performed experiments to show that, inde-
+pendently of the morphology, our quadrotor is able to reject
+external disturbances and return to the reference hover position
+when perturbed, as demonstrated by the results reported in
+                                                                          Fig. 6: Traversal of an horizontal gap using the O morphology. Left:
+the supplementary video. Finally, to show that our control
+                                                                        the quadrotor approaches the gap with the X conﬁguration (time
+scheme does not require any kind of geometric property of the    t = 0 s). Center: the quadrotor starts the folding maneuver to adapt
+morphology of the vehicle (e.g., symmetries), we performed    its morphology to the shape of the gap (t = 1 s). Right: the gap has
+an experiment where each servo motor is commanded to reach   been traversed (t = 2 s).
+a randomly generated value within its range of motion.
+
+                   µ [m]              σ [m]            speed to increase safety. This also allows the robot to require a
+    Morphology
+                   x       y       z       x       y       z        smaller free space around the gap, since no recovery maneuver
+      X        0.022   0.014   0.024   0.009   0.008   0.006        is necessary. An adaptive morphology to allow a drone to pass
+                                                           through narrow gap was proposed in [6]. However, that vehicle       T        0.029   0.026   0.031   0.011   0.023   0.007
+                                                         can only change its morphology to one that lets it pass through
+      H        0.035   0.022   0.029   0.008   0.015   0.024
+                                                                       vertical gaps and requires recovery maneuvering due to loss
+      O        0.084   0.127   0.119   0.022   0.012   0.014       of controllability in the folded conﬁguration.
+TABLE I: Flight performance. Statistics for the position error in hover    An adaptive morphology, like the one we propose in this
+for the four morphologies. Mean µ and standard deviation σ for the   work, allows a quadrotor to safely ﬂy through narrow gaps that
+absolute value of position error for 60 s of hovering ﬂight for each   are smaller than its size in the X conﬁguration. For example,
+conﬁguration, expressed in meters. Data recorded from an OptiTrack                                                                 the H conﬁguration lets our robot ﬂy through vertical gaps as
+motion-capture system.
+                                                      wide as 2 (l + r), where l is the half-size of the central body
+                                                       and r the propeller radius. The O conﬁguration reduces both
+  Our foldable drone is capable of changing its morphology
+                                                                 the width and length the robot, allowing passing through small
+not only in hover, but also in dynamic conditions. To this
+                                                                 horizontal gaps with a square shape and as wide as 2 (l + r).
+regard, the supplementary material shows experiments where
+                                                     The results of our experiments are reported in the supple-the vehicle is commanded to ﬂy a circular trajectory at a given
+                                                        mentary material for the cases of a vertical and an horizontalheight while changing the conﬁguration from X to T, H, and O.
+                                                       gap (cf. Fig 6). In both cases, the quadrotor would collideWe chose a circular trajectory since this requires the quadrotor
+                                                           with the frame of the gap if it would not fold the arms before
+to rotate both around its xb and yb body axes. The robot ﬂies
+                                                                   traversing it. To detect the gap using on-board vision, we usedat a speed of 2 m/s on a circle of radius 1.5 m, at a height
+                                                                 the algorithm proposed in [28]. The vehicle approaches the gapof 1.5 m, and is able to guarantee stable ﬂight in all such
+                                                           with the standard X conﬁguration, autonomously switches to aconﬁgurations despite the large accelerations it is subject to.
+                                                           conﬁguration that lets it traverse the gap, and ﬁnally returns to
+                                                                 the X conﬁguration to hover. The experiments reported in this
+D. Applications                                       work make use of the H conﬁguration to traverse the vertical
+  Morphing allows adaptation to a broader range of tasks   gap, and the O conﬁguration to traverse the horizontal gap.
+and, therefore, opens the door to new applications as for  The conﬁguration to be used for each gap was decided in
+example, but not limited to, ﬂight through gaps smaller than   advance and set as a parameter in the control pipeline. The
+the vehicle’s silhouette, proximity inspection of surfaces and   dimensions of the vertical gap are 28 × 26 cm, those of the
+object transportation. In this section we show how our foldable   horizontal gap 32 × 32 cm.
+quadrotor can be exploited for these tasks.                         Additionally, we performed outdoor experiments to show-
+  1) Flight Through Narrow Gaps: Previous works address-   case the potential beneﬁts of a quadrotor able to reduce its
+ing quadrotor ﬂight through narrow gaps have shown that an   size in search-and-rescue missions by entering and exploring a
+aggressive maneuver is required to align the vehicle with the   collapsed building after traversing an aperture smaller than its
+gap’s orientation to avoid collisions [28], [29]. Flight through   size (cf. Fig. 1d). The video of the experiments demonstrates
+arbitrarily shaped gaps using monocular vision has also been   the feasibility of our approach in a post-disaster scenario,
+shown in [30]. In all those works, the gap has to be large   but nevertheless this only represents a ﬁrst step towards the
+enough to  let the vehicle pass through. Gaps smaller than   deployment of morphing quadrotors to the ﬁeld.
+the vehicle silhouette cannot be traversed due to the ﬁxed     2) Close Proximity Surface Inspection: The supplementary
+morphology of the robot. This increases the risk of collisions   video shows the results of an experiment highlighting the
+with the gap and requires a large space for the vehicle to   beneﬁts of the T conﬁguration against the X morphology for
+execute and recover from this maneuver, which might not   surface inspection. Indeed, the T conﬁguration allows the robot
+be available in unknown environments. On the contrary, an   the position the onboard front-looking camera closer than  it
+adaptive morphology enables the vehicle to pass through gaps   can when the arms are placed around the main body in the
+smaller than its size by folding the arms and ﬂying at low  X conﬁguration (cf. Fig. 7). If the inspection target is larger
+=== PDF PAGE 8 ===
+8                                                   IEEE ROBOTICS AND AUTOMATION LETTERS. PREPRINT VERSION. ACCEPTED NOVEMBER, 2018
+
+
+
+                                                                                      [7] D. Brescianini and R. D’Andrea, “Design, modeling and control of
+                                                                           an omni-directional aerial vehicle,” in IEEE Int. Conf. Robot. Autom.
+                                                                               (ICRA), May 2017.
+                                                                                      [8] M. Kamel, S. Verling, O. Elkhatib, C. Sprecher, P. Wulkop, Z. Taylor,
+                                                                             R. Siegwart, and  I. Gilitschenski, “The voliro omnidirectional hexa-
+                                                                                         copter: An agile and maneuverable tiltable-rotor aerial vehicle,” IEEE
+                                                                                Robot. Autom. Mag., Oct. 2018.
+Fig. 7: Inspection of a surface using the T conﬁguration (left) and     [9] M. Ryll, H. H. B¨ulthoff, and P. R. Giordano, “Modeling and control of
+the X conﬁguration (right).                                                   a quadrotor UAV with tilting propellers,” in 2012 IEEE International
+                                                                             Conference on Robotics and Automation, 2012, pp. 4606–4613.
+                                                                               [10] ——, “A Novel Overactuated Quadrotor Unmanned Aerial Vehicle:
+than the space between two propellers in the X morphology        Modeling, Control, and Experimental Validation,” IEEE Transactions
+                                                                       on Control Systems Technology, vol. 23, no. 2, pp. 540–556, 2015.
+(i.e., the target cannot ﬁt between two adjacent propellers),    [11] M. Zhao, K. Kawasaki, X. Chen, S. Noda, K. Okada, and M. Inaba,
+the shortest distance d from such a target that the front-        “Whole-body aerial manipulation by transformable multirotor with two-
+                                                                                                        multilinks,” in IEEE Int. Conf. Robot. Autom. (ICRA), Jun.                                        the arm-length b and         dimensionallooking camera can reach depends on√                                                                              2017.                                       2
+the propeller radius r, namely d =  2  (b + 2r). Conversely,    [12] M. Zhao, T. Anzai, F. Shi, X. Chen, K. Okada, and M. Inaba, “Design,
+when the robot is able to fold its front arms to the side (i.e.,        modeling, and control of an aerial robot dragon: A dual-rotor-embedded
+θ1 = π, θ2 = 0), the camera can potentially get as close to         multilink robot with the ability of multi-degree-of-freedom aerial trans-                                                                                     formation,” IEEE Robot. Autom. Lett., vol. 3, no. 2, Apr. 2018.
+the target as the propeller radius r. As shown in the video,    [13] A. Desbiez, F. Expert, M. Boyron, J. Diperi, S. Viollet, and F. Rufﬁer,
+the robot manages to bring the camera closer to the surface to        “X-Morf: A crash-separable quadrotor that morfs  its X-geometry in
+inspect when it ﬂies in the T conﬁguration.                                 ﬂight,” in 2017 Workshop on Research, Education and Development
+                                                                                           of Unmanned Aerial Systems (RED-UAS), 2017, pp. 222–227.
+  3) Object Grasping and Transportation: The drone can    [14] N. Zhao, Y. Luo, H. Deng, and Y. Shen, “The deformable quad-
+close its arms around objects to grasp and transport them. Al-          rotor: Design, kinematics and dynamics  characterization, and ﬂight
+though this strategy cannot replace a specialized end-effector,        performance validation,” in IEEE/RSJ  Int. Conf.  Intell. Robot. Syst.
+                                                                                 (IROS), 2017.
+small and lightweight objects can be transported without the    [15] D. Wallace, “Dynamics and control of a quadrotor with active geometric
+need of  additional mechanisms. The supplementary video        morphing,” Master’s thesis, University of Washington, 2016.
+shows our foldable drone grasping an object from the hands    [16] D. Pucci, S. Traversaro, and F. Nori, “Momentum control of an underac-
+                                                                                       tuated ﬂying humanoid robot,” IEEE Robot. Autom. Lett., vol. 3, no. 1,
+of a human operator by changing its morphology to the H          Jan. 2018.
+conﬁguration. Once the object has been grasped, the vehicle    [17]  S. Lee, D. K. Giri, and H. Son, “Modeling and control of quadrotor
+ﬂies to a delivery point, and drops the object by simply        uav subject to variations in center of gravity and mass,” in Int. Conf. on
+                                                                               Ubiquitous Robots and Ambient Intelligence (URAI), 2017.
+rearranging its morphology to the X conﬁguration.                 [18] R. Mahony, V. Kumar, and P. Corke, “Multirotor aerial vehicles: Mod-
+                                                                                              eling, estimation, and control of quadrotor,” IEEE Robot. Autom. Mag.,
+                                                                                              vol. 19, no. 3, pp. 20–32, 2012.
+                    V. CONCLUSION                               [19] M. Faessler, A. Franchi, and D. Scaramuzza, “Differential ﬂatness of
+  In this work, we presented a simple, yet effective morphing         quadrotor dynamics subject to rotor drag for accurate tracking of high-
+                                                                             speed trajectories,” IEEE Robot. Autom. Lett., vol. 3, no. 2, pp. 620–626,
+system for quadrotors that consists of four arms that can         Apr. 2018.
+fold around the main body. Our approach does not require    [20] M. Faessler, D. Falanga, and D. Scaramuzza, “Thrust mixing, saturation,
+symmetries in the morphology to guarantee stable ﬂight. We        and body-rate control for accurate aggressive quadrotor ﬂight,” IEEE
+                                                                                Robot. Autom. Lett., vol. 2, no. 2, pp. 476–482, Apr. 2017.
+showed  that simple morphing mechanisms combined with    [21] A. Al-Tamimi and F. Lewis, “Discrete-time nonlinear HJB solution
+adaptive control strategies are a viable solution to broaden         using approximate dynamic programming: convergence proof,” in IEEE
+the spectrum of applications of quadrotors. This could lead         Transactions on Systems, Man, and Cybernetics, Jun. 2008.
+                                                                               [22]  P. Foehn and D. Scaramuzza, “Onboard state dependent lqr for agile
+to a paradigm shift in the research community towards novel         quadrotors,” in IEEE Int. Conf. Robot. Autom. (ICRA), May 2018.
+morphing aerial vehicles. However, there are still a number of    [23]  S. Mintchev, S. de Rivaz, and D. Floreano, “Insect-Inspired Mechanical
+unsolved research questions, such as automatic morphology         Resilience for Multicopters,” IEEE Robotics and Automation Letters,
+                                                                                              vol. 2, no. 3, pp. 1248–1255, 2017.
+selection, exploitation of the morphology for improved ﬂight    [24]  S. Mintchev, J. Shintake, and D. Floreano, “Bioinspired dual-stiffness
+at high-speed, and novel, bio-inspired mechanical designs.             origami,” Science Robotics, vol. 3, no. 20, jul 2018. [Online]. Available:
+                                                                                       http://robotics.sciencemag.org/content/3/20/eaau0275.abstract
+                                                                               [25] L. W. Traub, “Calculation of constant power lithium battery discharge
+                 REFERENCES                                        curves,” Batteries, vol. 2, no. 2, 2016.
+                                                                               [26] G. Nandakumar, A. Srinivasan, and A. Thondiyath, “Theoretical and
+ [1] D. Floreano and R. J. Wood, “Science, technology and the future of
+                                                                                 experimental  investigations on  the  effect of overlap and  offset on
+     small autonomous drones,” Nature, vol. 521, pp. 460–466, 2015.
+                                                                                       the design of a novel quadrotor conﬁguration, VOOPS,” Journal of
+ [2]  S. Mintchev and D. Floreano, “Adaptive morphology: A design principle
+                                                                                               Intelligent & Robotic Systems, 2017.
+      for multimodal and multifunctional robots,” IEEE Robot. Autom. Mag.,
+                                                                               [27] M. Bangura, M. Melega, R. Naldi, and R. Mahony, “Aerodynamics
+      vol. 23, pp. 42–54, 2016.
+                                                                                     of rotor blades for quadrotors,” arXiv e-prints, Dec. 2016. [Online].
+ [3] C. J. Pennycuick, “A wind-tunnel study of gliding ﬂight in the pigeon
+                                                                                       Available: http://arxiv.org/abs/1601.00733
+     columba livia,” Journal of Exp. Biology, vol. 49, pp. 509–526, 1968.
+                                                                               [28] D. Falanga, E. Mueggler, M. Faessler, and D. Scaramuzza, “Aggressive
+ [4] D. Lentink, U. K. Mueller, E. J. Stamhuis, R. D. Kat, W. V. Gestel,
+                                                                                  quadrotor ﬂight through narrow gaps with onboard sensing and comput-
+     L. L. M. Veldhuis, P. Henningsson, A. Hedenstroem, J. J. Videler, and
+                                                                                             ing,” in IEEE Int. Conf. Robot. Autom. (ICRA), May 2017.
+       J. L. V. Leeuwen, “How swifts control their glide performance with
+                                                                               [29] G. Loianno, C. Brunner, G. McGrath, and V. Kumar, “Estimation,
+     morphing wings,” Nature, vol. 446, pp. 1082–1085, 2007.
+                                                                                            control, and planning for aggressive ﬂight with a small quadrotor with
+ [5] C. D. Williams and A. A. Biewener, “Pigeons trade efﬁciency for
+                                                                               a single camera and IMU,” IEEE Robot. Autom. Lett., vol. 2, no. 2, pp.
+      stability in response to level of challenge during conﬁned ﬂight,” in
+                                                                           404–411, Apr. 2017.
+     Proc. Natl. Acad. Sci. U.S.A., 2015.
+                                                                               [30] N. J. Sanket, C. D. Singh, K. Ganguly, C. Fermueller, and Y. Aloimonos,
+ [6] V. Riviere, A. Manecy, and S. Viollet, “Agile robotic ﬂiers: A morphing-
+                                                                            “Gapﬂyt: Active vision based minimalist structure-less gap detection for
+     based approach,” Soft Robotics, 2018.
+                                                                                  quadrotor ﬂight,” IEEE Robot. Autom. Lett., vol. 3, no. 4, Jun. 2018.

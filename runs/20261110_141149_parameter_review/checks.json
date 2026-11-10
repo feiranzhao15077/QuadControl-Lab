@@ -1,0 +1,9 @@
+{
+  "factory_VI_max_error": 0.0,
+  "source_monotonic": true,
+  "known_nominal_parts_g": 29.2,
+  "no_low_thrust_power_extrapolation": true,
+  "baseline_ideal_flip_s": 0.23061230110294195,
+  "minimum_inertia_eigenvalue": 0.0073367,
+  "passed": true
+}

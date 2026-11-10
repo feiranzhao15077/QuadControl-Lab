@@ -1,0 +1,12 @@
+{
+  "schema": "pdf_read_preflight/1",
+  "verdict": "PASS",
+  "file": "E:\\Quadcontrol\\research\\tail_auxiliary_rotor\\sources\\parameter_review_20261110\\hobbywing.pdf",
+  "sha256": "e9cda24e1972ac9d827fcd3270d147e6aad57b6a836c27eb66b5d4f74a6f5f14",
+  "declared_page_count": 1,
+  "enumerated_page_count": 1,
+  "reader_page_count": 1,
+  "warnings": [],
+  "generated_at": "2026-11-10T06:02:00.720775+00:00",
+  "tool": "pdf_read_preflight/1.0.0"
+}

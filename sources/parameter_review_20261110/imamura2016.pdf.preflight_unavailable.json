@@ -1,0 +1,14 @@
+{
+  "schema": "pdf_read_preflight/1",
+  "verdict": "UNAVAILABLE",
+  "file": "E:\\Quadcontrol\\research\\tail_auxiliary_rotor\\sources\\parameter_review_20261110\\imamura2016.pdf",
+  "sha256": "d67054cd9a26657c6d1c310ac067651f425583ce54a6f68e7703e798cad37be7",
+  "declared_page_count": null,
+  "enumerated_page_count": null,
+  "reader_page_count": null,
+  "warnings": [
+    "pypdf-not-installed: preflight cannot parse the document"
+  ],
+  "generated_at": "2026-11-10T06:00:47.279447+00:00",
+  "tool": "pdf_read_preflight/1.0.0"
+}

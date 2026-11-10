@@ -1,0 +1,705 @@
+
+=== PDF PAGE 1 ===
+                                                                                             https://doi.org/10.20965/jrm.2016.p0334
+
+Imamura, A., Miwa, M., and Hino, J.
+
+
+
+Paper:
+      Flight Characteristics of Quad Rotor Helicopter with
+                Thrust Vectoring Equipment
+
+                 Akitaka Imamura∗, Masafumi Miwa∗∗, and Junichi Hino∗∗
+
+                                                      ∗Osaka Sangyo University
+                                                   3-1-1 Nakagaito, Daito, Osaka 574-8530, Japan
+                                                      E-mail: imamura@eic.osaka-sandai.ac.jp
+                                                        ∗∗Tokushima University
+                                              2-1 Minamijosanjima-cho, Tokushima 770-8506, Japan
+                                                     E-mail: {miw, hino}@me.tokushima-u.ac.jp
+                                             [Received September 26, 2015; accepted March 21, 2016]
+
+
+
+A quad rotor helicopter (QRH) is a radio controlled
+                                                                            Table 1. Attitude of airframe.
+(RC) aircraft that tilts its attitude to generate a hori-
+zontal force component to move in a certain direction.                         Forward          Turn
+Using autonomous control, the attitude control system                             (Pitch angle)       (Roll angle)
+tilts the airframe against disturbances, such as wind.
+                                                                   Plane
+Thus, the attitude of a ﬂying QRH is always slanted. In                                                                     (Fixed wing)
+this study, three types of deﬂecting thruster were com-
+pared to maintain the position and horizontal attitude           Helicopter
+of the QRH. The extra thrusters are tilted to gener-         (Rotary wing)
+ate a thrust against disturbances without causing the
+airframe to incline. It is suitable for precise measure-
+ments for which the airframe posture should remain
+horizontal.                                                              radio-controlled helicopters are used for pesticide spray-
+                                                          ing and aerial photography. Unmanned helicopters can be
+                                                            classiﬁed in general as single-rotor and multi-rotor types.
+Keywords: quad rotor, UAV, ducted fan, extra thruster,                                                            In this paper, we focus on the multi-rotor type helicopters,
+tilting rotor                                                   which have greater ﬂight stability and better controllabil-
+                                                                                ity. In general, an airplane tilts to withstand crosswinds
+                                                         during ﬂight, as shown in Table 1, but should retain a hor-
+1. Nomenclature                                          izontal attitude for aerial photography or ground measur-
+                                                                 ing. A general measure is to mount a camera on a gimbal
+    g   :  Gravitational acceleration
+                                                   and use a gyro sensor to maintain the ground angle even
+    TR  :  Thrust of rotors                                              when the airplane changes attitude. The objective of this
+   L   :  Lift force
+                                                         study was to develop a quad rotor helicopter (QRH) that
+   F   :  Centrifugal force
+                                                      can retain a horizontal attitude, even during ﬂight or in
+   FO  :  Centripetal force                                                          crosswinds. For this purpose, three types of thrust vector-
+   FH  :  Force in horizontal direction                                                          ing mechanism were individually proposed in preceding
+   FC  :  Force of crosswind                                                               studies [1–4]. The ﬂight characteristics of the three types
+  ϕ  :  Banking angle of airframe
+                                                             are compared in the present study.
+    n   : Load factor
+   R   :  Turning radius
+   TD  :  Thrust of ducted fan
+                                                    3. Flight Attitude of Multi-Rotor Helicopter   θ   :  Deﬂection angle of ducted fan
+   w   :  Weight
+                                                  The attitude of a plane during turning ﬂight is a com-
+    v   :  Air speed
+                                                             bination of a forward and a turn motion, as shown in Ta-
+                                                           ble 1. As in an ordinary helicopter, the attack angle of the
+                                                              pitch axis of a multi-rotor helicopter is determined so that
+2. Introduction
+                                                             the helicopter tilts forward, and the banking angle of the
+                                                                        roll axis is determined as for ﬁxed-wing planes, as shown
+  Small unmanned aerial vehicles (UAV) of the vertical
+                                                                in Fig. 1. In a circular motion, the plane turns by tilting
+take-off and landing (VTOL) type, which require no run-
+                                                             the plane body to the banking angle ϕ so that the centrifu-
+way, have attracted attention in recent years. For example,
+                                                             gal force F and centripetal force FO are equal. ϕ is deter-
+
+
+334                                                        Journal of Robotics and Mechatronics Vol.28 No.3, 2016
+
+                   © Fuji Technology Press Ltd. Creative Commons CC BY-ND: This is an Open Access article distributed under the terms of
+                                   the Creative Commons Attribution-NoDerivatives 4.0 International License (http://creativecommons.org/licenses/by-nd/4.0/).
+=== PDF PAGE 2 ===
+                                                                           Flight Characteristics of QRH with Thrust Vectoring Equipment
+
+              ܶோ ɔ
+
+             ܨை    F
+
+
+        W
+
+              Fig. 1. Forces when turning in ﬂight.
+
+
+
+mined from the relational expression of F, as represented                      Fig. 2. Layout of extra thruster.
+in Eqs. (1) and (2). To maintain altitude when turning in
+ﬂight, TR is increased n times; n is called the load factor.
+Additional necessary thrust is obtained by adjusting the                                      ș                                                                                 ܮ
+attack angle upward.
+                                                         Crosswind              ܶ஽
+                      wv2
+    FO = F = TR sinϕ =          .   .   .   .   .   .   .   .   . (1)
+                    gR
+                                                                    ܨு    ܨ஼
+                   v2
+   ϕ = tan−1                 .   .   .   .   .   .   .   .   .   .   . (2)
+            gR
+     L = w = TR cosϕ     .   .   .   .   .   .   .   .   .   .   . (3)                    ܹ
+          TR     1
+     n =  =             .   .   .   .   .   .   .   .   .   .   .   . (4)                      Fig. 3. Effect of extra thruster.
+       w   cosϕ
+
+Since no centrifugal force is exerted during straight move-
+ment, Eq. (1) gives a horizontal force
+
+    FH = TR sinϕ    .   .   .   .   .   .   .   .   .   .   .   .   .  (5)
+
+and the attack angle of the pitch axis is set such that the
+plane body tilts forward. Therefore, a QRH should tilt its
+attitude to move, turn, and ﬂy against crosswinds.
+   It is now possible to capture high-quality images by us-
+ing equipment called a brushless gimbal together with a
+camera. The attitude of the camera is controlled by a gyro
+sensor independently of the plane body. However, when
+an operator controls the plane in a narrow space or area
+that requires high-level control skills or when a docking
+operation that requires accurate positioning is conducted,
+the stabilization of the plane attitude is the most impor-            Fig. 4. Experimental setup of quad rotor helicopter.
+tant factor.  For this purpose, a helicopter of our pro-
+posed thrust vectoring type has an advantage. In addition,
+since the brushless gimbal does not operate appropriately
+                                                   (DF) is used for the extra thruster and two-axis gimbalagainst a variation in the center of gravity or load, it is not
+                                                  mechanisms on the right and left sides are introduced tosuitable for the suspension of a robot hand.
+                                                        allow thrust vectoring in an arbitrary direction (Fig. 2).
+                                                             Fig. 3 shows the attitude of the helicopter during hovering
+                                                                in a crosswind and the effect of the ET. When there is no4. Thrust Vectoring Mechanism
+                                                          crosswind, the helicopter ﬂies horizontally in the direction
+                                                           opposite to that of the crosswind. The appearance of a  As mentioned above, ordinary planes ﬂy with their at-
+                                                          prototype is shown in Figs. 4 and 5, the rotation directiontitude tilted. In the present paper, helicopters with the fol-
+                                                           of the rotor in Fig. 6, and the speciﬁcations in Tables 2lowing three types of thrust vectoring mechanism are pro-
+                                                   and 3. The speciﬁcations of the DF are shown in Table 4.posed. They can maintain their body attitude and hover or
+                                                The relating references are [5, 6].ﬂy in a horizontal attitude.
+
+4.1. Extra Thruster Type                                  4.2. Vectoring Nozzle Type
+ A helicopter with an extra thruster (ET), which allows      While the quad ducted fan helicopter (QDH) uses the
+an ordinary QRH to sideslip, is proposed. A ducted fan   DF as the main thruster, here we propose a helicopter that
+
+
+Journal of Robotics and Mechatronics Vol.28 No.3, 2016                                                335
+=== PDF PAGE 3 ===
+Imamura, A., Miwa, M., and Hino, J.
+
+
+
+                                                                        Table 4. Speciﬁcations of ducted fan.
+
+                                                               Outer diameter (Max.)       83 [mm]        (1)
+                                                                          Inside diameter          70 [mm]        (2)
+                                                                   Length             58 [mm]        (7)
+                                                              Diameter of impeller        68 [mm]        (3)
+                                                      Number of blades            6
+                                                                         Thrust                1.1 [kgf]
+                                                                Motor             3000 [kV]
+                                                     ESC               45 [A]
+
+                     Fig. 5. Extra thruster.
+
+                                                                                              ș  ܮ
+                                                             Crosswind                 ܶ஽
+
+
+             CW                                                                        ܨு     ܨ஼                         CCW
+                  3       1
+                                                ܹ
+
+                                                                         Fig. 7.  Quad ducted fan helicopter with thrust vectoring
+                 2       4                               nozzle under crosswind.
+                         CW
+            CCW
+
+
+               Fig. 6. Rotation direction of rotors.
+
+
+  Table 2.  Speciﬁcations of quad rotor helicopter with extra
+   thruster.
+
+       Rotor axis distance       650 [mm]
+         Rotor diameter       12 × 3.7 [inch]
+            Motors         850 [kV], 656[W]
+           ESCs               40[A]
+             Height            250[mm]
+            Width             500 [mm]
+          Net weight             2.59 [kg]
+                               LiPo, 4 Cell × 2                   Fig. 8.  Experimental setup of quad ducted fan helicopter              Battery
+                             (25 C, 3300 mAH)                equipped with thrust vectoring nozzle.
+
+
+  Table 3.  Speciﬁcations of quad ducted fan helicopter with
+   thrust vectoring nozzle.
+
+            Span of DF             481 [mm]
+               Height              150 [mm]
+              Width               497 [mm]
+              Weight
+                                       2.54 [kg]
+          (including batteries)
+                                   LiPo, 4 Cell × 2
+                  For motor
+                                  (35 C, 2450 mAH)
+        Battery
+                  For radio        LiPo, 2 Cell × 1
+                    Control        (20 C, 800 mAH)                                 Fig. 9. Thrust vectoring nozzle.
+
+
+
+uses a thrust vectoring nozzle (TVN) as the exhaust noz-    nozzle vectoring is driven by two servo motors mounted
+zle of each DF. Fig. 7 shows the attitude of the helicopter    perpendicularly to each other. The appearance of our pro-
+during hovering in a crosswind and the effect of the TVN.     totype is shown in Figs. 8 and 9 and its speciﬁcations in
+When there is no crosswind, the helicopter ﬂies horizon-    Table 4. Details of the DF and TVN are given in Tables 4
+tally in the direction opposite to that of the crosswind. The    and 5 and Fig. 10. The relating references are [7, 8].
+
+
+336                                                        Journal of Robotics and Mechatronics Vol.28 No.3, 2016
+=== PDF PAGE 4 ===
+                                                                           Flight Characteristics of QRH with Thrust Vectoring Equipment
+
+
+
+        Table 5. Dimension of thrust vectoring nozzle.
+
+         Outer diameter (Max.)    80 [mm]     (5)
+             Inside        Inlet     62 [mm]     (4)
+           diameter     Outlet    60 [mm]     (6)
+                Length          87 [mm]     (8)
+
+
+
+                         (1)
+
+                         (2)
+
+                         (3)
+
+
+                                                                         Fig. 13.  Experimental setup of equipped quad rotor heli-
+                                      DF(7)                           copter with tilting mechanism for the rotor.
+
+
+                         (4)
+                         (5)
+
+                                     TVN(8)
+
+
+
+                         (6)
+
+
+        Fig. 10. Section of thrust vector control system.
+
+
+                                   Forward
+
+
+
+
+
+                                                                              Fig. 14. Assembled tilting mechanism for rotor.
+
+   Fig. 11.  Resultant vector of impellent with tilting mecha-
+  nism for the rotor.                                               Table 6. Speciﬁcations of quad tilting rotor helicopter.
+
+                                       ș   ܮ                         Span of rotor            610 [mm]
+      Crosswind                  ܶ஽                                     Height              120 [mm]
+                                                                       Width               425 [mm]
+                              ܨு     ܨ஼                         Weight                 1.41 [kg]
+                                                                                (including batteries)
+                                                                                                       LiPo, 3 Cell
+                                                                                For motor
+                                                                                                  (35 C, 2450 mAH)
+                     ܹ                          Battery
+                                                                                 For radio         LiPo, 2 Cell
+   Fig. 12.  Quad rotor helicopter with tilting mechanism for                            Control        (25 C, 350 mAH)
+   the rotor under crosswind.
+
+                                                                 Table 7. Speciﬁcations of tilting mechanism for rotor.
+
+4.3. Tilting Rotor Type                                                                       Rotor            11 × 4.7 [inch]
+ A tilting-rotor type QRH speciﬁed for the present pur-              Motor          1000 [kV], 235 [W]
+pose is proposed. The tilting mechanism for the rotor            Servo motor    3.5 [kg-cm], 0.2 [s/60°], 6[V]
+(TMR) proposed in this study tilts the rotors on the boom            ESC                20 [A]
+to directions that differ from each other by 90◦, in order to
+achieve the desired impellent vector, as shown in Fig. 11.
+Fig. 12 shows the attitude of the helicopter during hover-
+                                                               4.4. Control Flowing in a crosswind and the effect of the TNR. When there
+is no crosswind, the helicopter ﬂies horizontally in the di-      The three types of helicopters use the same control sys-
+rection opposite to that of the crosswind. The appearance    tem and have thee ﬂight modes: manual, normal, and skid.
+of a prototype is shown in Figs. 13 and 14 and the speciﬁ-    The manual mode is used for takeoff and landing and al-
+cations in Tables 6 and 7. The relating references are [9–    lows the same ﬂight as that of an ordinary QRH. Only
+11].                                                              attitude control is performed in this mode. In the normal
+
+
+Journal of Robotics and Mechatronics Vol.28 No.3, 2016                                                337
+=== PDF PAGE 5 ===
+Imamura, A., Miwa, M., and Hino, J.
+
+
+
+
+                                                          KRate_P                                             KAccel_P
+
+
+  Target                                                                                                                  ଵ                                                                                                                                               ଵ                   KAlt_P  s                KRate_I      ଵ                                                                        ESCs    Motors    Rotors                           s                KAccel_I      ଵ  Altitude                                                                                                                                                            ୱଶ                                                       ௦                                                                                           ௦                                                                       ௠
+
+                                                         KRate_D  s                                 KAccel_D  s
+
+
+                                            ଵ                            Z
+                                                     ௦                            Accelerometer
+
+
+                                                              Altimeter
+
+
+                                                   Fig. 15. Altitude hold function.
+
+
+
+                  Table 8. Gain of PID.
+
+      Term of
+                     Proportion     Integration     Differential                                  Alternating motion       deflection
+       Altitude        KAlt_P
+     Speed of Z      KRate_P         KRate_I        KRate_D
+      Acceleration                       KAccel_P        KAccel_I       KAccel_D                                     6 m          of Z
+
+
+
+mode, attitude control and altitude maintenance control                  Fig. 16. Flight pattern of Experiment 1.
+are conducted, but the thrust vectoring mechanism does
+not operate. In the skid mode, attitude control and altitude
+maintenance control are performed and the thrust vector-            㻞㻜                                                              㻝㻢㻜㻜
+ing mechanism operates to allow sideslip ﬂight.  In the            㻝㻡                                                       㻌㻾㼛㼘㼘        㻝㻡㻡㻜
+
+                                                                                                                                                           㻝㻡㻜㻜skid mode, the ﬂight controller automatically controls the            㻝㻜                                                  㻌㻼㼕㼠㼏㼔㻌㻹㼛㼐㼑
+roll, pitch, and throttle by using the attitude stabilization                                                                            㻝㻠㻡㻜
+control and altitude maintenance control to keep the body             㻡
+attitude horizontal. The operator controls the thrust vec-             㻜                                                              㻝㻠㻜㻜
+toring mechanism by using an RC transmitter to achieve                                                                            㻝㻟㻡㻜
+sideslip in the desired direction. The ﬂow of the altitude            㻙㻡                                                              㻝㻟㻜㻜
+
+                                                                                          㻙㻝㻜maintenance control is shown in Fig. 15. The following                                                                                                                                                           㻝㻞㻡㻜        㻲㼘㼕㼓㼔㼠㻌㼙㼛㼐㼑㻌㻔㻼㼃㻹㻌㼢㼍㼘㼡㼑㻕                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       㻭㼚㼓㼘㼑㻌㼛㼒㻌㻾㼛㼘㼘㻌㼍㼚㼐㻌㻼㼕㼠㼏㼔㻌㻔°㻕
+triple feedback controls to the altitude command are per-           㻙㻝㻡     Manual      Normal          Skid            㻝㻞㻜㻜
+formed by the operator.
+                                                                                          㻙㻞㻜                                                              㻝㻝㻡㻜
+ (1) PID control for acceleration in Z direction                             㻡㻜            㻝㻜㻜           㻝㻡㻜           㻞㻜㻜           㻞㻡㻜
+                                                                                                                     㼀㼕㼙㼑㻌㻔㼟㼑㼏㻚㻕
+ (2) PID control for velocity in Z direction
+                                                                      Fig. 17. Attitude angle of airframe by ET type in Experiment 1.
+ (3) P control for altitude measured by barometer
+
+Table 8 shows the symbols of PID gains.
+
+                                                The ﬂight attitude is compared in the skid and in the nor-
+5. Flight Experiment                             mal mode (Fig. 16). The attitude change about the pitch
+                                                              axis was observed in the experiment.
+ A prototype QRH with three types of thrust vectoring
+mechanism to maintain its horizontal attitude was built.
+Two ﬂight experiments were conducted to compare the     5.1.1. Extra Thrust Type
+three types of thrust vectoring mechanism.                                                  The change in the attitude angle was measured in two
+                                                           ﬂight modes. The results are shown in Fig. 17.
+5.1. Flight Experiment 1  (Ex.  1):   Alternating                                                          Since the plane’s motion alternates back and forth, an
+     Straight Motion                                                                  attitude improvement due to the mode change was ob-
+  The plane alternates its motion between two points (6 m    served for the pitch axis. However, the inﬂuence of the
+apart) at a constant speed and a constant altitude (1.5 m).     vectoring operation of the DF on the yaw axis was weak.
+
+
+338                                                        Journal of Robotics and Mechatronics Vol.28 No.3, 2016
+=== PDF PAGE 6 ===
+                                                                           Flight Characteristics of QRH with Thrust Vectoring Equipment
+
+
+
+
+      㻞㻜                                                                       㻝㻢㻜㻜
+                  㻌㻾㼛㼘㼘
+      㻝㻡        㻌㻼㼕㼠㼏㼔                                                   Hovering
+             㻌㻹㼛㼐㼑                                                         㻝㻡㻜㻜                                         Fan                                                                        Crosswind: 4 m/s
+      㻝㻜
+                                                                               㻝㻠㻜㻜
+       㻡
+
+                                                                               㻝㻟㻜㻜
+       㻜                                                                                    2.5 m
+
+      㻙㻡                                                                       㻝㻞㻜㻜       㻭㼠㼠㼕㼠㼡㼐㼑㻌㼍㼚㼓㼘㼑㻌㻔㼻㻕                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 㻼㼃㻹㻌㼢㼍㼘㼡㼑㻔㼡㼟㼑㼏㻕
+     㻙㻝㻜                                                                       㻝㻝㻜㻜
+
+     㻙㻝㻡
+            Manual        Normal           Skid                㻝㻜㻜㻜                     Fig. 20. Flight pattern of Experiment 2.
+     㻙㻞㻜
+         㻜           㻞㻜          㻠㻜          㻢㻜          㻤㻜          㻝㻜㻜
+                                      㼀㼕㼙㼑㻌㻔㼟㻕
+                                                                                           㻞㻜                                                              㻝㻢㻜㻜
+   Fig. 18. Attitude angle of airframe by TVN type in Experi-
+  ment 1.                                                                               㻝㻡                                                              㻝㻡㻡㻜
+                                                                                                                                                            㻌㻾㼛㼘㼘
+                                                                                           㻝㻜                                                 㻌㻼㼕㼠㼏㼔       㻝㻡㻜㻜
+      㻞㻜                                                              㻝㻢㻜㻜                                                      㻌㻹㼛㼐㼑
+                                                                                                                                                           㻝㻠㻡㻜
+                    㻌㻾㼛㼘㼘                                                                      㻡
+      㻝㻡          㻌㻼㼕㼠㼏㼔                                              㻝㻡㻡㻜                                                                                㻝㻠㻜㻜
+               㻌㻹㼛㼐㼑                                              㻝㻡㻜㻜                 㻜
+      㻝㻜                                                                                                                                                   㻝㻟㻡㻜
+                                                                      㻝㻠㻡㻜                㻙㻡
+       㻡                                                                                                                                                   㻝㻟㻜㻜
+
+                                                                      㻝㻠㻜㻜               㻙㻝㻜                                                                                                                                                           㻝㻞㻡㻜        㻲㼘㼕㼓㼔㼠㻌㼙㼛㼐㼑㻌㻔㻼㼃㻹㻌㼢㼍㼘㼡㼑㻕       㻜                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   㻭㼚㼓㼘㼑㻌㼛㼒㻌㻾㼛㼘㼘㻌㼍㼚㼐㻌㻼㼕㼠㼏㼔㻌㻔°㻕
+                                                                      㻝㻟㻡㻜               㻙㻝㻡  Manual      Normal              Skid            㻝㻞㻜㻜
+      㻙㻡
+                                                                      㻝㻟㻜㻜
+                                                                                          㻙㻞㻜                                                              㻝㻝㻡㻜
+     㻙㻝㻜                                                                                                  㻢㻜                      㻤㻜                     㻝㻜㻜
+                                                                      㻝㻞㻡㻜     㻭㼚㼓㼘㼑㻌㼛㼒㻌㻾㼛㼘㼘㻌㼍㼚㼐㻌㻼㼕㼠㼏㼔㻌㻔°㻕                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     㻲㼘㼕㼓㼔㼠㻌㻹㼛㼐㼑㻌㻔㻼㼃㻹㻌㼂㼍㼘㼡㼑㻌㼡㼟㻕                                        㼀㼕㼙㼑㻌㻔㼟㼑㼏㻚㻕             Manual       Normal        Skid      Manual     㻙㻝㻡                                                                      㻝㻞㻜㻜
+                                                                      Fig. 21. Attitude angle of airframe by ET type in Experiment 2.
+     㻙㻞㻜                                                              㻝㻝㻡㻜
+         㻜       㻞㻜       㻠㻜      㻢㻜      㻤㻜      㻝㻜㻜      㻝㻞㻜     㻝㻠㻜
+                                  㼀㼕㼙㼑㻌㻔㼟㻕
+                                                                                           㻞㻜
+   Fig. 19. Attitude angle of airframe by TMR type in Experi-                                                                                㻌㻾㼛㼘㼘
+  ment 1.                                                                               㻝㻡                                                    㻌㻼㼕㼠㼏㼔            㻝㻢㻜㻜
+                                                                                                                                 㻌㻹㼛㼐㼑
+
+                                                                                           㻝㻜
+
+5.1.2. Vector Nozzle Type                                                       㻡                                                              㻝㻠㻜㻜
+  The change in the attitude angle was measured in two             㻜
+ﬂight modes. The results are shown in Fig. 18.
+                                                                                           㻙㻡                                                              㻝㻞㻜㻜
+  Since the plane’s motion alternated back and forth, an
+improvement due to the mode change was observed for           㻙㻝㻜                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         㻭㼚㼓㼘㼑㻌㼛㼒㻌㻾㼛㼘㼘㻌㼍㼚㼐㻌㻼㼕㼠㼏㼔㻌㻔°㻕                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     㻲㼘㼕㼓㼔㼠㻌㻹㼛㼐㼑㻌㻔㻼㼃㻹㻌㼂㼍㼘㼡㼑㻌㼡㼟㻕the roll axis. Since there was also a considerable improve-           㻙㻝㻡                                                              㻝㻜㻜㻜
+                                                                      Normal      Skid          Normal      Skidment in the pitch angle variation, the experiment could be
+performed when the yaw axis was a little rotated.                      㻙㻞㻜 㻥㻜                       㻥㻡                      㻝㻜㻜
+                                                                                                               㼀㼕㼙㼑㻌㻔㼟㼑㼏㻕
+5.1.3. Tilting Rotor Type
+                                                                         Fig. 22. Attitude angle of airframe by TVN type in Experi-
+  The change in the attitude angle was measured in two       ment 2.
+ﬂight modes. The results are shown in Fig. 19.
+  Since the plane’s motion alternated back and forth, an
+improvement in the attitude angle ﬂuctuation due to the
+                                                                    5.2.1. Extra Thrust Typemode change was observed for the pitch axis. The mode
+change also suppressed the attitude angle ﬂuctuation for      The change in the attitude angle was measured in two
+the roll axis; however, the suppression was small.            ﬂight modes. The results are shown in Fig. 21.
+                                                          Since the ﬂight experiment was performed in a frontal
+5.2. Flight Experiment 2 (Ex. 2): Crosswind Test       wind, the improvement due to the mode change was
+                                                                  slightly larger for the pitch axis than for the roll axis.  The plane hovered at a constant position and constant
+altitude and the attitude change was observed in the skid
+mode and in the normal mode (Fig. 20). It was expected
+                                                                    5.2.2. Vector Nozzle Type
+that the attitude angle variation about the pitch axis would
+be suppressed in the case of frontal wind and that about      The change in the attitude angle was measured in two
+the roll axis in the case of a crosswind.                      ﬂight modes. The results are shown in Fig. 22.
+
+
+Journal of Robotics and Mechatronics Vol.28 No.3, 2016                                                339
+=== PDF PAGE 7 ===
+Imamura, A., Miwa, M., and Hino, J.
+
+
+
+
+      㻞㻜                                                               㻝㻢㻜㻜
+                    㻌㻾㼛㼘㼘                                               Table 10.  Statistical comparison of angle in Experiment 2.
+      㻝㻡          㻌㻼㼕㼠㼏㼔                                              㻝㻡㻡㻜
+               㻌㻹㼛㼐㼑                                              㻝㻡㻜㻜
+      㻝㻜                                                    QRH with ET   QDH with TVN  QRH with TMR
+                                                                      㻝㻠㻡㻜                          Standard Deviation  Standard Deviation  Standard Deviation
+       㻡                                                                                           Deviation  Range   Deviation  Range   Deviation Range
+                                                                      㻝㻠㻜㻜
+       㻜                                                                Normal  2.75   21.04    3.99    14.60    2.70   19.90
+                                                                      㻝㻟㻡㻜                    Roll  Skid   1.41    8.22     1.71     7.21    1.22    7.79
+      㻙㻡
+                                                                      㻝㻟㻜㻜                 Ratio  0.514   0.391   0.429    0.494   0.453   0.392
+
+     㻙㻝㻜                                                                      㻝㻞㻡㻜              Normal  3.15   25.40    3.55    17.13    3.95   33.61     㻭㼚㼓㼘㼑㻌㼛㼒㻌㻾㼛㼘㼘㻌㼍㼚㼐㻌㻼㼕㼠㼏㼔㻌㻔°㻕                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           㻲㼘㼕㼓㼔㼠㻌㻹㼛㼐㼑㻌㻔㻼㼃㻹㻌㼂㼍㼘㼡㼑㻌㼡㼟㻕                                                                              Skid   1.99   10.66    1.94     6.98    1.51   14.89            Manual       Normal        Skid      Manual                                                                                                                                                         Pitch     㻙㻝㻡                                                                      㻝㻞㻜㻜
+                                                                                  Ratio  0.633   0.420   0.546    0.407   0.381   0.443
+     㻙㻞㻜                                                               㻝㻝㻡㻜                                                                     Unit: degree
+         㻜       㻞㻜       㻠㻜       㻢㻜       㻤㻜      㻝㻜㻜      㻝㻞㻜      㻝㻠㻜
+                                  㼀㼕㼙㼑㻌㻔㼟㻕
+
+   Fig. 23. Attitude angle of airframe by TMR type in Experi-        5.3.1. Comparison in Experiment 1
+  ment 2.
+                                    A statistical comparison for Ex. 1 is shown in Table 9.
+                                                        Since the plane’s motion alternated in Ex. 1, the standard
+   Table 9.  Statistical comparison of angle in Experiment 1.        deviation is the mean tilting angle of the plane body, and
+                                                                half of the deviation range is the maximum tilting angle.
+          QRH with ET  QDH with TVN QRH with TMR    A comparison in terms of the ratio gives the following
+                Standard Deviation  Standard Deviation  Standard Deviation      magnitude relation of the improvement:
+               Deviation Range   Deviation Range   Deviation Range
+      Normal   2.09    15.56   7.52    28.65    1.96    14.88        (QRH with ET) ≪(QRH with TMR)
+     Roll  Skid    1.46    11.22   1.20     8.07     0.71     4.51                                           < (QDH with TVN).
+        Ratio   0.679    0.721   0.160   0.282   0.364   0.303
+      Normal   4.70    33.17   2.59    16.04    8.00    37.71
+        Skid    3.66    14.61   0.79     5.49     2.37     9.15       Pitch                                                              5.3.2. Comparison in Experiment 2
+        Ratio   0.779   0.441   0.304   0.342   0.296   0.243
+                                                         Unit: degree     A statistical comparison for Ex. 2 is shown in Table 10.
+                                  A comparison in terms of the ratio gives the following
+                                                     magnitude relation of the improvement, although the dif-
+                                                           ference is small:
+  Since the ﬂight experiment was conducted in a cross-
+                                          (QDH with TVN) ≤(QRH with ET)wind, the improvement in the attitude angle ﬂuctuation
+due to the mode change was more signiﬁcant for the pitch                ≤(QRH with TMR).
+axis than for the roll axis. However, this tendency is not
+deﬁnite, since the ﬂight time was shorter than in the other
+experiments.                                         6. Conclusions
+
+                                                       Three types of the helicopter were proposed for the pur-
+5.2.3. Tilting Rotor Type                               pose of this study and prototypes were created for con-
+                                                          ducting ﬂight experiments. The results of the experiments
+  The change in the attitude angle was measured in two
+                                                   were examined in terms of the nine items in Table 11.
+ﬂight modes. The results are shown in Fig. 23.
+                                                  The skid effect, which was the most important target of
+  Since the ﬂight experiment was performed in a frontal
+                                                             the present study, was found in Ex. 1 to be maximized in
+wind, the improvement due to the mode change was
+                                                             the vectoring nozzle type. However, the vectoring noz-
+slightly larger for the pitch axis than for the roll axis.
+                                                                zle type and the tilting rotor type showed poor crosswind
+                                                               resistance in Ex. 2. A correlation exists between the cross-
+                                                  wind resistance and the weight of the helicopter body, and
+5.3. Statistical Comparison of Three Types
+                                                        a heavier helicopter shows better crosswind resistance.
+  The results of the change in the attitude angles (roll an-    For example, even a light weight manned helicopter is not
+gle and pitch angle) obtained in Exs. 1 and 2 are com-    very resistant to a strong wind. In the comparison of the
+pared for the three kinds of mechanism by using statisti-    power efﬁciency (power consumption per sec), the tilting
+cal values (standard deviation and deviation range). Since     rotor type showed a much better result than the others.
+the three planes have different mechanisms, dimensions,      The above comprehensive comparison analysis indi-
+weights, directions, and completion levels, a direct com-     cates that the tilting rotor type QRH is optimal for the
+parison of the ﬁgures is not appropriate. Therefore, the    purpose of the present study.
+improvement ratio for switching from the normal mode to       Since the inﬂuence of the thrust vectoring operation of
+the skid mode is presented in Table 9, where the values to    a QRH with an ET on the yaw axis is weak, its cause
+be compared are shaded.                                 should be clariﬁed in future studies. Since the energy con-
+
+
+340                                                        Journal of Robotics and Mechatronics Vol.28 No.3, 2016
+=== PDF PAGE 8 ===
+                                                                           Flight Characteristics of QRH with Thrust Vectoring Equipment
+
+
+
+                                         Table 11. Comparison of three methods.
+
+                       Comparison item      QRH with ET      QDH with TVN     QRH with TMR
+                           Skid Effect        ࠐ         ۔         ۔
+                     Robustness of Crosswind     ۔         ࠐ         ڹ
+                           Structural simplicity      ڹ                 ×         ۑ
+                                       2×3300mAH        2×2450mAH        1×2450mAH
+                         Required battery
+                                                        4Cell                   4Cell                  3Cell
+                             Flight duration             4 min.               2 min.               5 min.
+                             Effect of Power            1465 W              2161 W              326 W
+                                (Rate)                      (4.5)                      (6.6)                      (1)
+                              Cost         ڹ                 ×         ۑ
+                            Lightweight              ×         ڹ         ۑ
+                             Quietness        ڹ                 ×         ۑ
+
+
+
+
+sumption of a QDH with a TVN is large, the variation in          [6] M. Kumon, H. Cover, and J. Katupitiya, “Hovering Control of Vec-
+the electric and magnetic ﬁelds is large, and hence, the in-              tored Thrust Aerial Vehicles,” IEEE Int. Conf. on Robotics and Au-                                                                                     tomation, pp. 1149-1154, 2010.
+ﬂuence on the direction sensor should be a matter of con-          [7] W. Shuai and Q. Xiao-hui, “Aerodynamic Data Model Analysis and
+cern. A reduction in power consumption and the simpliﬁ-             Simulation of Ducted Fan UAV,” 2011 Int. Conf. on Electronics,
+                                                                            Communications, and Control (ICECC), pp. 699-702, 2011.
+cation of the control mechanism of the TVN are also nec-                                                                                        [8]  J. Gebauer and P. Koci, “Measurements of Features of the Ducted
+essary. The QRH with a TMR is the most promising type,            Fan as a Possible Actuator of a Multi-copter Vehicle,” 2011 12th
+although the control method should be improved, because                 Int. Carpathian Control Conf. (ICCC), pp. 127-130, 2011.
+                                                                                        [9] M. Ryll, H. H. B¨ulthoff, and P. R. Giordano, “Modeling and control
+a large vectoring angle affects the constant-altitude con-              of a quad rotor UAV with tilting propellers,” IEEE Int. Conf. on
+trol.                                                                            Robotics and Automation, pp. 4606-4613, 2012.
+  Horizontal attitude maintenance, analyzed in this study,        [10] M. Ryll, H. H. B¨ulthoff, and P. R. Giordano, “First Flight Tests                                                                                             for a Quadrotor UAV with Tilting Propellers,” IEEE Int. Conf. on
+is the most necessary function for the purpose of captur-             Robotics and Automation, pp. 295-302, 2013.
+ing aerial photographs. The superiority of the proposed        [11]  P. Segui-Gasco, Y. Al-Rihani, S. Hyo-Sang, and A. Savvaris, “A
+                                                                                   novel actuation concept for a multi rotor UAV,” IEEE Int. Conf. on
+method is degraded by the high-quality brushless gimbal.           Unmanned Aircraft Systems, pp. 373-382, 2013.
+However, the attitude control by the thrust vectoring pro-
+posed in this paper would be the most promising method
+for robot hand or accurate positioning, which will be re-
+quired for future ﬂying-types robots.
+                                                                    Name:
+                                                                                                Akitaka Imamura
+Acknowledgements
+                                                                                          Afﬁliation:The authors would like to express sincere thanks to Mr. Yasuyuki
+                                                                                                     Associate  Professor,  Faculty  of Engineering,
+Urashiri at Japan Remote Control Co., Ltd. for providing and set-                          Osaka Sangyo University
+ting RC equipment and to students of the Laboratory of Engineer-
+ing Control, Faculty of Engineering, Tokushima University and
+Laboratory of Information Control, Faculty of Engineering, Osaka
+Sangyo University for collaboration in the experiments.
+                                                             Address:
+                                                                            3-1-1 Nakagaito, Daito, Osaka 574-8530, Japan
+                                                                   Brief Biographical History:References:
+                                                                       1987- Technical Instructor, Osaka Sangyo University
+    [1] M. Miwa, Y. Shigematsu, and T. Yamashita, “Control of ducted fan
+       ﬂying object using thrust vectoring,” J. Syst. Des. Dyn., Vol.6, No.3,     1993- Research Assistant, Osaka Sangyo University
+        pp. 322-334, 2012.                                               2001- Assistant Professor, Osaka Sangyo University
+                                                                       2016- Associate Professor, Osaka Sangyo University
+    [2] A. Imamura, S. Uemura, M. Miwa, and J. Hino, “Flight Characteris-
+          tics of Quad Ducted Fan Helicopter with Thrust Vectoring Nozzles,”    Main Works:
+      The J. of Unmanned System Technology, Vol.2, No.1, pp. 54-61,     • “Flight Characteristics of Quad Rotor Helicopter with Tilting Rotor,” Int.
+       June 2014.                                                           Society of Intelligent Unmanned Systems, The J. of Instrumentation,
+    [3] A. Imamura, Y. Urashiri, M. Miwa, and J. Hino, “Flight Charac-     Automation and Systems, Vol.1, No.2, pp. 56-63, 2014.
+          teristics of Quad Rotor Helicopter with Tilting Rotor,” The J. of    Membership in Academic Societies:
+        Instrumentation, Automation and Systems, Vol.1, No.2, pp. 56-63,     • The Japan Society for Aeronautical and Space Sciences (JSASS)
+       2014.                                                      • The Robotics Society of Japan (RSJ)
+    [4] A. Imamura, M. Miwa, and J. Hino, “Flight Characteristics of a     • The Society of Instrument and Control Engineers (SICE)
+       Quadrotor Helicopter Using Extra Deﬂecting Thrusters,” The J. of     • The Japan Society of Mechanical Engineers (JSME)
+        Instrumentation, Automation and Systems, Vol.1, No.2, pp. 64-71,     • The Institute of Electronics, Information and Communication Engineers
+       2014.                                                                       (IEICE)
+    [5]  J. Fleming and T. Jones, “Improving control system effectiveness
+         for ducted fan VTOL UAVs operating in crosswinds,” 2nd AIAA
+      “Unmanned Unlimited” Conf. and Workshop & Exhibit, 2003-
+       6514, 2003.
+
+
+Journal of Robotics and Mechatronics Vol.28 No.3, 2016                                                341
+=== PDF PAGE 9 ===
+           Imamura, A., Miwa, M., and Hino, J.
+
+
+
+
+                          Name:
+                                Masafumi Miwa
+
+                                  Afﬁliation:
+                                      Associate Professor, Institute of Technology and
+                                       Science, Tokushima University
+
+
+
+
+
+           Address:
+             2-1 Minami-Josanjima, Tokushima-shi, Tokushima 770-8506, Japan
+            Brief Biographical History:
+            1996- Research Assistant, Wakayama University
+            2007- Assistant Professor, The University of Tokushima
+            2014- Associate Professor, Tokushima University
+         Main Works:
+           • “Ducted Fan Flying Object with Normal and Reverse Ducted Fan Units,”
+                 Int. J. Robotics and Mechatronics, Vol.1, No.1, pp. 8-15, 2014.
+         Membership in Academic Societies:
+           • The Japan Society of Mechanical Engineers (JSME)
+           • The Robotics Society of Japan (RSJ)
+           • The Japan Society for Aeronautical and Space Science (JSASS)
+
+
+
+
+
+                          Name:
+                                        Junichi Hino
+
+                                  Afﬁliation:
+                                         Professor, Institute of Technology and Science,
+                                 Tokushima University
+
+
+
+
+
+           Address:
+             2-1 Minami-Josanjima, Tokushima-shi, Tokushima 770-8506, Japan
+            Brief Biographical History:
+            1984-1994 Research Assistant, The University of Tokushima
+            1994-2007 Associate Professor, The University of Tokushima
+            2007- Professor, The University of Tokushima
+         Main Works:
+           • “Identiﬁcation of Modal Parameters by Frequency Domain Subspace
+           Method (Consideration of Residual Terms and Estimation of Model
+              Order),” Trans. of the Japan Society of Mechanical Engineers, Series C,
+              Vol.79, No.804, pp. 2792-2803, 2013 (in Japanese).
+         Membership in Academic Societies:
+           • The Japan Society of Mechanical Engineers (JSME)
+           • The Society of Instrument and Control Engineers (SICE)
+           • Japan Society for Design Engineering (JSDE)
+
+
+
+
+
+         342                                                        Journal of Robotics and Mechatronics Vol.28 No.3, 2016
+
+
+
+
+
+Powered by TCPDF (www.tcpdf.org)

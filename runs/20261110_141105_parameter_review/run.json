@@ -1,0 +1,194 @@
+{
+  "status": "completed",
+  "evidence": "static conditional calculations; no new flight simulation",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "config": {
+    "stage": "literature and parameter review, conditional static recalculation",
+    "date": "2026-11-10",
+    "user_confirmed": {
+      "compare_both_ground_locked_and_inflight_active": true
+    },
+    "manufacturer_source": {
+      "motor": "EMAX ECOII 2004 3000KV, 16.4g without silicone wires",
+      "propeller": "EMAX AVAN 5120 three blade, test at 16V",
+      "curve_image": "sources/parameter_review_20261110/emax2004_5.jpg",
+      "servo": "KST X06, 6g +/-10%, default120deg, 0.04Nm rated at6V",
+      "esc": "Hobbywing XRotor Micro30A BLHeli, 6.8g, 2-4S, no BEC"
+    },
+    "curve_rows": [
+      {
+        "voltage_V": 16,
+        "current_A": 6.7,
+        "thrust_gf": 378,
+        "power_W": 107.2,
+        "rpm": 16700
+      },
+      {
+        "voltage_V": 16,
+        "current_A": 9.9,
+        "thrust_gf": 477,
+        "power_W": 158.4,
+        "rpm": 18600
+      },
+      {
+        "voltage_V": 16,
+        "current_A": 13.9,
+        "thrust_gf": 629,
+        "power_W": 222.4,
+        "rpm": 21100
+      },
+      {
+        "voltage_V": 16,
+        "current_A": 19.4,
+        "thrust_gf": 796,
+        "power_W": 310.4,
+        "rpm": 23000
+      },
+      {
+        "voltage_V": 16,
+        "current_A": 26.3,
+        "thrust_gf": 980,
+        "power_W": 420.8,
+        "rpm": 24800
+      },
+      {
+        "voltage_V": 16,
+        "current_A": 30.5,
+        "thrust_gf": 1060,
+        "power_W": 488,
+        "rpm": 25970
+      },
+      {
+        "voltage_V": 16,
+        "current_A": 31.6,
+        "thrust_gf": 1170,
+        "power_W": 505.6,
+        "rpm": null
+      }
+    ],
+    "assumptions": {
+      "main_baseline_unchanged": true,
+      "tail_lengths_m": [
+        0.2,
+        0.25,
+        0.3
+      ],
+      "tail_caps_N": [
+        4,
+        8
+      ],
+      "kappa_sensitivity_m": [
+        0.008,
+        0.012,
+        0.014,
+        0.016,
+        0.02
+      ],
+      "motor_shaft_efficiency_range": [
+        0.7,
+        0.9
+      ],
+      "components_mass_g_low_nominal_high": {
+        "motor": [
+          16.4,
+          16.4,
+          16.4
+        ],
+        "prop": [
+          2.5,
+          4,
+          5
+        ],
+        "tilt_servo": [
+          5.4,
+          6,
+          6.6
+        ],
+        "tilt_pivot_bracket": [
+          5,
+          8,
+          12
+        ],
+        "esc": [
+          6.8,
+          6.8,
+          6.8
+        ],
+        "servo_supply": [
+          2,
+          3,
+          5
+        ],
+        "fold_hinge_lock": [
+          4,
+          8,
+          12
+        ],
+        "extension_slide_lock": [
+          5,
+          10,
+          18
+        ],
+        "wire_connectors": [
+          2,
+          4,
+          6
+        ],
+        "tube_at_0p2m": [
+          4,
+          6.5,
+          12
+        ],
+        "active_extra_actuators": [
+          12,
+          22,
+          35
+        ]
+      },
+      "component_fraction_of_tail_length": {
+        "motor": 1,
+        "prop": 1,
+        "tilt_servo": 1,
+        "tilt_pivot_bracket": 1,
+        "esc": 0,
+        "servo_supply": 0,
+        "fold_hinge_lock": 0.1,
+        "extension_slide_lock": 0.35,
+        "wire_connectors": 0.5,
+        "tube_at_0p2m": 0.5,
+        "active_extra_actuators": 0.2
+      },
+      "uniform_components": [
+        "wire_connectors",
+        "tube_at_0p2m"
+      ],
+      "unmodelled_component_self_inertia": true,
+      "tilt_fixed_before_maneuver": true,
+      "no_total_battery_power_cap_available": true,
+      "common_power_ceiling_sensitivity_W": [
+        300,
+        400,
+        500
+      ],
+      "prop_diameter_m": 0.127,
+      "geometry_clearance_allowance_m": 0.01
+    }
+  },
+  "parameter_review.py_sha256": "2c9fc48b6d352aa9b23efb66bb266feb47f612e20f31da6feec7fd401679d853",
+  "stage1.py_sha256": "86d952784f3bdeb671fea2e9028b84e9c2acc9339736becb44d59adf1b46b151",
+  "parameter_review.json_sha256": "8ac698583379828f04a0e044d39927b4fc08d75ae1f87c5305bb7907327b9ed6",
+  "result": {
+    "static_cases": 360,
+    "source_curve_rows": 7,
+    "power_ceiling_cases": 9,
+    "checks": {
+      "factory_VI_max_error": 0.0,
+      "source_monotonic": true,
+      "known_nominal_parts_g": 29.2,
+      "no_low_thrust_power_extrapolation": true,
+      "baseline_ideal_flip_s": 0.23061230110294195,
+      "minimum_inertia_eigenvalue": 0.0073367,
+      "passed": true
+    }
+  }
+}

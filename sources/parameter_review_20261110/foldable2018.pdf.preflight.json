@@ -1,0 +1,12 @@
+{
+  "schema": "pdf_read_preflight/1",
+  "verdict": "PASS",
+  "file": "E:\\Quadcontrol\\research\\tail_auxiliary_rotor\\sources\\parameter_review_20261110\\foldable2018.pdf",
+  "sha256": "d71cbc19005821e687909dee9ea0c11a8d7b55414b07a5f05b23f18b3cf63aa6",
+  "declared_page_count": 8,
+  "enumerated_page_count": 8,
+  "reader_page_count": 8,
+  "warnings": [],
+  "generated_at": "2026-11-10T06:01:59.753483+00:00",
+  "tool": "pdf_read_preflight/1.0.0"
+}

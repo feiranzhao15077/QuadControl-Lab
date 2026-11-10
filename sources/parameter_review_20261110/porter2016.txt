@@ -1,0 +1,950 @@
+
+=== PDF PAGE 1 ===
+     electronics
+
+
+Article
+Modelling and Daisy Chaining Control Allocation of
+a Multirotor Helicopter with a Single Tilting Rotor
+
+Robert Porter *, Bijan Shirinzadeh and Man Choi
+
+ Robotics and Mechatronics Research Laboratory, Department of Mechanical and Aerospace Engineering,
+ Monash University, Clayton, VIC 3800, Australia; bijan.shirinzadeh@monash.edu (B.S.);
+ man.choi@monash.edu (M.C.)
+ * Correspondence: robert.porter@monash.edu; Tel.: +61-399-053-545
+
+ Academic Editor: Sergio Montenegro
+ Received: 7 October 2016; Accepted: 15 November 2016; Published: 23 November 2016
+
+ Abstract: This paper presents the development and implementation of a single tilting rotor multirotor
+ helicopter. A single tilting rotor multirotor helicopter is proposed that allows for decoupled
+  lateral acceleration and attitude states. A dynamics model of the proposed multirotor helicopter
+  is established to enable control system development. A control system architecture and daisy
+ chaining-based control allocation scheme is developed and implemented. The control architecture
+  facilitates the control of decoupled lateral accelerations and attitudes. Further, a computational and
+ experimental analysis is undertaken and offers evidence that the proposed multirotor helicopter and
+ control system architecture enables the multirotor helicopter to achieve lateral accelerations without
+ requiring attitude actuation.
+
+ Keywords: unmanned aerial vehicles; multirotor helicopter; tilt-rotor; control allocation
+
+
+
+1. Introduction
+
+   Unmanned aerial vehicles have rapidly gained in popularity in recent years [1–3]. In particular,
+there has been signiﬁcant interest in unmanned multirotor helicopters [4–11].  This is primarily
+due to the wide range of applications and to their mechanical simplicity and durability. However,
+the mechanical simplicity of multirotor helicopters does come at a cost:  traditional multirotor
+helicopters are underactuated. In particular, only four of the six degrees-of-freedom are controllable.
+Multirotor helicopters are capable of tracking desired attitudes, headings and accelerations in the
+body-ﬁxed vertical direction. Multirotor helicopters cannot achieve accelerations in the body-ﬁxed
+horizontal plane. This results in a coupling between multirotor helicopters’ attitude and acceleration.
+This underactuation places fundamental restrictions on the ability to perform tasks requiring
+manipulation of the surrounding environment. It also necessitates the use of complex mechanical
+componentry if a payload is to remain at a given attitude independent of the desired movement of the
+multirotor helicopter.
+     In an effort to overcome this limitation, several approaches have been proposed. An aerial vehicle
+with three ducted fans mounted on gimbals is under investigation by Jayakody [12] and Yuan [13].
+The gimbals allow the thrust produced by the ducted fans to be directed with respect to the body of
+the aircraft, allowing for horizontal accelerations independent of attitude. Another approach has been
+presented by Cetinsoy et al. [14]. Their platform consists of a multirotor helicopter with sub-rotor
+control surfaces. The control surfaces allow the down-wash from the rotors to be directed, thus
+producing a lateral component in the resultant force. Further, tilt-rotor actuation has been investigated
+by Kendoul et al. [15] and Ryll et al. [16]. Tilt-rotor actuation involves mounting the rotors of traditional
+multirotor helicopters on gimbals, thus allowing the resultant thrust to be vectored as in the approach
+by Jayakody and Yuan [12,13]. Finally, helicopters utilise swash-plates to allow cyclic-pitch rotor
+
+
+Electronics 2016, 5, 81; doi:10.3390/electronics5040081                               www.mdpi.com/journal/electronics
+=== PDF PAGE 2 ===
+Electronics 2016, 5, 81                                                                                       2 of 18
+
+
+blade actuation [17]. The cyclic-pitch of a rotor affects the moment produced by the rotor about axes
+perpendicular to the rotor’s axis of rotation. The cyclic-pitch further causes the thrust produced by the
+rotor to be vectored with respect to the body of the multirotor helicopter. Therefore, cyclic-pitch allows
+lateral accelerations to be achieved. However, changes to a rotor’s cyclic-pitch induce a secondary
+change in attitude towards the direction of thrust produced.
+    Drawing inspiration from research into tilt-rotor-equipped multirotor helicopters, in this paper,
+a minimal actuation concept that aims to achieve the same result is proposed. Rather than allowing all
+rotors to tilt, only a single tilting rotor is included on an otherwise traditional multirotor helicopter.
+The proposed aircraft is mechanically simpler than a tilt-rotor multirotor helicopter, as only a single
+additional actuator is required. The proposed multirotor helicopter can achieve control of ﬁve
+degrees-of-freedom; allowing for horizontal accelerations that are independent of attitude. To achieve
+this, a daisy chaining-based control allocation methodology is proposed. This control allocation
+methodology takes full advantage of the proposed multirotor helicopter by prioritising maintaining the
+desired attitude when manoeuvring and utilising changes in attitude only when absolutely necessary.
+    The remainder of this paper is structured as follows. In Section 2, the dynamics model of the
+single tilt-rotor multirotor helicopter is developed. An analysis is conducted to determine the available
+control bandwidth in Section 3. The proposed daisy chaining-based control allocation methodology
+is detailed in Section 4. Computational and experimental analyses of the single tilt-rotor multirotor
+helicopter and control system architecture are presented in Sections 5 and 6, respectively. Finally,
+concluding remarks are given in Section 7.
+
+2. Multirotor Helicopter Dynamics Model
+
+    The multirotor helicopter proposed in this research consists of two rigid bodies: the multirotor
+helicopter body, B, which includes the non-tilting rotor groups; and the tilting rotor group, P. The tilting
+rotor group includes the gimbal, the motor driving the tilting rotor and the rotor itself. The tilting
+rotor is constrained to only rotate about the arm to which it is attached. A schematic of the proposed
+multirotor helicopter is presented in Figure 1. In this section, the dynamics model of this multirotor
+helicopter is developed. The nomenclature utilised in this section is presented in Table 1.
+
+
+
+
+
+                                              BO
+
+
+
+                                                                      PO
+
+                    By, uTy, uτy                                            Py        β0  Pz   Bx, Px, uTx, uτx
+                                                            Bz, uTz, uτz
+
+                       Figure 1. The proposed single tilt-rotor multirotor helicopter.
+=== PDF PAGE 3 ===
+Electronics 2016, 5, 81                                                                                       3 of 18
+
+
+                                       Table 1. Nomenclature.
+
+                  Symbol                     Description
+                   B                   Multirotor helicopter body
+                        FB              Coordinate system attached to B
+                         FBO                        Origin of FB
+                        FE                Earth-ﬁxed coordinate system
+                        FP              Coordinate system attached to P
+                          FPO                        Origin of FP
+                        g                     Gravity vector in FE
+                             IB    Moment of inertia matrix of the multirotor helicopter
+                              IR0       Moment of inertia matrix of the tilting rotor
+                                  IRi        Moment of inertia matrix of the i-th rotor
+                     kD          Trajectory PID control derivative action gain
+                              kI            Trajectory PID control integral action gain
+                        kP         Trajectory PID control proportional action gain
+                                kT,i                   Rotor thrust constant
+                                  kτ,i                   Rotor torque constant
+                     LBP                     Vector from FB to FP
+                     LB                                           Vector from FB to the i-th rotor                                           Pi
+                                           l              Distance from FBO to the rotor hubs
+               m            Mass of the multirotor helicopter
+                   P                         Tilting rotor group
+                     p                       Position of FB in FE
+                        qBP              Orientation of FP with respect to FB
+                        qEB              Orientation of FB with respect to FE
+                         T0                Thrust of the tilting rotor in FP
+                         T1                   Attitude PD2 control gain
+                         T2                   Attitude PD2 control gain
+                         T3                   Attitude PD2 control gain
+                      uT                Thrust virtual control inputs
+                        uτ                Torque virtual control inputs
+                      β                        Tilt of P with respect to B
+                    ω0          Angular velocity of the tilting rotor in FP
+                    ω0      Angular velocity of the tilting rotor blade about FPZ
+                        ωi         Angular velocity of the i-th rotor about FBz
+                       ωi           Angular velocity of the i-th rotor in FE
+                  ωB          Angular velocity of FB with respect to FE
+                  ωPB          Angular velocity of FB with respect to FP
+                         τ0            Torque produced by the tilting rotor
+                               τi              Torque produced by the i-th rotor
+                              τext0          External torque applied to the tilting rotor
+                                 τexti           External torque applied to the i-th rotor
+
+   A right-hand coordinate frame FB, with origin FBO, is attached to the centre of B as in Figure 1.
+Additionally, a coordinate frame FP is attached to the tilting rotor group. The origin of FP, FPO,
+is positioned at the intersection of the axis about which the rotor group rotates and the axis about
+which the rotor itself rotates. Without loss of generality, it is assumed that the tilting rotor is positioned
+along the x axis of FB. An inertial coordinate frame is deﬁned as FE. The orientation of FB with respect
+to FE is given by the attitude quaternion, qEB. Likewise, the orientation of FP with respect to FB is given
+by qBP.
+    The following assumptions are made:
+•   The multirotor helicopter body is rigid and symmetrical
+•    FBO and the centre of mass of the multirotor helicopter coincide
+•   The rotors are rigid
+•   The multirotor helicopter is operating in the vicinity of the hover condition
+•   The aerodynamic drag force on the multirotor helicopter body is negligible
+=== PDF PAGE 4 ===
+Electronics 2016, 5, 81                                                                                       4 of 18
+
+
+    Under these assumptions, the dynamics model of the multirotor helicopter can be derived using
+the Newton–Euler formalism.
+    The angular velocity of the tilting rotor in FP, ω0, is given by:
+
+                      0  ω0 = qBP    0  ωB     P +  0      ˙β  0  ω0                           (1)                     ⊗       ⊗qB
+where q indicates the conjugate of quaternion q; ωB is the angular velocity of FB with respect to FE;
+β is the angle between FBz and FPz (the subscript z indicates the z axis); and ω0 is the angular velocity
+of the tilting rotor about FPz. Differentiating this expression results in the angular acceleration of the
+tilting rotor in FP, which is given in the following equation.
+
+                                   +  0      ¨β  0   ˙ω0                 (2)               0   ˙ω0 =  0  ωPB  ωB + qBP    0  ˙ωB     P                   ×      ⊗       ⊗qB
+     In Equation (2), ωPB is the angular velocity of FB with respect to FP.
+    The torque produced by the tilting rotor, τ0, is given by:
+
+                                 τ0 = IR0 ˙ω0 + ω0 × IR0ω0 −τext0                                    (3)
+where τext0 is the external torque applied to the tilting rotor. τext0 is primarily due to a counter-rotating
+torque about FPz caused by the air drag [17] and is typically considered to be of the following form in
+normal operating conditions (see [8,18,19], for example),
+
+                                                             T
+                                             τexti =  0  0  −kτ,iωi ∥ωi∥                                        (4)
+where the subscript i indicates the rotor number; and kτ is a constant determined by the rotor size
+and proﬁle.
+     Similarly, the torque produced by each of the non-tilting rotors can be expressed as:
+
+                                   τi = IRi ˙ωi + ωi × IRiωi −τexti    i ∈1, 2, 3                               (5)
+where:
+                                                          T
+                                 ωi = ωB +  0  0  ωi       .                                       (6)
+
+    The torque on the multirotor helicopter in FB, τB, can be described as:
+
+                                                                                        3
+             0  τB =  0   IB ˙ωB + ωB   IBωB + qBP    0  τ0     P + ∑  0   τi    .            (7)                       ×       ⊗      ⊗qB   i=1
+
+    The torques produced by the multirotor helicopter are due to the thrusts produced by each of the
+rotors and are given by:
+
+                                                                            3
+                                          P                                                          P + ∑  0  LBPi × Ti                    (8)                  0  τB =  0  LBP × qB                         ⊗  0  T0 ⊗qB                                                                     i=1
+
+where LBP is the vector from FB to FP; T0 is the thrust of the tilting rotor in FP; LBPi is the vector from FB
+along each of the arms of the multirotor helicopter to the axis of rotation of the i-th rotor; and Ti is the
+thrust vector of the i-th rotor in FB. It should be noted that, as for Equation (4), it is typical to assume T
+takes the following form for a ﬁxed-pitch rotor in normal operating conditions,
+
+                                                         T
+                                              Ti =  0  0  kT,iω2i                                             (9)
+where kT,i is a constant determined by the rotor size and proﬁle.
+=== PDF PAGE 5 ===
+Electronics 2016, 5, 81                                                                                       5 of 18
+
+
+    The translational dynamics of the multirotor helicopter are derived using a force balance and are
+presented in the following equation.
+
+                                                                                3
+        m  0    ¨p = m  0  g + qEB    qBP    0  T0     P + ∑  0   Ti       B           (10)                       ⊗   ⊗      ⊗qB           ⊗qE                                                                         i=1
+
+     In Equation (10), m is the mass of the multirotor helicopter; p is the position vector of FB relative
+to FE; and g is the gravity vector in FE.
+    The complete dynamics model of the multirotor helicopter with single tilting rotor is given by
+Equations (1) to (10).
+
+3. Control Bandwidth Analysis
+
+    One of the primary constraints when implementing a single tilting rotor is that the lateral thrust
+produced by the tilting rotor cannot be balanced by vectoring thrust produced by another rotor. Instead,
+the resulting moment about FBz must be balanced by torque produced by the non-tilting rotors. As the
+torque produced by the rotors is an order of magnitude less than the thrust produced, this constraint
+requires careful consideration.
+    To characterise the available control bandwidth, the multirotor helicopter dynamics developed in
+the previous section can be simpliﬁed into Equations (11) to (16).
+                       !
+                                          3
+                                 IB + ∑ IRi   ˙ωB = −ωB × IBωB −Gτ + uτ                          (11)                                     i=0
+
+                m  0    ¨p = m  0  g + qEB    0  uT     B                          (12)                               ⊗      ⊗qE
+                           0  Gτ = qBP    0  G′τ     P +  0  G′′τ                            (13)                        ⊗       ⊗qB
+                                                         T
+                     G′τ = IR0  ωPB  ωB +   ¨β  0   ˙ω0   + ω0   IR0ω0                      (14)                     ×               ×
+
+                                       3                       T
+                            G′′τ = ∑ (−1)i   IRi  0  0   ˙ωi                                 + ωi × IRiωi                          (15)                                   i=1
+                                               
+                                    0             0     0     0                                       
+             !          kT sin(β)         0     0     0    ω20
+                                      
+                  uT            kT cos(β)         kT     kT    kT                                       ω21               =                                         (16)
+                                                                                                                                   2                   uτ               0          −lkT    0     lkT  ω2                                                                                                                                                                                        lkT cos(β)     sin(β)    0           0                                                                                                                                                                                                                                                                                                                                                                                                    ω23                            −kτ              −lkT
+                               lkT sin(β) + kτ cos(β)  −kτ    kτ   −kτ
+     In (16), l is the distance from FB0 to the axis each rotor rotates about; β and w2i  i ∈[0, 3] are the
+control inputs, and uT and uτ are the virtual control inputs to the dynamics system. The process
+for setting the control inputs given a set of virtual control inputs is referred to as control allocation.
+Adding the virtual control input abstraction allows for simpler outer loop controller design, as the
+details of control allocation do not have to be considered.
+    The control bandwidth can be characterised by an analysis of Equation (16). In particular, given
+control input constraints, the maximum and minimum achievable lateral forces, uTy, that can be
+generated can be determined as a function of required vertical force, uTz, and torques, uτ. The results
+presented in Figures 2 to 4 were calculated by setting uTz and uτ and increasing or decreasing uTy until
+the system could no longer be solved to satisfy the control input constraints. The data points represent
+the maximum and minimum values of uTy for a given set of uTz and uτ. The parameters kT, kτ and l
+are presented in Table 2, along with the control input constraints and additional multirotor helicopter
+=== PDF PAGE 6 ===
+Electronics 2016, 5, 81                                                                                       6 of 18
+
+
+parameters. It should further be noted that these results are valid for operating conditions sufﬁciently
+close to the hover condition where assumptions made in Equations (4) and (9) are valid.
+
+                 Table 2. Physical parameters for the single tilt-rotor multirotor helicopter.
+
+                          IR0 (Nm·s)         IBxx (Nm·s)       IByy (Nm·s)      IBzz (Nm·s)
+                       5.824 × 10−5      1.773 × 10−2     1.880 × 10−2    3.461 × 10−2
+              m (kg)                 l (m)        kτ (Nm·s2)     kT (N·s2)
+                           2.168             0.225         1.954 × 10−5    4.389 × 10−7
+                  ωmin (radian/s)  ωmax (radian/s)   βmin (radian)   βmax (radian)
+                            52.4              890.1          −1.57            1.57
+
+
+
+             50
+
+
+             45
+
+
+             40
+
+
+             35
+
+
+             30
+           (N)
+         uTz 25
+
+
+             20
+
+
+             15
+
+
+             10
+
+
+              5
+
+
+              0
+              −2.5   −2    −1.5   −1    −0.5     0      0.5     1      1.5     2      2.5
+                                                       uTy (N)
+
+                        uτx = -2.0 Nm     uτx = -1.5 Nm     uτx = -1.0 Nm     uτx = -0.5 Nm     uτx = 0.0 Nm
+                        uτx = 0.5 Nm      uτx = 1.0 Nm      uτx = 1.5 Nm      uτx = 2.0 Nm
+
+     Figure 2. The maximum and minimum values of uTy that can be achieved given a set of uTz and uτ.
+    Note that uτy = uτz = 0 (Nm).
+=== PDF PAGE 7 ===
+Electronics 2016, 5, 81                                                                                       7 of 18
+
+
+
+
+                           50
+
+
+                           45
+
+
+                           40
+
+
+                           35
+
+
+                           30
+                             (N)
+                         uTz 25
+
+
+                           20
+
+
+                           15
+
+
+                           10
+
+
+                            5
+
+
+                            0
+                            −2.5   −2    −1.5   −1    −0.5     0      0.5     1      1.5     2      2.5
+                                                                        uTy (N)
+
+                                            uτy = -2.0 Nm      uτy = -1.5 Nm      uτy = -1.0 Nm      uτy = -0.5 Nm     uτy = 0.0 Nm
+                                            uτy = 0.5 Nm      uτy = 1.0 Nm      uτy = 1.5 Nm      uτy = 2.0 Nm
+
+     Figure 3. The maximum and minimum values of uTy that can be achieved given a set of uTz and uτ.
+    Note that uτx = uτz = 0 (Nm).
+
+
+                            50
+
+
+                            45
+
+
+                            40
+
+
+                            35
+
+
+                            30
+                             (N)
+                         uTz 25
+
+
+                            20
+
+
+                            15
+
+
+                            10
+
+
+                             5
+
+
+                             0
+                       −5   −4   −3   −2   −1     0      1      2      3      4      5
+                                                                         uTy (N)
+
+                                                uτz = -0.4 Nm     uτz = -0.1 Nm      uτz = 0.0 Nm      uτz = 0.1 Nm     uτz = 0.4 Nm
+
+     Figure 4. The maximum and minimum values of uTy that can be achieved given a set of uTz and uτ.
+    Note that uτx = uτy = 0 (Nm).
+=== PDF PAGE 8 ===
+Electronics 2016, 5, 81                                                                                       8 of 18
+
+
+    To demonstrate how the addition of a single tilting rotor affects the control bandwidth of the
+multirotor helicopter, consider Figure 2. In this case, uτy = uτz = 0 Nm. Consider a case where uTz
+and uTy are initially 40 N and 0 N, respectively. Referring to the ﬁgure, it is observed that under these
+conditions, the multirotor helicopter is able to generate ±2 Nm of torque about the x axis. If the desired
+uTy is increased to 0.5 N and the other desired control inputs remain the same, the torque the multirotor
+helicopter can generate is reduced to ± 1 Nm.  If the desired uTy is increased further to 1 N, the
+magnitude of torque the multirotor helicopter can generate is reduced to <0.5 Nm. If uTy continues to
+be increased, the system cannot be solved for any value of uτx once uTy reaches 1.3 N. In this case, to
+solve for the desired values uTy and uτ, uTz has to be decreased.
+
+4. Control System Architecture
+
+    The objective of the control system in this research is to maintain the multirotor helicopter at a level
+attitude while allowing horizontal accelerations. However, the control system should also be capable
+of changing the attitude of the multirotor helicopter in response to external disturbances or excessive
+commanded horizontal accelerations. To this end, a daisy chain control methodology is implemented.
+This method assumes a hierarchy of control effectors and does not utilise an available control effector
+until all higher priority control effectors become saturated [20]. For this research, the tilting rotor will
+be assigned the highest priority when tracking commanded horizontal accelerations. The attitude
+of the multirotor helicopter will only be affected when the tilting rotor cannot supply the required
+control bandwidth.
+
+4.1. Position Control
+
+    To calculate the translational virtual control inputs, uT, a proportional-integral-derivative (PID)
+controller is utilised as follows,
+
+                                           Z t
+                        uPID = kP(p −pd) + kI  (p −pd) dt −kD ˙pd + uFF                      (17)
+                                                         0
+
+where uPID is the input in FE from the PID controller; kP, kI and kD are the proportional, integral and
+derivative gains, respectively; and uFF is the feed-forward control input and is given by:
+
+                                           uFF = g .                                             (18)
+
+uT can then be calculated by transforming uPID into FB using the current multirotor helicopter attitude
+and heading as follows:
+                               0  uT = qEB    0  uPID     B .                               (19)                          ⊗        ⊗qE
+
+4.2. Control Allocation and Attitude Control
+
+    Having calculated uT, the tilting rotor tilt and the rotor angular velocities must be calculated.
+From Equation (16), it can be seen that the ﬁrst element of uT cannot be non-zero. Therefore, it is
+                                                                                      T
+omitted from the following control allocation, and uT is replaced with u′T =  uTy   uTz     . To map
+the virtual control inputs to the physical control inputs, Equation (16) is linearised about β0, which
+results in:
+=== PDF PAGE 9 ===
+Electronics 2016, 5, 81                                                                                       9 of 18
+
+
+
+                               
+                                            ω20δβ
+                       !  "     #                              ω20                                         u′T    A  B                                                                                        =                                                                                                       (20)                                             ω21                                                                                            C D                                   uτ
+                             ω22 
+                                             ω23
+    where:
+                   "                   #
+                         kT cos(β0)   kT sin(β0)            A =                                                  ;
+                   " −kT sin(β0)# kT cos(β0)
+                        0   0   0
+               B =                           ;
+                         kT  kT  kT
+                                                   
+                                  0                       0
+              C =      sin(β0)     cos(β0)  lkT cos(β0)     sin(β0) ;                      −lkT      −kτ               −kτ
+                            lkT cos(β0) −kτ sin(β0)        lkT sin(β0) + kτ cos(β0)                 
+                      −lkT    0     lkT           D =   0           0  ;                            −lkT
+                     −kτ    kτ   −kτ
+and δβ is some perturbation in β away from β0.
+    As the multirotor helicopter is operating at about a zero attitude, it is initially assumed that uτ is
+negligible. This assumption allows Equation (20) to be reduced as follows,
+                            !  "       #    !
+                           h           i  ω20δβ      A′11  A′12   ω20δβ
+                        u′T = A −BD−1C    ω20  =  A′21  A′22    ω20                        (21)
+
+where:
+
+                           A′11 = kT cos(β0);
+                           A′12 = kT sin(β0);
+                                         Tl                           A′21 = (k2         ) cos(β0)       sin(β0);                                      kτ −2kτl        −4kT
+                                         Tl                           A′22 = (k2         ) sin(β0) + 4kT cos(β0) .                                      kτ −2kτl
+
+δβ and a preliminary estimate of ω20 are therefore given by Equations (22) and (23), respectively.
+
+
+                            δβ =                                    A′22uTy −A′12uTz                                            (22)
+                                    A′11uTz −A′21uTy
+                                          1
+                    ω20, estimate =                                                    (A′11uTz −A′21uTy)                       (23)                                    A′11A′22     12A′21                              −A′
+      It should be noted that the denominator in Equation (23) is non-zero, and the denominator in
+Equation (22) is only zero if ω20, estimate is zero.
+   An estimate of the achievable horizontal control input can then be calculated as:
+
+                                      uTy, estimate = kT sin(β1)ω20, estimate                                (24)
+
+where:
+                                        β1 = β0 + δβ;
+=== PDF PAGE 10 ===
+Electronics 2016, 5, 81                                                                                      10 of 18
+
+and it is enforced that βmin ≤β1 ≤βmax and ω0,                                                min ≤ω0, estimate ≤ω0, max.
+    Applying the daisy chain principle, the residual of the required control input in FE, uresidual is
+calculated as:
+
+                                                                              B .             (25)                                              B                0   uresidual =  0  uPID −qE                           ⊗  0   0   uTy,                                                                                  estimate  0  ⊗qE
+
+    To achieve the residual of the desired control input, the attitude of the multirotor helicopter must
+be utilised. To this end, the minimum angle rotation to achieve uresidual, qEB, desired is calculated as
+follows [21],
+                                     1 + ˆuTresidualT   ˆuresidual × T      ;                        (26)                         qEB, desired =
+                                     1 + ˆuTresidualT   ˆuresidual × T   2
+where ˆu indicates the unit vector of vector u; and:
+
+                                                      T
+                              T =  0  0  1      .
+
+    The following equation can then be used to ﬁnd the error between the current attitude and the
+desired attitude, qEB, error:
+                                                          B .                                    (27)                                   qEB, error = qEB, desired ⊗qE
+     Further, the time-derivative of qEB, error is calculated as:
+
+                                       1
+                                                               B, error                                               ˙qEB, error = 2qE                             ⊗  0  ωB    .                                (28)
+
+    The attitude is regulated utilising a PD2 feedback control proposed by Tayebi et al. [8]. The two
+derivative actions act on the body angular velocity and the derivative of the attitude error.
+The controller also includes a feed-forward term to negate the Coriolis torque. The PD2 control is:
+
+                  uτ = ωB   IBωB    + T2T1)qEB, error                     ˙qEB, error                  (29)                ×    −(T3           −T2ωB −IBT1
+where T1 is a 3 × 3 symmetric positive deﬁnite matrix; and T2 and T3 are 3 × 3 diagonal positive
+deﬁnite matrices.
+     Finally, as uTz, uτ and δβ have been calculated, the rotor angular velocities can be calculated
+as follows:             
+                            ω20               !
+                                   ω21                         u′T                    (ETWE)−1ETW                                       (30)                 =                 uτ                  ω22
+                            ω23
+where W is a diagonal, positive-deﬁnite, pseudo-inversion weight matrix; and:
+
+                                                
+                                  kT sin(β1)          0     0     0
+                                  kT cos(β1)          kT     kT    kT
+                 E =            0           −lkT    0     lkT     ,                                                                                                                                                                                                                                                                                                                                                                                                                                                        lkT cos(β1)     sin(β1)    0           0                             −kτ              −lkT
+                               lkT sin(β1) + kτ cos(β1)  −kτ    kτ   −kτ
+thus completing the feedback control for the single tilt-rotor multirotor helicopter.
+=== PDF PAGE 11 ===
+Electronics 2016, 5, 81                                                                                      11 of 18
+
+
+5. Computational Analysis
+
+    To characterise the performance of the single tilt-rotor multirotor helicopter, a computational
+model was developed. The parameters of the multirotor helicopter are presented in Table 2. In this
+computational analysis the dynamics model is updated at a rate of 10 kHz, and the control is performed
+at 200 Hz.
+      Initially, the multirotor helicopter is commanded to move in the y-direction at a rate of 1 m/s.
+After a period of 10 s, the multirotor helicopter is commanded to increase its velocity to 5 m/s.
+The complete motion is presented in Figure 5. The attitude of the multirotor helicopter during the
+manoeuvre is presented in Figure 6.  Further, Figure 7 shows the achieved lateral force and the
+corresponding rotor tilt.
+    From Figure 7, it is observed that the entire desired lateral force for the initial stage of the
+manoeuvre can be achieved through actuating the tilting rotor only. This is reﬂected in Figure 6, as the
+roll remains unchanged despite the multirotor helicopter moving in the desired direction. During the
+second stage of the manoeuvre, it can be seen that actuating the only tilting rotor no longer produces
+the desired lateral force. Instead, the attitude of the multirotor helicopter must be utilised to achieve the
+desired motion. This is represented in Figure 6 as a change in the roll, φ, of the multirotor helicopter.
+
+
+
+           0.1
+
+     (m)           0
+  X
+
+       −0.1
+
+             0     2     4     6     8    10    12    14    16    18    20    22    24
+
+
+          20
+
+       (m)          10
+  Y
+
+           0
+
+             0     2     4     6     8    10    12    14    16    18    20    22    24
+
+
+           0
+     (m)
+  Z       −0.5
+                       Desired
+       −1         Achieved
+             0     2     4     6     8    10    12    14    16    18    20    22    24
+                                         Time (s)
+
+                                Figure 5. Multirotor helicopter position.
+=== PDF PAGE 12 ===
+Electronics 2016, 5, 81                                                                                      12 of 18
+
+
+
+         10
+
+          0             (Degrees)
+  φ      −10         Desired
+                    Achieved
+      −20            0     2     4     6     8    10    12    14    16    18    20    22    24
+
+
+          1
+                 (Degrees)   0
+
+   θ
+
+      −1            0     2     4     6     8    10    12    14    16    18    20    22    24
+
+          2
+
+          1                 (Degrees)
+   ψ   0
+
+      −1            0     2     4     6     8    10    12    14    16    18    20    22    24
+                                        Time (s)
+
+                                Figure 6. Multirotor helicopter attitude.
+
+
+
+          5
+
+     (N)    0
+   Fy
+       −5         Desired
+                     Achieved
+      −10
+             0     2     4     6     8    10    12    14    16    18    20    22    24
+
+         60
+
+         40                     (Degrees) 20
+     β0
+          0
+
+             0     2     4     6     8    10    12    14    16    18    20    22    24
+                                         Time (s)
+
+            Figure 7. Lateral thrust produced by the multirotor helicopter and tilt-rotor tilt angle.
+=== PDF PAGE 13 ===
+Electronics 2016, 5, 81                                                                                      13 of 18
+
+
+6. Experimental Analysis
+
+    To validate the results obtained from the computational analysis in the previous section,
+an experimental analysis has been undertaken. To this end, an experimental research facility has
+been established. The research facility incorporates a single tilt-rotor multirotor helicopter. The
+multirotor helicopter is presented in Figure 8. The remainder of the research facility has been
+presented in previous work by the author [22] and includes a laser interferometry-based sensing
+and measurement unit to precisely record the position of the multirotor helicopter at a rate of 1000 Hz.
+Measurements from accelerometers, gyroscopes and magnetometers mounted onboard the multirotor
+helicopter are recorded at a rate of 200 Hz. The algorithm proposed in [23] is utilised to combine these
+sensor measurements to produce attitude estimates. The desired rotor angular velocities and rotor
+tilt angle are also updated a rate of 200 Hz. The PID and PD2 controller gains in Equations (17)
+and  (29),  respectively,  were  calculated  utilising  the  Ziegler–Nichols  step-response tuning
+methodology [24]. This methodology was chosen as the same set of tuning rules could be applied to
+multirotor helicopters with different rotor conﬁgurations, removing the effect of controller tunings
+from any comparisons drawn.
+
+
+
+
+
+                                                                      Tilting rotor
+
+
+
+
+
+                         Figure 8. Single tilt-rotor multirotor helicopter in ﬂight.
+
+     In the ﬁrst experiment, the multirotor helicopter was commanded to move in the y-direction
+at 0.8 m/s. The measured position and estimated attitude of the multirotor helicopter during this
+manoeuvre are presented in Figures 9 and 10, respectively. The experiment was repeated with the
+same multirotor helicopter with all four rotors ﬁxed in the traditional positions, the results of which
+are also presented in the ﬁgures.
+=== PDF PAGE 14 ===
+Electronics 2016, 5, 81                                                                                      14 of 18
+
+
+                    0.2
+
+                    0.1
+              (m)
+     X    0
+
+               −0.1                    0      1      2      3      4      5      6      7      8      9      10
+
+
+                  4
+
+                  (m) 2
+      Y                                                                       Desired
+                                                                                                               Tilt-rotor
+                  0                                                                          Fixed-rotor
+
+                    0      1      2      3      4      5      6      7      8      9      10
+                    0.1
+
+                  0
+              (m)
+     Z −0.1
+
+               −0.2                    0      1      2      3      4      5      6      7      8      9      10
+                                                Time (s)
+
+                  Figure 9. Multirotor helicopter position throughout the ﬁrst manoeuvre.
+
+                  5
+
+
+                  0                                             (Degrees)
+      φ −5            Tilt-rotorFixed-rotor
+
+                    0      1      2      3      4      5      6      7      8      9      10
+
+
+                  2
+
+                  0                                             (Degrees)
+      θ −2
+
+                    0      1      2      3      4      5      6      7      8      9      10
+
+
+                  2
+
+                  0                                             (Degrees)
+      ψ
+            −2
+
+                    0      1      2      3      4      5      6      7      8      9      10
+                                               Time (s)
+
+                 Figure 10. Multirotor helicopter attitude throughout the ﬁrst manoeuvre.
+=== PDF PAGE 15 ===
+Electronics 2016, 5, 81                                                                                      15 of 18
+
+
+     Referring to Figure 9, it is observed that the differences between the trajectories for the multirotor
+helicopter with a single tilt-rotor conﬁguration and the ﬁxed-rotor conﬁguration are minimal. The most
+notable difference is the drift in the x-direction of the single tilt-rotor multirotor helicopter, which
+differs from the desired trajectory by 0.08 m. The corresponding drift of the ﬁxed-rotor multirotor
+helicopter is only 0.015 m. The differences between the performance of the multirotor helicopter
+conﬁgurations is observed in Figure 10. Here, the ﬁxed-rotor multirotor helicopter is required to roll
+up to 4◦to achieve the desired trajectory. The multirotor helicopter in the single tilt-rotor conﬁguration
+exhibits a maximum roll of only 0.5◦.
+     In the second experiment, the multirotor helicopter was commanded to track a step input of
+1 m in the y-direction. The position and attitude of the multirotor helicopter during the second
+manoeuvre are presented in Figures 11 and 12, respectively. As in the previous case, the differences
+in trajectories for the ﬁxed and tilt-rotor are minimal. Further, it is observed that both multirotor
+helicopters were required to perform roll manoeuvres to track the desired position trajectory. However,
+the maximum roll for the tilt-rotor conﬁguration was approximately 3◦, compared to 7◦in the case of
+the ﬁxed-rotor conﬁguration.
+
+       4  ·10−2
+
+       2
+   (m)
+ X   0
+
+    −2
+         0      2      4      6      8      10     12     14     16     18     20
+
+
+       1
+ (m)   0.5
+Y                                                                          Desired
+       0                                                                                    Tilt-rotor
+                                                                                    Fixed-rotor
+    −0.5         0      2      4      6      8      10     12     14     16     18     20
+       0.1
+
+       0
+ (m)
+Z −0.1
+
+    −0.2         0      2      4      6      8      10     12     14     16     18     20
+                                      Time (s)
+
+                Figure 11. Multirotor helicopter position throughout the second manoeuvre.
+=== PDF PAGE 16 ===
+Electronics 2016, 5, 81                                                                                      16 of 18
+
+
+
+                                                                                                    Tilt-rotor
+                      (Degrees) 5                                                                           Fixed-rotor          0
+   φ
+
+
+            0      2      4      6      8      10     12     14     16     18     20
+
+
+          2
+
+          0                (Degrees)
+  θ −2
+
+            0      2      4      6      8      10     12     14     16     18     20
+
+
+          2
+
+          0                (Degrees)
+  ψ
+      −2
+
+            0      2      4      6      8      10     12     14     16     18     20
+                                        Time (s)
+
+                Figure 12. Multirotor helicopter attitude throughout the second manoeuvre.
+
+    These results are in line with those predicted by the computational analysis. Further, these results
+suggest that a single tilting-rotor multirotor helicopter can be utilised to track trajectories involving
+horizontal accelerations that are independent of attitude.
+
+7. Concluding Remarks
+
+    This paper presents the development and implementation of a single tilting-rotor multirotor
+helicopter. The dynamics model of such a multirotor helicopter is developed and presented in detail.
+    The identiﬁed dynamics model allows for the establishment of a feedback control system for
+the proposed multirotor helicopter. The control system provisions the desired control effort to the
+actuators of the system with the aim of minimising the attitude of the aerial vehicle while maintaining
+the desired trajectory.
+   A characterisation of the available control bandwidth of the single tilting-rotor multirotor
+helicopter is presented and demonstrates the validity of the proposed concept. Further, a computational
+analysis of the control system and complete dynamics model of the multirotor helicopter demonstrates
+that the control system allows for effective trajectory tracking while simultaneously minimising the
+attitude of the multirotor helicopter. The computational analysis is supported by an experimental
+analysis that compares the performance of the proposed multirotor helicopter to a multirotor helicopter
+with no tilting rotors. The experimental analysis demonstrates that the single tilting rotor multirotor
+helicopter is able to achieve comparable trajectory tracking performance for low-speed manoeuvres
+without requiring a change in attitude. Thus, the attitude and horizontal accelerations have been
+decoupled for low-speed manoeuvres by the addition of a single tilting rotor.
+=== PDF PAGE 17 ===
+Electronics 2016, 5, 81                                                                                      17 of 18
+
+
+     Further research will be undertaken to explore the full capabilities of the proposed single tilting
+rotor multirotor helicopter.
+
+Author Contributions: Robert Porter and Bijan Shirinzadeh developed the single tilt-rotor multirotor helicopter
+and control system architecture, and conceived and designed the experimental analysis; Robert Porter performed
+the experimental analysis; Man Choi aided in the development of the experimental research platform and control
+system architecture.
+Conﬂicts of Interest: The authors declare no conﬂict of interest.
+
+References
+
+1.    Valavanis, K.P. Advances in Unmanned Aerial Vehicles: State of the Art and the Road to Autonomy; Springer
+     Science & Business Media: Berlin/Heidelberg, Germany, 2008; Volume 33.
+2.   Choi, M.H.; Shirinzadeh, B.; Porter, R. System identiﬁcation-based sliding mode control for small scaled
+    autonomous aerial vehicles with unknown aerodynamics derivatives. IEEE/ASME Trans. Mechatron. 2016,
+      21, 2944–2952.
+3.   Choi, M.; Porter, R.; Shirinzadeh, B. Comparison of attitude determination methodologies with low
+     cost inertial measurement unit for autonomous aerial vehicle.  In Proceedings of the 2013 IEEE/ASME
+     International Conference on Advanced Intelligent Mechatronics, Wollongong, Australia, 9–12 July 2013;
+     pp. 1349–1354.
+4.    Cutler, M.; How, J.P. Actuator constrained trajectory generation and control for variable-pitch quadrotors.
+     In Proceedings of the AIAA Guidance, Navigation, and Control Conference (GNC), Minneapolis, MN, USA,
+     13–16 August 2012.
+5.   Doyle, C.; Bird,  J.; Isom,  T.; Kallman,  J.; Bareiss, D.; Dunlop, D.; King, R.; Abbott,  J.; Minor, M.
+   An avian-inspired passive mechanism for quadrotor perching.  IEEE/ASME Trans.  Mechatron.  2013,
+      18, 506–517.
+6.   Grzonka, S.; Grisetti, G.; Burgard, W. A fully autonomous indoor quadrotor. IEEE Trans. Robot. 2012,
+      28, 90–100.
+7.    Lee, D.J.; Kaminer, I.; Dobrokhodov, V.; Jones, K. Autonomous feature following for visual surveillance using
+     a small unmanned aerial vehicle with gimbaled camera system. Int. J. Control Autom. Syst. 2010, 8, 957–966.
+8.    Tayebi, A.; McGilvray, S. Attitude stabilization of a VTOL quadrotor aircraft. IEEE Trans. Control Syst. Technol.
+     2006, 14, 562–571.
+9.   Wang, X.; Shirinzadeh, B. Nonlinear multiple integrator and application to aircraft navigation. IEEE Trans.
+     Aerosp. Electron. Syst. 2014, 50, 607–622.
+10.  Wang, X.; Shirinzadeh, B.; Ang, M.H. Nonlinear double-integral observer and application to quadrotor
+      aircraft. IEEE Trans. Ind. Electron. 2015, 62, 1189–1200.
+11.   Porter, R.; Shirinzadeh, B.; Choi, M.H. Experimental analysis of variable collective-pitch rotor systems for
+     multirotor helicopter applications. J. Intell. Robot. Syst. 2015, 83, 271–288.
+12.  Jayakody, H.; Katupitiya, J. An Adaptive Variable Structure Control methodology for attitude and position
+     control of a Vectored Thrust Aerial Vehicle. In Proceedings of the 2015 IEEE International Conference on
+    Advanced Intelligent Mechatronics (AIM), Busan, Korea, 7–11 July 2015; pp. 1014–1019.
+13.  Yuan, W.; Katupitiya, J. Dynamic modelling and control of a vectored thrust aerial vehicle. In Proceedings of
+     the 2013 IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM), Wollongong,
+      Australia, 9–12 July 2013; pp. 1361–1366.
+14.   Cetinsoy, E.  Design and simulation of a holonomic quadrotor UAV with sub-rotor control surfaces.
+     In Proceedings of the 2012 IEEE International Conference on Robotics and Biomimetics (ROBIO), Guangzhou,
+     China, 11–14 December 2012; pp. 1164–1169.
+15.  Kendoul, F.; Fantoni, I.; Lozano, R. Modelling and control of a small autonomous aircraft having two tilting
+      rotors. IEEE Trans. Robot. 2006, 22, 1297–1302.
+16.   Ryll, M.;  Bülthoff, H.H.; Giordano, P.R. Modelling and control of a quadrotor UAV with tilting
+      propellers. In Proceedings of the 2012 IEEE International Conference on Robotics and Automation (ICRA),
+       St. Paul, MN, USA, 14–18 May 2012; pp. 4606–4613.
+17.  Leishman, J.G. Principles of Helicopter Aerodynamics; Cambridge Aerospace Series; Cambridge University
+      Press: New York, NY, USA, 2006.
+=== PDF PAGE 18 ===
+Electronics 2016, 5, 81                                                                                      18 of 18
+
+
+18.  Bouabdallah, S.; Noth, A.; Siegwart, R.  PID vs LQ control techniques applied to an indoor micro
+     quadrotor.  In Proceedings of the 2004 IEEE/RSJ International Conference on Intelligent Robots and
+     Systems, 28 September–2 October 2004; Volume 3, pp. 2451–2456.
+19.   Bresciani, T. Modelling, Identiﬁcation and Control of a Quadrotor Helicopter.  Master’s Thesis, Lund
+      University, Lund, Sweden, 2008.
+20.  Oppenheimer, M.W.; Doman, D.B.; Bolender, M.A.   Control allocation for over-actuated systems.
+     In Proceedings of the 14th Mediterranean Conference on Control and Automation, Ancona,  Italy,
+     28–30 June 2006; pp. 1–6.
+21.  Markley, F.L. Fast quaternion attitude estimation from two vector measurements. J. Guid. Control Dyn. 2002,
+      25, 411–414.
+22.   Porter, R.; Shirinzadeh, B.; Choi, M.H.; Bhagat, U.  Laser interferometry-based tracking of multirotor
+      helicopters. In Proceedings of the 2015 IEEE International Conference on Advanced Intelligent Mechatronics
+     (AIM), Busan, Korea, 7–11 July 2015; pp. 1559–1564.
+23.  Martin, P.; Salaün, E. Design and implementation of a low-cost observer-based attitude and heading reference
+     system. Control Eng. Pract. 2010, 18, 712–722.
+24.  Cominos, P.; Munro, N. PID controllers: Recent tuning methods and design to speciﬁcation. IEE Proc.
+     Control Theory Appl. 2002, 149, 46–53.
+
+                   c⃝2016 by the authors; licensee MDPI, Basel, Switzerland. This article is an open access
+                          article distributed under the terms and conditions of the Creative Commons Attribution
+                   (CC-BY) license (http://creativecommons.org/licenses/by/4.0/).

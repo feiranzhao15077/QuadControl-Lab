@@ -1,0 +1,25 @@
+[
+  {
+    "id": "emax1404",
+    "url": "https://shop.emaxmodel.com/products/emax-eco-micro-1404-2-4s-3700kv-6000kv-cw-brushless-motor-for-fpv-racing-rc-drone",
+    "status": "downloaded",
+    "sha256": "619fcda6b8415215a3209a260f721028554fcd091caffdfcfa8c936a83258ffb",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0469/7358/3518/t/3/assets/ECO1404_Spec_2.jpg?v=1598537837"
+    ]
+  },
+  {
+    "id": "emax2004",
+    "url": "https://shop.emaxmodel.com/products/emax-eco-ii-series-2004-1600kv-2000kv-2400kv-3000kv-brushless-motor-for-rc-drone-fpv-racing",
+    "status": "downloaded",
+    "sha256": "44050f1c037fec1d73850eac56dabd53a47116868b1f2e2368bf683d16301df1",
+    "images": [
+      "https://cdn.shopifycdn.net/s/files/1/0469/7358/3518/files/2004-1.jpg?v=1635490768",
+      "https://cdn.shopifycdn.net/s/files/1/0469/7358/3518/files/2004-2.jpg?v=1635490832",
+      "https://cdn.shopifycdn.net/s/files/1/0469/7358/3518/files/1600_-_3.jpg?v=1635490734",
+      "https://cdn.shopifycdn.net/s/files/1/0469/7358/3518/files/2000_-_4.jpg?v=1635490753",
+      "https://cdn.shopifycdn.net/s/files/1/0469/7358/3518/files/2400_-_5.jpg?v=1635490853",
+      "https://cdn.shopifycdn.net/s/files/1/0469/7358/3518/files/3000_-_6.jpg?v=1635490867"
+    ]
+  }
+]

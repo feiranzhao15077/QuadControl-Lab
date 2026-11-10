@@ -1,0 +1,14 @@
+{
+  "schema": "pdf_read_preflight/1",
+  "verdict": "UNAVAILABLE",
+  "file": "E:\\Quadcontrol\\research\\tail_auxiliary_rotor\\sources\\parameter_review_20261110\\foldable2018.pdf",
+  "sha256": "d71cbc19005821e687909dee9ea0c11a8d7b55414b07a5f05b23f18b3cf63aa6",
+  "declared_page_count": null,
+  "enumerated_page_count": null,
+  "reader_page_count": null,
+  "warnings": [
+    "pypdf-not-installed: preflight cannot parse the document"
+  ],
+  "generated_at": "2026-11-10T06:00:46.908180+00:00",
+  "tool": "pdf_read_preflight/1.0.0"
+}

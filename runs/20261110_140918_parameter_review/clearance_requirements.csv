@@ -1,0 +1,4 @@
+length_m,nearest_motor_distance_m,max_main_prop_diameter_m,note
+0.2,0.17829560252946577,0.20959120505893156,necessary coplanar disk clearance only; main prop diameter unknown
+0.25,0.19134171618254486,0.23568343236508973,necessary coplanar disk clearance only; main prop diameter unknown
+0.3,0.21548545849318435,0.28397091698636867,necessary coplanar disk clearance only; main prop diameter unknown

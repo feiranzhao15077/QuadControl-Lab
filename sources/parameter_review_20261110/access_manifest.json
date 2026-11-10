@@ -1,0 +1,69 @@
+[
+  {
+    "file": "imamura2016.pdf",
+    "url": "https://www.jstage.jst.go.jp/article/jrobomech/28/3/28_334/_pdf",
+    "access_date": "2026-11-10",
+    "http_status": 200,
+    "final_url": "https://www.jstage.jst.go.jp/article/jrobomech/28/3/28_334/_pdf",
+    "status": "downloaded",
+    "bytes": 1447523,
+    "sha256": "d67054cd9a26657c6d1c310ac067651f425583ce54a6f68e7703e798cad37be7"
+  },
+  {
+    "file": "porter2016.pdf",
+    "url": "https://researchmgt.monash.edu/ws/portalfiles/portal/202975072/180437864_oa.pdf",
+    "access_date": "2026-11-10",
+    "http_status": 200,
+    "final_url": "https://researchmgt.monash.edu/ws/portalfiles/portal/202975072/180437864_oa.pdf",
+    "status": "downloaded",
+    "bytes": 5450551,
+    "sha256": "8699ed169e742022512b22f668b3f0067c9cfcc320a72681b20795587da5fcc3"
+  },
+  {
+    "file": "foldable2018.pdf",
+    "url": "https://rpg.ifi.uzh.ch/docs/RAL18_Falanga.pdf",
+    "access_date": "2026-11-10",
+    "http_status": 200,
+    "final_url": "https://rpg.ifi.uzh.ch/docs/RAL18_Falanga.pdf",
+    "status": "downloaded",
+    "bytes": 4691206,
+    "sha256": "d71cbc19005821e687909dee9ea0c11a8d7b55414b07a5f05b23f18b3cf63aa6"
+  },
+  {
+    "file": "cutler2015.pdf",
+    "url": "https://dspace.mit.edu/bitstreams/1cb676b7-c0e7-46b8-a4b1-a082ccbbd758/download",
+    "access_date": "2026-11-10",
+    "status": "unavailable",
+    "error": "HTTPSConnectionPool(host='dspace.mit.edu', port=443): Max retries exceeded with url: /bitstreams/1cb676b7-c0e7-46b8-a4b1-a082ccbbd758/download (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)')))"
+  },
+  {
+    "file": "hobbywing.pdf",
+    "url": "https://www.hobbywing.com/en/uploads/file/20221024/b3004bf25b5ffa47a79930b3cdb87c39.pdf",
+    "access_date": "2026-11-10",
+    "http_status": 200,
+    "final_url": "https://www.hobbywing.com/en/uploads/file/20221024/b3004bf25b5ffa47a79930b3cdb87c39.pdf",
+    "status": "downloaded",
+    "bytes": 1707684,
+    "sha256": "e9cda24e1972ac9d827fcd3270d147e6aad57b6a836c27eb66b5d4f74a6f5f14"
+  },
+  {
+    "file": "f1404.html",
+    "url": "https://www.tmotorhobby.com/goods-1099.html",
+    "access_date": "2026-11-10",
+    "http_status": 200,
+    "final_url": "https://www.tmotorhobby.com/goods-1099.html",
+    "status": "downloaded",
+    "bytes": 95668,
+    "sha256": "0126a893862c2fdc164dccc30bf0d234ff6f380f0c79ecf65391c36d991a8838"
+  },
+  {
+    "file": "kst_x06.html",
+    "url": "https://www.kstsz.com/kstsz_Product_2063755473.html",
+    "access_date": "2026-11-10",
+    "http_status": 200,
+    "final_url": "https://www.kstsz.com/kstsz_Product_2063755473.html",
+    "status": "downloaded",
+    "bytes": 31329,
+    "sha256": "fe292929a8af9b54f75b59d6bf721bdafa6b369b64bdfc46e96724841a5f6345"
+  }
+]

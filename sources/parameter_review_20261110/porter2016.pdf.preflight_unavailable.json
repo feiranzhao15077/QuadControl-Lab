@@ -1,0 +1,14 @@
+{
+  "schema": "pdf_read_preflight/1",
+  "verdict": "UNAVAILABLE",
+  "file": "E:\\Quadcontrol\\research\\tail_auxiliary_rotor\\sources\\parameter_review_20261110\\porter2016.pdf",
+  "sha256": "8699ed169e742022512b22f668b3f0067c9cfcc320a72681b20795587da5fcc3",
+  "declared_page_count": null,
+  "enumerated_page_count": null,
+  "reader_page_count": null,
+  "warnings": [
+    "pypdf-not-installed: preflight cannot parse the document"
+  ],
+  "generated_at": "2026-11-10T06:00:47.468138+00:00",
+  "tool": "pdf_read_preflight/1.0.0"
+}

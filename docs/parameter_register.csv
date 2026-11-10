@@ -1,0 +1,45 @@
+parameter,value,unit,evidence_status,source,locator,note
+motor_2004_mass,16.4,g,manufacturer_spec,emax2004.html / emax2004_0.jpg,3000KV specifications,excluding silicone wires
+motor_1404_mass,8.6,g,manufacturer_spec,emax1404.html,specifications,no verified thrust curve; excluded from thrust-qualified combinations
+tail_4.0N_power_W,122.65644486654519,power_W,derived_interpolation_of_factory_table,emax2004_5.jpg,3000KV / AVAN5120 /16V,static test; not independent measurement; no dynamic bandwidth
+tail_4.0N_rpm,17273.57900871945,rpm,derived_interpolation_of_factory_table,emax2004_5.jpg,3000KV / AVAN5120 /16V,static test; not independent measurement; no dynamic bandwidth
+tail_4.0N_current_A,7.666027804159074,current_A,derived_interpolation_of_factory_table,emax2004_5.jpg,3000KV / AVAN5120 /16V,static test; not independent measurement; no dynamic bandwidth
+tail_8.0N_power_W,322.26378222940554,power_W,derived_interpolation_of_factory_table,emax2004_5.jpg,3000KV / AVAN5120 /16V,static test; not independent measurement; no dynamic bandwidth
+tail_8.0N_rpm,23193.431232001178,rpm,derived_interpolation_of_factory_table,emax2004_5.jpg,3000KV / AVAN5120 /16V,static test; not independent measurement; no dynamic bandwidth
+tail_8.0N_current_A,20.141486389337846,current_A,derived_interpolation_of_factory_table,emax2004_5.jpg,3000KV / AVAN5120 /16V,static test; not independent measurement; no dynamic bandwidth
+servo_mass,6,g,manufacturer_spec,kst_x06.html,X06 specification table,+/-10%
+servo_default_travel,120,deg,manufacturer_spec,kst_x06.html,X06 specification table,cannot directly cover180deg
+servo_no_load_speed_6V,0.08,s/60deg,manufacturer_spec,kst_x06.html,X06 specification table,no load
+servo_rated_speed_6V,0.2,s/60deg,manufacturer_spec,kst_x06.html,X06 specification table,rated condition
+servo_rated_torque_6V,0.04,N m,manufacturer_spec,kst_x06.html,X06 specification table,not stall torque
+servo_rated_current_6V,0.22,A,manufacturer_spec,kst_x06.html,X06 specification table,
+servo_stall_current_6V,0.58,A,manufacturer_spec,kst_x06.html,X06 specification table,
+esc_mass,6.8,g,manufacturer_spec,hobbywing.pdf,04 Specifications /30A,not4in1; no BEC
+esc_continuous_current,30,A,manufacturer_spec,hobbywing.pdf,04 Specifications /30A,2-4S
+foldable_aircraft_takeoff_mass,580,g,paper_reported,foldable2018.pdf,IV-A Experimental platform,not the user aircraft
+foldable_morphing_hardware_mass,65,g,paper_reported,foldable2018.pdf,IV-A Experimental platform,four arms mechanics+electronics; do not divide into a tail design
+foldable_servo_range,170,deg,paper_reported,foldable2018.pdf,IV-A Experimental platform,about170deg
+imamura_ET_aircraft_net_weight,2.59,kg,paper_reported,imamura2016.pdf,Table2,"whole prototype, not incremental hardware mass; encryptedPDF preflight unavailable; table visually checked"
+imamura_ducted_fan_thrust,1.1,kgf,paper_reported,imamura2016.pdf,Table4,"68mm impeller, operating conditions incomplete; do not transplant"
+porter_mass,2.168,kg,paper_reported,porter2016.pdf,Table2,"four rotors, one tilting"
+porter_kT_as_printed,4.389e-07,N s2,paper_internal_consistency_flag,porter2016.pdf,Table2 + equation9,as printed Tmax1.391N is below21.260N weight; do not import
+ground_locked_mass_low,53.09999999999992,g,mixed_specs_plus_research_budget,configs/parameter_review.json,components at0.2m,not weighed hardware; no confidence interval
+ground_locked_mass_nominal,72.69999999999999,g,mixed_specs_plus_research_budget,configs/parameter_review.json,components at0.2m,not weighed hardware; no confidence interval
+ground_locked_mass_high,99.80000000000011,g,mixed_specs_plus_research_budget,configs/parameter_review.json,components at0.2m,not weighed hardware; no confidence interval
+inflight_active_mass_low,65.09999999999994,g,mixed_specs_plus_research_budget,configs/parameter_review.json,components at0.2m,not weighed hardware; no confidence interval
+inflight_active_mass_nominal,94.7,g,mixed_specs_plus_research_budget,configs/parameter_review.json,components at0.2m,not weighed hardware; no confidence interval
+inflight_active_mass_high,134.80000000000004,g,mixed_specs_plus_research_budget,configs/parameter_review.json,components at0.2m,not weighed hardware; no confidence interval
+prop_mass_budget,"[2.5, 4, 5]",g low/nominal/high,research_assumption,configs/parameter_review.json,mass budget,not confirmed design or supplier spec
+tilt_pivot_bracket_mass_budget,"[5, 8, 12]",g low/nominal/high,research_assumption,configs/parameter_review.json,mass budget,not confirmed design or supplier spec
+servo_supply_mass_budget,"[2, 3, 5]",g low/nominal/high,research_assumption,configs/parameter_review.json,mass budget,not confirmed design or supplier spec
+fold_hinge_lock_mass_budget,"[4, 8, 12]",g low/nominal/high,research_assumption,configs/parameter_review.json,mass budget,not confirmed design or supplier spec
+extension_slide_lock_mass_budget,"[5, 10, 18]",g low/nominal/high,research_assumption,configs/parameter_review.json,mass budget,not confirmed design or supplier spec
+wire_connectors_mass_budget,"[2, 4, 6]",g low/nominal/high,research_assumption,configs/parameter_review.json,mass budget,not confirmed design or supplier spec
+tube_at_0p2m_mass_budget,"[4, 6.5, 12]",g low/nominal/high,research_assumption,configs/parameter_review.json,mass budget,not confirmed design or supplier spec
+active_extra_actuators_mass_budget,"[12, 22, 35]",g low/nominal/high,research_assumption,configs/parameter_review.json,mass budget,not confirmed design or supplier spec
+main_rotor_battery_voltage,unknown,,not_available,,,requires source data or measurement
+battery_peak_current,unknown,,not_available,,,requires source data or measurement
+tail_thrust_step_response,unknown,,not_available,,,requires source data or measurement
+rotating_rotor_inertia,unknown,,not_available,,,requires source data or measurement
+loaded180deg_tilt_time,unknown,,not_available,,,requires source data or measurement
+telescoping_mechanism_strength,unknown,,not_available,,,requires source data or measurement
