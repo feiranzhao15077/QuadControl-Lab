@@ -1,0 +1,2 @@
+# Preserve archived bytes and SHA-256 values across Windows checkouts.
+* -text
