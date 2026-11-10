@@ -1,0 +1,9 @@
+{
+  "source_worktree_head": "02220d1def41ba7da6233ab9e1f069859ac67eb6",
+  "source_branch": "research/tail-aux-maneuver",
+  "new_tests": "5 passed",
+  "test_command": "python -m pytest tests/unit/test_tail_auxiliary_maneuver_baseline.py -q",
+  "static_import_check": "ruff F,I passed",
+  "post_run_change": "missing metrics are now null; terminal-state minimum included; no physics or gains changed",
+  "source_patch": "sources/closed_loop_code_changes.patch"
+}
