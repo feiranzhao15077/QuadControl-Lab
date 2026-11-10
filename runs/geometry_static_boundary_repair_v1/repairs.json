@@ -1,0 +1,87 @@
+[
+  {
+    "row_index": 18,
+    "endpoint": "negative",
+    "solver_status": 0,
+    "success": true,
+    "torque_Nm": -2.2519642661923247,
+    "thrusts_N": [
+      5.727932979498763,
+      6.454041066871903,
+      0.0,
+      0.7261080873731348,
+      2.420360291243799
+    ],
+    "electric_W": 300.00000003562064,
+    "kkt_stationarity_max": 1.1199374760906267e-14,
+    "objective_change": 0.0
+  },
+  {
+    "row_index": 21,
+    "endpoint": "negative",
+    "solver_status": 0,
+    "success": true,
+    "torque_Nm": -2.251072308899255,
+    "thrusts_N": [
+      5.725395868105017,
+      6.452479030262539,
+      0.0,
+      0.7270831621575201,
+      2.423610540525075
+    ],
+    "electric_W": 300.00000002777165,
+    "kkt_stationarity_max": 7.382983113757291e-15,
+    "objective_change": 0.0
+  },
+  {
+    "row_index": 22,
+    "endpoint": "negative",
+    "solver_status": 0,
+    "success": true,
+    "torque_Nm": -2.247306555326026,
+    "thrusts_N": [
+      5.725395868140544,
+      6.452479030351356,
+      0.0,
+      0.7270831622108118,
+      2.423610540702711
+    ],
+    "electric_W": 300.000000038064,
+    "kkt_stationarity_max": 3.3584246494910985e-15,
+    "objective_change": 0.0
+  },
+  {
+    "row_index": 24,
+    "endpoint": "negative",
+    "solver_status": 0,
+    "success": true,
+    "torque_Nm": -2.2519642661923247,
+    "thrusts_N": [
+      5.727932979498763,
+      6.454041066871903,
+      0.0,
+      0.7261080873731348,
+      2.420360291243799
+    ],
+    "electric_W": 300.00000003562064,
+    "kkt_stationarity_max": 1.1199374760906267e-14,
+    "objective_change": 0.0
+  },
+  {
+    "row_index": 65,
+    "endpoint": "negative",
+    "solver_status": 0,
+    "success": true,
+    "torque_Nm": -2.3251161666988467,
+    "thrusts_N": [
+      6.048363202211647,
+      6.588947604519373,
+      1.1816629374716338e-23,
+      0.5405844023076698,
+      2.702922011538633
+    ],
+    "electric_W": 300.0000002232472,
+    "kkt_stationarity_max": 8.43769498715119e-15,
+    "objective_change": 0.0
+  }
+]

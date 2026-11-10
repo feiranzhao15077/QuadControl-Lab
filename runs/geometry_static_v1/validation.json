@@ -1,0 +1,11 @@
+{
+  "rows": 77,
+  "all_pitch_solves_passed": false,
+  "any_inverted_hover": false,
+  "net_upward_sign_boundary_L_m": {
+    "0.008": 0.10606601717798211,
+    "0.012": 0.07071067811865475,
+    "0.02": 0.0
+  },
+  "geometry_sign_matches_analytic": true
+}

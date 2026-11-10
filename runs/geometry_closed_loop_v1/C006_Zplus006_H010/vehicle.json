@@ -1,0 +1,161 @@
+{
+  "kind": "ground_locked_3d",
+  "length_m": 0.06,
+  "height_m": 0.06,
+  "distribution": "tip_servo",
+  "added_mass_kg": 0.06895771644662751,
+  "mass_kg": 1.0689577164466275,
+  "cg_relative_original_m": [
+    -0.0023618628263346133,
+    0.0,
+    0.0023618628263346133
+  ],
+  "inertia_kgm2": [
+    [
+      0.007467384190275218,
+      0.0,
+      0.0001306841902752181
+    ],
+    [
+      0.0,
+      0.007598068380550435,
+      0.0
+    ],
+    [
+      0.0001306841902752181,
+      0.0,
+      0.014590684190275219
+    ]
+  ],
+  "parts": [
+    {
+      "name": "motor",
+      "mass_kg": 0.016399999999999998,
+      "r_m": [
+        -0.06,
+        0.0,
+        0.06
+      ],
+      "uniform": false
+    },
+    {
+      "name": "prop",
+      "mass_kg": 0.004,
+      "r_m": [
+        -0.06,
+        0.0,
+        0.06
+      ],
+      "uniform": false
+    },
+    {
+      "name": "tilt_servo",
+      "mass_kg": 0.006,
+      "r_m": [
+        -0.06,
+        0.0,
+        0.06
+      ],
+      "uniform": false
+    },
+    {
+      "name": "tilt_pivot_bracket",
+      "mass_kg": 0.008,
+      "r_m": [
+        -0.06,
+        0.0,
+        0.06
+      ],
+      "uniform": false
+    },
+    {
+      "name": "esc",
+      "mass_kg": 0.0068,
+      "r_m": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "uniform": false
+    },
+    {
+      "name": "servo_supply",
+      "mass_kg": 0.003,
+      "r_m": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "uniform": false
+    },
+    {
+      "name": "fold_hinge_lock",
+      "mass_kg": 0.008,
+      "r_m": [
+        -0.006,
+        0.0,
+        0.006
+      ],
+      "uniform": false
+    },
+    {
+      "name": "extension_slide_lock",
+      "mass_kg": 0.01,
+      "r_m": [
+        -0.020999999999999998,
+        0.0,
+        0.020999999999999998
+      ],
+      "uniform": false
+    },
+    {
+      "name": "wire_connectors",
+      "mass_kg": 0.004,
+      "r_m": [
+        -0.03,
+        0.0,
+        0.03
+      ],
+      "uniform": true
+    },
+    {
+      "name": "tube_at_0p2m",
+      "mass_kg": 0.002757716446627535,
+      "r_m": [
+        -0.03,
+        0.0,
+        0.03
+      ],
+      "uniform": true
+    }
+  ],
+  "tail_position_original_m": [
+    -0.06,
+    0.0,
+    0.06
+  ],
+  "rotor_positions_about_new_CoM_m": [
+    [
+      0.17913855812297147,
+      -0.17677669529663687,
+      -0.0023618628263346133
+    ],
+    [
+      0.17913855812297147,
+      0.17677669529663687,
+      -0.0023618628263346133
+    ],
+    [
+      -0.17441483247030226,
+      0.17677669529663687,
+      -0.0023618628263346133
+    ],
+    [
+      -0.17441483247030226,
+      -0.17677669529663687,
+      -0.0023618628263346133
+    ]
+  ],
+  "modelling": "rigid straight sloping boom, uniform tube/wire; unknown component self inertia, remote linkage is a budget hypothesis",
+  "parameter_status": "research hypotheses; not measured or clearance-certified"
+}

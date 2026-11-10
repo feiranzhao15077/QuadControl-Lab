@@ -1,0 +1,4 @@
+{
+  "reason": "status8 at five power-active endpoints; original physical constraint violations <2.3e-7W; retain originals",
+  "change": "normalize constraints only; same objective, bounds and physical parameters; additionally test convex KKT residual"
+}

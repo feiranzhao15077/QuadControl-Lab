@@ -1,0 +1,122 @@
+{
+  "kind": "ground_locked",
+  "budget": "nominal",
+  "length_m": 0.06,
+  "added_mass_kg": 0.06814999999999993,
+  "mass_kg": 1.06815,
+  "cg_relative_original_m": [
+    -0.0023409633478444036,
+    0.0,
+    0.0
+  ],
+  "inertia_kgm2": [
+    [
+      0.0073367,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.007466524421148715,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.014589824421148718
+    ]
+  ],
+  "parts": [
+    {
+      "name": "motor",
+      "mass_kg": 0.016399999999999998,
+      "x_m": -0.06,
+      "uniform": false
+    },
+    {
+      "name": "prop",
+      "mass_kg": 0.004,
+      "x_m": -0.06,
+      "uniform": false
+    },
+    {
+      "name": "tilt_servo",
+      "mass_kg": 0.006,
+      "x_m": -0.06,
+      "uniform": false
+    },
+    {
+      "name": "tilt_pivot_bracket",
+      "mass_kg": 0.008,
+      "x_m": -0.06,
+      "uniform": false
+    },
+    {
+      "name": "esc",
+      "mass_kg": 0.0068,
+      "x_m": -0.0,
+      "uniform": false
+    },
+    {
+      "name": "servo_supply",
+      "mass_kg": 0.003,
+      "x_m": -0.0,
+      "uniform": false
+    },
+    {
+      "name": "fold_hinge_lock",
+      "mass_kg": 0.008,
+      "x_m": -0.006,
+      "uniform": false
+    },
+    {
+      "name": "extension_slide_lock",
+      "mass_kg": 0.01,
+      "x_m": -0.020999999999999998,
+      "uniform": false
+    },
+    {
+      "name": "wire_connectors",
+      "mass_kg": 0.004,
+      "x_m": -0.03,
+      "uniform": true
+    },
+    {
+      "name": "tube_at_0p2m",
+      "mass_kg": 0.00195,
+      "x_m": -0.03,
+      "uniform": true
+    }
+  ],
+  "rotor_positions_about_new_CoM_m": [
+    [
+      0.17911765864448126,
+      -0.17677669529663687,
+      0.0
+    ],
+    [
+      0.17911765864448126,
+      0.17677669529663687,
+      0.0
+    ],
+    [
+      -0.17443573194879247,
+      0.17677669529663687,
+      0.0
+    ],
+    [
+      -0.17443573194879247,
+      -0.17677669529663687,
+      0.0
+    ]
+  ],
+  "modelling": "fixed rigid assembly; tail actuation enabled separately by A/B/C",
+  "parameter_status": "archived research budget; not measured hardware or user dimensional requirements",
+  "tail_position_original_m": [
+    -0.06,
+    0.0,
+    0.0
+  ],
+  "height_m": 0.0,
+  "distribution": "tip_servo"
+}

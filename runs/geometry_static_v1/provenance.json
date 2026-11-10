@@ -1,0 +1,8 @@
+{
+  "src\\scan_tail_positions.py": "cd9c8ae610bf36947a57d472d3f3041e4b93a4a00c7ac7357d955d036910a5cd",
+  "configs\\geometry_position.json": "e8013f2bc2c86112fbee7442c903143d7d9f31c576b91a4e466fc5e2cbde06b2",
+  "quadcontrol_worktree\\configs\\quad_params.yaml": "8999c46f08e5486e04227fd2f5f31fd72367b62c6ffaa62b1f49b20bc1cf00ce",
+  "quadcontrol_worktree\\experiments\\tail_auxiliary\\geometry_study.py": "7e30ccb6533325e305672f7bf10a03ac9c1f099d041609463d63bceae2f94013",
+  "quadcontrol_worktree\\experiments\\tail_auxiliary\\passive_comparison.py": "98387c111c0e94ddd1b14f8be10455ca6980a22b8750d9b853d05d9c52cf0eaf",
+  "quadcontrol_worktree\\experiments\\tail_auxiliary\\powered_tail.py": "8878c20527ac3809eb62d667fdad9e884a97d18f61a75d6fbd0eb663b1e78ed4"
+}

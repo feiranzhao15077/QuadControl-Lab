@@ -1,0 +1,255 @@
+diff --git a/experiments/tail_auxiliary/dynamic_allocation.py b/experiments/tail_auxiliary/dynamic_allocation.py
+index babfd3f..26b714e 100644
+--- a/experiments/tail_auxiliary/dynamic_allocation.py
++++ b/experiments/tail_auxiliary/dynamic_allocation.py
+@@ -105,8 +105,9 @@ class DynamicPlant(ResponsePlant):
+         self.time, self.dt, self.dtc = time, dt, dtc
+ 
+     def __call__(self, torque, desired, params, main_cap):
+-        h = HorizonModel(self, self.observed_old, self.observed_rate, self.dt, self.dtc, main_cap)
+         settings = self.cfg["allocator"]
++        horizon = settings.get("horizon_s", self.dtc)
++        h = HorizonModel(self, self.observed_old, self.observed_rate, self.dt, horizon, main_cap)
+         target = np.r_[0.0, 0.0, desired, torque]
+         scales = np.asarray(settings["wrench_scales_N_Nm"])
+         regularization = settings["driver_regularization"]
+@@ -144,7 +145,7 @@ class DynamicPlant(ResponsePlant):
+                 )
+                 / 1000
+             )
+-            for fraction in [0.25, 0.65, 1.0]:
++            for fraction in settings.get("tail_seed_fractions", [0.25, 0.65, 1.0]):
+                 alternate = seed.copy()
+                 alternate[-1] = fraction * upper[-1]
+                 seeds.append(alternate)
+@@ -216,6 +217,8 @@ class DynamicPlant(ResponsePlant):
+             torque_residual_Nm=residual.tolist(),
+             trials=trials,
+             selected_seed=chosen,
++            prediction_horizon_s=horizon,
++            control_interval_s=self.dtc,
+         )
+         self.allocation_rows.append(record)
+         allocation = PredictiveAllocation(
+diff --git a/experiments/tail_auxiliary/geometry_study.py b/experiments/tail_auxiliary/geometry_study.py
+new file mode 100644
+index 0000000..f261c83
+--- /dev/null
++++ b/experiments/tail_auxiliary/geometry_study.py
+@@ -0,0 +1,102 @@
++"""Fixed assembly geometry sensitivity; not an in-flight morphing model."""
++
++from dataclasses import replace
++
++import numpy as np
++
++from core.dynamics import inertia_tensor_body_kgm2
++from core.mixer.geometry import rotor_positions_body_m
++from core.params.schema import Inertia, InertiaProducts
++from experiments.tail_auxiliary.dynamic_allocation import DynamicPlant, PredictiveRateController
++from experiments.tail_auxiliary.passive_comparison import mass_variant, parallel_axis
++from experiments.tail_auxiliary.response_power import main
++
++
++def spatial_mass_variant(base, assumptions, length, height, distribution="tip_servo"):
++    if distribution not in ["tip_servo", "inboard_servo_ideal", "inboard_servo_link5g"]:
++        raise ValueError("unknown mass distribution")
++    tip = np.array([-length, 0.0, height])
++    if length <= 0 or not np.isfinite(tip).all():
++        raise ValueError("this study retains an aft rotor axis")
++    # Exact prior path for the coplanar unchanged assembly, permitting regression.
++    if height == 0 and distribution == "tip_servo":
++        params, cg, meta = mass_variant(base, assumptions, "ground_locked", "nominal", length)
++        meta["tail_position_original_m"] = tip.tolist()
++        meta["height_m"] = height
++        meta["distribution"] = distribution
++        meta["modelling"] = "fixed rigid assembly; tail actuation enabled separately by A/B/C"
++        return params, cg, meta
++    parts = []
++    for name, masses in assumptions["components_mass_g_low_nominal_high"].items():
++        if name == "active_extra_actuators":
++            continue
++        mass = masses[1] / 1000
++        if name == "tube_at_0p2m":
++            mass *= np.linalg.norm(tip) / 0.2
++        fraction = assumptions["component_fraction_of_tail_length"][name]
++        if name == "tilt_servo" and distribution != "tip_servo":
++            fraction = 0.2
++        parts.append(
++            dict(
++                name=name,
++                mass_kg=mass,
++                r_m=(fraction * tip).tolist(),
++                uniform=name in assumptions["uniform_components"],
++            )
++        )
++    if distribution == "inboard_servo_link5g":
++        parts.append(
++            dict(
++                name="hypothetical_remote_link",
++                mass_kg=0.005,
++                r_m=(0.5 * tip).tolist(),
++                uniform=True,
++            )
++        )
++    total = base.body.mass_kg + sum(p["mass_kg"] for p in parts)
++    cg = sum((p["mass_kg"] * np.array(p["r_m"]) for p in parts), np.zeros(3)) / total
++    tensor = inertia_tensor_body_kgm2(base) + base.body.mass_kg * parallel_axis(cg)
++    for part in parts:
++        tensor += part["mass_kg"] * parallel_axis(np.array(part["r_m"]) - cg)
++        if part["uniform"]:
++            tensor += part["mass_kg"] * parallel_axis(tip) / 12
++    body = replace(
++        base.body,
++        mass_kg=total,
++        inertia_kgm2=Inertia(*np.diag(tensor)),
++        inertia_products_kgm2=InertiaProducts(-tensor[0, 1], -tensor[0, 2], -tensor[1, 2]),
++    )
++    params = replace(base, body=body)
++    meta = dict(
++        kind="ground_locked_3d",
++        length_m=length,
++        height_m=height,
++        distribution=distribution,
++        added_mass_kg=total - base.body.mass_kg,
++        mass_kg=total,
++        cg_relative_original_m=cg.tolist(),
++        inertia_kgm2=tensor.tolist(),
++        parts=parts,
++        tail_position_original_m=tip.tolist(),
++        rotor_positions_about_new_CoM_m=(rotor_positions_body_m(base) - cg).tolist(),
++        modelling="rigid straight sloping boom, uniform tube/wire; unknown component self inertia, remote linkage is a budget hypothesis",
++        parameter_status="research hypotheses; not measured or clearance-certified",
++    )
++    return params, cg, meta
++
++
++def vehicle_factory(base, protocol, case, physical):
++    if case["vehicle"] == "A":
++        return base, np.zeros(3), rotor_positions_body_m(base), dict(kind="baseline")
++    params, cg, meta = spatial_mass_variant(
++        base,
++        protocol["mass_assumptions"],
++        physical["length_m"],
++        physical.get("height_m", 0.0),
++        physical.get("distribution", "tip_servo"),
++    )
++    return params, cg, np.array(meta["rotor_positions_about_new_CoM_m"]), meta
++
++
++if __name__ == "__main__":
++    main(DynamicPlant, PredictiveRateController, vehicle_factory)
+diff --git a/experiments/tail_auxiliary/powered_tail.py b/experiments/tail_auxiliary/powered_tail.py
+index 5796a47..d19c536 100644
+--- a/experiments/tail_auxiliary/powered_tail.py
++++ b/experiments/tail_auxiliary/powered_tail.py
+@@ -40,7 +40,7 @@ class PoweredTail:
+         self.passive = ShiftedFourRotorMixer(params, cg)
+         self.kT = params.motor.thrust_coefficient_kT_N_per_radps2
+         self.column = tail_column(
+-            np.array([-cfg["length_m"], 0.0, 0.0]) - cg,
++            np.array([-cfg["length_m"], 0.0, cfg.get("height_m", 0.0)]) - cg,
+             cfg["tilt_deg"],
+             cfg["spin"],
+             cfg["kappa_m"],
+diff --git a/experiments/tail_auxiliary/response_power.py b/experiments/tail_auxiliary/response_power.py
+index 49938d5..ceb56de 100644
+--- a/experiments/tail_auxiliary/response_power.py
++++ b/experiments/tail_auxiliary/response_power.py
+@@ -196,7 +196,7 @@ class ResponsePlant(PoweredTail):
+         )
+ 
+ 
+-def main(plant_type=ResponsePlant, rate_controller_type=RateController):
++def main(plant_type=ResponsePlant, rate_controller_type=RateController, vehicle_factory=None):
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--protocol", type=Path, required=True)
+     parser.add_argument("--out", type=Path, required=True)
+@@ -222,7 +222,9 @@ def main(plant_type=ResponsePlant, rate_controller_type=RateController):
+         for case in protocol["cases"]:
+             cfg = protocol["baseline_protocol"] | case
+             physical = protocol["physical"] | case.get("physical", {})
+-            if case["vehicle"] == "A":
++            if vehicle_factory is not None:
++                params, cg, positions, meta = vehicle_factory(base, protocol, case, physical)
++            elif case["vehicle"] == "A":
+                 params, cg, meta = base, np.zeros(3), dict(kind="baseline")
+                 positions = rotor_positions_body_m(base)
+             else:
+diff --git a/tests/unit/test_tail_auxiliary_geometry.py b/tests/unit/test_tail_auxiliary_geometry.py
+new file mode 100644
+index 0000000..9a20bb4
+--- /dev/null
++++ b/tests/unit/test_tail_auxiliary_geometry.py
+@@ -0,0 +1,71 @@
++import unittest
++
++import numpy as np
++
++from core.dynamics import inertia_tensor_body_kgm2
++from core.params import ParamLoader
++from experiments.tail_auxiliary.geometry_study import spatial_mass_variant
++from experiments.tail_auxiliary.maneuver_baseline import REPO
++from experiments.tail_auxiliary.passive_comparison import mass_variant
++from experiments.tail_auxiliary.powered_tail import tail_column
++
++
++class TestGeometry(unittest.TestCase):
++    def setUp(self):
++        self.params = ParamLoader().load(REPO / "configs/quad_params.yaml")
++        # Self-contained mechanical fixture, not a proposed hardware budget.
++        self.a = dict(
++            components_mass_g_low_nominal_high={
++                "motor": [16, 16, 16],
++                "tilt_servo": [6, 6, 6],
++                "wire_connectors": [4, 4, 4],
++                "tube_at_0p2m": [6, 6, 6],
++            },
++            component_fraction_of_tail_length={
++                "motor": 1.0,
++                "tilt_servo": 1.0,
++                "wire_connectors": 0.5,
++                "tube_at_0p2m": 0.5,
++            },
++            uniform_components=["wire_connectors", "tube_at_0p2m"],
++        )
++
++    def test_coplanar_prior_mass_and_inertia_are_exactly_preserved(self):
++        prior, cg0, _ = mass_variant(self.params, self.a, "ground_locked", "nominal", 0.2)
++        current, cg, _ = spatial_mass_variant(self.params, self.a, 0.2, 0.0)
++        np.testing.assert_array_equal(cg, cg0)
++        np.testing.assert_array_equal(
++            inertia_tensor_body_kgm2(prior), inertia_tensor_body_kgm2(current)
++        )
++        self.assertEqual(prior.body.mass_kg, current.body.mass_kg)
++
++    def test_height_reflection_preserves_eigenvalues_and_flips_xz_coupling(self):
++        up, cu, mu = spatial_mass_variant(self.params, self.a, 0.06, 0.06)
++        dn, cd, md = spatial_mass_variant(self.params, self.a, 0.06, -0.06)
++        iu, idn = inertia_tensor_body_kgm2(up), inertia_tensor_body_kgm2(dn)
++        reflection = np.diag([1, 1, -1])
++        np.testing.assert_allclose(iu, reflection @ idn @ reflection, atol=1e-15)
++        np.testing.assert_allclose(cu, reflection @ cd)
++        self.assertTrue(np.linalg.eigvalsh(iu).min() > 0)
++        self.assertGreater(abs(iu[0, 2]), 1e-6)
++        self.assertEqual(up.body.mass_kg, dn.body.mass_kg)
++
++    def test_height_only_changes_pitch_leverage_for_horizontal_thrust(self):
++        low, high = np.array([-0.2, 0, 0.0]), np.array([-0.2, 0, 0.06])
++        np.testing.assert_allclose(
++            tail_column(low, 180, 1, 0.012), tail_column(high, 180, 1, 0.012)
++        )
++        difference = tail_column(high, 90, 1, 0.012) - tail_column(low, 90, 1, 0.012)
++        np.testing.assert_allclose(difference, [0, 0, 0, 0, 0.06, 0], atol=1e-15)
++
++    def test_remote_servo_mass_cannot_hide_hypothetical_link_cost(self):
++        ideal, _, _ = spatial_mass_variant(self.params, self.a, 0.2, 0.0, "inboard_servo_ideal")
++        link, _, _ = spatial_mass_variant(self.params, self.a, 0.2, 0.0, "inboard_servo_link5g")
++        self.assertAlmostEqual(link.body.mass_kg - ideal.body.mass_kg, 0.005)
++        self.assertGreater(
++            inertia_tensor_body_kgm2(link)[1, 1], inertia_tensor_body_kgm2(ideal)[1, 1]
++        )
++
++
++if __name__ == "__main__":
++    unittest.main()

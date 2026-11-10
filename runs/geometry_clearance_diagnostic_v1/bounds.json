@@ -1,0 +1,5 @@
+{
+  "coplanar_zero_thickness_arm_clearance_requires_L_gt_m": 0.08980256121069154,
+  "nominal_balanced_upward_propulsion_requires_L_lt_m": 0.07071067811865475,
+  "conditional_coplanar_ranges_overlap": false
+}

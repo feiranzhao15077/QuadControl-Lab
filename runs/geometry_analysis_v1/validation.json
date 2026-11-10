@@ -1,0 +1,258 @@
+{
+  "audits": [
+    {
+      "id": "C020_replay",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "aero_torque": true,
+        "electric_ledger": true,
+        "energy": true,
+        "power_limit": true,
+        "momentum": true,
+        "first_control_interval_motor_prediction": true,
+        "first_control_interval_power_prediction": true,
+        "full_counterfactual_wrench_prediction": true,
+        "prediction_feasible": true,
+        "actual_step_replay": true
+      },
+      "max_motor_prediction_error_radps": 4.5929482439532876e-10,
+      "max_power_prediction_error_W": 1.1430643098719884e-09,
+      "max_rk4_step_error": 5.421010862427522e-20
+    },
+    {
+      "id": "A_H010",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "aero_torque": true,
+        "electric_ledger": true,
+        "energy": true,
+        "power_limit": true,
+        "momentum": true,
+        "first_control_interval_motor_prediction": true,
+        "first_control_interval_power_prediction": true,
+        "full_counterfactual_wrench_prediction": true,
+        "prediction_feasible": true,
+        "actual_step_replay": true
+      },
+      "max_motor_prediction_error_radps": 4.695266397902742e-11,
+      "max_power_prediction_error_W": 1.0328449207008816e-10,
+      "max_rk4_step_error": 4.997494388800372e-20
+    },
+    {
+      "id": "C020_H010",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "aero_torque": true,
+        "electric_ledger": true,
+        "energy": true,
+        "power_limit": true,
+        "momentum": true,
+        "first_control_interval_motor_prediction": true,
+        "first_control_interval_power_prediction": true,
+        "full_counterfactual_wrench_prediction": true,
+        "prediction_feasible": true,
+        "actual_step_replay": true
+      },
+      "max_motor_prediction_error_radps": 4.173557499598246e-09,
+      "max_power_prediction_error_W": 9.17282250156859e-09,
+      "max_rk4_step_error": 5.421010862427522e-20
+    },
+    {
+      "id": "B006_H010",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "aero_torque": true,
+        "electric_ledger": true,
+        "energy": true,
+        "power_limit": true,
+        "momentum": true,
+        "first_control_interval_motor_prediction": true,
+        "first_control_interval_power_prediction": true,
+        "full_counterfactual_wrench_prediction": true,
+        "prediction_feasible": true,
+        "actual_step_replay": true
+      },
+      "max_motor_prediction_error_radps": 1.8084165276377462e-09,
+      "max_power_prediction_error_W": 4.689297838922357e-09,
+      "max_rk4_step_error": 9.338538243478661e-20
+    },
+    {
+      "id": "C006_H010",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "aero_torque": true,
+        "electric_ledger": true,
+        "energy": true,
+        "power_limit": true,
+        "momentum": true,
+        "first_control_interval_motor_prediction": true,
+        "first_control_interval_power_prediction": true,
+        "full_counterfactual_wrench_prediction": true,
+        "prediction_feasible": true,
+        "actual_step_replay": true
+      },
+      "max_motor_prediction_error_radps": 1.995545062527526e-09,
+      "max_power_prediction_error_W": 4.462805236471468e-09,
+      "max_rk4_step_error": 4.0657581468206416e-20
+    },
+    {
+      "id": "C030_H010",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "aero_torque": true,
+        "electric_ledger": true,
+        "energy": true,
+        "power_limit": true,
+        "momentum": true,
+        "first_control_interval_motor_prediction": true,
+        "first_control_interval_power_prediction": true,
+        "full_counterfactual_wrench_prediction": true,
+        "prediction_feasible": true,
+        "actual_step_replay": true
+      },
+      "max_motor_prediction_error_radps": 1.2812506611226127e-10,
+      "max_power_prediction_error_W": 2.7844748728966806e-10,
+      "max_rk4_step_error": 3.3881317890172014e-20
+    },
+    {
+      "id": "C006_Zplus006_H010",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "aero_torque": true,
+        "electric_ledger": true,
+        "energy": true,
+        "power_limit": true,
+        "momentum": true,
+        "first_control_interval_motor_prediction": true,
+        "first_control_interval_power_prediction": true,
+        "full_counterfactual_wrench_prediction": true,
+        "prediction_feasible": true,
+        "actual_step_replay": true
+      },
+      "max_motor_prediction_error_radps": 5.369429345591925e-09,
+      "max_power_prediction_error_W": 1.2009195415885188e-08,
+      "max_rk4_step_error": 6.776263578034403e-20
+    },
+    {
+      "id": "C006_Zminus006_H010",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "aero_torque": true,
+        "electric_ledger": true,
+        "energy": true,
+        "power_limit": true,
+        "momentum": true,
+        "first_control_interval_motor_prediction": true,
+        "first_control_interval_power_prediction": true,
+        "full_counterfactual_wrench_prediction": true,
+        "prediction_feasible": true,
+        "actual_step_replay": true
+      },
+      "max_motor_prediction_error_radps": 7.909193300292827e-10,
+      "max_power_prediction_error_W": 1.7692514120426495e-09,
+      "max_rk4_step_error": 1.0842021724855044e-19
+    },
+    {
+      "id": "A_H090",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "aero_torque": true,
+        "electric_ledger": true,
+        "energy": true,
+        "power_limit": true,
+        "momentum": true,
+        "first_control_interval_motor_prediction": true,
+        "first_control_interval_power_prediction": true,
+        "full_counterfactual_wrench_prediction": true,
+        "prediction_feasible": true,
+        "actual_step_replay": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_power_prediction_error_W": 2.0747847884194925e-12,
+      "max_rk4_step_error": 2.371692252312041e-20
+    },
+    {
+      "id": "C020_H090",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "aero_torque": true,
+        "electric_ledger": true,
+        "energy": true,
+        "power_limit": true,
+        "momentum": true,
+        "first_control_interval_motor_prediction": true,
+        "first_control_interval_power_prediction": true,
+        "full_counterfactual_wrench_prediction": true,
+        "prediction_feasible": true,
+        "actual_step_replay": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_power_prediction_error_W": 2.1600499167107046e-12,
+      "max_rk4_step_error": 1.0842021724855044e-19
+    },
+    {
+      "id": "C006_H090",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "aero_torque": true,
+        "electric_ledger": true,
+        "energy": true,
+        "power_limit": true,
+        "momentum": true,
+        "first_control_interval_motor_prediction": true,
+        "first_control_interval_power_prediction": true,
+        "full_counterfactual_wrench_prediction": true,
+        "prediction_feasible": true,
+        "actual_step_replay": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_power_prediction_error_W": 2.3021584638627246e-12,
+      "max_rk4_step_error": 1.3552527156068805e-20
+    },
+    {
+      "id": "C006_H010_dt_half",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "aero_torque": true,
+        "electric_ledger": true,
+        "energy": true,
+        "power_limit": true,
+        "momentum": true,
+        "first_control_interval_motor_prediction": true,
+        "first_control_interval_power_prediction": true,
+        "full_counterfactual_wrench_prediction": true,
+        "prediction_feasible": true,
+        "actual_step_replay": true
+      },
+      "max_motor_prediction_error_radps": 2.2334916138788685e-08,
+      "max_power_prediction_error_W": 4.979600021215447e-08,
+      "max_rk4_step_error": 3.3881317890172014e-20
+    }
+  ],
+  "all_trace_checks_passed": true,
+  "regression": {
+    "matched_physics_samples": 15950,
+    "max_position_difference_m": 0.0,
+    "max_attitude_difference_deg": 0.0,
+    "max_body_rate_difference_radps": 0.0
+  },
+  "dt_half": {
+    "matched_physics_samples": 15950,
+    "max_position_difference_m": 0.00805155021196444,
+    "max_attitude_difference_deg": 0.0028250532682126375,
+    "max_body_rate_difference_radps": 0.004211716729581291,
+    "passed": true
+  }
+}

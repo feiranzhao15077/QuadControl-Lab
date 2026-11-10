@@ -22,7 +22,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "One-control-interval predictive allocation completed: 12 maneuver runs, 2 hover diagnostics and 930 saved-state candidate solves. Better attitude tracking also benefits the original quad; new allocator nearly disables the tail, and 200W added-mass cases hit ground. Next: task-level prediction spanning tail response, with matched accuracy and power to assess net benefit; see docs/dynamic_allocation_report.md",
+  "next_scope": "Position and horizon sensitivity completed:77 static combinations,12 closed-loop runs incl regression and step diagnostic. Inboard placement reduces assembly cost but powered/off traces nearly coincide. Conditional radial-arm obstruction rules out coplanar6cm as a build recommendation. Current inverted force target is zero. Next: equal original-quad/tail comparison with task force demand capable of expressing negative body-z thrust before full trajectory MPC; see docs/geometry_position_report.md",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",

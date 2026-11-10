@@ -1,0 +1,5 @@
+{
+  "long_horizon": "Frozen body rate and current wrench; commands hypothesized constant for90ms, replanned every10ms. Only first10ms can be compared to actual trajectory. This is not task-level MPC.",
+  "geometry": "Full CG/inertia reassembled for each fixed geometry; original physics kernels retained",
+  "clearance": "Conditional rotor clearance estimates only; no fuselage or wake model"
+}

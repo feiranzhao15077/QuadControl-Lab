@@ -1,0 +1,6 @@
+{
+  "reason": "rotor-to-rotor spacing alone can miss central arm obstruction",
+  "assumptions": "straight radial main arms from original center to each motor, in z=0 plane, zero thickness; stationary tail disk radius63.5mm at the chosen z",
+  "limitations": "main arm cross-section, body, brackets, blade flex and wake unknown; h!=0 only clears the zero-thickness plane, not the real aircraft",
+  "shaft_or_fuselage_clearance_verified": false
+}

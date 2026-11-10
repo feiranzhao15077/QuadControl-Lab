@@ -1,0 +1,149 @@
+[
+  {
+    "length_m": 0.04,
+    "height_m": -0.06,
+    "min_horizontal_distance_to_radial_arm_m": 0.0282842712474619,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.04,
+    "height_m": 0.0,
+    "min_horizontal_distance_to_radial_arm_m": 0.0282842712474619,
+    "disk_crosses_assumed_arm_centerline": true,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.04,
+    "height_m": 0.06,
+    "min_horizontal_distance_to_radial_arm_m": 0.0282842712474619,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.06,
+    "height_m": -0.06,
+    "min_horizontal_distance_to_radial_arm_m": 0.042426406871192854,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.06,
+    "height_m": 0.0,
+    "min_horizontal_distance_to_radial_arm_m": 0.042426406871192854,
+    "disk_crosses_assumed_arm_centerline": true,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.06,
+    "height_m": 0.06,
+    "min_horizontal_distance_to_radial_arm_m": 0.042426406871192854,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.08,
+    "height_m": -0.06,
+    "min_horizontal_distance_to_radial_arm_m": 0.0565685424949238,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.08,
+    "height_m": 0.0,
+    "min_horizontal_distance_to_radial_arm_m": 0.0565685424949238,
+    "disk_crosses_assumed_arm_centerline": true,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.08,
+    "height_m": 0.06,
+    "min_horizontal_distance_to_radial_arm_m": 0.0565685424949238,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.1,
+    "height_m": -0.06,
+    "min_horizontal_distance_to_radial_arm_m": 0.07071067811865477,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.1,
+    "height_m": 0.0,
+    "min_horizontal_distance_to_radial_arm_m": 0.07071067811865477,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.1,
+    "height_m": 0.06,
+    "min_horizontal_distance_to_radial_arm_m": 0.07071067811865477,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.14,
+    "height_m": -0.06,
+    "min_horizontal_distance_to_radial_arm_m": 0.09899494936611666,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.14,
+    "height_m": 0.0,
+    "min_horizontal_distance_to_radial_arm_m": 0.09899494936611666,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.14,
+    "height_m": 0.06,
+    "min_horizontal_distance_to_radial_arm_m": 0.09899494936611666,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.2,
+    "height_m": -0.06,
+    "min_horizontal_distance_to_radial_arm_m": 0.14142135623730953,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.2,
+    "height_m": 0.0,
+    "min_horizontal_distance_to_radial_arm_m": 0.14142135623730953,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.2,
+    "height_m": 0.06,
+    "min_horizontal_distance_to_radial_arm_m": 0.14142135623730953,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.3,
+    "height_m": -0.06,
+    "min_horizontal_distance_to_radial_arm_m": 0.21213203435596426,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.3,
+    "height_m": 0.0,
+    "min_horizontal_distance_to_radial_arm_m": 0.21213203435596426,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  },
+  {
+    "length_m": 0.3,
+    "height_m": 0.06,
+    "min_horizontal_distance_to_radial_arm_m": 0.21213203435596426,
+    "disk_crosses_assumed_arm_centerline": false,
+    "fuselage_clearance_unknown": true
+  }
+]
