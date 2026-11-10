@@ -1,0 +1,5 @@
+{
+  "inherited_text": "as-run allocation_method.unchanged still mentions reference and acceptance; this is inherited descriptive text",
+  "actual_conditions": "motion, motion_policy and study_scope declare the NEW references/tolerances; physical model and feedback gains reused",
+  "preservation": "as-run configs and archives retained unchanged; prepare script corrected for future use, no physics rerun"
+}

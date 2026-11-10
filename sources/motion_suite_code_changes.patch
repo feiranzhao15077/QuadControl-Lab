@@ -1,0 +1,243 @@
+diff --git a/experiments/tail_auxiliary/maneuver_baseline.py b/experiments/tail_auxiliary/maneuver_baseline.py
+index ce8cfc5..df5aea1 100644
+--- a/experiments/tail_auxiliary/maneuver_baseline.py
++++ b/experiments/tail_auxiliary/maneuver_baseline.py
+@@ -63,6 +63,10 @@ def smoothstep(u):
+ 
+ def phase_reference(t, cfg):
+     """Continuous 0 -> pi -> 2pi pitch, with a genuinely timed inverted dwell."""
++    if "motion" in cfg:
++        from experiments.tail_auxiliary.motions import motion_phase
++
++        return motion_phase(t, cfg, smoothstep)
+     pre, boost, flip, dwell = (
+         cfg[k] for k in ["prehover_s", "boost_s", "flip_s", "inverted_dwell_s"]
+     )
+@@ -278,7 +282,14 @@ def run_case(
+                 )
+                 reference, collective = outer.attitude_reference, outer.total_thrust_N
+             else:
+-                reference = pitch_reference(theta, theta_rate, theta_accel, state)
++                if "motion" in cfg:
++                    from experiments.tail_auxiliary.motions import axis_reference
++
++                    reference = axis_reference(
++                        theta, theta_rate, theta_accel, state, cfg["motion"]["axis_world"]
++                    )
++                else:
++                    reference = pitch_reference(theta, theta_rate, theta_accel, state)
+                 collective = mass * g * max(float(state.rotation_wb[2, 2]), 0.0)
+             ctl = pipeline.step(
+                 state=state,
+@@ -357,6 +368,16 @@ def run_case(
+                     position_error_m=float(np.linalg.norm(state.position_world_m - target)),
+                     speed_mps=float(np.linalg.norm(state.velocity_world_mps)),
+                     body_rate_radps=float(np.linalg.norm(state.angular_velocity_body_radps)),
++                    rate_tracking_error_radps=float(
++                        np.linalg.norm(
++                            state.angular_velocity_body_radps
++                            - (
++                                np.zeros(3)
++                                if reference.omega_ref_ff_body_radps is None
++                                else reference.omega_ref_ff_body_radps
++                            )
++                        )
++                    ),
+                     actual_collective_N=rotor.total_thrust_N,
+                     shaft_power_proxy_W=power,
+                     shaft_energy_proxy_J=energy,
+@@ -435,6 +456,14 @@ def run_case(
+             cfg.get("hover_only") or (inverted and inversion_rate <= a["inverted_rate_radps"])
+         ),
+     )
++    extra_metrics = {}
++    if "motion" in cfg:
++        from experiments.tail_auxiliary.motions import motion_metrics
++
++        checks.pop("inverted_attitude")
++        checks.pop("inverted_rate")
++        motion_checks, extra_metrics = motion_metrics(records, cfg)
++        checks.update(motion_checks)
+     summary = dict(
+         id=cfg["id"],
+         passed=all(checks.values()),
+@@ -454,6 +483,7 @@ def run_case(
+         max_quaternion_pre_normalization_error=peak_quaternion_error,
+         torque_scaled_cycles=sum(r["torque_scale"] < 1.0 - 1e-8 for r in records),
+         semantics="Python closed-loop simulation, ideal state feedback, not hardware or an optimal baseline",
++        **extra_metrics,
+     )
+     save_json(out / "summary.json", summary)
+     if auxiliary is not None:
+diff --git a/experiments/tail_auxiliary/motions.py b/experiments/tail_auxiliary/motions.py
+new file mode 100644
+index 0000000..a0a29bc
+--- /dev/null
++++ b/experiments/tail_auxiliary/motions.py
+@@ -0,0 +1,91 @@
++"""Declared single-axis acrobatic references; no replacement plant or controller."""
++
++import numpy as np
++
++from controllers.reference import AttitudeReference
++
++
++def motion_phase(t, cfg, smoothstep):
++    m = cfg["motion"]
++    start = cfg["prehover_s"] + cfg["boost_s"]
++    if t < cfg["prehover_s"]:
++        return "hover", 0.0, 0.0, 0.0
++    if t < start:
++        return "boost", 0.0, 0.0, 0.0
++    elapsed = t - start
++    angle = 0.0
++    for segment in m["segments"]:
++        duration, target = segment["duration_s"], np.deg2rad(segment["target_deg"])
++        if elapsed < duration - 1e-10:
++            p, v, a = smoothstep(elapsed / duration)
++            delta = target - angle
++            return (
++                segment["phase"],
++                angle + delta * p,
++                delta * v / duration,
++                delta * a / duration**2,
++            )
++        elapsed -= duration
++        angle = target
++    return "recovery", angle, 0.0, 0.0
++
++
++def axis_reference(theta, rate, accel, state, axis):
++    axis = np.asarray(axis, dtype=float)
++    if abs(np.linalg.norm(axis) - 1) > 1e-12:
++        raise ValueError("reference axis must be unit length")
++    q = np.r_[np.cos(theta / 2), axis * np.sin(theta / 2)]
++    actual_axis = state.rotation_wb.T @ axis
++    omega = actual_axis * rate
++    return AttitudeReference(
++        q, omega, actual_axis * accel - np.cross(state.angular_velocity_body_radps, omega)
++    )
++
++
++def motion_metrics(records, cfg):
++    m = cfg["motion"]
++    active = [r for r in records if r["phase"] not in ["hover", "boost", "recovery"]]
++    brake = [r for r in active if r["phase"] == "brake_hold"]
++    peak = max((r["attitude_tracking_error_deg"] for r in active), default=None)
++    rate = max((r["rate_tracking_error_radps"] for r in active), default=None)
++    # Exclude first 40ms of each hold: a predeclared settling allowance.
++    start = cfg["prehover_s"] + cfg["boost_s"]
++    brake_late = []
++    for s in m["segments"]:
++        if s["phase"] == "brake_hold":
++            brake_late += [
++                r
++                for r in brake
++                if start + 0.04 - 1e-9 <= r["time_s"] < start + s["duration_s"] - 1e-9
++            ]
++        start += s["duration_s"]
++    br = max((r["body_rate_radps"] for r in brake_late), default=None)
++    checks = dict(
++        motion_tracking=bool(active and peak <= m["acceptance"]["tracking_error_deg"]),
++        motion_rate=bool(active and rate <= m["acceptance"]["rate_error_radps"]),
++        braking=bool(
++            not m["require_brake_hold"]
++            or (br is not None and br <= m["acceptance"]["brake_rate_radps"])
++        ),
++    )
++    # Axis projection is used only to verify travel and direction, no Euler angles.
++    angles = np.array([np.deg2rad(r["theta_ref_deg"]) for r in active])
++    actual = []
++    axis = np.array(m["axis_world"])
++    for r in active:
++        q = np.array([r[f"x{i}"] for i in range(6, 10)])
++        actual.append(2 * np.arctan2(q[1:] @ axis, q[0]))
++    unwrapped = np.unwrap(actual) if actual else np.array([])
++    requested_travel = float(np.sum(np.abs(np.diff(np.r_[0.0, angles]))))
++    actual_travel = float(np.sum(np.abs(np.diff(np.r_[0.0, unwrapped]))))
++    checks["angular_travel"] = bool(
++        active and abs(actual_travel - requested_travel) <= np.deg2rad(20)
++    )
++    return checks, dict(
++        motion_max_tracking_error_deg=peak,
++        motion_max_rate_error_radps=rate,
++        brake_late_max_rate_radps=br,
++        requested_angular_travel_deg=float(np.rad2deg(requested_travel)),
++        actual_axis_angular_travel_deg=float(np.rad2deg(actual_travel)),
++        scheduled_motion_s=sum(s["duration_s"] for s in m["segments"]),
++    )
+diff --git a/tests/unit/test_tail_auxiliary_motions.py b/tests/unit/test_tail_auxiliary_motions.py
+new file mode 100644
+index 0000000..379a300
+--- /dev/null
++++ b/tests/unit/test_tail_auxiliary_motions.py
+@@ -0,0 +1,69 @@
++import unittest
++
++import numpy as np
++
++from core.state import QuadState
++from core.state.quaternion import quaternion_derivative
++from experiments.tail_auxiliary.maneuver_baseline import phase_reference
++from experiments.tail_auxiliary.motions import axis_reference
++
++
++class TestMotions(unittest.TestCase):
++    def test_quaternion_derivative_for_both_axes_directions_and_perturbation(self):
++        for axis in [[1, 0, 0], [0, 1, 0]]:
++            for sign in [-1, 1]:
++                state = QuadState(
++                    np.zeros(3),
++                    np.zeros(3),
++                    np.array([0.98, 0.1, 0.1, 0.1]) / np.linalg.norm([0.98, 0.1, 0.1, 0.1]),
++                    np.array([1.0, 2.0, 3.0]),
++                )
++                theta, rate = sign * 1.2, sign * 4.0
++                ref = axis_reference(theta, rate, 0.0, state, axis)
++                # Reference q derivative uses WORLD reference omega expressed in reference body.
++                eps = 1e-6
++                qp = axis_reference(theta + eps * rate, rate, 0, state, axis).q_ref_wb
++                qm = axis_reference(theta - eps * rate, rate, 0, state, axis).q_ref_wb
++                np.testing.assert_allclose(
++                    (qp - qm) / (2 * eps),
++                    quaternion_derivative(ref.q_ref_wb, np.array(axis) * rate),
++                    atol=1e-9,
++                )
++                np.testing.assert_allclose(
++                    state.rotation_wb @ ref.omega_ref_ff_body_radps,
++                    np.array(axis) * rate,
++                    atol=1e-12,
++                )
++
++    def test_full_roll_keeps_signed_360_travel(self):
++        for sign in [-1, 1]:
++            cfg = dict(
++                prehover_s=1,
++                boost_s=1.5,
++                motion=dict(segments=[dict(phase="roll", duration_s=0.9, target_deg=sign * 360)]),
++            )
++            self.assertAlmostEqual(phase_reference(2.95, cfg)[1], sign * np.pi)
++            phase, theta, rate, accel = phase_reference(3.4, cfg)
++            self.assertEqual(phase, "recovery")
++            self.assertAlmostEqual(theta, sign * 2 * np.pi)
++            self.assertEqual(rate, 0.0)
++
++    def test_pitch_braking_hold_is_stationary_and_timed(self):
++        cfg = dict(
++            prehover_s=1,
++            boost_s=1.5,
++            motion=dict(
++                segments=[
++                    dict(phase="pitch_out", duration_s=0.35, target_deg=60),
++                    dict(phase="brake_hold", duration_s=0.12, target_deg=60),
++                    dict(phase="reverse", duration_s=0.5, target_deg=-60),
++                ]
++            ),
++        )
++        self.assertEqual(phase_reference(2.9, cfg)[0], "brake_hold")
++        np.testing.assert_allclose(phase_reference(2.9, cfg)[1:], [np.pi / 3, 0, 0])
++        self.assertEqual(phase_reference(2.97, cfg)[0], "reverse")
++
++
++if __name__ == "__main__":
++    unittest.main()

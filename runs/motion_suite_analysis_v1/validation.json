@@ -1,0 +1,465 @@
+{
+  "audits": [
+    {
+      "id": "pitch_reversal_nominal_plus_A",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "pitch_reversal_nominal_plus_B",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 5.246310317056323e-20
+    },
+    {
+      "id": "pitch_reversal_nominal_plus_C",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 5.421010862427522e-20
+    },
+    {
+      "id": "pitch_reversal_nominal_minus_A",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "pitch_reversal_nominal_minus_B",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 6.045697661027569e-20
+    },
+    {
+      "id": "pitch_reversal_nominal_minus_C",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 1.3552527156068805e-20
+    },
+    {
+      "id": "pitch_reversal_fast_plus_A",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 9.686687008070294e-10,
+      "max_sampled_step_error": 1.1996104115489029e-19
+    },
+    {
+      "id": "pitch_reversal_fast_plus_B",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 2.1788082449347712e-10,
+      "max_sampled_step_error": 4.348720090762781e-19
+    },
+    {
+      "id": "pitch_reversal_fast_plus_C",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 2.5466988518019207e-09,
+      "max_sampled_step_error": 4.336808689942018e-19
+    },
+    {
+      "id": "pitch_reversal_fast_minus_A",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 5.894435162190348e-09,
+      "max_sampled_step_error": 1.198551620364835e-19
+    },
+    {
+      "id": "pitch_reversal_fast_minus_B",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 5.727542884415016e-10,
+      "max_sampled_step_error": 5.44218668610888e-20
+    },
+    {
+      "id": "pitch_reversal_fast_minus_C",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 1.2187797437945846e-09,
+      "max_sampled_step_error": 2.1726395097072804e-19
+    },
+    {
+      "id": "roll360_nominal_plus_A",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "roll360_nominal_plus_B",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "roll360_nominal_plus_C",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 8.673617379884035e-19
+    },
+    {
+      "id": "roll360_nominal_minus_A",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 1.1858461261560205e-19
+    },
+    {
+      "id": "roll360_nominal_minus_B",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "roll360_nominal_minus_C",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 2.710505431213761e-20
+    },
+    {
+      "id": "roll360_fast_plus_A",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 2.254166430880507e-19
+    },
+    {
+      "id": "roll360_fast_plus_B",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "roll360_fast_plus_C",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 2.168404344971009e-19
+    },
+    {
+      "id": "roll360_fast_minus_A",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 2.405573570202213e-19
+    },
+    {
+      "id": "roll360_fast_minus_B",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "roll360_fast_minus_C",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_sampled_step_error": 2.168404344971009e-19
+    },
+    {
+      "id": "pitch_reversal_fast_plus_C_dt_half",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 5.059064278611913e-12,
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "roll360_fast_plus_C_dt_half",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "power_ledger": true,
+        "energy": true,
+        "cap": true,
+        "aero_wrench": true,
+        "rotor_momentum": true,
+        "actuator_prediction": true,
+        "physical_step_replay": true,
+        "solver_constraints": true
+      },
+      "max_motor_prediction_error_radps": 5.115907697472721e-13,
+      "max_sampled_step_error": 1.0842021724855044e-19
+    }
+  ],
+  "all_audits_passed": true,
+  "steps": [
+    {
+      "matched_physics_samples": 15440,
+      "max_position_difference_m": 0.011091571941833755,
+      "max_attitude_difference_deg": 0.1600783044024132,
+      "max_body_rate_difference_radps": 0.053042280413411885,
+      "id": "pitch_reversal_fast_plus_C",
+      "passed": true
+    },
+    {
+      "matched_physics_samples": 15150,
+      "max_position_difference_m": 0.0005256677722085326,
+      "max_attitude_difference_deg": 0.002740813409005073,
+      "max_body_rate_difference_radps": 0.002873346858891988,
+      "id": "roll360_fast_plus_C",
+      "passed": true
+    }
+  ]
+}

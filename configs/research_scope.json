@@ -1,5 +1,5 @@
 {
-  "updated_local_date": "2026-11-10",
+  "updated_local_date": "2026-11-11",
   "source": "explicit user instruction in this chat",
   "user_requirements": {
     "research_environment": "computer simulation only",
@@ -22,7 +22,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "Position and horizon sensitivity completed:77 static combinations,12 closed-loop runs incl regression and step diagnostic. Inboard placement reduces assembly cost but powered/off traces nearly coincide. Conditional radial-arm obstruction rules out coplanar6cm as a build recommendation. Current inverted force target is zero. Next: equal original-quad/tail comparison with task force demand capable of expressing negative body-z thrust before full trajectory MPC; see docs/geometry_position_report.md",
+  "next_scope": "New actions completed:24 matched A/B/C flights plus2 step checks, covering pitch reversal/braking and signed360roll, two durations each; all passed, no distinct auxiliary thrust benefit, fixed20cm/180deg tail peak0.00360N. Next: shorten action times to locate failure boundaries; then decide task-force/reference improvements, Astra before critical multi-axis architecture decisions. See docs/motion_suite_report.md",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
