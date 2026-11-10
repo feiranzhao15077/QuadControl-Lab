@@ -1,0 +1,285 @@
+{
+  "protocol_id": "powered_fixed_tail_v1",
+  "review": "Astra: fixed geometry; torque direction first, force L1 second, minimal tail thrust third",
+  "baseline_protocol": {
+    "protocol_id": "original_quad_closed_loop_v1",
+    "scope": "original four-rotor closed-loop maneuver baseline; no tail rotor yet",
+    "provenance": "all maneuver times, tolerances, disturbances and thrust policy below are research assumptions",
+    "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
+    "physics_dt_s": 0.001,
+    "control_dt_s": 0.01,
+    "initial_altitude_m": 8,
+    "prehover_s": 1,
+    "boost_s": 1.5,
+    "boost_velocity_mps": 4,
+    "flip_s": 0.65,
+    "inverted_dwell_s": 0.15,
+    "recovery_s": 12,
+    "maneuver_axis": "world +y; continue another180deg after inverted dwell",
+    "motor_lag_s": 0.03,
+    "collective_policy": "during rotation: mg*max(actual_body_z_world_z,0), projected to torque-feasible interval; position loop during prehover, boost and recovery",
+    "max_collective_N": 20,
+    "nominal_feedback": "ideal state; not sensor-based flight",
+    "acceptance": {
+      "final_window_s": 1,
+      "final_position_error_m": 0.5,
+      "final_speed_mps": 0.25,
+      "final_attitude_error_deg": 3,
+      "final_body_rate_radps": 0.2,
+      "inverted_attitude_error_deg": 8,
+      "inverted_rate_radps": 1.0,
+      "max_altitude_loss_m": 5,
+      "ground_z_m": 0
+    },
+    "cases": [
+      {
+        "id": "hover_check",
+        "hover_only": true,
+        "duration_s": 3,
+        "motor_lag_s": 0
+      },
+      {
+        "id": "nominal",
+        "motor_lag_s": 0.03
+      },
+      {
+        "id": "initial_attitude_offset",
+        "motor_lag_s": 0.03,
+        "initial_roll_deg": 5,
+        "initial_pitch_deg": -3
+      },
+      {
+        "id": "motor_lag_60ms",
+        "motor_lag_s": 0.06
+      },
+      {
+        "id": "drag_and_torque_pulse",
+        "motor_lag_s": 0.03,
+        "CdA_m2": 0.04,
+        "angular_damping_Nm_per_radps": 0.002,
+        "torque_pulse_Nm": [
+          0.025,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "long_inversion",
+        "inverted_dwell_s": 0.5,
+        "motor_lag_s": 0.03
+      },
+      {
+        "id": "fast_rotation_stress",
+        "flip_s": 0.25,
+        "motor_lag_s": 0.06,
+        "expected": "stress case; success not presumed"
+      },
+      {
+        "id": "nominal_dt_half",
+        "physics_dt_s": 0.0005,
+        "motor_lag_s": 0.03
+      }
+    ]
+  },
+  "mass_assumptions": {
+    "main_baseline_unchanged": true,
+    "tail_lengths_m": [
+      0.2,
+      0.25,
+      0.3
+    ],
+    "tail_caps_N": [
+      4,
+      8
+    ],
+    "kappa_sensitivity_m": [
+      0.008,
+      0.012,
+      0.014,
+      0.016,
+      0.02
+    ],
+    "motor_shaft_efficiency_range": [
+      0.7,
+      0.9
+    ],
+    "components_mass_g_low_nominal_high": {
+      "motor": [
+        16.4,
+        16.4,
+        16.4
+      ],
+      "prop": [
+        2.5,
+        4,
+        5
+      ],
+      "tilt_servo": [
+        5.4,
+        6,
+        6.6
+      ],
+      "tilt_pivot_bracket": [
+        5,
+        8,
+        12
+      ],
+      "esc": [
+        6.8,
+        6.8,
+        6.8
+      ],
+      "servo_supply": [
+        2,
+        3,
+        5
+      ],
+      "fold_hinge_lock": [
+        4,
+        8,
+        12
+      ],
+      "extension_slide_lock": [
+        5,
+        10,
+        18
+      ],
+      "wire_connectors": [
+        2,
+        4,
+        6
+      ],
+      "tube_at_0p2m": [
+        4,
+        6.5,
+        12
+      ],
+      "active_extra_actuators": [
+        12,
+        22,
+        35
+      ]
+    },
+    "component_fraction_of_tail_length": {
+      "motor": 1,
+      "prop": 1,
+      "tilt_servo": 1,
+      "tilt_pivot_bracket": 1,
+      "esc": 0,
+      "servo_supply": 0,
+      "fold_hinge_lock": 0.1,
+      "extension_slide_lock": 0.35,
+      "wire_connectors": 0.5,
+      "tube_at_0p2m": 0.5,
+      "active_extra_actuators": 0.2
+    },
+    "uniform_components": [
+      "wire_connectors",
+      "tube_at_0p2m"
+    ],
+    "unmodelled_component_self_inertia": true,
+    "tilt_fixed_before_maneuver": true,
+    "no_total_battery_power_cap_available": true,
+    "common_power_ceiling_sensitivity_W": [
+      300,
+      400,
+      500
+    ],
+    "prop_diameter_m": 0.127,
+    "geometry_clearance_allowance_m": 0.01
+  },
+  "cases": [
+    {
+      "id": "off_regression",
+      "tail": {
+        "tail_cap_N": 0
+      }
+    },
+    {
+      "id": "tilt0_nominal",
+      "tail": {
+        "tilt_deg": 0
+      }
+    },
+    {
+      "id": "tilt90_nominal",
+      "tail": {
+        "tilt_deg": 90
+      }
+    },
+    {
+      "id": "tilt180_nominal",
+      "tail": {
+        "tilt_deg": 180
+      }
+    },
+    {
+      "id": "tilt0_main60ms",
+      "motor_lag_s": 0.06,
+      "tail": {
+        "tilt_deg": 0
+      }
+    },
+    {
+      "id": "tilt180_main60ms",
+      "motor_lag_s": 0.06,
+      "tail": {
+        "tilt_deg": 180
+      }
+    },
+    {
+      "id": "tilt180_long",
+      "inverted_dwell_s": 0.5,
+      "tail": {
+        "tilt_deg": 180
+      }
+    },
+    {
+      "id": "tilt180_fast",
+      "flip_s": 0.25,
+      "motor_lag_s": 0.06,
+      "tail": {
+        "tilt_deg": 180
+      }
+    },
+    {
+      "id": "tilt180_tail90ms",
+      "tail": {
+        "tilt_deg": 180,
+        "tail_lag_s": 0.09
+      }
+    },
+    {
+      "id": "tilt180_dt_half",
+      "physics_dt_s": 0.0005,
+      "tail": {
+        "tilt_deg": 180
+      }
+    }
+  ],
+  "tail": {
+    "length_m": 0.2,
+    "tilt_deg": 0,
+    "spin": 1,
+    "kappa_m": 0.012,
+    "tail_cap_N": 4.0,
+    "tail_lag_s": 0.03
+  },
+  "parameters": "research assumptions: fixed angle, cap, kappa and motor lag; mass budget reused, not hardware measurements",
+  "fairness": "same controllers/gains/reference/acceptance and 20N MAIN cap; additional tail actuator has 4N cap, no claim of equal electrical power",
+  "allocation": "maximize lambda in [0,1] with tau=lambda*tau_requested, then minimize |Fx|+|Fz-Fz_requested|, then minimize tail thrust within 1e-9N of optimum",
+  "force_request": "same original mg*max(Rzz,0) maneuver policy; not an inverted height-hold controller",
+  "initial_state": "tail OFF and main hover trim; no free tail pre-spin",
+  "power_policy": "log original four-main Qomega only; tail electrical below first manufacturer row unknown; no total energy/efficiency conclusions",
+  "omitted": "all rotor gyros/spin inertia, aero interference, prop/structure drag, supply limits, tilt motion, moving structure and sensor errors",
+  "validation": {
+    "off_max_state_difference": 1e-08,
+    "dt_max_position_m": 0.03,
+    "dt_max_attitude_deg": 0.3,
+    "dt_max_rate_radps": 0.1
+  },
+  "sources": [
+    "https://docs.px4.io/v1.14/en/concept/control_allocation",
+    "https://docs.scipy.org/doc/scipy/reference/optimize.linprog-highs.html"
+  ]
+}

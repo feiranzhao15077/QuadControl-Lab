@@ -1,0 +1,171 @@
+{
+  "tests": "5 powered invariants +9 existing tests passed",
+  "audits": [
+    {
+      "id": "off_regression",
+      "checks": {
+        "finite": true,
+        "same_clock": true,
+        "tail_bounds": true,
+        "speed_lag": true,
+        "speed_to_thrust": true,
+        "total_torque": true,
+        "total_Fz": true,
+        "main_speed_limits": true,
+        "main_command_cap": true
+      }
+    },
+    {
+      "id": "tilt0_nominal",
+      "checks": {
+        "finite": true,
+        "same_clock": true,
+        "tail_bounds": true,
+        "speed_lag": true,
+        "speed_to_thrust": true,
+        "total_torque": true,
+        "total_Fz": true,
+        "main_speed_limits": true,
+        "main_command_cap": true,
+        "command_torque_residual": true
+      }
+    },
+    {
+      "id": "tilt90_nominal",
+      "checks": {
+        "finite": true,
+        "same_clock": true,
+        "tail_bounds": true,
+        "speed_lag": true,
+        "speed_to_thrust": true,
+        "total_torque": true,
+        "total_Fz": true,
+        "main_speed_limits": true,
+        "main_command_cap": true,
+        "command_torque_residual": true
+      }
+    },
+    {
+      "id": "tilt180_nominal",
+      "checks": {
+        "finite": true,
+        "same_clock": true,
+        "tail_bounds": true,
+        "speed_lag": true,
+        "speed_to_thrust": true,
+        "total_torque": true,
+        "total_Fz": true,
+        "main_speed_limits": true,
+        "main_command_cap": true,
+        "command_torque_residual": true
+      }
+    },
+    {
+      "id": "tilt0_main60ms",
+      "checks": {
+        "finite": true,
+        "same_clock": true,
+        "tail_bounds": true,
+        "speed_lag": true,
+        "speed_to_thrust": true,
+        "total_torque": true,
+        "total_Fz": true,
+        "main_speed_limits": true,
+        "main_command_cap": true,
+        "command_torque_residual": true
+      }
+    },
+    {
+      "id": "tilt180_main60ms",
+      "checks": {
+        "finite": true,
+        "same_clock": true,
+        "tail_bounds": true,
+        "speed_lag": true,
+        "speed_to_thrust": true,
+        "total_torque": true,
+        "total_Fz": true,
+        "main_speed_limits": true,
+        "main_command_cap": true,
+        "command_torque_residual": true
+      }
+    },
+    {
+      "id": "tilt180_long",
+      "checks": {
+        "finite": true,
+        "same_clock": true,
+        "tail_bounds": true,
+        "speed_lag": true,
+        "speed_to_thrust": true,
+        "total_torque": true,
+        "total_Fz": true,
+        "main_speed_limits": true,
+        "main_command_cap": true,
+        "command_torque_residual": true
+      }
+    },
+    {
+      "id": "tilt180_fast",
+      "checks": {
+        "finite": true,
+        "same_clock": true,
+        "tail_bounds": true,
+        "speed_lag": true,
+        "speed_to_thrust": true,
+        "total_torque": true,
+        "total_Fz": true,
+        "main_speed_limits": true,
+        "main_command_cap": true,
+        "command_torque_residual": true
+      }
+    },
+    {
+      "id": "tilt180_tail90ms",
+      "checks": {
+        "finite": true,
+        "same_clock": true,
+        "tail_bounds": true,
+        "speed_lag": true,
+        "speed_to_thrust": true,
+        "total_torque": true,
+        "total_Fz": true,
+        "main_speed_limits": true,
+        "main_command_cap": true,
+        "command_torque_residual": true
+      }
+    },
+    {
+      "id": "tilt180_dt_half",
+      "checks": {
+        "finite": true,
+        "same_clock": true,
+        "tail_bounds": true,
+        "speed_lag": true,
+        "speed_to_thrust": true,
+        "total_torque": true,
+        "total_Fz": true,
+        "main_speed_limits": true,
+        "main_command_cap": true,
+        "command_torque_residual": true
+      }
+    }
+  ],
+  "all_trace_checks": true,
+  "tail_off_regression": {
+    "matched_physics_samples": 15950,
+    "max_position_difference_m": 0.0,
+    "max_attitude_difference_deg": 0.0,
+    "max_body_rate_difference_radps": 0.0,
+    "all_samples_equal": true,
+    "max_state_difference": 0.0,
+    "passed": true
+  },
+  "dt_half": {
+    "matched_physics_samples": 15950,
+    "max_position_difference_m": 0.010278549455715952,
+    "max_attitude_difference_deg": 0.10332625983985573,
+    "max_body_rate_difference_radps": 0.020552603399930803,
+    "passed": true
+  }
+}

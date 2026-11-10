@@ -1,0 +1,72 @@
+[
+  {
+    "id": "tilt180_all60ms",
+    "passed": false,
+    "failed_checks": [
+      "inverted_rate"
+    ],
+    "height_loss_m": 2.6729623681203982,
+    "inverted_error_deg": 4.950492248881947,
+    "inverted_rate_radps": 1.3604474118831518,
+    "tail_peak_N": 1.709884938128068,
+    "audit": {
+      "finite": true,
+      "same_clock": true,
+      "tail_lag": true,
+      "bounds": true,
+      "thrust_law": true,
+      "moment_sum": true
+    }
+  },
+  {
+    "id": "tilt180_kappa008",
+    "passed": true,
+    "failed_checks": [],
+    "height_loss_m": 2.2736262275633354,
+    "inverted_error_deg": 2.572182048888004,
+    "inverted_rate_radps": 0.7151082131711639,
+    "tail_peak_N": 1.4433986136780381,
+    "audit": {
+      "finite": true,
+      "same_clock": true,
+      "tail_lag": true,
+      "bounds": true,
+      "thrust_law": true,
+      "moment_sum": true
+    }
+  },
+  {
+    "id": "tilt180_kappa020",
+    "passed": true,
+    "failed_checks": [],
+    "height_loss_m": 2.3002640427750025,
+    "inverted_error_deg": 3.1163247380620858,
+    "inverted_rate_radps": 0.7292106112248364,
+    "tail_peak_N": 2.1450356191835556,
+    "audit": {
+      "finite": true,
+      "same_clock": true,
+      "tail_lag": true,
+      "bounds": true,
+      "thrust_law": true,
+      "moment_sum": true
+    }
+  },
+  {
+    "id": "tilt180_cap1N",
+    "passed": true,
+    "failed_checks": [],
+    "height_loss_m": 2.50689737586516,
+    "inverted_error_deg": 2.6224850982191317,
+    "inverted_rate_radps": 0.7091430522721646,
+    "tail_peak_N": 0.9991623639894185,
+    "audit": {
+      "finite": true,
+      "same_clock": true,
+      "tail_lag": true,
+      "bounds": true,
+      "thrust_law": true,
+      "moment_sum": true
+    }
+  }
+]

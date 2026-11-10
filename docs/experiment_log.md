@@ -1,5 +1,15 @@
 # 实验与失败记录
 
+## 🧪 固定方向尾桨工作组
+
+Astra审查后新增有界三阶段分配，物理仍由原Python模型提供。`runs/powered_fixed_tail_v1` 保存10项预声明运行，6项通过、4项失败；通过数包含尾桨关闭回归与步长诊断，不是成功率。失败包括0°主电机60ms倒置角速度超限、180°长倒置触地、180°快速翻转跟踪失败、180°尾电机90ms姿态及角速度超限。
+
+看见首批结果后声明 `runs/powered_fixed_tail_sensitivity_v1` 的4项：κ=0.008/0.020m和1N上限例通过，主尾均60ms例角速度超限。没有调增益或阈值。全部14项条件、状态、主尾实际/命令推力、结果和源码快照保留；没有求解失败。
+
+5项新增测试和原9项测试通过；尾桨关闭回归逐位一致；0.5ms步长诊断通过。正式分析在 `runs/powered_fixed_tail_analysis_v2`；v1保留初始纵轴显示过宽的图及代码，v2仅改善图中局部时段的纵轴范围，没有重跑物理。补充验证和下向推进冲量在 `runs/powered_fixed_tail_sensitivity_analysis_v1`。
+
+图表来自实际数据。原功率/能量列仅为四主桨，不能冒充尾桨工作时全机电能；尾桨低推力区电输入未知，本轮不作节能结论。详见 `docs/powered_fixed_tail_report.md`。
+
 ## 🧪 闭环与尾桨关闭补充登记
 
 原四旋翼闭环基准见 `runs/baseline_closed_loop_dev_v1`、`baseline_closed_loop_coverage_v1`、`baseline_closed_loop_dt_half_v1`；包括原机名义动作及三项压力失败，完整报告见 `docs/closed_loop_baseline_report.md`。

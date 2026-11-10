@@ -1,0 +1,13 @@
+{
+  "all_checks_passed": true,
+  "mechanism": {
+    "off_regression": {
+      "downward_actuator_impulse_Ns": 0.9370363739435145,
+      "definition": "integral max(-world_vertical_ACTUATOR_force,0) over 2.5<=t<3.95; gravity excluded"
+    },
+    "tilt180_nominal": {
+      "downward_actuator_impulse_Ns": 0.5113348906100118,
+      "definition": "integral max(-world_vertical_ACTUATOR_force,0) over 2.5<=t<3.95; gravity excluded"
+    }
+  }
+}

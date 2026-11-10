@@ -1,0 +1,148 @@
+[
+  {
+    "id": "off_regression",
+    "passed": true,
+    "abort": null,
+    "failed_checks": [],
+    "altitude_loss_m": 3.1371750033357824,
+    "inverted_error_deg": 2.1268397747489485,
+    "inverted_rate_radps": 0.6934195813368967,
+    "final_position_m": 0.36936980800126534,
+    "tail_peak_N": 0.0,
+    "tail_impulse_Ns": 0.0,
+    "scaled_cycles": 0
+  },
+  {
+    "id": "tilt0_nominal",
+    "passed": true,
+    "abort": null,
+    "failed_checks": [],
+    "altitude_loss_m": 3.137095577613662,
+    "inverted_error_deg": 2.1233709247713013,
+    "inverted_rate_radps": 0.693114177731741,
+    "final_position_m": 0.3695518287115193,
+    "tail_peak_N": 0.0,
+    "tail_impulse_Ns": 0.0,
+    "scaled_cycles": 0
+  },
+  {
+    "id": "tilt90_nominal",
+    "passed": true,
+    "abort": null,
+    "failed_checks": [],
+    "altitude_loss_m": 3.137095577613656,
+    "inverted_error_deg": 2.1233709247713013,
+    "inverted_rate_radps": 0.693114177731736,
+    "final_position_m": 0.36955182871151887,
+    "tail_peak_N": 0.0,
+    "tail_impulse_Ns": 0.0,
+    "scaled_cycles": 0
+  },
+  {
+    "id": "tilt180_nominal",
+    "passed": true,
+    "abort": null,
+    "failed_checks": [],
+    "altitude_loss_m": 2.269499277990035,
+    "inverted_error_deg": 2.585205121234493,
+    "inverted_rate_radps": 0.7131849359826088,
+    "final_position_m": 0.3413974206014163,
+    "tail_peak_N": 1.6708733019964663,
+    "tail_impulse_Ns": 0.3477946125739011,
+    "scaled_cycles": 0
+  },
+  {
+    "id": "tilt0_main60ms",
+    "passed": false,
+    "abort": null,
+    "failed_checks": [
+      "inverted_rate"
+    ],
+    "altitude_loss_m": 3.597067215884449,
+    "inverted_error_deg": 3.9005660420184682,
+    "inverted_rate_radps": 1.2003295015805426,
+    "final_position_m": 0.42864748796587987,
+    "tail_peak_N": 0.0,
+    "tail_impulse_Ns": 0.0,
+    "scaled_cycles": 0
+  },
+  {
+    "id": "tilt180_main60ms",
+    "passed": true,
+    "abort": null,
+    "failed_checks": [],
+    "altitude_loss_m": 2.625602374928407,
+    "inverted_error_deg": 3.3514901866686335,
+    "inverted_rate_radps": 0.919620557005662,
+    "final_position_m": 0.411200328921855,
+    "tail_peak_N": 1.8432144033801792,
+    "tail_impulse_Ns": 0.5723768856334166,
+    "scaled_cycles": 0
+  },
+  {
+    "id": "tilt180_long",
+    "passed": false,
+    "abort": "ground_plane_reached",
+    "failed_checks": [
+      "completed",
+      "recovered_position",
+      "recovered_speed",
+      "recovered_attitude",
+      "recovered_rate",
+      "altitude_budget"
+    ],
+    "altitude_loss_m": 8.00006812833387,
+    "inverted_error_deg": 2.585205121234493,
+    "inverted_rate_radps": 0.7131849359826088,
+    "final_position_m": null,
+    "tail_peak_N": 1.6708733019964663,
+    "tail_impulse_Ns": 0.34880815186053626,
+    "scaled_cycles": 0
+  },
+  {
+    "id": "tilt180_fast",
+    "passed": false,
+    "abort": null,
+    "failed_checks": [
+      "recovered_speed",
+      "inverted_attitude",
+      "inverted_rate"
+    ],
+    "altitude_loss_m": 0.8134573590278746,
+    "inverted_error_deg": 64.67753491698673,
+    "inverted_rate_radps": 13.871989217420536,
+    "final_position_m": 0.39670656358982415,
+    "tail_peak_N": 3.886869986585572,
+    "tail_impulse_Ns": 1.0255769933902483,
+    "scaled_cycles": 17
+  },
+  {
+    "id": "tilt180_tail90ms",
+    "passed": false,
+    "abort": null,
+    "failed_checks": [
+      "inverted_attitude",
+      "inverted_rate"
+    ],
+    "altitude_loss_m": 2.5335953344331035,
+    "inverted_error_deg": 9.050061013283038,
+    "inverted_rate_radps": 1.4367262727886758,
+    "final_position_m": 0.2712125684999907,
+    "tail_peak_N": 1.433660414673715,
+    "tail_impulse_Ns": 0.32159726589233334,
+    "scaled_cycles": 0
+  },
+  {
+    "id": "tilt180_dt_half",
+    "passed": true,
+    "abort": null,
+    "failed_checks": [],
+    "altitude_loss_m": 2.272987745565982,
+    "inverted_error_deg": 2.625151543052746,
+    "inverted_rate_radps": 0.7295285633289822,
+    "final_position_m": 0.342503230090892,
+    "tail_peak_N": 1.6817938720966314,
+    "tail_impulse_Ns": 0.350322030642243,
+    "scaled_cycles": 0
+  }
+]
