@@ -1,0 +1,16 @@
+{
+  "protocol_id": "motion_boundary_v1",
+  "date": "2026-11-11",
+  "batches": [
+    {
+      "protocol": "configs/motion_boundary_pitch_reversal.json",
+      "out": "runs/motion_boundary_pitch_reversal_v1"
+    },
+    {
+      "protocol": "configs/motion_boundary_roll360.json",
+      "out": "runs/motion_boundary_roll360_v1"
+    }
+  ],
+  "selection": "positive direction only, three matched vehicles; previous two-direction tests retained as context",
+  "adaptation": "If a passing/failing interval is found, report sampled interval without claiming monotonicity or a mathematical optimum. Select at most one close A/C discrepancy for half-step checks; add B only if needed (already present in screen). No threshold changes."
+}

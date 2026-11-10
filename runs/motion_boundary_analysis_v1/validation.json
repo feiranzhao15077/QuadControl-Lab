@@ -1,0 +1,245 @@
+{
+  "audits": [
+    {
+      "id": "pitch_reversal_medium_A",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true
+      },
+      "max_motor_error_radps": 2.5040662876563147e-09,
+      "max_step_error": 9.597412687983257e-19
+    },
+    {
+      "id": "pitch_reversal_medium_B",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true
+      },
+      "max_motor_error_radps": 2.470187610015273e-09,
+      "max_step_error": 0.0
+    },
+    {
+      "id": "pitch_reversal_medium_C",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true
+      },
+      "max_motor_error_radps": 6.027960353094386e-09,
+      "max_step_error": 0.0
+    },
+    {
+      "id": "pitch_reversal_hard_A",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true
+      },
+      "max_motor_error_radps": 3.410605131648481e-13,
+      "max_step_error": 0.0
+    },
+    {
+      "id": "pitch_reversal_hard_B",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true
+      },
+      "max_motor_error_radps": 3.410605131648481e-13,
+      "max_step_error": 0.0
+    },
+    {
+      "id": "pitch_reversal_hard_C",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true
+      },
+      "max_motor_error_radps": 3.694822225952521e-13,
+      "max_step_error": 0.0
+    },
+    {
+      "id": "roll360_medium_A",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true
+      },
+      "max_motor_error_radps": 3.410605131648481e-13,
+      "max_step_error": 1.7957098481791167e-19
+    },
+    {
+      "id": "roll360_medium_B",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true
+      },
+      "max_motor_error_radps": 3.410605131648481e-13,
+      "max_step_error": 2.168404344971009e-19
+    },
+    {
+      "id": "roll360_medium_C",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true
+      },
+      "max_motor_error_radps": 3.410605131648481e-13,
+      "max_step_error": 1.734723475976807e-18
+    },
+    {
+      "id": "roll360_hard_A",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true
+      },
+      "max_motor_error_radps": 1.1959855328314006e-10,
+      "max_step_error": 9.75781955236954e-19
+    },
+    {
+      "id": "roll360_hard_B",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true
+      },
+      "max_motor_error_radps": 3.410605131648481e-13,
+      "max_step_error": 0.0
+    },
+    {
+      "id": "roll360_hard_C",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true
+      },
+      "max_motor_error_radps": 6.821210263296962e-13,
+      "max_step_error": 0.0
+    },
+    {
+      "id": "roll360_hard_A_dt_half",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true
+      },
+      "max_motor_error_radps": 7.389644451905042e-13,
+      "max_step_error": 4.336808689942018e-19
+    },
+    {
+      "id": "roll360_hard_C_dt_half",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true
+      },
+      "max_motor_error_radps": 7.958078640513122e-13,
+      "max_step_error": 0.0
+    },
+    {
+      "id": "roll360_hard_B_dt_half",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true
+      },
+      "max_motor_error_radps": 8.526512829121202e-13,
+      "max_step_error": 0.0
+    }
+  ],
+  "all_passed": true
+}

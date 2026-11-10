@@ -1,0 +1,44 @@
+[
+  {
+    "kind": "pitch_reversal",
+    "vehicle": "A",
+    "shortest_tested_pass_s": 0.94,
+    "longest_tested_fail_s": 0.76,
+    "interpretation": "sampled split only; not a proven monotonic or physical optimum"
+  },
+  {
+    "kind": "pitch_reversal",
+    "vehicle": "B",
+    "shortest_tested_pass_s": 0.94,
+    "longest_tested_fail_s": 0.76,
+    "interpretation": "sampled split only; not a proven monotonic or physical optimum"
+  },
+  {
+    "kind": "pitch_reversal",
+    "vehicle": "C",
+    "shortest_tested_pass_s": 0.94,
+    "longest_tested_fail_s": 0.76,
+    "interpretation": "sampled split only; not a proven monotonic or physical optimum"
+  },
+  {
+    "kind": "roll360",
+    "vehicle": "A",
+    "shortest_tested_pass_s": 0.45,
+    "longest_tested_fail_s": 0.3,
+    "interpretation": "sampled split only; not a proven monotonic or physical optimum"
+  },
+  {
+    "kind": "roll360",
+    "vehicle": "B",
+    "shortest_tested_pass_s": 0.45,
+    "longest_tested_fail_s": 0.3,
+    "interpretation": "sampled split only; not a proven monotonic or physical optimum"
+  },
+  {
+    "kind": "roll360",
+    "vehicle": "C",
+    "shortest_tested_pass_s": 0.45,
+    "longest_tested_fail_s": 0.3,
+    "interpretation": "sampled split only; not a proven monotonic or physical optimum"
+  }
+]
