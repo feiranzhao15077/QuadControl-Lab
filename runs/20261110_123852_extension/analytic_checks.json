@@ -1,0 +1,12 @@
+[
+  {
+    "name": "nominal",
+    "analytic_pitch_error": 2.220446049250313e-16,
+    "constraint_error": 0.17677669529663698
+  },
+  {
+    "name": "light_probe",
+    "analytic_pitch_error": 0.0,
+    "constraint_error": 0.17677669529663675
+  }
+]

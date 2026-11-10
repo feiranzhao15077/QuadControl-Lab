@@ -1,0 +1,434 @@
+[
+  {
+    "name": "baseline",
+    "alpha_deg": 0,
+    "direction": "positive",
+    "feasible": true,
+    "thrusts_N": [
+      0.0,
+      0.0,
+      4.903325,
+      4.903325,
+      0.0
+    ],
+    "pitch_torque_Nm": 1.7335871789307638,
+    "pitch_accel_rad_s2": 236.28977318559623,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 138.6869743144611,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "baseline",
+    "alpha_deg": 0,
+    "direction": "negative",
+    "feasible": true,
+    "thrusts_N": [
+      4.903325,
+      4.903325,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pitch_torque_Nm": -1.7335871789307638,
+    "pitch_accel_rad_s2": -236.28977318559623,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 138.6869743144611,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "baseline",
+    "alpha_deg": 90,
+    "direction": "positive",
+    "feasible": true,
+    "thrusts_N": [
+      0.0,
+      0.0,
+      4.903325,
+      4.903325,
+      0.0
+    ],
+    "pitch_torque_Nm": 1.7335871789307638,
+    "pitch_accel_rad_s2": 236.28977318559623,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 138.6869743144611,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "baseline",
+    "alpha_deg": 90,
+    "direction": "negative",
+    "feasible": true,
+    "thrusts_N": [
+      4.903325,
+      4.903325,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pitch_torque_Nm": -1.7335871789307638,
+    "pitch_accel_rad_s2": -236.28977318559623,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 138.6869743144611,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "baseline",
+    "alpha_deg": 180,
+    "direction": "positive",
+    "feasible": true,
+    "thrusts_N": [
+      0.0,
+      0.0,
+      4.903325,
+      4.903325,
+      0.0
+    ],
+    "pitch_torque_Nm": 1.7335871789307638,
+    "pitch_accel_rad_s2": 236.28977318559623,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 138.6869743144611,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "baseline",
+    "alpha_deg": 180,
+    "direction": "negative",
+    "feasible": true,
+    "thrusts_N": [
+      4.903325,
+      4.903325,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pitch_torque_Nm": -1.7335871789307638,
+    "pitch_accel_rad_s2": -236.28977318559623,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 138.6869743144611,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "baseline",
+    "alpha_deg": 270,
+    "direction": "positive",
+    "feasible": true,
+    "thrusts_N": [
+      0.0,
+      0.0,
+      4.903325,
+      4.903325,
+      0.0
+    ],
+    "pitch_torque_Nm": 1.7335871789307638,
+    "pitch_accel_rad_s2": 236.28977318559623,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 138.6869743144611,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "baseline",
+    "alpha_deg": 270,
+    "direction": "negative",
+    "feasible": true,
+    "thrusts_N": [
+      4.903325,
+      4.903325,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pitch_torque_Nm": -1.7335871789307638,
+    "pitch_accel_rad_s2": -236.28977318559623,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 138.6869743144611,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "nominal",
+    "alpha_deg": 0,
+    "direction": "positive",
+    "feasible": true,
+    "thrusts_N": [
+      0.0,
+      0.0,
+      5.638823749999999,
+      5.638823749999999,
+      -0.0
+    ],
+    "pitch_torque_Nm": 1.5560034995203782,
+    "pitch_accel_rad_s2": 76.63133266838943,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 171.0339925888387,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "nominal",
+    "alpha_deg": 0,
+    "direction": "negative",
+    "feasible": true,
+    "thrusts_N": [
+      5.638823749999999,
+      5.638823749999999,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pitch_torque_Nm": -2.4312470120203784,
+    "pitch_accel_rad_s2": -119.73604084733064,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 171.0339925888387,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "nominal",
+    "alpha_deg": 90,
+    "direction": "positive",
+    "feasible": true,
+    "thrusts_N": [
+      0.0,
+      0.0,
+      5.638823749999999,
+      5.638823749999999,
+      0.0
+    ],
+    "pitch_torque_Nm": 1.5560034995203782,
+    "pitch_accel_rad_s2": 76.63133266838943,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 171.0339925888387,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "nominal",
+    "alpha_deg": 90,
+    "direction": "negative",
+    "feasible": true,
+    "thrusts_N": [
+      5.638823749999999,
+      5.638823749999999,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pitch_torque_Nm": -2.4312470120203784,
+    "pitch_accel_rad_s2": -119.73604084733064,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 171.0339925888387,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "nominal",
+    "alpha_deg": 180,
+    "direction": "positive",
+    "feasible": true,
+    "thrusts_N": [
+      0.0,
+      0.0,
+      5.638823749999999,
+      5.638823749999999,
+      0.0
+    ],
+    "pitch_torque_Nm": 1.5560034995203782,
+    "pitch_accel_rad_s2": 76.63133266838943,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 171.0339925888387,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "nominal",
+    "alpha_deg": 180,
+    "direction": "negative",
+    "feasible": true,
+    "thrusts_N": [
+      5.638823749999999,
+      7.638823749999999,
+      0.0,
+      1.9999999999999996,
+      4.0
+    ],
+    "pitch_torque_Nm": -3.8312470120203788,
+    "pitch_accel_rad_s2": -188.6843856092893,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 289.51091620521413,
+    "constraint_residual": 1.7763568394002505e-15
+  },
+  {
+    "name": "nominal",
+    "alpha_deg": 270,
+    "direction": "positive",
+    "feasible": true,
+    "thrusts_N": [
+      0.0,
+      0.0,
+      5.638823749999999,
+      5.638823749999999,
+      0.0
+    ],
+    "pitch_torque_Nm": 1.5560034995203782,
+    "pitch_accel_rad_s2": 76.63133266838943,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 171.0339925888387,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "nominal",
+    "alpha_deg": 270,
+    "direction": "negative",
+    "feasible": true,
+    "thrusts_N": [
+      5.638823749999999,
+      5.638823749999999,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pitch_torque_Nm": -2.4312470120203784,
+    "pitch_accel_rad_s2": -119.73604084733064,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 171.0339925888387,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "light_probe",
+    "alpha_deg": 0,
+    "direction": "positive",
+    "feasible": true,
+    "thrusts_N": [
+      0.0,
+      0.0,
+      5.025908124999999,
+      5.025908124999999,
+      -0.0
+    ],
+    "pitch_torque_Nm": 1.7144094646540327,
+    "pitch_accel_rad_s2": 188.4577252780611,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 143.92010642843348,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "light_probe",
+    "alpha_deg": 0,
+    "direction": "negative",
+    "feasible": true,
+    "thrusts_N": [
+      5.025908124999999,
+      5.025908124999999,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pitch_torque_Nm": -1.8394442521540326,
+    "pitch_accel_rad_s2": -202.2022665435463,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 143.92010642843348,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "light_probe",
+    "alpha_deg": 90,
+    "direction": "positive",
+    "feasible": true,
+    "thrusts_N": [
+      0.0,
+      0.0,
+      5.025908124999999,
+      5.025908124999999,
+      0.0
+    ],
+    "pitch_torque_Nm": 1.7144094646540327,
+    "pitch_accel_rad_s2": 188.4577252780611,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 143.92010642843348,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "light_probe",
+    "alpha_deg": 90,
+    "direction": "negative",
+    "feasible": true,
+    "thrusts_N": [
+      5.025908124999999,
+      5.025908124999999,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pitch_torque_Nm": -1.8394442521540326,
+    "pitch_accel_rad_s2": -202.2022665435463,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 143.92010642843348,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "light_probe",
+    "alpha_deg": 180,
+    "direction": "positive",
+    "feasible": true,
+    "thrusts_N": [
+      0.0,
+      0.0,
+      5.025908124999999,
+      5.025908124999999,
+      0.0
+    ],
+    "pitch_torque_Nm": 1.7144094646540327,
+    "pitch_accel_rad_s2": 188.4577252780611,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 143.92010642843348,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "light_probe",
+    "alpha_deg": 180,
+    "direction": "negative",
+    "feasible": true,
+    "thrusts_N": [
+      5.025908124999999,
+      7.025908124999999,
+      0.0,
+      2.0000000000000004,
+      4.0
+    ],
+    "pitch_torque_Nm": -3.0394442521540324,
+    "pitch_accel_rad_s2": -334.1131518928115,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 260.0556231196595,
+    "constraint_residual": 1.3877787807814457e-17
+  },
+  {
+    "name": "light_probe",
+    "alpha_deg": 270,
+    "direction": "positive",
+    "feasible": true,
+    "thrusts_N": [
+      0.0,
+      0.0,
+      5.025908124999999,
+      5.025908124999999,
+      0.0
+    ],
+    "pitch_torque_Nm": 1.7144094646540327,
+    "pitch_accel_rad_s2": 188.4577252780611,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 143.92010642843348,
+    "constraint_residual": 0.0
+  },
+  {
+    "name": "light_probe",
+    "alpha_deg": 270,
+    "direction": "negative",
+    "feasible": true,
+    "thrusts_N": [
+      5.025908124999999,
+      5.025908124999999,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pitch_torque_Nm": -1.8394442521540326,
+    "pitch_accel_rad_s2": -202.2022665435463,
+    "Fx_N": 0.0,
+    "shaft_proxy_W": 143.92010642843348,
+    "constraint_residual": 0.0
+  }
+]

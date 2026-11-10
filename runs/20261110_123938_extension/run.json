@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "parent": "E:\\Quadcontrol\\research\\tail_auxiliary_rotor\\runs\\20261110_123637",
+  "scope": "targeted fixed alpha180 / compensation follow-up",
+  "extension.py_sha256": "bc65cf0fb0e4b64465b91d4e541507c975b6a88403f203e71ec129f1a5d3c36f",
+  "stage1.py_sha256": "86d952784f3bdeb671fea2e9028b84e9c2acc9339736becb44d59adf1b46b151",
+  "stage1.json_sha256": "08038ba1c4d4dc9181cb83b38883b26e5e1231efb7a0e77463e8eb530d30818d",
+  "result": {
+    "dynamic_cases": 12,
+    "dynamic_passes": 4,
+    "hover_cases": 34,
+    "derived_flip_cases": 560
+  }
+}

@@ -1,0 +1,106 @@
+# =============================================================================
+# QuadControl Lab v2.0 - Simulation / Numerical Parameter Set
+# -----------------------------------------------------------------------------
+# Separation of concerns (Phase 1 lead instruction):
+#   configs/quad_params.yaml       -> PHYSICAL facts about the vehicle
+#   configs/simulation_params.yaml -> NUMERICAL METHOD choices (this file)
+#
+# Rationale: a step size is not a property of the aircraft. Mixing the two makes
+# it impossible to tell "the model changed" from "the solver changed", and it
+# would let a numerical tweak silently invalidate recorded physical baselines.
+#
+# STATUS: BASELINE  (N-6 裁决 / D-026)
+#   The values below are the *baseline* numerical configuration: engineering
+#   defaults chosen by the implementation assistant, not measurements and not
+#   physics. The project lead ruled that this file RETAINS the baseline
+#   designation rather than being treated as throwaway provisional values, so
+#   recorded experiments may cite it by `meta.baseline_id`.
+#   They are NOT marked `null`, because unlike physical parameters a numerical
+#   method must be pinned for results to be reproducible at all.
+#   Any change to a value below MUST bump `meta.baseline_id`
+#   (docs/parameter_management.md SEP-3).
+#
+# Keys are deliberately FLAT so that they map one-to-one onto the fields of
+# `core.params.schema.SimulationParams` (no second naming layer).
+#
+# UNIT POLICY: SI, unit suffix in the key name (same policy as quad_params.yaml).
+# =============================================================================
+
+meta:
+  schema_version: "1.0.0"
+  status: baseline               # baseline | superseded   (N-6 裁决 / D-026)
+  baseline_id: "sim-baseline-1"  # FROZEN identifier. Recorded experiments reference this id
+                                 # together with the file hash (SEP-3). Any value change
+                                 # below MUST bump this id, so old results stay traceable.
+  confirmed_by: null             # TODO(lead): not required for baseline operation
+  confirmed_at: null             # TODO(lead)
+  policy_ref: docs/parameter_management.md
+  theory_ref: docs/theory/assumption.md
+  separation_decision: D-023     # FROZEN: this file and quad_params.yaml must stay
+                                 # separate, with non-overlapping key spaces.
+                                 # Enforced by check V14 (SEP-1..SEP-4).
+                                 # NEVER add a physical quantity (mass, inertia,
+                                 # gravity, coefficients, arm length, omega limits)
+                                 # to this file, and never add a numerical method
+                                 # key (dt_*, integrator_*, random_seed,
+                                 # float_dtype, log_*) to quad_params.yaml.
+
+  # Baseline values retained by ruling, but still open to later revision. Changing
+  # any of them means publishing a NEW baseline (bump baseline_id), not editing
+  # this one in place.
+  baseline_revision_notes:
+    - "dt_physics_s: 1 kHz chosen for RK4 stability margin; revisit after the M-20/M-22 convergence study"
+    - "control_rate_hz: 100 Hz assumed; must match the controller implementation in Phase 2"
+    - "log_fields: logging schema may change once the state container exists"
+    - "duration_s: default scenario length only, not a claim about physics"
+
+# -----------------------------------------------------------------------------
+# Time discretisation
+# -----------------------------------------------------------------------------
+dt_physics_s: 0.001              # 1 kHz physics step. RK4 truncation error ~ dt^5;
+                                 # provisional pending the order-of-accuracy study (M-20).
+control_rate_hz: 100.0           # outer control update rate. Implies 10 physics
+                                 # substeps per control step; the substep count is
+                                 # DERIVED (1/(dt*rate)) and is NOT stored here.
+duration_s: 10.0                 # default scenario horizon. max_steps is DERIVED
+                                 # (duration_s / dt_physics_s) and is NOT stored here.
+                                 # Wall-clock time must never influence results.
+
+# -----------------------------------------------------------------------------
+# Integrator
+# -----------------------------------------------------------------------------
+integrator_method: rk4           # euler | rk4   (see docs/validation_plan.md M-20)
+integrator_fixed_step: true      # variable-step solvers are NOT part of v1
+renormalise_quaternion: true     # q <- q/||q|| after every step. Required because the
+                                 # 13-dim state carries one redundant DOF on S^3
+                                 # (docs/theory/state_definition.md §2).
+quaternion_norm_warn_threshold: 1.0e-10
+                                 # warn when | ||q|| - 1 | exceeds this BEFORE
+                                 # renormalisation; monitors numerical drift (M-06).
+
+# -----------------------------------------------------------------------------
+# Floating point
+# -----------------------------------------------------------------------------
+float_dtype: float64             # never float32: accumulation error over 1e4+ steps
+
+# -----------------------------------------------------------------------------
+# Determinism
+# -----------------------------------------------------------------------------
+random_seed: 0                   # single explicit seed source; no global RNG state
+forbid_wall_clock: true          # simulation time = step_index * dt_physics_s only.
+                                 # Any use of wall-clock time in a result path is a bug.
+
+# -----------------------------------------------------------------------------
+# Logging / recording
+# -----------------------------------------------------------------------------
+log_rate_hz: 100.0               # recording rate; must not exceed 1/dt_physics_s
+log_fields:                      # PROVISIONAL schema, subject to lead confirmation
+  - time_s
+  - p_w_m                        # position, World ENU
+  - v_w_mps                      # velocity, World ENU
+  - q_wb                         # attitude quaternion [w,x,y,z], body -> world
+  - omega_b_radps                # angular velocity, Body FLU
+  - thrust_cmd_N                 # commanded collective thrust
+  - torque_cmd_b_Nm              # commanded body torque [x,y,z]
+  - rotor_cmd                    # per-rotor normalised command
+  - saturation_flag              # whether any actuator limit was active

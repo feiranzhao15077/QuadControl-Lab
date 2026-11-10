@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "parent": "E:\\Quadcontrol\\research\\tail_auxiliary_rotor\\runs\\20261110_123637",
+  "scope": "targeted fixed alpha180 / compensation follow-up",
+  "extension.py_sha256": "b069fb41e07ec23afb4ce6fbfde80e80b0825a84e5210f8c15bf67b9d907cfc9",
+  "stage1.py_sha256": "86d952784f3bdeb671fea2e9028b84e9c2acc9339736becb44d59adf1b46b151",
+  "stage1.json_sha256": "08038ba1c4d4dc9181cb83b38883b26e5e1231efb7a0e77463e8eb530d30818d"
+}

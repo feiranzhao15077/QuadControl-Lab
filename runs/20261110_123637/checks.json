@@ -1,0 +1,9 @@
+{
+  "freefall_z_error_m": 6.106226635438361e-16,
+  "hover_wrench_error": 1.7763568394002505e-15,
+  "baseline_pitch_acceleration_formula_error": 0.0,
+  "all_lp_constraints_max_residual": 1.7763568394002505e-15,
+  "same_commands_dt_halving_state_max_abs": 1.1903278362979108e-09,
+  "inverted_feasible_count": 0,
+  "passed": true
+}

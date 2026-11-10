@@ -1,0 +1,168 @@
+{
+  "start_local": "20261110_123637",
+  "status": "completed",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "config": {
+    "date_local": "2026-11-10",
+    "timezone": "Asia/Shanghai",
+    "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
+    "confirmed_goal": "large attitude changes, transient inverted flight and combined maneuvers",
+    "confirmed_constraints": "single tail auxiliary rotor; compare expanded tilt range; no numerical hardware constraints supplied",
+    "research_assumptions": {
+      "main_rotors_and_base_mass_unchanged": true,
+      "tilt_plane": "body x-z; alpha=0 thrust +z, alpha=90 thrust +x",
+      "tip_mass_fraction": 0.7,
+      "boom_mass_fraction": 0.3,
+      "tail_reaction_ratio_m": 0.02,
+      "tail_spin_sign": 1,
+      "aux_kT_ratio_to_main": 1.0,
+      "mass_grid_kg": [
+        0.01,
+        0.025,
+        0.05,
+        0.075,
+        0.1,
+        0.15,
+        0.2,
+        0.3
+      ],
+      "tail_length_grid_m": [
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.5,
+        0.6
+      ],
+      "tail_thrust_grid_N": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ],
+      "tail_height_grid_m_for_trim": [
+        -0.1,
+        0,
+        0.1
+      ],
+      "authority_tilt_angles_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "tilt_speed_sensitivity_deg_s": [
+        180,
+        360,
+        720,
+        1440
+      ],
+      "nominal": {
+        "added_mass_kg": 0.15,
+        "tail_length_m": 0.35,
+        "tail_height_m": 0,
+        "tail_max_N": 4
+      },
+      "light_probe": {
+        "added_mass_kg": 0.025,
+        "tail_length_m": 0.3,
+        "tail_height_m": 0,
+        "tail_max_N": 4
+      },
+      "inverted_probe_tail_N": 4,
+      "dt_s": 0.001,
+      "motor_lag_pairs_s": [
+        [
+          0,
+          0
+        ],
+        [
+          0.03,
+          0.05
+        ],
+        [
+          0.06,
+          0.1
+        ]
+      ],
+      "rho_kg_m3": 1.225,
+      "drag_cases": [
+        {
+          "name": "disabled",
+          "base_CdA_m2": 0,
+          "extra_CdA_m2": 0,
+          "angular_damping_Nm_per_rad_s": 0
+        },
+        {
+          "name": "assumed_drag",
+          "base_CdA_m2": 0.04,
+          "extra_CdA_m2": 0.01,
+          "angular_damping_Nm_per_rad_s": 0.002
+        }
+      ],
+      "electrical_efficiency_range": [
+        0.7,
+        0.9
+      ],
+      "mechanism_hold_power_range_W": [
+        0,
+        15
+      ],
+      "aux_kT_ratio_sensitivity": [
+        0.5,
+        1,
+        2
+      ],
+      "reaction_ratio_sensitivity_m": [
+        0.01,
+        0.02,
+        0.03
+      ],
+      "flip_attitude_error_limit_deg": 5,
+      "flip_rate_limit_rad_s": 0.5
+    }
+  },
+  "source_manifest": [
+    {
+      "source": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\docs\\project\\tail_auxiliary_rotor_concept.md",
+      "snapshot": "E:\\Quadcontrol\\research\\tail_auxiliary_rotor\\sources\\tail_auxiliary_rotor_concept.md",
+      "sha256": "926AF9E783429347AD9881A3169CC684EA302283854EE229DEC583DEEB30D7D8"
+    },
+    {
+      "source": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\configs\\quad_params.yaml",
+      "snapshot": "E:\\Quadcontrol\\research\\tail_auxiliary_rotor\\sources\\quad_params.yaml",
+      "sha256": "8999C46F08E5486E04227FD2F5F31FD72367B62C6FFAA62B1F49B20BC1CF00CE"
+    },
+    {
+      "source": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\configs\\simulation_params.yaml",
+      "snapshot": "E:\\Quadcontrol\\research\\tail_auxiliary_rotor\\sources\\simulation_params.yaml",
+      "sha256": "D560629018BD6847AC544D0E25F20660EBC7CB73C2AD2CED7392D6CD2EB50992"
+    },
+    {
+      "source": "E:\\deepseekworks\\QuadControl-Lab-v2-autonomy\\docs\\reference\\baseline_vehicle.md",
+      "snapshot": "E:\\Quadcontrol\\research\\tail_auxiliary_rotor\\sources\\baseline_vehicle.md",
+      "sha256": "898A9CC59D4BBE6010FA8CD23927B694C558F3A2ACCF1A5C3C5E831A01ECDE3A"
+    }
+  ],
+  "stage1.py_sha256": "86d952784f3bdeb671fea2e9028b84e9c2acc9339736becb44d59adf1b46b151",
+  "stage1.json_sha256": "08038ba1c4d4dc9181cb83b38883b26e5e1231efb7a0e77463e8eb530d30818d",
+  "result": {
+    "checks": {
+      "freefall_z_error_m": 6.106226635438361e-16,
+      "hover_wrench_error": 1.7763568394002505e-15,
+      "baseline_pitch_acceleration_formula_error": 0.0,
+      "all_lp_constraints_max_residual": 1.7763568394002505e-15,
+      "same_commands_dt_halving_state_max_abs": 1.1903278362979108e-09,
+      "inverted_feasible_count": 0,
+      "passed": true
+    },
+    "scan_count": 1120,
+    "inverted_cases": 168,
+    "dynamic_cases": 20,
+    "dynamic_passes": 8
+  }
+}

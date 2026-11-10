@@ -1,0 +1,578 @@
+[
+  {
+    "final_state": [
+      0.4549305620509775,
+      -4.1775932277140514e-18,
+      -0.7464678638292508,
+      1.5063830852670534,
+      -2.3961201395297324e-17,
+      -4.244948640484711,
+      0.007900835060801118,
+      -2.0087774610138852e-17,
+      0.999968787915574,
+      -1.5441017461318306e-16,
+      1.5534832759491736e-15,
+      -0.022918616628495314,
+      -2.6564666503646317e-16
+    ],
+    "duration_s": 0.489,
+    "final_error_to_inverted_deg": 0.9053784268269298,
+    "final_rate_rad_s": 0.022918616628495314,
+    "altitude_change_m": -0.7464678638292508,
+    "shaft_proxy_energy_J": 69.59126200202142,
+    "id": "flip180_nominal_lag0.00_disabled",
+    "vehicle": {
+      "added_mass_kg": 0.15,
+      "tail_length_m": 0.35,
+      "tail_height_m": 0,
+      "tail_max_N": 4,
+      "reaction_ratio_m": 0.02
+    },
+    "lag_s": [
+      0,
+      0
+    ],
+    "drag": {
+      "name": "disabled",
+      "base_CdA_m2": 0,
+      "extra_CdA_m2": 0,
+      "angular_damping_Nm_per_rad_s": 0
+    },
+    "alpha_deg": 180,
+    "ideal_flip_time_s": 0.3395472785624625,
+    "pulse_durations_s": [
+      0.241,
+      0.098
+    ],
+    "success": true,
+    "label": "fixed_alpha180_open_loop_inverted_arrival_no_recovery"
+  },
+  {
+    "final_state": [
+      0.45582511492132766,
+      -4.114440124618173e-18,
+      -0.7363605650503386,
+      1.4993498211082628,
+      -2.3381012851153787e-17,
+      -4.163188032473348,
+      0.052740865914178224,
+      -1.5550681272131467e-17,
+      0.9986082320222595,
+      -1.4968880985508e-16,
+      1.4563472514960871e-15,
+      -0.3219635404590126,
+      -2.1826353366776202e-16
+    ],
+    "duration_s": 0.489,
+    "final_error_to_inverted_deg": 6.046463401230988,
+    "final_rate_rad_s": 0.3219635404590126,
+    "altitude_change_m": -0.7363605650503386,
+    "shaft_proxy_energy_J": 69.59126200202142,
+    "id": "flip180_nominal_lag0.00_assumed_drag",
+    "vehicle": {
+      "added_mass_kg": 0.15,
+      "tail_length_m": 0.35,
+      "tail_height_m": 0,
+      "tail_max_N": 4,
+      "reaction_ratio_m": 0.02
+    },
+    "lag_s": [
+      0,
+      0
+    ],
+    "drag": {
+      "name": "assumed_drag",
+      "base_CdA_m2": 0.04,
+      "extra_CdA_m2": 0.01,
+      "angular_damping_Nm_per_rad_s": 0.002
+    },
+    "alpha_deg": 180,
+    "ideal_flip_time_s": 0.3395472785624625,
+    "pulse_durations_s": [
+      0.241,
+      0.098
+    ],
+    "success": false,
+    "label": "fixed_alpha180_open_loop_inverted_arrival_no_recovery"
+  },
+  {
+    "final_state": [
+      0.4354295328311326,
+      -0.00012318940038135497,
+      -0.6334379575910234,
+      1.5962548944445767,
+      -0.0008672356554159546,
+      -3.9759261698393633,
+      -0.048852108664505976,
+      -0.0029066730970354,
+      0.998797162168899,
+      -0.003041640000475554,
+      0.030698541756269866,
+      0.13222181816318024,
+      -0.012282268795164192
+    ],
+    "duration_s": 0.489,
+    "final_error_to_inverted_deg": 5.6210145193432925,
+    "final_rate_rad_s": 0.1362933006097336,
+    "altitude_change_m": -0.6334379575910234,
+    "shaft_proxy_energy_J": 66.1279278192084,
+    "id": "flip180_nominal_lag0.03_disabled",
+    "vehicle": {
+      "added_mass_kg": 0.15,
+      "tail_length_m": 0.35,
+      "tail_height_m": 0,
+      "tail_max_N": 4,
+      "reaction_ratio_m": 0.02
+    },
+    "lag_s": [
+      0.03,
+      0.05
+    ],
+    "drag": {
+      "name": "disabled",
+      "base_CdA_m2": 0,
+      "extra_CdA_m2": 0,
+      "angular_damping_Nm_per_rad_s": 0
+    },
+    "alpha_deg": 180,
+    "ideal_flip_time_s": 0.3395472785624625,
+    "pulse_durations_s": [
+      0.241,
+      0.098
+    ],
+    "success": false,
+    "label": "fixed_alpha180_open_loop_inverted_arrival_no_recovery"
+  },
+  {
+    "final_state": [
+      0.43611671767537585,
+      -0.00011879171412277213,
+      -0.6249581844657445,
+      1.5919426597805801,
+      -0.000828888949798326,
+      -3.904537673402323,
+      -0.0077917899487157695,
+      -0.0028085637043452046,
+      0.999961550365035,
+      -0.0028805851609398155,
+      0.027389019933395216,
+      -0.17873977278337377,
+      -0.01087642418644628
+    ],
+    "duration_s": 0.489,
+    "final_error_to_inverted_deg": 1.0048821411353348,
+    "final_rate_rad_s": 0.1811528674646016,
+    "altitude_change_m": -0.6249581844657445,
+    "shaft_proxy_energy_J": 66.1279278192084,
+    "id": "flip180_nominal_lag0.03_assumed_drag",
+    "vehicle": {
+      "added_mass_kg": 0.15,
+      "tail_length_m": 0.35,
+      "tail_height_m": 0,
+      "tail_max_N": 4,
+      "reaction_ratio_m": 0.02
+    },
+    "lag_s": [
+      0.03,
+      0.05
+    ],
+    "drag": {
+      "name": "assumed_drag",
+      "base_CdA_m2": 0.04,
+      "extra_CdA_m2": 0.01,
+      "angular_damping_Nm_per_rad_s": 0.002
+    },
+    "alpha_deg": 180,
+    "ideal_flip_time_s": 0.3395472785624625,
+    "pulse_durations_s": [
+      0.241,
+      0.098
+    ],
+    "success": true,
+    "label": "fixed_alpha180_open_loop_inverted_arrival_no_recovery"
+  },
+  {
+    "final_state": [
+      0.43140894180849504,
+      -0.0001814571711237896,
+      -0.5366740069142678,
+      1.7472908584565956,
+      -0.001880981817802426,
+      -3.7487409184685294,
+      -0.05720127071734284,
+      -0.003823521903915573,
+      0.9983459739695483,
+      -0.004325686924128732,
+      0.049786994162925965,
+      1.2637379062034413,
+      -0.04196415603597755
+    ],
+    "duration_s": 0.489,
+    "final_error_to_inverted_deg": 6.591718845853412,
+    "final_rate_rad_s": 1.265414252628383,
+    "altitude_change_m": -0.5366740069142678,
+    "shaft_proxy_energy_J": 63.93420920735993,
+    "id": "flip180_nominal_lag0.06_disabled",
+    "vehicle": {
+      "added_mass_kg": 0.15,
+      "tail_length_m": 0.35,
+      "tail_height_m": 0,
+      "tail_max_N": 4,
+      "reaction_ratio_m": 0.02
+    },
+    "lag_s": [
+      0.06,
+      0.1
+    ],
+    "drag": {
+      "name": "disabled",
+      "base_CdA_m2": 0,
+      "extra_CdA_m2": 0,
+      "angular_damping_Nm_per_rad_s": 0
+    },
+    "alpha_deg": 180,
+    "ideal_flip_time_s": 0.3395472785624625,
+    "pulse_durations_s": [
+      0.241,
+      0.098
+    ],
+    "success": false,
+    "label": "fixed_alpha180_open_loop_inverted_arrival_no_recovery"
+  },
+  {
+    "final_state": [
+      0.43155561185765196,
+      -0.00017502368611420043,
+      -0.5291518626443105,
+      1.7462829357887193,
+      -0.0017952885607582848,
+      -3.683661921364034,
+      -0.020442231050636146,
+      -0.003718027864078177,
+      0.9997754632424604,
+      -0.004161076398992013,
+      0.04499539330224671,
+      0.9502986647981991,
+      -0.039815456185943184
+    ],
+    "duration_s": 0.489,
+    "final_error_to_inverted_deg": 2.42839581593251,
+    "final_rate_rad_s": 0.9521960976012024,
+    "altitude_change_m": -0.5291518626443105,
+    "shaft_proxy_energy_J": 63.93420920735993,
+    "id": "flip180_nominal_lag0.06_assumed_drag",
+    "vehicle": {
+      "added_mass_kg": 0.15,
+      "tail_length_m": 0.35,
+      "tail_height_m": 0,
+      "tail_max_N": 4,
+      "reaction_ratio_m": 0.02
+    },
+    "lag_s": [
+      0.06,
+      0.1
+    ],
+    "drag": {
+      "name": "assumed_drag",
+      "base_CdA_m2": 0.04,
+      "extra_CdA_m2": 0.01,
+      "angular_damping_Nm_per_rad_s": 0.002
+    },
+    "alpha_deg": 180,
+    "ideal_flip_time_s": 0.3395472785624625,
+    "pulse_durations_s": [
+      0.241,
+      0.098
+    ],
+    "success": false,
+    "label": "fixed_alpha180_open_loop_inverted_arrival_no_recovery"
+  },
+  {
+    "final_state": [
+      0.2548766210025264,
+      -7.052792114139664e-20,
+      -0.5199843299098339,
+      0.993621908674304,
+      -4.16944568731089e-19,
+      -3.4608465592521007,
+      -0.008774721285679878,
+      -6.6456851099764e-18,
+      0.999961501392108,
+      -2.7946216646124976e-18,
+      2.7301787080384053e-17,
+      0.11754943538628393,
+      -7.116742213664473e-17
+    ],
+    "duration_s": 0.378,
+    "final_error_to_inverted_deg": 1.0055218959086203,
+    "final_rate_rad_s": 0.11754943538628393,
+    "altitude_change_m": -0.5199843299098339,
+    "shaft_proxy_energy_J": 42.336896634363384,
+    "id": "flip180_light_probe_lag0.00_disabled",
+    "vehicle": {
+      "added_mass_kg": 0.025,
+      "tail_length_m": 0.3,
+      "tail_height_m": 0,
+      "tail_max_N": 4,
+      "reaction_ratio_m": 0.02
+    },
+    "lag_s": [
+      0,
+      0
+    ],
+    "drag": {
+      "name": "disabled",
+      "base_CdA_m2": 0,
+      "extra_CdA_m2": 0,
+      "angular_damping_Nm_per_rad_s": 0
+    },
+    "alpha_deg": 180,
+    "ideal_flip_time_s": 0.2283540810457953,
+    "pulse_durations_s": [
+      0.146,
+      0.082
+    ],
+    "success": true,
+    "label": "fixed_alpha180_open_loop_inverted_arrival_no_recovery"
+  },
+  {
+    "final_state": [
+      0.25861719750937284,
+      -6.692307496487697e-20,
+      -0.5131320555764509,
+      1.0076027960504332,
+      -3.9224193383591656e-19,
+      -3.4038469312227058,
+      0.0762694346093451,
+      -6.5199096479780826e-18,
+      0.9970872446001758,
+      -2.4567483600659504e-18,
+      1.7501779340445776e-17,
+      -0.5395658511610624,
+      -6.917052504993134e-17
+    ],
+    "duration_s": 0.378,
+    "final_error_to_inverted_deg": 8.748328982614634,
+    "final_rate_rad_s": 0.5395658511610624,
+    "altitude_change_m": -0.5131320555764509,
+    "shaft_proxy_energy_J": 42.336896634363384,
+    "id": "flip180_light_probe_lag0.00_assumed_drag",
+    "vehicle": {
+      "added_mass_kg": 0.025,
+      "tail_length_m": 0.3,
+      "tail_height_m": 0,
+      "tail_max_N": 4,
+      "reaction_ratio_m": 0.02
+    },
+    "lag_s": [
+      0,
+      0
+    ],
+    "drag": {
+      "name": "assumed_drag",
+      "base_CdA_m2": 0.04,
+      "extra_CdA_m2": 0.01,
+      "angular_damping_Nm_per_rad_s": 0.002
+    },
+    "alpha_deg": 180,
+    "ideal_flip_time_s": 0.2283540810457953,
+    "pulse_durations_s": [
+      0.146,
+      0.082
+    ],
+    "success": false,
+    "label": "fixed_alpha180_open_loop_inverted_arrival_no_recovery"
+  },
+  {
+    "final_state": [
+      0.253619880673147,
+      -0.0001633059254303637,
+      -0.4307987654418058,
+      1.1091726209180106,
+      -0.001189118114752741,
+      -3.1999881248771787,
+      -0.10569295056703935,
+      -0.003492937042397888,
+      0.9943777108232622,
+      -0.0054559883742645076,
+      0.06029728370638356,
+      0.412657915203155,
+      -0.013133709432774374
+    ],
+    "duration_s": 0.378,
+    "final_error_to_inverted_deg": 12.157041607312786,
+    "final_rate_rad_s": 0.4172467036725957,
+    "altitude_change_m": -0.4307987654418058,
+    "shaft_proxy_energy_J": 39.00358237663088,
+    "id": "flip180_light_probe_lag0.03_disabled",
+    "vehicle": {
+      "added_mass_kg": 0.025,
+      "tail_length_m": 0.3,
+      "tail_height_m": 0,
+      "tail_max_N": 4,
+      "reaction_ratio_m": 0.02
+    },
+    "lag_s": [
+      0.03,
+      0.05
+    ],
+    "drag": {
+      "name": "disabled",
+      "base_CdA_m2": 0,
+      "extra_CdA_m2": 0,
+      "angular_damping_Nm_per_rad_s": 0
+    },
+    "alpha_deg": 180,
+    "ideal_flip_time_s": 0.2283540810457953,
+    "pulse_durations_s": [
+      0.146,
+      0.082
+    ],
+    "success": false,
+    "label": "fixed_alpha180_open_loop_inverted_arrival_no_recovery"
+  },
+  {
+    "final_state": [
+      0.2565981832715253,
+      -0.0001564043041771042,
+      -0.42465257707276993,
+      1.124293097545588,
+      -0.0011298497763228697,
+      -3.1481276657342954,
+      -0.028062709820174676,
+      -0.0033398162130066082,
+      0.9995877557765732,
+      -0.00506442955978452,
+      0.05244269331525186,
+      -0.29033093931951137,
+      -0.011284017570284036
+    ],
+    "duration_s": 0.378,
+    "final_error_to_inverted_deg": 3.290484399066414,
+    "final_rate_rad_s": 0.295245015979667,
+    "altitude_change_m": -0.42465257707276993,
+    "shaft_proxy_energy_J": 39.00358237663088,
+    "id": "flip180_light_probe_lag0.03_assumed_drag",
+    "vehicle": {
+      "added_mass_kg": 0.025,
+      "tail_length_m": 0.3,
+      "tail_height_m": 0,
+      "tail_max_N": 4,
+      "reaction_ratio_m": 0.02
+    },
+    "lag_s": [
+      0.03,
+      0.05
+    ],
+    "drag": {
+      "name": "assumed_drag",
+      "base_CdA_m2": 0.04,
+      "extra_CdA_m2": 0.01,
+      "angular_damping_Nm_per_rad_s": 0.002
+    },
+    "alpha_deg": 180,
+    "ideal_flip_time_s": 0.2283540810457953,
+    "pulse_durations_s": [
+      0.146,
+      0.082
+    ],
+    "success": true,
+    "label": "fixed_alpha180_open_loop_inverted_arrival_no_recovery"
+  },
+  {
+    "final_state": [
+      0.2613859629724707,
+      -0.00024497798022580456,
+      -0.35926221857581203,
+      1.2680289766869155,
+      -0.0027269407969085003,
+      -3.0055533873374385,
+      -0.12005749460189581,
+      -0.004002047407306697,
+      0.9927330185727009,
+      -0.007164875574578917,
+      0.09246400627743434,
+      2.265807281086621,
+      -0.05103497209948591
+    ],
+    "duration_s": 0.378,
+    "final_error_to_inverted_deg": 13.823181262925354,
+    "final_rate_rad_s": 2.268267355463023,
+    "altitude_change_m": -0.35926221857581203,
+    "shaft_proxy_energy_J": 37.42988501919057,
+    "id": "flip180_light_probe_lag0.06_disabled",
+    "vehicle": {
+      "added_mass_kg": 0.025,
+      "tail_length_m": 0.3,
+      "tail_height_m": 0,
+      "tail_max_N": 4,
+      "reaction_ratio_m": 0.02
+    },
+    "lag_s": [
+      0.06,
+      0.1
+    ],
+    "drag": {
+      "name": "disabled",
+      "base_CdA_m2": 0,
+      "extra_CdA_m2": 0,
+      "angular_damping_Nm_per_rad_s": 0
+    },
+    "alpha_deg": 180,
+    "ideal_flip_time_s": 0.2283540810457953,
+    "pulse_durations_s": [
+      0.146,
+      0.082
+    ],
+    "success": false,
+    "label": "fixed_alpha180_open_loop_inverted_arrival_no_recovery"
+  },
+  {
+    "final_state": [
+      0.2634901296419453,
+      -0.0002345597139259616,
+      -0.3532516056686665,
+      1.2884847207653323,
+      -0.0025821372953465684,
+      -2.954281083426732,
+      -0.05174578880203807,
+      -0.0038718300764662953,
+      0.9986295849413208,
+      -0.006806934187981006,
+      0.08155855966265946,
+      1.5524331528366762,
+      -0.04838213687754371
+    ],
+    "duration_s": 0.378,
+    "final_error_to_inverted_deg": 5.999890113210831,
+    "final_rate_rad_s": 1.555326757903145,
+    "altitude_change_m": -0.3532516056686665,
+    "shaft_proxy_energy_J": 37.42988501919057,
+    "id": "flip180_light_probe_lag0.06_assumed_drag",
+    "vehicle": {
+      "added_mass_kg": 0.025,
+      "tail_length_m": 0.3,
+      "tail_height_m": 0,
+      "tail_max_N": 4,
+      "reaction_ratio_m": 0.02
+    },
+    "lag_s": [
+      0.06,
+      0.1
+    ],
+    "drag": {
+      "name": "assumed_drag",
+      "base_CdA_m2": 0.04,
+      "extra_CdA_m2": 0.01,
+      "angular_damping_Nm_per_rad_s": 0.002
+    },
+    "alpha_deg": 180,
+    "ideal_flip_time_s": 0.2283540810457953,
+    "pulse_durations_s": [
+      0.146,
+      0.082
+    ],
+    "success": false,
+    "label": "fixed_alpha180_open_loop_inverted_arrival_no_recovery"
+  }
+]

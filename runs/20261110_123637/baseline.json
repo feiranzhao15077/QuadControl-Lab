@@ -1,0 +1,56 @@
+{
+  "mass_kg": 1.0,
+  "I_kgm2": [
+    [
+      0.0073367,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0073367,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.01446
+    ]
+  ],
+  "kT": 9.80665e-06,
+  "kQ": 1.96133e-07,
+  "motor_max_N": 9.806650000000001,
+  "hover_per_motor_N": 2.4516625,
+  "authority": [
+    {
+      "feasible": true,
+      "thrusts_N": [
+        0.0,
+        0.0,
+        4.903325,
+        4.903325,
+        0.0
+      ],
+      "pitch_torque_Nm": 1.7335871789307638,
+      "pitch_accel_rad_s2": 236.28977318559623,
+      "Fx_N": 0.0,
+      "shaft_proxy_W": 138.6869743144611,
+      "constraint_residual": 0.0
+    },
+    {
+      "feasible": true,
+      "thrusts_N": [
+        4.903325,
+        4.903325,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_torque_Nm": -1.7335871789307638,
+      "pitch_accel_rad_s2": -236.28977318559623,
+      "Fx_N": 0.0,
+      "shaft_proxy_W": 138.6869743144611,
+      "constraint_residual": 0.0
+    }
+  ]
+}

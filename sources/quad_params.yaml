@@ -1,0 +1,547 @@
+# =============================================================================
+# QuadControl Lab v2.0 - Vehicle Parameter Set
+# -----------------------------------------------------------------------------
+# This file is the SINGLE SOURCE OF TRUTH for every physical quantity used by
+# the platform. No module may hardcode mass, inertia, arm length, motor
+# coefficients or gravity. See docs/parameter_management.md for the full policy.
+#
+# PHASE 3B-3a 审核裁决状态: SCHEMA v2.3.0 (control groups typed + populated) /
+#                                 PHYSICAL VALUES UNCHANGED
+#
+#   *** REQUIRED LABELS (Phase 2.6 directive) ***
+#   * THIS IS A **SIMULATION BASELINE** ("simulation baseline").
+#     Every value below is EITHER a stated design choice OR a value DERIVED from
+#     other values by a documented formula. There is no fitted or tuned quantity.
+#   * THIS IS **NOT A PHYSICAL IDENTIFICATION** ("not physical identification").
+#     No value here was measured, and NONE of it may be cited as a measured or
+#     identified property of a real aircraft, nor as a datasheet value.
+#   * Units, physical meaning, derivation and rationale for every single value:
+#     docs/reference/baseline_vehicle.md   <-- read this before using the numbers.
+#     The control gains are derived in docs/reference/baseline_vehicle.md §2.6.
+#
+#   * Phase 1 review froze three modelling decisions (AS-1/AS-2/AS-3) and two mixer
+#     interface decisions. Their parameter consequences are CONFIRMED and encoded
+#     below: com_offset == 0, first_order_time_constant == 0, SA-3 saturation,
+#     allocator emits n = omega^2. See meta.confirmed_items CF-8..CF-11.
+#   * Phase 2.6 populated the baseline physical values (CF-15). A `null` value is
+#     STILL a hard error at load time (check V1); the guard is unchanged.
+#
+# CHANGES IN 2.3.0 (Phase 3B-3a - CONTROL PARAMETER SYSTEM; no physical value moved)
+# --------------------------------------------------------------------------------
+#   * `control` groups are now TYPED (core/params/schema.py):
+#     RateControlParams / AttitudeControlParams / ControlLimits, plus the explicit
+#     empty placeholders AltitudeControlParams / PositionControlParams. The old
+#     `Mapping[str, float] | None` shape could not carry booleans (D-039) and let a
+#     misspelled key load as a silent no-op.
+#   * `control.rate` (14 keys) and `control.attitude` (5 keys) are POPULATED and are
+#     now REQUIRED: the Phase 3B-1/3B-2 designs are frozen, so a `null` group is a
+#     hard error (V1). `control.altitude` / `control.position` and
+#     `control.limits.max_thrust_N` STAY `null`: those loops are not designed yet
+#     (Phase 4), and inventing placeholder gains would be worse than leaving them
+#     absent (CL-1).
+#   * `control.limits.max_tilt_rad` MOVED to `control.attitude.max_tilt_rad` (D-043).
+#     A copy left in `limits` is REJECTED: one physical limit must have one home.
+#   * No value under body/frame/motor/mixer/environment/estimation changed, so no
+#     physical baseline is invalidated; the config SHA-256 recorded in
+#     docs/reference/baseline_vehicle.md §4 IS updated (the file text changed).
+#
+# CHANGES IN PHASE 2.6 (VALUES ONLY - no key/unit/meaning change, so the schema
+# version deliberately stayed at 2.2.0 per docs/parameter_management.md §4.2):
+#   * populated: body.mass_kg, body.inertia_kgm2.*, body.inertia_products_kgm2.*,
+#     body.drag_coefficient_*_body.*, frame.arm_length_m,
+#     frame.rotor_plane_offset_body_m, motor.thrust_coefficient_kT_N_per_radps2,
+#     motor.torque_coefficient_kQ_Nm_per_radps2, motor.thrust_curve_order,
+#     motor.omega_min_radps, motor.omega_max_radps, motor.command_lower_bound,
+#     motor.command_upper_bound, motor.rotor_direction_unbalance,
+#     environment.gravity_mps2, environment.air_density_kgpm3,
+#     environment.wind_velocity_world_mps.*, environment.ground_effect_enabled,
+#     estimation.*            (all were null)
+#   * meta.status: unconfirmed -> confirmed
+#   * meta.pending_items: reduced to the Phase 3 control gains
+#
+# CHANGES IN v2.2.0 (Phase 1 review):
+#   * body.com_offset_body_m   -> 0.0    (AS-2 / D-019). Enforced by check V12:
+#     a non-zero offset is incompatible with the CoM-form Euler equation (D-11).
+#   * motor.first_order_time_constant_s -> 0.0 (AS-1 / D-018). Enforced by V13:
+#     a non-zero value would require augmenting the frozen 13-dim state to 13+N.
+#   * mixer.saturation_strategy ADDED ("SA-3"), allocator_output ADDED
+#     ("n_omega_squared")  (D-021 / D-022). Keys already in v2.1.0 unchanged.
+#
+# CHANGES IN v2.1.0 (breaking, Phase 1):
+#   * frame.layout / frame.rotor_count / frame.rotors[i].spin are FROZEN (X).
+#   * frame.rotors[i].position_body_m was REMOVED. With the layout frozen, rotor
+#     positions are fully determined by frame.arm_length_m, so storing them too
+#     would create a second source of truth. Derivation: docs/theory/mixer_model.md
+#     formula X-3 / X-4.
+#   * mixer.allocation_method set to the analytic inverse of the frozen matrix.
+#
+# NUMERICAL / SIMULATION SETTINGS ARE NOT HERE. They live in
+# configs/simulation_params.yaml (Phase 1 separation of concerns).
+#
+# UNIT POLICY: SI only, units encoded in the key suffix.
+#   _kg  kilogram        _m   metre          _s    second
+#   _rad radian          _radps rad/s        _radps2 rad/s^2
+#   _N   newton          _Nm  newton-metre    _kgm2 kg*m^2
+#   _kgpm3 kg/m^3        _mps m/s            _mps2 m/s^2
+# =============================================================================
+
+meta:
+  schema_version: "2.4.0"        # BUMPED (Phase 4-4 / D-060): the outer-loop groups
+                                 # control.altitude and control.position became typed
+                                 # and populated, and limits.max_thrust_N left null.
+                                 # ADDITIVE KEY change - no existing key changed meaning
+                                 # or was renamed, and both new groups stay OPTIONAL
+                                 # (CL-1), so a 2.3.0 file still loads. The bump is
+                                 # mandatory because the key set grew
+                                 # (docs/parameter_management.md §4.2 / §8).
+                                 # Previous: "2.3.0" (Phase 3B-3a) - control groups
+                                 # typed/required and max_tilt_rad moved under
+                                 # control.attitude; that one WAS breaking.
+  status: "confirmed"            # Phase 2.6: baseline values frozen
+  confirmed_by: "project lead - Phase 2.6 directive (physical) / Phase 3B-3a directive (control)"
+  confirmed_at: "2026-09-19"
+  units_policy: SI
+  frames_ref: docs/theory/coordinate_convention.md
+  policy_ref: docs/parameter_management.md
+
+  # Items the project lead confirmed in Phase 1. These are DESIGN decisions, not
+  # measurements; they are recorded here so the provenance of every frozen
+  # convention is auditable.
+  confirmed_items:
+    - id: CF-1
+      item: "Airframe layout = X configuration, 4 rotors"
+      phase: 1
+      ref: docs/theory/mixer_model.md §2.1
+    - id: CF-2
+      item: "Rotor numbering 0=FR,1=FL,2=RL,3=RR, numbered CCW in the x_b -> y_b sense"
+      phase: 1
+      ref: docs/theory/mixer_model.md §2.1
+    - id: CF-3
+      item: "Spin signs s = [-1,+1,-1,+1]; adjacent opposite, diagonal equal"
+      phase: 1
+      ref: docs/theory/mixer_model.md §2.2
+    - id: CF-4
+      item: "Allocation matrix A is linear in omega^2 and equals the frozen X-config form"
+      phase: 1
+      ref: docs/theory/mixer_model.md §3.2
+    - id: CF-5
+      item: "Core state is 13-dimensional [p, v, q_wb, omega_b]; rotor speeds are NOT state"
+      phase: 1
+      ref: docs/theory/state_definition.md
+    - id: CF-6
+      item: "World ENU / Body FLU / Hamilton scalar-first quaternion, R_wb: body -> world"
+      phase: 1
+      ref: docs/theory/coordinate_convention.md
+    - id: CF-7
+      item: "controllers/position owns altitude (z_w) control; no controllers/altitude package"
+      phase: 1
+      ref: docs/architecture.md §3
+    - id: CF-8
+      item: "Center of mass coincides with the body-frame origin => com_offset_body_m = [0,0,0]"
+      phase: 1
+      ref: docs/theory/assumption.md A-02 / AS-2 / D-019
+    - id: CF-9
+      item: "Quasi-static motor model adopted => first_order_time_constant_s = 0.0 (hard constraint)"
+      phase: 1
+      ref: docs/theory/assumption.md A-06 / A-09 / AS-1 / D-018
+    - id: CF-10
+      item: "Actuator limitation model with SA-3 global-scaling saturation strategy"
+      phase: 1
+      ref: docs/theory/assumption.md A-08 / AS-3 -> docs/theory/mixer_model.md §6.3 / D-021
+    - id: CF-11
+      item: "Mixer output is n = omega^2 (never omega); sqrt() is deferred to core/motor"
+      phase: 1
+      ref: docs/theory/mixer_model.md §6.3.4 / D-022
+    - id: CF-12
+      item: "Physical parameters and simulation parameters live in separate files; key spaces must not overlap"
+      phase: 1
+      ref: docs/parameter_management.md §2 (SEP-1..SEP-4) / D-023
+    - id: CF-13
+      item: "Rotor positions are DERIVED from frame.arm_length_m (r_i = a*[+-1,+-1,0], a = L/sqrt(2)); never stored"
+      phase: 1
+      ref: docs/theory/mixer_model.md §2.1 formula X-3/X-4 / N-10 / D-025
+    - id: CF-14
+      item: "Actuator feasibility policy FINAL: SA-3 global scaling for upper-bound violations; positive proportional scaling attempted for lower-bound violations; unrepairable cases return AllocationFailure (never clip, never silent modification)"
+      phase: 1
+      ref: docs/theory/mixer_model.md §6.3-§6.4 / N-8 / D-024
+    - id: CF-15
+      item: "SIMULATION BASELINE values populated. Label: simulation baseline, NOT physical identification - every value is a stated design choice or is derived by a documented formula; nothing was measured. Gravity 9.80665 m/s^2 is the standard value (ISO 80000-3). Derived values: inertia from a documented mass distribution; kT from the design hover speed via the hover equilibrium equation; kQ from the design torque-to-thrust ratio rho_TQ = 0.02 m; omega_max set so that TWR = 4.0 exactly"
+      phase: "2.6"
+      ref: docs/reference/baseline_vehicle.md
+
+  # Phase 2.6 cleared the physical groups and Phase 3B-3a has now populated the two
+  # control groups whose designs are frozen (rate, attitude). What remains unset are
+  # the loops that have no frozen design yet (altitude/position, Phase 4) and the
+  # collective-thrust limit, which belongs to the outer loop.
+  pending_items:
+    - "control.altitude / control.position (Phase 4 - no frozen design yet)"
+    - "control.limits.max_thrust_N (Phase 4 - collective-thrust bound)"
+
+  note: >
+    SIMULATION BASELINE - NOT PHYSICAL IDENTIFICATION. Every value in this file is
+    either a stated design choice or a value derived from other values by a
+    documented formula; none of it was measured, and none of it may be cited as a
+    measured property of a real aircraft. Units, physical meaning and the
+    derivation/selection basis for each value are in
+    docs/reference/baseline_vehicle.md. Changing a value here changes the frozen
+    baseline: record the new configs/quad_params.yaml hash (see
+    docs/parameter_management.md SEP-3).
+
+# -----------------------------------------------------------------------------
+# Rigid body properties. Origin of the body frame is assumed to coincide with
+# the centre of mass; any offset must be declared explicitly below so that the
+# dynamics module never has to guess. NOTE: a non-zero com_offset invalidates the
+# Euler equation as written (docs/theory/assumption.md A-02 / risk R-2).
+# -----------------------------------------------------------------------------
+body:
+  mass_kg: 1.0                         # [kg] DESIGN CHOICE - round value for a small
+                                       # research quadrotor. See baseline_vehicle.md §2.1
+  inertia_kgm2:                        # [kg*m^2] DERIVED (point-mass + cylinder model)
+    Ixx: 7.3367e-3                     # roll axis  (x_b, forward)
+                                       #   = 4*m_r*a^2 + (1/12)*m_b*(3*r_b^2 + h_b^2)
+    Iyy: 7.3367e-3                     # pitch axis (y_b, left). Equals Ixx by the X symmetry
+                                       #   of the model (4 rotors at |x_i| = |y_i| = a)
+    Izz: 1.4460e-2                     # yaw axis   (z_b, up)
+                                       #   = 8*m_r*a^2 + (1/2)*m_b*r_b^2
+                                       # Derivation inputs (see baseline_vehicle.md §2.2):
+                                       #   a = L/sqrt(2) = 0.1767767 m, m_r = 0.05 kg,
+                                       #   m_b = 0.80 kg, r_b = 0.07 m, h_b = 0.04 m
+                                       # Cross-check: Izz/Ixx = 1.971 (a planar X frame
+                                       # is expected to have Izz roughly 2x Ixx)
+  inertia_products_kgm2:               # ZERO BY CONSTRUCTION of the symmetric point-mass
+    Ixy: 0.0                           # model - this is NOT an assumption about a real
+    Ixz: 0.0                           # airframe, whose products would be non-zero
+    Iyz: 0.0
+  com_offset_body_m:                   # CoM position relative to body origin
+    x: 0.0                             # CONFIRMED (CF-8 / AS-2): CoM == body origin
+    y: 0.0                             # CONFIRMED (CF-8 / AS-2)
+    z: 0.0                             # CONFIRMED (CF-8 / AS-2). Non-zero values are
+                                       # rejected by check V12: they would invalidate the
+                                       # CoM-form Euler equation (rigid_body_dynamics D-11).
+  drag_coefficient_linear_body:        # [N/(m/s)] v1 has NO aerodynamics (A-05),
+    x: 0.0                             # so 0.0 here means "drag disabled", not "unknown"
+    y: 0.0
+    z: 0.0
+  drag_coefficient_angular_body:       # [N*m/(rad/s)] same: v1 has no rotational damping
+    x: 0.0
+    y: 0.0
+    z: 0.0
+
+# -----------------------------------------------------------------------------
+# Frame geometry and rotor layout.
+# FROZEN IN PHASE 1 (see docs/theory/mixer_model.md §2):
+#   * layout = X, 4 rotors;
+#   * numbering 0=FR, 1=FL, 2=RL, 3=RR (CCW in the x_b -> y_b sense);
+#   * spin s_i: +1 = CCW about +z_b, -1 = CW. Adjacent rotors must differ.
+# Rotor POSITIONS are derived, not stored: r_i = a*[+-1,+-1,0], a = L/sqrt(2),
+# with |r_i| = L = frame.arm_length_m  (docs/theory/mixer_model.md formula X-3/X-4).
+# -----------------------------------------------------------------------------
+frame:
+  layout: "X"                          # CONFIRMED (CF-1). Only "X" is a valid value.
+  rotor_count: 4                       # CONFIRMED (CF-1)
+  arm_length_m: 0.25                   # [m] DESIGN CHOICE. Rotor AXIS to body ORIGIN
+                                       # distance, i.e. |r_i| = L. NOTE this definition:
+                                       # the DIAGONAL motor-to-motor spacing is 2*L = 0.5 m
+                                       # (= a "500-class" frame). Claiming this is the
+                                       # diagonal spacing instead would introduce a 2x error.
+  rotor_plane_offset_body_m: 0.0       # [m] DESIGN CHOICE: the rotor plane contains the CoM,
+                                       # consistent with z_i = 0 in the inertia derivation.
+                                       # (Does not affect moment arms - formula D-15.)
+  rotors:                              # spin values are CONFIRMED (CF-3)
+    - id: 0                            # FR (front-right), position (+a, -a, 0)
+      spin: -1                         # CW
+    - id: 1                            # FL (front-left),  position (+a, +a, 0)
+      spin: +1                         # CCW
+    - id: 2                            # RL (rear-left),   position (-a, +a, 0)
+      spin: -1                         # CW
+    - id: 3                            # RR (rear-right),  position (-a, -a, 0)
+      spin: +1                         # CCW
+
+# -----------------------------------------------------------------------------
+# Motor / propeller model (docs/theory/motor_model.md).
+# Thrust  T_i = k_T * omega_i^2      [N]      omega_i in rad/s
+# Torque  Q_i = k_Q * omega_i^2      [N*m]    reaction on the body: -s_i*Q_i about +z_b
+# The quadratic form is the v1 baseline (A-07). If a higher-order curve is
+# confirmed, thrust_curve_order must be raised together with the coefficients.
+# -----------------------------------------------------------------------------
+motor:
+  thrust_coefficient_kT_N_per_radps2: 9.80665e-6
+                                       # [N/(rad/s)^2] DERIVED from the design hover speed
+                                       # via the hover equilibrium (inverts formula X-16):
+                                       #   kT = m*g / (N * omega_hover^2)
+                                       #   = 1.0*9.80665 / (4 * 500^2) = 9.80665e-6
+                                       # Design hover speed (choice): omega_hover = 500 rad/s
+                                       # (~4775 RPM, plausible for a small quadrotor).
+                                       # Plausibility (order of magnitude only, NOT the
+                                       # source of this number): momentum theory
+                                       # kT = rho*A*R^2*C_T with rho = 1.225 kg/m^3 and
+                                       # C_T ~ 0.1 implies a rotor radius ~0.071 m
+                                       # (5-6 inch propeller). See baseline_vehicle.md §2.4
+  torque_coefficient_kQ_Nm_per_radps2: 1.96133e-7
+                                       # [N*m/(rad/s)^2] DERIVED from a design choice of the
+                                       # torque-to-thrust ratio rho_TQ = kQ/kT = 0.02 m
+                                       # (formula M-7; its unit is a length, ~ propeller
+                                       # radius x C_Q/C_T):
+                                       #   kQ = 0.02 * kT = 0.02 * 9.80665e-6 = 1.96133e-7
+                                       # Check V11(a) validates kQ/kT is in [1e-4, 10] m
+  thrust_curve_order: 2                # DESIGN CHOICE / A-07: v1 implements ONLY the
+                                       # quadratic baseline T = kT*n. Any other order is
+                                       # rejected by check V8 rather than silently ignored
+  thrust_curve_coefficients: null      # MUST stay null for order 2 (kT already carries it)
+  first_order_time_constant_s: 0.0     # CONFIRMED (CF-9 / AS-1 / D-018): quasi-static
+                                       # motor. HARD CONSTRAINT enforced by check V13 -
+                                       # a non-zero value would require augmenting the
+                                       # frozen 13-dim state to 13+N (assumption A-09).
+  omega_min_radps: 0.0                 # [rad/s] DESIGN CHOICE: physical minimum = stopped.
+                                       # NOT an ESC idle floor. An idle floor (omega_min > 0)
+                                       # is a separate configuration option and would make
+                                       # the SA-3 lower-bound branch (mixer_model.md P-2)
+                                       # reachable in normal operation - deliberately not
+                                       # part of this baseline
+  omega_max_radps: 1000.0              # [rad/s] DESIGN CHOICE, set so the thrust-to-weight
+                                       # ratio is exactly 4.0: TWR = (omega_max/omega_hover)^2
+                                       # = (1000/500)^2 = 4.0  -> T_max = 39.2266 N for m = 1 kg
+  command_lower_bound: 0.0             # DESIGN CHOICE: normalised command floor
+  command_upper_bound: 1.0             # DESIGN CHOICE: normalised command ceiling.
+                                       # Check V11(b) verifies u_hover = 0.5 lies inside
+  rotor_direction_unbalance: 0.0       # DESIGN CHOICE: CW/CCW efficiency asymmetry assumed
+                                       # absent (A-07); 0.0 = disabled
+
+# -----------------------------------------------------------------------------
+# Control allocation (docs/theory/mixer_model.md).
+# The mixing matrix is DERIVED from geometry and motor coefficients and is never
+# authored by hand. The key is kept, always null, purely to state that rule.
+# -----------------------------------------------------------------------------
+mixer:
+  mixing_matrix: null                  # DERIVED - do not populate (formula X-7)
+  allocation_method: "analytic_inverse" # A is square and full rank, so A^-1 is unique
+                                        # (docs/theory/mixer_model.md §4). CONFIRMED (CF-10).
+  saturation_strategy: "SA-3"          # CONFIRMED (CF-10 / AS-3 / D-021) and FINAL per N-8 / D-024.
+                                        # Upper-bound violation (n0_i > omega_max^2): allow SA-3
+                                        # global scaling, alpha* = min(max(1, alpha_lo), alpha_hi)
+                                        # (formula X-22); output n = alpha* * A^-1 * w (X-23).
+                                        # Lower-bound violation (n0_i < omega_min^2): attempt
+                                        # positive proportional scaling; if unrepairable
+                                        # (e.g. n0_i < 0, or n0_i == 0 with omega_min > 0, or
+                                        # alpha_lo > alpha_hi) then RETURN AllocationFailure with
+                                        # requested_wrench / raw_allocation_n0 / violation_index /
+                                        # failure_reason. CLIPPING AND SILENT MODIFICATION ARE
+                                        # FORBIDDEN, so the allocator does not return a bare n.
+                                        # See mixer_model.md §6.3.3 (P-1/P-2) and §6.4.
+  allocator_output: "n_omega_squared"  # CONFIRMED (CF-11 / D-022): the allocator emits
+                                        # n = omega^2 and NEVER omega. The square root happens
+                                        # in core/motor (docs/theory/motor_model.md §5.4).
+  torque_sign_convention_ref: docs/theory/coordinate_convention.md
+
+# -----------------------------------------------------------------------------
+# Environment. Gravity lives here precisely because no code is allowed to
+# hardcode it (docs/parameter_management.md §3).
+# -----------------------------------------------------------------------------
+environment:
+  gravity_mps2: 9.80665                # [m/s^2] STANDARD VALUE - not a measurement and not
+                                       # fitted: g_n = 9.80665 m/s^2 is the conventional
+                                       # standard gravity (CGPM 1901 / ISO 80000-3).
+                                       # ENU convention: acts along -z_w (formula C-2)
+  air_density_kgpm3: 0.0               # [kg/m^3] 0.0 = DISABLED. v1 has no aerodynamics
+                                       # (A-05), so the dynamics never consume this key.
+                                       # The standard sea-level value 1.225 kg/m^3 is used
+                                       # ONLY as an order-of-magnitude cross-check in
+                                       # docs/reference/baseline_vehicle.md §2.4
+  wind_velocity_world_mps:             # deterministic disturbance input, world ENU frame
+    x: 0.0                             # DESIGN CHOICE: no wind (A-05 disturbance-free baseline)
+    y: 0.0
+    z: 0.0
+  ground_effect_enabled: false         # DESIGN CHOICE / A-05: ground effect out of scope in v1
+
+# -----------------------------------------------------------------------------
+# Sensor / state-estimation interface placeholders (Phase 5).
+# While these are null the controller receives IDEAL state feedback (assumption
+# A-12). Results obtained under that assumption must be reported as such.
+# -----------------------------------------------------------------------------
+estimation:
+  imu_accel_noise_std_mps2: 0.0        # [m/s^2] DESIGN CHOICE: ideal measurement, A-12.
+  imu_gyro_noise_std_radps: 0.0        # [rad/s] same.
+  imu_bias_random_walk: 0.0            # DESIGN CHOICE: no bias drift.
+  estimator: "ideal"                   # DESIGN CHOICE: pass-through TRUE state (A-12).
+                                       # THE CONTROLLER THEREFORE SEES GROUND TRUTH.
+                                       # Every closed-loop result obtained with this
+                                       # baseline MUST be reported as ideal-state-feedback
+                                       # (docs/theory/assumption.md §5, reporting integrity)
+
+# -----------------------------------------------------------------------------
+# Control-design parameters (Phase 3B-3a). These live HERE, not in
+# configs/simulation_params.yaml, because they are CONTROL-DESIGN choices, not
+# numerical-method choices (D-011/D-023 separation by nature; D-032 Q-2 and AC-37
+# state it explicitly). A gain or a bandwidth is not a property of the solver.
+#
+# LABEL (same discipline as the physical groups):
+#   ** SIMULATION BASELINE ** / ** NOT PHYSICAL IDENTIFICATION **
+#   Every gain below is a STATED DESIGN CHOICE (CH-x), derived from the frozen loop
+#   bandwidths of docs/control/rate_controller_design.md and
+#   docs/control/attitude_controller_design.md. NONE of it was measured or tuned
+#   against flight data, and none of it may be cited as a real flight-controller
+#   value. Full derivation: docs/reference/baseline_vehicle.md §2.6.
+#
+# `altitude` and `position` belong here because controllers/position owns altitude
+# control (CF-7) - there is no separate controllers/altitude package. They stay null
+# until Phase 4 designs them; the loader tolerates null there (CL-1) but REQUIRES
+# rate/attitude, whose designs are frozen.
+#
+# Unit convention for the gain suffix:
+#   kp_* : 1/s      (error -> reference rate / reference angular acceleration)
+#   ki_* : 1/s^2    (integral of the error)
+#   kd_* : dimensionless
+# -----------------------------------------------------------------------------
+control:
+  # ---------------- rate loop (inner, Phase 3B-1) ----------------
+  # u = Kp*e_w + Ki*xi - Kd*wdot, in rad/s^2 (formula RC-U4'). Axes are configured
+  # INDEPENDENTLY (D-040). Roll and pitch share a value because the X frame is
+  # symmetric (CF-1/CF-13) - that is a property of the numbers, asserted by test
+  # R1-V-04, not something the schema forces.
+  #
+  # CLASSIFICATION (D-050): every control value below is a
+  # `simulation baseline design choice` (CH). Some of them are COMPUTED from other
+  # choices by a documented formula (e.g. ki_rate = kp_rate^2/100), but a value
+  # computed from a choice is still a choice - it is NOT a DV (derived from physical
+  # parameters) and NOT an ST (standard constant). Nothing here is measured, and
+  # nothing here is a "best" value from any real flight controller.
+  rate:
+    kp_rate_roll: 20.0                 # CH-1  [1/s] loop bandwidth target w_rate ~ 20 rad/s
+    kp_rate_pitch: 20.0                # CH-1  [1/s] equal to roll by X-frame symmetry
+    kp_rate_yaw: 20.0                  # CH-1  [1/s] same target; the larger yaw inertia
+                                       #              (Izz ~ 2 Ixx) is cancelled exactly by
+                                       #              the I-multiplication in RC-U7
+    ki_rate_roll: 4.0                  # CH-2  [1/s^2] = kp_rate^2/100 (choice-derived:
+    ki_rate_pitch: 4.0                 #              the integral pole sits a decade below
+    ki_rate_yaw: 4.0                   #              the bandwidth, so it removes offset
+                                       #              without shaping the bandwidth)
+    kd_rate_roll: 0.05                 # CH-3  dimensionless DECLARED damping choice.
+    kd_rate_pitch: 0.05                #  No frozen document gives a closed-form zeta(Kd)
+    kd_rate_yaw: 0.05                  #  for the rate loop (Phase 3B-1 froze the ATTITUDE
+                                       #  loop's zeta only), so this is a choice, not a
+                                       #  derivation: moderate damping without amplifying the
+                                       #  differenced angular acceleration (RC-U9)
+    integral_limit_body_rad: 4.0       # CH-4  [rad] = kp_rate/5, bound on the integral state
+                                       #  xi (which integrates rad/s, so its unit is rad).
+                                       #  NOT the anti-windup mechanism: that is the
+                                       #  AllocationFeedback gate (D-034, RC-AW1/RC-I7)
+    u_max_body_radps2: 60.0            # CH-5  [rad/s^2] = 3*kp_rate. Max roll authority is
+                                       #  2*kT*w_max^2*a/Ixx = 3.467/7.3367e-3 = 472 rad/s^2,
+                                       #  so 60 is ~13% of it: the limit is not the binding
+                                       #  constraint in normal operation
+    torque_limit_body_Nm: 5.0          # CH-6  [N*m] per-axis controller-side bound, above the
+                                       #  reachable roll moment (3.467 N*m) so it only binds
+                                       #  in extreme commands. NOT a mixer clip (FB-1).
+                                       #  Self-consistency: u_max*Ixx = 0.44 N*m < 5 N*m
+    enable_rate_ff: true               # CH-7  rate feedforward switch (D-039). NOTE this
+                                       #  gates the reference RATE (FF-1), not the angular
+                                       #  acceleration feedforward
+    enable_gyro_ff: true               # CH-8  gyroscopic feedforward w x (I w) switch (D-039).
+                                       #  Compensates the known D-12 term in the controller
+  # ---------------- attitude loop (outer, Phase 3B-2) ----------------
+  # Proportional + feedforward: no integral (D-036) and no derivative term
+  # (damping is produced by the rate loop, AT-21). w_ref = Kp_att*e_att + w_ref_ff.
+  #
+  # CASCADE RATIO (D-051): the frozen constraint AT-N7 is kp_att_i <= kp_rate_i / 5.
+  # The baseline deliberately sits INSIDE that boundary at 0.1*kp_rate_i (= 2.0),
+  # NOT on it: the boundary value leaves no margin for the cascade approximation the
+  # stability argument rests on, and Phase 4's position loop needs attitude response
+  # headroom. This is a BASELINE CHOICE, not a new mathematical constraint - the
+  # constraint itself is unchanged.
+  attitude:
+    kp_att_roll: 2.0                   # CH-9  [1/s] = 0.1 * kp_rate_roll (D-051)
+    kp_att_pitch: 2.0                  # CH-9  [1/s] = 0.1 * kp_rate_pitch
+    kp_att_yaw: 2.0                    # CH-9  [1/s] = 0.1 * kp_rate_yaw
+    max_tilt_rad: 0.5235987755982988   # CH-10 [rad] = 30 deg. MOVED here from
+                                       #  control.limits (D-043 / D-049). The controller
+                                       #  converts it to 2*sin(theta/2) at injection time;
+                                       #  the converted value is derived and NOT stored
+                                       #  (AT-C4a)
+    max_yaw_rate_radps: 2.0            # CH-11 [rad/s] yaw-rate command bound, shaped
+                                       #  separately from tilt because a yaw error does not
+                                       #  change the thrust-vector direction (AT-C4b).
+                                       #  Key name frozen by D-048: the unit suffix follows
+                                       #  the platform discipline (gravity_mps2,
+                                       #  arm_length_m, omega_max_radps) - no bare
+                                       #  `max_yaw_rate` / `yaw_rate_limit` form is allowed
+  # ---------------- outer loop (Phase 4-4 / D-059 / D-060) ----------------
+  # UNITS. An outer-loop gain maps a POSITION error to an ACCELERATION, so it is
+  # 1/s^2 - NOT the 1/s of kp_rate_*/kp_att_*. kd is 1/s and the integral state is
+  # in m*s. The three factor to m/s^2 as kp*e_p, kd*e_v and ki*xi respectively
+  # (P4-3-D1). Do not reuse an inner-loop integral limit here: different dimension.
+  #
+  # CLASSIFICATION (D-050): every value below is a
+  # `simulation baseline design choice` (CH). Bandwidths, damping ratios and
+  # margins are choices; nothing here is measured, and nothing is a DV except the
+  # LOWER BOUND of max_thrust_N (>= m*g/cos(theta_max)), which is derived from
+  # physical parameters.
+  #
+  # DERIVATION (D-059 §5). Gains come from a chosen bandwidth omega and damping
+  # zeta via kp = omega^2 and kd = 2*zeta*omega, so every number traces to a
+  # stated choice:
+  #   position: omega = 0.5 rad/s, zeta = 0.9  -> kp = 0.25, kd = 0.9
+  #   altitude: omega = 1.0 rad/s, zeta = 0.9  -> kp = 1.0,  kd = 1.8
+  # Bandwidth ordering (D-057 §11.4): omega_rate(20) >~ omega_att(2)
+  #   >> omega_alt(1.0) > omega_pos(0.5). The position loop sits below the
+  #   altitude loop because the horizontal channel passes through the tilt
+  #   (thrust-direction) path and so carries one more lag.
+  altitude:
+    kp_altitude: 1.0                   # CH-12 [1/s^2] = omega_alt^2 = 1.0^2
+    kd_altitude: 1.8                   # CH-13 [1/s]   = 2*zeta*omega = 2*0.9*1.0
+    ratio_ki_altitude: 0.5             # CH-14 [-]. `ki` is DERIVED as
+                                       #  ratio_ki * kp = 0.5 1/s^2, so the integral
+                                       #  pole sits roughly 2x below the bandwidth.
+                                       #  A ratio, not a gain: CL-4 requires every
+                                       #  `ki_*` to be strictly positive, so an
+                                       #  explicit key could not express a pure-PD
+                                       #  loop. 0 is legal here and means "no
+                                       #  integral" (D-059 §2.4).
+    a_max_up_mps2: 4.903325            # CH-15 [m/s^2] = 0.5*g: a COMMAND SHAPE, not a
+                                       #  capability gate. The vehicle could reach
+                                       #  max_thrust_N/m - g = 20.0 - 9.80665 =
+                                       #  10.19335 m/s^2 (V15 checks this), so the
+                                       #  bound is not the binding constraint.
+    ratio_max_down_altitude: 0.5       # CH-16 [-]. a_max_down = ratio * g = 4.903325.
+                                       #  Dimensionless on purpose: P4-FV9 gives a
+                                       #  PHYSICAL floor of g (thrust cannot be
+                                       #  negative), so an absolute key above g would
+                                       #  be a silently dead limit. The ratio form
+                                       #  makes ratio <= 1 structural.
+    integral_limit_altitude_m: 2.0     # CH-17 [m*s] numerical protection on xi_z,
+                                       #  NOT the anti-windup mechanism (that is the
+                                       #  conditional-integration gate g_sat). Should
+                                       #  never engage in normal flight; the projection
+                                       #  flag is therefore an anomaly signal. Note the
+                                       #  unit is m*s because xi integrates metres.
+  position:
+    kp_position: 0.25                  # CH-18 [1/s^2] = omega_pos^2 = 0.5^2
+    kd_position: 0.9                   # CH-19 [1/s]   = 2*zeta*omega = 2*0.9*0.5
+    ratio_ki_position: 0.4             # CH-20 [-]. ki = ratio_ki * kp = 0.1 1/s^2.
+                                       #  Horizontal-only: the vertical channel lives
+                                       #  in control.altitude, and a `_z` key here is
+                                       #  rejected as unknown (P4-PO-1). There is also
+                                       #  no a_max_horizontal key: the horizontal bound
+                                       #  is DERIVED per step from max_tilt_rad and the
+                                       #  current vertical force (P4-FV4).
+    integral_limit_position_m: 2.0     # CH-21 [m*s] magnitude bound on the vector xi_xy.
+                                       #  A MAGNITUDE, not a per-component clip: clipping
+                                       #  components would rotate the integral direction
+                                       #  (P4-IW4).
+  # FINAL `limits` SHAPE (D-049): only the actuator-capability bound lives here.
+  # `max_tilt_rad` is an ATTITUDE constraint and belongs to `control.attitude`
+  # (D-043/D-049); `max_thrust_N` is an ACTUATOR-capability limit and stays here.
+  # Neither may be migrated again.
+  limits:
+    max_thrust_N: 20.0                 # CH-22 [N] collective-thrust bound, consumed by
+                                       #  the OUTER loop (D-049: it bounds the thrust
+                                       #  channel, which belongs to controllers/position).
+                                       #  Its LOWER BOUND is a DV: m*g/cos(theta_max) =
+                                       #  9.80665/0.8660254 = 11.32374 N, below which
+                                       #  the vehicle could not hover at maximum tilt.
+                                       #  Chosen at 20.0 N = 1.77x that bound and 51% of
+                                       #  the capability 4*kT*omega_max^2 = 39.2266 N.
+                                       #  Note this is NOT what limits horizontal
+                                       #  manoeuvring: that is max_tilt_rad (a_horiz,max =
+                                       #  g*tan(30 deg) = 5.66187 m/s^2). max_tilt_rad
+                                       #  lives in control.attitude; a copy here is
+                                       #  rejected by the loader

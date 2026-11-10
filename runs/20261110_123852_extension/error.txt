@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\extension.py", line 76, in <module>
+    meta['result']=execute(parent,out);meta['status']='completed'
+                   ^^^^^^^^^^^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\extension.py", line 64, in execute
+    raise RuntimeError('Analytic check failed')
+RuntimeError: Analytic check failed
