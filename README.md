@@ -10,6 +10,7 @@ _2026-11-10 · Asia/Shanghai · 第一阶段完成，尚未进入闭环控制、
 - [原始构想快照](sources/tail_auxiliary_rotor_concept.md)：逐字保留，源文件未修改。
 - [实验与失败记录](docs/experiment_log.md)：包含实现校验失败、动作失败和修正记录。
 - [来源与参考](docs/references.md)：实际仓库基准和有限相关研究，未作新颖性认定。
+- [文献补查与证据缺口](docs/literature_followup_2026-11-10.md)：更接近的额外推进器先例、倒飞执行器与变形控制资料；在确定下一阶段结构前补足证据。
 - [实验配置](configs/stage1.json)、[计算代码](src/stage1.py)、[补充实验代码](src/extension.py)。
 - [全部结果图](figures/stage1_results.png)、[矢量 PDF](figures/stage1_results.pdf)。
 
