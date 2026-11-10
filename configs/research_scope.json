@@ -1,0 +1,22 @@
+{
+  "updated_local_date": "2026-11-10",
+  "source": "explicit user instruction in this chat",
+  "user_requirements": {
+    "research_environment": "computer simulation only",
+    "local_hardware_measurements_available": false,
+    "hardware_experiments_required_to_continue_simulation": false,
+    "physics_and_simulation_time_authority": "Python",
+    "preserve_single_tail_auxiliary_rotor_concept": true,
+    "primary_goal": "large attitude changes, transient inverted flight and combined maneuvers",
+    "compare_ground_locked_and_inflight_active_versions": true,
+    "preserve_all_conditions_successes_and_failures": true
+  },
+  "evidence_policy": {
+    "permitted_parameter_sources": ["original research with published experimental data", "manufacturer data", "existing simulation baseline", "explicit research assumptions"],
+    "unknown_parameters": "retain as ranges or explicit modelling limitations; never label as measured",
+    "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
+    "hardware_performance_verified": false
+  },
+  "next_scope": "closed-loop original-quadrotor maneuver baseline, followed by conditional tail-rotor comparison",
+  "maneuver_details_status": "180-degree flip, transient inversion and upright recovery proposed; dwell time and altitude-loss limits not yet user-confirmed"
+}
