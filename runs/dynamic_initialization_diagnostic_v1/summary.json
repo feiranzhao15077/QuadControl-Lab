@@ -1,0 +1,50 @@
+[
+  {
+    "id": "A_dynamic_P300",
+    "states": 31,
+    "solves": 155,
+    "material_improvements": 0,
+    "max_absolute_objective_improvement": 4.505749948724457e-09,
+    "unsuccessful_solves": 0
+  },
+  {
+    "id": "C_dynamic_P300",
+    "states": 31,
+    "solves": 155,
+    "material_improvements": 0,
+    "max_absolute_objective_improvement": 5.763131730224499e-07,
+    "unsuccessful_solves": 0
+  },
+  {
+    "id": "A_dynamic_P200",
+    "states": 31,
+    "solves": 155,
+    "material_improvements": 0,
+    "max_absolute_objective_improvement": 4.5795989223051947e-10,
+    "unsuccessful_solves": 0
+  },
+  {
+    "id": "C_dynamic_P200",
+    "states": 31,
+    "solves": 155,
+    "material_improvements": 0,
+    "max_absolute_objective_improvement": 9.126120805889455e-07,
+    "unsuccessful_solves": 0
+  },
+  {
+    "id": "A_dynamic_highJ_P300",
+    "states": 31,
+    "solves": 155,
+    "material_improvements": 1,
+    "max_absolute_objective_improvement": 22.545602041029515,
+    "unsuccessful_solves": 0
+  },
+  {
+    "id": "C_dynamic_highJ_P300",
+    "states": 31,
+    "solves": 155,
+    "material_improvements": 0,
+    "max_absolute_objective_improvement": 7.851036122829652e-07,
+    "unsuccessful_solves": 0
+  }
+]

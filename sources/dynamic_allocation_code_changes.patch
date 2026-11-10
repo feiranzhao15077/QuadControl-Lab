@@ -1,0 +1,467 @@
+diff --git a/experiments/tail_auxiliary/dynamic_allocation.py b/experiments/tail_auxiliary/dynamic_allocation.py
+new file mode 100644
+index 0000000..babfd3f
+--- /dev/null
++++ b/experiments/tail_auxiliary/dynamic_allocation.py
+@@ -0,0 +1,258 @@
++"""Fixed-axis, one-control-interval nonlinear predictive allocation experiment.
++
++Original feedback gains and rigid-body plant are reused. This is a local bounded
++optimizer, not full trajectory MPC, and neither optimality nor realtime is claimed.
++"""
++
++from __future__ import annotations
++
++import json
++from dataclasses import dataclass
++
++import numpy as np
++from scipy.optimize import minimize
++
++from controllers.rate import RateController
++from core.mixer import AllocationResult, Wrench
++from experiments.tail_auxiliary.powered_tail import PoweredTail
++from experiments.tail_auxiliary.response_power import ResponsePlant, main
++
++
++@dataclass(frozen=True, slots=True)
++class PredictiveAllocation(AllocationResult):
++    """Experiment-only result: achieved wrench is a horizon-average prediction.
++
++    Status is 'predictive', alpha=1 is unused, not an SA-3 feasibility claim.
++    PredictiveRateController uses the explicit torque residual for its gate.
++    """
++
++
++class PredictiveRateController(RateController):
++    def _accumulation_gate(self, feedback):
++        if feedback is None or not feedback.allocation_ok or feedback.achieved_wrench is None:
++            return 0.0
++        residual = (
++            feedback.achieved_wrench.torque_body_Nm - feedback.requested_wrench.torque_body_Nm
++        )
++        # Shared A/B/C physical torque tolerance, declared in the protocol.
++        return float(np.max(np.abs(residual)) <= 0.005)
++
++
++class HorizonModel:
++    """Exact discrete motor prediction with frozen body angular velocity.
++
++    Constant driver over N physical steps; constraints prevent the existing
++    power governor from engaging. An actual-state governor remains as backstop.
++    x is driver speed / 1000 rad/s, a numerical scaling only.
++    """
++
++    def __init__(self, plant, old, body_rate, dt, horizon, main_cap):
++        self.p, self.old, self.rate = plant, old.copy(), body_rate.copy()
++        self.dt, self.cap = dt, main_cap
++        self.N = int(round(horizon / dt))
++        if self.N < 1 or abs(self.N * dt - horizon) > 1e-10:
++            raise ValueError("horizon must be an integer number of physical steps")
++        a = (1 - dt / plant.taus)[None, :] ** np.arange(self.N + 1)[:, None]
++        self.a, self.b = a, (1 - a) * 1000
++        self.power_cap = plant.cfg["power_cap_W"]
++
++    def evaluate(self, x):
++        p = self.p
++        all_w = self.a * self.old + self.b * x
++        w0, w = all_w[:-1], all_w[1:]
++        b0, b = self.b[:-1], self.b[1:]
++        thrust = p.kt * w**2
++        wrench = thrust @ p.matrix.T
++        # Jacobian output layout: (horizon step, wrench axis, input motor).
++        dwrench = p.matrix[None, :, :] * (2 * p.kt * w * b)[:, None, :]
++        if p.cfg["include_momentum"]:
++            H = (p.J * (w0 + w) / 2) @ p.axes
++            Hd = (p.J * (w - w0) / self.dt) @ p.axes
++            wrench[:, 3:] += -Hd - np.cross(self.rate, H)
++            dH = (p.J * (b0 + b) / 2)[:, :, None] * p.axes
++            dHd = (p.J * (b - b0) / self.dt)[:, :, None] * p.axes
++            dwrench[:, 3:, :] += (-dHd - np.cross(self.rate, dH)).transpose(0, 2, 1)
++        shaft = p.kq * w**3 + 0.5 * p.J * (w**2 - w0**2) / self.dt
++        power = np.maximum(shaft, 0) / p.eta
++        dpower = (3 * p.kq * w**2 * b + p.J * (w * b - w0 * b0) / self.dt) / p.eta
++        dpower *= shaft > 0
++        return wrench.mean(axis=0), dwrench.mean(axis=0), power.sum(axis=1), dpower, all_w
++
++    def constraints(self, x):
++        _, _, power, dpower, _ = self.evaluate(x)
++        values = [(self.cap - np.sum(self.p.kt[:4] * (1000 * x[:4]) ** 2)) / self.cap]
++        grad = np.zeros(5)
++        grad[:4] = -2e6 * self.p.kt[:4] * x[:4] / self.cap
++        jac = [grad]
++        if self.power_cap is not None:
++            # Tiny fixed headroom prevents roundoff from invoking the backstop.
++            values.extend((self.power_cap - 1e-5 - power) / self.power_cap)
++            jac.extend(-dpower / self.power_cap)
++        return np.asarray(values), np.asarray(jac)
++
++
++class DynamicPlant(ResponsePlant):
++    def __init__(self, params, cg, positions, cfg):
++        if cfg["compensate_response"]:
++            raise ValueError("dynamic allocator commands drivers directly; disable old inverse")
++        super().__init__(params, cg, positions, cfg)
++        self.allocation_rows = []
++        self.previous_x = None
++
++    def observe(self, state, rotor_state, time, dt, dtc):
++        self.observed_old = np.r_[rotor_state.rotor_speed_radps, self.tail_w]
++        self.observed_rate = state.angular_velocity_body_radps.copy()
++        self.time, self.dt, self.dtc = time, dt, dtc
++
++    def __call__(self, torque, desired, params, main_cap):
++        h = HorizonModel(self, self.observed_old, self.observed_rate, self.dt, self.dtc, main_cap)
++        settings = self.cfg["allocator"]
++        target = np.r_[0.0, 0.0, desired, torque]
++        scales = np.asarray(settings["wrench_scales_N_Nm"])
++        regularization = settings["driver_regularization"]
++        upper = self.wmax / 1000
++
++        def objective(x):
++            wrench, jac, _, _, _ = h.evaluate(x)
++            error = (wrench - target) / scales
++            return float(error @ error + regularization * (x @ x)), (
++                2 * (error / scales) @ jac + 2 * regularization * x
++            )
++
++        # Feasible warm start; explicit reduction if the old driver is no longer
++        # affordable from the new state. This is never hidden as solver success.
++        seed = self.observed_old / 1000 if self.previous_x is None else self.previous_x.copy()
++        seed = np.clip(seed, 0, upper)
++        for _ in range(80):
++            if np.min(h.constraints(seed)[0]) >= 0:
++                break
++            seed *= 0.9
++        seed_feasible = bool(np.min(h.constraints(seed)[0]) >= -1e-8)
++        if not seed_feasible:
++            seed = np.zeros(5)
++        seeds = [seed]
++        if settings.get("multistart", False):
++            static, _ = PoweredTail.__call__(self, torque, desired, params, main_cap)
++            static_target = np.r_[
++                np.sqrt(static.rotor_speed_squared_radps2), np.sqrt(self.command / self.kt[4])
++            ]
++            seeds.append(
++                np.clip(
++                    self.observed_old + self.taus / 0.03 * (static_target - self.observed_old),
++                    0,
++                    self.wmax,
++                )
++                / 1000
++            )
++            for fraction in [0.25, 0.65, 1.0]:
++                alternate = seed.copy()
++                alternate[-1] = fraction * upper[-1]
++                seeds.append(alternate)
++        trials, results = [], []
++        for sid, start in enumerate(seeds):
++            start = start.copy()
++            for _ in range(100):
++                if h.constraints(start)[0].min() >= 0:
++                    break
++                start *= 0.9
++            trial = minimize(
++                objective,
++                start,
++                method="SLSQP",
++                jac=True,
++                bounds=list(zip(np.zeros(5), upper)),
++                constraints={
++                    "type": "ineq",
++                    "fun": lambda x: h.constraints(x)[0],
++                    "jac": lambda x: h.constraints(x)[1],
++                },
++                options={"maxiter": settings["maxiter"], "ftol": settings["ftol"]},
++            )
++            feasible = bool(
++                np.isfinite(trial.x).all()
++                and np.min(h.constraints(trial.x)[0]) >= -1e-8
++                and np.all(trial.x >= -1e-9)
++                and np.all(trial.x <= upper + 1e-9)
++            )
++            trials.append(
++                dict(
++                    seed_id=sid,
++                    success=bool(trial.success),
++                    feasible=feasible,
++                    objective=objective(trial.x)[0],
++                    status=int(trial.status),
++                    iterations=int(trial.nit),
++                )
++            )
++            results.append(trial)
++        valid = [i for i, t in enumerate(trials) if t["success"] and t["feasible"]]
++        chosen = min(valid, key=lambda i: trials[i]["objective"]) if valid else 0
++        result = results[chosen]
++        accepted = bool(valid)
++        x = result.x if accepted else seed
++        x = np.clip(x, 0, upper)
++        self.previous_x = x.copy()
++        wrench, _, power, _, predicted = h.evaluate(x)
++        residual = wrench[3:] - torque
++        self.command = float(self.kt[4] * (1000 * x[4]) ** 2)
++        n = (1000 * x[:4]) ** 2
++        record = dict(
++            time_s=self.time,
++            requested_wrench=target.tolist(),
++            predicted_wrench=wrench.tolist(),
++            old_radps=self.observed_old.tolist(),
++            body_rate_radps=self.observed_rate.tolist(),
++            driver_radps=(1000 * x).tolist(),
++            predicted_speeds_radps=predicted[1:].tolist(),
++            predicted_power_W=power.tolist(),
++            solver_success=bool(result.success),
++            solver_status=int(result.status),
++            solver_message=str(result.message),
++            iterations=int(result.nit),
++            accepted=accepted,
++            warm_start_feasible=seed_feasible,
++            selected_constraint_min=float(np.min(h.constraints(x)[0])),
++            objective=objective(x)[0],
++            torque_residual_Nm=residual.tolist(),
++            trials=trials,
++            selected_seed=chosen,
++        )
++        self.allocation_rows.append(record)
++        allocation = PredictiveAllocation(
++            "predictive",
++            n,
++            1.0,
++            Wrench(desired, np.asarray(torque)),
++            n.copy(),
++            Wrench(float(wrench[2]), wrench[3:]),
++            (),
++        )
++        return (
++            allocation,
++            dict(
++                collective_requested_N=desired,
++                collective_coordinated_N=float(wrench[2]),
++                torque_scale=1.0,  # unused compatibility field; not a feasibility measure
++                tail_command_N=self.command,
++                allocated_Fx_N=float(wrench[0]),
++                main_collective_command_N=float(sum(self.kt[:4] * n)),
++                allocated_tx_Nm=float(wrench[3]),
++                allocated_ty_Nm=float(wrench[4]),
++                allocated_tz_Nm=float(wrench[5]),
++                predicted_peak_power_W=float(max(power)),
++                predicted_torque_residual_Nm=float(np.linalg.norm(residual)),
++                predictive_integral_gate=int(np.max(np.abs(residual)) <= 0.005),
++                solver_accepted=int(accepted),
++                solver_iterations=int(result.nit),
++            ),
++        )
++
++    def save(self, out):
++        super().save(out)
++        with (out / "allocation.jsonl").open("w", encoding="utf-8") as f:
++            for r in self.allocation_rows:
++                f.write(json.dumps(r, allow_nan=False) + "\n")
++
++
++if __name__ == "__main__":
++    main(DynamicPlant, PredictiveRateController)
+diff --git a/experiments/tail_auxiliary/maneuver_baseline.py b/experiments/tail_auxiliary/maneuver_baseline.py
+index 7526031..ce8cfc5 100644
+--- a/experiments/tail_auxiliary/maneuver_baseline.py
++++ b/experiments/tail_auxiliary/maneuver_baseline.py
+@@ -188,6 +188,7 @@ def run_case(
+     initial_n=None,
+     auxiliary=None,
+     rotor_model=None,
++    rate_controller_type=RateController,
+ ):
+     # Experiment hooks keep the existing dynamics/control kernels unchanged.
+     positions = (
+@@ -219,7 +220,9 @@ def run_case(
+     inertia = inertia_tensor_body_kgm2(params)
+     pipeline = ControllerPipeline(
+         attitude=AttitudeController(config=params.control.attitude),
+-        rate=RateController(config=params.control.rate, inertia_kgm2=inertia, dt_control_s=dtc),
++        rate=rate_controller_type(
++            config=params.control.rate, inertia_kgm2=inertia, dt_control_s=dtc
++        ),
+     )
+     position = make_position_controller(params, dtc)
+     hover_n = mass * g / (4 * params.motor.thrust_coefficient_kT_N_per_radps2)
+@@ -285,6 +288,8 @@ def run_case(
+                 feedback=feedback,
+             )
+             try:
++                if hasattr(coordinate, "observe"):
++                    coordinate.observe(state, plant.rotor_state, t, dt, dtc)
+                 allocation, coordination = coordinate(
+                     ctl.wrench.torque_body_Nm, collective, params, cfg["max_collective_N"]
+                 )
+diff --git a/experiments/tail_auxiliary/response_power.py b/experiments/tail_auxiliary/response_power.py
+index eaa5c6b..49938d5 100644
+--- a/experiments/tail_auxiliary/response_power.py
++++ b/experiments/tail_auxiliary/response_power.py
+@@ -19,6 +19,7 @@ from pathlib import Path
+ import numpy as np
+ import scipy
+ 
++from controllers.rate import RateController
+ from core.mixer.geometry import rotor_positions_body_m
+ from core.motor import saturate_rotor_speed_squared
+ from core.params import ParamLoader
+@@ -195,7 +196,7 @@ class ResponsePlant(PoweredTail):
+         )
+ 
+ 
+-def main():
++def main(plant_type=ResponsePlant, rate_controller_type=RateController):
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--protocol", type=Path, required=True)
+     parser.add_argument("--out", type=Path, required=True)
+@@ -233,7 +234,7 @@ def main():
+                 physical["tail_cap_N"] = 0.0
+             physical["main_lag_s"] = cfg["motor_lag_s"]
+             cfg["physical"] = physical
+-            aux = ResponsePlant(params, cg, positions, physical)
++            aux = plant_type(params, cg, positions, physical)
+             initial = aux.passive.inverse @ np.array(
+                 [params.body.mass_kg * params.environment.gravity_mps2, 0, 0, 0]
+             )
+@@ -246,6 +247,7 @@ def main():
+                 initial_n=initial,
+                 auxiliary=aux,
+                 rotor_model=aux,
++                rate_controller_type=rate_controller_type,
+             )
+             summary.update(
+                 vehicle=case["vehicle"],
+diff --git a/tests/unit/test_tail_auxiliary_dynamic.py b/tests/unit/test_tail_auxiliary_dynamic.py
+new file mode 100644
+index 0000000..dfafe80
+--- /dev/null
++++ b/tests/unit/test_tail_auxiliary_dynamic.py
+@@ -0,0 +1,127 @@
++import unittest
++from types import SimpleNamespace
++
++import numpy as np
++
++from core.mixer import Wrench
++from core.mixer.geometry import rotor_positions_body_m
++from core.params import ParamLoader
++from experiments.tail_auxiliary.dynamic_allocation import (
++    DynamicPlant,
++    HorizonModel,
++    PredictiveRateController,
++)
++from experiments.tail_auxiliary.maneuver_baseline import REPO
++from experiments.tail_auxiliary.response_power import electrical_power
++from simulation.motors import RotorCommand, RotorState
++
++
++class TestPredictiveAllocation(unittest.TestCase):
++    def test_predictive_integral_gate_uses_residual_not_compatibility_alpha(self):
++        feedback = SimpleNamespace(
++            allocation_ok=True,
++            alpha=1.0,
++            requested_wrench=Wrench(10.0, np.zeros(3)),
++            achieved_wrench=Wrench(10.0, np.array([0.006, 0.0, 0.0])),
++        )
++        self.assertEqual(PredictiveRateController._accumulation_gate(None, feedback), 0.0)
++        feedback.achieved_wrench = Wrench(10.0, np.array([0.004, 0.0, 0.0]))
++        self.assertEqual(PredictiveRateController._accumulation_gate(None, feedback), 1.0)
++
++    def setUp(self):
++        self.params = ParamLoader().load(REPO / "configs/quad_params.yaml")
++        cfg = dict(
++            length_m=0.2,
++            tilt_deg=180,
++            spin=1,
++            kappa_m=0.012,
++            tail_cap_N=4.0,
++            main_J_kgm2=5e-6,
++            tail_J_kgm2=5e-6,
++            main_lag_s=0.03,
++            tail_lag_s=0.09,
++            tail_kT=1.2120549154490948e-6,
++            main_eta=0.8,
++            tail_eta=0.75,
++            power_cap_W=300.0,
++            include_momentum=True,
++            compensate_response=False,
++            allocator=dict(
++                wrench_scales_N_Nm=[1, 1, 1, 0.02, 0.02, 0.01],
++                driver_regularization=1e-4,
++                maxiter=60,
++                ftol=1e-9,
++            ),
++        )
++        self.p = DynamicPlant(self.params, np.zeros(3), rotor_positions_body_m(self.params), cfg)
++        self.old = np.array([450.0, 470.0, 480.0, 460.0, 300.0])
++        self.rate = np.array([1.0, 2.0, -0.5])
++
++    def test_analytic_wrench_and_constraints_jacobians(self):
++        h = HorizonModel(self.p, self.old, self.rate, 0.001, 0.01, 20)
++        x = self.old / 1000 + 0.015
++        value, jac, _, _, _ = h.evaluate(x)
++        c, cj = h.constraints(x)
++        self.assertEqual(len(c), 11)
++        for i in range(5):
++            delta = np.eye(5)[i] * 1e-6
++            fd = (h.evaluate(x + delta)[0] - h.evaluate(x - delta)[0]) / 2e-6
++            fc = (h.constraints(x + delta)[0] - h.constraints(x - delta)[0]) / 2e-6
++            np.testing.assert_allclose(jac[:, i], fd, atol=2e-8, rtol=1e-7)
++            np.testing.assert_allclose(cj[:, i], fc, atol=2e-8, rtol=1e-7)
++
++    def test_prediction_matches_actual_motor_steps_and_momentum_wrench(self):
++        h = HorizonModel(self.p, self.old, self.rate, 0.001, 0.01, 20)
++        x = self.old / 1000 + 0.01
++        mean, _, power, _, trajectory = h.evaluate(x)
++        self.p.tail_w = self.old[-1]
++        self.p.command = self.p.kt[-1] * (x[-1] * 1000) ** 2
++        state = RotorState(self.old[:4])
++        actual = []
++        for k in range(10):
++            result = self.p.step(
++                command=RotorCommand((x[:4] * 1000) ** 2),
++                state=state,
++                params=self.params,
++                dt_s=0.001,
++            )
++            state = result.state
++            np.testing.assert_allclose(self.p.new, trajectory[k + 1], atol=1e-10)
++            self.assertAlmostEqual(self.p.power.sum(), power[k], places=8)
++            w = self.p.matrix @ (self.p.kt * self.p.new**2)
++            w[3:] -= self.p.Hdot + np.cross(self.rate, self.p.Hmid)
++            actual.append(w)
++        np.testing.assert_allclose(np.mean(actual, axis=0), mean, atol=1e-12)
++
++    def test_power_constraint_sees_every_step_and_startup_energy(self):
++        h = HorizonModel(self.p, self.old, self.rate, 0.001, 0.01, 20)
++        x = self.p.wmax / 1000
++        _, _, power, _, w = h.evaluate(x)
++        self.assertLess(h.constraints(x)[0].min(), 0)
++        for k in range(10):
++            expected = electrical_power(w[k + 1], w[k], self.p.J, self.p.kq, self.p.eta, 0.001)
++            self.assertAlmostEqual(expected.sum(), power[k], places=8)
++
++    def test_optimizer_respects_power_and_main_command_limits(self):
++        self.p.cfg["power_cap_W"] = 200
++        self.p.observed_old, self.p.observed_rate = self.old, self.rate
++        self.p.time, self.p.dt, self.p.dtc = 0.0, 0.001, 0.01
++        a, info = self.p(np.array([0.05, 0.10, 0.02]), 15.0, self.params, 20.0)
++        row = self.p.allocation_rows[-1]
++        self.assertTrue(row["accepted"], row["solver_message"])
++        self.assertLessEqual(max(row["predicted_power_W"]), 200.0 + 1e-6)
++        self.assertLessEqual(info["main_collective_command_N"], 20.0 + 1e-6)
++        self.assertEqual(a.status, "predictive")
++
++    def test_unsuccessful_solve_has_explicit_feasible_fallback(self):
++        self.p.cfg["allocator"]["maxiter"] = 1
++        self.p.observed_old, self.p.observed_rate = self.old, self.rate
++        self.p.time, self.p.dt, self.p.dtc = 0.0, 0.001, 0.01
++        self.p(np.array([0.2, 0.3, 0.05]), 18.0, self.params, 20.0)
++        row = self.p.allocation_rows[-1]
++        self.assertFalse(row["accepted"])
++        self.assertGreaterEqual(row["selected_constraint_min"], -1e-8)
++
++
++if __name__ == "__main__":
++    unittest.main()

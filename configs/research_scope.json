@@ -12,12 +12,21 @@
     "preserve_all_conditions_successes_and_failures": true
   },
   "evidence_policy": {
-    "permitted_parameter_sources": ["original research with published experimental data", "manufacturer data", "existing simulation baseline", "explicit research assumptions"],
+    "permitted_parameter_sources": [
+      "original research with published experimental data",
+      "manufacturer data",
+      "existing simulation baseline",
+      "explicit research assumptions"
+    ],
     "unknown_parameters": "retain as ranges or explicit modelling limitations; never label as measured",
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "Bounded response compensation, rotor momentum and shared propulsion budget implemented; 19 formal cases including a near-boundary step check show conditional height benefit with higher model energy, and failures at 200W/high rotor J. Next: power/state/momentum-aware dynamic allocation with equal original-quad improvement; see docs/response_momentum_power_report.md",
+  "next_scope": "One-control-interval predictive allocation completed: 12 maneuver runs, 2 hover diagnostics and 930 saved-state candidate solves. Better attitude tracking also benefits the original quad; new allocator nearly disables the tail, and 200W added-mass cases hit ground. Next: task-level prediction spanning tail response, with matched accuracy and power to assess net benefit; see docs/dynamic_allocation_report.md",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
-  "code_reuse": {"source_commit":"77bd8a32babe648561d2d92be6fe3990ae521d0d", "worktree":"E:/Quadcontrol/research/tail_auxiliary_rotor/quadcontrol_worktree", "branch":"research/tail-aux-maneuver"}
+  "code_reuse": {
+    "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
+    "worktree": "E:/Quadcontrol/research/tail_auxiliary_rotor/quadcontrol_worktree",
+    "branch": "research/tail-aux-maneuver"
+  }
 }

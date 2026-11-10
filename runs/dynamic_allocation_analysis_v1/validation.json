@@ -1,0 +1,224 @@
+{
+  "trace_audits": [
+    {
+      "id": "A_dynamic_P300",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy_integral": true,
+        "power_limit": true,
+        "nonnegative_speeds": true,
+        "main_driver_cap": true,
+        "selected_prediction_feasible": true,
+        "predicted_motor_matches_applied": true,
+        "predicted_power_matches_applied": true,
+        "no_unmodelled_power_backstop": true
+      },
+      "max_motor_prediction_error_radps": 9.543498435959918e-09,
+      "max_power_prediction_error_W": 7.547725999756949e-09,
+      "solver_statuses": {
+        "0": 1595
+      }
+    },
+    {
+      "id": "B_dynamic_P300",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy_integral": true,
+        "power_limit": true,
+        "nonnegative_speeds": true,
+        "main_driver_cap": true,
+        "selected_prediction_feasible": true,
+        "predicted_motor_matches_applied": true,
+        "predicted_power_matches_applied": true,
+        "no_unmodelled_power_backstop": true
+      },
+      "max_motor_prediction_error_radps": 1.0001031114370562e-09,
+      "max_power_prediction_error_W": 2.4976429813250434e-09,
+      "solver_statuses": {
+        "0": 1595
+      }
+    },
+    {
+      "id": "C_dynamic_P300",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy_integral": true,
+        "power_limit": true,
+        "nonnegative_speeds": true,
+        "main_driver_cap": true,
+        "selected_prediction_feasible": true,
+        "predicted_motor_matches_applied": true,
+        "predicted_power_matches_applied": true,
+        "no_unmodelled_power_backstop": true
+      },
+      "max_motor_prediction_error_radps": 4.5929482439532876e-10,
+      "max_power_prediction_error_W": 1.1430643098719884e-09,
+      "solver_statuses": {
+        "0": 1595
+      }
+    },
+    {
+      "id": "A_dynamic_P200",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy_integral": true,
+        "power_limit": true,
+        "nonnegative_speeds": true,
+        "main_driver_cap": true,
+        "selected_prediction_feasible": true,
+        "predicted_motor_matches_applied": true,
+        "predicted_power_matches_applied": true,
+        "no_unmodelled_power_backstop": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_power_prediction_error_W": 1.9042545318370685e-12,
+      "solver_statuses": {
+        "0": 1595
+      }
+    },
+    {
+      "id": "B_dynamic_P200",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy_integral": true,
+        "power_limit": true,
+        "nonnegative_speeds": true,
+        "main_driver_cap": true,
+        "selected_prediction_feasible": true,
+        "predicted_motor_matches_applied": true,
+        "predicted_power_matches_applied": true,
+        "no_unmodelled_power_backstop": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_power_prediction_error_W": 1.9326762412674725e-12,
+      "solver_statuses": {
+        "0": 565
+      }
+    },
+    {
+      "id": "C_dynamic_P200",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy_integral": true,
+        "power_limit": true,
+        "nonnegative_speeds": true,
+        "main_driver_cap": true,
+        "selected_prediction_feasible": true,
+        "predicted_motor_matches_applied": true,
+        "predicted_power_matches_applied": true,
+        "no_unmodelled_power_backstop": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_power_prediction_error_W": 2.1316282072803006e-12,
+      "solver_statuses": {
+        "0": 565
+      }
+    },
+    {
+      "id": "A_dynamic_highJ_P300",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy_integral": true,
+        "power_limit": true,
+        "nonnegative_speeds": true,
+        "main_driver_cap": true,
+        "selected_prediction_feasible": true,
+        "predicted_motor_matches_applied": true,
+        "predicted_power_matches_applied": true,
+        "no_unmodelled_power_backstop": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_power_prediction_error_W": 6.650680006714538e-12,
+      "solver_statuses": {
+        "0": 1595
+      }
+    },
+    {
+      "id": "C_dynamic_highJ_P300",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy_integral": true,
+        "power_limit": true,
+        "nonnegative_speeds": true,
+        "main_driver_cap": true,
+        "selected_prediction_feasible": true,
+        "predicted_motor_matches_applied": true,
+        "predicted_power_matches_applied": true,
+        "no_unmodelled_power_backstop": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_power_prediction_error_W": 6.139089236967266e-12,
+      "solver_statuses": {
+        "0": 1595
+      }
+    },
+    {
+      "id": "C_dynamic_P200_dt_half",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy_integral": true,
+        "power_limit": true,
+        "nonnegative_speeds": true,
+        "main_driver_cap": true,
+        "selected_prediction_feasible": true,
+        "predicted_motor_matches_applied": true,
+        "predicted_power_matches_applied": true,
+        "no_unmodelled_power_backstop": true
+      },
+      "max_motor_prediction_error_radps": 5.684341886080801e-13,
+      "max_power_prediction_error_W": 4.092726157978177e-12,
+      "solver_statuses": {
+        "0": 565
+      }
+    },
+    {
+      "id": "C_dynamic_highJ_P300_dt_half",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy_integral": true,
+        "power_limit": true,
+        "nonnegative_speeds": true,
+        "main_driver_cap": true,
+        "selected_prediction_feasible": true,
+        "predicted_motor_matches_applied": true,
+        "predicted_power_matches_applied": true,
+        "no_unmodelled_power_backstop": true
+      },
+      "max_motor_prediction_error_radps": 5.400124791776761e-13,
+      "max_power_prediction_error_W": 1.3130829756846651e-11,
+      "solver_statuses": {
+        "0": 1595
+      }
+    }
+  ],
+  "all_trace_audits_passed": true,
+  "step_checks": [
+    {
+      "matched_physics_samples": 5646,
+      "max_position_difference_m": 0.007781309874571145,
+      "max_attitude_difference_deg": 0.007407313783214965,
+      "max_body_rate_difference_radps": 0.0037081447033529705,
+      "id": "C_dynamic_P200",
+      "passed": true
+    },
+    {
+      "matched_physics_samples": 15950,
+      "max_position_difference_m": 0.007701067365075728,
+      "max_attitude_difference_deg": 0.0018192472020689978,
+      "max_body_rate_difference_radps": 0.00418322612452778,
+      "id": "C_dynamic_highJ_P300",
+      "passed": true
+    }
+  ],
+  "all_step_checks_passed": true
+}

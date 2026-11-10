@@ -1,0 +1,7 @@
+{
+  "inherited": "See response_momentum_power_analysis_v1/field_semantics.json for physics, aero and momentum logs",
+  "allocation": "allocation.jsonl includes every solver status, selected driver, full interval prediction and requested wrench",
+  "achieved_wrench": "PredictiveAllocation only: predicted interval-average aero+momentum wrench with frozen current body rate",
+  "alpha": "1 is unused interface compatibility, not realized torque fraction; predictive integral gate uses explicit residual",
+  "limitations": "No future reference/vehicle-state prediction; unchanged position antiwindup; local optimizer; unknown hardware inputs"
+}

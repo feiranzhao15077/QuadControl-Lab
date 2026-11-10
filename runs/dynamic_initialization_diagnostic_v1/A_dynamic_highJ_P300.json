@@ -1,0 +1,2420 @@
+[
+  {
+    "time_s": 2.5,
+    "archived_objective": 0.00010043470901926217,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010043470901926217,
+        "driver_radps": [
+          501.0832058196383,
+          501.0833054187811,
+          501.08324535041305,
+          501.08318277290255,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010043471009479985,
+        "driver_radps": [
+          501.0833477966642,
+          501.08346010186455,
+          501.0834014625404,
+          501.083338837154,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010043470901926217,
+        "driver_radps": [
+          501.0832058196383,
+          501.0833054187811,
+          501.08324535041305,
+          501.08318277290255,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010043470901926217,
+        "driver_radps": [
+          501.0832058196383,
+          501.0833054187811,
+          501.08324535041305,
+          501.08318277290255,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010043470901926217,
+        "driver_radps": [
+          501.0832058196383,
+          501.0833054187811,
+          501.08324535041305,
+          501.08318277290255,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 0.0,
+    "material_improvement": false
+  },
+  {
+    "time_s": 2.55,
+    "archived_objective": 0.00010010191639463422,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010010191470129505,
+        "driver_radps": [
+          450.88337995907955,
+          450.88301925706605,
+          545.1689230955968,
+          545.1692096130187,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010010191738339646,
+        "driver_radps": [
+          450.88340963478305,
+          450.88304979731214,
+          545.1688463846007,
+          545.1691333076224,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010010191470129505,
+        "driver_radps": [
+          450.88337995907955,
+          450.88301925706605,
+          545.1689230955968,
+          545.1692096130187,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010010191470129505,
+        "driver_radps": [
+          450.88337995907955,
+          450.88301925706605,
+          545.1689230955968,
+          545.1692096130187,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010010191470129505,
+        "driver_radps": [
+          450.88337995907955,
+          450.88301925706605,
+          545.1689230955968,
+          545.1692096130187,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 1.6933391673449108e-12,
+    "material_improvement": false
+  },
+  {
+    "time_s": 2.6,
+    "archived_objective": 9.915549466728718e-05,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 9.91554944644067e-05,
+        "driver_radps": [
+          448.33675575051353,
+          448.3367470586204,
+          542.9245390602683,
+          542.9244013107008,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 9.915549423926834e-05,
+        "driver_radps": [
+          448.33674826216907,
+          448.33673401651237,
+          542.9245317875141,
+          542.9243896974293,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 9.91554944644067e-05,
+        "driver_radps": [
+          448.33675575051353,
+          448.3367470586204,
+          542.9245390602683,
+          542.9244013107008,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 9.91554944644067e-05,
+        "driver_radps": [
+          448.33675575051353,
+          448.3367470586204,
+          542.9245390602683,
+          542.9244013107008,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 9.91554944644067e-05,
+        "driver_radps": [
+          448.33675575051353,
+          448.3367470586204,
+          542.9245390602683,
+          542.9244013107008,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 4.280188399888307e-13,
+    "material_improvement": false
+  },
+  {
+    "time_s": 2.65,
+    "archived_objective": 9.38008165357721e-05,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 9.379261091829151e-05,
+        "driver_radps": [
+          436.09075437153695,
+          436.088855356814,
+          527.9730471470782,
+          527.9735040158686,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 9.378727252161594e-05,
+        "driver_radps": [
+          436.0900460063256,
+          436.0899432381137,
+          527.9745354733188,
+          527.9744594565167,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 9.379261091829151e-05,
+        "driver_radps": [
+          436.09075437153695,
+          436.088855356814,
+          527.9730471470782,
+          527.9735040158686,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 9.379261091829151e-05,
+        "driver_radps": [
+          436.09075437153695,
+          436.088855356814,
+          527.9730471470782,
+          527.9735040158686,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 9.379261091829151e-05,
+        "driver_radps": [
+          436.09075437153695,
+          436.088855356814,
+          527.9730471470782,
+          527.9735040158686,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 1.3544014156166356e-08,
+    "material_improvement": false
+  },
+  {
+    "time_s": 2.7,
+    "archived_objective": 7.737963099795501e-05,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 7.737963099795501e-05,
+        "driver_radps": [
+          400.7899985039688,
+          400.78931645764607,
+          475.6693511685271,
+          475.6698372722118,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 7.737963111671715e-05,
+        "driver_radps": [
+          400.790033115534,
+          400.7893510950735,
+          475.6693933774295,
+          475.6698790770272,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 7.737963099795501e-05,
+        "driver_radps": [
+          400.7899985039688,
+          400.78931645764607,
+          475.6693511685271,
+          475.6698372722118,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 7.737963099795501e-05,
+        "driver_radps": [
+          400.7899985039688,
+          400.78931645764607,
+          475.6693511685271,
+          475.6698372722118,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 7.737963099795501e-05,
+        "driver_radps": [
+          400.7899985039688,
+          400.78931645764607,
+          475.6693511685271,
+          475.6698372722118,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 0.0,
+    "material_improvement": false
+  },
+  {
+    "time_s": 2.75,
+    "archived_objective": 4.5729190131483354e-05,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 4.572918517110028e-05,
+        "driver_radps": [
+          311.7123290076306,
+          311.71251897726546,
+          362.59946473018726,
+          362.5991100836924,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 4.572918192203117e-05,
+        "driver_radps": [
+          311.7119742674044,
+          311.7121689836939,
+          362.5991634369721,
+          362.5988131951208,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 4.572918517110028e-05,
+        "driver_radps": [
+          311.7123290076306,
+          311.71251897726546,
+          362.59946473018726,
+          362.5991100836924,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 4.572918517110028e-05,
+        "driver_radps": [
+          311.7123290076306,
+          311.71251897726546,
+          362.59946473018726,
+          362.5991100836924,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 4.572918517110028e-05,
+        "driver_radps": [
+          311.7123290076306,
+          311.71251897726546,
+          362.59946473018726,
+          362.5991100836924,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 8.209452181365175e-12,
+    "material_improvement": false
+  },
+  {
+    "time_s": 2.8,
+    "archived_objective": 5.717098255974172e-06,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 5.717051201180428e-06,
+        "driver_radps": [
+          114.9421527837283,
+          114.94166528374754,
+          123.9824086238907,
+          123.98273841055308,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 5.717326331590062e-06,
+        "driver_radps": [
+          114.94306402459486,
+          114.94263691495532,
+          123.98407041876288,
+          123.98456690386287,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 5.717051201180428e-06,
+        "driver_radps": [
+          114.9421527837283,
+          114.94166528374754,
+          123.9824086238907,
+          123.98273841055308,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 5.717051201180428e-06,
+        "driver_radps": [
+          114.9421527837283,
+          114.94166528374754,
+          123.9824086238907,
+          123.98273841055308,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 5.717051201180428e-06,
+        "driver_radps": [
+          114.9421527837283,
+          114.94166528374754,
+          123.9824086238907,
+          123.98273841055308,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 4.7054793743362636e-11,
+    "material_improvement": false
+  },
+  {
+    "time_s": 2.85,
+    "archived_objective": 0.2592535040578421,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 0.259253504056299,
+        "driver_radps": [
+          198.89399353542268,
+          198.89398028197292,
+          2.832053344382898e-14,
+          8.271548875771037e-18,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 0.2592535040377366,
+        "driver_radps": [
+          198.89445665287042,
+          198.8944393710327,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 0.259253504056299,
+        "driver_radps": [
+          198.89399353542268,
+          198.89398028197292,
+          2.832053344382898e-14,
+          8.271548875771037e-18,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 0.259253504056299,
+        "driver_radps": [
+          198.89399353542268,
+          198.89398028197292,
+          2.832053344382898e-14,
+          8.271548875771037e-18,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 0.259253504056299,
+        "driver_radps": [
+          198.89399353542268,
+          198.89398028197292,
+          2.832053344382898e-14,
+          8.271548875771037e-18,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 2.010547284214681e-11,
+    "material_improvement": false
+  },
+  {
+    "time_s": 2.9,
+    "archived_objective": 1.1172357592739257,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 1.1172357592010005,
+        "driver_radps": [
+          269.56459471489654,
+          269.56461435582116,
+          0.0,
+          2.791369643156187e-17,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 1.1172357590364885,
+        "driver_radps": [
+          269.563624653837,
+          269.5636429193235,
+          1.1724855864266088e-14,
+          1.9342358246758112e-14,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 1.1172357592010005,
+        "driver_radps": [
+          269.56459471489654,
+          269.56461435582116,
+          0.0,
+          2.791369643156187e-17,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 1.1172357592010005,
+        "driver_radps": [
+          269.56459471489654,
+          269.56461435582116,
+          0.0,
+          2.791369643156187e-17,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 1.1172357592010005,
+        "driver_radps": [
+          269.56459471489654,
+          269.56461435582116,
+          0.0,
+          2.791369643156187e-17,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 2.3743718102764433e-10,
+    "material_improvement": false
+  },
+  {
+    "time_s": 2.95,
+    "archived_objective": 2.430847136388755,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 2.430847136130737,
+        "driver_radps": [
+          301.7985376836159,
+          301.7985567864072,
+          1.3889666421549112e-15,
+          8.508919187184201e-15,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 2.4308471364393873,
+        "driver_radps": [
+          301.7992666952725,
+          301.79957418670773,
+          0.0,
+          5.354432405150435e-15,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 2.430847136130737,
+        "driver_radps": [
+          301.7985376836159,
+          301.7985567864072,
+          1.3889666421549112e-15,
+          8.508919187184201e-15,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 2.430847136130737,
+        "driver_radps": [
+          301.7985376836159,
+          301.7985567864072,
+          1.3889666421549112e-15,
+          8.508919187184201e-15,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 2.430847136130737,
+        "driver_radps": [
+          301.7985376836159,
+          301.7985567864072,
+          1.3889666421549112e-15,
+          8.508919187184201e-15,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 2.5801805136893563e-10,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.0,
+    "archived_objective": 3.262072486611091,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 3.2620724863657733,
+        "driver_radps": [
+          306.8364126462789,
+          306.8363774844069,
+          4.839680607323604e-15,
+          1.1820800081842056e-14,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 3.2620724863889987,
+        "driver_radps": [
+          306.8361092482691,
+          306.8361134091412,
+          1.634040690116913e-16,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 3.2620724863657733,
+        "driver_radps": [
+          306.8364126462789,
+          306.8363774844069,
+          4.839680607323604e-15,
+          1.1820800081842056e-14,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 3.2620724863657733,
+        "driver_radps": [
+          306.8364126462789,
+          306.8363774844069,
+          4.839680607323604e-15,
+          1.1820800081842056e-14,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 3.2620724863657733,
+        "driver_radps": [
+          306.8364126462789,
+          306.8363774844069,
+          4.839680607323604e-15,
+          1.1820800081842056e-14,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 2.453175440564337e-10,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.05,
+    "archived_objective": 2.8607325398842094,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 2.8607325398595878,
+        "driver_radps": [
+          276.6443186043881,
+          276.6444691288589,
+          2.020852966807224e-19,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 2.860732539745272,
+        "driver_radps": [
+          276.64369426546074,
+          276.6437302103184,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 2.8607325398595878,
+        "driver_radps": [
+          276.6443186043881,
+          276.6444691288589,
+          2.020852966807224e-19,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 2.8607325398595878,
+        "driver_radps": [
+          276.6443186043881,
+          276.6444691288589,
+          2.020852966807224e-19,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 2.8607325398595878,
+        "driver_radps": [
+          276.6443186043881,
+          276.6444691288589,
+          2.020852966807224e-19,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 1.3893730610448074e-10,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.1,
+    "archived_objective": 1.2367933020851682,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 1.2367933020851682,
+        "driver_radps": [
+          185.93483142132456,
+          185.9349039307626,
+          7.2429303618302655e-19,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 1.2367933021996433,
+        "driver_radps": [
+          185.93482291642704,
+          185.9346612285645,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 1.2367933020851682,
+        "driver_radps": [
+          185.93483142132456,
+          185.9349039307626,
+          7.2429303618302655e-19,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 1.2367933020851682,
+        "driver_radps": [
+          185.93483142132456,
+          185.9349039307626,
+          7.2429303618302655e-19,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 1.2367933020851682,
+        "driver_radps": [
+          185.93483142132456,
+          185.9349039307626,
+          7.2429303618302655e-19,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 0.0,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.15,
+    "archived_objective": 0.10229462572414824,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 0.10229462572414824,
+        "driver_radps": [
+          4.6886414171508785e-14,
+          1.2341332037216161e-13,
+          252.71621760288326,
+          252.71631196693218,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 0.1022946257240944,
+        "driver_radps": [
+          2.06812448825445e-14,
+          0.0,
+          252.71613468178467,
+          252.71621999892864,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 0.10229462572414824,
+        "driver_radps": [
+          4.6886414171508785e-14,
+          1.2341332037216161e-13,
+          252.71621760288326,
+          252.71631196693218,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 0.10229462572414824,
+        "driver_radps": [
+          4.6886414171508785e-14,
+          1.2341332037216161e-13,
+          252.71621760288326,
+          252.71631196693218,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 0.10229462572414824,
+        "driver_radps": [
+          4.6886414171508785e-14,
+          1.2341332037216161e-13,
+          252.71621760288326,
+          252.71631196693218,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 5.384581669432009e-14,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.2,
+    "archived_objective": 0.01146931141098188,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 0.01146931141098188,
+        "driver_radps": [
+          24.811635386914315,
+          24.811694114260096,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 0.01146931142562669,
+        "driver_radps": [
+          24.81028983136975,
+          24.81034894872239,
+          1.5204108080763835e-14,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 0.01146931141098188,
+        "driver_radps": [
+          24.811635386914315,
+          24.811694114260096,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 0.01146931141098188,
+        "driver_radps": [
+          24.811635386914315,
+          24.811694114260096,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 0.01146931141098188,
+        "driver_radps": [
+          24.811635386914315,
+          24.811694114260096,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 0.0,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.25,
+    "archived_objective": 8.721707014331263e-05,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 8.721706241584791e-05,
+        "driver_radps": [
+          0.0,
+          0.0,
+          15.65964612621559,
+          15.659709192928272,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 8.721706891475075e-05,
+        "driver_radps": [
+          4.652920018708948e-16,
+          6.217029724401365e-16,
+          15.659488337851757,
+          15.659545715816025,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 8.721706241584791e-05,
+        "driver_radps": [
+          0.0,
+          0.0,
+          15.65964612621559,
+          15.659709192928272,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 8.721706241584791e-05,
+        "driver_radps": [
+          0.0,
+          0.0,
+          15.65964612621559,
+          15.659709192928272,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 8.721706241584791e-05,
+        "driver_radps": [
+          0.0,
+          0.0,
+          15.65964612621559,
+          15.659709192928272,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 7.7274647184572e-12,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.3,
+    "archived_objective": 1.4479324235526037e-05,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 1.4479323898917429e-05,
+        "driver_radps": [
+          0.0,
+          1.6977223211615402e-18,
+          11.440906256501892,
+          11.44098023406557,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 1.4479445275690814e-05,
+        "driver_radps": [
+          3.138050396212435e-17,
+          4.4601458848304526e-17,
+          11.449442652169507,
+          11.44951760024879,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 1.4479323898917429e-05,
+        "driver_radps": [
+          0.0,
+          1.6977223211615402e-18,
+          11.440906256501892,
+          11.44098023406557,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 1.4479323898917429e-05,
+        "driver_radps": [
+          0.0,
+          1.6977223211615402e-18,
+          11.440906256501892,
+          11.44098023406557,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 1.4479323898917429e-05,
+        "driver_radps": [
+          0.0,
+          1.6977223211615402e-18,
+          11.440906256501892,
+          11.44098023406557,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 3.3660860794396726e-13,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.35,
+    "archived_objective": 1.3355738788352136,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 1.3355738788352136,
+        "driver_radps": [
+          0.0,
+          0.0,
+          363.5881031998553,
+          363.58824713094845,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 1.3355738788435438,
+        "driver_radps": [
+          2.0361687480759142e-16,
+          1.7389871442645719e-16,
+          363.5882936453152,
+          363.58845735229767,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 1.3355738788352136,
+        "driver_radps": [
+          0.0,
+          0.0,
+          363.5881031998553,
+          363.58824713094845,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 1.3355738788352136,
+        "driver_radps": [
+          0.0,
+          0.0,
+          363.5881031998553,
+          363.58824713094845,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 1.3355738788352136,
+        "driver_radps": [
+          0.0,
+          0.0,
+          363.5881031998553,
+          363.58824713094845,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 0.0,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.4,
+    "archived_objective": 2.9289402942574325,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 2.928940294257431,
+        "driver_radps": [
+          1.1722900034048454e-16,
+          0.0,
+          296.302817713265,
+          296.3028207538729,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 2.928940294262465,
+        "driver_radps": [
+          0.0,
+          0.0,
+          296.3028325922494,
+          296.3028834198139,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 2.928940294257431,
+        "driver_radps": [
+          1.1722900034048454e-16,
+          0.0,
+          296.302817713265,
+          296.3028207538729,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 2.928940294257431,
+        "driver_radps": [
+          1.1722900034048454e-16,
+          0.0,
+          296.302817713265,
+          296.3028207538729,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 2.928940294257431,
+        "driver_radps": [
+          1.1722900034048454e-16,
+          0.0,
+          296.302817713265,
+          296.3028207538729,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 1.3322676295501878e-15,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.45,
+    "archived_objective": 3.245010157670493,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 3.245010157670493,
+        "driver_radps": [
+          0.0,
+          6.1409888675936775e-18,
+          299.9703555922424,
+          299.9700229627725,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 3.2450101577684816,
+        "driver_radps": [
+          0.0,
+          0.0,
+          299.9698131874744,
+          299.9694378214499,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 3.245010157670493,
+        "driver_radps": [
+          0.0,
+          6.1409888675936775e-18,
+          299.9703555922424,
+          299.9700229627725,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 3.245010157670493,
+        "driver_radps": [
+          0.0,
+          6.1409888675936775e-18,
+          299.9703555922424,
+          299.9700229627725,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 3.245010157670493,
+        "driver_radps": [
+          0.0,
+          6.1409888675936775e-18,
+          299.9703555922424,
+          299.9700229627725,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 0.0,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.5,
+    "archived_objective": 2.3494853909306705,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 2.3494853908266444,
+        "driver_radps": [
+          0.0003305723275135562,
+          0.0,
+          256.5954728633034,
+          256.5952585529227,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 2.3494853907982156,
+        "driver_radps": [
+          0.00014243174952086217,
+          0.0,
+          256.59550224410646,
+          256.59524350883305,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 2.3494853908266444,
+        "driver_radps": [
+          0.0003305723275135562,
+          0.0,
+          256.5954728633034,
+          256.5952585529227,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 2.3494853908266444,
+        "driver_radps": [
+          0.0003305723275135562,
+          0.0,
+          256.5954728633034,
+          256.5952585529227,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 2.3494853908266444,
+        "driver_radps": [
+          0.0003305723275135562,
+          0.0,
+          256.5954728633034,
+          256.5952585529227,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 1.3245493590829938e-10,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.55,
+    "archived_objective": 1.0204648217126457,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 1.0204648217126457,
+        "driver_radps": [
+          0.0008450324944580503,
+          2.8587361969832636e-18,
+          186.6618646438625,
+          186.66227065043708,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 1.0204648217483219,
+        "driver_radps": [
+          0.0006457975755887844,
+          0.0,
+          186.66201866749486,
+          186.66236075457553,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 1.0204648217126457,
+        "driver_radps": [
+          0.0008450324944580503,
+          2.8587361969832636e-18,
+          186.6618646438625,
+          186.66227065043708,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 1.0204648217126457,
+        "driver_radps": [
+          0.0008450324944580503,
+          2.8587361969832636e-18,
+          186.6618646438625,
+          186.66227065043708,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 1.0204648217126457,
+        "driver_radps": [
+          0.0008450324944580503,
+          2.8587361969832636e-18,
+          186.6618646438625,
+          186.66227065043708,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 0.0,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.6,
+    "archived_objective": 0.11355730942679629,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 0.1135573094266489,
+        "driver_radps": [
+          9.70297695340119e-05,
+          0.0,
+          51.82054337411191,
+          51.8202972812665,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 0.11355730940403626,
+        "driver_radps": [
+          0.0011815496640749787,
+          0.0,
+          51.820001434616046,
+          51.82081626180503,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 0.1135573094266489,
+        "driver_radps": [
+          9.70297695340119e-05,
+          0.0,
+          51.82054337411191,
+          51.8202972812665,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 0.1135573094266489,
+        "driver_radps": [
+          9.70297695340119e-05,
+          0.0,
+          51.82054337411191,
+          51.8202972812665,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 0.1135573094266489,
+        "driver_radps": [
+          9.70297695340119e-05,
+          0.0,
+          51.82054337411191,
+          51.8202972812665,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 2.2760029971813367e-11,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.65,
+    "archived_objective": 24.274753582124752,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 24.27475358212289,
+        "driver_radps": [
+          0.00032689251910052446,
+          0.00023945653461726068,
+          8.582778135810672e-15,
+          8.236637273796445e-15,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 1.729151541095238,
+        "driver_radps": [
+          960.586539923103,
+          960.5864805479176,
+          311.4317965216137,
+          311.4318140126552,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 24.27475358212289,
+        "driver_radps": [
+          0.00032689251910052446,
+          0.00023945653461726068,
+          8.582778135810672e-15,
+          8.236637273796445e-15,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 24.27475358212289,
+        "driver_radps": [
+          0.00032689251910052446,
+          0.00023945653461726068,
+          8.582778135810672e-15,
+          8.236637273796445e-15,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 24.27475358212289,
+        "driver_radps": [
+          0.00032689251910052446,
+          0.00023945653461726068,
+          8.582778135810672e-15,
+          8.236637273796445e-15,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 22.545602041029515,
+    "material_improvement": true
+  },
+  {
+    "time_s": 3.7,
+    "archived_objective": 1.005246065318661,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 1.0052460633624458,
+        "driver_radps": [
+          726.225759463756,
+          726.225952436551,
+          516.1956582190746,
+          516.1955799565045,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 1.0052460659641822,
+        "driver_radps": [
+          726.2257355960936,
+          726.2259479405212,
+          516.1956842497867,
+          516.195593004142,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 1.0052460633624458,
+        "driver_radps": [
+          726.225759463756,
+          726.225952436551,
+          516.1956582190746,
+          516.1955799565045,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 1.0052460633624458,
+        "driver_radps": [
+          726.225759463756,
+          726.225952436551,
+          516.1956582190746,
+          516.1955799565045,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 1.0052460633624458,
+        "driver_radps": [
+          726.225759463756,
+          726.225952436551,
+          516.1956582190746,
+          516.1955799565045,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 1.956215189835575e-09,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.75,
+    "archived_objective": 0.00010001502307108284,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010001480371717564,
+        "driver_radps": [
+          530.3039715837455,
+          530.3040796869786,
+          467.80733664057885,
+          467.80721364843043,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010001470389090358,
+        "driver_radps": [
+          530.3045747488584,
+          530.3044612841334,
+          467.8078059837404,
+          467.808000457952,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010001480371717564,
+        "driver_radps": [
+          530.3039715837455,
+          530.3040796869786,
+          467.80733664057885,
+          467.80721364843043,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010001480371717564,
+        "driver_radps": [
+          530.3039715837455,
+          530.3040796869786,
+          467.80733664057885,
+          467.80721364843043,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010001480371717564,
+        "driver_radps": [
+          530.3039715837455,
+          530.3040796869786,
+          467.80733664057885,
+          467.80721364843043,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 3.191801792621707e-10,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.8,
+    "archived_objective": 0.00010001427891085117,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010001427650224618,
+        "driver_radps": [
+          548.454700804425,
+          548.4548680686196,
+          446.3902480191911,
+          446.3900412260953,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010001427725794148,
+        "driver_radps": [
+          548.4546305867492,
+          548.4548115543413,
+          446.3901954551488,
+          446.3899982954134,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010001427650224618,
+        "driver_radps": [
+          548.454700804425,
+          548.4548680686196,
+          446.3902480191911,
+          446.3900412260953,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010001427650224618,
+        "driver_radps": [
+          548.454700804425,
+          548.4548680686196,
+          446.3902480191911,
+          446.3900412260953,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010001427650224618,
+        "driver_radps": [
+          548.454700804425,
+          548.4548680686196,
+          446.3902480191911,
+          446.3900412260953,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 2.4086049859239553e-12,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.85,
+    "archived_objective": 0.00010038101429777823,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010038101429777823,
+        "driver_radps": [
+          536.9921838156915,
+          536.9921356695174,
+          462.10358581746596,
+          462.10362125513274,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010038102517472995,
+        "driver_radps": [
+          536.9922230971229,
+          536.9921379918868,
+          462.1035373958591,
+          462.1035514831114,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010038101429777823,
+        "driver_radps": [
+          536.9921838156915,
+          536.9921356695174,
+          462.10358581746596,
+          462.10362125513274,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010038101429777823,
+        "driver_radps": [
+          536.9921838156915,
+          536.9921356695174,
+          462.10358581746596,
+          462.10362125513274,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010038101429777823,
+        "driver_radps": [
+          536.9921838156915,
+          536.9921356695174,
+          462.10358581746596,
+          462.10362125513274,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 0.0,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.9,
+    "archived_objective": 9.993217271250277e-05,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 9.993216837948174e-05,
+        "driver_radps": [
+          515.2903984716617,
+          515.2903077585265,
+          483.87194153149744,
+          483.8720062242714,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 9.993215920277895e-05,
+        "driver_radps": [
+          515.2902609440248,
+          515.2901759319382,
+          483.87189354714525,
+          483.8719664102511,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 9.993216837948174e-05,
+        "driver_radps": [
+          515.2903984716617,
+          515.2903077585265,
+          483.87194153149744,
+          483.8720062242714,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 9.993216837948174e-05,
+        "driver_radps": [
+          515.2903984716617,
+          515.2903077585265,
+          483.87194153149744,
+          483.8720062242714,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 9.993216837948174e-05,
+        "driver_radps": [
+          515.2903984716617,
+          515.2903077585265,
+          483.87194153149744,
+          483.8720062242714,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 1.3509723816528506e-11,
+    "material_improvement": false
+  },
+  {
+    "time_s": 3.95,
+    "archived_objective": 15.918123334924369,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 15.918123313135613,
+        "driver_radps": [
+          624.7368310449771,
+          624.7322047423542,
+          652.472470351004,
+          652.4771073550096,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 15.9181233154069,
+        "driver_radps": [
+          624.7368311914073,
+          624.7322045642649,
+          652.4724705388086,
+          652.4771070330487,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 15.918123313135613,
+        "driver_radps": [
+          624.7368310449771,
+          624.7322047423542,
+          652.472470351004,
+          652.4771073550096,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 15.918123313135613,
+        "driver_radps": [
+          624.7368310449771,
+          624.7322047423542,
+          652.472470351004,
+          652.4771073550096,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 15.918123313135613,
+        "driver_radps": [
+          624.7368310449771,
+          624.7322047423542,
+          652.472470351004,
+          652.4771073550096,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 2.1788755688589845e-08,
+    "material_improvement": false
+  },
+  {
+    "time_s": 4.0,
+    "archived_objective": 0.00014792395286471256,
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00014792377790779685,
+        "driver_radps": [
+          611.1881983521182,
+          611.1890130676408,
+          605.0310193144693,
+          605.030220061533,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 0.0001479238096783715,
+        "driver_radps": [
+          611.1891640644436,
+          611.1899767331223,
+          605.031897080803,
+          605.0310966231759,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 2,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00014792377790779685,
+        "driver_radps": [
+          611.1881983521182,
+          611.1890130676408,
+          605.0310193144693,
+          605.030220061533,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 3,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00014792377790779685,
+        "driver_radps": [
+          611.1881983521182,
+          611.1890130676408,
+          605.0310193144693,
+          605.030220061533,
+          0.0
+        ],
+        "status": 0
+      },
+      {
+        "seed_id": 4,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00014792377790779685,
+        "driver_radps": [
+          611.1881983521182,
+          611.1890130676408,
+          605.0310193144693,
+          605.030220061533,
+          0.0
+        ],
+        "status": 0
+      }
+    ],
+    "improvement": 1.7495691570848515e-10,
+    "material_improvement": false
+  }
+]

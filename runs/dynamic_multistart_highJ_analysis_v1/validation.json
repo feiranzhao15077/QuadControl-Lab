@@ -1,0 +1,45 @@
+{
+  "audits": [
+    {
+      "id": "A_dynamic_highJ_P300",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy_integral": true,
+        "power_limit": true,
+        "nonnegative_speeds": true,
+        "main_driver_cap": true,
+        "selected_prediction_feasible": true,
+        "predicted_motor_matches_applied": true,
+        "predicted_power_matches_applied": true,
+        "no_unmodelled_power_backstop": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_power_prediction_error_W": 6.0538241086760536e-12,
+      "solver_statuses": {
+        "0": 1595
+      }
+    },
+    {
+      "id": "C_dynamic_highJ_P300",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy_integral": true,
+        "power_limit": true,
+        "nonnegative_speeds": true,
+        "main_driver_cap": true,
+        "selected_prediction_feasible": true,
+        "predicted_motor_matches_applied": true,
+        "predicted_power_matches_applied": true,
+        "no_unmodelled_power_backstop": true
+      },
+      "max_motor_prediction_error_radps": 3.410605131648481e-13,
+      "max_power_prediction_error_W": 5.5706550483591855e-12,
+      "solver_statuses": {
+        "0": 1595
+      }
+    }
+  ],
+  "all_passed": true
+}
