@@ -1,0 +1,100 @@
+{
+  "protocol_id": "original_quad_closed_loop_v1",
+  "scope": "original four-rotor closed-loop maneuver baseline; no tail rotor yet",
+  "provenance": "all maneuver times, tolerances, disturbances and thrust policy below are research assumptions",
+  "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
+  "physics_dt_s": 0.001,
+  "control_dt_s": 0.01,
+  "initial_altitude_m": 8,
+  "prehover_s": 1,
+  "boost_s": 1.5,
+  "boost_velocity_mps": 4,
+  "flip_s": 0.65,
+  "inverted_dwell_s": 0.15,
+  "recovery_s": 12,
+  "maneuver_axis": "world +y; continue another180deg after inverted dwell",
+  "motor_lag_s": 0.03,
+  "collective_policy": "during rotation: mg*max(actual_body_z_world_z,0), projected to torque-feasible interval; position loop during prehover, boost and recovery",
+  "max_collective_N": 20,
+  "nominal_feedback": "ideal state; not sensor-based flight",
+  "acceptance": {
+    "final_window_s": 1,
+    "final_position_error_m": 0.5,
+    "final_speed_mps": 0.25,
+    "final_attitude_error_deg": 3,
+    "final_body_rate_radps": 0.2,
+    "inverted_attitude_error_deg": 8,
+    "inverted_rate_radps": 1.0,
+    "max_altitude_loss_m": 5,
+    "ground_z_m": 0
+  },
+  "cases": [
+    {
+      "id": "hover_check",
+      "hover_only": true,
+      "duration_s": 3,
+      "motor_lag_s": 0
+    },
+    {
+      "id": "nominal",
+      "motor_lag_s": 0.03
+    },
+    {
+      "id": "initial_attitude_offset",
+      "motor_lag_s": 0.03,
+      "initial_roll_deg": 5,
+      "initial_pitch_deg": -3
+    },
+    {
+      "id": "motor_lag_60ms",
+      "motor_lag_s": 0.06
+    },
+    {
+      "id": "drag_and_torque_pulse",
+      "motor_lag_s": 0.03,
+      "CdA_m2": 0.04,
+      "angular_damping_Nm_per_radps": 0.002,
+      "torque_pulse_Nm": [
+        0.025,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "long_inversion",
+      "inverted_dwell_s": 0.5,
+      "motor_lag_s": 0.03
+    },
+    {
+      "id": "fast_rotation_stress",
+      "flip_s": 0.25,
+      "motor_lag_s": 0.06,
+      "expected": "stress case; success not presumed"
+    },
+    {
+      "id": "nominal_dt_half",
+      "physics_dt_s": 0.0005,
+      "motor_lag_s": 0.03
+    }
+  ],
+  "id": "C_slow_comp_J0",
+  "vehicle": "C",
+  "physical": {
+    "length_m": 0.2,
+    "tilt_deg": 180,
+    "spin": 1,
+    "kappa_m": 0.012,
+    "tail_cap_N": 4.0,
+    "tail_lag_s": 0.09,
+    "tail_kT": 1.2120549154490948e-06,
+    "main_J_kgm2": 0.0,
+    "tail_J_kgm2": 0.0,
+    "main_eta": 0.8,
+    "tail_eta": 0.75,
+    "power_cap_W": null,
+    "include_momentum": false,
+    "compensate_response": true,
+    "reference_tau_s": 0.03,
+    "main_lag_s": 0.03
+  }
+}

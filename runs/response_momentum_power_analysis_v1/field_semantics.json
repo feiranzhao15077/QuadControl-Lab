@@ -1,0 +1,6 @@
+{
+  "physics": "main rotor aero wrench and shaft proxy only",
+  "tail_physics": "tail aero wrench and main+tail aero moment; excludes rotor momentum correction",
+  "full_physical_torque": "physics main moment + tail_physics tail moment + actuator_physics momentum_torque at logged start state; RK4 evaluates gyro at each stage",
+  "electric": "actuator_physics electric_W_0..4 and electric_J are the hypothesis model's joint motor electrical input"
+}

@@ -1,0 +1,307 @@
+{
+  "audits": [
+    {
+      "id": "B_replay",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "C_slow_static_J0",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "C_slow_comp_J0",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "A_all60_comp_J0",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "B_all60_comp_J0",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "C_all60_comp_J0",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "A_full_P300",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "B_full_P300",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 2.0384642704659805e-20
+    },
+    {
+      "id": "C_full_P300",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "C_full_static_P300",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "A_full_P200",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "C_full_P200",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "A_full_P400",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "C_full_P400",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "A_highJ_P300",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 0.0
+    },
+    {
+      "id": "C_highJ_P300",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 7.883890871006304e-19
+    },
+    {
+      "id": "C_full_P300_dt_half",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 6.794877451601576e-21
+    },
+    {
+      "id": "B_full_P200",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "power_ledger": true,
+        "energy": true,
+        "power_ceiling": true,
+        "Hmid": true,
+        "Hdot": true,
+        "momentum_torque": true,
+        "physical_step_replay": true,
+        "speed_bounds": true
+      },
+      "max_sampled_step_error": 8.673617379884035e-19
+    }
+  ],
+  "all_trace_audits_passed": true,
+  "regression": {
+    "matched_physics_samples": 15950,
+    "max_position_difference_m": 0.0,
+    "max_attitude_difference_deg": 0.0,
+    "max_body_rate_difference_radps": 0.0,
+    "passed": true
+  },
+  "dt_half": {
+    "matched_physics_samples": 15950,
+    "max_position_difference_m": 0.011596352465955936,
+    "max_attitude_difference_deg": 0.10155936413261592,
+    "max_body_rate_difference_radps": 0.023437262351280425,
+    "passed": true
+  }
+}

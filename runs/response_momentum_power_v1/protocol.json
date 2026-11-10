@@ -1,0 +1,374 @@
+{
+  "protocol_id": "response_momentum_power_v1",
+  "baseline_protocol": {
+    "protocol_id": "original_quad_closed_loop_v1",
+    "scope": "original four-rotor closed-loop maneuver baseline; no tail rotor yet",
+    "provenance": "all maneuver times, tolerances, disturbances and thrust policy below are research assumptions",
+    "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
+    "physics_dt_s": 0.001,
+    "control_dt_s": 0.01,
+    "initial_altitude_m": 8,
+    "prehover_s": 1,
+    "boost_s": 1.5,
+    "boost_velocity_mps": 4,
+    "flip_s": 0.65,
+    "inverted_dwell_s": 0.15,
+    "recovery_s": 12,
+    "maneuver_axis": "world +y; continue another180deg after inverted dwell",
+    "motor_lag_s": 0.03,
+    "collective_policy": "during rotation: mg*max(actual_body_z_world_z,0), projected to torque-feasible interval; position loop during prehover, boost and recovery",
+    "max_collective_N": 20,
+    "nominal_feedback": "ideal state; not sensor-based flight",
+    "acceptance": {
+      "final_window_s": 1,
+      "final_position_error_m": 0.5,
+      "final_speed_mps": 0.25,
+      "final_attitude_error_deg": 3,
+      "final_body_rate_radps": 0.2,
+      "inverted_attitude_error_deg": 8,
+      "inverted_rate_radps": 1.0,
+      "max_altitude_loss_m": 5,
+      "ground_z_m": 0
+    },
+    "cases": [
+      {
+        "id": "hover_check",
+        "hover_only": true,
+        "duration_s": 3,
+        "motor_lag_s": 0
+      },
+      {
+        "id": "nominal",
+        "motor_lag_s": 0.03
+      },
+      {
+        "id": "initial_attitude_offset",
+        "motor_lag_s": 0.03,
+        "initial_roll_deg": 5,
+        "initial_pitch_deg": -3
+      },
+      {
+        "id": "motor_lag_60ms",
+        "motor_lag_s": 0.06
+      },
+      {
+        "id": "drag_and_torque_pulse",
+        "motor_lag_s": 0.03,
+        "CdA_m2": 0.04,
+        "angular_damping_Nm_per_radps": 0.002,
+        "torque_pulse_Nm": [
+          0.025,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "long_inversion",
+        "inverted_dwell_s": 0.5,
+        "motor_lag_s": 0.03
+      },
+      {
+        "id": "fast_rotation_stress",
+        "flip_s": 0.25,
+        "motor_lag_s": 0.06,
+        "expected": "stress case; success not presumed"
+      },
+      {
+        "id": "nominal_dt_half",
+        "physics_dt_s": 0.0005,
+        "motor_lag_s": 0.03
+      }
+    ]
+  },
+  "mass_assumptions": {
+    "main_baseline_unchanged": true,
+    "tail_lengths_m": [
+      0.2,
+      0.25,
+      0.3
+    ],
+    "tail_caps_N": [
+      4,
+      8
+    ],
+    "kappa_sensitivity_m": [
+      0.008,
+      0.012,
+      0.014,
+      0.016,
+      0.02
+    ],
+    "motor_shaft_efficiency_range": [
+      0.7,
+      0.9
+    ],
+    "components_mass_g_low_nominal_high": {
+      "motor": [
+        16.4,
+        16.4,
+        16.4
+      ],
+      "prop": [
+        2.5,
+        4,
+        5
+      ],
+      "tilt_servo": [
+        5.4,
+        6,
+        6.6
+      ],
+      "tilt_pivot_bracket": [
+        5,
+        8,
+        12
+      ],
+      "esc": [
+        6.8,
+        6.8,
+        6.8
+      ],
+      "servo_supply": [
+        2,
+        3,
+        5
+      ],
+      "fold_hinge_lock": [
+        4,
+        8,
+        12
+      ],
+      "extension_slide_lock": [
+        5,
+        10,
+        18
+      ],
+      "wire_connectors": [
+        2,
+        4,
+        6
+      ],
+      "tube_at_0p2m": [
+        4,
+        6.5,
+        12
+      ],
+      "active_extra_actuators": [
+        12,
+        22,
+        35
+      ]
+    },
+    "component_fraction_of_tail_length": {
+      "motor": 1,
+      "prop": 1,
+      "tilt_servo": 1,
+      "tilt_pivot_bracket": 1,
+      "esc": 0,
+      "servo_supply": 0,
+      "fold_hinge_lock": 0.1,
+      "extension_slide_lock": 0.35,
+      "wire_connectors": 0.5,
+      "tube_at_0p2m": 0.5,
+      "active_extra_actuators": 0.2
+    },
+    "uniform_components": [
+      "wire_connectors",
+      "tube_at_0p2m"
+    ],
+    "unmodelled_component_self_inertia": true,
+    "tilt_fixed_before_maneuver": true,
+    "no_total_battery_power_cap_available": true,
+    "common_power_ceiling_sensitivity_W": [
+      300,
+      400,
+      500
+    ],
+    "prop_diameter_m": 0.127,
+    "geometry_clearance_allowance_m": 0.01
+  },
+  "physical": {
+    "length_m": 0.2,
+    "tilt_deg": 180,
+    "spin": 1,
+    "kappa_m": 0.012,
+    "tail_cap_N": 4.0,
+    "tail_lag_s": 0.09,
+    "tail_kT": 1.2120549154490948e-06,
+    "main_J_kgm2": 5e-06,
+    "tail_J_kgm2": 5e-06,
+    "main_eta": 0.8,
+    "tail_eta": 0.75,
+    "power_cap_W": 300.0,
+    "include_momentum": true,
+    "compensate_response": true,
+    "reference_tau_s": 0.03
+  },
+  "cases": [
+    {
+      "id": "B_replay",
+      "vehicle": "B",
+      "physical": {
+        "main_J_kgm2": 0.0,
+        "tail_J_kgm2": 0.0,
+        "include_momentum": false,
+        "power_cap_W": null,
+        "compensate_response": false
+      }
+    },
+    {
+      "id": "C_slow_static_J0",
+      "vehicle": "C",
+      "physical": {
+        "main_J_kgm2": 0.0,
+        "tail_J_kgm2": 0.0,
+        "include_momentum": false,
+        "power_cap_W": null,
+        "compensate_response": false
+      }
+    },
+    {
+      "id": "C_slow_comp_J0",
+      "vehicle": "C",
+      "physical": {
+        "main_J_kgm2": 0.0,
+        "tail_J_kgm2": 0.0,
+        "include_momentum": false,
+        "power_cap_W": null
+      }
+    },
+    {
+      "id": "A_all60_comp_J0",
+      "vehicle": "A",
+      "motor_lag_s": 0.06,
+      "physical": {
+        "main_J_kgm2": 0.0,
+        "tail_J_kgm2": 0.0,
+        "include_momentum": false,
+        "power_cap_W": null,
+        "tail_lag_s": 0.06
+      }
+    },
+    {
+      "id": "B_all60_comp_J0",
+      "vehicle": "B",
+      "motor_lag_s": 0.06,
+      "physical": {
+        "main_J_kgm2": 0.0,
+        "tail_J_kgm2": 0.0,
+        "include_momentum": false,
+        "power_cap_W": null,
+        "tail_lag_s": 0.06
+      }
+    },
+    {
+      "id": "C_all60_comp_J0",
+      "vehicle": "C",
+      "motor_lag_s": 0.06,
+      "physical": {
+        "main_J_kgm2": 0.0,
+        "tail_J_kgm2": 0.0,
+        "include_momentum": false,
+        "power_cap_W": null,
+        "tail_lag_s": 0.06
+      }
+    },
+    {
+      "id": "A_full_P300",
+      "vehicle": "A"
+    },
+    {
+      "id": "B_full_P300",
+      "vehicle": "B"
+    },
+    {
+      "id": "C_full_P300",
+      "vehicle": "C"
+    },
+    {
+      "id": "C_full_static_P300",
+      "vehicle": "C",
+      "physical": {
+        "compensate_response": false
+      }
+    },
+    {
+      "id": "A_full_P200",
+      "vehicle": "A",
+      "physical": {
+        "power_cap_W": 200.0
+      }
+    },
+    {
+      "id": "C_full_P200",
+      "vehicle": "C",
+      "physical": {
+        "power_cap_W": 200.0
+      }
+    },
+    {
+      "id": "A_full_P400",
+      "vehicle": "A",
+      "physical": {
+        "power_cap_W": 400.0
+      }
+    },
+    {
+      "id": "C_full_P400",
+      "vehicle": "C",
+      "physical": {
+        "power_cap_W": 400.0
+      }
+    },
+    {
+      "id": "A_highJ_P300",
+      "vehicle": "A",
+      "physical": {
+        "main_J_kgm2": 1.5e-05,
+        "tail_J_kgm2": 1.5e-05
+      }
+    },
+    {
+      "id": "C_highJ_P300",
+      "vehicle": "C",
+      "physical": {
+        "main_J_kgm2": 1.5e-05,
+        "tail_J_kgm2": 1.5e-05
+      }
+    },
+    {
+      "id": "C_full_P300_dt_half",
+      "vehicle": "C",
+      "physics_dt_s": 0.0005
+    }
+  ],
+  "source_classification": "User: single aft rotor, acrobatics, simulation only. Original: four-rotor params and gains. Hypotheses: all new J, eta, power ceilings, constant kT extrapolation, response reference tau.",
+  "tail_kT_derivation": {
+    "reference": {
+      "voltage_V": 16,
+      "current_A": 6.7,
+      "thrust_gf": 378,
+      "power_W": 107.2,
+      "rpm": 16700
+    },
+    "kT_N_per_radps2": 1.2120549154490948e-06,
+    "warning": "single static manufacturer point; low-thrust quadratic continuation is an unvalidated model assumption"
+  },
+  "compensation": "driver=clip(omega+tau_actual/tau_reference*(steady_target-omega)); rescale main driver if sum(kT*driver^2)>20N; desired allocation and original feedback unchanged; clipping is logged, not claimed exactly compensated",
+  "momentum": "H=sum(s*J*Omega*d); tau_extra=-dH_body/dt-omega_body cross H; midpoint H and per-step deltaH; all main and tail rotors included",
+  "inertia_policy": "hold existing complete-aircraft locked inertia constant while varying relative-spin J; no additional mass/geometry or servo motion; this is a sensitivity assumption",
+  "power_model": "sum(max(0,kQ*omega_new^3+delta(0.5*J*omega^2)/dt)/eta); no regenerative credit; excludes electronics, battery voltage and motor copper dynamics",
+  "power_governor": "when demand exceeds common cap, interpolate from zero-drive coasting to requested speeds, largest feasible common fraction; applies physically to A/B/C each step",
+  "rotor_inertia_range_basis": "5e-6 to15e-6 kg*m^2 are declared sensitivity samples, not measured bounds; a 4g 0.0635m-radius thin uniform blade gives m*r^2/3 ~5.38e-6 before motor contribution",
+  "validation": {
+    "regression_position_m": 1e-07,
+    "dt_position_m": 0.04,
+    "dt_attitude_deg": 0.4,
+    "dt_rate_radps": 0.15,
+    "power_slack_W": 1e-06
+  },
+  "sources": [
+    "https://ethz.ch/content/dam/ethz/special-interest/mavt/robotics-n-intelligent-systems/rsl-dam/documents/RobotDynamics2017/10-RotorcraftControl.pdf"
+  ],
+  "excluded": "dynamic tilt/folding/extension, wake interference, sensor errors, no claim of calibrated battery efficiency"
+}

@@ -1,0 +1,12 @@
+{
+  "matched_physics_samples": 15950,
+  "max_position_difference_m": 0.005998044804425325,
+  "max_attitude_difference_deg": 0.120990303899621,
+  "max_body_rate_difference_radps": 0.041126900189306294,
+  "first_passed": true,
+  "half_step_passed": true,
+  "first_height_loss_m": 4.979038801199745,
+  "half_step_height_loss_m": 4.976319710897658,
+  "half_step_peak_electric_W": 199.99999999999986,
+  "within_declared_diagnostics": true
+}

@@ -1,0 +1,1812 @@
+diff --git a/experiments/tail_auxiliary/__init__.py b/experiments/tail_auxiliary/__init__.py
+new file mode 100644
+index 0000000..7677035
+--- /dev/null
++++ b/experiments/tail_auxiliary/__init__.py
+@@ -0,0 +1 @@
++"""Isolated tail-rotor research experiments; original-quadrotor baseline first."""
+diff --git a/experiments/tail_auxiliary/maneuver_baseline.py b/experiments/tail_auxiliary/maneuver_baseline.py
+new file mode 100644
+index 0000000..7526031
+--- /dev/null
++++ b/experiments/tail_auxiliary/maneuver_baseline.py
+@@ -0,0 +1,532 @@
++"""Compose existing QuadControl kernels for an actual closed-loop acrobatic baseline.
++
++New code owns reference scheduling, collective feasibility, protocol and records.
++It contains no replacement rigid-body equations, quaternion integrator, motor map,
++attitude/rate/position controller, or allocator.
++"""
++
++from __future__ import annotations
++
++import argparse
++import csv
++import hashlib
++import json
++import subprocess
++import sys
++import traceback
++import zipfile
++from pathlib import Path
++
++import numpy as np
++
++from controllers.attitude import AttitudeController
++from controllers.attitude.controller import quaternion_multiply
++from controllers.pipeline import ControllerPipeline
++from controllers.position import (
++    CompositionConfig,
++    HorizontalChannelConfig,
++    PositionController,
++    VerticalChannelConfig,
++)
++from controllers.rate import RateController
++from controllers.reference import AllocationFeedback, AttitudeReference, PositionReference
++from core.dynamics import inertia_tensor_body_kgm2
++from core.mixer import AllocationResult, Wrench, allocate, inverse_mixing_matrix
++from core.mixer.geometry import rotor_positions_body_m
++from core.params import ParamLoader
++from core.state import QuadState
++from simulation.clock import SimulationClock
++from simulation.dynamics import RigidBodyDynamics
++from simulation.environment.model import EnvironmentForces
++from simulation.integrator import RungeKutta4Integrator
++from simulation.motors import FirstOrderRotorModel, RotorCommand, RotorDynamicsSpec, RotorState
++from simulation.runner.assembly import SimulationPlant
++
++REPO = Path(__file__).resolve().parents[2]
++
++
++def save_json(path, data):
++    path.write_text(
++        json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8"
++    )
++
++
++def smoothstep(u):
++    """Quintic position and its analytic derivatives w.r.t. normalized time."""
++    u = float(np.clip(u, 0, 1))
++    return (
++        10 * u**3 - 15 * u**4 + 6 * u**5,
++        30 * u**2 - 60 * u**3 + 30 * u**4,
++        60 * u - 180 * u**2 + 120 * u**3,
++    )
++
++
++def phase_reference(t, cfg):
++    """Continuous 0 -> pi -> 2pi pitch, with a genuinely timed inverted dwell."""
++    pre, boost, flip, dwell = (
++        cfg[k] for k in ["prehover_s", "boost_s", "flip_s", "inverted_dwell_s"]
++    )
++    start = pre + boost
++    if cfg.get("hover_only") or t < pre:
++        return "hover", 0.0, 0.0, 0.0
++    if t < start:
++        return "boost", 0.0, 0.0, 0.0
++    if t < start + flip:
++        p, v, a = smoothstep((t - start) / flip)
++        return "flip_to_inverted", np.pi * p, np.pi * v / flip, np.pi * a / flip**2
++    if t < start + flip + dwell:
++        return "inverted_dwell", np.pi, 0.0, 0.0
++    if t < start + 2 * flip + dwell:
++        p, v, a = smoothstep((t - start - flip - dwell) / flip)
++        return "flip_to_upright", np.pi * (1 + p), np.pi * v / flip, np.pi * a / flip**2
++    return "recovery", 2 * np.pi, 0.0, 0.0
++
++
++def pitch_reference(theta, rate, accel, state):
++    q = np.array([np.cos(theta / 2), 0.0, np.sin(theta / 2), 0.0])
++    # Reference rates are expressed in the actual Body FLU, including perturbed cases.
++    axis = state.rotation_wb.T @ np.array([0.0, 1.0, 0.0])
++    omega_ff = axis * rate
++    alpha_ff = axis * accel - np.cross(state.angular_velocity_body_radps, omega_ff)
++    return AttitudeReference(q, omega_ff, alpha_ff)
++
++
++def attitude_distance_deg(q, ref):
++    cosine = abs(float(np.dot(q, ref))) / (np.linalg.norm(q) * np.linalg.norm(ref))
++    return float(np.rad2deg(2 * np.arccos(np.clip(cosine, 0, 1))))
++
++
++def coordinate_collective(torque, desired, params, max_collective_N):
++    """Closest collective with unchanged feasible torque, else explicit common scale.
++
++    n_i(T) = n_i(0) + T/(4*kT). Nonnegative main thrust is enforced through this
++    affine interval. Scaling is explicit when a torque cannot fit under the cap.
++    """
++    kT = params.motor.thrust_coefficient_kT_N_per_radps2
++    upper = params.motor.omega_max_radps**2
++    n0 = inverse_mixing_matrix(params) @ np.r_[0.0, torque]
++    lo = max(0.0, -4 * kT * float(np.min(n0)))
++    hi = min(max_collective_N, 4 * kT * (upper - float(np.max(n0))))
++    scale = 1.0
++    if lo > hi:
++        # Both bounds vary affinely under torque scaling; bisection preserves direction.
++        left, right = 0.0, 1.0
++        for _ in range(40):
++            mid = (left + right) / 2
++            low = max(0.0, -4 * kT * float(np.min(n0)) * mid)
++            high = min(max_collective_N, 4 * kT * (upper - float(np.max(n0)) * mid))
++            if low <= high:
++                left = mid
++            else:
++                right = mid
++        scale = left
++        n0 *= scale
++        lo = max(0.0, -4 * kT * float(np.min(n0)))
++        hi = min(max_collective_N, 4 * kT * (upper - float(np.max(n0))))
++    collective = float(np.clip(desired, lo, max(lo, hi)))
++    result = allocate(
++        requested_wrench=Wrench(collective, np.asarray(torque) * scale), params=params
++    )
++    return result, dict(
++        collective_lower_N=lo,
++        collective_upper_N=hi,
++        collective_requested_N=desired,
++        collective_coordinated_N=collective,
++        torque_scale=scale,
++    )
++
++
++class ResearchEnvironment:
++    """Only explicit assumed drag/damping and a declared disturbance pulse."""
++
++    def __init__(self, cfg):
++        self.cfg = cfg
++
++    def forces(self, *, state, time_s):
++        v = state.velocity_world_mps
++        drag = -0.5 * 1.225 * self.cfg.get("CdA_m2", 0.0) * np.linalg.norm(v) * v
++        torque = (
++            -self.cfg.get("angular_damping_Nm_per_radps", 0.0) * state.angular_velocity_body_radps
++        )
++        start = self.cfg["prehover_s"] + self.cfg["boost_s"] + self.cfg["flip_s"]
++        if start <= time_s < start + 0.1:
++            torque = torque + np.asarray(self.cfg.get("torque_pulse_Nm", [0, 0, 0]))
++        return EnvironmentForces(drag, torque)
++
++
++def make_position_controller(params, dt):
++    a, p = params.control.altitude, params.control.position
++    return PositionController(
++        vertical_config=VerticalChannelConfig(
++            a.kp_altitude,
++            a.kd_altitude,
++            a.ratio_ki_altitude,
++            a.a_max_up_mps2,
++            a.ratio_max_down_altitude,
++            a.integral_limit_altitude_m,
++        ),
++        horizontal_config=HorizontalChannelConfig(
++            p.kp_position, p.kd_position, p.ratio_ki_position, p.integral_limit_position_m
++        ),
++        composition=CompositionConfig(
++            params.body.mass_kg,
++            params.environment.gravity_mps2,
++            params.control.attitude.max_tilt_rad,
++        ),
++        dt_s=dt,
++        max_thrust_N=params.control.limits.max_thrust_N,
++    )
++
++
++def run_case(
++    cfg,
++    out,
++    params,
++    *,
++    rotor_positions=None,
++    coordinator=None,
++    initial_n=None,
++    auxiliary=None,
++    rotor_model=None,
++):
++    # Experiment hooks keep the existing dynamics/control kernels unchanged.
++    positions = (
++        rotor_positions_body_m(params) if rotor_positions is None else np.asarray(rotor_positions)
++    )
++    coordinate = coordinate_collective if coordinator is None else coordinator
++    out.mkdir(exist_ok=False)
++    save_json(out / "conditions.json", cfg)
++    dt, dtc = cfg["physics_dt_s"], cfg["control_dt_s"]
++    duration = cfg.get(
++        "duration_s",
++        cfg["prehover_s"]
++        + cfg["boost_s"]
++        + 2 * cfg["flip_s"]
++        + cfg["inverted_dwell_s"]
++        + cfg["recovery_s"],
++    )
++    clock = SimulationClock(dt_physics_s=dt, dt_control_s=dtc, dt_sensor_s=dtc, duration_s=duration)
++    mass, g = params.body.mass_kg, params.environment.gravity_mps2
++    initial = np.zeros(13)
++    initial[2] = cfg["initial_altitude_m"]
++    initial[6] = 1.0
++    roll, pitch = np.deg2rad([cfg.get("initial_roll_deg", 0), cfg.get("initial_pitch_deg", 0)])
++    initial[6:10] = quaternion_multiply(
++        np.array([np.cos(pitch / 2), 0, np.sin(pitch / 2), 0]),
++        np.array([np.cos(roll / 2), np.sin(roll / 2), 0, 0]),
++    )
++    state_vector = initial.copy()
++    inertia = inertia_tensor_body_kgm2(params)
++    pipeline = ControllerPipeline(
++        attitude=AttitudeController(config=params.control.attitude),
++        rate=RateController(config=params.control.rate, inertia_kgm2=inertia, dt_control_s=dtc),
++    )
++    position = make_position_controller(params, dtc)
++    hover_n = mass * g / (4 * params.motor.thrust_coefficient_kT_N_per_radps2)
++    command = RotorCommand(np.full(4, hover_n) if initial_n is None else initial_n)
++    environment = ResearchEnvironment(cfg)
++    if auxiliary is not None:
++        auxiliary.environment = environment
++        environment = auxiliary
++    plant = SimulationPlant(
++        params=params,
++        rotor_model=FirstOrderRotorModel(spec=RotorDynamicsSpec(cfg["motor_lag_s"]))
++        if rotor_model is None
++        else rotor_model,
++        initial_rotor_state=RotorState.from_command(command),
++        rotor_positions_body_m=positions,
++        dynamics=RigidBodyDynamics(),
++        environment=environment,
++        prepared_rotor_wrench=True,
++    )
++    integrator = RungeKutta4Integrator()
++    feedback = None
++    records = []
++    dense = []
++    control_index = 0
++    prior_phase = "hover"
++    target = np.array([0.0, 0.0, cfg["initial_altitude_m"]])
++    reference = AttitudeReference(np.array([1.0, 0.0, 0.0, 0.0]))
++    abort = None
++    peak_quaternion_error = 0.0
++    energy = 0.0
++    coordination = {}
++    last_control = None
++    while not clock.finished:
++        step = clock.current_step()
++        t = step.time_s
++        phase, theta, theta_rate, theta_accel = phase_reference(t, cfg)
++        state = QuadState.from_vector(state_vector)
++        if clock.is_control_step():
++            if phase in ["hover", "boost", "recovery"]:
++                if phase == "recovery" and prior_phase != "recovery":
++                    position.reset()
++                pref, vref, aref = target.copy(), np.zeros(3), np.zeros(3)
++                if phase == "boost":
++                    u = np.clip((t - cfg["prehover_s"]) / cfg["boost_s"], 0, 1)
++                    smooth, ds, _ = smoothstep(u)
++                    pref[2] += (
++                        cfg["boost_velocity_mps"] * cfg["boost_s"] * (2.5 * u**4 - 3 * u**5 + u**6)
++                    )
++                    vref[2] = cfg["boost_velocity_mps"] * smooth
++                    aref[2] = cfg["boost_velocity_mps"] * ds / cfg["boost_s"]
++                outer = position.update(
++                    state=state, reference=PositionReference(pref, 0.0, vref, aref)
++                )
++                reference, collective = outer.attitude_reference, outer.total_thrust_N
++            else:
++                reference = pitch_reference(theta, theta_rate, theta_accel, state)
++                collective = mass * g * max(float(state.rotation_wb[2, 2]), 0.0)
++            ctl = pipeline.step(
++                state=state,
++                reference=reference,
++                total_thrust_N=collective,
++                dt_control_s=dtc,
++                feedback=feedback,
++            )
++            try:
++                allocation, coordination = coordinate(
++                    ctl.wrench.torque_body_Nm, collective, params, cfg["max_collective_N"]
++                )
++            except RuntimeError as exc:
++                abort = "coordination_error:" + str(exc)
++                save_json(out / "coordination_error.json", dict(time_s=t, error=str(exc)))
++                break
++            if not isinstance(allocation, AllocationResult):
++                abort = "allocation_failure:" + str(allocation.failure_reason)
++                break
++            command = RotorCommand(allocation.rotor_speed_squared_radps2)
++            feedback = AllocationFeedback.from_result(allocation, step_index=control_index)
++            # The rate-loop integral must see the extra supervisor torque shortfall too.
++            if coordination["torque_scale"] < 1.0 - 1e-8:
++                feedback = AllocationFeedback(
++                    True,
++                    coordination["torque_scale"],
++                    ctl.wrench,
++                    allocation.achieved_wrench,
++                    None,
++                    control_index,
++                )
++            last_control = ctl
++            control_index += 1
++            prior_phase = phase
++        held = plant.advance_input(step, state_vector, command)
++        rotor = held.rotor_forces
++        extra = {} if auxiliary is None else auxiliary.advance(dt, t, state, rotor)
++        omega = plant.rotor_state.rotor_speed_radps
++        power = float(np.sum(rotor.drag_torque_Nm * omega))
++        torque_actual = np.cross(
++            positions,
++            np.column_stack([np.zeros(4), np.zeros(4), rotor.thrust_N]),
++        ).sum(axis=0)
++        torque_actual[2] += rotor.total_yaw_torque_body_Nm
++        dense.append(
++            np.r_[
++                t,
++                state_vector,
++                omega,
++                command.rotor_speed_squared_radps2,
++                rotor.total_thrust_N,
++                torque_actual,
++                power,
++                energy,
++            ]
++        )
++        if clock.is_control_step():
++            records.append(
++                dict(
++                    time_s=t,
++                    phase=phase,
++                    **{f"x{i}": float(x) for i, x in enumerate(state_vector)},
++                    **{f"q_ref{i}": float(x) for i, x in enumerate(reference.q_ref_wb)},
++                    theta_ref_deg=float(np.rad2deg(theta)),
++                    attitude_tracking_error_deg=attitude_distance_deg(
++                        state.attitude_wb, reference.q_ref_wb
++                    ),
++                    attitude_upright_error_deg=attitude_distance_deg(
++                        state.attitude_wb, np.array([1.0, 0, 0, 0])
++                    ),
++                    attitude_inverted_error_deg=attitude_distance_deg(
++                        state.attitude_wb, np.array([0.0, 0, 1.0, 0])
++                    ),
++                    position_error_m=float(np.linalg.norm(state.position_world_m - target)),
++                    speed_mps=float(np.linalg.norm(state.velocity_world_mps)),
++                    body_rate_radps=float(np.linalg.norm(state.angular_velocity_body_radps)),
++                    actual_collective_N=rotor.total_thrust_N,
++                    shaft_power_proxy_W=power,
++                    shaft_energy_proxy_J=energy,
++                    **coordination,
++                    **extra,
++                    **{f"rotor{i}_thrust_N": float(x) for i, x in enumerate(rotor.thrust_N)},
++                    **{f"torque_actual_{i}_Nm": float(x) for i, x in enumerate(torque_actual)},
++                    **{
++                        f"torque_requested_{i}_Nm": float(x)
++                        for i, x in enumerate(last_control.wrench.torque_body_Nm)
++                    },
++                    attitude_flags="|".join(last_control.attitude_saturated),
++                    rate_flags="|".join(last_control.rate_saturated),
++                )
++            )
++        result = integrator.step(
++            derivative=lambda y: plant.state_derivative(step, y, held), state=state_vector, dt_s=dt
++        )
++        state_vector = result.state
++        peak_quaternion_error = max(peak_quaternion_error, result.quaternion_norm_error_before)
++        energy += power * dt
++        clock.advance()
++        if state_vector[2] <= cfg["acceptance"]["ground_z_m"]:
++            abort = "ground_plane_reached"
++            break
++    matrix = np.asarray(dense).reshape(-1, 28)
++    np.savez_compressed(
++        out / "physics.npz",
++        samples=matrix,
++        columns=np.array(
++            ["time_s"]
++            + [f"x{i}" for i in range(13)]
++            + [f"omega{i}" for i in range(4)]
++            + [f"n_cmd{i}" for i in range(4)]
++            + ["actual_thrust_N", "tx_Nm", "ty_Nm", "tz_Nm", "power_W", "energy_J"]
++        ),
++    )
++    if records:
++        with (out / "control.csv").open("w", newline="", encoding="utf-8") as f:
++            writer = csv.DictWriter(f, fieldnames=list(records[0]))
++            writer.writeheader()
++            writer.writerows(records)
++    a = cfg["acceptance"]
++    final = [r for r in records if r["time_s"] >= duration - a["final_window_s"]]
++    inverted = [r for r in records if r["phase"] == "inverted_dwell"]
++    final_metrics = {
++        k: max((r[k] for r in final), default=None)
++        for k in ["position_error_m", "speed_mps", "attitude_upright_error_deg", "body_rate_radps"]
++    }
++    inversion_error = max((r["attitude_inverted_error_deg"] for r in inverted), default=None)
++    inversion_rate = max((r["body_rate_radps"] for r in inverted), default=None)
++    minimum_altitude = (
++        min(float(np.min(matrix[:, 3])), float(state_vector[2]))
++        if dense
++        else float(state_vector[2])
++    )
++    loss = max(0.0, cfg["initial_altitude_m"] - minimum_altitude)
++    checks = dict(
++        completed=abort is None,
++        recovered_position=bool(
++            final and final_metrics["position_error_m"] <= a["final_position_error_m"]
++        ),
++        recovered_speed=bool(final and final_metrics["speed_mps"] <= a["final_speed_mps"]),
++        recovered_attitude=bool(
++            final and final_metrics["attitude_upright_error_deg"] <= a["final_attitude_error_deg"]
++        ),
++        recovered_rate=bool(
++            final and final_metrics["body_rate_radps"] <= a["final_body_rate_radps"]
++        ),
++        altitude_budget=loss <= a["max_altitude_loss_m"],
++        inverted_attitude=bool(
++            cfg.get("hover_only")
++            or (inverted and inversion_error <= a["inverted_attitude_error_deg"])
++        ),
++        inverted_rate=bool(
++            cfg.get("hover_only") or (inverted and inversion_rate <= a["inverted_rate_radps"])
++        ),
++    )
++    summary = dict(
++        id=cfg["id"],
++        passed=all(checks.values()),
++        checks=checks,
++        abort_reason=abort,
++        simulated_duration_s=clock.time_s,
++        physics_steps=len(dense),
++        control_samples=len(records),
++        final_window_max=final_metrics,
++        inversion_max_error_deg=None if cfg.get("hover_only") else inversion_error,
++        inversion_max_rate_radps=None if cfg.get("hover_only") else inversion_rate,
++        max_altitude_loss_m=loss,
++        min_altitude_m=minimum_altitude,
++        final_state=state_vector.tolist(),
++        shaft_energy_proxy_J=energy,
++        peak_shaft_power_proxy_W=float(np.max(matrix[:, -2])) if dense else 0.0,
++        max_quaternion_pre_normalization_error=peak_quaternion_error,
++        torque_scaled_cycles=sum(r["torque_scale"] < 1.0 - 1e-8 for r in records),
++        semantics="Python closed-loop simulation, ideal state feedback, not hardware or an optimal baseline",
++    )
++    save_json(out / "summary.json", summary)
++    if auxiliary is not None:
++        auxiliary.save(out)
++    return summary
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--protocol", type=Path, required=True)
++    parser.add_argument("--out", type=Path, required=True)
++    parser.add_argument("--cases", nargs="*")
++    args = parser.parse_args()
++    protocol = json.loads(args.protocol.read_text(encoding="utf-8"))
++    out = args.out
++    out.mkdir(parents=True, exist_ok=False)
++    (out / "protocol.json").write_bytes(args.protocol.read_bytes())
++    (out / "quad_params.yaml").write_bytes((REPO / "configs/quad_params.yaml").read_bytes())
++    manifest = dict(
++        source_commit=subprocess.check_output(
++            ["git", "rev-parse", "HEAD"], cwd=REPO, text=True
++        ).strip(),
++        status="running",
++        protocol=protocol,
++        python=sys.version,
++        source_files={},
++    )
++    summaries = []
++    save_json(out / "manifest.json", manifest)
++    try:
++        params = ParamLoader().load(REPO / "configs/quad_params.yaml")
++        for case in protocol["cases"]:
++            if args.cases and case["id"] not in args.cases:
++                continue
++            cfg = protocol | case
++            summary = run_case(cfg, out / case["id"], params)
++            summaries.append(summary)
++            save_json(out / "summary.json", summaries)
++            print(
++                json.dumps(
++                    {
++                        k: summary[k]
++                        for k in [
++                            "id",
++                            "passed",
++                            "abort_reason",
++                            "max_altitude_loss_m",
++                            "inversion_max_error_deg",
++                            "final_window_max",
++                        ]
++                    }
++                ),
++                flush=True,
++            )
++        manifest["status"] = "completed"
++    except Exception:
++        manifest["status"] = "failed"
++        (out / "error.txt").write_text(traceback.format_exc())
++        raise
++    finally:
++        paths = {Path(__file__)}
++        for module in list(sys.modules.values()):
++            file = getattr(module, "__file__", None)
++            if file:
++                p = Path(file).resolve()
++                if p.suffix == ".py" and p.is_relative_to(REPO):
++                    paths.add(p)
++        with zipfile.ZipFile(
++            out / "source_snapshot.zip", "w", compression=zipfile.ZIP_DEFLATED
++        ) as z:
++            for p in sorted(paths):
++                rel = str(p.relative_to(REPO))
++                data = p.read_bytes()
++                manifest["source_files"][rel] = hashlib.sha256(data).hexdigest()
++                z.writestr(rel, data)
++        save_json(out / "manifest.json", manifest)
++    print(out, flush=True)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/experiments/tail_auxiliary/passive_comparison.py b/experiments/tail_auxiliary/passive_comparison.py
+new file mode 100644
+index 0000000..8913b45
+--- /dev/null
++++ b/experiments/tail_auxiliary/passive_comparison.py
+@@ -0,0 +1,271 @@
++"""Tail-OFF mass/CG/inertia comparison; no fifth-rotor control policy is selected.
++
++Physical origin is the complete vehicle CoM. Translate the four-rotor wrench to
++the original mixer origin and translate its feedback back, reusing original SA-3.
++"""
++
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import subprocess
++import sys
++import traceback
++import zipfile
++from dataclasses import asdict, replace
++from pathlib import Path
++
++import numpy as np
++
++from core.dynamics import inertia_tensor_body_kgm2
++from core.mixer import AllocationResult, Wrench, allocate, mixing_matrix
++from core.mixer.geometry import rotor_positions_body_m
++from core.params import ParamLoader
++from core.params.schema import Inertia, InertiaProducts
++from experiments.tail_auxiliary.maneuver_baseline import (
++    REPO,
++    coordinate_collective,
++    run_case,
++    save_json,
++)
++
++
++def parallel_axis(r):
++    r = np.asarray(r, dtype=float)
++    return np.dot(r, r) * np.eye(3) - np.outer(r, r)
++
++
++def mass_variant(base, assumptions, kind, budget, length):
++    """Reuse the archived component budget, not an identified hardware model."""
++    parts = []
++    index = ["low", "nominal", "high"].index(budget)
++    for name, masses in assumptions["components_mass_g_low_nominal_high"].items():
++        if name == "active_extra_actuators" and kind == "ground_locked":
++            continue
++        mass = masses[index] / 1000
++        if name == "tube_at_0p2m":
++            mass *= length / 0.2
++        parts.append(
++            dict(
++                name=name,
++                mass_kg=mass,
++                x_m=-length * assumptions["component_fraction_of_tail_length"][name],
++                uniform=name in assumptions["uniform_components"],
++            )
++        )
++    total = base.body.mass_kg + sum(p["mass_kg"] for p in parts)
++    cg = np.array([sum(p["mass_kg"] * p["x_m"] for p in parts) / total, 0, 0])
++    tensor = inertia_tensor_body_kgm2(base) + base.body.mass_kg * parallel_axis(cg)
++    for part in parts:
++        tensor += part["mass_kg"] * parallel_axis(np.array([part["x_m"], 0, 0]) - cg)
++        if part["uniform"]:
++            tensor += part["mass_kg"] * parallel_axis([length, 0, 0]) / 12
++    body = replace(
++        base.body,
++        mass_kg=total,
++        inertia_kgm2=Inertia(*np.diag(tensor)),
++        inertia_products_kgm2=InertiaProducts(-tensor[0, 1], -tensor[0, 2], -tensor[1, 2]),
++    )
++    updated = replace(base, body=body)
++    return (
++        updated,
++        cg,
++        dict(
++            kind=kind,
++            budget=budget,
++            length_m=length,
++            added_mass_kg=total - base.body.mass_kg,
++            mass_kg=total,
++            cg_relative_original_m=cg.tolist(),
++            inertia_kgm2=tensor.tolist(),
++            parts=parts,
++            rotor_positions_about_new_CoM_m=(rotor_positions_body_m(base) - cg).tolist(),
++            modelling="fixed rigid assembly, tail OFF; uniform tube/wire, other parts point masses; component self inertia unknown",
++            parameter_status="archived research budget; not measured hardware or user dimensional requirements",
++        ),
++    )
++
++
++class ShiftedFourRotorMixer:
++    """Exact change of moment origin, not a new five-actuator allocation policy."""
++
++    def __init__(self, params, cg):
++        self.cg = np.asarray(cg, dtype=float)
++        matrix = mixing_matrix(params).copy()
++        for i in range(4):
++            matrix[1:, i] -= np.cross(self.cg, [0, 0, matrix[0, i]])
++        self.matrix = matrix
++        self.inverse = np.linalg.inv(matrix)
++        if np.any(self.inverse[:, 0] <= 0):
++            raise ValueError("CoM outside assumed four-rotor positive-collective domain")
++
++    def __call__(self, torque, desired, params, max_collective_N):
++        if not np.any(self.cg):
++            # Preserve the baseline operation order as well as its algebra.
++            return coordinate_collective(torque, desired, params, max_collective_N)
++        n0 = self.inverse @ np.r_[0.0, torque]
++        slope = self.inverse[:, 0]
++        nmax = params.motor.omega_max_radps**2
++
++        def bounds(scale):
++            return (
++                max(0.0, float(np.max(-n0 * scale / slope))),
++                min(max_collective_N, float(np.min((nmax - n0 * scale) / slope))),
++            )
++
++        scale = 1.0
++        low, high = bounds(scale)
++        if low > high:
++            left, right = 0.0, 1.0
++            for _ in range(40):
++                mid = (left + right) / 2
++                lo, hi = bounds(mid)
++                if lo <= hi:
++                    left = mid
++                else:
++                    right = mid
++            scale = left
++            low, high = bounds(scale)
++        total = float(np.clip(desired, low, max(low, high)))
++        cg_torque = np.asarray(torque) * scale
++        origin_torque = cg_torque + np.cross(self.cg, [0, 0, total])
++        result = allocate(requested_wrench=Wrench(total, origin_torque), params=params)
++        if isinstance(result, AllocationResult):
++            achieved = result.achieved_wrench
++            translated = achieved.torque_body_Nm - np.cross(
++                self.cg, [0, 0, achieved.total_thrust_N]
++            )
++            result = replace(
++                result,
++                requested_wrench=Wrench(total, cg_torque),
++                achieved_wrench=Wrench(achieved.total_thrust_N, translated),
++            )
++        return result, dict(
++            collective_lower_N=low,
++            collective_upper_N=high,
++            collective_requested_N=desired,
++            collective_coordinated_N=total,
++            torque_scale=scale,
++        )
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--protocol", type=Path, required=True)
++    parser.add_argument("--out", type=Path, required=True)
++    args = parser.parse_args()
++    protocol = json.loads(args.protocol.read_text(encoding="utf-8"))
++    out = args.out
++    out.mkdir(parents=True, exist_ok=False)
++    (out / "protocol.json").write_bytes(args.protocol.read_bytes())
++    (out / "quad_params.yaml").write_bytes((REPO / "configs/quad_params.yaml").read_bytes())
++    manifest = dict(
++        status="running",
++        source_commit=subprocess.check_output(
++            ["git", "rev-parse", "HEAD"], cwd=REPO, text=True
++        ).strip(),
++        python=sys.version,
++        source_files={},
++    )
++    save_json(out / "manifest.json", manifest)
++    summaries = []
++    try:
++        base = ParamLoader().load(REPO / "configs/quad_params.yaml")
++        for variant in protocol["variants"]:
++            if variant["kind"] == "baseline":
++                params, cg, meta = base, np.zeros(3), dict(kind="baseline", added_mass_kg=0.0)
++            else:
++                params, cg, meta = mass_variant(
++                    base,
++                    protocol["mass_assumptions"],
++                    variant["kind"],
++                    variant["budget"],
++                    variant["length_m"],
++                )
++            mixer = ShiftedFourRotorMixer(params, cg)
++            initial_n = mixer.inverse @ np.array(
++                [
++                    params.body.mass_kg * params.environment.gravity_mps2,
++                    0,
++                    0,
++                    0,
++                ]
++            )
++            if not np.any(cg):
++                initial_n = np.full(
++                    4,
++                    params.body.mass_kg
++                    * params.environment.gravity_mps2
++                    / (4 * params.motor.thrust_coefficient_kT_N_per_radps2),
++                )
++            if np.any(initial_n < 0) or np.any(initial_n > params.motor.omega_max_radps**2):
++                raise ValueError("Initial hover trim outside original motor limits")
++            variant_out = out / variant["id"]
++            variant_out.mkdir()
++            save_json(
++                variant_out / "vehicle.json",
++                meta
++                | dict(
++                    initial_hover_n_radps2=initial_n.tolist(),
++                    effective_body=asdict(params.body),
++                ),
++            )
++            for case_id in variant["case_ids"]:
++                case = next(c for c in protocol["baseline_protocol"]["cases"] if c["id"] == case_id)
++                cfg = protocol["baseline_protocol"] | case
++                cfg["vehicle_variant"] = variant["id"]
++                cfg["tail_force_N"] = 0.0
++                summary = run_case(
++                    cfg,
++                    variant_out / case_id,
++                    params,
++                    rotor_positions=rotor_positions_body_m(base) - cg,
++                    coordinator=mixer,
++                    initial_n=initial_n,
++                )
++                summary = dict(vehicle_variant=variant["id"], **summary)
++                summaries.append(summary)
++                save_json(out / "summary.json", summaries)
++                print(
++                    json.dumps(
++                        {
++                            k: summary[k]
++                            for k in [
++                                "vehicle_variant",
++                                "id",
++                                "passed",
++                                "abort_reason",
++                                "max_altitude_loss_m",
++                                "inversion_max_error_deg",
++                                "inversion_max_rate_radps",
++                                "shaft_energy_proxy_J",
++                            ]
++                        }
++                    ),
++                    flush=True,
++                )
++        manifest["status"] = "completed"
++    except Exception:
++        manifest["status"] = "failed"
++        (out / "error.txt").write_text(traceback.format_exc(), encoding="utf-8")
++        raise
++    finally:
++        paths = {Path(__file__)}
++        for module in list(sys.modules.values()):
++            file = getattr(module, "__file__", None)
++            if file:
++                p = Path(file).resolve()
++                if p.suffix == ".py" and p.is_relative_to(REPO):
++                    paths.add(p)
++        with zipfile.ZipFile(out / "source_snapshot.zip", "w", zipfile.ZIP_DEFLATED) as archive:
++            for path in sorted(paths):
++                data = path.read_bytes()
++                relative = str(path.relative_to(REPO))
++                manifest["source_files"][relative] = hashlib.sha256(data).hexdigest()
++                archive.writestr(relative, data)
++        save_json(out / "manifest.json", manifest)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/experiments/tail_auxiliary/powered_tail.py b/experiments/tail_auxiliary/powered_tail.py
+new file mode 100644
+index 0000000..5796a47
+--- /dev/null
++++ b/experiments/tail_auxiliary/powered_tail.py
+@@ -0,0 +1,320 @@
++"""Fixed-angle single-tail experiment with lexicographic bounded allocation.
++
++No new rigid-body equations. Main rotor plant and all feedback loops are reused.
++Tail speed state is normalized; unidentified RPM/electrical power is not invented.
++"""
++
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import subprocess
++import sys
++import traceback
++import zipfile
++from pathlib import Path
++
++import numpy as np
++import scipy
++from scipy.optimize import linprog
++
++from core.mixer import AllocationResult, Wrench
++from core.params import ParamLoader
++from experiments.tail_auxiliary.maneuver_baseline import REPO, run_case, save_json
++from experiments.tail_auxiliary.passive_comparison import ShiftedFourRotorMixer, mass_variant
++from simulation.environment.model import EnvironmentForces
++
++
++def tail_column(position, angle_deg, spin, kappa):
++    angle = np.deg2rad(angle_deg)
++    direction = np.array([np.sin(angle), 0.0, np.cos(angle)])
++    direction[np.abs(direction) < 1e-14] = 0.0
++    return np.r_[direction, np.cross(position, direction) - spin * kappa * direction]
++
++
++class PoweredTail:
++    def __init__(self, params, cg, positions, cfg):
++        self.params, self.cfg = params, cfg
++        self.positions = positions
++        self.passive = ShiftedFourRotorMixer(params, cg)
++        self.kT = params.motor.thrust_coefficient_kT_N_per_radps2
++        self.column = tail_column(
++            np.array([-cfg["length_m"], 0.0, 0.0]) - cg,
++            cfg["tilt_deg"],
++            cfg["spin"],
++            cfg["kappa_m"],
++        )
++        self.matrix = np.zeros((6, 5))
++        self.matrix[2, :4] = self.passive.matrix[0] / self.kT
++        self.matrix[3:, :4] = self.passive.matrix[1:] / self.kT
++        self.matrix[:, 4] = self.column
++        self.bound = [(0, self.kT * params.motor.omega_max_radps**2)] * 4 + [(0, cfg["tail_cap_N"])]
++        self.command, self.speed = 0.0, 0.0
++        self.force_body, self.torque_body = np.zeros(3), np.zeros(3)
++        self.rows = []
++        self.environment = None
++
++    @staticmethod
++    def solve(c, aub, bub, aeq, beq, bounds):
++        result = linprog(
++            c,
++            A_ub=aub,
++            b_ub=bub,
++            A_eq=aeq,
++            b_eq=beq,
++            bounds=bounds,
++            method="highs",
++            options={"primal_feasibility_tolerance": 1e-9, "dual_feasibility_tolerance": 1e-9},
++        )
++        if not result.success:
++            raise RuntimeError(f"joint_LP_status_{result.status}:{result.message}")
++        return result.x
++
++    def __call__(self, torque, desired, params, main_cap):
++        off, info = self.passive(torque, desired, params, main_cap)
++        if self.cfg["tail_cap_N"] == 0:
++            self.command = 0.0
++            return off, info
++        # Stage 1: maximize common torque scale. If the four-rotor solution
++        # already reaches 1, it proves the five-rotor upper bound is attained.
++        scale = 1.0
++        caprow = np.array([1.0, 1.0, 1.0, 1.0, 0.0])
++        if info["torque_scale"] < 1 - 1e-10:
++            aeq = np.column_stack([self.matrix[3:], -np.asarray(torque)])
++            x = self.solve(
++                np.r_[np.zeros(5), -1.0],
++                [np.r_[caprow, 0.0]],
++                [main_cap],
++                aeq,
++                np.zeros(3),
++                self.bound + [(0, 1)],
++            )
++            scale = float(x[5])
++        # Stage 2: minimize |Fx|+|Fz-desired| at the attained torque.
++        f = self.matrix[[0, 2]]
++        aub = np.vstack(
++            [
++                np.r_[caprow, 0.0, 0.0],
++                np.column_stack([f, -np.eye(2)]),
++                np.column_stack([-f, -np.eye(2)]),
++            ]
++        )
++        target = np.array([0.0, desired])
++        bub = np.r_[main_cap, target, -target]
++        aeq = np.column_stack([self.matrix[3:], np.zeros((3, 2))])
++        beq = np.asarray(torque) * scale
++        bounds = self.bound + [(0, None)] * 2
++        x = self.solve(np.r_[np.zeros(5), 1.0, 1.0], aub, bub, aeq, beq, bounds)
++        optimum = float(np.sum(x[5:]))
++        # Stage 3: least auxiliary thrust among equally good force solutions.
++        x = self.solve(
++            np.array([0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0]),
++            np.vstack([aub, np.r_[np.zeros(5), 1.0, 1.0]]),
++            np.r_[bub, optimum + 1e-9],
++            aeq,
++            beq,
++            bounds,
++        )
++        u = x[:5]
++        if np.min(u) < -1e-8:
++            raise RuntimeError("negative_thrust_from_solver")
++        u = np.maximum(u, 0.0)  # only sub-tolerance solver roundoff, checked again below
++        wrench = self.matrix @ u
++        if (
++            np.max(np.abs(wrench[3:] - beq)) > 1e-7
++            or sum(u[:4]) > main_cap + 1e-7
++            or any(ui > bound[1] + 1e-7 for ui, bound in zip(u, self.bound))
++        ):
++            raise RuntimeError("joint_allocation_residual_or_bound_violation")
++        self.command = float(u[4])
++        n = u[:4] / self.kT
++        result = AllocationResult(
++            "exact" if scale >= 1 - 1e-8 else "scaled",
++            n,
++            scale,
++            Wrench(desired, np.asarray(torque)),
++            n.copy(),
++            Wrench(float(wrench[2]), wrench[3:]),
++            (),
++        )
++        return result, dict(
++            collective_requested_N=desired,
++            collective_coordinated_N=float(wrench[2]),
++            torque_scale=scale,
++            tail_command_N=self.command,
++            force_L1_error_N=float(np.sum(np.abs(wrench[[0, 2]] - target))),
++            allocated_Fx_N=float(wrench[0]),
++            main_collective_command_N=float(sum(u[:4])),
++            allocated_tx_Nm=float(wrench[3]),
++            allocated_ty_Nm=float(wrench[4]),
++            allocated_tz_Nm=float(wrench[5]),
++        )
++
++    def advance(self, dt, time, state, rotor):
++        cap, tau = self.cfg["tail_cap_N"], self.cfg["tail_lag_s"]
++        target = np.sqrt(self.command / cap) if cap else 0.0
++        if tau:
++            if not 0 < dt / tau < 1:
++                raise RuntimeError("tail_lag_step_unresolved")
++            self.speed += dt / tau * (target - self.speed)
++        else:
++            self.speed = target
++        thrust = cap * self.speed**2
++        self.force_body = self.column[:3] * thrust
++        self.torque_body = self.column[3:] * thrust
++        main_moment = np.cross(
++            self.positions, np.column_stack([np.zeros(4), np.zeros(4), rotor.thrust_N])
++        ).sum(axis=0)
++        main_moment[2] += rotor.total_yaw_torque_body_Nm
++        total_moment = main_moment + self.torque_body
++        extra = dict(
++            tail_actual_N=float(thrust),
++            tail_normalized_speed=float(self.speed),
++            total_actual_Fx_N=float(self.force_body[0]),
++            total_actual_Fz_N=float(rotor.total_thrust_N + self.force_body[2]),
++            total_actual_tx_Nm=float(total_moment[0]),
++            total_actual_ty_Nm=float(total_moment[1]),
++            total_actual_tz_Nm=float(total_moment[2]),
++        )
++        self.rows.append(
++            [
++                time,
++                self.command,
++                thrust,
++                self.speed,
++                *self.force_body,
++                *self.torque_body,
++                *total_moment,
++                rotor.total_thrust_N + self.force_body[2],
++            ]
++        )
++        return extra
++
++    def forces(self, *, state, time_s):
++        base = self.environment.forces(state=state, time_s=time_s)
++        if not np.any(self.force_body) and not np.any(self.torque_body):
++            return base
++        return EnvironmentForces(
++            base.force_world_N + state.rotation_wb @ self.force_body,
++            base.torque_body_Nm + self.torque_body,
++        )
++
++    def save(self, out):
++        np.savez_compressed(
++            out / "tail_physics.npz",
++            samples=np.array(self.rows).reshape(-1, 14),
++            columns=np.array(
++                [
++                    "time_s",
++                    "command_N",
++                    "thrust_N",
++                    "normalized_speed",
++                    "Fx_N",
++                    "Fy_N",
++                    "Fz_N",
++                    "tx_Nm",
++                    "ty_Nm",
++                    "tz_Nm",
++                    "total_tx_Nm",
++                    "total_ty_Nm",
++                    "total_tz_Nm",
++                    "total_Fz_N",
++                ]
++            ),
++        )
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--protocol", required=True, type=Path)
++    parser.add_argument("--out", required=True, type=Path)
++    args = parser.parse_args()
++    protocol = json.loads(args.protocol.read_text(encoding="utf-8"))
++    out = args.out
++    out.mkdir(parents=True, exist_ok=False)
++    (out / "protocol.json").write_bytes(args.protocol.read_bytes())
++    (out / "quad_params.yaml").write_bytes((REPO / "configs/quad_params.yaml").read_bytes())
++    manifest = dict(
++        status="running",
++        python=sys.version,
++        numpy=np.__version__,
++        scipy=scipy.__version__,
++        source_commit=subprocess.check_output(
++            ["git", "rev-parse", "HEAD"], cwd=REPO, text=True
++        ).strip(),
++    )
++    summaries = []
++    try:
++        base = ParamLoader().load(REPO / "configs/quad_params.yaml")
++        params, cg, meta = mass_variant(
++            base, protocol["mass_assumptions"], "ground_locked", "nominal", 0.2
++        )
++        positions = np.array(meta["rotor_positions_about_new_CoM_m"])
++        save_json(out / "vehicle.json", meta)
++        for case in protocol["cases"]:
++            cfg = protocol["baseline_protocol"] | case
++            aux_cfg = protocol["tail"] | case.get("tail", {})
++            cfg["tail"] = aux_cfg
++            aux = PoweredTail(params, cg, positions, aux_cfg)
++            initial_n = aux.passive.inverse @ np.array(
++                [params.body.mass_kg * params.environment.gravity_mps2, 0, 0, 0]
++            )
++            summary = run_case(
++                cfg,
++                out / case["id"],
++                params,
++                rotor_positions=positions,
++                coordinator=aux,
++                initial_n=initial_n,
++                auxiliary=aux,
++            )
++            summary["tail_peak_N"] = max((row[2] for row in aux.rows), default=0.0)
++            summary["tail_impulse_Ns"] = sum(row[2] for row in aux.rows) * cfg["physics_dt_s"]
++            summary["main_only_shaft_proxy_warning"] = (
++                "shaft_energy_proxy_J is four MAIN rotors only; no total energy claim"
++            )
++            save_json(out / case["id"] / "summary.json", summary)
++            summaries.append(summary)
++            save_json(out / "summary.json", summaries)
++            print(
++                json.dumps(
++                    {
++                        k: summary[k]
++                        for k in [
++                            "id",
++                            "passed",
++                            "abort_reason",
++                            "inversion_max_error_deg",
++                            "inversion_max_rate_radps",
++                            "max_altitude_loss_m",
++                            "tail_peak_N",
++                        ]
++                    }
++                ),
++                flush=True,
++            )
++        manifest["status"] = "completed"
++    except Exception:
++        manifest["status"] = "failed"
++        (out / "error.txt").write_text(traceback.format_exc(), encoding="utf-8")
++        raise
++    finally:
++        manifest["source_files"] = {}
++        paths = {Path(__file__).resolve()}
++        for module in list(sys.modules.values()):
++            file = getattr(module, "__file__", None)
++            if file:
++                p = Path(file).resolve()
++                if p.suffix == ".py" and p.is_relative_to(REPO):
++                    paths.add(p)
++        with zipfile.ZipFile(out / "source_snapshot.zip", "w", zipfile.ZIP_DEFLATED) as z:
++            for p in sorted(paths):
++                name, data = str(p.relative_to(REPO)), p.read_bytes()
++                z.writestr(name, data)
++                manifest["source_files"][name] = hashlib.sha256(data).hexdigest()
++        save_json(out / "manifest.json", manifest)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/experiments/tail_auxiliary/response_power.py b/experiments/tail_auxiliary/response_power.py
+new file mode 100644
+index 0000000..eaa5c6b
+--- /dev/null
++++ b/experiments/tail_auxiliary/response_power.py
+@@ -0,0 +1,305 @@
++"""Motor response compensation, rotor momentum and a shared propulsion budget.
++
++Fixed axes only. All power/inertia/efficiency parameters are explicit hypotheses.
++Motor kinetics and electrical power form a discrete energy ledger, not a battery
++or ESC circuit model. Braking energy is dissipated, never credited to the supply.
++"""
++
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import subprocess
++import sys
++import traceback
++import zipfile
++from pathlib import Path
++
++import numpy as np
++import scipy
++
++from core.mixer.geometry import rotor_positions_body_m
++from core.motor import saturate_rotor_speed_squared
++from core.params import ParamLoader
++from experiments.tail_auxiliary.maneuver_baseline import REPO, run_case, save_json
++from experiments.tail_auxiliary.passive_comparison import mass_variant
++from experiments.tail_auxiliary.powered_tail import PoweredTail
++from simulation.environment.model import EnvironmentForces
++from simulation.motors import RotorState, RotorStepResult
++
++
++def shaft_input(next_w, old_w, J, kQ, dt):
++    return kQ * next_w**3 + 0.5 * J * (next_w**2 - old_w**2) / dt
++
++
++def electrical_power(next_w, old_w, J, kQ, eta, dt):
++    return np.maximum(shaft_input(next_w, old_w, J, kQ, dt), 0) / eta
++
++
++def budget_step(candidate, old, J, kQ, eta, dt, cap):
++    """Largest fraction of acceleration above zero-input coasting within cap."""
++    demand = electrical_power(candidate, old, J, kQ, eta, dt)
++    if cap is None or demand.sum() <= cap:
++        return candidate, demand, 1.0
++    # Coasting root of kQ*w_new^3 + delta rotational energy / dt = 0.
++    left, right = np.zeros(5), old.copy()
++    for _ in range(42):
++        mid = (left + right) / 2
++        positive = shaft_input(mid, old, J, kQ, dt) > 0
++        right = np.where(positive, mid, right)
++        left = np.where(positive, left, mid)
++    coast = (left + right) / 2
++    base = np.minimum(candidate, coast)
++    low, high = 0.0, 1.0
++    for _ in range(38):
++        fraction = (low + high) / 2
++        trial = base + fraction * (candidate - base)
++        if electrical_power(trial, old, J, kQ, eta, dt).sum() <= cap:
++            low = fraction
++        else:
++            high = fraction
++    next_w = base + low * (candidate - base)
++    return next_w, electrical_power(next_w, old, J, kQ, eta, dt), low
++
++
++def momentum_terms(old, new, J, signed_axes, dt):
++    Hmid = (J * (old + new) / 2) @ signed_axes
++    Hdot = (J * (new - old) / dt) @ signed_axes
++    return Hmid, Hdot
++
++
++class ResponsePlant(PoweredTail):
++    """Also implements the injected main motor model, advancing all five once."""
++
++    def __init__(self, params, cg, positions, cfg):
++        super().__init__(params, cg, positions, cfg)
++        self.J = np.array([cfg["main_J_kgm2"]] * 4 + [cfg["tail_J_kgm2"]])
++        self.kt = np.array([self.kT] * 4 + [cfg["tail_kT"]])
++        self.kq = np.array(
++            [params.motor.torque_coefficient_kQ_Nm_per_radps2] * 4
++            + [cfg["kappa_m"] * cfg["tail_kT"]]
++        )
++        self.eta = np.array([cfg["main_eta"]] * 4 + [cfg["tail_eta"]])
++        self.taus = np.array([cfg["main_lag_s"]] * 4 + [cfg["tail_lag_s"]])
++        self.wmax = np.r_[
++            np.full(4, params.motor.omega_max_radps), np.sqrt(cfg["tail_cap_N"] / cfg["tail_kT"])
++        ]
++        self.axes = np.zeros((5, 3))
++        self.axes[:4, 2] = [int(rotor.spin) for rotor in params.frame.rotors]
++        self.axes[4] = cfg["spin"] * self.column[:3]
++        self.tail_w = 0.0
++        self.Hmid, self.Hdot = np.zeros(3), np.zeros(3)
++        self.electric_energy = 0.0
++        self.extra_rows = []
++
++    @property
++    def tau_m_s(self):
++        return self.cfg["main_lag_s"]
++
++    def step(self, *, command, state, params, dt_s):
++        old = np.r_[state.rotor_speed_radps, self.tail_w]
++        target = np.r_[command.rotor_speed_radps, np.sqrt(self.command / self.cfg["tail_kT"])]
++        raw = target.copy()
++        if self.cfg["compensate_response"]:
++            raw = old + self.taus / self.cfg["reference_tau_s"] * (target - old)
++        driver = np.clip(raw, 0, self.wmax)
++        # Same 20 N main command limit as the previous experiments.
++        total = float(np.sum(self.kt[:4] * driver[:4] ** 2))
++        if total > 20:
++            driver[:4] *= np.sqrt(20 / total)
++        self.clipped = bool(np.max(np.abs(driver - raw)) > 1e-8)
++        if np.any(dt_s / self.taus >= 1):
++            raise RuntimeError("motor time constant must exceed physics step")
++        candidate = old + dt_s / self.taus * (driver - old)
++        new, power, fraction = budget_step(
++            candidate, old, self.J, self.kq, self.eta, dt_s, self.cfg["power_cap_W"]
++        )
++        self.Hmid, self.Hdot = momentum_terms(old, new, self.J, self.axes, dt_s)
++        self.tail_w = float(new[4])
++        self.new, self.old, self.driver, self.target = new, old, driver, target
++        self.power, self.fraction = power, fraction
++        self.electric_energy += float(power.sum()) * dt_s
++        saturation = saturate_rotor_speed_squared(new[:4] ** 2, params)
++        return RotorStepResult(RotorState(new[:4]), False, saturation)
++
++    def advance(self, dt, time, state, rotor):
++        # Parent handles logging/aero mapping; force its speed update to the
++        # already advanced physical speed (no second motor integration).
++        actual_tail = self.cfg["tail_kT"] * self.tail_w**2
++        saved_tau = self.cfg["tail_lag_s"]
++        saved_command = self.command
++        self.cfg["tail_lag_s"] = 0.0
++        self.command = actual_tail
++        extra = super().advance(dt, time, state, rotor)
++        self.rows[-1][1] = saved_command
++        self.command = saved_command
++        self.cfg["tail_lag_s"] = saved_tau
++        gyro = (
++            -np.cross(state.angular_velocity_body_radps, self.Hmid) - self.Hdot
++            if self.cfg["include_momentum"]
++            else np.zeros(3)
++        )
++        extra.update(
++            propulsion_electric_model_W=float(self.power.sum()),
++            propulsion_electric_model_J=self.electric_energy,
++            power_fraction=self.fraction,
++            response_command_clipped=int(self.clipped),
++            rotor_momentum_tx_Nm=float(gyro[0]),
++            rotor_momentum_ty_Nm=float(gyro[1]),
++            rotor_momentum_tz_Nm=float(gyro[2]),
++        )
++        self.extra_rows.append(
++            np.r_[
++                time,
++                self.target,
++                self.driver,
++                self.new,
++                self.power,
++                self.Hmid,
++                self.Hdot,
++                gyro,
++                self.fraction,
++                int(self.clipped),
++                self.electric_energy,
++            ]
++        )
++        return extra
++
++    def forces(self, *, state, time_s):
++        base = super().forces(state=state, time_s=time_s)
++        if not self.cfg["include_momentum"]:
++            return base
++        return EnvironmentForces(
++            base.force_world_N,
++            base.torque_body_Nm
++            - self.Hdot
++            - np.cross(state.angular_velocity_body_radps, self.Hmid),
++        )
++
++    def save(self, out):
++        super().save(out)
++        columns = ["time_s"] + [
++            f"{name}{i}"
++            for name in ["target_radps_", "driver_radps_", "actual_radps_", "electric_W_"]
++            for i in range(5)
++        ]
++        columns += [
++            f"{name}{axis}" for name in ["Hmid_", "Hdot_", "momentum_torque_"] for axis in "xyz"
++        ]
++        columns += ["power_fraction", "driver_clipped", "electric_J"]
++        np.savez_compressed(
++            out / "actuator_physics.npz",
++            samples=np.array(self.extra_rows).reshape(-1, len(columns)),
++            columns=np.array(columns),
++        )
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--protocol", type=Path, required=True)
++    parser.add_argument("--out", type=Path, required=True)
++    args = parser.parse_args()
++    protocol = json.loads(args.protocol.read_text(encoding="utf-8"))
++    out = args.out
++    out.mkdir(parents=True, exist_ok=False)
++    (out / "protocol.json").write_bytes(args.protocol.read_bytes())
++    (out / "quad_params.yaml").write_bytes((REPO / "configs/quad_params.yaml").read_bytes())
++    manifest = dict(
++        status="running",
++        python=sys.version,
++        numpy=np.__version__,
++        scipy=scipy.__version__,
++        source_commit=subprocess.check_output(
++            ["git", "rev-parse", "HEAD"], cwd=REPO, text=True
++        ).strip(),
++    )
++    save_json(out / "manifest.json", manifest)
++    summaries = []
++    try:
++        base = ParamLoader().load(REPO / "configs/quad_params.yaml")
++        for case in protocol["cases"]:
++            cfg = protocol["baseline_protocol"] | case
++            physical = protocol["physical"] | case.get("physical", {})
++            if case["vehicle"] == "A":
++                params, cg, meta = base, np.zeros(3), dict(kind="baseline")
++                positions = rotor_positions_body_m(base)
++            else:
++                params, cg, meta = mass_variant(
++                    base, protocol["mass_assumptions"], "ground_locked", "nominal", 0.2
++                )
++                positions = np.array(meta["rotor_positions_about_new_CoM_m"])
++            if case["vehicle"] != "C":
++                physical["tail_cap_N"] = 0.0
++            physical["main_lag_s"] = cfg["motor_lag_s"]
++            cfg["physical"] = physical
++            aux = ResponsePlant(params, cg, positions, physical)
++            initial = aux.passive.inverse @ np.array(
++                [params.body.mass_kg * params.environment.gravity_mps2, 0, 0, 0]
++            )
++            summary = run_case(
++                cfg,
++                out / case["id"],
++                params,
++                rotor_positions=positions,
++                coordinator=aux,
++                initial_n=initial,
++                auxiliary=aux,
++                rotor_model=aux,
++            )
++            summary.update(
++                vehicle=case["vehicle"],
++                model_electric_energy_J=aux.electric_energy,
++                peak_model_electric_W=max(
++                    (float(sum(r[16:21])) for r in aux.extra_rows), default=0.0
++                ),
++                power_limited_steps=int(sum(r[-3] < 1 - 1e-8 for r in aux.extra_rows)),
++                compensation_clipped_steps=sum(bool(r[-2]) for r in aux.extra_rows),
++            )
++            save_json(out / case["id"] / "vehicle.json", meta)
++            save_json(out / case["id"] / "summary.json", summary)
++            summaries.append(summary)
++            save_json(out / "summary.json", summaries)
++            print(
++                json.dumps(
++                    {
++                        k: summary[k]
++                        for k in [
++                            "id",
++                            "passed",
++                            "abort_reason",
++                            "max_altitude_loss_m",
++                            "inversion_max_error_deg",
++                            "inversion_max_rate_radps",
++                            "peak_model_electric_W",
++                            "power_limited_steps",
++                        ]
++                    }
++                ),
++                flush=True,
++            )
++        manifest["status"] = "completed"
++    except Exception:
++        manifest["status"] = "failed"
++        (out / "error.txt").write_text(traceback.format_exc(), encoding="utf-8")
++        raise
++    finally:
++        paths = {Path(__file__).resolve()}
++        for module in list(sys.modules.values()):
++            file = getattr(module, "__file__", None)
++            if file:
++                p = Path(file).resolve()
++                if p.suffix == ".py" and p.is_relative_to(REPO):
++                    paths.add(p)
++        manifest["source_files"] = {}
++        with zipfile.ZipFile(out / "source_snapshot.zip", "w", zipfile.ZIP_DEFLATED) as archive:
++            for p in sorted(paths):
++                data = p.read_bytes()
++                name = str(p.relative_to(REPO))
++                archive.writestr(name, data)
++                manifest["source_files"][name] = hashlib.sha256(data).hexdigest()
++        save_json(out / "manifest.json", manifest)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tests/unit/test_tail_auxiliary_maneuver_baseline.py b/tests/unit/test_tail_auxiliary_maneuver_baseline.py
+new file mode 100644
+index 0000000..209040a
+--- /dev/null
++++ b/tests/unit/test_tail_auxiliary_maneuver_baseline.py
+@@ -0,0 +1,100 @@
++"""Physical and scheduling contracts introduced by the isolated maneuver harness."""
++
++import numpy as np
++import pytest
++
++from core.mixer import AllocationResult
++from core.params import ParamLoader
++from core.state import QuadState
++from core.state.quaternion import quaternion_derivative
++from experiments.tail_auxiliary.maneuver_baseline import (
++    REPO,
++    coordinate_collective,
++    phase_reference,
++    pitch_reference,
++    run_case,
++)
++
++
++@pytest.fixture
++def params():
++    return ParamLoader().load(REPO / "configs/quad_params.yaml")
++
++
++def test_reference_derivative_matches_existing_quaternion_kinematics():
++    cfg = dict(prehover_s=1.0, boost_s=1.5, flip_s=0.65, inverted_dwell_s=0.15)
++    t = 2.7
++    _, theta, rate, accel = phase_reference(t, cfg)
++    q = np.array([np.cos(theta / 2), 0, np.sin(theta / 2), 0])
++    state = QuadState(np.zeros(3), np.zeros(3), q, np.array([0, rate, 0]))
++    ref = pitch_reference(theta, rate, accel, state)
++    eps = 1e-6
++
++    def orientation(time):
++        angle = phase_reference(time, cfg)[1]
++        return np.array([np.cos(angle / 2), 0, np.sin(angle / 2), 0])
++
++    finite_difference = (orientation(t + eps) - orientation(t - eps)) / (2 * eps)
++    np.testing.assert_allclose(
++        finite_difference, quaternion_derivative(q, ref.omega_ref_ff_body_radps), atol=1e-8
++    )
++
++
++def test_inverted_dwell_is_timed_and_recovery_is_same_physical_upright():
++    cfg = dict(prehover_s=1.0, boost_s=1.5, flip_s=0.65, inverted_dwell_s=0.15)
++    hold = phase_reference(3.2, cfg)
++    assert hold[0] == "inverted_dwell"
++    assert hold[1] == np.pi and hold[2:] == (0.0, 0.0)
++    end = phase_reference(4.0, cfg)
++    assert end[0] == "recovery" and end[1] == 2 * np.pi
++
++
++def test_collective_adds_real_thrust_needed_for_requested_torque(params):
++    result, info = coordinate_collective(np.array([0.0, 0.4, 0.0]), 0.0, params, 20.0)
++    assert isinstance(result, AllocationResult)
++    assert info["collective_coordinated_N"] > 0.0
++    assert np.all(result.rotor_speed_squared_radps2 >= 0)
++    np.testing.assert_allclose(result.achieved_wrench.torque_body_Nm, [0, 0.4, 0], atol=1e-10)
++
++
++def test_infeasible_torque_is_scaled_and_reported_under_collective_cap(params):
++    requested = np.array([5.0, -3.0, 2.0])
++    result, info = coordinate_collective(requested, 0.0, params, 20.0)
++    assert isinstance(result, AllocationResult)
++    assert 0 < info["torque_scale"] < 1
++    assert result.achieved_wrench.total_thrust_N <= 20.0 + 1e-8
++    np.testing.assert_allclose(
++        result.achieved_wrench.torque_body_Nm, requested * info["torque_scale"], atol=1e-9
++    )
++
++
++def test_early_ground_event_keeps_missing_final_window_null(params, tmp_path):
++    cfg = dict(
++        id="early_ground",
++        physics_dt_s=0.001,
++        control_dt_s=0.01,
++        initial_altitude_m=1e-6,
++        prehover_s=0.01,
++        boost_s=0.01,
++        boost_velocity_mps=0.0,
++        flip_s=0.25,
++        inverted_dwell_s=0.15,
++        recovery_s=1.0,
++        motor_lag_s=0.03,
++        max_collective_N=20.0,
++        acceptance=dict(
++            final_window_s=0.1,
++            final_position_error_m=0.5,
++            final_speed_mps=0.25,
++            final_attitude_error_deg=3.0,
++            final_body_rate_radps=0.2,
++            inverted_attitude_error_deg=8.0,
++            inverted_rate_radps=1.0,
++            max_altitude_loss_m=5.0,
++            ground_z_m=0.0,
++        ),
++    )
++    summary = run_case(cfg, tmp_path / "case", params)
++    assert summary["abort_reason"] == "ground_plane_reached"
++    assert not summary["passed"]
++    assert all(x is None for x in summary["final_window_max"].values())
+diff --git a/tests/unit/test_tail_auxiliary_passive_comparison.py b/tests/unit/test_tail_auxiliary_passive_comparison.py
+new file mode 100644
+index 0000000..3fceabc
+--- /dev/null
++++ b/tests/unit/test_tail_auxiliary_passive_comparison.py
+@@ -0,0 +1,79 @@
++"""Check physical moment-origin and mass invariants before dynamic comparisons."""
++
++import numpy as np
++import pytest
++
++from core.dynamics import inertia_tensor_body_kgm2
++from core.mixer import AllocationResult
++from core.mixer.geometry import rotor_positions_body_m
++from core.params import ParamLoader
++from experiments.tail_auxiliary.maneuver_baseline import REPO, coordinate_collective
++from experiments.tail_auxiliary.passive_comparison import ShiftedFourRotorMixer, mass_variant
++
++
++@pytest.fixture
++def params():
++    return ParamLoader().load(REPO / "configs/quad_params.yaml")
++
++
++def test_mass_and_parallel_axis_match_exact_two_point_bodies(params):
++    assumptions = dict(
++        components_mass_g_low_nominal_high={"tip": [100, 100, 100]},
++        component_fraction_of_tail_length={"tip": 1},
++        uniform_components=[],
++    )
++    new, cg, meta = mass_variant(params, assumptions, "ground_locked", "nominal", 0.2)
++    m0, mt, length = params.body.mass_kg, 0.1, 0.2
++    np.testing.assert_allclose(cg, [-mt * length / (m0 + mt), 0, 0])
++    delta = m0 * mt / (m0 + mt) * length**2
++    np.testing.assert_allclose(
++        inertia_tensor_body_kgm2(new) - inertia_tensor_body_kgm2(params),
++        np.diag([0, delta, delta]),
++        atol=1e-14,
++    )
++    assert meta["added_mass_kg"] == pytest.approx(mt)
++
++
++def physical_wrench(params, cg, n):
++    thrust = params.motor.thrust_coefficient_kT_N_per_radps2 * n
++    moments = np.cross(
++        rotor_positions_body_m(params) - cg,
++        np.column_stack([np.zeros(4), np.zeros(4), thrust]),
++    ).sum(axis=0)
++    signs = np.array([int(rotor.spin) for rotor in params.frame.rotors])
++    moments[2] += -params.motor.torque_coefficient_kQ_Nm_per_radps2 * signs @ n
++    return np.r_[np.sum(thrust), moments]
++
++
++def test_shifted_hover_uses_rear_bias_and_has_zero_physical_moment(params):
++    cg = np.array([-0.012, 0, 0])
++    mixer = ShiftedFourRotorMixer(params, cg)
++    target = np.array([params.body.mass_kg * params.environment.gravity_mps2, 0, 0, 0])
++    n = mixer.inverse @ target
++    assert np.sum(n[2:]) > np.sum(n[:2])
++    np.testing.assert_allclose(physical_wrench(params, cg, n), target, atol=1e-12)
++
++
++def test_shifted_mixer_matches_physical_wrench_and_feedback_under_saturation(params):
++    cg = np.array([-0.012, 0, 0])
++    mixer = ShiftedFourRotorMixer(params, cg)
++    for torque in [np.array([0.05, -0.4, 0.01]), np.array([5, -3, 2])]:
++        result, info = mixer(torque, 0, params, 20)
++        assert isinstance(result, AllocationResult)
++        n = result.rotor_speed_squared_radps2
++        actual = physical_wrench(params, cg, n)
++        np.testing.assert_allclose(actual, result.achieved_wrench.as_vector(), atol=1e-9)
++        np.testing.assert_allclose(actual[1:], torque * info["torque_scale"], atol=1e-9)
++        assert actual[0] <= 20 + 1e-9
++        assert np.all(n >= 0) and np.all(n <= params.motor.omega_max_radps**2)
++
++
++def test_zero_cg_adapter_preserves_original_collective_policy(params):
++    mixer = ShiftedFourRotorMixer(params, np.zeros(3))
++    for torque in [np.array([0, 0.4, 0]), np.array([5, -3, 2])]:
++        old, old_info = coordinate_collective(torque, 0, params, 20)
++        new, new_info = mixer(torque, 0, params, 20)
++        np.testing.assert_array_equal(
++            old.rotor_speed_squared_radps2, new.rotor_speed_squared_radps2
++        )
++        assert new_info["torque_scale"] == pytest.approx(old_info["torque_scale"])
+diff --git a/tests/unit/test_tail_auxiliary_powered.py b/tests/unit/test_tail_auxiliary_powered.py
+new file mode 100644
+index 0000000..a0715a9
+--- /dev/null
++++ b/tests/unit/test_tail_auxiliary_powered.py
+@@ -0,0 +1,78 @@
++import unittest
++
++import numpy as np
++
++from core.mixer.geometry import rotor_positions_body_m
++from core.params import ParamLoader
++from core.state import QuadState
++from experiments.tail_auxiliary.maneuver_baseline import REPO, ResearchEnvironment
++from experiments.tail_auxiliary.powered_tail import PoweredTail, tail_column
++
++
++class TestPoweredTail(unittest.TestCase):
++    def setUp(self):
++        self.params = ParamLoader().load(REPO / "configs/quad_params.yaml")
++        self.cg = np.array([-0.008, 0, 0])
++        self.positions = rotor_positions_body_m(self.params) - self.cg
++
++    def make(self, angle=180, cap=4):
++        return PoweredTail(
++            self.params,
++            self.cg,
++            self.positions,
++            dict(
++                length_m=0.2, tilt_deg=angle, spin=1, kappa_m=0.012, tail_cap_N=cap, tail_lag_s=0.03
++            ),
++        )
++
++    def test_reaction_axis_and_lever_arm_signs(self):
++        np.testing.assert_allclose(
++            tail_column([-0.2, 0, 0], 0, 1, 0.012), [0, 0, 1, 0, 0.2, -0.012]
++        )
++        np.testing.assert_allclose(tail_column([-0.2, 0, 0], 90, 1, 0.012), [1, 0, 0, -0.012, 0, 0])
++        np.testing.assert_allclose(
++            tail_column([-0.2, 0, 0], 180, 1, 0.012), [0, 0, -1, 0, -0.2, 0.012]
++        )
++
++    def test_off_uses_original_cg_corrected_policy_exactly(self):
++        aux = self.make(cap=0)
++        torque = np.array([0.05, -0.4, 0.01])
++        result, info = aux(torque, 0, self.params, 20)
++        expected, old_info = aux.passive(torque, 0, self.params, 20)
++        np.testing.assert_array_equal(
++            result.rotor_speed_squared_radps2, expected.rotor_speed_squared_radps2
++        )
++        self.assertEqual(info, old_info)
++
++    def test_negative_pitch_can_have_zero_net_vertical_force(self):
++        aux = self.make()
++        result, info = aux(np.array([0, -0.3, 0]), 0, self.params, 20)
++        self.assertGreater(aux.command, 0)
++        self.assertLess(info["force_L1_error_N"], 1e-7)
++        np.testing.assert_allclose(result.achieved_wrench.torque_body_Nm, [0, -0.3, 0], atol=1e-7)
++
++    def test_joint_bounds_and_reported_wrench_under_saturation(self):
++        for angle in [0, 90, 180]:
++            for torque in [np.array([0.1, 0.5, 0.02]), np.array([5, -3, 2])]:
++                aux = self.make(angle)
++                result, info = aux(torque, 0, self.params, 20)
++                u = np.r_[result.rotor_speed_squared_radps2 * aux.kT, aux.command]
++                self.assertTrue(np.all(u >= 0))
++                self.assertLessEqual(sum(u[:4]), 20 + 1e-7)
++                self.assertLessEqual(u[4], 4 + 1e-7)
++                np.testing.assert_allclose(
++                    (aux.matrix @ u)[3:], torque * info["torque_scale"], atol=1e-7
++                )
++
++    def test_tail_force_uses_each_stage_orientation(self):
++        aux = self.make(0)
++        aux.environment = ResearchEnvironment(dict(prehover_s=1, boost_s=1.5, flip_s=0.65))
++        aux.force_body = np.array([0.0, 0.0, 2.0])
++        a = QuadState(np.zeros(3), np.zeros(3), np.array([1.0, 0, 0, 0]), np.zeros(3))
++        b = QuadState(np.zeros(3), np.zeros(3), np.array([0.0, 0, 1, 0]), np.zeros(3))
++        np.testing.assert_allclose(aux.forces(state=a, time_s=0).force_world_N, [0, 0, 2])
++        np.testing.assert_allclose(aux.forces(state=b, time_s=0).force_world_N, [0, 0, -2])
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/unit/test_tail_auxiliary_response.py b/tests/unit/test_tail_auxiliary_response.py
+new file mode 100644
+index 0000000..54b520b
+--- /dev/null
++++ b/tests/unit/test_tail_auxiliary_response.py
+@@ -0,0 +1,72 @@
++import unittest
++
++import numpy as np
++
++from experiments.tail_auxiliary.response_power import (
++    budget_step,
++    electrical_power,
++    momentum_terms,
++    shaft_input,
++)
++
++
++class TestResponsePhysics(unittest.TestCase):
++    def test_inverse_response_equalizes_unsaturated_euler_pole(self):
++        old, target = np.array([200.0, 400.0]), np.array([300.0, 350.0])
++        tau = np.array([0.03, 0.09])
++        dt = 0.001
++        ref = 0.03
++        driver = old + tau / ref * (target - old)
++        np.testing.assert_allclose(old + dt / tau * (driver - old), old + dt / ref * (target - old))
++
++    def test_power_cap_has_real_speed_effect_and_energy_balance(self):
++        old = np.array([400.0, 450.0, 500.0, 550.0, 800.0])
++        candidate = old + 20
++        J = np.full(5, 5e-6)
++        kq = np.array([1e-7] * 4 + [1.5e-8])
++        eta = np.full(5, 0.8)
++        dt = 0.001
++        new, p, fraction = budget_step(candidate, old, J, kq, eta, dt, 80.0)
++        self.assertLess(fraction, 1.0)
++        self.assertLessEqual(p.sum(), 80.0 + 1e-7)
++        self.assertTrue(np.all(new <= candidate))
++        np.testing.assert_allclose(
++            p, np.maximum(kq * new**3 + 0.5 * J * (new**2 - old**2) / dt, 0) / eta
++        )
++
++    def test_zero_power_coasting_supplies_drag_from_rotational_energy(self):
++        old = np.full(5, 600.0)
++        J = np.full(5, 5e-6)
++        kq = np.full(5, 1e-7)
++        eta = np.full(5, 0.8)
++        new, p, _ = budget_step(old + 1, old, J, kq, eta, 0.001, 0.0)
++        self.assertTrue(np.all(new < old))
++        self.assertLess(np.max(np.abs(shaft_input(new, old, J, kq, 0.001))), 1e-7)
++        self.assertLess(p.sum(), 1e-7)
++
++    def test_acceleration_reaction_and_gyro_follow_angular_momentum(self):
++        axes = np.array([[0.0, 0.0, 1.0], [0, 0, -1]])
++        J = np.array([2e-6, 3e-6])
++        old = np.array([100.0, 200.0])
++        new = np.array([110.0, 190.0])
++        dt = 0.001
++        H, Hdot = momentum_terms(old, new, J, axes, dt)
++        np.testing.assert_allclose(Hdot * dt, (J * new) @ axes - (J * old) @ axes)
++        omega = np.array([0.0, 2.0, 0.0])
++        reaction = -Hdot - np.cross(omega, H)
++        np.testing.assert_allclose(reaction + Hdot + np.cross(omega, H), 0, atol=1e-15)
++
++    def test_no_regenerative_credit_and_unlimited_budget_identity(self):
++        old = np.full(5, 700.0)
++        new = old - 100
++        J = np.full(5, 5e-6)
++        kq = np.full(5, 1e-8)
++        eta = np.full(5, 0.8)
++        self.assertTrue(np.all(electrical_power(new, old, J, kq, eta, 0.001) >= 0))
++        result, p, f = budget_step(new, old, J, kq, eta, 0.001, None)
++        np.testing.assert_array_equal(result, new)
++        self.assertEqual(f, 1.0)
++
++
++if __name__ == "__main__":
++    unittest.main()
