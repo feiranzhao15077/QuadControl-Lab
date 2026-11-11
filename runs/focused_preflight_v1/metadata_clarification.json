@@ -1,0 +1,6 @@
+{
+  "discovered_after_roll_gate_before_pitch": "Legacy main shaft power proxy in the first6 midpoint roll runs used midpoint drag torque times endpoint main rotor speeds. This affected only physics.npz power_W/energy_J and control.csv shaft_power_proxy_W/shaft_energy_proxy_J, not dynamics, allocation, model electric energy, acceptance or numerical comparisons.",
+  "decision": "Preserve first6 roll runs and annotate; all conclusions and audits use actuator_physics.npz electric_W/electric_J. Correct proxy to midpoint torque times midpoint speed before pitch runs. No rerun of unaffected roll physics.",
+  "source_change": "maneuver_baseline power_omega=getattr(auxiliary,mid,omega)[:4]; all historical non-midpoint paths remain identical",
+  "electrical_limit": "All new and old electro-mechanical models impose discrete step-average input power. The new scheme uses midpoint drag plus exact rotor kinetic energy difference; no assertion of an instantaneous physical battery/ESC current ceiling."
+}

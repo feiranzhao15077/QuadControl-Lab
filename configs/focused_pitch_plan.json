@@ -1,0 +1,31 @@
+{
+  "protocol_id": "focused_pitch_v1",
+  "date": "2026-11-11",
+  "purpose": "One bounded feasibility decision for pitch reversal braking after numerical accuracy correction",
+  "preserved": "Single aft rotor; existing rigid-body equations, gains,10ms control/horizon,original weights,300W propulsion input budget,20N main command limit,all original maneuver/recovery criteria; simulation only",
+  "numerical_scheme": {
+    "motor": "exact exponential solution for constant driver over each physics step",
+    "aero": "main and tail thrust/drag evaluated at exact midpoint motor speeds, held over rigid-body RK4 step",
+    "momentum": "midpoint H and exact endpoint delta H / dt; body-rate cross H evaluated at each RK stage",
+    "electrical": "max(0,kQ*omega_mid^3+delta(0.5J*omega^2)/dt)/eta per rotor; energy sum P*dt; step-average discrete model, not a certified instantaneous battery power limit",
+    "prediction": "same midpoint/exponential motor and power ledger over10ms, same frozen body rate; matched analytic Jacobian",
+    "physical_governor": "if requested step-average power exceeds cap, reduce held driver toward independently checked zero-driver point with48-step feasible bisection; explicit failure if zero point infeasible",
+    "limits": "old records retained; discretization changes not hardware changes; no claim this is fourth-order coupled dynamics or a calibrated ESC model"
+  },
+  "gates": {
+    "unit": "analytic motor response,midpoint analytic vertical trajectory,Jacobian,actual predictor/energy/momentum match,physical power governor",
+    "closed_loop": "hard0.30s roll A/B/C at1ms and0.5ms; reuse unchanged old0.04m/0.4deg/0.15radps diagnostics; at most affected0.25ms cases if needed; stop pitch if convergence not resolved"
+  },
+  "pitch": {
+    "path_deg": [0,60,-60,0],
+    "positive_durations_s": [[0.20,0.12,0.30,0.12,0.20],[0.18,0.12,0.27,0.12,0.18],[0.16,0.12,0.24,0.12,0.16]],
+    "total_times_s": [0.94,0.87,0.80],
+    "initial_runs": "A/B/C at three positive durations at1ms; reversed path A/B/C at0.87s at1ms; positive0.87s A/B/C at0.5ms:15 runs",
+    "primary_metric": "shortest sampled duration meeting all unchanged tracking and recovery requirements, not exact theoretical minimum",
+    "secondary_metrics": "tracking/rate/braking errors,altitude loss,energy,tail impulse and saturation; smaller errors alone do not prove faster admissible action",
+    "numerical_followup": "if positive0.87s step pair fails old limits, at most affected0.25ms cases; do not tune acceptance",
+    "benefit_gate": "C must beat originalA and separate from tail-offB by more than measured numerical discrepancies; no positive claim from one solver path",
+    "stop": "If no stable capability gain is observed, archive the tested fixed-tail acrobatics route as unsupported. Do not extrapolate to every vectorable/morphing topology or start new mechanisms. If a candidate benefit exists, report it conditional and require parameter sensitivity before design investment."
+  },
+  "parameter_status": "Inherited nominal72.7g/20cm,4N180deg tail,30/90ms lags and rotor coefficients remain research assumptions, not selected hardware"
+}

@@ -1,0 +1,23 @@
+{
+  "source_hashes": {
+    "src\\report_focused_pitch.py": "d5b45074da94917122c288e3138c41ddc938ba178f0beb47c923fef7101d7ead",
+    "configs\\focused_pitch_plan.json": "dda0d5af23ef6a983c2dc349b129481decff73b824f90e7a8b7fa04c83e85f33",
+    "runs\\focused_roll_analysis_v1\\gate.json": "87c9eda82d64447378dd24566485fd2a867ef7de5874af59a76db4cba19f2bff",
+    "runs\\focused_roll_analysis_v1\\input_hashes.json": "bbdd13e8f732e681488498e7885f1c910940d96d81f74ff294a2aafcd134d23c",
+    "runs\\focused_roll_analysis_v1\\step_pairs.json": "53fc2c51669adca746e50082883b498785d82e176dc96ff72144240dc5f9436f",
+    "runs\\focused_roll_analysis_v1\\summary.json": "f968bcff5acc456fd94655d8249c131cabd28e372177308d30d2cd1c4d5e4b91",
+    "runs\\focused_roll_analysis_v1\\validation.json": "96c9766854e6eef97ae98b2ba808f6fbbbc16b483fb1c0b90dc5c5f941e1f73f",
+    "runs\\focused_pitch_analysis_v1\\gate.json": "87c9eda82d64447378dd24566485fd2a867ef7de5874af59a76db4cba19f2bff",
+    "runs\\focused_pitch_analysis_v1\\input_hashes.json": "832bbf24e73b445b684b19754ead6750a65003d56b43ed57e8e6914aa4a0dbe1",
+    "runs\\focused_pitch_analysis_v1\\step_pairs.json": "7cd7f32be18d11a80ecf83b05213b4a99f291ef9997ae9a2cad7372043b06b11",
+    "runs\\focused_pitch_analysis_v1\\summary.json": "a3de3bf6bf950cf9442f4f5aeac756fc97d6c2c54f02c4f5ac647a4608188379",
+    "runs\\focused_pitch_analysis_v1\\validation.json": "6c0b0c333c5541d13a43da6da253f2e6624ff76f3bfaf61c1a5da2e808142526"
+  },
+  "transforms": [
+    "positive sampled shortest pass only; no interpolation of capability",
+    "C-minus-A/B same-case metric differences",
+    "energy ratios for completed equal-duration tasks",
+    "all failures retained; deterministic cases not statistical success rates"
+  ],
+  "simulation_only": true
+}

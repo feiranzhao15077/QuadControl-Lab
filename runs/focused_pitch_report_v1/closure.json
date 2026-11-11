@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-11",
+  "simulation_only": true,
+  "batches": [
+    {
+      "directory": "runs\\midpoint_roll_base_v1",
+      "status": "completed",
+      "flights": 3,
+      "passes": 0,
+      "source_commit": "d134156582328859bb01daa0c2611e69da6d759f"
+    },
+    {
+      "directory": "runs\\midpoint_roll_half_v1",
+      "status": "completed",
+      "flights": 3,
+      "passes": 0,
+      "source_commit": "d134156582328859bb01daa0c2611e69da6d759f"
+    },
+    {
+      "directory": "runs\\focused_pitch_slow_v1",
+      "status": "completed",
+      "flights": 3,
+      "passes": 3,
+      "source_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
+    },
+    {
+      "directory": "runs\\focused_pitch_middle_v1",
+      "status": "completed",
+      "flights": 3,
+      "passes": 1,
+      "source_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
+    },
+    {
+      "directory": "runs\\focused_pitch_fast_v1",
+      "status": "completed",
+      "flights": 3,
+      "passes": 0,
+      "source_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
+    },
+    {
+      "directory": "runs\\focused_pitch_reverse_v1",
+      "status": "completed",
+      "flights": 3,
+      "passes": 1,
+      "source_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
+    },
+    {
+      "directory": "runs\\focused_pitch_half_v1",
+      "status": "completed",
+      "flights": 3,
+      "passes": 1,
+      "source_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
+    }
+  ],
+  "flights": 21,
+  "passes": 6,
+  "failures": 15,
+  "conditional_quarter_runs_needed": false,
+  "source_worktree_commit": "948838592fca0b662c86030dfa5d48f460945ab9",
+  "visual_check": "PNG inspected: readable axes/legends; B/C overlap retained; simulation data only",
+  "decision": "Archive tested nominal fixed180deg/current-controller acrobatics route without further sweep or mechanisms; preserve untested original concept",
+  "hashes": {
+    "sources\\midpoint_response_code_changes.patch": "4b3b3001aa161f14b0a21662159987c600c2f7f40f7a8e5aaa825a8f896d6b0d",
+    "figures\\focused_pitch.png": "773d7c7eabf4d1cf9efa82c176ba374915ba0b9ef9659a1a0715c95ba3d4c7e7",
+    "figures\\focused_pitch.pdf": "ecae414d9408faf43173cb38f830531cf4e22a80d616011ddf369d6513ffdf0d",
+    "docs\\focused_pitch_decision_report.md": "d04227fed7a206d27345a7bac8b748aa3fc970f3c44cb31df783fe6496ec564c",
+    "requirements.lock.txt": "e4adb1992b5be972edbeb69a94b36dea69881a457a0af947f7cfc9e4eb6c5007",
+    "runs\\focused_preflight_v1\\verification.json": "f78bee490f863739a15b051f1e6d42e6efcb3eea6675b218a12d45a0fefb43b2",
+    "runs\\focused_preflight_v1\\metadata_clarification.json": "c00a43d3b7efaeb0e0a858855bcfaa3d3e584467f018948a4f4d0ffa7d7a36b6"
+  }
+}

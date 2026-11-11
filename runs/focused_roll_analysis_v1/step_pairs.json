@@ -1,0 +1,38 @@
+[
+  {
+    "position_m": 0.0009463695597084782,
+    "attitude_deg": 0.08594981553343611,
+    "body_rate_radps": 0.015224963957672808,
+    "common_end_s": 14.799,
+    "common_samples": 14800,
+    "within_old_diagnostic_limits": true,
+    "vehicle": "A",
+    "left": "runs\\midpoint_roll_base_v1\\midpoint_roll_A_base",
+    "right": "runs\\midpoint_roll_half_v1\\midpoint_roll_A_half",
+    "same_pass_classification": true
+  },
+  {
+    "position_m": 0.013338591317120563,
+    "attitude_deg": 0.1128285258437276,
+    "body_rate_radps": 0.010222049518195803,
+    "common_end_s": 14.799,
+    "common_samples": 14800,
+    "within_old_diagnostic_limits": true,
+    "vehicle": "B",
+    "left": "runs\\midpoint_roll_base_v1\\midpoint_roll_B_base",
+    "right": "runs\\midpoint_roll_half_v1\\midpoint_roll_B_half",
+    "same_pass_classification": true
+  },
+  {
+    "position_m": 0.014021195299947525,
+    "attitude_deg": 0.12445949068694884,
+    "body_rate_radps": 0.014434383479648375,
+    "common_end_s": 14.799,
+    "common_samples": 14800,
+    "within_old_diagnostic_limits": true,
+    "vehicle": "C",
+    "left": "runs\\midpoint_roll_base_v1\\midpoint_roll_C_base",
+    "right": "runs\\midpoint_roll_half_v1\\midpoint_roll_C_half",
+    "same_pass_classification": true
+  }
+]

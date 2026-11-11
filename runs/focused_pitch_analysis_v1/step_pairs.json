@@ -1,0 +1,38 @@
+[
+  {
+    "position_m": 0.0004752748966769912,
+    "attitude_deg": 0.0027023488298233336,
+    "body_rate_radps": 0.0010065167142363795,
+    "common_end_s": 15.369,
+    "common_samples": 15370,
+    "within_old_diagnostic_limits": true,
+    "vehicle": "A",
+    "left": "runs\\focused_pitch_middle_v1\\focused_pitch_middle_A",
+    "right": "runs\\focused_pitch_half_v1\\focused_pitch_half_A",
+    "same_pass_classification": true
+  },
+  {
+    "position_m": 0.00019649861994941578,
+    "attitude_deg": 0.0029698660789936465,
+    "body_rate_radps": 0.0010618162325558554,
+    "common_end_s": 15.369,
+    "common_samples": 15370,
+    "within_old_diagnostic_limits": true,
+    "vehicle": "B",
+    "left": "runs\\focused_pitch_middle_v1\\focused_pitch_middle_B",
+    "right": "runs\\focused_pitch_half_v1\\focused_pitch_half_B",
+    "same_pass_classification": true
+  },
+  {
+    "position_m": 0.00019803929137254423,
+    "attitude_deg": 0.002978950224501136,
+    "body_rate_radps": 0.0010631586403552313,
+    "common_end_s": 15.369,
+    "common_samples": 15370,
+    "within_old_diagnostic_limits": true,
+    "vehicle": "C",
+    "left": "runs\\focused_pitch_middle_v1\\focused_pitch_middle_C",
+    "right": "runs\\focused_pitch_half_v1\\focused_pitch_half_C",
+    "same_pass_classification": true
+  }
+]

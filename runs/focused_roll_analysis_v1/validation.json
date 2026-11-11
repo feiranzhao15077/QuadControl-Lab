@@ -1,0 +1,131 @@
+{
+  "all_passed": true,
+  "audits": [
+    {
+      "id": "midpoint_roll_A_base",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "motor_continuity": true,
+        "motor_exact": true,
+        "actual_state_logging": true,
+        "power": true,
+        "energy": true,
+        "main_wrench": true,
+        "tail_wrench": true,
+        "momentum": true,
+        "prediction": true,
+        "rigid_replay": true,
+        "strict_feasibility": true,
+        "seed_dominance": true
+      },
+      "max_motor_prediction_radps": 3.410605131648481e-13,
+      "max_rigid_replay": 8.99548989984067e-19
+    },
+    {
+      "id": "midpoint_roll_B_base",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "motor_continuity": true,
+        "motor_exact": true,
+        "actual_state_logging": true,
+        "power": true,
+        "energy": true,
+        "main_wrench": true,
+        "tail_wrench": true,
+        "momentum": true,
+        "prediction": true,
+        "rigid_replay": true,
+        "strict_feasibility": true,
+        "seed_dominance": true
+      },
+      "max_motor_prediction_radps": 3.410605131648481e-13,
+      "max_rigid_replay": 0.0
+    },
+    {
+      "id": "midpoint_roll_C_base",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "motor_continuity": true,
+        "motor_exact": true,
+        "actual_state_logging": true,
+        "power": true,
+        "energy": true,
+        "main_wrench": true,
+        "tail_wrench": true,
+        "momentum": true,
+        "prediction": true,
+        "rigid_replay": true,
+        "strict_feasibility": true,
+        "seed_dominance": true
+      },
+      "max_motor_prediction_radps": 6.821210263296962e-13,
+      "max_rigid_replay": 0.0
+    },
+    {
+      "id": "midpoint_roll_A_half",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "motor_continuity": true,
+        "motor_exact": true,
+        "actual_state_logging": true,
+        "power": true,
+        "energy": true,
+        "main_wrench": true,
+        "tail_wrench": true,
+        "momentum": true,
+        "prediction": true,
+        "rigid_replay": true,
+        "strict_feasibility": true,
+        "seed_dominance": true
+      },
+      "max_motor_prediction_radps": 7.958078640513122e-13,
+      "max_rigid_replay": 9.399948132154598e-19
+    },
+    {
+      "id": "midpoint_roll_B_half",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "motor_continuity": true,
+        "motor_exact": true,
+        "actual_state_logging": true,
+        "power": true,
+        "energy": true,
+        "main_wrench": true,
+        "tail_wrench": true,
+        "momentum": true,
+        "prediction": true,
+        "rigid_replay": true,
+        "strict_feasibility": true,
+        "seed_dominance": true
+      },
+      "max_motor_prediction_radps": 4.547473508864641e-13,
+      "max_rigid_replay": 0.0
+    },
+    {
+      "id": "midpoint_roll_C_half",
+      "checks": {
+        "finite": true,
+        "clock": true,
+        "motor_continuity": true,
+        "motor_exact": true,
+        "actual_state_logging": true,
+        "power": true,
+        "energy": true,
+        "main_wrench": true,
+        "tail_wrench": true,
+        "momentum": true,
+        "prediction": true,
+        "rigid_replay": true,
+        "strict_feasibility": true,
+        "seed_dominance": true
+      },
+      "max_motor_prediction_radps": 9.094947017729282e-13,
+      "max_rigid_replay": 0.0
+    }
+  ]
+}

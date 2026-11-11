@@ -1,0 +1,73 @@
+{
+  "positive_shortest_sampled_pass_s": {
+    "A": 0.8700000000000001,
+    "B": 0.94,
+    "C": 0.94
+  },
+  "sampled_capability_gain": false,
+  "pitch_flights": 15,
+  "pitch_passes": 6,
+  "pitch_tail_peak_N": 4.820524018323542e-05,
+  "energy_C_over_A_percent_range": [
+    11.314670233821733,
+    11.411763372367956
+  ],
+  "numerical_pitch_gate": {
+    "audits_passed": true,
+    "convergence_passed": true,
+    "quarter_vehicles": []
+  },
+  "numerical_roll_gate": {
+    "audits_passed": true,
+    "convergence_passed": true,
+    "quarter_vehicles": []
+  },
+  "observed_middle_tracking_step_change_deg": {
+    "A": 0.0016998225725188831,
+    "B": 0.0024343196492413455,
+    "C": 0.0024437250480113804
+  },
+  "observed_middle_rate_step_change_radps": {
+    "A": 0.0009508048542195002,
+    "B": 0.0010403011510957683,
+    "C": 0.0010408938621107033
+  },
+  "comparisons": [
+    {
+      "batch": "slow",
+      "C_minus_A_tracking_deg": 0.4906009194568277,
+      "C_minus_B_tracking_deg": 1.0739746820753737e-06,
+      "C_minus_A_rate_radps": 0.20440829731736576,
+      "C_minus_B_rate_radps": 2.6697302500933162e-06,
+      "C_over_A_energy_percent": 11.411763372367956,
+      "C_over_B_energy_percent": 1.4967314720948366e-06
+    },
+    {
+      "batch": "middle",
+      "C_minus_A_tracking_deg": 1.317058577780461,
+      "C_minus_B_tracking_deg": -4.13472601135112e-06,
+      "C_minus_A_rate_radps": 0.30180838243770447,
+      "C_minus_B_rate_radps": -3.070288630668827e-06,
+      "C_over_A_energy_percent": 11.3482258722285,
+      "C_over_B_energy_percent": 5.01556349785659e-06
+    },
+    {
+      "batch": "fast",
+      "C_minus_A_tracking_deg": 4.558533437936904,
+      "C_minus_B_tracking_deg": 4.105021971589906e-05,
+      "C_minus_A_rate_radps": 0.7959061103214116,
+      "C_minus_B_rate_radps": -1.1328889542028264e-06,
+      "C_over_A_energy_percent": 11.372573572967992,
+      "C_over_B_energy_percent": 9.457038552262986e-06
+    },
+    {
+      "batch": "reverse",
+      "C_minus_A_tracking_deg": 0.690988171897688,
+      "C_minus_B_tracking_deg": -4.3017318978932906e-05,
+      "C_minus_A_rate_radps": 0.2110221643207535,
+      "C_minus_B_rate_radps": -1.0887649910973352e-05,
+      "C_over_A_energy_percent": 11.314670233821733,
+      "C_over_B_energy_percent": 1.5870300873466192e-05
+    }
+  ]
+}

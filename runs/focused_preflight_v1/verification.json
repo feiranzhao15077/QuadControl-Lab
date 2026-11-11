@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-11",
+  "status": "passed_after_test_dependency_install",
+  "initial_attempt": {
+    "command": "python -m unittest tests.unit.test_tail_auxiliary_midpoint.TestMidpointResponse tests.unit.test_tail_auxiliary_robust.TestCertifiedAllocation tests.unit.test_tail_auxiliary_maneuver_baseline",
+    "result": "7 unittest checks passed; baseline pytest module import failed before its tests ran",
+    "error": "ModuleNotFoundError: No module named 'pytest'",
+    "physical_flights_started": false
+  },
+  "environment_fix": "Installed pytest8.3.5 only in independent research venv; project dev requirement pytest>=8.0; updated requirements.lock.txt. No production environment changes.",
+  "final_attempt": {
+    "command": "python -m pytest -q tests/unit/test_tail_auxiliary_midpoint.py::TestMidpointResponse tests/unit/test_tail_auxiliary_robust.py::TestCertifiedAllocation tests/unit/test_tail_auxiliary_maneuver_baseline.py",
+    "tool_output": "............ [100%]\n12 passed in 2.21s",
+    "checks": ["ZOH analytic motor against scipy.cont2discrete and step subdivision", "midpoint wrench/power analytic Jacobians", "predicted vs actual end speeds and angular momentum", "power governor actual budget and motor response", "analytic vertical rigid-body trajectory: error ratios between3.8and4.2 on step halving", "robust feasible-candidate failure paths", "five historical maneuver runner contracts"]
+  }
+}

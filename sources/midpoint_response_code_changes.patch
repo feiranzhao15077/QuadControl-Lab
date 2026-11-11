@@ -1,0 +1,257 @@
+diff --git a/experiments/tail_auxiliary/maneuver_baseline.py b/experiments/tail_auxiliary/maneuver_baseline.py
+index df5aea1..14ee465 100644
+--- a/experiments/tail_auxiliary/maneuver_baseline.py
++++ b/experiments/tail_auxiliary/maneuver_baseline.py
+@@ -235,7 +235,8 @@ def run_case(
+     if auxiliary is not None:
+         auxiliary.environment = environment
+         environment = auxiliary
+-    plant = SimulationPlant(
++    plant_type = getattr(auxiliary, "simulation_plant_type", SimulationPlant)
++    plant = plant_type(
+         params=params,
+         rotor_model=FirstOrderRotorModel(spec=RotorDynamicsSpec(cfg["motor_lag_s"]))
+         if rotor_model is None
+@@ -330,7 +331,8 @@ def run_case(
+         rotor = held.rotor_forces
+         extra = {} if auxiliary is None else auxiliary.advance(dt, t, state, rotor)
+         omega = plant.rotor_state.rotor_speed_radps
+-        power = float(np.sum(rotor.drag_torque_Nm * omega))
++        power_omega = getattr(auxiliary, "mid", omega)[:4]
++        power = float(np.sum(rotor.drag_torque_Nm * power_omega))
+         torque_actual = np.cross(
+             positions,
+             np.column_stack([np.zeros(4), np.zeros(4), rotor.thrust_N]),
+diff --git a/experiments/tail_auxiliary/midpoint_response.py b/experiments/tail_auxiliary/midpoint_response.py
+new file mode 100644
+index 0000000..fe28b7d
+--- /dev/null
++++ b/experiments/tail_auxiliary/midpoint_response.py
+@@ -0,0 +1,117 @@
++"""Exact held-driver motors with midpoint force coupling; second-order experiment.
++
++The electrical ceiling remains a per-step input-energy ledger divided by dt,
++not a claim of instantaneous electrical limiting. Old schemes are unchanged.
++"""
++import numpy as np
++
++from core.motor import rotor_forces, saturate_rotor_speed_squared
++from experiments.tail_auxiliary.dynamic_allocation import HorizonModel, PredictiveRateController
++from experiments.tail_auxiliary.geometry_study import vehicle_factory
++from experiments.tail_auxiliary.response_power import main
++from experiments.tail_auxiliary.robust_allocation import RobustDynamicPlant
++from simulation.motors import RotorState, RotorStepResult
++from simulation.runner.assembly import SimulationPlant, PlantInput
++
++
++def motor_interval(old, driver, taus, J, kq, eta, dt):
++    mid = driver+(old-driver)*np.exp(-.5*dt/taus)
++    new = driver+(old-driver)*np.exp(-dt/taus)
++    power = np.maximum(kq*mid**3 + .5*J*(new**2-old**2)/dt,0)/eta
++    return mid,new,power
++
++
++class MidpointHorizon(HorizonModel):
++    def __init__(self,plant,old,body_rate,dt,horizon,main_cap):
++        super().__init__(plant,old,body_rate,dt,horizon,main_cap)
++        self.a=np.exp(-dt*np.arange(self.N+1)[:,None]/plant.taus)
++        self.b=1000*(1-self.a)
++        self.am=np.exp(-dt*(np.arange(self.N)+.5)[:,None]/plant.taus)
++        self.bm=1000*(1-self.am)
++
++    def evaluate(self,x):
++        p=self.p
++        all_w=self.a*self.old+self.b*x
++        w0,w=all_w[:-1],all_w[1:];b0,b=self.b[:-1],self.b[1:]
++        mid=self.am*self.old+self.bm*x
++        wrench=(p.kt*mid**2)@p.matrix.T
++        jac=p.matrix[None,:,:]*(2*p.kt*mid*self.bm)[:,None,:]
++        if p.cfg["include_momentum"]:
++            H=(p.J*mid)@p.axes
++            Hd=(p.J*(w-w0)/self.dt)@p.axes
++            wrench[:,3:]+=-Hd-np.cross(self.rate,H)
++            dH=(p.J*self.bm)[:,:,None]*p.axes
++            dHd=(p.J*(b-b0)/self.dt)[:,:,None]*p.axes
++            jac[:,3:,:]+=(-dHd-np.cross(self.rate,dH)).transpose(0,2,1)
++        shaft=p.kq*mid**3+.5*p.J*(w*w-w0*w0)/self.dt
++        power=np.maximum(shaft,0)/p.eta
++        dp=(3*p.kq*mid**2*self.bm+p.J*(w*b-w0*b0)/self.dt)/p.eta
++        dp*=shaft>0
++        return wrench.mean(axis=0),jac.mean(axis=0),power.sum(axis=1),dp,all_w
++
++
++class MidpointSimulationPlant(SimulationPlant):
++    def advance_input(self,step,committed_state,command):
++        actual=super().advance_input(step,committed_state,command)
++        # State holds the interval endpoint; rigid-body force uses the midpoint.
++        return PlantInput(actual.rotor_step,rotor_forces(self._rotor_model.mid[:4]**2,self._params),step.step_index)
++
++
++class MidpointPlant(RobustDynamicPlant):
++    horizon_model_type=MidpointHorizon
++    simulation_plant_type=MidpointSimulationPlant
++
++    def __init__(self,*args,**kwargs):
++        super().__init__(*args,**kwargs)
++        self.midpoint_rows=[]
++
++    def step(self,*,command,state,params,dt_s):
++        old=np.r_[state.rotor_speed_radps,self.tail_w]
++        target=np.r_[command.rotor_speed_radps,np.sqrt(self.command/self.kt[4])]
++        driver=np.clip(target,0,self.wmax)
++        total=float(np.sum(self.kt[:4]*driver[:4]**2))
++        if total>20:driver[:4]*=np.sqrt(20/total)
++        self.clipped=bool(np.max(np.abs(driver-target))>1e-8)
++        mid,new,power=motor_interval(old,driver,self.taus,self.J,self.kq,self.eta,dt_s)
++        fraction=1.
++        cap=self.cfg["power_cap_W"]
++        if cap is not None and power.sum()>cap:
++            low,high=0.,1.
++            mid0,new0,p0=motor_interval(old,np.zeros(5),self.taus,self.J,self.kq,self.eta,dt_s)
++            if p0.sum()>cap:raise RuntimeError("midpoint_power_governor_zero_anchor_infeasible")
++            best=(mid0,new0,p0)
++            for _ in range(48):
++                value=(low+high)/2
++                trial=motor_interval(old,value*driver,self.taus,self.J,self.kq,self.eta,dt_s)
++                if trial[2].sum()<=cap:low=value;best=trial
++                else:high=value
++            fraction=low;driver=low*driver;mid,new,power=best
++        self.mid,self.new,self.old,self.driver,self.target=mid,new,old,driver,target
++        self.Hmid=(self.J*mid)@self.axes
++        self.Hdot=(self.J*(new-old)/dt_s)@self.axes
++        self.tail_w=float(new[4])
++        self.power,self.fraction=power,fraction
++        self.electric_energy+=float(power.sum())*dt_s
++        return RotorStepResult(RotorState(new[:4]),False,saturate_rotor_speed_squared(new[:4]**2,params))
++
++    def advance(self,dt,time,state,rotor):
++        endpoint=self.tail_w
++        self.tail_w=float(self.mid[4])
++        try:extra=super().advance(dt,time,state,rotor)
++        finally:self.tail_w=endpoint
++        self.midpoint_rows.append(np.r_[time,self.old,self.mid,self.new,self.driver])
++        extra["integration_scheme"]="exact_motor_midpoint_aero_energy"
++        return extra
++
++    def __call__(self,*args,**kwargs):
++        value=super().__call__(*args,**kwargs)
++        self.allocation_rows[-1]["integration_scheme"]="exact_motor_midpoint_aero_energy"
++        return value
++
++    def save(self,out):
++        super().save(out)
++        np.savez_compressed(out/"midpoint_physics.npz",samples=np.asarray(self.midpoint_rows),
++            columns=np.array(["time_s"]+[f"{name}{i}" for name in ["old_radps_","mid_radps_","end_radps_","driver_radps_"] for i in range(5)]))
++
++
++if __name__=="__main__":main(MidpointPlant,PredictiveRateController,vehicle_factory)
+diff --git a/experiments/tail_auxiliary/robust_allocation.py b/experiments/tail_auxiliary/robust_allocation.py
+index d149636..3292864 100644
+--- a/experiments/tail_auxiliary/robust_allocation.py
++++ b/experiments/tail_auxiliary/robust_allocation.py
+@@ -47,11 +47,13 @@ def feasible_driver(horizon, value, upper, iterations=48):
+ 
+ 
+ class RobustDynamicPlant(DynamicPlant):
++    horizon_model_type = HorizonModel
++
+     def __call__(self, torque, desired, params, main_cap):
+         settings = self.cfg["allocator"]
+         numeric = settings["numerics"]
+         horizon = settings.get("horizon_s", self.dtc)
+-        h = HorizonModel(self, self.observed_old, self.observed_rate, self.dt, horizon, main_cap)
++        h = self.horizon_model_type(self, self.observed_old, self.observed_rate, self.dt, horizon, main_cap)
+         target = np.r_[0., 0., desired, torque]
+         scales = np.asarray(settings["wrench_scales_N_Nm"])
+         regularization = settings["driver_regularization"]
+diff --git a/tests/unit/test_tail_auxiliary_midpoint.py b/tests/unit/test_tail_auxiliary_midpoint.py
+new file mode 100644
+index 0000000..7881926
+--- /dev/null
++++ b/tests/unit/test_tail_auxiliary_midpoint.py
+@@ -0,0 +1,85 @@
++import unittest
++import numpy as np
++from scipy.signal import cont2discrete
++
++from tests.unit.test_tail_auxiliary_dynamic import TestPredictiveAllocation
++from experiments.tail_auxiliary.midpoint_response import motor_interval,MidpointPlant,MidpointHorizon,MidpointSimulationPlant
++from core.mixer.geometry import rotor_positions_body_m
++from core.state import QuadState
++from simulation.clock import SimulationStep
++from simulation.dynamics import RigidBodyDynamics
++from simulation.integrator import RungeKutta4Integrator
++from simulation.motors import RotorCommand,RotorState
++from simulation.environment.model import EnvironmentForces
++from types import SimpleNamespace
++
++
++class TestMidpointResponse(unittest.TestCase):
++    def setUp(self):
++        f=TestPredictiveAllocation();f.setUp();self.params=f.params
++        self.cfg=f.p.cfg;self.cfg["allocator"]["numerics"]=dict(normalize_objective=True,scaled_ftol=1e-11)
++        self.p=MidpointPlant(self.params,np.zeros(3),rotor_positions_body_m(self.params),self.cfg)
++        self.old,self.rate=f.old,f.rate
++
++    def test_exact_motor_against_zoh_and_subdivision(self):
++        driver=self.old+50;dt=.01
++        _,end,_=motor_interval(self.old,driver,self.p.taus,self.p.J,self.p.kq,self.p.eta,dt)
++        ad,bd,*_=cont2discrete((-np.diag(1/self.p.taus),np.diag(1/self.p.taus),np.eye(5),np.zeros((5,5))),dt)
++        np.testing.assert_allclose(end,ad@self.old+bd@driver,atol=2e-12,rtol=0)
++        w=self.old.copy()
++        for _ in range(10):_,w,_=motor_interval(w,driver,self.p.taus,self.p.J,self.p.kq,self.p.eta,.001)
++        np.testing.assert_allclose(w,end,atol=2e-12,rtol=0)
++
++    def test_jacobians_and_actual_step_prediction(self):
++        h=MidpointHorizon(self.p,self.old,self.rate,.001,.01,20)
++        x=self.old/1000+.015
++        mean,jac,power,_,speeds=h.evaluate(x)
++        cj=h.constraints(x)[1]
++        for i in range(5):
++            dx=np.eye(5)[i]*1e-6
++            np.testing.assert_allclose(jac[:,i],(h.evaluate(x+dx)[0]-h.evaluate(x-dx)[0])/2e-6,atol=1e-7,rtol=2e-6)
++            np.testing.assert_allclose(cj[:,i],(h.constraints(x+dx)[0]-h.constraints(x-dx)[0])/2e-6,atol=1e-7,rtol=2e-6)
++        state=RotorState(self.old[:4]);self.p.tail_w=self.old[4];self.p.command=self.p.kt[4]*(1000*x[4])**2
++        values=[]
++        for k in range(10):
++            step=self.p.step(command=RotorCommand((1000*x[:4])**2),state=state,params=self.params,dt_s=.001);state=step.state
++            np.testing.assert_allclose(self.p.new,speeds[k+1],atol=2e-12,rtol=0)
++            self.assertAlmostEqual(self.p.power.sum(),power[k],places=8)
++            values.append(self.p.matrix@(self.p.kt*self.p.mid**2)-np.r_[np.zeros(3),self.p.Hdot+np.cross(self.rate,self.p.Hmid)])
++            np.testing.assert_allclose(self.p.Hdot*.001,(self.p.J*(self.p.new-self.p.old))@self.p.axes,atol=1e-18)
++        np.testing.assert_allclose(np.mean(values,axis=0),mean,atol=1e-11)
++        self.assertAlmostEqual(self.p.electric_energy,power.sum()*.001,places=10)
++
++    def test_governor_keeps_model_budget_and_exact_dynamics(self):
++        self.p.cfg["power_cap_W"]=80.;self.p.tail_w=self.old[-1]
++        self.p.command=4.
++        self.p.step(command=RotorCommand(np.full(4,1000.)**2),state=RotorState(self.old[:4]),params=self.params,dt_s=.001)
++        self.assertLess(self.p.fraction,1.)
++        self.assertLessEqual(self.p.power.sum(),80.)
++        expected=motor_interval(self.old,self.p.driver,self.p.taus,self.p.J,self.p.kq,self.p.eta,.001)
++        np.testing.assert_allclose(self.p.new,expected[1],atol=1e-12)
++
++    def test_vertical_analytic_solution_second_order_coupling(self):
++        # Symmetric four-rotor thrust yields fixed orientation: closed-form z(t).
++        tau=.03;old=400.;driver=500.;T=.05;g=self.params.environment.gravity_mps2
++        k=4*self.params.motor.thrust_coefficient_kT_N_per_radps2/self.params.body.mass_kg
++        b=old-driver
++        def integral2(lam):return T/lam-(1-np.exp(-lam*T))/lam**2
++        exact_z=8+.5*(k*driver**2-g)*T**2+2*k*driver*b*integral2(1/tau)+k*b*b*integral2(2/tau)
++        errors=[]
++        for dt in [.002,.001,.0005]:
++            p=MidpointPlant(self.params,np.zeros(3),rotor_positions_body_m(self.params),dict(self.cfg,power_cap_W=None,tail_cap_N=0))
++            p.environment=SimpleNamespace(forces=lambda **kw:EnvironmentForces(np.zeros(3),np.zeros(3)))
++            plant=MidpointSimulationPlant(params=self.params,rotor_model=p,initial_rotor_state=RotorState(np.full(4,old)),
++                rotor_positions_body_m=p.positions,dynamics=RigidBodyDynamics(),environment=p,prepared_rotor_wrench=True)
++            y=np.zeros(13);y[2]=8;y[6]=1;rk=RungeKutta4Integrator()
++            for i in range(round(T/dt)):
++                s=SimulationStep(i,i*dt,dt);held=plant.advance_input(s,y,RotorCommand(np.full(4,driver**2)))
++                p.advance(dt,s.time_s,QuadState.from_vector(y),held.rotor_forces)
++                y=rk.step(derivative=lambda z:plant.state_derivative(s,z,held),state=y,dt_s=dt).state
++            errors.append(abs(y[2]-exact_z))
++        self.assertTrue(3.8<errors[0]/errors[1]<4.2,errors)
++        self.assertTrue(3.8<errors[1]/errors[2]<4.2,errors)
++
++
++if __name__=="__main__":unittest.main()
