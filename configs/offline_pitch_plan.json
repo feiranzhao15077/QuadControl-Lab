@@ -24,9 +24,9 @@
   "optimizer": {
     "framework": "CasADi3.8.2 IPOPT direct multiple shooting",
     "max_iter": 300,
-    "max_cpu_time_s": 180,
-    "tol": 1e-07,
-    "constr_viol_tol": 1e-08,
+    "max_cpu_time_s": 600,
+    "tol": 1e-08,
+    "constr_viol_tol": 1e-10,
     "acceptable_iter": 0,
     "hessian_approximation": "exact",
     "starts_per_vehicle": 2,
@@ -43,7 +43,7 @@
   "bounded_followup": "Six initial solves only. At most one half-step replay per vehicle for the best successful validated candidate, keeping the same10ms driver sequence. All failed solvers, invalid trajectories and diagnostics retained. No shorter durations or geometry/control sweeps this round.",
   "interpretation": "Passing offline open-loop feasibility is not realtime feedback, robust flight, global optimality or hardware validation. If both B/C improve similarly, evidence points to controller limitation but does not establish tail benefit. Failed local solves do not prove physical impossibility.0.87s feasibility alone cannot establish a faster capability boundary.",
   "parameter_status": "User: original single-tail concept,acrobatics,simulation only. Baseline: inherited quad model. Assumed:72.7g20cm fixed180deg tail,4N cap,30/90ms response,rotor inertia/efficiencies and300W budget. No new hardware facts.",
-  "formal_batch_suffix": "v3",
+  "formal_batch_suffix": "v4",
   "numerical_amendment": {
     "reason": "First A0 pilot hit180s CPU limit with nonlinear constraint violation40.35 and failed preparation/recovery. Archived baseline A already passes the task. Stop B/C until this numerical gate is resolved.",
     "failed_pilot": "runs/offline_pitch_A0_v1",
@@ -55,5 +55,11 @@
     "failed_attempt": "runs/offline_pitch_A0_v2",
     "changes": "Upgrade only independent research CasADi3.7.2 to3.8.2; disable optional simple-bound transformation. Retain exact Hessian,adaptive barrier,same task/objective/physical model/initializations/budget. Recheck transcription under new library.",
     "budget": "One A0v3 gate; on validated candidate run five remaining formalv3 cases. No B/C physical claims from software failures."
+  },
+  "precision_amendment": {
+    "reason": "A0v3 native crash no longer reproduced, but180s stopped at iteration48 with max scaled dynamic defect2.904e-5. Motion tracking improved while full open-loop replay position diverged1.153m and failed recovery. This is not a validated feasible candidate.",
+    "failed_attempt": "runs/offline_pitch_A0_v3",
+    "changes": "Equal600s CPU cap for all final cases; tighten solver tol1e-8 and constraint violation tol1e-10. Physical limits, original acceptance, state/control grid, objective and two initializations unchanged. No transcription retest: same library and physics.",
+    "interpretation": "Budget increases are declared numerical development amendments, not initial preregistration. Retain all three A0 development attempts. Only formalv4 results are eligible for the declared final comparison; no tail comparison has yet been run."
   }
 }

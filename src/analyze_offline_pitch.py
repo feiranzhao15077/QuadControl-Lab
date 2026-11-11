@@ -43,6 +43,36 @@ def report(out):
     metrics=dict(validated_candidates=len(validated),refinement=halves,refinement_accepted=accepted,
         all_three_fixed_task_pass=all(accepted.get(v,False) for v in "ABC"),selection=selection)
     write(out/"derived_metrics.json",metrics)
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig,axs=plt.subplots(1,2,figsize=(11,4.5),layout="constrained")
+    baseline=[read(ROOT/f"runs/focused_pitch_middle_v1/focused_pitch_middle_{v}/summary.json")["motion_max_rate_error_radps"] for v in "ABC"]
+    xx=np.arange(3)
+    axs[0].bar(xx-.18,baseline,width=.36,color="#777777",label="Previous feedback controller")
+    for i,v in enumerate("ABC"):
+        p=selection["chosen"][v]
+        if p:
+            s=read(ROOT/p/"replay/summary.json")
+            axs[0].bar(i+.18,s["motion_max_rate_error_radps"],width=.36,color="#0072B2",label="Validated offline replay" if i==0 else None)
+        else:axs[0].text(i+.18,.1,"No validated\ncandidate",ha="center",fontsize=8,rotation=90)
+    axs[0].axhline(1.5,color="#D55E00",ls="--",label="Original task limit")
+    axs[0].set(xticks=xx,xticklabels=["A: original","B: tail off","C: tail enabled"],ylabel="Max body-rate tracking error (rad/s)",title="Same 0.87 s task / full recovery required",ylim=(0,None))
+    axs[0].legend(fontsize=8)
+    p=selection["chosen"]["C"]
+    if p:
+        a=np.load(ROOT/p/"replay/tail_physics.npz")["samples"]
+        mask=(a[:,0]>=2.15)&(a[:,0]<=3.8)
+        axs[1].plot(a[mask,0]-2.5,a[mask,2],color="#0072B2")
+        axs[1].set_ylim(0,max(.05,float(a[mask,2].max())*1.1))
+        axs[1].set_title(f"Selected C replay / peak {a[:,2].max():.4g} N")
+    else:axs[1].text(.5,.5,"No independently validated C candidate",transform=axs[1].transAxes,ha="center")
+    axs[1].axvline(0,color="#777777",ls=":")
+    axs[1].axvline(.87,color="#777777",ls=":")
+    axs[1].set(xlabel="Time relative to pitch motion start (s)",ylabel="Actual model tail thrust (N)")
+    for ax in axs:ax.grid(axis="y",alpha=.2);ax.spines[["top","right"]].set_visible(False)
+    fig.suptitle("Offline pitch feasibility / actual original-Python-plant replay data\nKnown-model open-loop sequences; not realtime feedback or hardware verification",fontsize=11)
+    fig.savefig(ROOT/"figures/offline_pitch.png",dpi=170);fig.savefig(ROOT/"figures/offline_pitch.pdf");plt.close(fig)
     report_rows=[]
     for r in rows:
         if r.get("program_error"):
@@ -67,7 +97,9 @@ def report(out):
 
 Python3.11研究环境新增固定CasADi3.7.2（未改变自主项目环境），使用IPOPT直接多重射击。预测模型按原1ms解析电机、中点气动力/角动量/电能和四元数归一化RK4构造，保留全三维刚体耦合。A/B为17状态、C为18状态。没有重建显示物理或引入示意动画。
 
-三组历史固定驱动的完整预测重放，位置差小于4e-10m、电能差小于6e-12J；解析雅可比与中心差分误差小于1e-9。独立调用原仿真组件重放B，验收分类及各关键标量一致。首个preflight在构造矩阵不等式时因CasADi接口语义失败；仅改为逐元素约束后，v2通过。失败目录、源码和错误栈保留。
+三组历史固定驱动的完整预测重放，位置差小于6e-10m、电能差小于6e-12J；解析雅可比与中心差分误差小于1e-9，后补二阶导数误差小于9e-9。独立调用原仿真组件重放B，验收分类及各关键标量一致。首个preflight在构造矩阵不等式时因CasADi接口语义失败；改为逐元素约束后，v2通过。
+
+第一项A0数值先导（v1）在180s CPU上限结束，准备约束及完整重放失败，保留全部候选；未继续B/C。改用精确Hessian与自适应障碍参数后的v2在底层libcasadi.dll访问冲突0xc0000005后退出，没有候选轨迹。之后仅在独立环境升级CasADi至3.8.2、关闭可选简单边界转换，并以v3重做物理一致性、一/二阶导数及原机门槛。未确认底层故障的更细根因，不把软件失败当作物理不可行证据。各修正均在下一批结果之前记录在计划中，旧源码、失败目录和系统日志摘录保留。
 
 六项初值求解：每组原轨迹初值及一次确定性执行器扰动初值。相同目标、最大迭代数和CPU预算；没有强制尾桨使用或给尾桨使用奖励。驱动正则项按可用电机数取均值，综合目标只用于组内候选选择，不作为跨构型能力指标。完整计划见`configs/offline_pitch_plan.json`。
 
@@ -80,6 +112,8 @@ Python3.11研究环境新增固定CasADi3.7.2（未改变自主项目环境）�
 “验证可行”要求原任务全部通过、准备阶段守约、预测与原模型重放一致，并且物理后备功率保护器/驱动裁限没有介入。求解器的最优性终止状态单独列出；达到时间上限不等于物理失败，求解器返回成功也不自动等于动作成功。全部控制指令、状态、功率、尾推力、迭代进展和失败信息均已存档。
 
 每组从验证可行候选中按声明目标选一个，再保持10ms控制序列不变作0.5ms独立重放。详见`runs/offline_pitch_report_v1/derived_metrics.json`；通过计数不能解释为飞行成功概率。
+
+![实际Python重放：原控制器与离线候选在同一0.87s动作的角速度误差，以及选中C的尾推力。全部初值与失败仍在上表。](../figures/offline_pitch.png)
 
 ## 结论限制
 
