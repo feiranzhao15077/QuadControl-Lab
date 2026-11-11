@@ -1,0 +1,41 @@
+{
+  "protocol_id": "roll_numerical_diagnostic_v1",
+  "date": "2026-11-11",
+  "scope": "Local diagnostics of already archived hard-roll failures; no controller, allocator, physics or acceptance-policy modifications",
+  "parameter_status": "Inherited research hypotheses, not hardware measurements or new user requirements",
+  "input_main": "runs/motion_boundary_roll360_v1",
+  "input_half_AC": "runs/motion_boundary_roll_step_v1",
+  "input_half_B": "runs/motion_boundary_roll_B_step_v1",
+  "vehicles": ["A", "B", "C"],
+  "timeline": {
+    "start_s": 2.5,
+    "end_s": 3.1,
+    "selection": "first accepted/fallback mismatch at or after maneuver start for each vehicle; additionally preceding C control cycle",
+    "interpretation": "Post-result diagnostic selection; not a new maneuver success criterion"
+  },
+  "fixed_commands": {
+    "start_s": 2.5,
+    "end_s": 3.1,
+    "dt_s": [0.001, 0.0005, 0.00025],
+    "command_source": "original 1ms archived controller drivers, held for the same 10ms intervals",
+    "initial_condition": "identical original 1ms state and pre-step motor speeds at 2.5s for all steps",
+    "plant": "existing ResponsePlant + SimulationPlant + RK4; actual power governor retained",
+    "limit": "Local open-loop integration comparison; does not establish full-flight closed-loop convergence"
+  },
+  "frozen_solver": {
+    "factorial": "at each selected timestamp, 2 archived observed-state/request packages x 2 previous-driver packages x 2 predictor steps",
+    "predictor_dt_s": [0.001, 0.0005],
+    "other_settings": "unchanged original DynamicPlant, maxiter, ftol, weights, starts and acceptance policy",
+    "instrumentation": "wrap scipy minimize return to archive candidate x, constraints and bound violations; return unchanged result",
+    "repeat": "first C mismatch, original package and original dt: one repeat and two previous-driver perturbations of +/-1e-10 rad/s on all five components before original clipping",
+    "roundtrip_limit": "previous_x reconstructed as JSON driver_radps/1000; sub-ULP differences from historical in-memory x can affect a boundary solve, so compare replay to archived result explicitly"
+  },
+  "validation": {
+    "original_dt_local_state_replay_max_abs": 1e-8,
+    "original_dt_motor_replay_max_abs_radps": 1e-7,
+    "power_cap_W": 300,
+    "power_tolerance_W": 1e-6,
+    "checks": ["finite outputs", "common physical timestamps", "source hashes", "same-input deterministic repeat", "no changed acceptance or solver policy"]
+  },
+  "stop": "Archive evidence and identify next solver/numerical design decision for Astra; do not expand maneuver scanning or change control architecture"
+}

@@ -1,0 +1,40 @@
+{
+  "runs": [
+    {
+      "dt_s": 0.001,
+      "peak_power_W": 299.99999168577835,
+      "finite": true,
+      "governor_steps": 0,
+      "archive_state_max_abs": 0.0,
+      "archive_motor_max_abs_radps": 0.0
+    },
+    {
+      "dt_s": 0.0005,
+      "peak_power_W": 299.4833795474787,
+      "finite": true,
+      "governor_steps": 0
+    },
+    {
+      "dt_s": 0.00025,
+      "peak_power_W": 299.22473752730457,
+      "finite": true,
+      "governor_steps": 0
+    }
+  ],
+  "comparisons": [
+    {
+      "coarse_dt_s": 0.001,
+      "fine_dt_s": 0.0005,
+      "position_m": 0.0011880069527040501,
+      "attitude_deg": 0.8841987109784387,
+      "body_rate_radps": 0.14510309347108905
+    },
+    {
+      "coarse_dt_s": 0.0005,
+      "fine_dt_s": 0.00025,
+      "position_m": 0.000574679445705886,
+      "attitude_deg": 0.44227500140213966,
+      "body_rate_radps": 0.0724146244207898
+    }
+  ]
+}

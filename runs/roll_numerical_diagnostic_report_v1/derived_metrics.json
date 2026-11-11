@@ -1,0 +1,81 @@
+{
+  "max_archive_driver_replay_error_radps": 0.0,
+  "archive_acceptance_matches": true,
+  "original_initial_guess_delta_radps": 1e-10,
+  "selected_driver_difference_radps": 97.71785823646735,
+  "original_objective": 2839.317838986999,
+  "perturbed_objective": 2463.076574960087,
+  "original_candidate_power_excess_W": [
+    0.00021842099468789456,
+    4.14986975872489e-05
+  ],
+  "c_closed_loop_at_3p1_s": {
+    "time_s": 3.1,
+    "control_index": 310,
+    "driver_max_difference_radps": 152.17397458867163,
+    "motor_max_difference_radps": 122.61699947621207,
+    "requested_torque_difference_Nm": 0.06131104167779173,
+    "position_difference_m": 0.3818422791084906,
+    "attitude_difference_deg": 140.82055438512938,
+    "body_rate_difference_radps": 2.3871490858039532,
+    "accepted_1ms": true,
+    "accepted_half": true,
+    "gate_next_1ms": 1,
+    "gate_next_half": 1,
+    "objective_1ms": 5.495093611734735e-05,
+    "objective_half": 0.00010351322737831775,
+    "trials_1ms": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 5.495135884664598e-05,
+        "status": 0,
+        "iterations": 6
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 5.495093611734735e-05,
+        "status": 0,
+        "iterations": 6
+      }
+    ],
+    "trials_half": [
+      {
+        "seed_id": 0,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010355202432024878,
+        "status": 0,
+        "iterations": 7
+      },
+      {
+        "seed_id": 1,
+        "success": true,
+        "feasible": true,
+        "objective": 0.00010351322737831775,
+        "status": 0,
+        "iterations": 7
+      }
+    ]
+  },
+  "adjacent_difference_ratios": {
+    "A": {
+      "position_m": 0.48803482167320006,
+      "attitude_deg": 0.49939344206942876,
+      "body_rate_radps": 0.49821530864227304
+    },
+    "B": {
+      "position_m": 0.5099657570202695,
+      "attitude_deg": 0.5000996797235121,
+      "body_rate_radps": 0.4989395946149187
+    },
+    "C": {
+      "position_m": 0.48373407613300984,
+      "attitude_deg": 0.5001986498178966,
+      "body_rate_radps": 0.4990563790786307
+    }
+  }
+}

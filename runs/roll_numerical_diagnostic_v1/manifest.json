@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "local_physics_runs": 9,
+  "frozen_solver_calls": 35,
+  "validation": {
+    "fixed_finite": true,
+    "fixed_power": true,
+    "original_state_replay": true,
+    "original_motor_replay": true,
+    "same_input_repeat": true,
+    "selected_feasible": true
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "A": {
+    "first_acceptance_mismatch": {
+      "time_s": 2.59,
+      "control_index": 259,
+      "driver_max_difference_radps": 84.05893885933801,
+      "motor_max_difference_radps": 0.773480570043688,
+      "requested_torque_difference_Nm": 5.927643603044145e-05,
+      "position_difference_m": 9.610489781653787e-05,
+      "attitude_difference_deg": 0.4270958364140082,
+      "body_rate_difference_radps": 0.12079427150929768,
+      "accepted_1ms": true,
+      "accepted_half": false,
+      "gate_next_1ms": 0,
+      "gate_next_half": 0,
+      "objective_1ms": 747.3318690515458,
+      "objective_half": 961.1900198985821,
+      "trials_1ms": [
+        {
+          "seed_id": 0,
+          "success": true,
+          "feasible": true,
+          "objective": 747.3318751689842,
+          "status": 0,
+          "iterations": 6
+        },
+        {
+          "seed_id": 1,
+          "success": true,
+          "feasible": true,
+          "objective": 747.3318690515458,
+          "status": 0,
+          "iterations": 13
+        }
+      ],
+      "trials_half": [
+        {
+          "seed_id": 0,
+          "success": false,
+          "feasible": false,
+          "objective": 747.2821276838836,
+          "status": 8,
+          "iterations": 15
+        },
+        {
+          "seed_id": 1,
+          "success": false,
+          "feasible": false,
+          "objective": 747.2814738656691,
+          "status": 8,
+          "iterations": 16
+        }
+      ]
+    },
+    "first_driver_difference_gt_10radps": 2.59,
+    "first_rate_difference_gt_0p15radps": 2.6,
+    "first_next_integral_gate_mismatch": 2.7800000000000002,
+    "original_trial_status_counts": {
+      "0": 2948,
+      "8": 12
+    }
+  },
+  "B": {
+    "first_acceptance_mismatch": {
+      "time_s": 2.54,
+      "control_index": 254,
+      "driver_max_difference_radps": 87.05470670248269,
+      "motor_max_difference_radps": 1.6662403787633195,
+      "requested_torque_difference_Nm": 0.016044923470589632,
+      "position_difference_m": 1.2765432827611941e-05,
+      "attitude_difference_deg": 0.09768567229020914,
+      "body_rate_difference_radps": 0.10003728670803305,
+      "accepted_1ms": false,
+      "accepted_half": true,
+      "gate_next_1ms": 0,
+      "gate_next_half": 0,
+      "objective_1ms": 1480.3312043335652,
+      "objective_half": 1396.2945730770552,
+      "trials_1ms": [
+        {
+          "seed_id": 0,
+          "success": false,
+          "feasible": false,
+          "objective": 1308.375915350019,
+          "status": 8,
+          "iterations": 10
+        },
+        {
+          "seed_id": 1,
+          "success": false,
+          "feasible": false,
+          "objective": 1308.3277354311977,
+          "status": 8,
+          "iterations": 10
+        }
+      ],
+      "trials_half": [
+        {
+          "seed_id": 0,
+          "success": false,
+          "feasible": false,
+          "objective": 1396.2914720200658,
+          "status": 8,
+          "iterations": 9
+        },
+        {
+          "seed_id": 1,
+          "success": true,
+          "feasible": true,
+          "objective": 1396.2945730770552,
+          "status": 0,
+          "iterations": 11
+        }
+      ]
+    },
+    "first_driver_difference_gt_10radps": 2.54,
+    "first_rate_difference_gt_0p15radps": 2.56,
+    "first_next_integral_gate_mismatch": 2.82,
+    "original_trial_status_counts": {
+      "0": 966,
+      "8": 30
+    }
+  },
+  "C": {
+    "first_acceptance_mismatch": {
+      "time_s": 2.56,
+      "control_index": 256,
+      "driver_max_difference_radps": 99.74306479911672,
+      "motor_max_difference_radps": 1.411484082552164,
+      "requested_torque_difference_Nm": 0.0008267840953568275,
+      "position_difference_m": 3.8728545436355884e-05,
+      "attitude_difference_deg": 0.22419172652753216,
+      "body_rate_difference_radps": 0.11682908756464792,
+      "accepted_1ms": false,
+      "accepted_half": true,
+      "gate_next_1ms": 0,
+      "gate_next_half": 0,
+      "objective_1ms": 2839.317838986999,
+      "objective_half": 2472.010564071952,
+      "trials_1ms": [
+        {
+          "seed_id": 0,
+          "success": false,
+          "feasible": false,
+          "objective": 2463.074775090884,
+          "status": 8,
+          "iterations": 36
+        },
+        {
+          "seed_id": 1,
+          "success": false,
+          "feasible": false,
+          "objective": 2463.0761669291705,
+          "status": 8,
+          "iterations": 41
+        }
+      ],
+      "trials_half": [
+        {
+          "seed_id": 0,
+          "success": true,
+          "feasible": true,
+          "objective": 2472.010564071952,
+          "status": 0,
+          "iterations": 24
+        },
+        {
+          "seed_id": 1,
+          "success": false,
+          "feasible": false,
+          "objective": 2471.996800216328,
+          "status": 9,
+          "iterations": 60
+        }
+      ]
+    },
+    "first_driver_difference_gt_10radps": 2.56,
+    "first_rate_difference_gt_0p15radps": 2.6,
+    "first_next_integral_gate_mismatch": 2.85,
+    "original_trial_status_counts": {
+      "0": 2929,
+      "8": 30,
+      "9": 1
+    }
+  }
+}

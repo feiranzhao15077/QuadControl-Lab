@@ -1,0 +1,8 @@
+{
+  "fixed_finite": true,
+  "fixed_power": true,
+  "original_state_replay": true,
+  "original_motor_replay": true,
+  "same_input_repeat": true,
+  "selected_feasible": true
+}
