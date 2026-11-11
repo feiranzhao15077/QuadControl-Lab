@@ -187,9 +187,10 @@ def solve_case(vehicle,seed,out):
     assert read(ROOT/"runs/offline_pitch_preflight_v2/verification.json")["passed"]
     c=Case(vehicle); start=time.monotonic()
     opt,X,U,obj,defects=c.build_problem(seed)
-    ipopt=dict(print_level=4,max_iter=300,max_cpu_time=180.,tol=1e-7,constr_viol_tol=1e-8,
-               acceptable_iter=0,hessian_approximation="limited-memory",bound_relax_factor=0.,honor_original_bounds="yes")
-    opt.solver("ipopt",{"print_time":False},ipopt)
+    settings=c.plan["optimizer"]
+    ipopt=dict(print_level=4,max_iter=settings["max_iter"],max_cpu_time=settings["max_cpu_time_s"],tol=settings["tol"],constr_viol_tol=settings["constr_viol_tol"],
+               acceptable_iter=0,hessian_approximation=settings["hessian_approximation"],mu_strategy=settings.get("mu_strategy","monotone"),bound_relax_factor=0.,honor_original_bounds="yes")
+    opt.solver("ipopt",{"print_time":False,"detect_simple_bounds":settings.get("detect_simple_bounds",False)},ipopt)
     progress=[]
     def callback(i):
         if i%10==0:
