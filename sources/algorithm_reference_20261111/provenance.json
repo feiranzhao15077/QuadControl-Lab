@@ -1,0 +1,35 @@
+{
+  "access_date": "2026-11-11",
+  "scope": "targeted algorithm reference lookup, not systematic review",
+  "skill": "paper-lookup",
+  "endpoint": "https://export.arxiv.org/api/query",
+  "parameters": {
+    "search_query": "ti:\"Time-Optimal Planning for Quadrotor Waypoint Flight\" OR ti:\"Allocation for Omnidirectional Aerial Robots\"",
+    "max_results": 5
+  },
+  "http_status": 200,
+  "total_results": 3,
+  "returned": 3,
+  "selected_ids": ["2108.04537v3", "2412.16107v4"],
+  "excluded_ids": {"2603.04305v1": "perception-aware extension outside current focused actuator/control question"},
+  "parser": "C:/Users/15077/.codex/skills/paper-lookup/scripts/arxiv_atom.py",
+  "web_discovery_queries": [
+    "time optimal planning quadrotor waypoint flight Foehn Romero Scaramuzza github code",
+    "acados Python quadrotor MPC official CasADi multiple shooting",
+    "\"Allocation for Omnidirectional Aerial Robots\" \"github\""
+  ],
+  "primary_pages_read": [
+    "https://github.com/uzh-rpg/rpg_time_optimal",
+    "https://web.casadi.org/docs/",
+    "https://docs.acados.org/features/",
+    "https://github.com/uzh-rpg/data_driven_mpc",
+    "https://arxiv.org/abs/2108.04537",
+    "https://arxiv.org/html/2412.16107v4"
+  ],
+  "limitations": [
+    "time-optimal author PDF follow-up find requests timed out",
+    "GitHub src web fetch failed; no source-level implementation review claimed",
+    "no author PDA code repository confirmed in this bounded lookup",
+    "no installation or new simulation performed"
+  ]
+}

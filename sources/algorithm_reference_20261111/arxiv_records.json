@@ -1,0 +1,85 @@
+{
+  "total_results": 3,
+  "returned": 3,
+  "query_as_executed": "arXiv Query: search_query=ti:\"Time-Optimal Planning for Quadrotor Waypoint Flight\" OR ti:\"Allocation for Omnidirectional Aerial Robots\"&id_list=&start=0&max_results=5",
+  "entries": [
+    {
+      "arxiv_id": "2108.04537",
+      "arxiv_id_versioned": "2108.04537v3",
+      "version": "3",
+      "title": "Time-Optimal Planning for Quadrotor Waypoint Flight",
+      "abstract": "Quadrotors are among the most agile flying robots. However, planning time-optimal trajectories at the actuation limit through multiple waypoints remains an open problem. This is crucial for applications such as inspection, delivery, search and rescue, and drone racing. Early works used polynomial trajectory formulations, which do not exploit the full actuator potential because of their inherent smoothness. Recent works resorted to numerical optimization but require waypoints to be allocated as costs or constraints at specific discrete times. However, this time allocation is a priori unknown and renders previous works incapable of producing truly time-optimal trajectories. To generate truly time-optimal trajectories, we propose a solution to the time allocation problem while exploiting the full quadrotor's actuator potential. We achieve this by introducing a formulation of progress along the trajectory, which enables the simultaneous optimization of the time allocation and the trajectory itself. We compare our method against related approaches and validate it in real-world flights in one of the world's largest motion-capture systems, where we outperform human expert drone pilots in a drone-racing task.",
+      "authors": [
+        "Philipp Foehn",
+        "Angel Romero",
+        "Davide Scaramuzza"
+      ],
+      "published": "2021-08-10T09:26:43Z",
+      "updated": "2021-10-01T13:03:54Z",
+      "primary_category": "cs.RO",
+      "categories": [
+        "cs.RO",
+        "cs.AI",
+        "eess.SY"
+      ],
+      "doi": "10.1126/scirobotics.abh1221",
+      "journal_ref": "Published in Science Robotics, 21 Jul 2021, Vol. 6, Issue 56",
+      "comment": "Narrated video footage available at https://youtu.be/ZPI8U1uSJUs. Code available at https://github.com/uzh-rpg/rpg_time_optimal. arXiv admin note: text overlap with arXiv:2007.06255",
+      "abstract_url": "https://arxiv.org/abs/2108.04537v3",
+      "pdf_url": "https://arxiv.org/pdf/2108.04537v3"
+    },
+    {
+      "arxiv_id": "2603.04305",
+      "arxiv_id_versioned": "2603.04305v1",
+      "version": "1",
+      "title": "Perception-Aware Time-Optimal Planning for Quadrotor Waypoint Flight",
+      "abstract": "Agile quadrotor flight pushes the limits of control, actuation, and onboard perception. While time-optimal trajectory planning has been extensively studied, existing approaches typically neglect the tight coupling between vehicle dynamics, environmental geometry, and the visual requirements of onboard state estimation. As a result, trajectories that are dynamically feasible may fail in closed-loop execution due to degraded visual quality. This paper introduces a unified time-optimal trajectory optimization framework for vision-based quadrotors that explicitly incorporates perception constraints alongside full nonlinear dynamics, rotor actuation limits, aerodynamic effects, camera field-of-view constraints, and convex geometric gate representations. The proposed formulation solves minimum-time lap trajectories for arbitrary racetracks with diverse gate shapes and orientations, while remaining numerically robust and computationally efficient. We derive an information-theoretic position uncertainty metric to quantify visual state-estimation quality and integrate it into the planner through three perception objectives: position uncertainty minimization, sequential field-of-view constraints, and look-ahead alignment. This enables systematic exploration of the trade-offs between speed and perceptual reliability. To accurately track the resulting perception-aware trajectories, we develop a model predictive contouring tracking controller that separates lateral and progress errors. Experiments demonstrate real-world flight speeds up to 9.8 m/s with 0.07 m average tracking error, and closed-loop success rates improved from 55% to 100% on a challenging Split-S course. The proposed system provides a scalable benchmark for studying the fundamental limits of perception-aware, time-optimal autonomous flight.",
+      "authors": [
+        "Chao Qin",
+        "Jiaxu Xing",
+        "Rudolf Reiter",
+        "Angel Romero",
+        "Yifan Lin",
+        "Hugh H. -T. Liu",
+        "Davide Scaramuzza"
+      ],
+      "published": "2026-03-04T17:22:16Z",
+      "updated": "2026-03-04T17:22:16Z",
+      "primary_category": "cs.RO",
+      "categories": [
+        "cs.RO"
+      ],
+      "doi": null,
+      "journal_ref": null,
+      "comment": null,
+      "abstract_url": "https://arxiv.org/abs/2603.04305v1",
+      "pdf_url": "https://arxiv.org/pdf/2603.04305v1"
+    },
+    {
+      "arxiv_id": "2412.16107",
+      "arxiv_id_versioned": "2412.16107v4",
+      "version": "4",
+      "title": "Allocation for Omnidirectional Aerial Robots: Incorporating Power Dynamics",
+      "abstract": "Tilt-rotor aerial robots are more dynamic and versatile than fixed-rotor platforms, since the thrust vector and body orientation are decoupled. However, the coordination of servos and propellers (the allocation problem) is not trivial, especially accounting for overactuation and actuator dynamics. We incrementally build and present three novel allocation methods for tilt-rotor aerial robots, comparing them to state-of-the-art methods on a real system performing dynamic maneuvers. We extend the state-of-the-art geometric allocation into a differential allocation, which uses the platform's redundancy and does not suffer from singularities. We expand it by incorporating actuator dynamics and propeller power dynamics. These allow us to model dynamic propeller acceleration limits, bringing two main advantages: balancing propeller speed without the need for nullspace goals and allowing the platform to selectively turn off propellers during flight, opening the door to new manipulation possibilities. We also use actuator dynamics and limits to normalize the allocation problem, making it easier to tune and allowing it to track 70% faster trajectories than a geometric allocation.",
+      "authors": [
+        "Eugenio Cuniato",
+        "Mike Allenspach",
+        "Thomas Stastny",
+        "Helen Oleynikova",
+        "Roland Siegwart",
+        "Michael Pantic"
+      ],
+      "published": "2024-12-20T17:48:56Z",
+      "updated": "2026-04-10T11:15:14Z",
+      "primary_category": "cs.RO",
+      "categories": [
+        "cs.RO"
+      ],
+      "doi": null,
+      "journal_ref": null,
+      "comment": null,
+      "abstract_url": "https://arxiv.org/abs/2412.16107v4",
+      "pdf_url": "https://arxiv.org/pdf/2412.16107v4"
+    }
+  ]
+}
