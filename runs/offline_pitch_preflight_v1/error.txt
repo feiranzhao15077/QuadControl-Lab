@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\offline_pitch_run.py", line 237, in main
+    if args.stage=="preflight":preflight(out)
+                               ^^^^^^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\offline_pitch_run.py", line 175, in preflight
+    opt,*_=b.build_problem(0)
+           ^^^^^^^^^^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\offline_pitch_model.py", line 146, in build_problem
+    opt.subject_to(powers/300 <= 299.99/300)
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\.venv\Lib\site-packages\casadi\casadi.py", line 52721, in subject_to
+    ret = self._subject_to(*args)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\.venv\Lib\site-packages\casadi\casadi.py", line 51065, in _subject_to
+    return _casadi.Opti__subject_to(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Opti::subject_to [OptiNode] at .../casadi/core/optistack.cpp:126:
+.../casadi/core/optistack_internal.cpp:1112: Assertion "e.size1()==e.size2()" failed:
+Matrix inequalities must be square. Did you mean element-wise inequality instead?

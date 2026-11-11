@@ -1,0 +1,45 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:    27674
+                     variables with only lower bounds:        0
+                variables with lower and upper bounds:        0
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:    22406
+Total number of inequality constraints...............:    38795
+        inequality constraints with only lower bounds:    13170
+   inequality constraints with lower and upper bounds:    10540
+        inequality constraints with only upper bounds:    15085
+
+{"iteration": 0, "objective": 0.1355930787139687, "elapsed_s": 4.344000000040978}
+{"iteration": 10, "objective": 0.01677610989224169, "elapsed_s": 42.32799999997951}
+{"iteration": 20, "objective": 0.016470054237888342, "elapsed_s": 79.5}
+{"iteration": 30, "objective": 0.0030013593813088325, "elapsed_s": 116.95299999997951}
+{"iteration": 40, "objective": 0.0005455049566033159, "elapsed_s": 154.4529999999795}
+
+Number of Iterations....: 48
+
+                                   (scaled)                 (unscaled)
+Objective...............:   4.2008259608930097e-04    4.2008259608930097e-04
+Dual infeasibility......:   7.9739504142554990e-05    7.9739504142554990e-05
+Constraint violation....:   2.9042763012587792e-05    2.9042763012587792e-05
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   1.1343426386367932e-07    1.1343426386367932e-07
+Overall NLP error.......:   7.9739504142554990e-05    7.9739504142554990e-05
+
+
+Number of objective function evaluations             = 52
+Number of objective gradient evaluations             = 49
+Number of equality constraint evaluations            = 58
+Number of inequality constraint evaluations          = 58
+Number of equality constraint Jacobian evaluations   = 49
+Number of inequality constraint Jacobian evaluations = 49
+Number of Lagrangian Hessian evaluations             = 48
+Total seconds in IPOPT                               = 182.798
+
+EXIT: Maximum CPU time exceeded.
+{"vehicle": "A", "seed": 0, "solver_success": false, "return_status": "Maximum_CpuTime_Exceeded", "trajectory_passed": false, "validated_candidate": false, "prediction_comparison": {"position_m": 1.1530378332543985, "velocity_mps": 0.28260864738482533, "attitude_deg": 0.27219302695134096, "body_rate_radps": 0.0004065935378719339, "motor_radps": 7.958078640513122e-13}, "preparation_guard": {"position_m": 0.0019509298929875256, "velocity_mps": 0.009982165914389114, "attitude_deg": 0.021614998815818, "body_rate_radps": 0.004134979724252483}, "preparation_guard_passed": true, "max_scaled_defect": 2.9042763012587792e-05, "motion_max_tracking_error_deg": 0.03812575898011504, "motion_max_rate_error_radps": 0.10951850907647788, "brake_late_max_rate_radps": 0.05423585327388572, "tail_peak_N": 0.0, "tail_impulse_Ns": 0.0, "model_electric_energy_J": 1959.272511792037, "peak_model_electric_W": 238.52853530657927, "power_governor_steps": 0, "driver_clipped_steps": 0}

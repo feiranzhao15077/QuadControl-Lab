@@ -1,0 +1,10 @@
+{
+  "vehicle": "A",
+  "seed": 0,
+  "solver_success": false,
+  "return_status": "Maximum_CpuTime_Exceeded",
+  "iterations": 71,
+  "elapsed_s": 181.25,
+  "objective": 0.015974788071368037,
+  "max_scaled_defect": 0.00020335455574815864
+}

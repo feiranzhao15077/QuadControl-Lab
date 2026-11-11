@@ -1,0 +1,6 @@
+{
+  "motion_attitude_error_deg": 0.019893947481764738,
+  "motion_rate_error_radps": 0.12183915498953991,
+  "physics_dt_s": 0.001,
+  "semantics": "Dense physical samples, diagnostic only; original acceptance remains at 100 Hz"
+}

@@ -1,0 +1,18 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:    27657
+                     variables with only lower bounds:        0
+                variables with lower and upper bounds:    10536
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:    22389
+Total number of inequality constraints...............:    28255
+        inequality constraints with only lower bounds:    13170
+   inequality constraints with lower and upper bounds:        0
+        inequality constraints with only upper bounds:    15085
+
+{"iteration": 0, "objective": 0.13559307039795032, "elapsed_s": 7.1399999998975545}

@@ -1,0 +1,53 @@
+{
+  "study_id": "offline_pitch_v1",
+  "date": "2026-11-11",
+  "authorization": "User confirmed switching to Astra and asked to continue algorithm modelling. This records user confirmation, not model identity verification.",
+  "question": "Can future-aware offline motor sequences satisfy the existing0.87s pitch task, and does enabling the tail separate C from equally optimized B and A?",
+  "source_batch": "runs/focused_pitch_middle_v1",
+  "physics_source_commit": "948838592fca0b662c86030dfa5d48f460945ab9",
+  "physics_dt_s": 0.001,
+  "control_dt_s": 0.01,
+  "duration_s": 15.37,
+  "decision_start_s": 2.2,
+  "action_start_s": 2.5,
+  "action_end_s": 3.37,
+  "prefix": "A reuses recorded A drivers; B and C both reuse B drivers with zero tail. No unaccounted pre-spin. Replay always starts at t0.",
+  "initial_conditions": "Same t0 body state as archived runs; original mass-specific passive hover main speeds; tail speed zero. Optimization initial state at2.2s is archived A for A and archived B for both B/C.",
+  "preparation_guard_at_action_start": {
+    "position_distance_m": 0.02,
+    "velocity_distance_mps": 0.02,
+    "attitude_distance_deg": 0.5,
+    "body_rate_distance_radps": 0.02,
+    "target": "archived A at2.5s for A; archived B at2.5s for B/C; additional conservative experimental constraint, not user requirement"
+  },
+  "model": "18 physical states for C: position3,velocity3,scalar-first Hamilton body-to-world quaternion4,body rate3,rotor speeds5; A/B omit absent fixed-zero fifth motor state. Same exact held-driver motors,midpoint aero/momentum/energy,normalized rigid-body RK4 at1ms. Shooting/control nodes10ms.",
+  "optimizer": {
+    "framework": "CasADi3.7.2 IPOPT direct multiple shooting",
+    "max_iter": 300,
+    "max_cpu_time_s": 180,
+    "tol": 1e-07,
+    "constr_viol_tol": 1e-08,
+    "acceptable_iter": 0,
+    "hessian_approximation": "exact",
+    "starts_per_vehicle": 2,
+    "warm_start_0": "archived A/B body and main motor trajectory and drivers; C uses B plus zero fifth rotor",
+    "warm_start_1": "same warm state; drivers receive0.5% of upper speed times sin^2 phase in first0.7s, main signs[+,-,+,-], C tail10% upper speed. Motor states propagated exactly from seed drivers; body warm state unchanged. This seed is not claimed dynamically feasible.",
+    "mu_strategy": "adaptive",
+    "detect_simple_bounds": true
+  },
+  "objective": "Mean active normalized rate-error squared plus0.1 times mean quaternion error normalized by sin(5deg)^2;1e-4 mean normalized driver squared;1e-4 times predicted energy/2000J;1e-4 mean scaled body state deviation from archived warm state across full decision interval. No tail-use reward.",
+  "physical_constraints": "Same mass/CG/inertia/geometry and rotor limits; main driver thrust<=20N; per1ms propulsion model input<=300W; no regenerative credit; no instantaneous battery-cap claim. Optimizer uses299.99W and20N-1e-6 numerical buffer, replay uses original physical limits.",
+  "control_change": "Direct driver sequences replace the old feedback/allocation law during optimization. Old mg*max(R33,0) collective policy and controller-internal torque limits are not treated as physical constraints. A/B/C receive identical new policy freedom. Whole recovery is optimized; no controller-state reset or handoff.",
+  "task_constraints": "Existing0.87s path and two120ms holds unchanged. At100Hz motion attitude<=10deg,rate error<=1.5rad/s,late-hold rate<=1rad/s; final1s pos<=0.5m,speed<=0.25m/s,upright<=3deg,rate<=0.2rad/s; altitude loss<=5m and no ground. Optimizer uses conservative buffers9.9deg/1.49rad/s/0.99rad/s/0.49m/0.24mps/2.9deg/0.19radps/3.01m floor. Original20deg angular-travel criterion checked in independent replay, not replaced by soft cost.",
+  "validation_gate": "Before solving: archived A/B/C held-driver rollout agrees with stored states and energy; derivatives finite and finite-difference consistent; independent original-plant replay of a stored command sequence reproduces acceptance. After solving: original Python plant replay with full logs, original acceptance and all power/driver constraints; report optimizer defects and prediction/replay error. Full dense sampling diagnostic separate from original100Hz acceptance.",
+  "bounded_followup": "Six initial solves only. At most one half-step replay per vehicle for the best successful validated candidate, keeping the same10ms driver sequence. All failed solvers, invalid trajectories and diagnostics retained. No shorter durations or geometry/control sweeps this round.",
+  "interpretation": "Passing offline open-loop feasibility is not realtime feedback, robust flight, global optimality or hardware validation. If both B/C improve similarly, evidence points to controller limitation but does not establish tail benefit. Failed local solves do not prove physical impossibility.0.87s feasibility alone cannot establish a faster capability boundary.",
+  "parameter_status": "User: original single-tail concept,acrobatics,simulation only. Baseline: inherited quad model. Assumed:72.7g20cm fixed180deg tail,4N cap,30/90ms response,rotor inertia/efficiencies and300W budget. No new hardware facts.",
+  "formal_batch_suffix": "v2",
+  "numerical_amendment": {
+    "reason": "First A0 pilot hit180s CPU limit with nonlinear constraint violation40.35 and failed preparation/recovery. Archived baseline A already passes the task. Stop B/C until this numerical gate is resolved.",
+    "failed_pilot": "runs/offline_pitch_A0_v1",
+    "changes": "Exact sparse Lagrangian Hessian, adaptive barrier, simple-bound detection. Physical model, task, objective, initialization rules, tolerances and180s budget unchanged. No physics retest because transcription unchanged.",
+    "budget": "One A0 v2 gate attempt; if it is validated, run remaining five formal v2 cases. If it fails, stop without B/C feasibility conclusions. This amendment supersedes six initial solves and is declared after one failed numerical pilot, before new outputs."
+  }
+}

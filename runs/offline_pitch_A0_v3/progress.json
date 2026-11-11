@@ -1,0 +1,27 @@
+[
+  {
+    "iteration": 0,
+    "objective": 0.1355930787139687,
+    "elapsed_s": 4.344000000040978
+  },
+  {
+    "iteration": 10,
+    "objective": 0.01677610989224169,
+    "elapsed_s": 42.32799999997951
+  },
+  {
+    "iteration": 20,
+    "objective": 0.016470054237888342,
+    "elapsed_s": 79.5
+  },
+  {
+    "iteration": 30,
+    "objective": 0.0030013593813088325,
+    "elapsed_s": 116.95299999997951
+  },
+  {
+    "iteration": 40,
+    "objective": 0.0005455049566033159,
+    "elapsed_s": 154.4529999999795
+  }
+]

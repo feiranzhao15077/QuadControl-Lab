@@ -1,0 +1,14 @@
+{
+  "purpose": "pre-C nonzero-tail/nonplanar one-step check, not full flight",
+  "dt_s": 0.001,
+  "cases": [
+    {
+      "tail_old": 250.0,
+      "tail_driver": 400.0
+    },
+    {
+      "tail_old": 1400.0,
+      "tail_driver": 1650.0
+    }
+  ]
+}

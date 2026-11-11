@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "symbolic_checks": [
+    {
+      "vehicle": "A",
+      "full_archived_rollout": {
+        "position_m": 6.15041344407828e-13,
+        "velocity_mps": 1.0879181689224355e-13,
+        "attitude_deg": 0.0,
+        "body_rate_radps": 3.3574525233644867e-16,
+        "motor_radps": 0.0
+      },
+      "energy_error_J": 2.0463630789890885e-12,
+      "jacobian_max_abs_error": 5.831100047259952e-10,
+      "passed": true
+    },
+    {
+      "vehicle": "B",
+      "full_archived_rollout": {
+        "position_m": 3.743049858479299e-10,
+        "velocity_mps": 9.808183366229365e-11,
+        "attitude_deg": 1.7075472925031877e-06,
+        "body_rate_radps": 2.6120707824496526e-13,
+        "motor_radps": 0.0
+      },
+      "energy_error_J": 4.547473508864641e-13,
+      "jacobian_max_abs_error": 9.446023963022299e-10,
+      "passed": true
+    },
+    {
+      "vehicle": "C",
+      "full_archived_rollout": {
+        "position_m": 3.763276916207645e-10,
+        "velocity_mps": 9.851123479088825e-11,
+        "attitude_deg": 1.7075472925031877e-06,
+        "body_rate_radps": 2.617633898298598e-13,
+        "motor_radps": 0.0
+      },
+      "energy_error_J": 5.4569682106375694e-12,
+      "jacobian_max_abs_error": 6.557346887703375e-10,
+      "passed": true
+    }
+  ],
+  "original_replay": {
+    "same_checks": true,
+    "metric_differences": {
+      "motion_max_tracking_error_deg": 0.0,
+      "motion_max_rate_error_radps": 0.0,
+      "max_altitude_loss_m": 0.0,
+      "model_electric_energy_J": 0.0
+    },
+    "states": {
+      "position_m": 0.0,
+      "velocity_mps": 0.0,
+      "attitude_deg": 2.9575586669421963e-06,
+      "body_rate_radps": 0.0,
+      "motor_radps": 0.0
+    }
+  },
+  "ipopt_scalar_solution": 2.0,
+  "new_flights": false,
+  "B_problem_variables": 27674,
+  "B_problem_constraints": 61201
+}
