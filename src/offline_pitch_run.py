@@ -161,8 +161,13 @@ def preflight(out):
         val,jac=jfun(zz);jac=np.asarray(jac)
         fd=np.column_stack([(np.asarray(jfun(zz+np.eye(len(zz))[i]*1e-6)[0]).ravel()-np.asarray(jfun(zz-np.eye(len(zz))[i]*1e-6)[0]).ravel())/2e-6 for i in range(len(zz))])
         jac_error=float(np.max(np.abs(jac-fd)))
-        passed=difference["position_m"]<1e-5 and difference["attitude_deg"]<1e-4 and difference["body_rate_radps"]<1e-6 and difference["motor_radps"]<1e-8 and energy_error<1e-6 and jac_error<1e-5
-        results.append(dict(vehicle=vehicle,full_archived_rollout=difference,energy_error_J=energy_error,jacobian_max_abs_error=jac_error,passed=bool(passed)))
+        hessian,gradient=ca.hessian(ca.sum1(yy),z)
+        hfun=ca.Function("hessian_check",[z],[gradient,hessian])
+        hh=np.asarray(hfun(zz)[1])
+        hfd=np.column_stack([(np.asarray(hfun(zz+np.eye(len(zz))[i]*1e-6)[0]).ravel()-np.asarray(hfun(zz-np.eye(len(zz))[i]*1e-6)[0]).ravel())/2e-6 for i in range(len(zz))])
+        herror=float(np.max(np.abs(hh-hfd)))
+        passed=difference["position_m"]<1e-5 and difference["attitude_deg"]<1e-4 and difference["body_rate_radps"]<1e-6 and difference["motor_radps"]<1e-8 and energy_error<1e-6 and jac_error<1e-5 and herror<1e-4 and np.isfinite(hh).all()
+        results.append(dict(vehicle=vehicle,full_archived_rollout=difference,energy_error_J=energy_error,jacobian_max_abs_error=jac_error,hessian_max_abs_error=herror,passed=bool(passed)))
         print(json.dumps(results[-1]),flush=True)
     # Independent original plant / old acceptance reproduction, not symbolic self-test.
     b=Case("B"); summary,states=replay(b,b.warm["commands"],out/"B_original_plant_replay")
@@ -184,7 +189,7 @@ def preflight(out):
 
 
 def solve_case(vehicle,seed,out):
-    assert read(ROOT/"runs/offline_pitch_preflight_v2/verification.json")["passed"]
+    assert read(ROOT/"runs/offline_pitch_preflight_v3/verification.json")["passed"]
     c=Case(vehicle); start=time.monotonic()
     opt,X,U,obj,defects=c.build_problem(seed)
     settings=c.plan["optimizer"]

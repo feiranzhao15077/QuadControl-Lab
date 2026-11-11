@@ -1,4 +1,4 @@
-casadi==3.7.2
+casadi==3.8.2
 certifi==2026.10.23
 charset-normalizer==3.5.2
 colorama==0.4.6
