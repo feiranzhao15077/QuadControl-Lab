@@ -1,0 +1,7 @@
+{
+  "src\\validate_robust_allocator.py": "8012f9222d522ae79843506b8edd97f01d7bfbf3e691f44eb860432b4e680b3a",
+  "configs\\allocator_robustness_plan.json": "3df47ede6c842321724c64815bea3155b61712e0317cf06c9448128658fa4a33",
+  "runs\\roll_numerical_diagnostic_v1\\frozen_summary.json": "4948713485bf437bbdec0df7d3452911c2c14fd2a7ad5c7f38a955e8c256641d",
+  "quadcontrol_worktree\\experiments\\tail_auxiliary\\robust_allocation.py": "26c5107b2c899e6228b129506e3a3c04a8229b06c29b1c927f50313ab6e7d076",
+  "quadcontrol_worktree\\tests\\unit\\test_tail_auxiliary_robust.py": "d8a890ff58d093839b6b1470470e1b2fdf7fcbd3969a323d054f2dca3a6c7e7f"
+}

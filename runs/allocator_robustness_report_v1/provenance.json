@@ -1,0 +1,31 @@
+{
+  "source_hashes": {
+    "runs\\allocator_robustness_analysis_v1\\conditional_followup.json": "c8d4e0f03905d56f473054679e924dcabf23181dc92da4e884068a19dcd0440d",
+    "runs\\allocator_robustness_analysis_v1\\input_hashes.json": "c9cfb8bf19227e175de3ac8c9ed037b15a89194047e388e9bdf7575120844a2c",
+    "runs\\allocator_robustness_analysis_v1\\step_comparisons.json": "426ac4c9a32fa0e09609a2ffbd482a02f379a5124929e9028e8cd404812490ae",
+    "runs\\allocator_robustness_analysis_v1\\summary.json": "259a8715ab94872bfc45a0cd0cc4852073e528b3286c342ab93341add644416a",
+    "runs\\allocator_robustness_analysis_v1\\validation.json": "503ae2e5394f5618cd6875fd2cd41e65732a207d6ce6d5fdf134387eab6fe605",
+    "runs\\allocator_robustness_quarter_analysis_v1\\input_hashes.json": "8ed644c4018a598ca7c4ff41901941a934237df959b126cfa41b026d4305a112",
+    "runs\\allocator_robustness_quarter_analysis_v1\\step_comparisons.json": "e17f452c99bf0c260d15903205ddd133dfadd28db7d9a1043e4929fcbf5fe771",
+    "runs\\allocator_robustness_quarter_analysis_v1\\summary.json": "30d13f01db875db8537ee4f59f78d0aa42d090e7beb169fb31d3dc8e52beb494",
+    "runs\\allocator_robustness_quarter_analysis_v1\\validation.json": "3986267d24fdaf036eb7fa5e1bbf741a373d4c11b9aa9e54fa0a2cdc2073e2b4",
+    "runs\\allocator_robustness_offline_v1\\input_hashes.json": "2c5939dd4ef95424179bbff019b6398eaba86f1a059b78448c1d3f9410a53d4c",
+    "runs\\allocator_robustness_offline_v1\\manifest.json": "aa5a273f8015f09e89acdf103b5ac0c5c039565c5e11379a6469e1724ef7904a",
+    "runs\\allocator_robustness_offline_v1\\protocol.json": "8a7a4f39e8e5f6d50a2ee27744069d3e34c20f3388fff5a43b926a4807534075",
+    "runs\\allocator_robustness_offline_v1\\summary.json": "411cc7ab2693160cec264db3b705f23a6ceefa710846e7df85e683c295ea57f5",
+    "runs\\allocator_robustness_offline_v1\\validation.json": "4ecf599fce3004f143e23fcc6266ff8150e4e31dd3d0604f9c774f8df09d1b22",
+    "runs\\motion_boundary_roll360_v1\\roll360_hard_C\\physics.npz": "5ac3b874be2b79804507cc65916d72c6ae87b7653444033a6410da2f737555a0",
+    "runs\\motion_boundary_roll_step_v1\\roll360_hard_C_dt_half\\physics.npz": "75cc44e174961b854097530435bdaf1074ad693d183b893616b96e02dd5ce0e8",
+    "runs\\allocator_robustness_hard_v1\\robust_hard_C\\physics.npz": "f3e7301dcc4686e5b6960534536511adf12d7dc5aa0c7b5645a5b3a3839ea173",
+    "runs\\allocator_robustness_half_v1\\robust_hard_C_dt_half\\physics.npz": "34bfd00f1ba8b00b5d450bd6813939fee2a6b0342215044f70641d69c6af1b4c",
+    "src\\report_robust_allocator.py": "05c6e7132a6bc627157a2e19a039e8db80c721f9638dae1068c83d9941184108",
+    "configs\\allocator_robustness_plan.json": "3df47ede6c842321724c64815bea3155b61712e0317cf06c9448128658fa4a33"
+  },
+  "transforms": [
+    "finite deterministic cases; no statistical success-rate inference",
+    "common physical timestamp comparison; quaternion sign invariant angle",
+    "old ground trajectories stop at last saved state",
+    "no numerical thresholds changed"
+  ],
+  "simulation_only": true
+}

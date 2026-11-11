@@ -1,0 +1,41 @@
+[
+  {
+    "position_m": 0.03283907266534571,
+    "attitude_deg": 0.6307325787101357,
+    "body_rate_radps": 0.06060605264638438,
+    "common_end_s": 14.7995,
+    "common_samples": 29600,
+    "within_old_diagnostic_limits": false,
+    "vehicle": "A",
+    "left": "runs\\allocator_robustness_half_v1\\robust_hard_A_dt_half",
+    "right": "runs\\allocator_robustness_quarter_v1\\robust_hard_A_dt_quarter",
+    "same_pass_classification": true,
+    "same_ground_event": true
+  },
+  {
+    "position_m": 0.06345158605893962,
+    "attitude_deg": 0.9059509748459171,
+    "body_rate_radps": 0.15489646093948498,
+    "common_end_s": 14.7995,
+    "common_samples": 29600,
+    "within_old_diagnostic_limits": false,
+    "vehicle": "B",
+    "left": "runs\\allocator_robustness_half_v1\\robust_hard_B_dt_half",
+    "right": "runs\\allocator_robustness_quarter_v1\\robust_hard_B_dt_quarter",
+    "same_pass_classification": true,
+    "same_ground_event": true
+  },
+  {
+    "position_m": 0.09101573461992533,
+    "attitude_deg": 0.9119614599611277,
+    "body_rate_radps": 0.1682649760134684,
+    "common_end_s": 14.7995,
+    "common_samples": 29600,
+    "within_old_diagnostic_limits": false,
+    "vehicle": "C",
+    "left": "runs\\allocator_robustness_half_v1\\robust_hard_C_dt_half",
+    "right": "runs\\allocator_robustness_quarter_v1\\robust_hard_C_dt_quarter",
+    "same_pass_classification": true,
+    "same_ground_event": true
+  }
+]

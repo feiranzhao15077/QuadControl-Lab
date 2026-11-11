@@ -1,0 +1,240 @@
+diff --git a/experiments/tail_auxiliary/robust_allocation.py b/experiments/tail_auxiliary/robust_allocation.py
+new file mode 100644
+index 0000000..d149636
+--- /dev/null
++++ b/experiments/tail_auxiliary/robust_allocation.py
+@@ -0,0 +1,168 @@
++"""Numerical scaling and certified feasible-candidate selection experiment.
++
++Physics, horizon, wrench weights and feedback are unchanged. Feasibility is
++certified independently of SLSQP termination; no global optimum is asserted.
++The historical DynamicPlant remains untouched for exact comparisons.
++"""
++from __future__ import annotations
++
++import numpy as np
++from scipy.optimize import minimize
++
++from core.mixer import Wrench
++from experiments.tail_auxiliary.dynamic_allocation import (
++    DynamicPlant, HorizonModel, PredictiveAllocation, PredictiveRateController,
++)
++from experiments.tail_auxiliary.geometry_study import vehicle_factory
++from experiments.tail_auxiliary.powered_tail import PoweredTail
++from experiments.tail_auxiliary.response_power import main
++
++
++def feasible_driver(horizon, value, upper, iterations=48):
++    """Return a certified bounded point, radially shrinking only if needed.
++
++    Keeps a feasible lower bracket, without assuming a nearest projection or
++    monotonic feasibility along the entire ray. Raises if zero is not feasible.
++    Nonfinite candidates are rejected rather than silently converted to zero.
++    """
++    value = np.asarray(value, dtype=float)
++    if not np.isfinite(value).all():
++        raise ValueError("nonfinite candidate")
++    x = np.clip(value, 0., upper)
++    if horizon.constraints(x)[0].min() >= 0.:
++        return x, 1.
++    zero = np.zeros_like(x)
++    if horizon.constraints(zero)[0].min() < 0.:
++        raise RuntimeError("no certified zero-driver anchor")
++    low, high = 0., 1.
++    best = zero
++    for _ in range(iterations):
++        mid = (low + high) / 2
++        trial = mid * x
++        if horizon.constraints(trial)[0].min() >= 0.:
++            low, best = mid, trial
++        else:
++            high = mid
++    return best, low
++
++
++class RobustDynamicPlant(DynamicPlant):
++    def __call__(self, torque, desired, params, main_cap):
++        settings = self.cfg["allocator"]
++        numeric = settings["numerics"]
++        horizon = settings.get("horizon_s", self.dtc)
++        h = HorizonModel(self, self.observed_old, self.observed_rate, self.dt, horizon, main_cap)
++        target = np.r_[0., 0., desired, torque]
++        scales = np.asarray(settings["wrench_scales_N_Nm"])
++        regularization = settings["driver_regularization"]
++        upper = self.wmax / 1000
++        divisor = max(1., float(np.sum((target/scales)**2))) if numeric["normalize_objective"] else 1.
++
++        def objective(x):
++            wrench, jac, _, _, _ = h.evaluate(x)
++            error = (wrench-target)/scales
++            return float(error@error + regularization*(x@x)), 2*(error/scales)@jac + 2*regularization*x
++
++        def scaled(x):
++            value, gradient = objective(x)
++            return value/divisor, gradient/divisor
++
++        raw_seed = self.observed_old/1000 if self.previous_x is None else self.previous_x.copy()
++        clipped_seed = np.clip(raw_seed, 0, upper)
++        warm_feasible = bool(h.constraints(clipped_seed)[0].min() >= 0.)
++        seed, warm_fraction = feasible_driver(h, clipped_seed, upper)
++        seeds = [seed]
++        if settings.get("multistart", False):
++            static, _ = PoweredTail.__call__(self, torque, desired, params, main_cap)
++            static_target = np.r_[np.sqrt(static.rotor_speed_squared_radps2), np.sqrt(self.command/self.kt[4])]
++            static_seed = np.clip(self.observed_old + self.taus/0.03*(static_target-self.observed_old), 0, self.wmax)/1000
++            seeds.append(feasible_driver(h, static_seed, upper)[0])
++            for fraction in settings.get("tail_seed_fractions", []):
++                alt = seed.copy(); alt[-1] = fraction*upper[-1]
++                seeds.append(feasible_driver(h, alt, upper)[0])
++        candidates, trials = [], []
++
++        def consider(raw, sid, origin, repair=False):
++            raw = np.asarray(raw)
++            if not np.isfinite(raw).all():
++                candidates.append(dict(seed_id=sid, origin=origin, usable=False, reason="nonfinite"))
++                return None
++            raw_min = float(h.constraints(raw)[0].min())
++            bounded = bool(np.all(raw >= 0) and np.all(raw <= upper))
++            x, fraction = raw.copy(), 1.
++            if repair:
++                x, fraction = feasible_driver(h, x, upper)
++            feasible = bool(np.all(x>=0) and np.all(x<=upper) and h.constraints(x)[0].min()>=0.)
++            row = dict(seed_id=sid, origin=origin, usable=feasible, raw_constraint_min=raw_min,
++                       raw_bounded=bounded, fraction=fraction,
++                       repair_max_driver_radps=float(np.max(np.abs(raw-x)))*1000)
++            if feasible:
++                row.update(objective=objective(x)[0], x=x.tolist(), constraint_min=float(h.constraints(x)[0].min()))
++            candidates.append(row)
++            return row if feasible else None
++
++        for sid, start in enumerate(seeds):
++            consider(start, sid, "seed")
++            # Only feasible callback points enter the pool; repair applies to
++            # final candidates, so every callback is not an extra optimization.
++            callback_count = 0
++            def callback(xk):
++                nonlocal callback_count
++                callback_count += 1
++                consider(xk, sid, f"iterate_{callback_count}")
++            trial = minimize(scaled, start, method="SLSQP", jac=True,
++                bounds=list(zip(np.zeros(5), upper)),
++                constraints={"type":"ineq", "fun":lambda x:h.constraints(x)[0], "jac":lambda x:h.constraints(x)[1]},
++                callback=callback,
++                options={"maxiter":settings["maxiter"], "ftol":numeric["scaled_ftol"] if numeric["normalize_objective"] else settings["ftol"]})
++            final = consider(trial.x, sid, "final", repair=True)
++            finite = bool(np.isfinite(trial.x).all())
++            raw_min = float(h.constraints(trial.x)[0].min()) if finite else None
++            raw_feasible = bool(finite and raw_min>=0 and np.all(trial.x>=0) and np.all(trial.x<=upper))
++            trials.append(dict(seed_id=sid, success=bool(trial.success), feasible=raw_feasible,
++                objective=objective(trial.x)[0] if finite else None, status=int(trial.status),
++                message=str(trial.message), iterations=int(trial.nit), raw_x=trial.x.tolist() if finite else None,
++                raw_constraint_min=raw_min, final_certified=final is not None,
++                final_repair_max_driver_radps=final["repair_max_driver_radps"] if final else None))
++
++        usable = [r for r in candidates if r["usable"]]
++        # A certified seed always exists. Stable input order resolves exact ties.
++        chosen = min(usable, key=lambda r:r["objective"])
++        x = np.array(chosen["x"])
++        best_seed = min(r["objective"] for r in usable if r["origin"]=="seed")
++        trial = trials[chosen["seed_id"]]
++        used_progress = chosen["origin"] != "seed"
++        status = "seed_retained" if not used_progress else (
++            "converged_candidate" if trial["success"] else "nonconverged_feasible_candidate")
++        self.previous_x = x.copy()
++        wrench, _, power, _, predicted = h.evaluate(x)
++        residual = wrench[3:]-torque
++        self.command = float(self.kt[4]*(1000*x[4])**2)
++        n = (1000*x[:4])**2
++        record = dict(time_s=self.time, requested_wrench=target.tolist(), predicted_wrench=wrench.tolist(),
++            old_radps=self.observed_old.tolist(), body_rate_radps=self.observed_rate.tolist(),
++            driver_radps=(1000*x).tolist(), predicted_speeds_radps=predicted[1:].tolist(), predicted_power_W=power.tolist(),
++            solver_success=trial["success"], solver_status=trial["status"], solver_message=trial["message"],
++            iterations=trial["iterations"], accepted=used_progress,
++            accepted_semantics="certified solver progress used; consult solver_success separately; not historical success-and-feasible flag",
++            selection_status=status, selected_origin=chosen["origin"], selected_candidate=chosen,
++            warm_start_feasible=warm_feasible, warm_repair_fraction=warm_fraction,
++            selected_constraint_min=float(h.constraints(x)[0].min()), objective=objective(x)[0],
++            best_seed_objective=best_seed, objective_divisor=divisor, torque_residual_Nm=residual.tolist(),
++            trials=trials, candidates=candidates, selected_seed=chosen["seed_id"], prediction_horizon_s=horizon,
++            control_interval_s=self.dtc, numerical_settings=numeric)
++        self.allocation_rows.append(record)
++        allocation = PredictiveAllocation("predictive", n, 1., Wrench(desired,np.asarray(torque)), n.copy(),
++            Wrench(float(wrench[2]), wrench[3:]), ())
++        return allocation, dict(collective_requested_N=desired, collective_coordinated_N=float(wrench[2]),
++            torque_scale=1., tail_command_N=self.command, allocated_Fx_N=float(wrench[0]),
++            main_collective_command_N=float(sum(self.kt[:4]*n)), allocated_tx_Nm=float(wrench[3]),
++            allocated_ty_Nm=float(wrench[4]), allocated_tz_Nm=float(wrench[5]),
++            predicted_peak_power_W=float(max(power)), predicted_torque_residual_Nm=float(np.linalg.norm(residual)),
++            predictive_integral_gate=int(np.max(np.abs(residual))<=.005), solver_accepted=int(used_progress),
++            solver_iterations=trial["iterations"], selection_status=status,
++            selected_solver_success=int(trial["success"]))
++
++
++if __name__=="__main__":
++    main(RobustDynamicPlant, PredictiveRateController, vehicle_factory)
+diff --git a/tests/unit/test_tail_auxiliary_robust.py b/tests/unit/test_tail_auxiliary_robust.py
+new file mode 100644
+index 0000000..ed1cfda
+--- /dev/null
++++ b/tests/unit/test_tail_auxiliary_robust.py
+@@ -0,0 +1,60 @@
++import unittest
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import numpy as np
++
++from core.mixer.geometry import rotor_positions_body_m
++from experiments.tail_auxiliary.robust_allocation import RobustDynamicPlant, feasible_driver
++from tests.unit.test_tail_auxiliary_dynamic import TestPredictiveAllocation
++
++
++class TestCertifiedAllocation(unittest.TestCase):
++    def setUp(self):
++        fixture = TestPredictiveAllocation(); fixture.setUp()
++        self.params = fixture.params
++        cfg = fixture.p.cfg
++        cfg["allocator"]["numerics"] = dict(normalize_objective=True, scaled_ftol=1e-11)
++        self.p = RobustDynamicPlant(self.params, np.zeros(3), rotor_positions_body_m(self.params), cfg)
++        self.p.observed_old, self.p.observed_rate = fixture.old, fixture.rate
++        self.p.time, self.p.dt, self.p.dtc = 0., .001, .01
++
++    def test_failed_solver_keeps_better_feasible_iterate(self):
++        # The requested wrench is the one predicted for zero drivers. Give the
++        # optimizer that feasible point, then fail with a nonfinite final x.
++        from experiments.tail_auxiliary.dynamic_allocation import HorizonModel
++        h = HorizonModel(self.p, self.p.observed_old, self.p.observed_rate, .001,.01,20)
++        target = h.evaluate(np.zeros(5))[0]
++        def failed(fun, x0, **kwargs):
++            kwargs["callback"](np.zeros(5))
++            return SimpleNamespace(x=np.full(5,np.nan), success=False, status=9, message="forced failure", nit=1)
++        with patch("experiments.tail_auxiliary.robust_allocation.minimize", failed):
++            self.p(target[3:], target[2], self.params,20)
++        row=self.p.allocation_rows[-1]
++        self.assertFalse(row["solver_success"])
++        self.assertEqual(row["selection_status"],"nonconverged_feasible_candidate")
++        np.testing.assert_array_equal(row["driver_radps"],np.zeros(5))
++        self.assertLess(row["objective"],row["best_seed_objective"])
++        self.assertGreaterEqual(row["selected_constraint_min"],0)
++
++    def test_infeasible_final_is_repaired_and_seed_dominance_holds(self):
++        def failed(fun,x0,**kwargs):
++            return SimpleNamespace(x=self.p.wmax/1000,success=False,status=8,message="forced failure",nit=1)
++        with patch("experiments.tail_auxiliary.robust_allocation.minimize",failed):
++            self.p(np.array([.1,.2,.03]),18.,self.params,20)
++        row=self.p.allocation_rows[-1]
++        self.assertFalse(row["trials"][0]["feasible"])
++        self.assertGreater(row["trials"][0]["final_repair_max_driver_radps"],0)
++        self.assertGreaterEqual(row["selected_constraint_min"],0)
++        self.assertLessEqual(row["objective"],row["best_seed_objective"])
++        self.assertLessEqual(max(row["predicted_power_W"]),300-1e-5+1e-9)
++
++    def test_repair_rejects_nonfinite_and_unfeasible_anchor(self):
++        with self.assertRaises(ValueError):
++            feasible_driver(None,np.full(5,np.nan),np.ones(5))
++        impossible=SimpleNamespace(constraints=lambda x:(np.array([-1.]),None))
++        with self.assertRaises(RuntimeError):
++            feasible_driver(impossible,np.ones(5),np.ones(5))
++
++
++if __name__=="__main__":unittest.main()

@@ -1,0 +1,167 @@
+{
+  "audits": [
+    {
+      "id": "robust_medium_A",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true,
+        "strict_feasibility": true,
+        "seed_dominance": true
+      },
+      "max_motor_error_radps": 3.410605131648481e-13,
+      "max_step_error": 3.034495533538531e-19
+    },
+    {
+      "id": "robust_medium_B",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true,
+        "strict_feasibility": true,
+        "seed_dominance": true
+      },
+      "max_motor_error_radps": 3.410605131648481e-13,
+      "max_step_error": 2.168404344971009e-19
+    },
+    {
+      "id": "robust_medium_C",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true,
+        "strict_feasibility": true,
+        "seed_dominance": true
+      },
+      "max_motor_error_radps": 3.410605131648481e-13,
+      "max_step_error": 0.0
+    },
+    {
+      "id": "robust_hard_A",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true,
+        "strict_feasibility": true,
+        "seed_dominance": true
+      },
+      "max_motor_error_radps": 3.410605131648481e-13,
+      "max_step_error": 9.75781955236954e-19
+    },
+    {
+      "id": "robust_hard_B",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true,
+        "strict_feasibility": true,
+        "seed_dominance": true
+      },
+      "max_motor_error_radps": 3.410605131648481e-13,
+      "max_step_error": 0.0
+    },
+    {
+      "id": "robust_hard_C",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true,
+        "strict_feasibility": true,
+        "seed_dominance": true
+      },
+      "max_motor_error_radps": 6.821210263296962e-13,
+      "max_step_error": 0.0
+    },
+    {
+      "id": "robust_hard_A_dt_half",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true,
+        "strict_feasibility": true,
+        "seed_dominance": true
+      },
+      "max_motor_error_radps": 7.958078640513122e-13,
+      "max_step_error": 1.3806637040245096e-19
+    },
+    {
+      "id": "robust_hard_B_dt_half",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true,
+        "strict_feasibility": true,
+        "seed_dominance": true
+      },
+      "max_motor_error_radps": 7.389644451905042e-13,
+      "max_step_error": 0.0
+    },
+    {
+      "id": "robust_hard_C_dt_half",
+      "checks": {
+        "finite": true,
+        "clocks": true,
+        "energy": true,
+        "power": true,
+        "aero": true,
+        "momentum": true,
+        "prediction": true,
+        "step_replay": true,
+        "selected_constraints": true,
+        "strict_feasibility": true,
+        "seed_dominance": true
+      },
+      "max_motor_error_radps": 7.958078640513122e-13,
+      "max_step_error": 0.0
+    }
+  ],
+  "all_passed": true
+}

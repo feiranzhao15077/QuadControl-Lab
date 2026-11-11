@@ -1,0 +1,322 @@
+{
+  "protocol_id": "allocator_robustness_half_v1",
+  "baseline_protocol": {
+    "protocol_id": "original_quad_closed_loop_v1",
+    "scope": "faster action screening with inherited physical model, controller and acceptance",
+    "provenance": "all maneuver times, tolerances, disturbances and thrust policy below are research assumptions",
+    "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
+    "physics_dt_s": 0.001,
+    "control_dt_s": 0.01,
+    "initial_altitude_m": 8,
+    "prehover_s": 1,
+    "boost_s": 1.5,
+    "boost_velocity_mps": 4,
+    "flip_s": 0.65,
+    "inverted_dwell_s": 0.15,
+    "recovery_s": 12,
+    "maneuver_axis": "world +y; continue another180deg after inverted dwell",
+    "motor_lag_s": 0.03,
+    "collective_policy": "during rotation: mg*max(actual_body_z_world_z,0), projected to torque-feasible interval; position loop during prehover, boost and recovery",
+    "max_collective_N": 20,
+    "nominal_feedback": "ideal state; not sensor-based flight",
+    "acceptance": {
+      "final_window_s": 1,
+      "final_position_error_m": 0.5,
+      "final_speed_mps": 0.25,
+      "final_attitude_error_deg": 3,
+      "final_body_rate_radps": 0.2,
+      "inverted_attitude_error_deg": 8,
+      "inverted_rate_radps": 1.0,
+      "max_altitude_loss_m": 5,
+      "ground_z_m": 0
+    }
+  },
+  "mass_assumptions": {
+    "main_baseline_unchanged": true,
+    "tail_lengths_m": [
+      0.2,
+      0.25,
+      0.3
+    ],
+    "tail_caps_N": [
+      4,
+      8
+    ],
+    "kappa_sensitivity_m": [
+      0.008,
+      0.012,
+      0.014,
+      0.016,
+      0.02
+    ],
+    "motor_shaft_efficiency_range": [
+      0.7,
+      0.9
+    ],
+    "components_mass_g_low_nominal_high": {
+      "motor": [
+        16.4,
+        16.4,
+        16.4
+      ],
+      "prop": [
+        2.5,
+        4,
+        5
+      ],
+      "tilt_servo": [
+        5.4,
+        6,
+        6.6
+      ],
+      "tilt_pivot_bracket": [
+        5,
+        8,
+        12
+      ],
+      "esc": [
+        6.8,
+        6.8,
+        6.8
+      ],
+      "servo_supply": [
+        2,
+        3,
+        5
+      ],
+      "fold_hinge_lock": [
+        4,
+        8,
+        12
+      ],
+      "extension_slide_lock": [
+        5,
+        10,
+        18
+      ],
+      "wire_connectors": [
+        2,
+        4,
+        6
+      ],
+      "tube_at_0p2m": [
+        4,
+        6.5,
+        12
+      ],
+      "active_extra_actuators": [
+        12,
+        22,
+        35
+      ]
+    },
+    "component_fraction_of_tail_length": {
+      "motor": 1,
+      "prop": 1,
+      "tilt_servo": 1,
+      "tilt_pivot_bracket": 1,
+      "esc": 0,
+      "servo_supply": 0,
+      "fold_hinge_lock": 0.1,
+      "extension_slide_lock": 0.35,
+      "wire_connectors": 0.5,
+      "tube_at_0p2m": 0.5,
+      "active_extra_actuators": 0.2
+    },
+    "uniform_components": [
+      "wire_connectors",
+      "tube_at_0p2m"
+    ],
+    "unmodelled_component_self_inertia": true,
+    "tilt_fixed_before_maneuver": true,
+    "no_total_battery_power_cap_available": true,
+    "common_power_ceiling_sensitivity_W": [
+      300,
+      400,
+      500
+    ],
+    "prop_diameter_m": 0.127,
+    "geometry_clearance_allowance_m": 0.01
+  },
+  "physical": {
+    "length_m": 0.2,
+    "tilt_deg": 180,
+    "spin": 1,
+    "kappa_m": 0.012,
+    "tail_cap_N": 4.0,
+    "tail_lag_s": 0.09,
+    "tail_kT": 1.2120549154490948e-06,
+    "main_J_kgm2": 5e-06,
+    "tail_J_kgm2": 5e-06,
+    "main_eta": 0.8,
+    "tail_eta": 0.75,
+    "power_cap_W": 300.0,
+    "include_momentum": true,
+    "compensate_response": false,
+    "reference_tau_s": 0.03,
+    "allocator": {
+      "wrench_scales_N_Nm": [
+        1.0,
+        1.0,
+        1.0,
+        0.02,
+        0.02,
+        0.01
+      ],
+      "driver_regularization": 0.0001,
+      "maxiter": 60,
+      "ftol": 1e-09,
+      "integral_torque_tolerance_Nm": 0.005,
+      "horizon_s": 0.01,
+      "multistart": true,
+      "tail_seed_fractions": [],
+      "numerics": {
+        "normalize_objective": true,
+        "scaled_ftol": 1e-11
+      }
+    },
+    "height_m": 0.0,
+    "distribution": "tip_servo"
+  },
+  "cases": [
+    {
+      "id": "robust_hard_A_dt_half",
+      "vehicle": "A",
+      "motion": {
+        "kind": "roll360",
+        "level": "hard",
+        "direction": 1,
+        "segments": [
+          {
+            "phase": "roll",
+            "duration_s": 0.3,
+            "target_deg": 360
+          }
+        ],
+        "axis_world": [
+          1,
+          0,
+          0
+        ],
+        "require_brake_hold": false,
+        "acceptance": {
+          "tracking_error_deg": 10.0,
+          "rate_error_radps": 1.5,
+          "brake_rate_radps": 1.0
+        }
+      },
+      "duration_s": 14.8,
+      "physics_dt_s": 0.0005
+    },
+    {
+      "id": "robust_hard_B_dt_half",
+      "vehicle": "B",
+      "motion": {
+        "kind": "roll360",
+        "level": "hard",
+        "direction": 1,
+        "segments": [
+          {
+            "phase": "roll",
+            "duration_s": 0.3,
+            "target_deg": 360
+          }
+        ],
+        "axis_world": [
+          1,
+          0,
+          0
+        ],
+        "require_brake_hold": false,
+        "acceptance": {
+          "tracking_error_deg": 10.0,
+          "rate_error_radps": 1.5,
+          "brake_rate_radps": 1.0
+        }
+      },
+      "duration_s": 14.8,
+      "physics_dt_s": 0.0005
+    },
+    {
+      "id": "robust_hard_C_dt_half",
+      "vehicle": "C",
+      "motion": {
+        "kind": "roll360",
+        "level": "hard",
+        "direction": 1,
+        "segments": [
+          {
+            "phase": "roll",
+            "duration_s": 0.3,
+            "target_deg": 360
+          }
+        ],
+        "axis_world": [
+          1,
+          0,
+          0
+        ],
+        "require_brake_hold": false,
+        "acceptance": {
+          "tracking_error_deg": 10.0,
+          "rate_error_radps": 1.5,
+          "brake_rate_radps": 1.0
+        }
+      },
+      "duration_s": 14.8,
+      "physics_dt_s": 0.0005
+    }
+  ],
+  "source_classification": "User: single aft rotor, acrobatics, simulation only. Original: four-rotor params and gains. Hypotheses: all new J, eta, power ceilings, constant kT extrapolation, response reference tau.",
+  "tail_kT_derivation": {
+    "reference": {
+      "voltage_V": 16,
+      "current_A": 6.7,
+      "thrust_gf": 378,
+      "power_W": 107.2,
+      "rpm": 16700
+    },
+    "kT_N_per_radps2": 1.2120549154490948e-06,
+    "warning": "single static manufacturer point; low-thrust quadratic continuation is an unvalidated model assumption"
+  },
+  "compensation": "replaced by constrained direct driver prediction; all physical motor lags unchanged",
+  "momentum": "H=sum(s*J*Omega*d); tau_extra=-dH_body/dt-omega_body cross H; midpoint H and per-step deltaH; all main and tail rotors included",
+  "inertia_policy": "hold existing complete-aircraft locked inertia constant while varying relative-spin J; no additional mass/geometry or servo motion; this is a sensitivity assumption",
+  "power_model": "sum(max(0,kQ*omega_new^3+delta(0.5*J*omega^2)/dt)/eta); no regenerative credit; excludes electronics, battery voltage and motor copper dynamics",
+  "power_governor": "when demand exceeds common cap, interpolate from zero-drive coasting to requested speeds, largest feasible common fraction; applies physically to A/B/C each step",
+  "rotor_inertia_range_basis": "5e-6 to15e-6 kg*m^2 are declared sensitivity samples, not measured bounds; a 4g 0.0635m-radius thin uniform blade gives m*r^2/3 ~5.38e-6 before motor contribution",
+  "validation": {
+    "regression_position_m": 1e-07,
+    "dt_position_m": 0.04,
+    "dt_attitude_deg": 0.4,
+    "dt_rate_radps": 0.15,
+    "power_slack_W": 1e-06
+  },
+  "sources": [
+    "https://ethz.ch/content/dam/ethz/special-interest/mavt/robotics-n-intelligent-systems/rsl-dam/documents/RobotDynamics2017/10-RotorcraftControl.pdf",
+    "https://arxiv.org/html/2412.16107v1",
+    "https://github.com/PX4/PX4-Autopilot/blob/main/docs/en/concept/control_allocation.md"
+  ],
+  "excluded": "dynamic tilt/folding/extension, wake interference, sensor errors, no claim of calibrated battery efficiency; fuselage/boom collision, flow interference; no in-flight geometry change",
+  "allocation_method": {
+    "horizon_s": "10ms base,90ms held-demand diagnostic; control always10ms",
+    "driver_hold": "constant for one control interval",
+    "prediction": "exact discrete lag over physical steps; body angular velocity frozen for gyro",
+    "objective": "sum(((average predicted 6-axis wrench - request)/scales)^2) + 1e-4*sum((driver/1000)^2)",
+    "priority": "soft weighted torque preference, not lexicographic or globally optimal",
+    "constraints": "speed bounds, 20N main driver collective, joint electric budget at EVERY predicted physical step with 1e-5W headroom",
+    "solver": "same2-start SLSQP; objective divided by max(1,weighted target norm squared); scaled ftol1e-11,maxiter60",
+    "failure": "certified feasible callback/final candidates retained; radial final repair preserves original physical constraints; minimum original objective across seeds and usable candidates; convergence flag separate",
+    "feedback": "experiment-only rate integral gate from previous predicted torque residual <=0.005Nm per axis; original alpha/SA-3 logic unused in this subclass",
+    "unchanged": "physical dynamics, horizons, weights, control gains, reference and acceptance; Euler physics step varied only for declared pair",
+    "not_claimed": "90ms frozen-rate,constant-current-demand model is a horizon sensitivity diagnostic, NOT a future-trajectory MPC or a guaranteed improvement"
+  },
+  "comparison_baselines": [
+    "runs/motion_boundary_roll360_v1",
+    "runs/motion_boundary_roll_step_v1",
+    "runs/motion_boundary_roll_B_step_v1"
+  ],
+  "study_scope": "Numerical allocator-only repair; inherited plant, maneuvers, limits, feedback and acceptance; no tail benefit presumed",
+  "motion_policy": "Original positive gravity projection during rotations; no change to inverted lift policy. Pitch has two120ms endpoint holds; brake criterion applies after40ms settling. Rolls are continuous full360, no inverted dwell. 10deg max tracking,1.5rad/s max rate error,20deg total axis-travel discrepancy; inherited recovery/height limits. Completion time is scheduled, not an optimized minimum.",
+  "numerical_review_plan": "configs/allocator_robustness_plan.json"
+}

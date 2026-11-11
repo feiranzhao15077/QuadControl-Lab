@@ -1,0 +1,28 @@
+{
+  "protocol_id": "allocator_robustness_v1",
+  "date": "2026-11-11",
+  "purpose": "Repair numerical allocation/selection sensitivity before interpreting airframe benefit",
+  "unchanged": ["HorizonModel", "physical plant and Euler/RK4 discretization", "100Hz control", "wrench weights and original objective", "10ms prediction horizon", "motor limits and power cap/headroom", "feedback gains/integral gate", "maneuver acceptance", "two initial guesses"],
+  "changes": {
+    "optimizer_objective_divisor": "max(1,sum((requested_wrench/scales)^2)); fixed positive scalar within each solve, leaves mathematical minimizers and relative weights unchanged",
+    "scaled_ftol": 1e-11,
+    "maxiter": 60,
+    "feasible_repair": "clip bounds then bracketed radial shrink toward certified zero driver, retain feasible endpoint after 48 bisections; not claimed as nearest/global projection",
+    "selection": "compare certified warm/static seeds, feasible callback iterates and certified final candidates by original objective; no solver success claim for nonconverged candidate",
+    "candidate_log": "all final solver statuses, constraints and x; all callback candidate scores/feasibility; full x of retained improvements",
+    "constraint_certification": "normalized constraint minimum >=0 including original1e-5W headroom; physical governor unchanged",
+    "fallback": "best certified candidate even when solver did not converge; never discard feasible progress solely for status8/9; retain best seed when no improvement"
+  },
+  "offline": {
+    "inputs": "all35 saved frozen states/targets/previous drivers in runs/roll_numerical_diagnostic_v1/frozen_summary.json",
+    "ablations": ["normalized_only_original_selection", "certified_selection_only_original_scale", "combined"],
+    "checks": ["finite and strictly feasible final outputs", "combined no worse than its certified seeds", "diagnostic +/-1e-10rad/s seed sensitivity", "raw solver status distinct from usable candidate", "unit tests for failed solver retention and nonfinite output rejection"]
+  },
+  "closed_loop_gate": "run only if combined candidate feasibility and seed-dominance checks pass and archived micro-perturbation output spread <=0.1rad/s; this is a declared diagnostic threshold, not hardware or maneuver acceptance",
+  "closed_loop": {
+    "initial_runs": "hard0.30s roll A/B/C at1ms and0.5ms, plus medium0.45s A/B/C at1ms:9 runs",
+    "conditional_runs": "if hard1/0.5ms pair exceeds unchanged old trajectory diagnostic limits, run affected vehicles only at0.25ms, at most3 additional runs",
+    "stop": "report remaining nonconvergence or failures; do not change plant, reference, gains or thresholds in this batch"
+  },
+  "claim_limits": "Simulation only. No global optimum, realtime feasibility, hardware performance or tail-rotor benefit assumed. Scaling/selection are reviewed numerical changes; old runs retained. No automatic claim Astra performed this work."
+}

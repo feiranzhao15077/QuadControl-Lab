@@ -1,0 +1,12 @@
+{
+  "total_flights": 12,
+  "complete_maneuver_passes": 3,
+  "ground_events": 0,
+  "physics_audits_passed": true,
+  "failed_solver_trials": 3,
+  "selected_nonconverged_candidates": 2,
+  "combined_micro_driver_spread_radps": 6.389200279954821e-11,
+  "worse_old_objective_count": 9,
+  "worst_old_objective_relative_increase": 1.3254190522551414e-08,
+  "half_quarter_all_within_limits": false
+}

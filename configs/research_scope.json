@@ -22,7 +22,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "Local diagnosis completed without policy changes:9 fixed-driver 0.6s replays+35 frozen allocator calls. Fixed-driver differences halve under step refinement, while C at2.56s switches fallback/accepted with only+1e-10rad/s warm-start perturbation and selected drivers differ97.72rad/s. Matching archival replays exact. Full closed-loop convergence and tail benefit remain unproved. Recommend Astra review of numerical scaling, feasibility/termination evidence and fallback before source changes or new maneuver scans; docs/roll_numerical_diagnostic_report.md",
+  "next_scope": "Numerical allocator repair completed in separate RobustDynamicPlant (source e2e1b5f):9 targeted tests+105 frozen-input ablations+12 closed-loop runs. Archived micro-seed spread now6.4e-11rad/s, all output constraints certified, physical limits/gains/reference unchanged. Medium0.45s ABC pass; hard0.30s ABC at1/0.5/0.25ms non-ground but fail tracking, BC also fail recovery speed. Half/quarter attitude differences0.63-0.91deg still exceed0.4deg diagnostic. Next review motor/rigid-body integration accuracy before new duration scans or small geometry-benefit claims; then apply same numerical treatment to pitch reversal. No tail benefit proven; docs/allocator_robustness_report.md",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",

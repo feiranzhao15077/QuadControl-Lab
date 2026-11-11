@@ -1,0 +1,1222 @@
+{
+  "input": {
+    "vehicle": "C",
+    "state_source": 0,
+    "warm_source": 0,
+    "key": "cycle256_minus",
+    "time_s": 2.56,
+    "dt_s": 0.001,
+    "previous_delta_radps": -1e-10,
+    "input_old_radps": [
+      92.87064174466919,
+      836.8954864372063,
+      842.583494801196,
+      97.27909709970682,
+      0.035065981293491276
+    ],
+    "input_body_rate_radps": [
+      11.738589890187662,
+      -0.2514579123633334,
+      0.016153443605078987
+    ],
+    "input_requested_wrench": [
+      0.0,
+      0.0,
+      10.239471243062315,
+      3.390257327749573,
+      0.03196178097055962,
+      -0.12702487588039957
+    ],
+    "input_previous_driver_radps": [
+      3.468359818415672e-06,
+      879.8957021093196,
+      852.9903621152755,
+      -1e-10,
+      7.24554782460825e-07
+    ],
+    "selected": {
+      "time_s": 2.56,
+      "requested_wrench": [
+        0.0,
+        0.0,
+        10.239471243062315,
+        3.390257327749573,
+        0.03196178097055962,
+        -0.12702487588039957
+      ],
+      "predicted_wrench": [
+        0.0,
+        0.0,
+        13.629411572744477,
+        2.3653487082804436,
+        -0.1084032737691893,
+        -0.003543721542375886
+      ],
+      "old_radps": [
+        92.87064174466919,
+        836.8954864372063,
+        842.583494801196,
+        97.27909709970682,
+        0.035065981293491276
+      ],
+      "body_rate_radps": [
+        11.738589890187662,
+        -0.2514579123633334,
+        0.016153443605078987
+      ],
+      "driver_radps": [
+        3.1215238365741047e-06,
+        791.9061318983877,
+        767.6913259037478,
+        0.0,
+        6.520993042147425e-07
+      ],
+      "predicted_speeds_radps": [
+        [
+          89.77495379056434,
+          835.3958412859123,
+          840.087089171281,
+          94.03646052971659,
+          0.03467636652466698
+        ],
+        [
+          86.78245543492964,
+          833.9461843063282,
+          837.6738970623633,
+          90.9019118453927,
+          0.034291080808829616
+        ],
+        [
+          83.88970702448279,
+          832.5448492260634,
+          835.3411446904095,
+          87.87184811721295,
+          0.033910076045390446
+        ],
+        [
+          81.09338356105083,
+          831.1902253151409,
+          833.0861507308541,
+          84.94278651330585,
+          0.03353330466821171
+        ],
+        [
+          78.39027087973327,
+          829.8807555345825,
+          830.9063232366171,
+          82.11136029619566,
+          0.033160719639668296
+        ],
+        [
+          75.77726195445962,
+          828.6149347467094,
+          828.7991566588549,
+          79.37431495298914,
+          0.03279227444477536
+        ],
+        [
+          73.2513533266951,
+          827.3913079850986,
+          826.762228967018,
+          76.72850445455616,
+          0.03242792308538124
+        ],
+        [
+          70.80964165318939,
+          826.2084687822082,
+          824.793198864909,
+          74.17088763940428,
+          0.032067620074424825
+        ],
+        [
+          68.44932036880054,
+          825.0650575527475,
+          822.889803099537,
+          71.69852471809082,
+          0.031711320430256824
+        ],
+        [
+          66.16767646055798,
+          823.9597600309355,
+          821.0498538596773,
+          69.30857389415446,
+          0.031358979671024016
+        ]
+      ],
+      "predicted_power_W": [
+        267.32692267076163,
+        266.0842625087866,
+        264.8889931060231,
+        263.739121879549,
+        262.63275182254193,
+        261.5680762049881,
+        260.5433736090922,
+        259.5570032760455,
+        258.60740074242926,
+        257.6930737462977
+      ],
+      "solver_success": false,
+      "solver_status": 9,
+      "solver_message": "Iteration limit reached",
+      "iterations": 60,
+      "accepted": false,
+      "warm_start_feasible": true,
+      "selected_constraint_min": 0.10891022443079464,
+      "objective": 2839.3178389873656,
+      "torque_residual_Nm": [
+        -1.0249086194691293,
+        -0.14036505473974892,
+        0.12348115433802369
+      ],
+      "trials": [
+        {
+          "seed_id": 0,
+          "success": false,
+          "feasible": false,
+          "objective": 2463.0746858332673,
+          "status": 9,
+          "iterations": 60
+        },
+        {
+          "seed_id": 1,
+          "success": false,
+          "feasible": false,
+          "objective": 2463.0761669291705,
+          "status": 8,
+          "iterations": 41
+        }
+      ],
+      "selected_seed": 0,
+      "prediction_horizon_s": 0.01,
+      "control_interval_s": 0.01
+    },
+    "candidates": [
+      {
+        "x": [
+          1.390172337711922e-10,
+          0.8896529886854356,
+          0.8238065532226196,
+          0.08340842521929205,
+          2.812729490489683e-11
+        ],
+        "start": [
+          3.121523836574105e-09,
+          0.7919061318983877,
+          0.7676913259037479,
+          0.0,
+          6.520993042147425e-10
+        ],
+        "constraint_values": [
+          0.27573151039082544,
+          0.010479247441040418,
+          0.009180763148127274,
+          0.007917330792373226,
+          0.0066883017970148255,
+          0.00549301703805933,
+          0.004330809119754804,
+          0.0032010044660118336,
+          0.002102925239144421,
+          0.0010358910970419781,
+          -7.792010020087522e-07
+        ],
+        "constraint_min": -7.792010020087522e-07,
+        "power_excess_W": 0.00022376030060262565,
+        "main_cap_excess_N": 0.0,
+        "bound_violation": 0.0,
+        "success": false,
+        "status": 9,
+        "message": "Iteration limit reached",
+        "objective": 2463.0746858332673,
+        "iterations": 60
+      },
+      {
+        "x": [
+          6.065696552717046e-12,
+          0.8895836582919441,
+          0.8238778546206418,
+          0.08340843523026142,
+          1.2254754949248246e-12
+        ],
+        "start": [
+          0.0,
+          0.7959501494610176,
+          0.7151390046801918,
+          0.43944416963665134,
+          0.0
+        ],
+        "constraint_values": [
+          0.2757343892825199,
+          0.010477790178919122,
+          0.009179471895456762,
+          0.007916226278824563,
+          0.00668740241044721,
+          0.005492339003936877,
+          0.004330366668622598,
+          0.003200809989712449,
+          0.0021029894365026773,
+          0.001036223109643212,
+          -1.7166232529082967e-07
+        ],
+        "constraint_min": -1.7166232529082967e-07,
+        "power_excess_W": 4.14986975872489e-05,
+        "main_cap_excess_N": 0.0,
+        "bound_violation": 0.0,
+        "success": false,
+        "status": 8,
+        "message": "Positive directional derivative for linesearch",
+        "objective": 2463.0761669291705,
+        "iterations": 41
+      }
+    ],
+    "same_driver_prediction": {
+      "wrench": [
+        0.0,
+        0.0,
+        13.629411572744981,
+        2.365348708280526,
+        -0.10840327376919831,
+        -0.0035437215423577534
+      ],
+      "final_motor_radps": [
+        66.16767646058386,
+        823.9597600309614,
+        821.0498538597033,
+        69.30857389415446,
+        0.03135897968053855
+      ],
+      "peak_power_W": 267.326922670796
+    },
+    "archive_comparison": {
+      "acceptance_same": true,
+      "driver_max_difference_radps": 9.015366231324151e-11
+    }
+  },
+  "output": {
+    "time_s": 2.56,
+    "requested_wrench": [
+      0.0,
+      0.0,
+      10.239471243062315,
+      3.390257327749573,
+      0.03196178097055962,
+      -0.12702487588039957
+    ],
+    "predicted_wrench": [
+      0.0,
+      0.0,
+      14.071938241010832,
+      2.435350673481358,
+      -0.1270314968533232,
+      -0.024275326242409752
+    ],
+    "old_radps": [
+      92.87064174466919,
+      836.8954864372063,
+      842.583494801196,
+      97.27909709970682,
+      0.035065981293491276
+    ],
+    "body_rate_radps": [
+      11.738589890187662,
+      -0.2514579123633334,
+      0.016153443605078987
+    ],
+    "driver_radps": [
+      2.04195683691851e-05,
+      889.6478098711771,
+      823.8110819026471,
+      83.40830190362362,
+      4.895492867649788e-06
+    ],
+    "predicted_speeds_radps": [
+      [
+        89.77495436716582,
+        838.6538972183386,
+        841.9577477045777,
+        96.81673725983738,
+        0.034676413673484355
+      ],
+      [
+        86.78245656891256,
+        840.3536943067667,
+        841.3528588445133,
+        96.36978941463025,
+        0.03429117458258861
+      ],
+      [
+        83.88970869726776,
+        841.996831492247,
+        840.7681329464511,
+        95.93773983093004,
+        0.03391021592603615
+      ],
+      [
+        81.09338575467778,
+        843.5851974382113,
+        840.2028979116577,
+        95.52009190001982,
+        0.033533490143445394
+      ],
+      [
+        78.39027357684081,
+        845.1206178526434,
+        839.6565040446906,
+        95.1163655668066,
+        0.03316095020288342
+      ],
+      [
+        75.77726513826507,
+        846.6048575865946,
+        839.1283233066226,
+        94.72609677803385,
+        0.03279254959499436
+      ],
+      [
+        73.25135698097519,
+        848.0396226627473,
+        838.6177485931568,
+        94.34883694888683,
+        0.03242824232719295
+      ],
+      [
+        70.80964576226161,
+        849.4265622363616,
+        838.1241930368063,
+        93.98415244737805,
+        0.03206798291792267
+      ],
+      [
+        68.44932491750518,
+        850.7672704908555,
+        837.6470893323344,
+        93.63162409591959,
+        0.03171172639097762
+      ],
+      [
+        66.16768143424062,
+        852.0632884701995,
+        837.1858890846781,
+        93.29084668950972,
+        0.03135942826988751
+      ]
+    ],
+    "predicted_power_W": [
+      296.85609469929454,
+      297.24562776414234,
+      297.6246450897788,
+      297.9933412899471,
+      298.3519141390369,
+      298.70056388968794,
+      299.0394926455844,
+      299.36890378606194,
+      299.689001439146,
+      299.99998999999957
+    ],
+    "solver_success": false,
+    "solver_status": 8,
+    "solver_message": "Positive directional derivative for linesearch",
+    "iterations": 46,
+    "accepted": true,
+    "accepted_semantics": "certified solver progress used; consult solver_success separately; not historical success-and-feasible flag",
+    "selection_status": "nonconverged_feasible_candidate",
+    "selected_origin": "final",
+    "selected_candidate": {
+      "seed_id": 1,
+      "origin": "final",
+      "usable": true,
+      "raw_constraint_min": -2.569651163260763e-06,
+      "raw_bounded": true,
+      "fraction": 0.999998401513384,
+      "repair_max_driver_radps": 0.0014220923901797633,
+      "objective": 2463.076602405195,
+      "x": [
+        2.04195683691851e-08,
+        0.8896478098711771,
+        0.8238110819026471,
+        0.08340830190362362,
+        4.8954928676497886e-09
+      ],
+      "constraint_min": 1.5158245029548805e-15
+    },
+    "warm_start_feasible": false,
+    "warm_repair_fraction": 0.9890633469844872,
+    "selected_constraint_min": 1.5158245029548805e-15,
+    "objective": 2463.076602405195,
+    "best_seed_objective": 2477.601205682985,
+    "objective_divisor": 1.0,
+    "torque_residual_Nm": [
+      -0.954906654268215,
+      -0.15899327782388284,
+      0.10274954963798982
+    ],
+    "trials": [
+      {
+        "seed_id": 0,
+        "success": false,
+        "feasible": false,
+        "objective": 2463.0684096625664,
+        "status": 8,
+        "message": "Positive directional derivative for linesearch",
+        "iterations": 32,
+        "raw_x": [
+          3.6388589793007913e-07,
+          0.8896620304095993,
+          0.8237997964412858,
+          0.08341481790231632,
+          7.065603114333717e-08
+        ],
+        "raw_constraint_min": -3.5296172425584396e-06,
+        "final_certified": true,
+        "final_repair_max_driver_radps": 0.0019481236748219999
+      },
+      {
+        "seed_id": 1,
+        "success": false,
+        "feasible": false,
+        "objective": 2463.0703429173172,
+        "status": 8,
+        "message": "Positive directional derivative for linesearch",
+        "iterations": 46,
+        "raw_x": [
+          2.0419601009644015e-08,
+          0.8896492319635673,
+          0.8238123987557405,
+          0.083408435230891,
+          4.895500693042125e-09
+        ],
+        "raw_constraint_min": -2.569651163260763e-06,
+        "final_certified": true,
+        "final_repair_max_driver_radps": 0.0014220923901797633
+      }
+    ],
+    "candidates": [
+      {
+        "seed_id": 0,
+        "origin": "seed",
+        "usable": true,
+        "raw_constraint_min": 4.168517383125921e-15,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0,
+        "objective": 2477.601205682985,
+        "x": [
+          3.4304275705487126e-09,
+          0.8702725881255089,
+          0.8436615024992441,
+          0.0,
+          7.166305782143206e-10
+        ],
+        "constraint_min": 4.168517383125921e-15
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_1",
+        "usable": false,
+        "raw_constraint_min": -0.2295563726735999,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_2",
+        "usable": false,
+        "raw_constraint_min": -0.013216788377166798,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_3",
+        "usable": false,
+        "raw_constraint_min": -0.002951405080834396,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_4",
+        "usable": false,
+        "raw_constraint_min": -0.0010030801435182942,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_5",
+        "usable": false,
+        "raw_constraint_min": -0.001007222453281429,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_6",
+        "usable": false,
+        "raw_constraint_min": -4.8853385711519576e-05,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_7",
+        "usable": true,
+        "raw_constraint_min": 3.239925172238145e-06,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0,
+        "objective": 2463.0944958964087,
+        "x": [
+          5.571382171314843e-07,
+          0.8895910408942331,
+          0.8238489987478053,
+          0.08371741854248355,
+          1.0810994291895038e-07
+        ],
+        "constraint_min": 3.239925172238145e-06
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_8",
+        "usable": true,
+        "raw_constraint_min": 4.8282731478366256e-06,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0,
+        "objective": 2463.0920730261655,
+        "x": [
+          6.127945419543072e-07,
+          0.889895470976923,
+          0.8235432862395339,
+          0.08350447548140977,
+          1.1893187912904e-07
+        ],
+        "constraint_min": 4.8282731478366256e-06
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_9",
+        "usable": false,
+        "raw_constraint_min": -0.019103369874571854,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_10",
+        "usable": false,
+        "raw_constraint_min": -0.0010850689666707088,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_11",
+        "usable": false,
+        "raw_constraint_min": -1.5548303383828474e-05,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_12",
+        "usable": false,
+        "raw_constraint_min": -1.7543784862065572e-05,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_13",
+        "usable": false,
+        "raw_constraint_min": -0.019147990200881395,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_14",
+        "usable": false,
+        "raw_constraint_min": -0.01911960241564486,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_15",
+        "usable": false,
+        "raw_constraint_min": -1.2128359470769586e-05,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_16",
+        "usable": false,
+        "raw_constraint_min": -0.009278456981835083,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_17",
+        "usable": false,
+        "raw_constraint_min": -0.0010778726163031631,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_18",
+        "usable": false,
+        "raw_constraint_min": -0.0010842666491078035,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_19",
+        "usable": false,
+        "raw_constraint_min": -0.0010654367333436691,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_20",
+        "usable": false,
+        "raw_constraint_min": -0.0011144530332840455,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_21",
+        "usable": false,
+        "raw_constraint_min": -0.0010740874762863466,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_22",
+        "usable": false,
+        "raw_constraint_min": -0.0010348403973919555,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_23",
+        "usable": false,
+        "raw_constraint_min": -0.000987796729738951,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_24",
+        "usable": false,
+        "raw_constraint_min": -0.000997784702673054,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_25",
+        "usable": false,
+        "raw_constraint_min": -0.22734458536378915,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_26",
+        "usable": false,
+        "raw_constraint_min": -0.00789185408603411,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_27",
+        "usable": false,
+        "raw_constraint_min": -3.131707772089006e-06,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "iterate_28",
+        "usable": false,
+        "raw_constraint_min": -3.5296172425584396e-06,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 0,
+        "origin": "final",
+        "usable": true,
+        "raw_constraint_min": -3.5296172425584396e-06,
+        "raw_bounded": true,
+        "fraction": 0.9999978102654623,
+        "repair_max_driver_radps": 0.0019481236748219999,
+        "objective": 2463.0769843980934,
+        "x": [
+          3.6388510111656066e-07,
+          0.8896600822859245,
+          0.8237979925384193,
+          0.0834146352460086,
+          7.065587642538547e-08
+        ],
+        "constraint_min": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "seed",
+        "usable": true,
+        "raw_constraint_min": 2.0842586915629606e-15,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0,
+        "objective": 2629.958753420805,
+        "x": [
+          0.0,
+          0.8753039694863657,
+          0.7864361982405252,
+          0.4832554228566537,
+          0.0
+        ],
+        "constraint_min": 2.0842586915629606e-15
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_1",
+        "usable": false,
+        "raw_constraint_min": -0.038198786014228665,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_2",
+        "usable": false,
+        "raw_constraint_min": -0.028023027066715257,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_3",
+        "usable": false,
+        "raw_constraint_min": -0.23112781870150342,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_4",
+        "usable": false,
+        "raw_constraint_min": -0.03553015268033012,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_5",
+        "usable": false,
+        "raw_constraint_min": -0.0012975509254662635,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_6",
+        "usable": false,
+        "raw_constraint_min": -0.000210104140923022,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_7",
+        "usable": false,
+        "raw_constraint_min": -0.00014303690137220808,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_8",
+        "usable": false,
+        "raw_constraint_min": -0.0009441787726312138,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_9",
+        "usable": false,
+        "raw_constraint_min": -0.000985446726505188,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_10",
+        "usable": false,
+        "raw_constraint_min": -0.0009935358441415095,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_11",
+        "usable": false,
+        "raw_constraint_min": -7.753255614488808e-06,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_12",
+        "usable": false,
+        "raw_constraint_min": -1.6369685524371865e-06,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_13",
+        "usable": false,
+        "raw_constraint_min": -1.779602548594994e-06,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_14",
+        "usable": false,
+        "raw_constraint_min": -3.153163381474163e-05,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_15",
+        "usable": false,
+        "raw_constraint_min": -5.602585656125332e-05,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_16",
+        "usable": false,
+        "raw_constraint_min": -9.896420393071518e-05,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_17",
+        "usable": false,
+        "raw_constraint_min": -0.00016478299815844366,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_18",
+        "usable": false,
+        "raw_constraint_min": -0.23479612398385488,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_19",
+        "usable": false,
+        "raw_constraint_min": -0.018697027089072737,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_20",
+        "usable": false,
+        "raw_constraint_min": -3.634869169294082e-06,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_21",
+        "usable": false,
+        "raw_constraint_min": -0.0092695621384424,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_22",
+        "usable": false,
+        "raw_constraint_min": -0.00107308622502804,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_23",
+        "usable": false,
+        "raw_constraint_min": -0.0010824829906035424,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_24",
+        "usable": false,
+        "raw_constraint_min": -0.0010196847252444742,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_25",
+        "usable": false,
+        "raw_constraint_min": -0.0010565762180704042,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_26",
+        "usable": false,
+        "raw_constraint_min": -0.0010608937988179907,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_27",
+        "usable": false,
+        "raw_constraint_min": -0.22733404002933638,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_28",
+        "usable": false,
+        "raw_constraint_min": -0.007898150612812552,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_29",
+        "usable": false,
+        "raw_constraint_min": -0.009271141216345313,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_30",
+        "usable": false,
+        "raw_constraint_min": -0.0010709036987960492,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_31",
+        "usable": false,
+        "raw_constraint_min": -0.001086064271423955,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_32",
+        "usable": false,
+        "raw_constraint_min": -0.0009987472670400165,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_33",
+        "usable": false,
+        "raw_constraint_min": -0.0009936391591410635,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_34",
+        "usable": false,
+        "raw_constraint_min": -0.001009385350862999,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_35",
+        "usable": false,
+        "raw_constraint_min": -0.0009880917442543098,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_36",
+        "usable": false,
+        "raw_constraint_min": -0.000994558029681419,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_37",
+        "usable": false,
+        "raw_constraint_min": -0.0010072889266477128,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_38",
+        "usable": false,
+        "raw_constraint_min": -0.0009935636429755353,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_39",
+        "usable": false,
+        "raw_constraint_min": -0.000998284671158179,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_40",
+        "usable": false,
+        "raw_constraint_min": -0.0009904528115710794,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_41",
+        "usable": false,
+        "raw_constraint_min": -0.0009953837970215317,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "iterate_42",
+        "usable": false,
+        "raw_constraint_min": -2.569651163260763e-06,
+        "raw_bounded": true,
+        "fraction": 1.0,
+        "repair_max_driver_radps": 0.0
+      },
+      {
+        "seed_id": 1,
+        "origin": "final",
+        "usable": true,
+        "raw_constraint_min": -2.569651163260763e-06,
+        "raw_bounded": true,
+        "fraction": 0.999998401513384,
+        "repair_max_driver_radps": 0.0014220923901797633,
+        "objective": 2463.076602405195,
+        "x": [
+          2.04195683691851e-08,
+          0.8896478098711771,
+          0.8238110819026471,
+          0.08340830190362362,
+          4.8954928676497886e-09
+        ],
+        "constraint_min": 1.5158245029548805e-15
+      }
+    ],
+    "selected_seed": 1,
+    "prediction_horizon_s": 0.01,
+    "control_interval_s": 0.01,
+    "numerical_settings": {
+      "normalize_objective": false,
+      "scaled_ftol": 1e-11
+    }
+  }
+}

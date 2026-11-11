@@ -1,0 +1,51 @@
+{
+  "targeted_unit_tests_passed": true,
+  "ablations": [
+    {
+      "variant": "normalized_only_original_selection",
+      "strict_feasible": false,
+      "historical_feasible": true,
+      "solver_failed_trials": 2,
+      "seed_dominance": true,
+      "worse_than_old_count": 9,
+      "micro_max_driver_spread_radps": 7.94102561485488e-10,
+      "micro_statuses": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "variant": "certified_selection_only_original_scale",
+      "strict_feasible": true,
+      "historical_feasible": true,
+      "solver_failed_trials": 46,
+      "seed_dominance": true,
+      "worse_than_old_count": 11,
+      "micro_max_driver_spread_radps": 0.0,
+      "micro_statuses": [
+        "nonconverged_feasible_candidate",
+        "nonconverged_feasible_candidate",
+        "nonconverged_feasible_candidate",
+        "nonconverged_feasible_candidate"
+      ]
+    },
+    {
+      "variant": "combined",
+      "strict_feasible": true,
+      "historical_feasible": true,
+      "solver_failed_trials": 0,
+      "seed_dominance": true,
+      "worse_than_old_count": 9,
+      "micro_max_driver_spread_radps": 6.389200279954821e-11,
+      "micro_statuses": [
+        "converged_candidate",
+        "converged_candidate",
+        "converged_candidate",
+        "converged_candidate"
+      ]
+    }
+  ],
+  "closed_loop_gate_passed": true
+}

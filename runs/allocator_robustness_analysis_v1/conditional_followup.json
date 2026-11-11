@@ -1,0 +1,8 @@
+{
+  "affected_vehicles": [
+    "A",
+    "B",
+    "C"
+  ],
+  "required": true
+}
