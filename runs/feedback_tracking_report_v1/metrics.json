@@ -1,0 +1,587 @@
+{
+  "gate": {
+    "all_nominal_passed": true,
+    "rows": {
+      "A": {
+        "passed": true,
+        "difference": {
+          "position_m": 4.60993384298008e-06,
+          "velocity_mps": 2.7750294188441718e-05,
+          "attitude_deg": 0.0013587002198035404,
+          "body_rate_radps": 0.0003541469426131343,
+          "motor_radps": 0.018052803029092956
+        },
+        "one_ms": {
+          "vehicle": "A",
+          "dt_s": 0.001,
+          "pulse": false,
+          "feedback_enabled": true,
+          "task_passed": true,
+          "preparation_guard": {
+            "values": {
+              "position_m": 0.0036537779272624925,
+              "velocity_mps": 0.01932713000512861,
+              "attitude_deg": 0.002583032023795425,
+              "body_rate_radps": 1.3924562382509994e-05
+            },
+            "passed": true
+          },
+          "max_correction_radps": 0.0,
+          "correction_limit_count": 0,
+          "motor_box_count": 0,
+          "predictive_scaling_count": 0,
+          "reference_difference": {
+            "position_m": 0.0,
+            "velocity_mps": 0.0,
+            "attitude_deg": 0.0,
+            "body_rate_radps": 0.0,
+            "motor_radps": 0.0
+          },
+          "physical_power_governor_steps": 0,
+          "physical_driver_clipped_steps": 0,
+          "nominal_gate_passed": true,
+          "zero_error_reproduction_passed": true
+        },
+        "half": {
+          "vehicle": "A",
+          "dt_s": 0.0005,
+          "pulse": false,
+          "feedback_enabled": true,
+          "task_passed": true,
+          "preparation_guard": {
+            "values": {
+              "position_m": 0.003656330019805585,
+              "velocity_mps": 0.01932195943101976,
+              "attitude_deg": 0.0026056824801339515,
+              "body_rate_radps": 2.361175261742652e-05
+            },
+            "passed": true
+          },
+          "max_correction_radps": 0.03493911944235606,
+          "correction_limit_count": 0,
+          "motor_box_count": 0,
+          "predictive_scaling_count": 0,
+          "reference_difference": {
+            "position_m": 4.60993384298008e-06,
+            "velocity_mps": 2.7750294188441718e-05,
+            "attitude_deg": 0.0013587002198035404,
+            "body_rate_radps": 0.0003541469426131343,
+            "motor_radps": 0.018052803029092956
+          },
+          "physical_power_governor_steps": 0,
+          "physical_driver_clipped_steps": 0,
+          "nominal_gate_passed": true
+        }
+      },
+      "B": {
+        "passed": true,
+        "difference": {
+          "position_m": 4.908446659455503e-06,
+          "velocity_mps": 2.868154690538481e-05,
+          "attitude_deg": 0.0013015610525481276,
+          "body_rate_radps": 0.0003613426090734695,
+          "motor_radps": 0.020235560347430237
+        },
+        "one_ms": {
+          "vehicle": "B",
+          "dt_s": 0.001,
+          "pulse": false,
+          "feedback_enabled": true,
+          "task_passed": true,
+          "preparation_guard": {
+            "values": {
+              "position_m": 0.004773452860978921,
+              "velocity_mps": 0.019921562510928963,
+              "attitude_deg": 0.0024579578337712467,
+              "body_rate_radps": 1.788236558293096e-05
+            },
+            "passed": true
+          },
+          "max_correction_radps": 0.0,
+          "correction_limit_count": 0,
+          "motor_box_count": 0,
+          "predictive_scaling_count": 0,
+          "reference_difference": {
+            "position_m": 0.0,
+            "velocity_mps": 0.0,
+            "attitude_deg": 0.0,
+            "body_rate_radps": 0.0,
+            "motor_radps": 0.0
+          },
+          "physical_power_governor_steps": 0,
+          "physical_driver_clipped_steps": 0,
+          "nominal_gate_passed": true,
+          "zero_error_reproduction_passed": true
+        },
+        "half": {
+          "vehicle": "B",
+          "dt_s": 0.0005,
+          "pulse": false,
+          "feedback_enabled": true,
+          "task_passed": true,
+          "preparation_guard": {
+            "values": {
+              "position_m": 0.004776121950927615,
+              "velocity_mps": 0.019916374434995478,
+              "attitude_deg": 0.0024770638250563143,
+              "body_rate_radps": 2.5962088088179417e-05
+            },
+            "passed": true
+          },
+          "max_correction_radps": 0.04051320342807685,
+          "correction_limit_count": 0,
+          "motor_box_count": 0,
+          "predictive_scaling_count": 0,
+          "reference_difference": {
+            "position_m": 4.908446659455503e-06,
+            "velocity_mps": 2.868154690538481e-05,
+            "attitude_deg": 0.0013015610525481276,
+            "body_rate_radps": 0.0003613426090734695,
+            "motor_radps": 0.020235560347430237
+          },
+          "physical_power_governor_steps": 0,
+          "physical_driver_clipped_steps": 0,
+          "nominal_gate_passed": true
+        }
+      },
+      "C": {
+        "passed": true,
+        "difference": {
+          "position_m": 7.446089437300326e-06,
+          "velocity_mps": 3.0647015311839294e-05,
+          "attitude_deg": 0.0011884725424058543,
+          "body_rate_radps": 0.00036275952814947054,
+          "motor_radps": 0.02130302519583438
+        },
+        "one_ms": {
+          "vehicle": "C",
+          "dt_s": 0.001,
+          "pulse": false,
+          "feedback_enabled": true,
+          "task_passed": true,
+          "preparation_guard": {
+            "values": {
+              "position_m": 0.0030482978425789013,
+              "velocity_mps": 0.017125787724319236,
+              "attitude_deg": 0.14371418179772366,
+              "body_rate_radps": 0.003661167112927774
+            },
+            "passed": true
+          },
+          "max_correction_radps": 0.0,
+          "correction_limit_count": 0,
+          "motor_box_count": 0,
+          "predictive_scaling_count": 0,
+          "reference_difference": {
+            "position_m": 0.0,
+            "velocity_mps": 0.0,
+            "attitude_deg": 2.9575586669421963e-06,
+            "body_rate_radps": 0.0,
+            "motor_radps": 0.0
+          },
+          "physical_power_governor_steps": 0,
+          "physical_driver_clipped_steps": 0,
+          "nominal_gate_passed": true,
+          "zero_error_reproduction_passed": true
+        },
+        "half": {
+          "vehicle": "C",
+          "dt_s": 0.0005,
+          "pulse": false,
+          "feedback_enabled": true,
+          "task_passed": true,
+          "preparation_guard": {
+            "values": {
+              "position_m": 0.0030485239149215357,
+              "velocity_mps": 0.0171210432800604,
+              "attitude_deg": 0.14342518607611296,
+              "body_rate_radps": 0.003600142995630869
+            },
+            "passed": true
+          },
+          "max_correction_radps": 0.039937754694733485,
+          "correction_limit_count": 0,
+          "motor_box_count": 0,
+          "predictive_scaling_count": 0,
+          "reference_difference": {
+            "position_m": 7.446089437300326e-06,
+            "velocity_mps": 3.0647015311839294e-05,
+            "attitude_deg": 0.0011884725424058543,
+            "body_rate_radps": 0.00036275952814947054,
+            "motor_radps": 0.02130302519583438
+          },
+          "physical_power_governor_steps": 0,
+          "physical_driver_clipped_steps": 0,
+          "nominal_gate_passed": true
+        }
+      }
+    },
+    "nominal_sources_identical": true
+  },
+  "plot_data": {
+    "A": {
+      "open_loop_difference_m": 0.06619442737277334,
+      "feedback_difference_m": 4.60993384298008e-06,
+      "half_summary": {
+        "passed": true,
+        "checks": {
+          "completed": true,
+          "recovered_position": true,
+          "recovered_speed": true,
+          "recovered_attitude": true,
+          "recovered_rate": true,
+          "altitude_budget": true,
+          "motion_tracking": true,
+          "motion_rate": true,
+          "braking": true,
+          "angular_travel": true
+        },
+        "motion_max_tracking_error_deg": 0.004347306420362213,
+        "motion_max_rate_error_radps": 0.0003968721306839652,
+        "brake_late_max_rate_radps": 0.00016130421067167818,
+        "requested_angular_travel_deg": 239.90550221002883,
+        "actual_axis_angular_travel_deg": 239.9879028016303,
+        "scheduled_motion_s": 0.8700000000000001,
+        "final_window_max": {
+          "position_error_m": 0.26393877185322623,
+          "speed_mps": 0.2181766222905046,
+          "attitude_upright_error_deg": 0.5950641538443966,
+          "body_rate_radps": 0.11294413038929615
+        },
+        "min_altitude_m": 7.275725742713615,
+        "max_altitude_loss_m": 0.7242742572863854,
+        "final_state": [
+          -0.06451148629233004,
+          0.0005560329738150074,
+          8.144808371743771,
+          0.004078569157035762,
+          -9.423349536183174e-05,
+          -0.2399507901045042,
+          0.9999896980294799,
+          -0.0004874033192443446,
+          -0.004352992004633251,
+          -0.0011906861558165513,
+          0.03608919608136861,
+          -0.06763878789650046,
+          -0.01584877339649367
+        ],
+        "abort_reason": null,
+        "physics_steps": 30740,
+        "control_samples": 1537,
+        "model_electric_energy_J": 1939.820539326912,
+        "peak_model_electric_W": 232.39015201805023,
+        "power_governor_steps": 0,
+        "driver_clipped_steps": 0,
+        "tail_peak_N": 0.0,
+        "tail_impulse_Ns": 0.0,
+        "semantics": "Original Python plant, archived feedforward plus TVLQR feedback; ideal state, simulation only"
+      }
+    },
+    "B": {
+      "open_loop_difference_m": 0.340234789894782,
+      "feedback_difference_m": 4.908446659455503e-06,
+      "half_summary": {
+        "passed": true,
+        "checks": {
+          "completed": true,
+          "recovered_position": true,
+          "recovered_speed": true,
+          "recovered_attitude": true,
+          "recovered_rate": true,
+          "altitude_budget": true,
+          "motion_tracking": true,
+          "motion_rate": true,
+          "braking": true,
+          "angular_travel": true
+        },
+        "motion_max_tracking_error_deg": 0.0038399325641689896,
+        "motion_max_rate_error_radps": 0.0004071691543168795,
+        "brake_late_max_rate_radps": 0.00017696150478029236,
+        "requested_angular_travel_deg": 239.90550221002883,
+        "actual_axis_angular_travel_deg": 239.94538020882183,
+        "scheduled_motion_s": 0.8700000000000001,
+        "final_window_max": {
+          "position_error_m": 0.2658958082686362,
+          "speed_mps": 0.21639184939360676,
+          "attitude_upright_error_deg": 0.4034908983307341,
+          "body_rate_radps": 0.08425117947036563
+        },
+        "min_altitude_m": 7.337526923062155,
+        "max_altitude_loss_m": 0.6624730769378449,
+        "final_state": [
+          -0.06458088062433884,
+          0.0030385060648195038,
+          8.182339275617354,
+          0.0008103476580370258,
+          -6.468344880125822e-05,
+          -0.23996232316102484,
+          0.9999953565120925,
+          -0.0001237384797150209,
+          -0.0024490864676665423,
+          0.0018093143772386243,
+          -0.09644363441162239,
+          0.02421653972703663,
+          -0.034097790207816565
+        ],
+        "abort_reason": null,
+        "physics_steps": 30740,
+        "control_samples": 1537,
+        "model_electric_energy_J": 2160.421536180999,
+        "peak_model_electric_W": 254.13648556460913,
+        "power_governor_steps": 0,
+        "driver_clipped_steps": 0,
+        "tail_peak_N": 0.0,
+        "tail_impulse_Ns": 0.0,
+        "semantics": "Original Python plant, archived feedforward plus TVLQR feedback; ideal state, simulation only"
+      }
+    },
+    "C": {
+      "open_loop_difference_m": 0.8592926046632289,
+      "feedback_difference_m": 7.446089437300326e-06,
+      "half_summary": {
+        "passed": true,
+        "checks": {
+          "completed": true,
+          "recovered_position": true,
+          "recovered_speed": true,
+          "recovered_attitude": true,
+          "recovered_rate": true,
+          "altitude_budget": true,
+          "motion_tracking": true,
+          "motion_rate": true,
+          "braking": true,
+          "angular_travel": true
+        },
+        "motion_max_tracking_error_deg": 4.628066279906885,
+        "motion_max_rate_error_radps": 1.0622743404209882,
+        "brake_late_max_rate_radps": 0.262806560004341,
+        "requested_angular_travel_deg": 239.90550221002883,
+        "actual_axis_angular_travel_deg": 241.03176481586013,
+        "scheduled_motion_s": 0.8700000000000001,
+        "final_window_max": {
+          "position_error_m": 0.23653116371353353,
+          "speed_mps": 0.13140835155840067,
+          "attitude_upright_error_deg": 0.43091629421121713,
+          "body_rate_radps": 0.08766575756379981
+        },
+        "min_altitude_m": 7.250050126814516,
+        "max_altitude_loss_m": 0.7499498731854839,
+        "final_state": [
+          0.03960756793724156,
+          0.011184717245435238,
+          8.16432216304334,
+          0.07620918766165899,
+          -0.002495881150047492,
+          -0.10954459586335248,
+          0.9999970514328509,
+          0.00042443653592270724,
+          0.0023346845292318637,
+          -0.0005159722669632836,
+          -0.000588996135543184,
+          -0.008673240787328795,
+          -0.006557898550703983
+        ],
+        "abort_reason": null,
+        "physics_steps": 30740,
+        "control_samples": 1537,
+        "model_electric_energy_J": 2186.341299958136,
+        "peak_model_electric_W": 279.1066404837008,
+        "power_governor_steps": 0,
+        "driver_clipped_steps": 0,
+        "tail_peak_N": 0.10846011067301238,
+        "tail_impulse_Ns": 0.683498411464079,
+        "semantics": "Original Python plant, archived feedforward plus TVLQR feedback; ideal state, simulation only"
+      }
+    }
+  },
+  "dense": {
+    "A": {
+      "motion_attitude_error_deg": 0.023455665169369134,
+      "motion_rate_error_radps": 0.13801331917066906,
+      "physics_dt_s": 0.0005,
+      "semantics": "Dense physical samples, diagnostic only; original acceptance remains at 100 Hz"
+    },
+    "B": {
+      "motion_attitude_error_deg": 0.02353922501710448,
+      "motion_rate_error_radps": 0.13619728652715624,
+      "physics_dt_s": 0.0005,
+      "semantics": "Dense physical samples, diagnostic only; original acceptance remains at 100 Hz"
+    },
+    "C": {
+      "motion_attitude_error_deg": 4.637604983198457,
+      "motion_rate_error_radps": 1.065195190780312,
+      "physics_dt_s": 0.0005,
+      "semantics": "Dense physical samples, diagnostic only; original acceptance remains at 100 Hz"
+    }
+  },
+  "disturbance": {
+    "off": {
+      "result": {
+        "vehicle": "C",
+        "dt_s": 0.0005,
+        "pulse": true,
+        "feedback_enabled": false,
+        "task_passed": false,
+        "preparation_guard": {
+          "values": {
+            "position_m": 0.003048670605571508,
+            "velocity_mps": 0.017124392923539015,
+            "attitude_deg": 0.14343574016855165,
+            "body_rate_radps": 0.003609878731060085
+          },
+          "passed": true
+        },
+        "max_correction_radps": 0.0,
+        "correction_limit_count": 0,
+        "motor_box_count": 0,
+        "predictive_scaling_count": 0,
+        "reference_difference": null,
+        "physical_power_governor_steps": 0,
+        "physical_driver_clipped_steps": 0,
+        "nominal_gate_passed": false
+      },
+      "summary": {
+        "passed": false,
+        "checks": {
+          "completed": false,
+          "recovered_position": false,
+          "recovered_speed": false,
+          "recovered_attitude": false,
+          "recovered_rate": false,
+          "altitude_budget": false,
+          "motion_tracking": true,
+          "motion_rate": true,
+          "braking": true,
+          "angular_travel": true
+        },
+        "motion_max_tracking_error_deg": 3.930664402768868,
+        "motion_max_rate_error_radps": 0.9722284052720367,
+        "brake_late_max_rate_radps": 0.29638868596366286,
+        "requested_angular_travel_deg": 239.90550221002883,
+        "actual_axis_angular_travel_deg": 242.06140306309882,
+        "scheduled_motion_s": 0.8700000000000001,
+        "final_window_max": {
+          "position_error_m": null,
+          "speed_mps": null,
+          "attitude_upright_error_deg": null,
+          "body_rate_radps": null
+        },
+        "min_altitude_m": -0.002231583011465467,
+        "max_altitude_loss_m": 8.002231583011465,
+        "final_state": [
+          39.33391940121622,
+          -5.199745003477853,
+          -0.002231583011465467,
+          19.506739570424628,
+          -4.968573202952203,
+          -4.779317304942219,
+          0.936306899346255,
+          0.14599627257732536,
+          0.3190438475832638,
+          -0.015016722325340773,
+          0.10429240830614961,
+          0.08240354312537872,
+          -0.005800574745118138
+        ],
+        "abort_reason": "ground_plane_reached",
+        "physics_steps": 18570,
+        "control_samples": 929,
+        "model_electric_energy_J": 1353.266799071681,
+        "peak_model_electric_W": 279.1041774279342,
+        "power_governor_steps": 0,
+        "driver_clipped_steps": 0,
+        "tail_peak_N": 0.10845983356748741,
+        "tail_impulse_Ns": 0.3805738802021005,
+        "semantics": "Original Python plant, archived fixed10ms driver sequence, open-loop feasibility replay; not feedback or hardware"
+      }
+    },
+    "on": {
+      "result": {
+        "vehicle": "C",
+        "dt_s": 0.0005,
+        "pulse": true,
+        "feedback_enabled": true,
+        "task_passed": true,
+        "preparation_guard": {
+          "values": {
+            "position_m": 0.0030485239149215357,
+            "velocity_mps": 0.0171210432800604,
+            "attitude_deg": 0.14342518607611296,
+            "body_rate_radps": 0.003600142995630869
+          },
+          "passed": true
+        },
+        "max_correction_radps": 3.974062819036419,
+        "correction_limit_count": 0,
+        "motor_box_count": 0,
+        "predictive_scaling_count": 0,
+        "reference_difference": {
+          "position_m": 0.0008076843759420771,
+          "velocity_mps": 0.0030426494699789058,
+          "attitude_deg": 0.13606395471163651,
+          "body_rate_radps": 0.03371208844961997,
+          "motor_radps": 3.5938750137611066
+        },
+        "physical_power_governor_steps": 0,
+        "physical_driver_clipped_steps": 0,
+        "nominal_gate_passed": true
+      },
+      "summary": {
+        "passed": true,
+        "checks": {
+          "completed": true,
+          "recovered_position": true,
+          "recovered_speed": true,
+          "recovered_attitude": true,
+          "recovered_rate": true,
+          "altitude_budget": true,
+          "motion_tracking": true,
+          "motion_rate": true,
+          "braking": true,
+          "angular_travel": true
+        },
+        "motion_max_tracking_error_deg": 4.563732190739006,
+        "motion_max_rate_error_radps": 1.0413649484538459,
+        "brake_late_max_rate_radps": 0.29109738702256566,
+        "requested_angular_travel_deg": 239.90550221002883,
+        "actual_axis_angular_travel_deg": 241.0296545969285,
+        "scheduled_motion_s": 0.8700000000000001,
+        "final_window_max": {
+          "position_error_m": 0.2365311637179247,
+          "speed_mps": 0.13140835158323702,
+          "attitude_upright_error_deg": 0.4309162938221528,
+          "body_rate_radps": 0.08766575755025965
+        },
+        "min_altitude_m": 7.250050197232416,
+        "max_altitude_loss_m": 0.7499498027675839,
+        "final_state": [
+          0.039607567926699304,
+          0.011184717245873357,
+          8.164322163043106,
+          0.07620918770453243,
+          -0.0024958811516632923,
+          -0.10954459586343358,
+          0.9999970514328521,
+          0.00042443653590377626,
+          0.002334684528707251,
+          -0.0005159722669634086,
+          -0.0005889961354082932,
+          -0.008673240783323,
+          -0.006557898550700146
+        ],
+        "abort_reason": null,
+        "physics_steps": 30740,
+        "control_samples": 1537,
+        "model_electric_energy_J": 2186.261415626854,
+        "peak_model_electric_W": 277.58212050119016,
+        "power_governor_steps": 0,
+        "driver_clipped_steps": 0,
+        "tail_peak_N": 0.10846011067301238,
+        "tail_impulse_Ns": 0.6834998507981649,
+        "semantics": "Original Python plant, archived feedforward plus TVLQR feedback; ideal state, simulation only"
+      }
+    }
+  },
+  "decision": "三组均通过本轮原任务、准备与步长门槛，已有轨迹上的反馈抑制了所测开环恢复漂移。",
+  "tail_benefit_established": false
+}

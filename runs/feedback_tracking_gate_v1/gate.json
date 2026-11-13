@@ -1,0 +1,219 @@
+{
+  "all_nominal_passed": true,
+  "rows": {
+    "A": {
+      "passed": true,
+      "difference": {
+        "position_m": 4.60993384298008e-06,
+        "velocity_mps": 2.7750294188441718e-05,
+        "attitude_deg": 0.0013587002198035404,
+        "body_rate_radps": 0.0003541469426131343,
+        "motor_radps": 0.018052803029092956
+      },
+      "one_ms": {
+        "vehicle": "A",
+        "dt_s": 0.001,
+        "pulse": false,
+        "feedback_enabled": true,
+        "task_passed": true,
+        "preparation_guard": {
+          "values": {
+            "position_m": 0.0036537779272624925,
+            "velocity_mps": 0.01932713000512861,
+            "attitude_deg": 0.002583032023795425,
+            "body_rate_radps": 1.3924562382509994e-05
+          },
+          "passed": true
+        },
+        "max_correction_radps": 0.0,
+        "correction_limit_count": 0,
+        "motor_box_count": 0,
+        "predictive_scaling_count": 0,
+        "reference_difference": {
+          "position_m": 0.0,
+          "velocity_mps": 0.0,
+          "attitude_deg": 0.0,
+          "body_rate_radps": 0.0,
+          "motor_radps": 0.0
+        },
+        "physical_power_governor_steps": 0,
+        "physical_driver_clipped_steps": 0,
+        "nominal_gate_passed": true,
+        "zero_error_reproduction_passed": true
+      },
+      "half": {
+        "vehicle": "A",
+        "dt_s": 0.0005,
+        "pulse": false,
+        "feedback_enabled": true,
+        "task_passed": true,
+        "preparation_guard": {
+          "values": {
+            "position_m": 0.003656330019805585,
+            "velocity_mps": 0.01932195943101976,
+            "attitude_deg": 0.0026056824801339515,
+            "body_rate_radps": 2.361175261742652e-05
+          },
+          "passed": true
+        },
+        "max_correction_radps": 0.03493911944235606,
+        "correction_limit_count": 0,
+        "motor_box_count": 0,
+        "predictive_scaling_count": 0,
+        "reference_difference": {
+          "position_m": 4.60993384298008e-06,
+          "velocity_mps": 2.7750294188441718e-05,
+          "attitude_deg": 0.0013587002198035404,
+          "body_rate_radps": 0.0003541469426131343,
+          "motor_radps": 0.018052803029092956
+        },
+        "physical_power_governor_steps": 0,
+        "physical_driver_clipped_steps": 0,
+        "nominal_gate_passed": true
+      }
+    },
+    "B": {
+      "passed": true,
+      "difference": {
+        "position_m": 4.908446659455503e-06,
+        "velocity_mps": 2.868154690538481e-05,
+        "attitude_deg": 0.0013015610525481276,
+        "body_rate_radps": 0.0003613426090734695,
+        "motor_radps": 0.020235560347430237
+      },
+      "one_ms": {
+        "vehicle": "B",
+        "dt_s": 0.001,
+        "pulse": false,
+        "feedback_enabled": true,
+        "task_passed": true,
+        "preparation_guard": {
+          "values": {
+            "position_m": 0.004773452860978921,
+            "velocity_mps": 0.019921562510928963,
+            "attitude_deg": 0.0024579578337712467,
+            "body_rate_radps": 1.788236558293096e-05
+          },
+          "passed": true
+        },
+        "max_correction_radps": 0.0,
+        "correction_limit_count": 0,
+        "motor_box_count": 0,
+        "predictive_scaling_count": 0,
+        "reference_difference": {
+          "position_m": 0.0,
+          "velocity_mps": 0.0,
+          "attitude_deg": 0.0,
+          "body_rate_radps": 0.0,
+          "motor_radps": 0.0
+        },
+        "physical_power_governor_steps": 0,
+        "physical_driver_clipped_steps": 0,
+        "nominal_gate_passed": true,
+        "zero_error_reproduction_passed": true
+      },
+      "half": {
+        "vehicle": "B",
+        "dt_s": 0.0005,
+        "pulse": false,
+        "feedback_enabled": true,
+        "task_passed": true,
+        "preparation_guard": {
+          "values": {
+            "position_m": 0.004776121950927615,
+            "velocity_mps": 0.019916374434995478,
+            "attitude_deg": 0.0024770638250563143,
+            "body_rate_radps": 2.5962088088179417e-05
+          },
+          "passed": true
+        },
+        "max_correction_radps": 0.04051320342807685,
+        "correction_limit_count": 0,
+        "motor_box_count": 0,
+        "predictive_scaling_count": 0,
+        "reference_difference": {
+          "position_m": 4.908446659455503e-06,
+          "velocity_mps": 2.868154690538481e-05,
+          "attitude_deg": 0.0013015610525481276,
+          "body_rate_radps": 0.0003613426090734695,
+          "motor_radps": 0.020235560347430237
+        },
+        "physical_power_governor_steps": 0,
+        "physical_driver_clipped_steps": 0,
+        "nominal_gate_passed": true
+      }
+    },
+    "C": {
+      "passed": true,
+      "difference": {
+        "position_m": 7.446089437300326e-06,
+        "velocity_mps": 3.0647015311839294e-05,
+        "attitude_deg": 0.0011884725424058543,
+        "body_rate_radps": 0.00036275952814947054,
+        "motor_radps": 0.02130302519583438
+      },
+      "one_ms": {
+        "vehicle": "C",
+        "dt_s": 0.001,
+        "pulse": false,
+        "feedback_enabled": true,
+        "task_passed": true,
+        "preparation_guard": {
+          "values": {
+            "position_m": 0.0030482978425789013,
+            "velocity_mps": 0.017125787724319236,
+            "attitude_deg": 0.14371418179772366,
+            "body_rate_radps": 0.003661167112927774
+          },
+          "passed": true
+        },
+        "max_correction_radps": 0.0,
+        "correction_limit_count": 0,
+        "motor_box_count": 0,
+        "predictive_scaling_count": 0,
+        "reference_difference": {
+          "position_m": 0.0,
+          "velocity_mps": 0.0,
+          "attitude_deg": 2.9575586669421963e-06,
+          "body_rate_radps": 0.0,
+          "motor_radps": 0.0
+        },
+        "physical_power_governor_steps": 0,
+        "physical_driver_clipped_steps": 0,
+        "nominal_gate_passed": true,
+        "zero_error_reproduction_passed": true
+      },
+      "half": {
+        "vehicle": "C",
+        "dt_s": 0.0005,
+        "pulse": false,
+        "feedback_enabled": true,
+        "task_passed": true,
+        "preparation_guard": {
+          "values": {
+            "position_m": 0.0030485239149215357,
+            "velocity_mps": 0.0171210432800604,
+            "attitude_deg": 0.14342518607611296,
+            "body_rate_radps": 0.003600142995630869
+          },
+          "passed": true
+        },
+        "max_correction_radps": 0.039937754694733485,
+        "correction_limit_count": 0,
+        "motor_box_count": 0,
+        "predictive_scaling_count": 0,
+        "reference_difference": {
+          "position_m": 7.446089437300326e-06,
+          "velocity_mps": 3.0647015311839294e-05,
+          "attitude_deg": 0.0011884725424058543,
+          "body_rate_radps": 0.00036275952814947054,
+          "motor_radps": 0.02130302519583438
+        },
+        "physical_power_governor_steps": 0,
+        "physical_driver_clipped_steps": 0,
+        "nominal_gate_passed": true
+      }
+    }
+  },
+  "nominal_sources_identical": true
+}

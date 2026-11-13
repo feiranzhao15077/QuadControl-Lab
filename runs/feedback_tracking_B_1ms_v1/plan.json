@@ -1,0 +1,40 @@
+{
+  "study_id": "feedback_tracking_v1",
+  "date": "2026-11-13",
+  "authorization": "User requested a staged roadmap and to start work. This batch implements the feedback-tracking gate only.",
+  "physics_source_commit": "948838592fca0b662c86030dfa5d48f460945ab9",
+  "reference_selection": "runs/offline_pitch_selection_v1/selection.json",
+  "references": {"A": "offline_pitch_A0_v4", "B": "offline_pitch_B1_v4", "C": "offline_pitch_C1_v4"},
+  "reference_state_source": "Original 1ms Python replay control_states.npz, not inconsistent shooting nodes. Original driver sequences unchanged as feedforward.",
+  "method": "Finite-horizon discrete TVLQR in quaternion local coordinates, with motor states and existing10ms prediction map; original Python plant owns actual dynamics.",
+  "feedback_start_s": 2.2,
+  "control_dt_s": 0.01,
+  "linearization_physics_dt_s": 0.001,
+  "error_scale": {"position_m": 0.1, "velocity_mps": 0.2, "attitude_rad": 0.03490658503988659, "body_rate_radps": 0.5, "rotor_speed_radps": 100.0},
+  "cost": {"body_error_diagonal": 1.0, "motor_error_diagonal": 0.01, "input_diagonal": 1.0, "terminal_multiplier": 100.0},
+  "driver_scale_radps": 100.0,
+  "max_correction_radps": 100.0,
+  "zero_error_deadband_scaled": 1e-12,
+  "input_protection": "Clip correction and motor speed bounds. Predict the next10ms physical-step power; if needed scale driver toward the checked zero-driver anchor by bisection. Predictor ceiling299W, main driver20N-1e-6. Record every intervention. No theorem for saturated nonlinear closed loop.",
+  "nominal_cases": ["A_1ms", "A_half", "B_1ms", "B_half", "C_1ms", "C_half"],
+  "diagnostics_if_nominal_pass": {
+    "vehicle": "C", "physics_dt_s": 0.0005,
+    "body_torque_pulse_Nm": [0.0, 0.01, 0.0],
+    "pulse_start_s": 3.15, "pulse_duration_s": 0.1,
+    "cases": ["feedback_off", "feedback_on"],
+    "semantics": "Explicit research disturbance using existing environment pulse; not a measured disturbance. Controller does not receive preview of the pulse. Local sensitivity probe only."
+  },
+  "preflight": "Local tangent Jacobians against central differences; q/-q invariance; zero-reference error; zero-input C/B embedding; Riccati finite/symmetric/positive checks; predicted power matches original actuator formula. First nominal A1ms also verifies unchanged replay at zero feedback error.",
+  "acceptance": {
+    "original_task_unchanged": true,
+    "preparation_guard_unchanged": true,
+    "refinement_position_m": 0.04,
+    "refinement_attitude_deg": 0.4,
+    "refinement_body_rate_radps": 0.15,
+    "physical_power_governor_steps": 0,
+    "physical_driver_clipped_steps": 0
+  },
+  "bounded_scope": "Six nominal flights and, only if all nominal task/refinement gates pass, two C disturbance diagnostics. No new trajectory optimization, duration search, geometry or parameter sweep. Failure stops expansion and is reported; no silent gain tuning.",
+  "limits": "Ideal full-state feedback including rotor speed, finite-time local tracking, known-model simulation. No global/robust stability or realtime/hardware claim. Passing this gate does not establish tail advantage or algorithm novelty.",
+  "parameter_status": "User: acrobatics, original single tail, simulation only. Baseline/assumptions: inherited masses, CG, inertia, 30/90ms motors,300W and fixed180deg tail. New scales, weights and pulse are research assumptions."
+}

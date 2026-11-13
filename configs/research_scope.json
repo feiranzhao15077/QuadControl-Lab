@@ -22,12 +22,13 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "Offline pitch modelling and bounded study completed. Six formal CasADi/IPOPT solves at equal600s CPU, original Python replay at1ms: all tasks completed,4 candidates pass prediction/preparation/physical validation. Selected A0/B1/C1 each replayed once at0.5ms: position differences0.066194/0.340235/0.859293m exceed0.04m; C also fails recovery position. No final refinement acceptance, no tail net-benefit claim. B succeeds at the formerly failed0.87s reference in both sampled step sizes, so old controller performance is not the discrete-model capability limit. Zero-tail C exactly embeds B. Next isolate feedback tracking or short-horizon prediction to limit long open-loop accumulation, with B sequence as C baseline, before faster actions or mechanism changes. No further controls implemented this round. Preserve all failures; report docs/offline_pitch_report.md.",
+  "next_scope": "Roadmap saved in docs/algorithm_roadmap_2026-11-13.md. Stage1 feedback gate completed with finite-horizon quaternion-local TVLQR tracking the same A0/B1/C1 references. All6 nominal 1ms/0.5ms runs pass original task/preparation/physical and refinement criteria; max position differences4.61/4.91/7.45e-6m. Two declared C torque-pulse diagnostics: feedback-off reaches ground, feedback-on passes. No gain tuning or additional optimization; all limits and failures retained. Ideal full-state local feedback only; no tail benefit, global robustness, realtime or hardware claim. Next stage: evaluate same-power dynamic pitch-braking authority and whether advance tail spin-up helps; C starts from B plus zero-tail feasible baseline. Separate C-B actuator contribution from C-A installation net benefit. No duration or geometry scans started this round.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
     "worktree": "E:/Quadcontrol/research/tail_auxiliary_rotor/quadcontrol_worktree",
     "branch": "research/tail-aux-offline",
     "current_physics_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
-  }
+  },
+  "research_branch": "research/feedback-tracking"
 }

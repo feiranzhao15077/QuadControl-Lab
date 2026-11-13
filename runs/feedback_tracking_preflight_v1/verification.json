@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "complete": true,
+  "results": [
+    {
+      "vehicle": "A",
+      "max_scaled_reference_defect": 3.552713678800501e-15,
+      "minimum_riccati_eigenvalue": 0.020517081530922764,
+      "max_stationarity_residual": 1.7763568394002505e-15,
+      "jacobian_error": 2.0558306959721803e-08,
+      "sign_invariance_error": 0.0,
+      "power_error_W": 9.379164112033322e-13,
+      "passed": true
+    },
+    {
+      "vehicle": "B",
+      "max_scaled_reference_defect": 3.552713678800501e-15,
+      "minimum_riccati_eigenvalue": 0.020516609688124923,
+      "max_stationarity_residual": 1.7763568394002505e-15,
+      "jacobian_error": 1.9712354389711096e-08,
+      "sign_invariance_error": 0.0,
+      "power_error_W": 7.673861546209082e-13,
+      "passed": true
+    },
+    {
+      "vehicle": "C",
+      "max_scaled_reference_defect": 1.0658141036401503e-14,
+      "minimum_riccati_eigenvalue": 0.02051686911289887,
+      "max_stationarity_residual": 1.7763568394002505e-15,
+      "jacobian_error": 2.543778124030954e-08,
+      "sign_invariance_error": 0.0,
+      "power_error_W": 5.968558980384842e-13,
+      "passed": true
+    }
+  ]
+}

@@ -72,15 +72,17 @@ def summarize(records, dense, final, cfg, aux, abort):
         semantics="Original Python plant, archived fixed10ms driver sequence, open-loop feasibility replay; not feedback or hardware")
 
 
-def replay(case, commands, out, dt=.001):
+def replay(case, commands, out, dt=.001, controller=None):
     out.mkdir(exist_ok=False)
     cfg = copy.deepcopy(case.cfg); cfg["physics_dt_s"] = dt
     cfg["actual_execution"] = dict(control="Saved 10ms driver sequence, no feedback during replay",
         physics_source_commit=case.plan["physics_source_commit"],
         inherited_inactive_fields=["collective_policy", "nominal_feedback", "controller gains"],
         note="Inherited task metadata is retained; commands.npz defines the executed inputs.")
+    if controller is not None:
+        cfg["actual_execution"]["control"] = "Archived feedforward plus local TVLQR feedback at 10ms; ideal full-state observation"
     write(out/"conditions.json", cfg)
-    np.savez_compressed(out/"commands.npz", time_s=np.arange(len(commands))*.01, driver_radps=commands)
+    np.savez_compressed(out/("reference_commands.npz" if controller is not None else "commands.npz"), time_s=np.arange(len(commands))*.01, driver_radps=commands)
     aux = MidpointPlant(case.params, case.cg, case.positions, copy.deepcopy(cfg["physical"]))
     aux.environment = ResearchEnvironment(cfg)
     initial = case.warm["states"][0]
@@ -90,7 +92,7 @@ def replay(case, commands, out, dt=.001):
         dynamics=RigidBodyDynamics(), environment=aux, prepared_rotor_wrench=True)
     clock = SimulationClock(dt_physics_s=dt, dt_control_s=.01, dt_sensor_s=.01, duration_s=15.37)
     integrator = RungeKutta4Integrator()
-    records, dense, knots = [], [], []
+    records, dense, knots, actual_commands = [], [], [], []
     energy = 0.; abort = None
     while not clock.finished:
         step = clock.current_step(); t = step.time_s
@@ -98,11 +100,19 @@ def replay(case, commands, out, dt=.001):
         if clock.is_control_step():
             k = round(t/.01)
             u = commands[k]
+            if controller is not None:
+                try:
+                    u = controller(k, np.r_[state_vector, plant.rotor_state.rotor_speed_radps, aux.tail_w], u)
+                except Exception as exc:
+                    abort = "feedback_failure: " + repr(exc)
+                    (out/"feedback_error.txt").write_text(traceback.format_exc(), encoding="utf-8")
+                    break
             if not np.isfinite(u).all() or np.min(u)<-1e-9:
                 raise ValueError("nonfinite or negative requested motor speed")
             command = RotorCommand(np.maximum(u[:4], 0.)**2)
             aux.command = aux.kt[4]*max(0., u[4])**2
             knots.append(np.r_[state_vector, plant.rotor_state.rotor_speed_radps, aux.tail_w])
+            actual_commands.append(u.copy())
         held = plant.advance_input(step, state_vector, command)
         rotor = held.rotor_forces
         aux.advance(dt, t, state, rotor)
@@ -133,7 +143,11 @@ def replay(case, commands, out, dt=.001):
     with (out/"control.csv").open("w",newline="",encoding="utf-8") as f:
         writer=csv.DictWriter(f,fieldnames=list(records[0]));writer.writeheader();writer.writerows(records)
     aux.save(out)
+    if controller is not None:
+        np.savez_compressed(out/"commands.npz", time_s=np.arange(len(actual_commands))*.01, driver_radps=np.asarray(actual_commands))
     summary=summarize(records,dense,state_vector,cfg,aux,abort)
+    if controller is not None:
+        summary["semantics"] = "Original Python plant, archived feedforward plus TVLQR feedback; ideal state, simulation only"
     write(out/"summary.json",summary)
     return summary,knots
 

@@ -1,0 +1,24 @@
+{
+  "vehicle": "C",
+  "dt_s": 0.0005,
+  "pulse": true,
+  "feedback_enabled": false,
+  "task_passed": false,
+  "preparation_guard": {
+    "values": {
+      "position_m": 0.003048670605571508,
+      "velocity_mps": 0.017124392923539015,
+      "attitude_deg": 0.14343574016855165,
+      "body_rate_radps": 0.003609878731060085
+    },
+    "passed": true
+  },
+  "max_correction_radps": 0.0,
+  "correction_limit_count": 0,
+  "motor_box_count": 0,
+  "predictive_scaling_count": 0,
+  "reference_difference": null,
+  "physical_power_governor_steps": 0,
+  "physical_driver_clipped_steps": 0,
+  "nominal_gate_passed": false
+}

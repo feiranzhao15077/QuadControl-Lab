@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "stage": "run",
+  "vehicle": "C",
+  "physics_dt_s": 0.0005,
+  "pulse": true,
+  "feedback_enabled": false,
+  "date": "2026-11-13",
+  "physics_source_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
+}
