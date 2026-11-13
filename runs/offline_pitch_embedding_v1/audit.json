@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "B_source": "runs\\offline_pitch_B1_v4",
+  "state_max_abs_difference": 0.0,
+  "model_power_max_abs_difference_W": 0.0,
+  "tail_state_max_radps": 0.0,
+  "interpretation": "For this fixed geometry and zero tail, C reproduces B. C task-feasible set contains B; a worse optimized C candidate is not proof of a worse physical capability.",
+  "limits": "Algebraic archived-trajectory audit, not a new C flight; does not repair the failed time-step refinement gates or certify NLP optimality."
+}

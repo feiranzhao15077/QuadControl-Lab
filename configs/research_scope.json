@@ -1,5 +1,5 @@
 {
-  "updated_local_date": "2026-11-11",
+  "updated_local_date": "2026-11-13",
   "source": "explicit user instruction in this chat",
   "user_requirements": {
     "research_environment": "computer simulation only",
@@ -22,11 +22,12 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "Bounded focused study complete: exact held-driver motor and midpoint force/energy coupling,12 targeted tests,6 hard-roll gate flights,15 pitch comparisons. Both 1/0.5ms trajectory gates pass unchanged limits; no quarter-step runs needed. Shortest sampled positive pitch pass:A0.87s,B/C0.94s. Reversed0.87s onlyA passes. C tail peak4.82e-5N; enabled/disabled differences below observed refinement differences; whole-task model input energy +11.31-11.41% overA. Archive and stop expanding the tested nominal fixed180deg-tail/current-controller acrobatics route. Preserve vectorable/foldable/extendable concept; do not generalize to all controllers/topologies. Any restart needs a specific new mechanism and testable prediction, not additional scans by default. Report docs/focused_pitch_decision_report.md; source d134156 and9488385.",
+  "next_scope": "Offline pitch modelling and bounded study completed. Six formal CasADi/IPOPT solves at equal600s CPU, original Python replay at1ms: all tasks completed,4 candidates pass prediction/preparation/physical validation. Selected A0/B1/C1 each replayed once at0.5ms: position differences0.066194/0.340235/0.859293m exceed0.04m; C also fails recovery position. No final refinement acceptance, no tail net-benefit claim. B succeeds at the formerly failed0.87s reference in both sampled step sizes, so old controller performance is not the discrete-model capability limit. Zero-tail C exactly embeds B. Next isolate feedback tracking or short-horizon prediction to limit long open-loop accumulation, with B sequence as C baseline, before faster actions or mechanism changes. No further controls implemented this round. Preserve all failures; report docs/offline_pitch_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
     "worktree": "E:/Quadcontrol/research/tail_auxiliary_rotor/quadcontrol_worktree",
-    "branch": "research/tail-aux-maneuver"
+    "branch": "research/tail-aux-offline",
+    "current_physics_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
   }
 }

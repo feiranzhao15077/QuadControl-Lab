@@ -1,0 +1,66 @@
+{
+  "vehicle": "B",
+  "candidate": "runs\\offline_pitch_B1_v4",
+  "same_pass_classification": true,
+  "summary": {
+    "passed": true,
+    "checks": {
+      "completed": true,
+      "recovered_position": true,
+      "recovered_speed": true,
+      "recovered_attitude": true,
+      "recovered_rate": true,
+      "altitude_budget": true,
+      "motion_tracking": true,
+      "motion_rate": true,
+      "braking": true,
+      "angular_travel": true
+    },
+    "motion_max_tracking_error_deg": 0.004904683119557043,
+    "motion_max_rate_error_radps": 0.00030670278561753674,
+    "brake_late_max_rate_radps": 0.0002698863287302231,
+    "requested_angular_travel_deg": 239.90550221002883,
+    "actual_axis_angular_travel_deg": 239.94486880112106,
+    "scheduled_motion_s": 0.8700000000000001,
+    "final_window_max": {
+      "position_error_m": 0.4447367534983476,
+      "speed_mps": 0.23026839564714252,
+      "attitude_upright_error_deg": 0.4721865997538218,
+      "body_rate_radps": 0.08428667720581183
+    },
+    "min_altitude_m": 7.33730855607461,
+    "max_altitude_loss_m": 0.6626914439253904,
+    "final_state": [
+      -0.40481033775708797,
+      0.004920091550825719,
+      8.18263336340964,
+      -0.079289241629062,
+      0.00038404948919186586,
+      -0.23993518048874535,
+      0.9999935651701879,
+      -0.00012825286445353545,
+      -0.0030952097300335213,
+      0.001809100922327991,
+      -0.09645403353431163,
+      0.024114220350442087,
+      -0.0340983824777226
+    ],
+    "abort_reason": null,
+    "physics_steps": 30740,
+    "control_samples": 1537,
+    "model_electric_energy_J": 2160.421062476691,
+    "peak_model_electric_W": 254.13336551708477,
+    "power_governor_steps": 0,
+    "driver_clipped_steps": 0,
+    "tail_peak_N": 0.0,
+    "tail_impulse_Ns": 0.0,
+    "semantics": "Original Python plant, archived fixed10ms driver sequence, open-loop feasibility replay; not feedback or hardware"
+  },
+  "difference": {
+    "position_m": 0.340234789894782,
+    "velocity_mps": 0.08010087829300788,
+    "attitude_deg": 0.07405523325844447,
+    "body_rate_radps": 0.00027913059287627015,
+    "motor_radps": 9.094947017729282e-13
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "rows": [
+    {
+      "vehicle": "A",
+      "seed": 0,
+      "solver_success": false,
+      "return_status": "Maximum_CpuTime_Exceeded",
+      "trajectory_passed": true,
+      "validated_candidate": true,
+      "prediction_comparison": {
+        "position_m": 0.00010195294975554484,
+        "velocity_mps": 2.5021836952036684e-05,
+        "attitude_deg": 2.5327019294612925e-05,
+        "body_rate_radps": 1.4174817982439638e-05,
+        "motor_radps": 7.958078640513122e-13
+      },
+      "preparation_guard": {
+        "position_m": 0.0036537779272624925,
+        "velocity_mps": 0.01932713000512861,
+        "attitude_deg": 0.002583032023795425,
+        "body_rate_radps": 1.3924562382509994e-05
+      },
+      "preparation_guard_passed": true,
+      "max_scaled_defect": 1.4922026757166474e-06,
+      "motion_max_tracking_error_deg": 0.004053069877799597,
+      "motion_max_rate_error_radps": 0.00012638256071494428,
+      "brake_late_max_rate_radps": 0.00012638256071494428,
+      "tail_peak_N": 0.0,
+      "tail_impulse_Ns": 0.0,
+      "model_electric_energy_J": 1939.819085709161,
+      "peak_model_electric_W": 231.73891165506677,
+      "power_governor_steps": 0,
+      "driver_clipped_steps": 0,
+      "path": "runs\\offline_pitch_A0_v4",
+      "objective": 0.00010434005017530465
+    },
+    {
+      "vehicle": "A",
+      "seed": 1,
+      "solver_success": false,
+      "return_status": "Maximum_CpuTime_Exceeded",
+      "trajectory_passed": true,
+      "validated_candidate": true,
+      "prediction_comparison": {
+        "position_m": 5.764656213995906e-06,
+        "velocity_mps": 7.694689096106944e-06,
+        "attitude_deg": 0.0005381673309974611,
+        "body_rate_radps": 0.00010367753927056558,
+        "motor_radps": 6.821210263296962e-13
+      },
+      "preparation_guard": {
+        "position_m": 0.003500096485417908,
+        "velocity_mps": 0.016706293950043215,
+        "attitude_deg": 0.00016271949159048552,
+        "body_rate_radps": 2.0739097763084895e-06
+      },
+      "preparation_guard_passed": true,
+      "max_scaled_defect": 2.362314155535117e-06,
+      "motion_max_tracking_error_deg": 0.0035361148286073324,
+      "motion_max_rate_error_radps": 0.00015014243470638653,
+      "brake_late_max_rate_radps": 0.0001490657337741488,
+      "tail_peak_N": 0.0,
+      "tail_impulse_Ns": 0.0,
+      "model_electric_energy_J": 1940.2171942212537,
+      "peak_model_electric_W": 225.99846808777255,
+      "power_governor_steps": 0,
+      "driver_clipped_steps": 0,
+      "path": "runs\\offline_pitch_A1_v4",
+      "objective": 0.00010435664289876144
+    },
+    {
+      "vehicle": "B",
+      "seed": 0,
+      "solver_success": false,
+      "return_status": "Maximum_CpuTime_Exceeded",
+      "trajectory_passed": true,
+      "validated_candidate": false,
+      "prediction_comparison": {
+        "position_m": 0.001975023417219534,
+        "velocity_mps": 0.0004797957432067033,
+        "attitude_deg": 0.00047704177505634315,
+        "body_rate_radps": 0.00015855675024088053,
+        "motor_radps": 6.821210263296962e-13
+      },
+      "preparation_guard": {
+        "position_m": 0.005624219656028307,
+        "velocity_mps": 0.019786309960492604,
+        "attitude_deg": 0.001908556705606905,
+        "body_rate_radps": 1.7719345297424203e-05
+      },
+      "preparation_guard_passed": true,
+      "max_scaled_defect": 1.6403900792778814e-05,
+      "motion_max_tracking_error_deg": 0.003417404542283426,
+      "motion_max_rate_error_radps": 0.0002580154564471908,
+      "brake_late_max_rate_radps": 0.0002580154564471908,
+      "tail_peak_N": 0.0,
+      "tail_impulse_Ns": 0.0,
+      "model_electric_energy_J": 2158.528370807796,
+      "peak_model_electric_W": 256.6876861729279,
+      "power_governor_steps": 0,
+      "driver_clipped_steps": 0,
+      "path": "runs\\offline_pitch_B0_v4",
+      "objective": 0.00011512104936367145
+    },
+    {
+      "vehicle": "B",
+      "seed": 1,
+      "solver_success": false,
+      "return_status": "Maximum_CpuTime_Exceeded",
+      "trajectory_passed": true,
+      "validated_candidate": true,
+      "prediction_comparison": {
+        "position_m": 0.00031050676768063255,
+        "velocity_mps": 8.146568152778972e-05,
+        "attitude_deg": 0.0003050589510612903,
+        "body_rate_radps": 0.000484302944572835,
+        "motor_radps": 1.1903011909453198e-10
+      },
+      "preparation_guard": {
+        "position_m": 0.004773452860978921,
+        "velocity_mps": 0.019921562510928963,
+        "attitude_deg": 0.0024579578337712467,
+        "body_rate_radps": 1.788236558293096e-05
+      },
+      "preparation_guard_passed": true,
+      "max_scaled_defect": 2.552062478013914e-05,
+      "motion_max_tracking_error_deg": 0.0037141740359499823,
+      "motion_max_rate_error_radps": 0.00013911985613603952,
+      "brake_late_max_rate_radps": 0.00013911985613603952,
+      "tail_peak_N": 0.0,
+      "tail_impulse_Ns": 0.0,
+      "model_electric_energy_J": 2160.4195144659275,
+      "peak_model_electric_W": 253.82175828232994,
+      "power_governor_steps": 0,
+      "driver_clipped_steps": 0,
+      "path": "runs\\offline_pitch_B1_v4",
+      "objective": 0.00011524049992199482
+    },
+    {
+      "vehicle": "C",
+      "seed": 0,
+      "solver_success": false,
+      "return_status": "Maximum_CpuTime_Exceeded",
+      "trajectory_passed": true,
+      "validated_candidate": false,
+      "prediction_comparison": {
+        "position_m": 0.11414662405721314,
+        "velocity_mps": 0.024635774601449383,
+        "attitude_deg": 0.13978957129584932,
+        "body_rate_radps": 0.0016766174279541051,
+        "motor_radps": 7.417635610147313e-11
+      },
+      "preparation_guard": {
+        "position_m": 0.0014356870461296252,
+        "velocity_mps": 0.0191553715746728,
+        "attitude_deg": 0.11998302675161623,
+        "body_rate_radps": 0.008548424380901422
+      },
+      "preparation_guard_passed": true,
+      "max_scaled_defect": 0.00030699093140940104,
+      "motion_max_tracking_error_deg": 0.1312710331814869,
+      "motion_max_rate_error_radps": 0.09253946082414362,
+      "brake_late_max_rate_radps": 0.06327304162401381,
+      "tail_peak_N": 0.2812819949206256,
+      "tail_impulse_Ns": 2.453619581667717,
+      "model_electric_energy_J": 2230.6851548856184,
+      "peak_model_electric_W": 270.3125920673886,
+      "power_governor_steps": 0,
+      "driver_clipped_steps": 0,
+      "path": "runs\\offline_pitch_C0_v4",
+      "objective": 0.0002909286238349534
+    },
+    {
+      "vehicle": "C",
+      "seed": 1,
+      "solver_success": false,
+      "return_status": "Maximum_CpuTime_Exceeded",
+      "trajectory_passed": true,
+      "validated_candidate": true,
+      "prediction_comparison": {
+        "position_m": 2.334558218509544e-10,
+        "velocity_mps": 7.591880255355566e-11,
+        "attitude_deg": 1.7075472925031877e-06,
+        "body_rate_radps": 3.2948895091191477e-13,
+        "motor_radps": 6.821210263296962e-13
+      },
+      "preparation_guard": {
+        "position_m": 0.0030482978425789013,
+        "velocity_mps": 0.017125787724319236,
+        "attitude_deg": 0.14371418179772366,
+        "body_rate_radps": 0.003661167112927774
+      },
+      "preparation_guard_passed": true,
+      "max_scaled_defect": 5.329070518200751e-16,
+      "motion_max_tracking_error_deg": 4.629027109483859,
+      "motion_max_rate_error_radps": 1.0622663152592329,
+      "brake_late_max_rate_radps": 0.2628262925805036,
+      "tail_peak_N": 0.10844744382741449,
+      "tail_impulse_Ns": 0.6834982023429693,
+      "model_electric_energy_J": 2186.339752705889,
+      "peak_model_electric_W": 278.0459794517328,
+      "power_governor_steps": 0,
+      "driver_clipped_steps": 0,
+      "path": "runs\\offline_pitch_C1_v4",
+      "objective": 0.048736389275338056
+    }
+  ],
+  "chosen": {
+    "A": "runs\\offline_pitch_A0_v4",
+    "B": "runs\\offline_pitch_B1_v4",
+    "C": "runs\\offline_pitch_C1_v4"
+  },
+  "rule": "minimum declared objective among independently validated candidates, within each vehicle only"
+}

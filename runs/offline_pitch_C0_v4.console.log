@@ -1,0 +1,56 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:    30309
+                     variables with only lower bounds:        0
+                variables with lower and upper bounds:        0
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:    23724
+Total number of inequality constraints...............:    41430
+        inequality constraints with only lower bounds:    13170
+   inequality constraints with lower and upper bounds:    13175
+        inequality constraints with only upper bounds:    15085
+
+{"iteration": 0, "objective": 0.16901072959706478, "elapsed_s": 5.561999999918044}
+{"iteration": 10, "objective": 0.08619478407246606, "elapsed_s": 51.48399999993853}
+In iteration 15, 1 Slack too small, adjusting variable bound
+{"iteration": 20, "objective": 0.08058793760408758, "elapsed_s": 97.4680000001099}
+In iteration 20, 1 Slack too small, adjusting variable bound
+In iteration 22, 1 Slack too small, adjusting variable bound
+{"iteration": 30, "objective": 0.0015483140238377671, "elapsed_s": 143.4210000000894}
+{"iteration": 40, "objective": 0.001454744233838297, "elapsed_s": 188.3430000001099}
+{"iteration": 50, "objective": 0.000950442875608665, "elapsed_s": 241.3430000001099}
+{"iteration": 60, "objective": 0.001634196469142598, "elapsed_s": 295.85899999993853}
+{"iteration": 70, "objective": 0.0016311567641081443, "elapsed_s": 348.2029999999795}
+{"iteration": 80, "objective": 0.0009118273175729155, "elapsed_s": 399.81199999991804}
+In iteration 83, 1 Slack too small, adjusting variable bound
+{"iteration": 90, "objective": 0.0012819674417259284, "elapsed_s": 453.01499999989755}
+{"iteration": 100, "objective": 0.0012836547373015325, "elapsed_s": 505.4210000000894}
+{"iteration": 110, "objective": 0.0009123703643510353, "elapsed_s": 556.811999999918}
+
+Number of Iterations....: 119
+
+                                   (scaled)                 (unscaled)
+Objective...............:   2.9092862383495340e-04    2.9092862383495340e-04
+Dual infeasibility......:   1.1227794236774995e+00    1.1227794236774995e+00
+Constraint violation....:   3.0699093140940104e-04    3.0699093140940104e-04
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   3.4401626486991077e-08    3.4401626486991077e-08
+Overall NLP error.......:   8.0746492676773018e-01    1.1227794236774995e+00
+
+
+Number of objective function evaluations             = 128
+Number of objective gradient evaluations             = 120
+Number of equality constraint evaluations            = 134
+Number of inequality constraint evaluations          = 134
+Number of equality constraint Jacobian evaluations   = 120
+Number of inequality constraint Jacobian evaluations = 120
+Number of Lagrangian Hessian evaluations             = 119
+Total seconds in IPOPT                               = 601.466
+
+EXIT: Maximum CPU time exceeded.
+{"vehicle": "C", "seed": 0, "solver_success": false, "return_status": "Maximum_CpuTime_Exceeded", "trajectory_passed": true, "validated_candidate": false, "prediction_comparison": {"position_m": 0.11414662405721314, "velocity_mps": 0.024635774601449383, "attitude_deg": 0.13978957129584932, "body_rate_radps": 0.0016766174279541051, "motor_radps": 7.417635610147313e-11}, "preparation_guard": {"position_m": 0.0014356870461296252, "velocity_mps": 0.0191553715746728, "attitude_deg": 0.11998302675161623, "body_rate_radps": 0.008548424380901422}, "preparation_guard_passed": true, "max_scaled_defect": 0.00030699093140940104, "motion_max_tracking_error_deg": 0.1312710331814869, "motion_max_rate_error_radps": 0.09253946082414362, "brake_late_max_rate_radps": 0.06327304162401381, "tail_peak_N": 0.2812819949206256, "tail_impulse_Ns": 2.453619581667717, "model_electric_energy_J": 2230.6851548856184, "peak_model_electric_W": 270.3125920673886, "power_governor_steps": 0, "driver_clipped_steps": 0}

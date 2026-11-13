@@ -75,6 +75,10 @@ def summarize(records, dense, final, cfg, aux, abort):
 def replay(case, commands, out, dt=.001):
     out.mkdir(exist_ok=False)
     cfg = copy.deepcopy(case.cfg); cfg["physics_dt_s"] = dt
+    cfg["actual_execution"] = dict(control="Saved 10ms driver sequence, no feedback during replay",
+        physics_source_commit=case.plan["physics_source_commit"],
+        inherited_inactive_fields=["collective_policy", "nominal_feedback", "controller gains"],
+        note="Inherited task metadata is retained; commands.npz defines the executed inputs.")
     write(out/"conditions.json", cfg)
     np.savez_compressed(out/"commands.npz", time_s=np.arange(len(commands))*.01, driver_radps=commands)
     aux = MidpointPlant(case.params, case.cg, case.positions, copy.deepcopy(cfg["physical"]))
@@ -241,7 +245,7 @@ def main():
     ap.add_argument("--vehicle",choices=list("ABC"));ap.add_argument("--seed",type=int,choices=[0,1]);ap.add_argument("--candidate",type=Path);ap.add_argument("--out",type=Path,required=True)
     args=ap.parse_args();out=args.out;out.mkdir(parents=True,exist_ok=False)
     manifest=dict(status="running",stage=args.stage,vehicle=args.vehicle,seed=args.seed,
-        python=sys.version,casadi=ca.__version__,numpy=np.__version__,physics_dt_s=.001,
+        python=sys.version,casadi=ca.__version__,numpy=np.__version__,physics_dt_s=.0005 if args.stage=="half" else .001,
         source_worktree_commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=REPO,text=True).strip())
     write(out/"manifest.json",manifest);snapshot(out)
     try:

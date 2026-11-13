@@ -1,0 +1,32 @@
+{
+  "vehicle": "B",
+  "seed": 1,
+  "solver_success": false,
+  "return_status": "Maximum_CpuTime_Exceeded",
+  "trajectory_passed": true,
+  "validated_candidate": true,
+  "prediction_comparison": {
+    "position_m": 0.00031050676768063255,
+    "velocity_mps": 8.146568152778972e-05,
+    "attitude_deg": 0.0003050589510612903,
+    "body_rate_radps": 0.000484302944572835,
+    "motor_radps": 1.1903011909453198e-10
+  },
+  "preparation_guard": {
+    "position_m": 0.004773452860978921,
+    "velocity_mps": 0.019921562510928963,
+    "attitude_deg": 0.0024579578337712467,
+    "body_rate_radps": 1.788236558293096e-05
+  },
+  "preparation_guard_passed": true,
+  "max_scaled_defect": 2.552062478013914e-05,
+  "motion_max_tracking_error_deg": 0.0037141740359499823,
+  "motion_max_rate_error_radps": 0.00013911985613603952,
+  "brake_late_max_rate_radps": 0.00013911985613603952,
+  "tail_peak_N": 0.0,
+  "tail_impulse_Ns": 0.0,
+  "model_electric_energy_J": 2160.4195144659275,
+  "peak_model_electric_W": 253.82175828232994,
+  "power_governor_steps": 0,
+  "driver_clipped_steps": 0
+}
