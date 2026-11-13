@@ -1,0 +1,97 @@
+[
+  {
+    "iteration": 0,
+    "objective": 0.662424215153794,
+    "elapsed_s": 0.48400000017136335
+  },
+  {
+    "iteration": 10,
+    "objective": 0.6357722575576679,
+    "elapsed_s": 4.109000000171363
+  },
+  {
+    "iteration": 20,
+    "objective": 0.6356646301508112,
+    "elapsed_s": 8.155999999959022
+  },
+  {
+    "iteration": 30,
+    "objective": 0.6354290265799138,
+    "elapsed_s": 11.562000000150874
+  },
+  {
+    "iteration": 40,
+    "objective": 0.6350651690610258,
+    "elapsed_s": 14.719000000040978
+  },
+  {
+    "iteration": 50,
+    "objective": 0.6350578477514077,
+    "elapsed_s": 18.141000000061467
+  },
+  {
+    "iteration": 60,
+    "objective": 0.6350581492890433,
+    "elapsed_s": 21.42200000002049
+  },
+  {
+    "iteration": 70,
+    "objective": 0.6350581208564777,
+    "elapsed_s": 25.094000000040978
+  },
+  {
+    "iteration": 80,
+    "objective": 0.6346923333288296,
+    "elapsed_s": 27.969000000040978
+  },
+  {
+    "iteration": 90,
+    "objective": 0.6333965754513688,
+    "elapsed_s": 30.92200000002049
+  },
+  {
+    "iteration": 100,
+    "objective": 0.6333919261115648,
+    "elapsed_s": 34.687000000150874
+  },
+  {
+    "iteration": 110,
+    "objective": 0.6333895906584165,
+    "elapsed_s": 38.10900000017136
+  },
+  {
+    "iteration": 120,
+    "objective": 0.6308326403116291,
+    "elapsed_s": 40.96900000004098
+  },
+  {
+    "iteration": 130,
+    "objective": 0.6202602353071761,
+    "elapsed_s": 43.71900000004098
+  },
+  {
+    "iteration": 140,
+    "objective": 0.48170294327728896,
+    "elapsed_s": 46.53099999995902
+  },
+  {
+    "iteration": 150,
+    "objective": 0.48139732692360626,
+    "elapsed_s": 49.23400000017136
+  },
+  {
+    "iteration": 160,
+    "objective": 0.4797303376527667,
+    "elapsed_s": 51.96900000004098
+  },
+  {
+    "iteration": 170,
+    "objective": 0.47191992360965873,
+    "elapsed_s": 54.687000000150874
+  },
+  {
+    "iteration": 180,
+    "objective": 0.4661460661109106,
+    "elapsed_s": 57.40599999995902
+  }
+]

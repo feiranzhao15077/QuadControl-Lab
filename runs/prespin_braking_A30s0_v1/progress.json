@@ -1,0 +1,97 @@
+[
+  {
+    "iteration": 0,
+    "objective": 0.6490695046857015,
+    "elapsed_s": 0.48499999986961484
+  },
+  {
+    "iteration": 10,
+    "objective": 0.6477612489648296,
+    "elapsed_s": 4.2189999998081475
+  },
+  {
+    "iteration": 20,
+    "objective": 0.6457571050779487,
+    "elapsed_s": 7.312999999849126
+  },
+  {
+    "iteration": 30,
+    "objective": 0.6457945779608825,
+    "elapsed_s": 10.562999999849126
+  },
+  {
+    "iteration": 40,
+    "objective": 0.6265516664964647,
+    "elapsed_s": 13.265999999828637
+  },
+  {
+    "iteration": 50,
+    "objective": 0.6266333814882133,
+    "elapsed_s": 16.640999999828637
+  },
+  {
+    "iteration": 60,
+    "objective": 0.6266977213915517,
+    "elapsed_s": 20.062999999849126
+  },
+  {
+    "iteration": 70,
+    "objective": 0.6265786018536281,
+    "elapsed_s": 23.54699999978766
+  },
+  {
+    "iteration": 80,
+    "objective": 0.6262486863927667,
+    "elapsed_s": 26.57799999997951
+  },
+  {
+    "iteration": 90,
+    "objective": 0.5021286261249249,
+    "elapsed_s": 29.187999999849126
+  },
+  {
+    "iteration": 100,
+    "objective": 0.501587905211728,
+    "elapsed_s": 33.04699999978766
+  },
+  {
+    "iteration": 110,
+    "objective": 0.5023046994017053,
+    "elapsed_s": 36.687999999849126
+  },
+  {
+    "iteration": 120,
+    "objective": 0.5025030950896586,
+    "elapsed_s": 40.17199999978766
+  },
+  {
+    "iteration": 130,
+    "objective": 0.5025678020857938,
+    "elapsed_s": 43.45299999997951
+  },
+  {
+    "iteration": 140,
+    "objective": 0.5016044563422336,
+    "elapsed_s": 46.20299999997951
+  },
+  {
+    "iteration": 150,
+    "objective": 0.501582863963031,
+    "elapsed_s": 49.64099999982864
+  },
+  {
+    "iteration": 160,
+    "objective": 0.501523818936056,
+    "elapsed_s": 53.07799999997951
+  },
+  {
+    "iteration": 170,
+    "objective": 0.4931986559079905,
+    "elapsed_s": 56.187999999849126
+  },
+  {
+    "iteration": 180,
+    "objective": 0.4908961340339841,
+    "elapsed_s": 58.96899999980815
+  }
+]

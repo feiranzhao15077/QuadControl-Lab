@@ -1,0 +1,11 @@
+{
+  "vehicle": "B",
+  "brake_window_s": 0.04,
+  "seed": 0,
+  "solver_success": false,
+  "return_status": "Maximum_Iterations_Exceeded",
+  "iterations": 180,
+  "elapsed_s": 54.235000000102445,
+  "objective": 0.5150267664275221,
+  "max_scaled_defect": 7.646164449681692e-06
+}

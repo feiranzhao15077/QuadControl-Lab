@@ -1,0 +1,59 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:     1151
+                     variables with only lower bounds:        0
+                variables with lower and upper bounds:        0
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:      935
+Total number of inequality constraints...............:     5410
+        inequality constraints with only lower bounds:      540
+   inequality constraints with lower and upper bounds:      475
+        inequality constraints with only upper bounds:     4395
+
+{"iteration": 0, "objective": 0.7360520712516576, "elapsed_s": 0.4529999999795109}
+{"iteration": 10, "objective": 0.7053115463517114, "elapsed_s": 3.3119999999180436}
+{"iteration": 20, "objective": 0.7049552531432275, "elapsed_s": 7.233999999938533}
+{"iteration": 30, "objective": 0.7050658263918521, "elapsed_s": 10.780999999959022}
+{"iteration": 40, "objective": 0.7050574762759938, "elapsed_s": 14.155999999959022}
+{"iteration": 50, "objective": 0.705064697343753, "elapsed_s": 17.233999999938533}
+{"iteration": 60, "objective": 0.7050646958137581, "elapsed_s": 21.0}
+{"iteration": 70, "objective": 0.7049757231512568, "elapsed_s": 23.70299999997951}
+{"iteration": 80, "objective": 0.6981483481261335, "elapsed_s": 26.483999999938533}
+{"iteration": 90, "objective": 0.5495862945192548, "elapsed_s": 29.218000000109896}
+{"iteration": 100, "objective": 0.5297941550562846, "elapsed_s": 32.15599999995902}
+{"iteration": 110, "objective": 0.5301915112610663, "elapsed_s": 35.82799999997951}
+{"iteration": 120, "objective": 0.5302385435421947, "elapsed_s": 39.48399999993853}
+{"iteration": 130, "objective": 0.530200634121071, "elapsed_s": 42.936999999918044}
+{"iteration": 140, "objective": 0.5221710878033844, "elapsed_s": 45.73399999993853}
+{"iteration": 150, "objective": 0.5221600124834768, "elapsed_s": 48.48399999993853}
+{"iteration": 160, "objective": 0.5191495589185559, "elapsed_s": 51.25}
+{"iteration": 170, "objective": 0.5154066760651373, "elapsed_s": 54.093000000109896}
+{"iteration": 180, "objective": 0.5138231962591595, "elapsed_s": 56.843000000109896}
+
+Number of Iterations....: 180
+
+                                   (scaled)                 (unscaled)
+Objective...............:   5.1362232816927011e-01    5.1362232816927011e-01
+Dual infeasibility......:   3.1868468996359058e-03    3.1868468996359058e-03
+Constraint violation....:   2.2668142796999913e-06    9.2141779799735480e-06
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   1.4317921484815049e-11    1.4317921484815049e-11
+Overall NLP error.......:   3.1868468996359058e-03    3.1868468996359058e-03
+
+
+Number of objective function evaluations             = 247
+Number of objective gradient evaluations             = 180
+Number of equality constraint evaluations            = 247
+Number of inequality constraint evaluations          = 247
+Number of equality constraint Jacobian evaluations   = 181
+Number of inequality constraint Jacobian evaluations = 181
+Number of Lagrangian Hessian evaluations             = 180
+Total seconds in IPOPT                               = 56.829
+
+EXIT: Maximum Number of Iterations Exceeded.
+{"vehicle": "B", "brake_window_s": 0.04, "seed": 1, "solver_success": false, "return_status": "Maximum_Iterations_Exceeded", "iterations": 180, "elapsed_s": 57.125, "objective": 0.5136223281692701, "max_scaled_defect": 3.0215428169070616e-08, "validated_candidate": true, "prediction_comparison": {"position_m": 3.989920409600901e-08, "velocity_mps": 5.323631190680167e-07, "attitude_deg": 2.4148365394514667e-06, "body_rate_radps": 3.5070697817709213e-07, "motor_radps": 4.547473508864641e-13}, "prediction_passed": true, "trajectory_passed": true, "summary": {"passed": true, "checks": {"completed": true, "preparation_tube": true, "braking": true, "held_attitude": true, "held_rate": true, "altitude": true, "horizontal": true, "speed": true, "power": true, "no_governor": true, "no_clipping": true}, "preparation": {"position_m": 0.0001345093546718527, "velocity_mps": 0.004520621663395514, "attitude_deg": 0.019585140354062818, "body_rate_radps": 0.016000073654227294}, "braking": {"min_pitch_rate_radps": 0.06297944042870013, "max_pitch_rate_radps": 1.976616048494978, "max_side_rate_radps": 0.003893690098858354}, "hold": {"max_total_rate_radps": 0.03985934409728096, "max_attitude_error_deg": 0.1603025996309752}, "whole": {"min_altitude_m": 7.8179709566365485, "max_horizontal_m": 0.3688296484265416, "max_speed_mps": 1.519904606916283, "peak_model_electric_W": 139.7323150401679, "power_governor_steps": 0, "driver_clipped_steps": 0}, "phase_energy": {"preparation_J": 40.461993804835146, "braking_J": 3.3380866749275837, "hold_J": 7.561345361584258}, "model_electric_energy_J": 51.36142584134698, "physics_steps": 540, "abort_reason": null, "brake_entry_state": [-0.17012754189727314, -2.6210629555044295e-07, 7.961006855557818, -0.8556572960154776, -1.025655816018176e-05, -0.1778224377302627, 0.9999999882593088, 9.032944288137236e-06, 0.00015288189352734315, 5.187960461348787e-06, -0.0022963749441162595, 1.9841656563236683, 5.07877598087008e-05, 486.3187666215839, 485.06634567987993, 496.4595829922803, 497.7893833464523, 0.0], "brake_entry_tail_thrust_N": 0.0, "initial_rotor_kinetic_energy_J": [0.639360156966851, 0.6393601569668513, 0.7015148430331487, 0.7015148430331487, 0.0], "final_rotor_kinetic_energy_J": [0.06346541018414704, 0.06357510685410982, 0.07715792710035439, 0.07454164482494881, 0.0], "tail_peak_midpoint_thrust_N": 0.0, "semantics": "Actual original Python 3D plant, finite preparation/braking/hold open-loop simulation; no hardware or feedback validation"}}

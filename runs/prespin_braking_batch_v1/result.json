@@ -1,0 +1,241 @@
+{
+  "status": "completed",
+  "solves": [
+    {
+      "path": "runs\\prespin_braking_A40s0_v1",
+      "vehicle": "A",
+      "window_ms": 40,
+      "seed": 0,
+      "valid": true,
+      "objective": 0.47246080484152764,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_A40s1_v1",
+      "vehicle": "A",
+      "window_ms": 40,
+      "seed": 1,
+      "valid": true,
+      "objective": 0.46572298990948796,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_B40s0_v1",
+      "vehicle": "B",
+      "window_ms": 40,
+      "seed": 0,
+      "valid": false,
+      "objective": 0.5150267664275221,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_B40s1_v1",
+      "vehicle": "B",
+      "window_ms": 40,
+      "seed": 1,
+      "valid": true,
+      "objective": 0.5136223281692701,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_C40s0_v1",
+      "vehicle": "C",
+      "window_ms": 40,
+      "seed": 0,
+      "valid": true,
+      "objective": 0.48365700524020216,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_C40s1_v1",
+      "vehicle": "C",
+      "window_ms": 40,
+      "seed": 1,
+      "valid": false,
+      "objective": 0.5387898444518645,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_A30s0_v1",
+      "vehicle": "A",
+      "window_ms": 30,
+      "seed": 0,
+      "valid": true,
+      "objective": 0.49092479731228256,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_A30s1_v1",
+      "vehicle": "A",
+      "window_ms": 30,
+      "seed": 1,
+      "valid": true,
+      "objective": 0.4679946401362417,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_B30s0_v1",
+      "vehicle": "B",
+      "window_ms": 30,
+      "seed": 0,
+      "valid": false,
+      "objective": 0.15850760368237882,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_B30s1_v1",
+      "vehicle": "B",
+      "window_ms": 30,
+      "seed": 1,
+      "valid": true,
+      "objective": 0.6211247914878042,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_C30s0_v1",
+      "vehicle": "C",
+      "window_ms": 30,
+      "seed": 0,
+      "valid": false,
+      "objective": 0.5247685030206262,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_C30s1_v1",
+      "vehicle": "C",
+      "window_ms": 30,
+      "seed": 1,
+      "valid": true,
+      "objective": 0.4914215987016917,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_A20s0_v1",
+      "vehicle": "A",
+      "window_ms": 20,
+      "seed": 0,
+      "valid": false,
+      "objective": 0.26248696919505643,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_A20s1_v1",
+      "vehicle": "A",
+      "window_ms": 20,
+      "seed": 1,
+      "valid": false,
+      "objective": 0.6009919892440262,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_B20s0_v1",
+      "vehicle": "B",
+      "window_ms": 20,
+      "seed": 0,
+      "valid": false,
+      "objective": 0.5163163352790031,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_B20s1_v1",
+      "vehicle": "B",
+      "window_ms": 20,
+      "seed": 1,
+      "valid": false,
+      "objective": 0.7037861101371505,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_C20s0_v1",
+      "vehicle": "C",
+      "window_ms": 20,
+      "seed": 0,
+      "valid": false,
+      "objective": 0.9981493984346939,
+      "solver_success": false
+    },
+    {
+      "path": "runs\\prespin_braking_C20s1_v1",
+      "vehicle": "C",
+      "window_ms": 20,
+      "seed": 1,
+      "valid": false,
+      "objective": 0.9330379431814535,
+      "solver_success": false
+    }
+  ],
+  "selected": [
+    {
+      "vehicle": "A",
+      "window_ms": 40,
+      "path": "runs\\prespin_braking_A40s1_v1"
+    },
+    {
+      "vehicle": "B",
+      "window_ms": 40,
+      "path": "runs\\prespin_braking_B40s1_v1"
+    },
+    {
+      "vehicle": "C",
+      "window_ms": 40,
+      "path": "runs\\prespin_braking_C40s0_v1"
+    },
+    {
+      "vehicle": "A",
+      "window_ms": 30,
+      "path": "runs\\prespin_braking_A30s1_v1"
+    },
+    {
+      "vehicle": "B",
+      "window_ms": 30,
+      "path": "runs\\prespin_braking_B30s1_v1"
+    },
+    {
+      "vehicle": "C",
+      "window_ms": 30,
+      "path": "runs\\prespin_braking_C30s1_v1"
+    }
+  ],
+  "half": [
+    {
+      "vehicle": "A",
+      "window_ms": 40,
+      "path": "runs\\prespin_braking_A40_half_v1",
+      "passed": true
+    },
+    {
+      "vehicle": "B",
+      "window_ms": 40,
+      "path": "runs\\prespin_braking_B40_half_v1",
+      "passed": true
+    },
+    {
+      "vehicle": "C",
+      "window_ms": 40,
+      "path": "runs\\prespin_braking_C40_half_v1",
+      "passed": true
+    },
+    {
+      "vehicle": "A",
+      "window_ms": 30,
+      "path": "runs\\prespin_braking_A30_half_v1",
+      "passed": true
+    },
+    {
+      "vehicle": "B",
+      "window_ms": 30,
+      "path": "runs\\prespin_braking_B30_half_v1",
+      "passed": true
+    },
+    {
+      "vehicle": "C",
+      "window_ms": 30,
+      "path": "runs\\prespin_braking_C30_half_v1",
+      "passed": true
+    }
+  ],
+  "fallback": [
+    "runs\\prespin_braking_C40_fallback_v1",
+    "runs\\prespin_braking_C30_fallback_v1"
+  ]
+}

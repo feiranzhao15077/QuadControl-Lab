@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\prespin_braking_run.py", line 232, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\prespin_braking_run.py", line 206, in main
+    if a.stage=='preflight':preflight(out)
+                            ^^^^^^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\prespin_braking_run.py", line 145, in preflight
+    u=np.tile(p.initial[13:],(p.N,1));summary,x=replay(p,u,out/v)
+                                                ^^^^^^^^^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\prespin_braking_run.py", line 131, in replay
+    write(out/'summary.json',result)
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\offline_pitch_model.py", line 25, in write
+    Path(p).write_text(json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\15077\AppData\Local\Programs\Python\Python311\Lib\json\__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "C:\Users\15077\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "C:\Users\15077\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\15077\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\15077\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\15077\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "C:\Users\15077\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool is not JSON serializable

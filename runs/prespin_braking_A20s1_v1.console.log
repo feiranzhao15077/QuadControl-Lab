@@ -1,0 +1,59 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:     1109
+                     variables with only lower bounds:        0
+                variables with lower and upper bounds:        0
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:      901
+Total number of inequality constraints...............:     5232
+        inequality constraints with only lower bounds:      520
+   inequality constraints with lower and upper bounds:      439
+        inequality constraints with only upper bounds:     4273
+
+{"iteration": 0, "objective": 0.6366362472626221, "elapsed_s": 0.4529999999795109}
+{"iteration": 10, "objective": 0.6328154425076831, "elapsed_s": 3.3119999999180436}
+{"iteration": 20, "objective": 0.6351973239432558, "elapsed_s": 6.890000000130385}
+{"iteration": 30, "objective": 0.6382575458904193, "elapsed_s": 10.047000000020489}
+{"iteration": 40, "objective": 0.6415740362605585, "elapsed_s": 13.030999999959022}
+{"iteration": 50, "objective": 0.6241183665274442, "elapsed_s": 15.858999999938533}
+{"iteration": 60, "objective": 0.6118356654076325, "elapsed_s": 18.67200000002049}
+{"iteration": 70, "objective": 0.6119000806708357, "elapsed_s": 21.968000000109896}
+{"iteration": 80, "objective": 0.6154312268765686, "elapsed_s": 24.92200000002049}
+{"iteration": 90, "objective": 0.618681897806801, "elapsed_s": 28.015000000130385}
+{"iteration": 100, "objective": 0.5984959293370201, "elapsed_s": 30.625}
+{"iteration": 110, "objective": 0.5996061750341357, "elapsed_s": 33.593000000109896}
+{"iteration": 120, "objective": 0.601108530176033, "elapsed_s": 36.718000000109896}
+{"iteration": 130, "objective": 0.6009557535151384, "elapsed_s": 39.561999999918044}
+{"iteration": 140, "objective": 0.6010115301567637, "elapsed_s": 42.90599999995902}
+{"iteration": 150, "objective": 0.6009596735567042, "elapsed_s": 46.311999999918044}
+{"iteration": 160, "objective": 0.6009919892440262, "elapsed_s": 50.54700000002049}
+Cannot call restoration phase at point that is almost feasible for the restoration NLP (violation 0.000000e+00).
+Abort in line search due to no other fall back.
+
+Number of Iterations....: 158
+
+                                   (scaled)                 (unscaled)
+Objective...............:   6.0099198924402619e-01    6.0099198924402619e-01
+Dual infeasibility......:   5.2542752826039656e+19    5.2542752826039656e+19
+Constraint violation....:   4.1289477797666247e+00    4.8884669072200051e+00
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   1.1728340532117643e-09    1.1728340532117643e-09
+Overall NLP error.......:   2.3694909967473922e+06    5.2542752826039656e+19
+
+
+Number of objective function evaluations             = 296
+Number of objective gradient evaluations             = 98
+Number of equality constraint evaluations            = 297
+Number of inequality constraint evaluations          = 297
+Number of equality constraint Jacobian evaluations   = 164
+Number of inequality constraint Jacobian evaluations = 164
+Number of Lagrangian Hessian evaluations             = 159
+Total seconds in IPOPT                               = 51.357
+
+EXIT: Restoration Failed!
+{"vehicle": "A", "brake_window_s": 0.02, "seed": 1, "solver_success": false, "return_status": "Restoration_Failed", "iterations": 158, "elapsed_s": 51.65599999995902, "objective": 0.6009919892440262, "max_scaled_defect": 0.020303680422273145, "validated_candidate": false, "prediction_comparison": {"position_m": 0.014232338065469348, "velocity_mps": 0.07910971712346607, "attitude_deg": 3.5247363047325804, "body_rate_radps": 0.394262898466473, "motor_radps": 27.14887156607483}, "prediction_passed": false, "trajectory_passed": false, "summary": {"passed": false, "checks": {"completed": true, "preparation_tube": false, "braking": false, "held_attitude": false, "held_rate": false, "altitude": true, "horizontal": true, "speed": true, "power": true, "no_governor": true, "no_clipping": false}, "preparation": {"position_m": 0.0027124535079499097, "velocity_mps": 0.03248036566698063, "attitude_deg": 1.4810850748540498, "body_rate_radps": 0.1386794244372803}, "braking": {"min_pitch_rate_radps": 0.267004388531735, "max_pitch_rate_radps": 2.0344137589679834, "max_side_rate_radps": 0.06194609026826009}, "hold": {"max_total_rate_radps": 0.35070567561740995, "max_attitude_error_deg": 3.4475871372290787}, "whole": {"min_altitude_m": 7.907542366335697, "max_horizontal_m": 0.3442483773880175, "max_speed_mps": 0.860423458042132, "peak_model_electric_W": 245.91336433789877, "power_governor_steps": 0, "driver_clipped_steps": 10}, "phase_energy": {"preparation_J": 37.56373869707453, "braking_J": 3.6045594787528943, "hold_J": 18.83956757860873}, "model_electric_energy_J": 60.00786575443617, "physics_steps": 520, "abort_reason": null, "brake_entry_state": [-0.16897108197477678, -0.0023688685293704772, 7.960723792627464, -0.840636319358115, -0.02791507523619743, -0.16826209200807532, 0.9999164745713064, 0.0101084131559739, 0.007569996079255823, 0.0027493678761603435, 0.057078785111044875, 2.0569444776158337, -0.005648965166183076, 564.6986123435872, 571.561380748447, 539.3747639074481, 542.5495048775828, 0.0], "brake_entry_tail_thrust_N": 0.0, "initial_rotor_kinetic_energy_J": [0.6249999999999998, 0.6250000000000002, 0.6249999999999999, 0.6250000000000002, 0.0], "final_rotor_kinetic_energy_J": [0.5258288286512416, 0.5200548836549288, 0.5297208717393478, 0.5277098193034606, 0.0], "tail_peak_midpoint_thrust_N": 0.0, "semantics": "Actual original Python 3D plant, finite preparation/braking/hold open-loop simulation; no hardware or feedback validation"}}

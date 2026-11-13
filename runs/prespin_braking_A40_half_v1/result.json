@@ -1,0 +1,99 @@
+{
+  "vehicle": "A",
+  "brake_window_s": 0.04,
+  "stage": "half",
+  "candidate": "E:\\Quadcontrol\\research\\tail_auxiliary_rotor\\runs\\prespin_braking_A40s1_v1",
+  "passed": true,
+  "difference": {
+    "position_m": 2.3872665283619496e-06,
+    "velocity_mps": 1.3966605554658341e-05,
+    "attitude_deg": 0.000394343620217008,
+    "body_rate_radps": 9.503178585935732e-05,
+    "motor_radps": 3.410605131648481e-13
+  },
+  "summary": {
+    "passed": true,
+    "checks": {
+      "completed": true,
+      "preparation_tube": true,
+      "braking": true,
+      "held_attitude": true,
+      "held_rate": true,
+      "altitude": true,
+      "horizontal": true,
+      "speed": true,
+      "power": true,
+      "no_governor": true,
+      "no_clipping": true
+    },
+    "preparation": {
+      "position_m": 0.00025215515120382924,
+      "velocity_mps": 0.004976767386479576,
+      "attitude_deg": 0.03294428146209821,
+      "body_rate_radps": 0.01457888802646455
+    },
+    "braking": {
+      "min_pitch_rate_radps": 0.0438198046584143,
+      "max_pitch_rate_radps": 1.9828768275123614,
+      "max_side_rate_radps": 0.007943406174690413
+    },
+    "hold": {
+      "max_total_rate_radps": 0.03518326402110467,
+      "max_attitude_error_deg": 0.24539899401325924
+    },
+    "whole": {
+      "min_altitude_m": 7.821010197413542,
+      "max_horizontal_m": 0.3682021525282896,
+      "max_speed_mps": 1.4891146022885597,
+      "peak_model_electric_W": 125.31699680700052,
+      "power_governor_steps": 0,
+      "driver_clipped_steps": 0
+    },
+    "phase_energy": {
+      "preparation_J": 36.35607673569536,
+      "braking_J": 2.8922582889333412,
+      "hold_J": 7.323427933555846
+    },
+    "model_electric_energy_J": 46.57176295818461,
+    "physics_steps": 1080,
+    "abort_reason": null,
+    "brake_entry_state": [
+      -0.1700278852117547,
+      3.3231785682441894e-06,
+      7.9609440760740116,
+      -0.8551561158629319,
+      4.2872410244306915e-05,
+      -0.17817856488620912,
+      0.9999999626274483,
+      -2.0339883479133546e-05,
+      0.00026964701048910245,
+      4.027258536947025e-05,
+      -0.0003636819955334284,
+      1.9855509521410653,
+      0.0019070205726549902,
+      478.7196217507654,
+      477.0592471563009,
+      469.55068261136125,
+      467.79354927126803,
+      0.0
+    ],
+    "brake_entry_tail_thrust_N": 0.0,
+    "initial_rotor_kinetic_energy_J": [
+      0.6249999999999998,
+      0.6250000000000002,
+      0.6249999999999999,
+      0.6250000000000002,
+      0.0
+    ],
+    "final_rotor_kinetic_energy_J": [
+      0.07535212035052347,
+      0.0747038626084241,
+      0.061526220229607756,
+      0.07450227340391201,
+      0.0
+    ],
+    "tail_peak_midpoint_thrust_N": 0.0,
+    "semantics": "Actual original Python 3D plant, finite preparation/braking/hold open-loop simulation; no hardware or feedback validation"
+  },
+  "source_candidate_sha256": "a12426fbd9a81c691a92a332db27e2686dcdb26e7025fd1e3fd6f9388ae1a36a"
+}

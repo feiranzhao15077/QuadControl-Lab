@@ -1,0 +1,55 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:     1260
+                     variables with only lower bounds:        0
+                variables with lower and upper bounds:        0
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:      990
+Total number of inequality constraints...............:     5519
+        inequality constraints with only lower bounds:      540
+   inequality constraints with lower and upper bounds:      584
+        inequality constraints with only upper bounds:     4395
+
+{"iteration": 0, "objective": 0.5136223281692702, "elapsed_s": 0.5160000000614673}
+{"iteration": 10, "objective": 0.5109179999830056, "elapsed_s": 3.8590000001713634}
+{"iteration": 20, "objective": 0.5043593404802419, "elapsed_s": 7.188000000081956}
+{"iteration": 30, "objective": 0.5020896973907725, "elapsed_s": 10.75}
+{"iteration": 40, "objective": 0.5005946979265429, "elapsed_s": 14.266000000061467}
+{"iteration": 50, "objective": 0.5005331944003839, "elapsed_s": 17.469000000040978}
+{"iteration": 60, "objective": 0.4976309490100388, "elapsed_s": 20.688000000081956}
+{"iteration": 70, "objective": 0.4928120608775763, "elapsed_s": 24.391000000061467}
+{"iteration": 80, "objective": 0.4927791007391048, "elapsed_s": 28.406000000191852}
+{"iteration": 90, "objective": 0.4927829242507575, "elapsed_s": 34.39100000006147}
+{"iteration": 100, "objective": 0.49278292422886416, "elapsed_s": 40.32799999997951}
+{"iteration": 110, "objective": 0.49278289750677623, "elapsed_s": 47.48400000017136}
+{"iteration": 120, "objective": 0.4922501213614514, "elapsed_s": 51.09400000004098}
+{"iteration": 130, "objective": 0.4879705416924527, "elapsed_s": 54.5}
+{"iteration": 140, "objective": 0.48472356945537365, "elapsed_s": 57.84400000004098}
+
+Number of Iterations....: 147
+
+                                   (scaled)                 (unscaled)
+Objective...............:   4.8365700524020216e-01    4.8365700524020216e-01
+Dual infeasibility......:   1.2520346693088375e-03    1.2520346693088375e-03
+Constraint violation....:   4.6502281136954992e-08    8.3420588379093067e-08
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   1.5481635673842102e-11    1.5481635673842102e-11
+Overall NLP error.......:   8.1114944833379066e-06    1.2520346693088375e-03
+
+
+Number of objective function evaluations             = 158
+Number of objective gradient evaluations             = 148
+Number of equality constraint evaluations            = 158
+Number of inequality constraint evaluations          = 158
+Number of equality constraint Jacobian evaluations   = 148
+Number of inequality constraint Jacobian evaluations = 148
+Number of Lagrangian Hessian evaluations             = 147
+Total seconds in IPOPT                               = 60.173
+
+EXIT: Maximum CPU time exceeded.
+{"vehicle": "C", "brake_window_s": 0.04, "seed": 0, "solver_success": false, "return_status": "Maximum_CpuTime_Exceeded", "iterations": 147, "elapsed_s": 60.5, "objective": 0.48365700524020216, "max_scaled_defect": 4.650228113695499e-08, "validated_candidate": true, "prediction_comparison": {"position_m": 3.4913172502420106e-08, "velocity_mps": 3.7982074345791704e-07, "attitude_deg": 3.818191820832845e-06, "body_rate_radps": 9.41955202648844e-07, "motor_radps": 5.683050582294971e-10}, "prediction_passed": true, "trajectory_passed": true, "summary": {"passed": true, "checks": {"completed": true, "preparation_tube": true, "braking": true, "held_attitude": true, "held_rate": true, "altitude": true, "horizontal": true, "speed": true, "power": true, "no_governor": true, "no_clipping": true}, "preparation": {"position_m": 0.00028631054892528453, "velocity_mps": 0.008000000235682684, "attitude_deg": 0.03196217109169466, "body_rate_radps": 0.01599998877156669}, "braking": {"min_pitch_rate_radps": 0.055540139082337334, "max_pitch_rate_radps": 1.9762875458556821, "max_side_rate_radps": 0.0028117279196171324}, "hold": {"max_total_rate_radps": 0.033726215427902564, "max_attitude_error_deg": 0.1944701442568582}, "whole": {"min_altitude_m": 7.793713856558812, "max_horizontal_m": 0.36940134135927816, "max_speed_mps": 1.696157453531459, "peak_model_electric_W": 138.93731938956054, "power_governor_steps": 0, "driver_clipped_steps": 0}, "phase_energy": {"preparation_J": 40.21717193471181, "braking_J": 2.7422573393456764, "hold_J": 5.405505524464304}, "model_electric_energy_J": 48.364934798521794, "physics_steps": 540, "abort_reason": null, "brake_entry_state": [-0.17001430583752392, 1.6674259317700263e-07, 7.960902302134623, -0.8550734137815293, -8.158377259201571e-07, -0.18125250771905857, 0.9999999650536667, 2.0767308179642977e-06, 0.0002643316065215199, -4.141795699542944e-06, -0.0018558376717341236, 1.984111414879732, 0.00032919614583636737, 473.6663948500336, 471.963202826021, 481.2019719515573, 481.5008665683109, 6.277036650395782], "brake_entry_tail_thrust_N": 4.7756404935814096e-05, "initial_rotor_kinetic_energy_J": [0.639360156966851, 0.6393601569668513, 0.7015148430331487, 0.7015148430331487, 0.0], "final_rotor_kinetic_energy_J": [0.05299288284985619, 0.05565933590372645, 0.06387136274875875, 0.06398651326125686, 0.0001256920492502142], "tail_peak_midpoint_thrust_N": 6.762281604168756e-05, "semantics": "Actual original Python 3D plant, finite preparation/braking/hold open-loop simulation; no hardware or feedback validation"}}

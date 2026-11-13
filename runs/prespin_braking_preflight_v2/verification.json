@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "vehicle": "A",
+      "variables": 1151,
+      "constraints": 6345,
+      "prediction": {
+        "position_m": 0.0,
+        "velocity_mps": 0.0,
+        "attitude_deg": 0.0,
+        "body_rate_radps": 0.0,
+        "motor_radps": 0.0
+      },
+      "analytic_preparation": {
+        "position_m": 7.092843370191681e-14,
+        "velocity_mps": 9.84046802951715e-14,
+        "attitude_deg": 0.0,
+        "body_rate_radps": 4.98214465820885e-15
+      },
+      "passed": true,
+      "constant_driver_task_passed": false
+    },
+    {
+      "vehicle": "B",
+      "variables": 1151,
+      "constraints": 6345,
+      "prediction": {
+        "position_m": 2.5472671095470787e-16,
+        "velocity_mps": 1.8647432181945212e-15,
+        "attitude_deg": 0.0,
+        "body_rate_radps": 4.163693834616329e-15,
+        "motor_radps": 0.0
+      },
+      "analytic_preparation": {
+        "position_m": 7.092848160622902e-14,
+        "velocity_mps": 9.84367098597332e-14,
+        "attitude_deg": 0.0,
+        "body_rate_radps": 9.278733545438584e-15
+      },
+      "passed": true,
+      "constant_driver_task_passed": false
+    },
+    {
+      "vehicle": "C",
+      "variables": 1260,
+      "constraints": 6509,
+      "prediction": {
+        "position_m": 2.5472671095470787e-16,
+        "velocity_mps": 1.8647432181945212e-15,
+        "attitude_deg": 0.0,
+        "body_rate_radps": 4.163693834616329e-15,
+        "motor_radps": 0.0
+      },
+      "analytic_preparation": {
+        "position_m": 7.092848160622902e-14,
+        "velocity_mps": 9.84367098597332e-14,
+        "attitude_deg": 0.0,
+        "body_rate_radps": 9.278733545438584e-15
+      },
+      "passed": true,
+      "constant_driver_task_passed": false
+    }
+  ],
+  "embedding_state_error": 0.0,
+  "embedding_power_error_W": 0.0,
+  "note": "Constant driver intentionally does not brake. Its full-task failures are preserved, and not counted as candidate solves."
+}

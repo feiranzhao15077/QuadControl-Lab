@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-13",
+  "scope": "Attribution diagnostic added after C40 candidate results, before diagnostic execution",
+  "trigger": "C40 seed0 uses only 6.7623e-5 N peak tail thrust yet uses less model electricity than the selected B40 candidate. Finite-budget main-rotor optimization may confound a tail-benefit claim.",
+  "cases": "At most three, one per selected C candidate at 40/30/20ms, after the declared optimization batch finishes. If selected drivers are exactly zero-tail, reuse its existing zero-tail replay instead of running again.",
+  "intervention": "Copy all four main driver time histories exactly, set tail driver to zero from the same declared initial state. Use B physical plant, which is already verified identical to zero-tail C. No new optimization or feedback.",
+  "physics_dt_s": 0.0005,
+  "acceptance": "Unchanged original preparation/braking/finite-hold and physical limits; compare against the selected C half-step replay. Failed checks remain failures.",
+  "record": "Original full physical states, all inputs, powers and energies, task checks, differences to C half replay and exact source hashes.",
+  "interpretation": "If task still passes with lower energy, that particular C candidate provides no evidence that tail actuation was necessary or energy-beneficial. A failure alone does not establish global tail superiority over optimally controlled B. This is an attribution diagnostic, not an extra original-budget B optimization candidate."
+}

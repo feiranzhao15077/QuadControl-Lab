@@ -1,0 +1,11 @@
+{
+  "vehicle": "B",
+  "brake_window_s": 0.02,
+  "seed": 1,
+  "solver_success": false,
+  "return_status": "Restoration_Failed",
+  "iterations": 150,
+  "elapsed_s": 50.03100000019185,
+  "objective": 0.7037861101371505,
+  "max_scaled_defect": 0.0312554803736366
+}

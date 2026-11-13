@@ -1,0 +1,59 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:     1130
+                     variables with only lower bounds:        0
+                variables with lower and upper bounds:        0
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:      918
+Total number of inequality constraints...............:     5321
+        inequality constraints with only lower bounds:      530
+   inequality constraints with lower and upper bounds:      457
+        inequality constraints with only upper bounds:     4334
+
+{"iteration": 0, "objective": 0.6490695046857015, "elapsed_s": 0.48499999986961484}
+{"iteration": 10, "objective": 0.6477612489648296, "elapsed_s": 4.2189999998081475}
+{"iteration": 20, "objective": 0.6457571050779487, "elapsed_s": 7.312999999849126}
+{"iteration": 30, "objective": 0.6457945779608825, "elapsed_s": 10.562999999849126}
+{"iteration": 40, "objective": 0.6265516664964647, "elapsed_s": 13.265999999828637}
+{"iteration": 50, "objective": 0.6266333814882133, "elapsed_s": 16.640999999828637}
+{"iteration": 60, "objective": 0.6266977213915517, "elapsed_s": 20.062999999849126}
+{"iteration": 70, "objective": 0.6265786018536281, "elapsed_s": 23.54699999978766}
+{"iteration": 80, "objective": 0.6262486863927667, "elapsed_s": 26.57799999997951}
+{"iteration": 90, "objective": 0.5021286261249249, "elapsed_s": 29.187999999849126}
+{"iteration": 100, "objective": 0.501587905211728, "elapsed_s": 33.04699999978766}
+{"iteration": 110, "objective": 0.5023046994017053, "elapsed_s": 36.687999999849126}
+{"iteration": 120, "objective": 0.5025030950896586, "elapsed_s": 40.17199999978766}
+{"iteration": 130, "objective": 0.5025678020857938, "elapsed_s": 43.45299999997951}
+{"iteration": 140, "objective": 0.5016044563422336, "elapsed_s": 46.20299999997951}
+{"iteration": 150, "objective": 0.501582863963031, "elapsed_s": 49.64099999982864}
+{"iteration": 160, "objective": 0.501523818936056, "elapsed_s": 53.07799999997951}
+{"iteration": 170, "objective": 0.4931986559079905, "elapsed_s": 56.187999999849126}
+{"iteration": 180, "objective": 0.4908961340339841, "elapsed_s": 58.96899999980815}
+
+Number of Iterations....: 180
+
+                                   (scaled)                 (unscaled)
+Objective...............:   4.9092479731228256e-01    4.9092479731228256e-01
+Dual infeasibility......:   1.5704796513220748e+08    1.5704796513220748e+08
+Constraint violation....:   2.0863258313813135e-06    2.0863258313813135e-06
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   1.0015610894214453e-11    1.0015610894214453e-11
+Overall NLP error.......:   5.8014157451089653e+04    1.5704796513220748e+08
+
+
+Number of objective function evaluations             = 309
+Number of objective gradient evaluations             = 160
+Number of equality constraint evaluations            = 309
+Number of inequality constraint evaluations          = 309
+Number of equality constraint Jacobian evaluations   = 183
+Number of inequality constraint Jacobian evaluations = 183
+Number of Lagrangian Hessian evaluations             = 180
+Total seconds in IPOPT                               = 60.366
+
+EXIT: Maximum Number of Iterations Exceeded.
+{"vehicle": "A", "brake_window_s": 0.03, "seed": 0, "solver_success": false, "return_status": "Maximum_Iterations_Exceeded", "iterations": 180, "elapsed_s": 60.687999999849126, "objective": 0.49092479731228256, "max_scaled_defect": 2.0863258313813135e-06, "validated_candidate": true, "prediction_comparison": {"position_m": 2.5720448740790964e-06, "velocity_mps": 1.2044152412432608e-05, "attitude_deg": 0.00033268262699636867, "body_rate_radps": 2.0876722916018617e-05, "motor_radps": 3.410605131648481e-13}, "prediction_passed": true, "trajectory_passed": true, "summary": {"passed": true, "checks": {"completed": true, "preparation_tube": true, "braking": true, "held_attitude": true, "held_rate": true, "altitude": true, "horizontal": true, "speed": true, "power": true, "no_governor": true, "no_clipping": true}, "preparation": {"position_m": 8.572617262538191e-05, "velocity_mps": 0.0056220514796024145, "attitude_deg": 0.009640371509859736, "body_rate_radps": 0.013519197449058315}, "braking": {"min_pitch_rate_radps": 0.06032006258358229, "max_pitch_rate_radps": 1.9944666098899668, "max_side_rate_radps": 0.003948567761585743}, "hold": {"max_total_rate_radps": 0.037209403529004946, "max_attitude_error_deg": 0.13443231601508762}, "whole": {"min_altitude_m": 7.83765961690603, "max_horizontal_m": 0.3620436356893201, "max_speed_mps": 1.310145227765556, "peak_model_electric_W": 129.46339210061166, "power_governor_steps": 0, "driver_clipped_steps": 0}, "phase_energy": {"preparation_J": 36.3901527883423, "braking_J": 2.7937708302803608, "hold_J": 9.907739897582987}, "model_electric_energy_J": 49.091663516205706, "physics_steps": 530, "abort_reason": null, "brake_entry_state": [-0.17019053629927922, 2.0358063960594468e-05, 7.961008314322255, -0.856271390799698, 0.00018543636928801364, -0.17898601773524755, 0.9999999971529798, -5.3953795928525e-05, 1.4020356169114822e-05, 5.085723209069016e-05, 0.00017877769353004435, 1.9996453698687178, 0.0015140454503577106, 478.10406016742627, 476.4046657955171, 476.666598639539, 476.8201112095218, 0.0], "brake_entry_tail_thrust_N": 0.0, "initial_rotor_kinetic_energy_J": [0.6249999999999998, 0.6250000000000002, 0.6249999999999999, 0.6250000000000002, 0.0], "final_rotor_kinetic_energy_J": [0.2145159782058479, 0.2188067539151466, 0.2197165430143898, 0.22344173226489436, 0.0], "tail_peak_midpoint_thrust_N": 0.0, "semantics": "Actual original Python 3D plant, finite preparation/braking/hold open-loop simulation; no hardware or feedback validation"}}

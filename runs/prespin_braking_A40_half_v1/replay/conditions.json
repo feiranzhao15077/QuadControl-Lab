@@ -1,0 +1,189 @@
+{
+  "study_plan": {
+    "study_id": "prespin_braking_v1",
+    "date": "2026-11-13",
+    "scope": "Full3D preparation, pitch braking and finite attitude hold; not position return, inverted flight or hardware proof",
+    "preparation_s": 0.3,
+    "brake_windows_s": [
+      0.04,
+      0.03,
+      0.02
+    ],
+    "hold_s": 0.2,
+    "initial_pitch_rad": -0.6,
+    "initial_pitch_rate_radps": 2.0,
+    "initial_body_state": "p=[0,0,8],v=0,q=pitch(-0.6),omega=[0,2,0]",
+    "initial_rotors": "Mass/CG-specific passive main hover trim, tail zero, inherited from archived model; no free pre-spin",
+    "preparation_reference": "Constant2rad/s pitch from-0.6 to0, body Fz=mg: analytical position/velocity reference including actual gravity and tilt. All vehicles have same kinematic reference.",
+    "preparation_tube": {
+      "position_m": 0.005,
+      "velocity_mps": 0.01,
+      "attitude_deg": 0.3,
+      "body_rate_radps": 0.02
+    },
+    "braking_constraints": "During braking, body pitch rate in[-0.02,2.05]rad/s and combined roll/yaw rate<=0.05rad/s. At scheduled end and throughout hold, total body rate<=0.05rad/s and attitude within0.02rad of pitch(brake_duration).",
+    "all_phase_constraints": "altitude>=7.5m, horizontal distance<=0.6m, speed<=2m/s; original rotor limits,main driver<=20N,model power<=300W",
+    "optimizer_buffers": "0.8 times preparation tube and held angle/rate limits; pitch rate[-0.016,2.04]; altitude7.51,horizontal0.59,speed1.99; power299.5W at both1ms and0.5ms actuator grids",
+    "state_model": "Existing CasADi transcription of full3D original exact-motor midpoint RK4 plant;10ms driver decisions. All path constraints checked at1ms predicted states.",
+    "objective": "Whole task model electrical energy/100J plus1e-5 sum(normalized drivers squared)/control_intervals. Sum, not average over motor count, so zero-tail C has the same objective as B. No tail-use reward.",
+    "solver": {
+      "framework": "CasADi3.8.2/IPOPT",
+      "max_iter": 180,
+      "max_cpu_time_s": 60,
+      "tol": 1e-08,
+      "constr_viol_tol": 1e-09,
+      "hessian_approximation": "exact",
+      "mu_strategy": "adaptive",
+      "starts_per_vehicle": 2
+    },
+    "starts": "A/B use analytical body reference with statically mixed motor targets; seed1 adds2% opposing main speed bias. C seed0 embeds the best independently valid same-window B sequence, or its lowest-objective candidate if B has no valid sequence. C seed1 adds35% maximum tail driver during preparation/braking with static main compensation and actual motor-state propagation; seeds are not claimed feasible.",
+    "selection": "Best declared objective among original-plant validated candidates. Checked B zero-tail reference also retained as a C fallback; no claims of an inferior C capability from local optimizer failure.",
+    "validation": "Independent original Python replay of every final candidate from initial body and rotor state. Dense original task checks, no governor/clipping, prediction/replay position<=0.001m,velocity<=0.001mps,attitude<=0.01deg,rate<=0.001rad/s,motors<=0.001rad/s. Selected candidates replayed at0.5ms with same drivers; task and physical checks pass,position/attitude/rate differences<=0.04m/0.4deg/0.15rad/s.",
+    "bounded_scope": "At most18 solves (3 windows x3 vehicles x2 starts). First A40ms pair is a numerical gate: stop expansion if no independently valid A candidate. At most one half-step replay per selected vehicle/window. No gain tuning, parameter scan or additional windows. If gains are shown, feedback validation is a later explicitly bounded step.",
+    "accounting": "Record preparation/braking/hold energy, all initial/final rotor kinetic energy, tail pre-spin state, actual brake-entry body state and all failures. Initial main rotational energy is inherited and explicitly reported; tail initial energy zero.",
+    "interpretation": "Grid-based feasible windows only, no globally minimum time. Preparation is an actual rotating flight segment, not a body fixed by external support. Finite hold does not imply infinite-time stability or return-to-hover. All new timings/tolerances are research assumptions."
+  },
+  "vehicle": "A",
+  "brake_window_s": 0.04,
+  "initial_state": [
+    0.0,
+    0.0,
+    8.0,
+    0.0,
+    0.0,
+    0.0,
+    0.955336489125606,
+    0.0,
+    -0.29552020666133955,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    499.9999999999999,
+    500.00000000000006,
+    499.99999999999994,
+    500.00000000000006
+  ],
+  "original_cfg": {
+    "protocol_id": "original_quad_closed_loop_v1",
+    "scope": "faster action screening with inherited physical model, controller and acceptance",
+    "provenance": "all maneuver times, tolerances, disturbances and thrust policy below are research assumptions",
+    "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
+    "physics_dt_s": 0.0005,
+    "control_dt_s": 0.01,
+    "initial_altitude_m": 8,
+    "prehover_s": 1,
+    "boost_s": 1.5,
+    "boost_velocity_mps": 4,
+    "flip_s": 0.65,
+    "inverted_dwell_s": 0.15,
+    "recovery_s": 12,
+    "maneuver_axis": "world +y; continue another180deg after inverted dwell",
+    "motor_lag_s": 0.03,
+    "collective_policy": "during rotation: mg*max(actual_body_z_world_z,0), projected to torque-feasible interval; position loop during prehover, boost and recovery",
+    "max_collective_N": 20,
+    "nominal_feedback": "ideal state; not sensor-based flight",
+    "acceptance": {
+      "final_window_s": 1,
+      "final_position_error_m": 0.5,
+      "final_speed_mps": 0.25,
+      "final_attitude_error_deg": 3,
+      "final_body_rate_radps": 0.2,
+      "inverted_attitude_error_deg": 8,
+      "inverted_rate_radps": 1.0,
+      "max_altitude_loss_m": 5,
+      "ground_z_m": 0
+    },
+    "id": "focused_pitch_middle_A",
+    "vehicle": "A",
+    "motion": {
+      "kind": "pitch_reversal",
+      "level": "middle",
+      "direction": 1,
+      "segments": [
+        {
+          "phase": "pitch_out",
+          "duration_s": 0.18,
+          "target_deg": 60
+        },
+        {
+          "phase": "brake_hold",
+          "duration_s": 0.12,
+          "target_deg": 60
+        },
+        {
+          "phase": "pitch_reverse",
+          "duration_s": 0.27,
+          "target_deg": -60
+        },
+        {
+          "phase": "brake_hold",
+          "duration_s": 0.12,
+          "target_deg": -60
+        },
+        {
+          "phase": "pitch_return",
+          "duration_s": 0.18,
+          "target_deg": 0
+        }
+      ],
+      "axis_world": [
+        0,
+        1,
+        0
+      ],
+      "require_brake_hold": true,
+      "acceptance": {
+        "tracking_error_deg": 10.0,
+        "rate_error_radps": 1.5,
+        "brake_rate_radps": 1.0
+      }
+    },
+    "duration_s": 0.54,
+    "physical": {
+      "length_m": 0.2,
+      "tilt_deg": 180,
+      "spin": 1,
+      "kappa_m": 0.012,
+      "tail_cap_N": 0.0,
+      "tail_lag_s": 0.09,
+      "tail_kT": 1.2120549154490948e-06,
+      "main_J_kgm2": 5e-06,
+      "tail_J_kgm2": 5e-06,
+      "main_eta": 0.8,
+      "tail_eta": 0.75,
+      "power_cap_W": 300.0,
+      "include_momentum": true,
+      "compensate_response": false,
+      "reference_tau_s": 0.03,
+      "allocator": {
+        "wrench_scales_N_Nm": [
+          1.0,
+          1.0,
+          1.0,
+          0.02,
+          0.02,
+          0.01
+        ],
+        "driver_regularization": 0.0001,
+        "maxiter": 60,
+        "ftol": 1e-09,
+        "integral_torque_tolerance_Nm": 0.005,
+        "horizon_s": 0.01,
+        "multistart": true,
+        "tail_seed_fractions": [],
+        "numerics": {
+          "normalize_objective": true,
+          "scaled_ftol": 1e-11
+        }
+      },
+      "height_m": 0.0,
+      "distribution": "tip_servo",
+      "main_lag_s": 0.03
+    }
+  },
+  "vehicle_metadata": {
+    "kind": "baseline"
+  },
+  "execution": "Explicit saved 10ms drivers. Original task reference/controller fields in inherited cfg are inactive. No feedback, resets, external body support or free tail pre-spin."
+}

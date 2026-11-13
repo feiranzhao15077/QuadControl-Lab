@@ -1,0 +1,11 @@
+{
+  "vehicle": "C",
+  "brake_window_s": 0.03,
+  "seed": 1,
+  "solver_success": false,
+  "return_status": "Maximum_CpuTime_Exceeded",
+  "iterations": 158,
+  "elapsed_s": 60.375,
+  "objective": 0.4914215987016917,
+  "max_scaled_defect": 2.809871506916778e-06
+}
