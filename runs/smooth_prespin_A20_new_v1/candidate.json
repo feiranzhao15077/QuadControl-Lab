@@ -1,0 +1,20 @@
+{
+  "vehicle": "A",
+  "window_ms": 20,
+  "formulation": "epigraph",
+  "source": "runs\\smooth_prespin_A30_new_v1",
+  "solver_success": false,
+  "return_status": "Restoration_Failed",
+  "iterations": 114,
+  "elapsed_s": 58.09400000004098,
+  "objective": 0.4277720937739308,
+  "signed_positive_part_energy_J": 37.424185856335406,
+  "epigraph_gap_J": 5.352383367353497,
+  "max_constraint_violation": 78.34108240936983,
+  "max_scaled_defect": 0.06308998570544008,
+  "strict_repair": true,
+  "unscaled_stationarity": 3.7767273551639624e+18,
+  "unscaled_complementarity": 9.340490117620387e+16,
+  "max_abs_multiplier": 6.114811405620138e+16,
+  "strict_optimality_pass": false
+}

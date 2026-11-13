@@ -66,7 +66,10 @@ class Problem:
             xx[k+1,13:]=uu[k]+(xx[k,13:]-uu[k])*np.exp(-.01/c.aux.taus[:nr])
         return xx,uu
 
-    def build(self,seed,B=None):
+    def build(self,seed,B=None,warm_start=None,power_epigraph=False,omit_initial_motor_bounds=False):
+        # Defaults retain the archived formulation. New studies may supply actual
+        # replay nodes and an exactly equivalent smooth electrical-power epigraph.
+        xx,uu=self.warm(seed,B) if warm_start is None else warm_start
         o=ca.Opti();xs=o.variable(self.nx,self.N+1);us=o.variable(self.nr,self.N)
         X=ca.DM(self.scale)*xs;U=1000*us
         end,dense,power,half=self.interval.map(self.N,'serial')(X[:,:-1],U)
@@ -74,8 +77,26 @@ class Problem:
         o.subject_to(defect==0);o.subject_to(xs[:,0]==self.initial/self.scale)
         upper=self.c.aux.wmax[:self.nr]/1000
         o.subject_to(o.bounded(0,us,ca.repmat(ca.DM(upper),1,self.N)))
-        o.subject_to(o.bounded(0,xs[13:,:],ca.repmat(ca.DM(upper),1,self.N+1)))
-        o.subject_to(ca.vec(power)/300<=299.5/300);o.subject_to(ca.vec(half)/300<=299.5/300)
+        first=1 if omit_initial_motor_bounds else 0
+        if omit_initial_motor_bounds:
+            assert np.all(self.initial[13:]>=0) and np.all(self.initial[13:]<=self.c.aux.wmax[:self.nr])
+        o.subject_to(o.bounded(0,xs[13:,first:],ca.repmat(ca.DM(upper),1,self.N+1-first)))
+        self.build_metadata=dict(xs=xs,us=us)
+        if power_epigraph:
+            from smooth_prespin_model import signed_ledger
+            ledger=signed_ledger(self.c)
+            raw,rawhalf=ledger.map(self.N,'serial')(X[13:,:-1],U)
+            e=o.variable(self.nr,10*self.N);eh=o.variable(self.nr,20*self.N)
+            o.subject_to(ca.vec(e)>=0);o.subject_to(ca.vec(e-raw/100)>=0)
+            o.subject_to(ca.vec(eh)>=0);o.subject_to(ca.vec(eh-rawhalf/100)>=0)
+            o.subject_to(ca.sum1(e)<=2.995);o.subject_to(ca.sum1(eh)<=2.995)
+            r,rh=ledger.map(self.N,'serial')(xx[:-1,13:].T,uu.T)
+            o.set_initial(e,np.maximum(np.asarray(r)/100,0)+1e-8)
+            o.set_initial(eh,np.maximum(np.asarray(rh)/100,0)+1e-8)
+            power=100*e
+            self.build_metadata.update(e=e,eh=eh,raw=raw,rawhalf=rawhalf)
+        else:
+            o.subject_to(ca.vec(power)/300<=299.5/300);o.subject_to(ca.vec(half)/300<=299.5/300)
         o.subject_to(ca.DM(self.c.aux.kt[:4]).T@(U[:4,:]**2)/20<=(20-1e-6)/20)
         times=np.arange(1,self.N*10+1)*.001
         q,r,_,pv=reference(times,self.T,self.c.params.environment.gravity_mps2)
@@ -97,5 +118,5 @@ class Problem:
         o.subject_to(ca.sum1(dense[3:6,:]**2)<=1.99**2)
         objective=.001*ca.sum1(ca.sum2(power))/100+1e-5*ca.sumsqr(us)/self.N
         o.minimize(objective)
-        xx,uu=self.warm(seed,B);o.set_initial(xs,xx.T/self.scale[:,None]);o.set_initial(us,uu.T/1000)
+        o.set_initial(xs,xx.T/self.scale[:,None]);o.set_initial(us,uu.T/1000)
         return o,X,U,objective,defect

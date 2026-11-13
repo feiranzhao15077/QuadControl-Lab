@@ -1,0 +1,41 @@
+{
+  "status": "completed",
+  "repair": "runs\\smooth_prespin_C30_new_v2",
+  "solves": [
+    {
+      "vehicle": "A",
+      "window_ms": 20,
+      "path": "runs\\smooth_prespin_A20_new_v1",
+      "formal": false,
+      "valid": false
+    },
+    {
+      "vehicle": "B",
+      "window_ms": 20,
+      "path": "runs\\smooth_prespin_B20_new_v1",
+      "formal": false,
+      "valid": false
+    },
+    {
+      "vehicle": "C",
+      "window_ms": 20,
+      "path": "runs\\smooth_prespin_C20_new_v1",
+      "formal": false,
+      "valid": false
+    }
+  ],
+  "half": [
+    {
+      "vehicle": "C",
+      "window_ms": 30,
+      "path": "runs\\smooth_prespin_C30_half_v2",
+      "passed": true
+    }
+  ],
+  "gates": {
+    "repaired_C30": true,
+    "A20": false,
+    "B20": false,
+    "C20": false
+  }
+}

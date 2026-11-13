@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "vehicle": "A",
+      "power_error_W": 7.815970093361102e-13,
+      "half_power_error_W": 0.0,
+      "jacobian_error": 9.323819494255758e-10,
+      "hessian_error": 2.3098749579730793e-09,
+      "unchanged_nonpower_constraint_error": 0.0,
+      "compression_preserves_preparation_and_hold": true,
+      "original_variables": 1130,
+      "epigraph_variables": 7490,
+      "epigraph_constraints": 18959,
+      "signed_ledger_nonpositive_samples": 142,
+      "passed": true
+    },
+    {
+      "vehicle": "B",
+      "power_error_W": 9.379164112033322e-13,
+      "half_power_error_W": 0.0,
+      "jacobian_error": 7.041993654866019e-10,
+      "hessian_error": 3.931351244546022e-09,
+      "unchanged_nonpower_constraint_error": 0.0,
+      "compression_preserves_preparation_and_hold": true,
+      "original_variables": 1130,
+      "epigraph_variables": 7490,
+      "epigraph_constraints": 18959,
+      "signed_ledger_nonpositive_samples": 26,
+      "passed": true
+    },
+    {
+      "vehicle": "C",
+      "power_error_W": 9.379164112033322e-13,
+      "half_power_error_W": 0.0,
+      "jacobian_error": 8.212124313899949e-10,
+      "hessian_error": 2.899422923974271e-09,
+      "unchanged_nonpower_constraint_error": 0.0,
+      "compression_preserves_preparation_and_hold": true,
+      "original_variables": 1237,
+      "epigraph_variables": 9187,
+      "epigraph_constraints": 22300,
+      "signed_ledger_nonpositive_samples": 315,
+      "passed": true
+    }
+  ],
+  "zero_tail_ledger_error_W": 0.0,
+  "tail_ledger_W": 0.0,
+  "new_original_plant_flights": 0,
+  "semantics": "Equivalent power expression and unchanged other constraints on archived physical data; not an experiment with new flight inputs"
+}

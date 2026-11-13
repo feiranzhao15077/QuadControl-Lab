@@ -1,0 +1,15 @@
+{
+  "vehicle": "B",
+  "window_ms": 30,
+  "formulation": "epigraph",
+  "source": "runs\\prespin_braking_B30s1_v1",
+  "solver_success": true,
+  "return_status": "Solve_Succeeded",
+  "iterations": 104,
+  "elapsed_s": 39.70299999997951,
+  "objective": 0.4351996215072129,
+  "signed_positive_part_energy_J": 43.51924875266838,
+  "epigraph_gap_J": 2.139487818908492e-06,
+  "max_constraint_violation": 9.795302069459666e-12,
+  "max_scaled_defect": 9.795302069459666e-12
+}

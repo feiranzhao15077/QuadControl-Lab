@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-13",
+  "trigger": "Original finite batch stopped at C30: solver reported Solve_Succeeded but epigraph energy gap was1.935225J, unscaled dual residual0.207234, while scaled NLP error was7.71e-10. Independent0.001J gate rejected it.",
+  "diagnosis": "Initial tail speed is fixed at zero by equality and also has an active redundant nonnegative-state bound. These two constraint gradients coincide. This degeneracy and the solver's scaled stopping criterion are numerical concerns, not physical impossibility evidence.",
+  "changes": "Remove only motor bounds at the already fixed initial state after asserting that state obeys them; every later motor bound remains. Enforce dual_inf_tol=1e-8 and compl_inf_tol=1e-8 explicitly, and audit unscaled stationarity/complementarity. Feasible physical problem and0.001J gap gate unchanged.",
+  "bounded_amendment": "One additional C30 solve from exactly the same originalC30 physical warm start, same300iter/120CPU budget; save as v2 and retain rejected v1. A/B30 are not rerun: their existing final unscaled dual/complementarity already meet the stricter thresholds. Total study at most8 actual optimization calls.",
+  "continuation": "Only if repairedC30 passes strict optimality, original replay and one half-step replay, execute the original planned one A/B/C20 solve each, with this equivalent redundancy removal and strict residual requirements applied to all three. No further starts or tuning in this batch.",
+  "reference": "https://coin-or.github.io/Ipopt/OPTIONS.html"
+}

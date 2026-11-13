@@ -1,0 +1,37 @@
+{
+  "study_id": "smooth_prespin_v1",
+  "date": "2026-11-13",
+  "scope": "Repair short-task optimization with an equivalent smooth power epigraph and physically replayed warm starts; no new vehicle or acceptance thresholds",
+  "source_study": "prespin_braking_v1",
+  "physics_source_commit": "948838592fca0b662c86030dfa5d48f460945ab9",
+  "method": "For each rotor and physical step, E>=0 and E>=signed electrical ledger. Sum E respects the same power cap; minimize summed E on the 1ms grid. This exactly represents max(ledger,0) after eliminating E, with no regeneration introduced. 0.5ms power constraints use a separate epigraph.",
+  "unmodified_conditions": "Same physical plant, parameters, 10ms controls, 0.3s preparation, original preparation/braking/0.2s attitude-hold constraints and internal buffers, original power/model electrical-energy definition, and original prediction/replay/half-step gates. No new terminal equilibrium constraint; therefore no full-cycle energy claim.",
+  "warm_30ms": {
+    "A": "runs/prespin_braking_A30s1_v1",
+    "B": "runs/prespin_braking_B30s1_v1",
+    "C": "runs/prespin_braking_C30s1_v1"
+  },
+  "warm_state_rule": "Use original 1ms replay control states and the same saved inputs, not shooting nodes with defects. The known C40 zero-tail feasible trajectory remains archived as a stronger zero-tail reference for that different window.",
+  "solver": {
+    "max_iter": 300,
+    "max_cpu_time_s": 120,
+    "tol": 1e-08,
+    "constr_viol_tol": 1e-09,
+    "hessian_approximation": "exact",
+    "mu_strategy": "adaptive",
+    "acceptable_iter": 0,
+    "detect_simple_bounds": false,
+    "threads": 1
+  },
+  "paired_diagnostic": "A30 original nonsmooth formulation and new epigraph use exactly the same physical warm start and solver budget. This diagnostic separates the formulation change from the common warm-start change; it does not establish a universal cause of past failure.",
+  "gate_1": "Run paired A30 diagnostic. Require new A30 Solve_Succeeded, original 1ms trajectory/prediction checks, epigraph gap <=0.001J, and original 0.5ms task/numerical gate before expanding to B/C.",
+  "gate_2": "Run one epigraph solve each for B30 and C30 from their specified physical warm starts. Require all three new30ms cases formally converged and independently validated at both steps before trying20ms. Retain verified B zero-tail embedding as a C fallback without calling it a new optimum.",
+  "warm_20ms": "Compress only the validated30ms brake inputs to20ms by overlap-weighted averaging of piecewise constant driver speed. Preparation and0.2s hold inputs are unchanged. Forward-roll the unchanged ungoverned prediction model from the original initial state for consistent shooting nodes. This initial guess is not asserted feasible.",
+  "bounded_scope": "At most7 solves: pairedA30(2), newB30/newC30(2), and one newA/B/C20 each(3) only after both gates. No intermediate windows, extra starts, hardware sweeps, tolerance tuning or full recovery redesign. At most one half-step replay per new valid candidate; original nonsmooth A control uses one1ms replay only.",
+  "validation": "Retain existing task/prediction/physical limits. Formal solve status, constraint residual, epigraph energy gap, and actual physical feasibility are separate. For new formulation verify raw power ledger against existing model on archived inputs, smooth ledger derivatives by finite differences, unchanged non-power constraints and B/C zero-tail embedding. Each final candidate receives independent original Python replay; all failures retained.",
+  "interpretation": "A converged nonconvex solution is local, not globally optimal. No20ms solution found is not a physical impossibility proof. Equal tasks and improved convergence strengthen baseline comparisons but different allowed terminal states still prevent a whole-flight efficiency ranking.",
+  "references": [
+    "https://coin-or.github.io/Ipopt/",
+    "https://web.casadi.org/docs/"
+  ]
+}

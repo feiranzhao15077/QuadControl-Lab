@@ -1,0 +1,51 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:     7490
+                     variables with only lower bounds:        0
+                variables with lower and upper bounds:        0
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:      918
+Total number of inequality constraints...............:    18041
+        inequality constraints with only lower bounds:    13250
+   inequality constraints with lower and upper bounds:      457
+        inequality constraints with only upper bounds:     4334
+
+{"iteration": 0, "objective": 0.6211248126878042, "elapsed_s": 0.6090000001713634}
+{"iteration": 10, "objective": 0.8063953819731667, "elapsed_s": 4.625}
+{"iteration": 20, "objective": 0.8063904128041611, "elapsed_s": 10.344000000040978}
+{"iteration": 30, "objective": 0.8063907121824075, "elapsed_s": 17.25}
+{"iteration": 40, "objective": 0.8060464452162971, "elapsed_s": 20.29700000002049}
+{"iteration": 50, "objective": 0.7179225043465897, "elapsed_s": 23.405999999959022}
+{"iteration": 60, "objective": 0.5054327956958223, "elapsed_s": 26.594000000040978}
+{"iteration": 70, "objective": 0.48719993294076974, "elapsed_s": 29.82799999997951}
+{"iteration": 80, "objective": 0.4827975892698522, "elapsed_s": 32.812000000150874}
+{"iteration": 90, "objective": 0.4353472169004469, "elapsed_s": 35.65599999995902}
+{"iteration": 100, "objective": 0.4351998537473259, "elapsed_s": 38.51600000006147}
+
+Number of Iterations....: 104
+
+                                   (scaled)                 (unscaled)
+Objective...............:   4.3519962150721292e-01    4.3519962150721292e-01
+Dual infeasibility......:   4.8579560044809122e-09    4.8579560044809122e-09
+Constraint violation....:   9.7953020694596663e-12    9.7953020694596663e-12
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   1.8840772909588775e-11    1.8840772909588775e-11
+Overall NLP error.......:   4.8579560044809122e-09    4.8579560044809122e-09
+
+
+Number of objective function evaluations             = 123
+Number of objective gradient evaluations             = 105
+Number of equality constraint evaluations            = 123
+Number of inequality constraint evaluations          = 123
+Number of equality constraint Jacobian evaluations   = 105
+Number of inequality constraint Jacobian evaluations = 105
+Number of Lagrangian Hessian evaluations             = 104
+Total seconds in IPOPT                               = 39.280
+
+EXIT: Optimal Solution Found.
+{"vehicle": "B", "window_ms": 30, "formulation": "epigraph", "return_status": "Solve_Succeeded", "validated_candidate": true, "formal_convergence": true, "epigraph_gap_J": 2.139487818908492e-06, "elapsed_s": 39.70299999997951}

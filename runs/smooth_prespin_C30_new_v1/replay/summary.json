@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "checks": {
+    "completed": true,
+    "preparation_tube": true,
+    "braking": true,
+    "held_attitude": true,
+    "held_rate": true,
+    "altitude": true,
+    "horizontal": true,
+    "speed": true,
+    "power": true,
+    "no_governor": true,
+    "no_clipping": true
+  },
+  "preparation": {
+    "position_m": 0.00027690907554498643,
+    "velocity_mps": 0.007965305408639501,
+    "attitude_deg": 0.04295262769038575,
+    "body_rate_radps": 0.01588687050492092
+  },
+  "braking": {
+    "min_pitch_rate_radps": 0.06503990936293005,
+    "max_pitch_rate_radps": 1.9707902593677136,
+    "max_side_rate_radps": 0.013480084357612455
+  },
+  "hold": {
+    "max_total_rate_radps": 0.039698259186744654,
+    "max_attitude_error_deg": 0.1338164662066847
+  },
+  "whole": {
+    "min_altitude_m": 7.764618140833549,
+    "max_horizontal_m": 0.36389107990669545,
+    "max_speed_mps": 1.9899514045840252,
+    "peak_model_electric_W": 156.96820093139365,
+    "power_governor_steps": 0,
+    "driver_clipped_steps": 0
+  },
+  "phase_energy": {
+    "preparation_J": 39.97777355897479,
+    "braking_J": 2.7674353145825856,
+    "hold_J": 1.1818851133327157
+  },
+  "model_electric_energy_J": 43.92709398689015,
+  "physics_steps": 530,
+  "abort_reason": null,
+  "brake_entry_state": [
+    -0.169987831226603,
+    -2.054888778772049e-05,
+    7.96116275449822,
+    -0.8552187670218893,
+    -0.0002562412970758675,
+    -0.1812369834971917,
+    0.9999999324999325,
+    0.00010547958511737928,
+    0.0003446014718101521,
+    7.158221462283806e-05,
+    -0.00015955027345567342,
+    1.9841174904475096,
+    -0.0003362862849097854,
+    453.0780767814703,
+    458.214823663165,
+    448.5869151994947,
+    455.93179949719274,
+    57.146824837650996
+  ],
+  "brake_entry_tail_thrust_N": 0.0039582799625529665,
+  "initial_rotor_kinetic_energy_J": [
+    0.639360156966851,
+    0.6393601569668513,
+    0.7015148430331487,
+    0.7015148430331487,
+    0.0
+  ],
+  "final_rotor_kinetic_energy_J": [
+    0.011828841784945374,
+    0.01156018864205654,
+    0.012602119839580185,
+    0.012890631514134665,
+    0.006218995371336594
+  ],
+  "tail_peak_midpoint_thrust_N": 0.005504143125192451,
+  "semantics": "Actual original Python 3D plant, finite preparation/braking/hold open-loop simulation; no hardware or feedback validation"
+}

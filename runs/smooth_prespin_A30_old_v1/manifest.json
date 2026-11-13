@@ -1,0 +1,11 @@
+{
+  "status": "failed",
+  "stage": "source_snapshot",
+  "vehicle": "A",
+  "window_ms": 30,
+  "formulation": "old",
+  "reason": "Relative source path was passed to Path.relative_to with an absolute root; snapshot failed before optimization or replay. Console log and partial input snapshot preserved.",
+  "optimization_calls": 0,
+  "original_plant_replays": 0,
+  "manifest_note": "Recorded after the pre-manifest setup exception was inspected; not a completed optimization attempt."
+}

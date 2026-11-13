@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "stage": "repair_preflight",
+  "vehicle": null,
+  "window_ms": 30,
+  "formulation": "epigraph",
+  "strict_repair": false,
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "casadi": "3.8.2",
+  "numpy": "2.4.6",
+  "physics_source_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
+}

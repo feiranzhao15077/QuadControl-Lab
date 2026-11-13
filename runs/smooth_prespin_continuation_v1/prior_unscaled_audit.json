@@ -1,0 +1,12 @@
+{
+  "A": {
+    "unscaled_dual": 7.936002504455031e-09,
+    "unscaled_complementarity": 1.1139627386100811e-11,
+    "unscaled_constraint": 8.403609336182783e-11
+  },
+  "B": {
+    "unscaled_dual": 4.857956004480912e-09,
+    "unscaled_complementarity": 1.8840772909588775e-11,
+    "unscaled_constraint": 9.795302069459666e-12
+  }
+}

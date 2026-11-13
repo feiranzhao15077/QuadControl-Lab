@@ -1,0 +1,54 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:     7349
+                     variables with only lower bounds:        0
+                variables with lower and upper bounds:        0
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:      901
+Total number of inequality constraints...............:    17708
+        inequality constraints with only lower bounds:    13000
+   inequality constraints with lower and upper bounds:      435
+        inequality constraints with only upper bounds:     4273
+
+{"iteration": 0, "objective": 0.3813211860400691, "elapsed_s": 0.6090000001713634}
+{"iteration": 10, "objective": 0.4121438379391631, "elapsed_s": 8.531000000191852}
+{"iteration": 20, "objective": 0.41300351339944197, "elapsed_s": 13.422000000020489}
+{"iteration": 30, "objective": 0.4141286074219, "elapsed_s": 17.92200000002049}
+{"iteration": 40, "objective": 0.41583928197676245, "elapsed_s": 22.469000000040978}
+{"iteration": 50, "objective": 0.4160269377781188, "elapsed_s": 26.92200000002049}
+{"iteration": 60, "objective": 0.4163121897564785, "elapsed_s": 31.438000000081956}
+{"iteration": 70, "objective": 0.4167813126174935, "elapsed_s": 35.875}
+{"iteration": 80, "objective": 0.4173025753830602, "elapsed_s": 40.29700000002049}
+{"iteration": 90, "objective": 0.41781338498430465, "elapsed_s": 44.71900000004098}
+{"iteration": 100, "objective": 0.42777662851843495, "elapsed_s": 48.79700000002049}
+{"iteration": 110, "objective": 0.4277679701073332, "elapsed_s": 54.40600000019185}
+Cannot call restoration phase at point that is almost feasible for the restoration NLP (violation 0.000000e+00).
+Abort in line search due to no other fall back.
+
+Number of Iterations....: 114
+
+                                   (scaled)                 (unscaled)
+Objective...............:   4.2777209377393077e-01    4.2777209377393077e-01
+Dual infeasibility......:   3.7767273551639644e+18    3.7767273551639644e+18
+Constraint violation....:   5.0674402301162731e+00    7.8341082409369832e+01
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   6.6855365236491980e-05    6.6855365236491980e-05
+Overall NLP error.......:   1.5344557923388870e+06    3.7767273551639644e+18
+
+
+Number of objective function evaluations             = 137
+Number of objective gradient evaluations             = 97
+Number of equality constraint evaluations            = 137
+Number of inequality constraint evaluations          = 137
+Number of equality constraint Jacobian evaluations   = 116
+Number of inequality constraint Jacobian evaluations = 116
+Number of Lagrangian Hessian evaluations             = 115
+Total seconds in IPOPT                               = 57.621
+
+EXIT: Restoration Failed!
+{"vehicle": "A", "window_ms": 20, "formulation": "epigraph", "return_status": "Restoration_Failed", "validated_candidate": false, "formal_convergence": false, "epigraph_gap_J": 5.352383367353497, "elapsed_s": 58.09400000004098}

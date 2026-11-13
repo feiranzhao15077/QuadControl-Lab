@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\run_smooth_prespin.py", line 162, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\run_smooth_prespin.py", line 145, in main
+    out=a.out;out.mkdir(parents=True,exist_ok=False);snapshot(out,a.source)
+                                                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\run_smooth_prespin.py", line 31, in snapshot
+    hashes[p.relative_to(ROOT).as_posix()]=hashlib.sha256(data).hexdigest()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\15077\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 730, in relative_to
+    raise ValueError("{!r} is not in the subpath of {!r}"
+ValueError: 'runs\\prespin_braking_A30s1_v1\\replay\\commands.npz' is not in the subpath of 'E:\\Quadcontrol\\research\\tail_auxiliary_rotor' OR one path is relative and the other is absolute.

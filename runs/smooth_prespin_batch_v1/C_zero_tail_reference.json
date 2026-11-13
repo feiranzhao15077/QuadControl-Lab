@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "state_error": 0.0,
+  "power_error_W": 0.0,
+  "reference": "runs\\smooth_prespin_B30_new_v1",
+  "command_sha256": "fd3192c5d5d7d3ad4d5751768c489e34e1b76ae5556a3ee2b75ad639707db3c2",
+  "note": "B original1ms and half-step flights are retained as C zero-tail feasible references, supported by identical dynamics; no duplicated C flight or new optimum is claimed."
+}

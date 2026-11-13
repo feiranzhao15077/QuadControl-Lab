@@ -1,0 +1,20 @@
+{
+  "vehicle": "C",
+  "window_ms": 30,
+  "formulation": "epigraph",
+  "source": "runs\\prespin_braking_C30s1_v1",
+  "solver_success": true,
+  "return_status": "Solve_Succeeded",
+  "iterations": 193,
+  "elapsed_s": 76.14000000013039,
+  "objective": 0.4351996326333569,
+  "signed_positive_part_energy_J": 43.519248828864434,
+  "epigraph_gap_J": 3.1758882457211257e-06,
+  "max_constraint_violation": 4.3402548222104545e-11,
+  "max_scaled_defect": 4.3402548222104545e-11,
+  "strict_repair": true,
+  "unscaled_stationarity": 6.438465594005294e-09,
+  "unscaled_complementarity": 2.5715660817904924e-11,
+  "max_abs_multiplier": 2.723964669491921,
+  "strict_optimality_pass": true
+}

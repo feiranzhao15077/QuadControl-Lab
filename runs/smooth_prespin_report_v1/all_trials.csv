@@ -1,0 +1,9 @@
+name,solver_status,iterations,task_pass,prediction_pass,epigraph_gap_J,valid,unscaled_dual,unscaled_complementarity,strict_residual_pass,actual_energy_J,completed,abort_reason,tail_peak_N,failed_checks
+A30_old_v2,Maximum_Iterations_Exceeded,300,True,True,0.0,True,0.005218773766256081,1.0000000000000006e-11,False,42.15519261608868,True,,0.0,
+A30_new_v1,Solve_Succeeded,57,True,True,2.136117778661628e-06,True,7.936002504455031e-09,1.1139627386100811e-11,True,38.964557615413426,True,,0.0,
+B30_new_v1,Solve_Succeeded,104,True,True,2.139487818908492e-06,True,4.857956004480912e-09,1.8840772909588775e-11,True,43.51924875266834,True,,0.0,
+C30_new_v1,Solve_Succeeded,48,True,True,1.9352252780729273,False,0.20723385494544344,2.955696765651501e-07,False,43.92709398689015,True,,0.005504143125192451,
+C30_new_v2,Solve_Succeeded,193,True,True,3.1758882457211257e-06,True,6.438464444750991e-09,2.5716733850212013e-11,True,43.51924882886443,True,,1.080596617313628e-08,
+A20_new_v1,Restoration_Failed,114,False,False,5.352383367353497,False,3.7767273551639644e+18,6.685536523649198e-05,False,34.37490119852545,False,invalid_requested_driver,0.0,"completed,preparation_tube,braking,held_attitude,held_rate"
+B20_new_v1,Restoration_Failed,87,False,False,5.996887437987276,False,1.2692354394765987e+20,42.11270722394047,False,38.04317506593324,False,invalid_requested_driver,0.0,"completed,preparation_tube,braking,held_attitude,held_rate"
+C20_new_v1,Maximum_Iterations_Exceeded,300,False,False,31.26989282352561,False,3.494923014046663e+18,1964258113190.3528,False,95.86226036779973,True,,3.3927356683491605,"preparation_tube,braking,held_attitude,held_rate,no_governor,no_clipping"

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\run_smooth_prespin.py", line 125, in solve
+    try:sol=o.solve();success=True
+            ^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\.venv\Lib\site-packages\casadi\casadi.py", line 67029, in solve
+    return _casadi.Opti_solve(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Opti::solve [OptiNode] at .../casadi/core/optistack.cpp:217:
+.../casadi/core/optistack_internal.cpp:1353: Assertion "return_success(accept_limit)" failed:
+Solver failed. You may use opti.debug.value to investigate the latest values of variables. return_status is 'Maximum_Iterations_Exceeded'

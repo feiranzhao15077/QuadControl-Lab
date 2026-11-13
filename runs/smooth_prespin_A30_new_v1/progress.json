@@ -1,0 +1,32 @@
+[
+  {
+    "iteration": 0,
+    "objective": 0.467994661336242,
+    "elapsed_s": 0.6880000000819564
+  },
+  {
+    "iteration": 10,
+    "objective": 0.4614126146924071,
+    "elapsed_s": 4.077999999979511
+  },
+  {
+    "iteration": 20,
+    "objective": 0.4176460946957569,
+    "elapsed_s": 7.563000000081956
+  },
+  {
+    "iteration": 30,
+    "objective": 0.4054941038298438,
+    "elapsed_s": 11.0
+  },
+  {
+    "iteration": 40,
+    "objective": 0.39071444032331504,
+    "elapsed_s": 14.156000000191852
+  },
+  {
+    "iteration": 50,
+    "objective": 0.38965379445142695,
+    "elapsed_s": 17.29700000002049
+  }
+]

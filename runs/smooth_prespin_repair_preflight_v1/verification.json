@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "remaining_constraint_value_error": 0.0,
+  "duplicate_initial_tail_constraint_gradient_error": 0.0,
+  "removed_constraints": 5,
+  "fixed_initial_motor_radps": [
+    505.71144221457,
+    505.7114422145701,
+    529.7225096342985,
+    529.7225096342985,
+    0.0
+  ],
+  "justification": "Removed inequalities are implied by unchanged initial-state equalities and verified in-range initial values; no physical relaxation."
+}

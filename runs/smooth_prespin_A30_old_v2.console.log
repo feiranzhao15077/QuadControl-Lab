@@ -1,0 +1,71 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:     1130
+                     variables with only lower bounds:        0
+                variables with lower and upper bounds:        0
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:      918
+Total number of inequality constraints...............:     5321
+        inequality constraints with only lower bounds:      530
+   inequality constraints with lower and upper bounds:      457
+        inequality constraints with only upper bounds:     4334
+
+{"iteration": 0, "objective": 0.4679946401362416, "elapsed_s": 0.4690000000409782}
+{"iteration": 10, "objective": 0.46773031284152994, "elapsed_s": 4.141000000061467}
+{"iteration": 20, "objective": 0.4679072639934801, "elapsed_s": 7.734000000171363}
+{"iteration": 30, "objective": 0.4679381418182928, "elapsed_s": 11.327999999979511}
+{"iteration": 40, "objective": 0.46377713848110785, "elapsed_s": 14.094000000040978}
+{"iteration": 50, "objective": 0.46364672733962986, "elapsed_s": 16.92200000002049}
+{"iteration": 60, "objective": 0.46363757010695966, "elapsed_s": 20.359000000171363}
+{"iteration": 70, "objective": 0.46362556114556736, "elapsed_s": 23.375}
+{"iteration": 80, "objective": 0.46334253294753863, "elapsed_s": 26.42200000002049}
+{"iteration": 90, "objective": 0.46344603674404733, "elapsed_s": 31.438000000081956}
+{"iteration": 100, "objective": 0.4634448968674504, "elapsed_s": 34.48400000017136}
+{"iteration": 110, "objective": 0.4613570022085405, "elapsed_s": 37.438000000081956}
+{"iteration": 120, "objective": 0.4573260165514852, "elapsed_s": 40.42200000002049}
+{"iteration": 130, "objective": 0.45442350428626455, "elapsed_s": 43.35900000017136}
+{"iteration": 140, "objective": 0.45264350293597316, "elapsed_s": 46.17200000002049}
+{"iteration": 150, "objective": 0.4506499416618905, "elapsed_s": 48.96900000004098}
+{"iteration": 160, "objective": 0.44747054042236384, "elapsed_s": 51.79700000002049}
+{"iteration": 170, "objective": 0.4455278224224969, "elapsed_s": 54.625}
+{"iteration": 180, "objective": 0.4433283520697329, "elapsed_s": 57.40600000019185}
+{"iteration": 190, "objective": 0.4419315695879338, "elapsed_s": 60.23400000017136}
+{"iteration": 200, "objective": 0.43955069835748384, "elapsed_s": 63.063000000081956}
+{"iteration": 210, "objective": 0.43653518179113565, "elapsed_s": 65.85900000017136}
+{"iteration": 220, "objective": 0.43358602428325477, "elapsed_s": 68.67200000002049}
+{"iteration": 230, "objective": 0.43226120344242197, "elapsed_s": 71.5}
+{"iteration": 240, "objective": 0.43225878066694257, "elapsed_s": 74.28100000019185}
+{"iteration": 250, "objective": 0.4318314587822862, "elapsed_s": 77.04700000002049}
+{"iteration": 260, "objective": 0.4295597827323812, "elapsed_s": 79.84400000004098}
+{"iteration": 270, "objective": 0.42675802307103494, "elapsed_s": 82.71900000004098}
+{"iteration": 280, "objective": 0.4246514932932706, "elapsed_s": 85.56300000008196}
+{"iteration": 290, "objective": 0.42229202513936787, "elapsed_s": 88.34400000004098}
+{"iteration": 300, "objective": 0.42168951345669625, "elapsed_s": 91.15600000019185}
+
+Number of Iterations....: 300
+
+                                   (scaled)                 (unscaled)
+Objective...............:   4.2155900859013906e-01    4.2155900859013906e-01
+Dual infeasibility......:   5.2187737662560806e-03    5.2187737662560806e-03
+Constraint violation....:   8.1581013162412841e-06    4.0162713250623093e-05
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   1.0000000000000006e-11    1.0000000000000006e-11
+Overall NLP error.......:   5.2187737662560806e-03    5.2187737662560806e-03
+
+
+Number of objective function evaluations             = 369
+Number of objective gradient evaluations             = 300
+Number of equality constraint evaluations            = 375
+Number of inequality constraint evaluations          = 375
+Number of equality constraint Jacobian evaluations   = 301
+Number of inequality constraint Jacobian evaluations = 301
+Number of Lagrangian Hessian evaluations             = 300
+Total seconds in IPOPT                               = 91.147
+
+EXIT: Maximum Number of Iterations Exceeded.
+{"vehicle": "A", "window_ms": 30, "formulation": "old", "return_status": "Maximum_Iterations_Exceeded", "validated_candidate": true, "formal_convergence": false, "epigraph_gap_J": 0.0, "elapsed_s": 91.45299999997951}

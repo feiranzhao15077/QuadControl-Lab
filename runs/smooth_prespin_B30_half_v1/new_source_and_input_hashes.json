@@ -1,0 +1,8 @@
+{
+  "src/run_smooth_prespin.py": "2858e973e994cc4f341d049c144dffc55329fc7f9d00b4dc335fe22baef51cc5",
+  "src/smooth_prespin_model.py": "8494f76182dc0801e32d5ab45322603b844fc0b5ba0c286b214dd3e5a2be040a",
+  "configs/smooth_prespin_plan.json": "79bb413aa5db297ab52b6a2d73fef9b657dd24a9866f7040b70872436c505c96",
+  "runs/smooth_prespin_B30_new_v1/replay/commands.npz": "fd3192c5d5d7d3ad4d5751768c489e34e1b76ae5556a3ee2b75ad639707db3c2",
+  "runs/smooth_prespin_B30_new_v1/replay/control_states.npz": "8c63d9386a0569edaa1b5f8228b37a8b9f03edd003519282c1638f585985020a",
+  "runs/smooth_prespin_B30_new_v1/result.json": "54c45bb56815acaaccd1a80b9456c16e5ef075a9b314fc197a05a3dab9dee403"
+}

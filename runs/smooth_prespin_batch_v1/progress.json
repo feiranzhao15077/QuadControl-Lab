@@ -1,0 +1,59 @@
+{
+  "status": "running",
+  "solves": [
+    {
+      "path": "runs\\smooth_prespin_A30_old_v2",
+      "vehicle": "A",
+      "window_ms": 30,
+      "formulation": "old",
+      "status": "Maximum_Iterations_Exceeded",
+      "formal": false,
+      "valid": true
+    },
+    {
+      "path": "runs\\smooth_prespin_A30_new_v1",
+      "vehicle": "A",
+      "window_ms": 30,
+      "formulation": "epigraph",
+      "status": "Solve_Succeeded",
+      "formal": true,
+      "valid": true
+    },
+    {
+      "path": "runs\\smooth_prespin_B30_new_v1",
+      "vehicle": "B",
+      "window_ms": 30,
+      "formulation": "epigraph",
+      "status": "Solve_Succeeded",
+      "formal": true,
+      "valid": true
+    },
+    {
+      "path": "runs\\smooth_prespin_C30_new_v1",
+      "vehicle": "C",
+      "window_ms": 30,
+      "formulation": "epigraph",
+      "status": "Solve_Succeeded",
+      "formal": true,
+      "valid": false
+    }
+  ],
+  "half": [
+    {
+      "path": "runs\\smooth_prespin_A30_half_v1",
+      "vehicle": "A",
+      "window_ms": 30,
+      "passed": true
+    },
+    {
+      "path": "runs\\smooth_prespin_B30_half_v1",
+      "vehicle": "B",
+      "window_ms": 30,
+      "passed": true
+    }
+  ],
+  "gates": {
+    "A30": true,
+    "B30": true
+  }
+}

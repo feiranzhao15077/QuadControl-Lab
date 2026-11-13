@@ -1,0 +1,84 @@
+{
+  "passed": false,
+  "checks": {
+    "completed": false,
+    "preparation_tube": false,
+    "braking": false,
+    "held_attitude": false,
+    "held_rate": false,
+    "altitude": true,
+    "horizontal": true,
+    "speed": true,
+    "power": true,
+    "no_governor": true,
+    "no_clipping": true
+  },
+  "preparation": {
+    "position_m": 0.013297064290949784,
+    "velocity_mps": 0.09773048163383279,
+    "attitude_deg": 1.0270770416924948,
+    "body_rate_radps": 0.13324168431928848
+  },
+  "braking": {
+    "min_pitch_rate_radps": null,
+    "max_pitch_rate_radps": null,
+    "max_side_rate_radps": null
+  },
+  "hold": {
+    "max_total_rate_radps": null,
+    "max_attitude_error_deg": null
+  },
+  "whole": {
+    "min_altitude_m": 7.94947902896896,
+    "max_horizontal_m": 0.16373053560440728,
+    "max_speed_mps": 0.8553400041086984,
+    "peak_model_electric_W": 156.02844580975946,
+    "power_governor_steps": 0,
+    "driver_clipped_steps": 0
+  },
+  "phase_energy": {
+    "preparation_J": 38.04317506593327,
+    "braking_J": 0.0,
+    "hold_J": 0.0
+  },
+  "model_electric_energy_J": 38.04317506593324,
+  "physics_steps": 300,
+  "abort_reason": "invalid_requested_driver",
+  "brake_entry_state": [
+    -0.1637305319449046,
+    3.461711497030248e-05,
+    7.94947902896896,
+    -0.8143605347090478,
+    5.968358773432244e-06,
+    -0.26157874933075237,
+    0.9999598331398827,
+    0.00022612090678484183,
+    0.008959923938753394,
+    2.718832976071556e-05,
+    0.004321951081354793,
+    2.1033816688487508,
+    -0.00042858793002546855,
+    448.01446226910264,
+    447.1412637299186,
+    442.40727405548046,
+    443.07814373818087,
+    0.0
+  ],
+  "brake_entry_tail_thrust_N": 0.0,
+  "initial_rotor_kinetic_energy_J": [
+    0.639360156966851,
+    0.6393601569668513,
+    0.7015148430331487,
+    0.7015148430331487,
+    0.0
+  ],
+  "final_rotor_kinetic_energy_J": [
+    0.501792396005683,
+    0.4998382743249715,
+    0.4893104903430025,
+    0.4907956036461802,
+    0.0
+  ],
+  "tail_peak_midpoint_thrust_N": 0.0,
+  "semantics": "Actual original Python 3D plant, finite preparation/braking/hold open-loop simulation; no hardware or feedback validation"
+}
