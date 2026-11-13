@@ -1,0 +1,40 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:     6657
+                     variables with only lower bounds:     6241
+                variables with lower and upper bounds:      416
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:        0
+Total number of inequality constraints...............:    11123
+        inequality constraints with only lower bounds:     6760
+   inequality constraints with lower and upper bounds:        0
+        inequality constraints with only upper bounds:     4363
+
+
+Number of Iterations....: 131
+
+                                   (scaled)                 (unscaled)
+Objective...............:   1.6642054243545947e-04    1.6642054243545947e-04
+Dual infeasibility......:   3.5281002717904180e+00    3.5281002717904180e+00
+Constraint violation....:   2.5660995621557077e+00    2.9504153046337036e+00
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   2.3908150201367820e-04    2.3908150201367820e-04
+Overall NLP error.......:   3.5281002717904180e+00    3.5281002717904180e+00
+
+
+Number of objective function evaluations             = 214
+Number of objective gradient evaluations             = 132
+Number of equality constraint evaluations            = 0
+Number of inequality constraint evaluations          = 214
+Number of equality constraint Jacobian evaluations   = 0
+Number of inequality constraint Jacobian evaluations = 132
+Number of Lagrangian Hessian evaluations             = 0
+Total seconds in IPOPT                               = 120.537
+
+EXIT: Maximum CPU time exceeded.
+{"vehicle": "B", "seed": 0, "return_status": "Maximum_CpuTime_Exceeded", "rho": 0.00016642054243545947, "actual_max_task_violation": 0.3983108029683897, "public_candidate": false}

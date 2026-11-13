@@ -1,0 +1,20 @@
+START joint_preparation_A0_v1
+DONE joint_preparation_A0_v1 Solve_Succeeded True
+START joint_preparation_A1_v1
+DONE joint_preparation_A1_v1 Solve_Succeeded True
+START joint_preparation_B0_v1
+DONE joint_preparation_B0_v1 Maximum_CpuTime_Exceeded False
+START joint_preparation_B1_v1
+DONE joint_preparation_B1_v1 Maximum_CpuTime_Exceeded True
+START joint_preparation_C_baseline_v1
+DONE joint_preparation_C_baseline_v1 Embedded_B_zero_tail_reference True
+START joint_preparation_C0_v1
+DONE joint_preparation_C0_v1 Maximum_CpuTime_Exceeded False
+START joint_preparation_C1_v1
+DONE joint_preparation_C1_v1 Maximum_CpuTime_Exceeded True
+START joint_preparation_A_half_v1
+DONE joint_preparation_A_half_v1 True 
+START joint_preparation_B_half_v1
+DONE joint_preparation_B_half_v1 True 
+START joint_preparation_C_half_v1
+DONE joint_preparation_C_half_v1 True 

@@ -1,0 +1,15 @@
+{
+  "return_status": "Maximum_CpuTime_Exceeded",
+  "solver_success": false,
+  "iterations": 87,
+  "elapsed_s": 123.125,
+  "vehicle": "C",
+  "seed": 1,
+  "source": "runs\\braking_feasibility_C_prespun_5ms_lm_v1",
+  "rho": 1.0000009590247169e-11,
+  "actual_max_task_violation": 0.03728305811446475,
+  "max_preparation_violation": 0.0608786261504628,
+  "max_hard_violation": 0.0608786261504628,
+  "max_NLP_violation": 0.0608786261504628,
+  "max_bound_violation": 0.0
+}

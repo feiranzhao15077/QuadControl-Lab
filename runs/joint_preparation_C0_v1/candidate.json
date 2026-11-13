@@ -1,0 +1,15 @@
+{
+  "return_status": "Maximum_CpuTime_Exceeded",
+  "solver_success": false,
+  "iterations": 90,
+  "elapsed_s": 122.20299999997951,
+  "vehicle": "C",
+  "seed": 0,
+  "source": "runs\\joint_preparation_B1_v1",
+  "rho": 3.627743906775907,
+  "actual_max_task_violation": 3.6434703043294006,
+  "max_preparation_violation": 0.5379344950946781,
+  "max_hard_violation": 0.5379344950946781,
+  "max_NLP_violation": 0.5379344950946781,
+  "max_bound_violation": 0.0
+}

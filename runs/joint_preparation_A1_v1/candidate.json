@@ -1,0 +1,15 @@
+{
+  "return_status": "Solve_Succeeded",
+  "solver_success": true,
+  "iterations": 92,
+  "elapsed_s": 86.89000000013039,
+  "vehicle": "A",
+  "seed": 1,
+  "source": "runs\\smooth_prespin_A30_new_v1",
+  "rho": 1.000000028946446e-11,
+  "actual_max_task_violation": 0.0,
+  "max_preparation_violation": 0.0,
+  "max_hard_violation": 0.0,
+  "max_NLP_violation": 0.0,
+  "max_bound_violation": 0.0
+}

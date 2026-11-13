@@ -1,0 +1,45 @@
+{
+  "status": "completed",
+  "solves": [
+    "runs\\joint_preparation_A0_v1",
+    "runs\\joint_preparation_A1_v1",
+    "runs\\joint_preparation_B0_v1",
+    "runs\\joint_preparation_B1_v1",
+    "runs\\joint_preparation_C0_v1",
+    "runs\\joint_preparation_C1_v1"
+  ],
+  "baseline": "runs\\joint_preparation_C_baseline_v1",
+  "selected": {
+    "A": {
+      "path": "runs\\joint_preparation_A0_v1",
+      "public_candidate": true
+    },
+    "B": {
+      "path": "runs\\joint_preparation_B1_v1",
+      "public_candidate": true
+    },
+    "C": {
+      "path": "runs\\joint_preparation_C_baseline_v1",
+      "public_candidate": true
+    }
+  },
+  "half": [
+    {
+      "vehicle": "A",
+      "path": "runs\\joint_preparation_A_half_v1",
+      "passed": true
+    },
+    {
+      "vehicle": "B",
+      "path": "runs\\joint_preparation_B_half_v1",
+      "passed": true
+    },
+    {
+      "vehicle": "C",
+      "path": "runs\\joint_preparation_C_half_v1",
+      "passed": true
+    }
+  ],
+  "tailoff": null,
+  "B_seed_source": "runs\\joint_preparation_B1_v1"
+}

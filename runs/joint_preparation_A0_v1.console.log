@@ -1,0 +1,40 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:     6657
+                     variables with only lower bounds:     6241
+                variables with lower and upper bounds:      416
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:        0
+Total number of inequality constraints...............:    11123
+        inequality constraints with only lower bounds:     6760
+   inequality constraints with lower and upper bounds:        0
+        inequality constraints with only upper bounds:     4363
+
+
+Number of Iterations....: 25
+
+                                   (scaled)                 (unscaled)
+Objective...............:   1.0000000051154821e-11    1.0000000051154821e-11
+Dual infeasibility......:   3.9388980144400683e-09    3.9388980144400683e-09
+Constraint violation....:   0.0000000000000000e+00    0.0000000000000000e+00
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   1.0010710145219086e-11    1.0010710145219086e-11
+Overall NLP error.......:   3.9388980144400683e-09    3.9388980144400683e-09
+
+
+Number of objective function evaluations             = 27
+Number of objective gradient evaluations             = 26
+Number of equality constraint evaluations            = 0
+Number of inequality constraint evaluations          = 27
+Number of equality constraint Jacobian evaluations   = 0
+Number of inequality constraint Jacobian evaluations = 26
+Number of Lagrangian Hessian evaluations             = 0
+Total seconds in IPOPT                               = 24.254
+
+EXIT: Optimal Solution Found.
+{"vehicle": "A", "seed": 0, "return_status": "Solve_Succeeded", "rho": 1.0000000051154821e-11, "actual_max_task_violation": 0.0, "public_candidate": true}

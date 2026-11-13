@@ -1,0 +1,39 @@
+{
+  "study_id": "joint_preparation_v1",
+  "date": "2026-11-13",
+  "scope": "Joint preparation,20ms braking and finite attitude hold in the existing fixed180deg model; feasibility only, not energy optimization or hardware proof",
+  "timing": {
+    "preparation_s": 0.3,
+    "braking_s": 0.02,
+    "hold_s": 0.2,
+    "control_dt_s": 0.005,
+    "physics_dt_s": 0.001,
+    "half_dt_s": 0.0005
+  },
+  "fixed": "Same A/B/C physical parameters, initial body and mass/CG-specific main hover rotor states, initial tail zero, original reference and public preparation/braking/hold/path/power checks as prespin_braking_plan. No free pre-spin, reset, enlarged tolerance, changed hardware or new maneuver.",
+  "decision": "All104 motor commands over0.52s are free, including the preparation. Forward single shooting propagates original full3D model at1ms, with exact-motor midpoint dynamics. Motor, total main driver, electrical epigraphs, all path and original0.8 preparation buffers remain hard. Only braking and held attitude/rate constraints have common nonnegative rho, identical to braking_feasibility. Minimize rho alone; no energy, tail-use or trajectory-change reward.",
+  "optimizer_buffers": "Preparation position.004m,velocity.008m/s,angle.24deg,rate error.016rad/s. Brake pitch[-.016,2.04],side rate.04. Held total rate.04,angle.016rad. Path altitude7.51,horizontal.59,speed1.99. Power299.5W at1ms/.5ms motor ledger grids. Main driver20N minus1e-6N. Public criteria unchanged.",
+  "sources": {
+    "A0": "runs/braking_feasibility_A_5ms_lm_v1",
+    "B0": "runs/braking_feasibility_B_5ms_lm_v1",
+    "C1": "runs/braking_feasibility_C_prespun_5ms_lm_v1"
+  },
+  "starts": "Exactly2 starts per A/B/C. A0/B0 use previous5ms fixed-prefix candidate commands. A1/B1 use previous smooth30ms commands compressed only in braking by the archived overlap-weighted rule, then represented at5ms. C0 embeds the selected new B commands with zero tail; if new B candidates lack a completed,unclipped,power-safe and prep-valid original replay, use archived B0 as the explicit fallback seed. C1 uses archived pre-spun C5ms commands. All starts are driver-only; propagate from actual initial state with no independent optimization nodes.",
+  "solver": {
+    "max_iter": 300,
+    "max_cpu_time": 120,
+    "tol": 1e-08,
+    "constr_viol_tol": 1e-09,
+    "dual_inf_tol": 1e-08,
+    "compl_inf_tol": 1e-08,
+    "hessian_approximation": "limited-memory",
+    "mu_strategy": "adaptive",
+    "acceptable_iter": 0
+  },
+  "budget": "At most6 solves total; same per-start budget for all groups. No further starts,solver-configuration trials,grid/time/parameter sweeps. Every finite bounded final candidate gets original1ms full replay; invalid inputs archived without repair. Preserve all failures. One B-to-C zero-tail fallback full replay after B selection (even if failed), eligible as a baseline. At most one selected public-task-valid and prediction-consistent candidate per vehicle gets0.5ms replay. At most one additional full0.5ms fixed-main/tail-off ablation if selected C independently passes both steps and tail peak>1e-6N. No additional optimizations.",
+  "selection": "Within each vehicle prefer original public-task-valid and prediction-consistent candidates, then lowest actual forward-rollout maximum normalized task violation (not solver rho from an infeasible iterate), then deterministic trial name. C zero-tail B fallback participates and is labelled separately. Record solver convergence independently. No claim of capability superiority when one local solver fails.",
+  "preflight": "Read-only forward integration checks for archived A0/B0/C1 inputs against saved original trajectories; all new hard preparation constraints checked against direct numerical metrics, suffix task residuals match archived candidate. B/C zero-tail full-rollout equivalence and initial states checked. One directional derivative check of full-rollout task map. No new physical flight required and no optimization until checks pass.",
+  "acceptance": "Same original task and no clipping/governor checks. Prediction differences<=.001m,.001m/s,.01deg,.001rad/s body and.001rad/s motor. Selected half-step task must remain valid and differences<=.04m/.4deg/.15rad/s. Positive rho or nonconvergence is not global infeasibility; half-pass is numerical evidence only. All prep energy and entry/final rotor states retained, not used as cycle-efficiency ranking.",
+  "attribution": "Tail-off ablation retains C main commands and uses passive B dynamics from the actual shared initial state over the whole preparation/task. If it fails during preparation, infer whole-sequence coupling only, not braking-specific effect. No additional B solve in the ablation. Public success with tail and failed local B optimization does not prove a new reachable maneuver.",
+  "next_boundary": "Finish this bounded stage and assess. No automatic move to geometry,tilt dynamics,inverted/compound maneuvers or a new solver campaign. Hardware values and timing/tolerances remain research assumptions."
+}

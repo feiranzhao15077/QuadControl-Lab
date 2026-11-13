@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "finalized_date": "2026-11-14",
+  "report_sha256": {
+    "docs/joint_preparation_report.md": "fd2804323d843069f11e401900402e82ab503ac354d7293f7b012b4ef453138b",
+    "docs/joint_preparation_method.md": "9902aab7fbdbc5cb5d7834edd45b168bb1758672b92aef77ddf0571f4dbb0d4b",
+    "docs/algorithm_roadmap_2026-11-13.md": "445e074d130beb400bf6890c55fa16aded617067f8708908bc4a94ae32a4eb47"
+  },
+  "figure_inspection": "One PNG review completed. All six optimization candidates and the zero-tail fallback retained; B0 preparation failure explicitly distinguished from held-rate threshold. C selected curve is zero-tail baseline.",
+  "additional_optimizations": 0,
+  "additional_physical_replays": 0
+}

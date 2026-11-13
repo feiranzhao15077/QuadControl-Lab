@@ -1,0 +1,15 @@
+{
+  "return_status": "Solve_Succeeded",
+  "solver_success": true,
+  "iterations": 25,
+  "elapsed_s": 26.031999999890104,
+  "vehicle": "A",
+  "seed": 0,
+  "source": "runs\\braking_feasibility_A_5ms_lm_v1",
+  "rho": 1.0000000051154821e-11,
+  "actual_max_task_violation": 0.0,
+  "max_preparation_violation": 0.0,
+  "max_hard_violation": 0.0,
+  "max_NLP_violation": 0.0,
+  "max_bound_violation": 0.0
+}

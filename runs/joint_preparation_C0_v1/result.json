@@ -1,0 +1,108 @@
+{
+  "return_status": "Maximum_CpuTime_Exceeded",
+  "solver_success": false,
+  "iterations": 90,
+  "elapsed_s": 122.20299999997951,
+  "vehicle": "C",
+  "seed": 0,
+  "source": "runs\\joint_preparation_B1_v1",
+  "rho": 3.627743906775907,
+  "actual_max_task_violation": 3.6434703043294006,
+  "max_preparation_violation": 0.5379344950946781,
+  "max_hard_violation": 0.5379344950946781,
+  "max_NLP_violation": 0.5379344950946781,
+  "max_bound_violation": 0.0,
+  "summary": {
+    "passed": false,
+    "checks": {
+      "completed": true,
+      "preparation_tube": true,
+      "braking": true,
+      "held_attitude": true,
+      "held_rate": false,
+      "altitude": true,
+      "horizontal": true,
+      "speed": true,
+      "power": true,
+      "no_governor": true,
+      "no_clipping": true
+    },
+    "preparation": {
+      "position_m": 8.367018723646005e-05,
+      "velocity_mps": 0.007121480706368,
+      "attitude_deg": 0.037111487405250276,
+      "body_rate_radps": 0.01984215791550669
+    },
+    "braking": {
+      "min_pitch_rate_radps": 0.1570527921046615,
+      "max_pitch_rate_radps": 1.9521834678610273,
+      "max_side_rate_radps": 0.013838107036589829
+    },
+    "hold": {
+      "max_total_rate_radps": 0.0861948518586145,
+      "max_attitude_error_deg": 0.18167564315659934
+    },
+    "whole": {
+      "min_altitude_m": 7.783637144004672,
+      "max_horizontal_m": 0.35665903200773375,
+      "max_speed_mps": 1.888181434600322,
+      "peak_model_electric_W": 197.6802835459884,
+      "power_governor_steps": 0,
+      "driver_clipped_steps": 0
+    },
+    "phase_energy": {
+      "preparation_J": 40.828314117276655,
+      "braking_J": 2.991821346966947,
+      "hold_J": 2.00390636763124
+    },
+    "model_electric_energy_J": 45.82404183187485,
+    "physics_steps": 520,
+    "abort_reason": null,
+    "brake_entry_state": [
+      -0.1702458126405179,
+      5.065596018887539e-05,
+      7.961003701262278,
+      -0.8562164692999794,
+      0.0006128042821606146,
+      -0.18046110519782296,
+      0.9999999483356699,
+      -0.0002675098174711023,
+      0.00010847719705586731,
+      -0.00014142083620859806,
+      0.0019823601944781626,
+      1.980297683372298,
+      0.0012649894485855862,
+      515.5666865656879,
+      520.3135628118085,
+      490.27720868261406,
+      486.3477533091016,
+      186.35474416175995
+    ],
+    "brake_entry_tail_thrust_N": 0.04209235300266858,
+    "initial_rotor_kinetic_energy_J": [
+      0.639360156966851,
+      0.6393601569668513,
+      0.7015148430331487,
+      0.7015148430331487,
+      0.0
+    ],
+    "final_rotor_kinetic_energy_J": [
+      0.0508955537836384,
+      0.05629290310960159,
+      0.06337227558911109,
+      0.06252857473993033,
+      0.13465894830784714
+    ],
+    "tail_peak_midpoint_thrust_N": 0.08057328585979204,
+    "semantics": "Actual original Python 3D plant, finite preparation/braking/hold open-loop simulation; no hardware or feedback validation"
+  },
+  "prediction_comparison": {
+    "position_m": 5.551116420144832e-16,
+    "velocity_mps": 2.0107045717802588e-15,
+    "attitude_deg": 0.0,
+    "body_rate_radps": 9.835635665423902e-15,
+    "motor_radps": 0.0
+  },
+  "prediction_passed": true,
+  "public_candidate": false
+}

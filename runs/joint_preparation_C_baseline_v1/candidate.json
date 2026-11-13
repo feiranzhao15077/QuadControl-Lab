@@ -1,0 +1,15 @@
+{
+  "return_status": "Embedded_B_zero_tail_reference",
+  "solver_success": null,
+  "iterations": 0,
+  "elapsed_s": 0.0,
+  "vehicle": "C",
+  "seed": 0,
+  "source": "runs\\joint_preparation_B1_v1",
+  "rho": 0.0,
+  "actual_max_task_violation": 0.0,
+  "max_preparation_violation": 0.0016061562968607834,
+  "max_hard_violation": 0.0016061562968607834,
+  "max_NLP_violation": 0.0016061562968607834,
+  "max_bound_violation": 0.0
+}

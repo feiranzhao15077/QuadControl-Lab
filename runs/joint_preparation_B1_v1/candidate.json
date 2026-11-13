@@ -1,0 +1,15 @@
+{
+  "return_status": "Maximum_CpuTime_Exceeded",
+  "solver_success": false,
+  "iterations": 130,
+  "elapsed_s": 122.125,
+  "vehicle": "B",
+  "seed": 1,
+  "source": "runs\\smooth_prespin_B30_new_v1",
+  "rho": 1.817336130181245e-11,
+  "actual_max_task_violation": 0.0,
+  "max_preparation_violation": 0.0016061562968607834,
+  "max_hard_violation": 0.0016061562968607834,
+  "max_NLP_violation": 0.0016061562968607834,
+  "max_bound_violation": 0.0
+}

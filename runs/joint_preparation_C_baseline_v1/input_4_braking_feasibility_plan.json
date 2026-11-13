@@ -1,0 +1,21 @@
+{
+  "study_id": "braking_feasibility_v1",
+  "date": "2026-11-13",
+  "scope": "Conditional20ms feasibility from four archived, physically validated preparation prefixes; input-update-period diagnostic, not a global vehicle capability bound",
+  "sources": {"A": "runs/smooth_prespin_A30_new_v1", "B": "runs/smooth_prespin_B30_new_v1", "C_zero": "runs/smooth_prespin_C30_new_v2", "C_prespun": "runs/prespin_braking_C30s1_v1"},
+  "vehicles": {"A": "A", "B": "B", "C_zero": "C", "C_prespun": "C"},
+  "fixed_prefix_s": 0.3,
+  "brake_s": 0.02,
+  "hold_s": 0.2,
+  "control_dt_s": [0.01, 0.005],
+  "physics_dt_s": [0.001, 0.0005],
+  "requirements": "Keep the prior20ms task's public acceptance, physical parameters, initial state, power/motor limits and internal suffix buffers. Preparation commands are frozen to each source and their actual body/motor state at0.3s is used, without reset or free pre-spin. These timing/tolerance choices remain research assumptions.",
+  "analytic_diagnostic": "Read actual30ms angular impulse and motor-state histories. From each fixed entry, compute exact midpoint aerodynamic pitch impulse with every negative-pitch actuator at its maximum driver and every positive-pitch actuator at zero. This bounds aerodynamic braking impulse under individual speed limits only; shared power, settling, side-axis compensation and gyroscopic coupling are not included. It is not a net3D feasibility certificate.",
+  "optimization": "Direct single shooting of the0.22s suffix: decision variables are bounded motor drivers, nonnegative electrical epigraph variables at1ms/0.5ms, and one nonnegative task-violation variable rho. Actual model forward integration enforces dynamics. Motor, total main driver, electrical power, altitude, horizontal-distance and speed constraints stay hard. Normalized pitch/side-rate and held attitude/rate constraints have common slack rho. Minimize rho only, with no energy or tail-use reward. rho<=1e-6 plus original replay checks is the feasibility target.",
+  "initial_guess": "Compress each archived30ms brake command segment to20ms by overlap-weighted averaging of held driver speeds, on each test control grid. Preserve preparation and0.2s hold commands exactly (duplicate each10ms hold command for5ms). Epigraph initialized from the same exact motor rollout; rho from the worst predicted task residual. Initial guess is not claimed feasible.",
+  "solver": {"max_iter": 240, "max_cpu_time_s": 90, "tol": 1e-8, "constr_viol_tol": 1e-9, "dual_inf_tol": 1e-8, "compl_inf_tol": 1e-8, "hessian_approximation": "exact", "mu_strategy": "adaptive", "acceptable_iter": 0},
+  "bounded_scope": "Exactly one10ms and one5ms solve per source, at most8 solves. No extra initial states, parameter sweeps or energy optimization. One original1ms replay per bounded final candidate, including nonzero-rho failures. Every original-task-valid and prediction-consistent candidate gets one0.5ms replay, even if rho>1e-6; public task feasibility and the stricter internal-buffer target are reported separately. Invalid final inputs are archived and not repaired to manufacture success.",
+  "preflight": "One original1ms replay of a saved30ms A sequence duplicated onto the5ms control grid must match archived physical states. Verify new interval maps at5ms/10ms match the existing1ms step composition and signed electrical ledger; verify driver averaging preserves frozen prefix/hold and bounds. Preserve all failures.",
+  "acceptance": "Original full20ms preparation/braking/hold checks, no clipping/governor, and prediction comparison<=0.001m,0.001m/s,0.01deg,0.001rad/s,0.001rad/s motor. Half-step task remains valid and position/attitude/rate differences<=0.04m/0.4deg/0.15rad/s. Solver status, slack, physical feasibility and numerical convergence reported separately.",
+  "interpretation": "A5ms success where10ms fails is evidence for that command schedule and frozen entry, not proof that all10ms controls fail. Positive local minimum slack or solver failure is not a global infeasibility certificate. C_prespun has a different but previously valid entry and is not a matched-state causal ablation. No new preparation design, full recovery, variable geometry or hardware verification."
+}
