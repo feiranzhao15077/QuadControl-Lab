@@ -1,0 +1,7 @@
+{
+  "date": "2026-11-13",
+  "trigger": "First direct-single-shooting A10ms exact-Hessian trial used about95CPU seconds for38 iterations, returned Maximum_CpuTime_Exceeded, and failed hold requirements. The compressed initial point itself satisfies all relaxed NLP constraints; this is not a discovered malformed initial condition.",
+  "change": "Use IPOPT limited-memory Hessian approximation for the uniform eight-case matrix. All other solver settings, physics, constraints, prefixes and initial drivers stay unchanged. Explicit NumPy conversion only removes a diagnostic deprecation warning.",
+  "budget": "One saved exact-Hessian diagnostic plus exactly eight limited-memory cases, at most9 actual solves total. Each remains240iter/90CPU seconds, no further optimizer configuration trials or input repair.",
+  "interpretation": "The exact-Hessian and limited-memory A results are separate. Nonconvergence and positive local residuals still do not prove global infeasibility. Always report the actual forward-rollout maximum task residual as well as the solver's rho, since an infeasible final NLP iterate can understate its own slack."
+}

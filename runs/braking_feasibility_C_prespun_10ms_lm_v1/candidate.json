@@ -1,0 +1,16 @@
+{
+  "key": "C_prespun",
+  "vehicle": "C",
+  "control_ms": 10,
+  "return_status": "Solve_Succeeded",
+  "solver_success": true,
+  "iterations": 70,
+  "elapsed_s": 8.547000000020489,
+  "rho": 18.36375989357905,
+  "buffer_target": false,
+  "max_constraint_violation": 0.0,
+  "max_bound_violation": 0.0,
+  "source": "runs\\prespin_braking_C30s1_v1",
+  "hessian_approximation": "limited-memory",
+  "actual_max_task_violation": 18.363759893564414
+}

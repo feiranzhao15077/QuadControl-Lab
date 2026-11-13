@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\braking_feasibility_batch.py", line 42, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\braking_feasibility_batch.py", line 31, in main
+    p=run('solve',key,ms);r=read(p/'result.json')
+      ^^^^^^^^^^^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\braking_feasibility_batch.py", line 15, in run
+    assert read(out/'manifest.json')['status']=='completed',f'incomplete prior output: {out}'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: incomplete prior output: E:\Quadcontrol\research\tail_auxiliary_rotor\runs\braking_feasibility_A_10ms_v1

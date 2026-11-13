@@ -1,0 +1,60 @@
+E:\Quadcontrol\research\tail_auxiliary_rotor\.venv\Lib\site-packages\casadi\casadi.py:913: FutureWarning: 
+casadi: a numpy function was called on a casadi value (issue #2959).
+This used legacy casadi 3.7.2 behaviour, where the result type follows
+the input:
+  - a numeric input (DM)       -> a plain numpy array
+  - a symbolic input (SX / MX) -> a casadi value, or an error if the
+                                  function has no casadi equivalent
+
+For a shape-correct, type-preserving result, opt in to the
+casadi-aware numpy support:
+
+    try:
+        ca.GlobalOptions.setNumpyMode(1)
+    except AttributeError:
+        pass
+
+Or use setNumpyMode(-1) to keep legacy behaviour silently.
+Shown once; run python with -W always to see every occurrence.
+
+  _w.warn(_NUMPY_LEGACY_NOTICE, FutureWarning)
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:     2729
+                     variables with only lower bounds:     2641
+                variables with lower and upper bounds:       88
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:        0
+Total number of inequality constraints...............:     4441
+        inequality constraints with only lower bounds:     2860
+   inequality constraints with lower and upper bounds:        0
+        inequality constraints with only upper bounds:     1581
+
+
+Number of Iterations....: 38
+
+                                   (scaled)                 (unscaled)
+Objective...............:   3.1771550415030077e+01    3.1771550415030077e+01
+Dual infeasibility......:   7.4385474651310193e+11    7.4385474651310193e+11
+Constraint violation....:   9.5726566972046101e+01    1.9836399974802725e+03
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   1.0625005973563093e+01    1.0625005973563093e+01
+Overall NLP error.......:   3.1516863520287792e+05    7.4385474651310193e+11
+
+
+Number of objective function evaluations             = 66
+Number of objective gradient evaluations             = 36
+Number of equality constraint evaluations            = 0
+Number of inequality constraint evaluations          = 66
+Number of equality constraint Jacobian evaluations   = 0
+Number of inequality constraint Jacobian evaluations = 40
+Number of Lagrangian Hessian evaluations             = 38
+Total seconds in IPOPT                               = 95.230
+
+EXIT: Maximum CPU time exceeded.
+{"key": "A", "control_ms": 10, "return_status": "Maximum_CpuTime_Exceeded", "rho": 31.771550415030077, "public_candidate": false, "elapsed_s": 97.54700000002049}

@@ -1,0 +1,16 @@
+{
+  "key": "C_zero",
+  "vehicle": "C",
+  "control_ms": 5,
+  "return_status": "Maximum_Iterations_Exceeded",
+  "solver_success": false,
+  "iterations": 240,
+  "elapsed_s": 58.79699999978766,
+  "rho": 6.275690735993296,
+  "buffer_target": false,
+  "max_constraint_violation": 2.5531330943628916e-05,
+  "max_bound_violation": 0.0,
+  "source": "runs\\smooth_prespin_C30_new_v2",
+  "hessian_approximation": "limited-memory",
+  "actual_max_task_violation": 6.275716267324239
+}

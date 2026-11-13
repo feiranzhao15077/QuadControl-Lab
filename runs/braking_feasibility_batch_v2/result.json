@@ -1,0 +1,70 @@
+{
+  "status": "completed",
+  "solves": [
+    {
+      "key": "A",
+      "control_ms": 10,
+      "path": "runs\\braking_feasibility_A_10ms_lm_v1",
+      "rho": 11.499217516944029,
+      "public_candidate": false,
+      "status": "Maximum_Iterations_Exceeded"
+    },
+    {
+      "key": "A",
+      "control_ms": 5,
+      "path": "runs\\braking_feasibility_A_5ms_lm_v1",
+      "rho": 0.9829329074241001,
+      "public_candidate": false,
+      "status": "Solve_Succeeded"
+    },
+    {
+      "key": "B",
+      "control_ms": 10,
+      "path": "runs\\braking_feasibility_B_10ms_lm_v1",
+      "rho": 25.623625243436866,
+      "public_candidate": false,
+      "status": "Maximum_Iterations_Exceeded"
+    },
+    {
+      "key": "B",
+      "control_ms": 5,
+      "path": "runs\\braking_feasibility_B_5ms_lm_v1",
+      "rho": 6.2756756030614165,
+      "public_candidate": false,
+      "status": "Solve_Succeeded"
+    },
+    {
+      "key": "C_zero",
+      "control_ms": 10,
+      "path": "runs\\braking_feasibility_C_zero_10ms_lm_v1",
+      "rho": 25.059946234584153,
+      "public_candidate": false,
+      "status": "Maximum_Iterations_Exceeded"
+    },
+    {
+      "key": "C_zero",
+      "control_ms": 5,
+      "path": "runs\\braking_feasibility_C_zero_5ms_lm_v1",
+      "rho": 6.275690735993296,
+      "public_candidate": false,
+      "status": "Maximum_Iterations_Exceeded"
+    },
+    {
+      "key": "C_prespun",
+      "control_ms": 10,
+      "path": "runs\\braking_feasibility_C_prespun_10ms_lm_v1",
+      "rho": 18.36375989357905,
+      "public_candidate": false,
+      "status": "Solve_Succeeded"
+    },
+    {
+      "key": "C_prespun",
+      "control_ms": 5,
+      "path": "runs\\braking_feasibility_C_prespun_5ms_lm_v1",
+      "rho": 3.54601640417404,
+      "public_candidate": false,
+      "status": "Solve_Succeeded"
+    }
+  ],
+  "half": []
+}

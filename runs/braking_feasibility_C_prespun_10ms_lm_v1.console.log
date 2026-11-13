@@ -1,0 +1,40 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:     3411
+                     variables with only lower bounds:     3301
+                variables with lower and upper bounds:      110
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:        0
+Total number of inequality constraints...............:     5101
+        inequality constraints with only lower bounds:     3520
+   inequality constraints with lower and upper bounds:        0
+        inequality constraints with only upper bounds:     1581
+
+
+Number of Iterations....: 70
+
+                                   (scaled)                 (unscaled)
+Objective...............:   1.8363759893579051e+01    1.8363759893579051e+01
+Dual infeasibility......:   6.3972078811571146e-10    6.3972078811571146e-10
+Constraint violation....:   0.0000000000000000e+00    0.0000000000000000e+00
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   1.0002137039294206e-11    1.0002137039294206e-11
+Overall NLP error.......:   6.3972078811571146e-10    6.3972078811571146e-10
+
+
+Number of objective function evaluations             = 78
+Number of objective gradient evaluations             = 71
+Number of equality constraint evaluations            = 0
+Number of inequality constraint evaluations          = 78
+Number of equality constraint Jacobian evaluations   = 0
+Number of inequality constraint Jacobian evaluations = 71
+Number of Lagrangian Hessian evaluations             = 0
+Total seconds in IPOPT                               = 8.255
+
+EXIT: Optimal Solution Found.
+{"key": "C_prespun", "control_ms": 10, "return_status": "Solve_Succeeded", "rho": 18.36375989357905, "public_candidate": false, "elapsed_s": 8.547000000020489}

@@ -1,0 +1,16 @@
+{
+  "key": "B",
+  "vehicle": "B",
+  "control_ms": 5,
+  "return_status": "Solve_Succeeded",
+  "solver_success": true,
+  "iterations": 102,
+  "elapsed_s": 17.0,
+  "rho": 6.2756756030614165,
+  "buffer_target": false,
+  "max_constraint_violation": 0.0,
+  "max_bound_violation": 0.0,
+  "source": "runs\\smooth_prespin_B30_new_v1",
+  "hessian_approximation": "limited-memory",
+  "actual_max_task_violation": 6.275675603048099
+}

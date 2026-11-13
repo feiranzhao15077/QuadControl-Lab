@@ -1,0 +1,40 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:     3521
+                     variables with only lower bounds:     3301
+                variables with lower and upper bounds:      220
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:        0
+Total number of inequality constraints...............:     5123
+        inequality constraints with only lower bounds:     3520
+   inequality constraints with lower and upper bounds:        0
+        inequality constraints with only upper bounds:     1603
+
+
+Number of Iterations....: 240
+
+                                   (scaled)                 (unscaled)
+Objective...............:   6.2756907359932956e+00    6.2756907359932956e+00
+Dual infeasibility......:   4.0099436507073705e-02    4.0099436507073705e-02
+Constraint violation....:   4.3403174084889051e-06    2.5531330943628916e-05
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   4.4165413997259544e-07    4.4165413997259544e-07
+Overall NLP error.......:   4.0099436507073705e-02    4.0099436507073705e-02
+
+
+Number of objective function evaluations             = 579
+Number of objective gradient evaluations             = 241
+Number of equality constraint evaluations            = 0
+Number of inequality constraint evaluations          = 579
+Number of equality constraint Jacobian evaluations   = 0
+Number of inequality constraint Jacobian evaluations = 241
+Number of Lagrangian Hessian evaluations             = 0
+Total seconds in IPOPT                               = 58.346
+
+EXIT: Maximum Number of Iterations Exceeded.
+{"key": "C_zero", "control_ms": 5, "return_status": "Maximum_Iterations_Exceeded", "rho": 6.275690735993296, "public_candidate": false, "elapsed_s": 58.79699999978766}

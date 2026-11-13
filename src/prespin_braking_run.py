@@ -90,25 +90,28 @@ def metrics(problem,t,x,aux,dt,abort):
         semantics='Actual original Python 3D plant, finite preparation/braking/hold open-loop simulation; no hardware or feedback validation')
 
 
-def replay(problem,commands,out,dt=.001):
+def replay(problem,commands,out,dt=.001,control_dt=.01):
     out.mkdir(exist_ok=False);c=problem.c;cfg=copy.deepcopy(c.cfg)
     cfg.update(physics_dt_s=dt,duration_s=problem.duration)
+    ncommands=round(problem.duration/control_dt)
+    assert len(commands)==ncommands
     write(out/'conditions.json',dict(study_plan=problem.plan,vehicle=problem.v,brake_window_s=problem.T,
         initial_state=problem.initial.tolist(),original_cfg=cfg,vehicle_metadata=c.meta,
-        execution='Explicit saved 10ms drivers. Original task reference/controller fields in inherited cfg are inactive. No feedback, resets, external body support or free tail pre-spin.'))
-    u=np.zeros((problem.N,5));u[:,:commands.shape[1]]=commands
-    np.savez_compressed(out/'commands.npz',time_s=np.arange(problem.N)*.01,driver_radps=u)
+        control_dt_s=control_dt,
+        execution='Explicit saved held drivers with stated control_dt_s. Original task reference/controller fields in inherited cfg are inactive. No feedback, resets, external body support or free tail pre-spin.'))
+    u=np.zeros((ncommands,5));u[:,:commands.shape[1]]=commands
+    np.savez_compressed(out/'commands.npz',time_s=np.arange(ncommands)*control_dt,driver_radps=u)
     aux=MidpointPlant(c.params,c.cg,c.positions,copy.deepcopy(cfg['physical']));aux.environment=ResearchEnvironment(cfg)
     state=problem.initial[:13].copy()
     plant=MidpointSimulationPlant(params=c.params,rotor_model=aux,initial_rotor_state=RotorState(problem.initial[13:17]),
         rotor_positions_body_m=c.positions,dynamics=RigidBodyDynamics(),environment=aux,prepared_rotor_wrench=True)
-    clock=SimulationClock(dt_physics_s=dt,dt_control_s=.01,dt_sensor_s=.01,duration_s=problem.duration)
+    clock=SimulationClock(dt_physics_s=dt,dt_control_s=control_dt,dt_sensor_s=control_dt,duration_s=problem.duration)
     integrator=RungeKutta4Integrator();times=[];states=[];abort=None
     while not clock.finished:
         step=clock.current_step();t=step.time_s
         times.append(t);states.append(np.r_[state,plant.rotor_state.rotor_speed_radps,aux.tail_w])
         if clock.is_control_step():
-            driver=u[round(t/.01)]
+            driver=u[round(t/control_dt)]
             if not np.isfinite(driver).all() or driver.min()<-1e-9:
                 abort='invalid_requested_driver';break
             command=RotorCommand(np.maximum(driver[:4],0)**2);aux.command=aux.kt[4]*max(0.,driver[4])**2
@@ -124,7 +127,7 @@ def replay(problem,commands,out,dt=.001):
     times.append(clock.time_s);states.append(np.r_[state,plant.rotor_state.rotor_speed_radps,aux.tail_w])
     times=np.asarray(times);states=np.asarray(states)
     np.savez_compressed(out/'physics.npz',time_s=times,states=states)
-    select=np.flatnonzero(np.abs(times/.01-np.round(times/.01))<1e-8)
+    select=np.flatnonzero(np.abs(times/control_dt-np.round(times/control_dt))<1e-8)
     np.savez_compressed(out/'control_states.npz',time_s=times[select],states=states[select]);aux.save(out)
     if not len(aux.extra_rows):
         result=dict(passed=False,checks={'completed':False},abort_reason=abort)

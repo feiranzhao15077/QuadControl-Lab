@@ -1,0 +1,21 @@
+E:\Quadcontrol\research\tail_auxiliary_rotor\.venv\Lib\site-packages\casadi\casadi.py:913: FutureWarning: 
+casadi: a numpy function was called on a casadi value (issue #2959).
+This used legacy casadi 3.7.2 behaviour, where the result type follows
+the input:
+  - a numeric input (DM)       -> a plain numpy array
+  - a symbolic input (SX / MX) -> a casadi value, or an error if the
+                                  function has no casadi equivalent
+
+For a shape-correct, type-preserving result, opt in to the
+casadi-aware numpy support:
+
+    try:
+        ca.GlobalOptions.setNumpyMode(1)
+    except AttributeError:
+        pass
+
+Or use setNumpyMode(-1) to keep legacy behaviour silently.
+Shown once; run python with -W always to see every occurrence.
+
+  _w.warn(_NUMPY_LEGACY_NOTICE, FutureWarning)
+{"passed": true, "interval_checks": [{"key": "A", "control_ms": 10, "state_error": 0.0, "power_error_W": 3.694822225952521e-13, "prefix_unchanged": true, "hold_unchanged": true, "passed": true}, {"key": "A", "control_ms": 5, "state_error": 0.0, "power_error_W": 3.694822225952521e-13, "prefix_unchanged": true, "hold_unchanged": true, "passed": true}, {"key": "B", "control_ms": 10, "state_error": 0.0, "power_error_W": 3.410605131648481e-13, "prefix_unchanged": true, "hold_unchanged": true, "passed": true}, {"key": "B", "control_ms": 5, "state_error": 0.0, "power_error_W": 7.389644451905042e-13, "prefix_unchanged": true, "hold_unchanged": true, "passed": true}, {"key": "C_zero", "control_ms": 10, "state_error": 0.0, "power_error_W": 3.694822225952521e-13, "prefix_unchanged": true, "hold_unchanged": true, "passed": true}, {"key": "C_zero", "control_ms": 5, "state_error": 0.0, "power_error_W": 3.694822225952521e-13, "prefix_unchanged": true, "hold_unchanged": true, "passed": true}, {"key": "C_prespun", "control_ms": 10, "state_error": 0.0, "power_error_W": 7.389644451905042e-13, "prefix_unchanged": true, "hold_unchanged": true, "passed": true}, {"key": "C_prespun", "control_ms": 5, "state_error": 0.0, "power_error_W": 3.694822225952521e-13, "prefix_unchanged": true, "hold_unchanged": true, "passed": true}], "full_original_state_error": 0.0, "duplicated_control_task_passed": true, "new_original_replays": 1}

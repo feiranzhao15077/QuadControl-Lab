@@ -1,0 +1,358 @@
+{
+  "study_plan": {
+    "task": {
+      "study_id": "prespin_braking_v1",
+      "date": "2026-11-13",
+      "scope": "Full3D preparation, pitch braking and finite attitude hold; not position return, inverted flight or hardware proof",
+      "preparation_s": 0.3,
+      "brake_windows_s": [
+        0.04,
+        0.03,
+        0.02
+      ],
+      "hold_s": 0.2,
+      "initial_pitch_rad": -0.6,
+      "initial_pitch_rate_radps": 2.0,
+      "initial_body_state": "p=[0,0,8],v=0,q=pitch(-0.6),omega=[0,2,0]",
+      "initial_rotors": "Mass/CG-specific passive main hover trim, tail zero, inherited from archived model; no free pre-spin",
+      "preparation_reference": "Constant2rad/s pitch from-0.6 to0, body Fz=mg: analytical position/velocity reference including actual gravity and tilt. All vehicles have same kinematic reference.",
+      "preparation_tube": {
+        "position_m": 0.005,
+        "velocity_mps": 0.01,
+        "attitude_deg": 0.3,
+        "body_rate_radps": 0.02
+      },
+      "braking_constraints": "During braking, body pitch rate in[-0.02,2.05]rad/s and combined roll/yaw rate<=0.05rad/s. At scheduled end and throughout hold, total body rate<=0.05rad/s and attitude within0.02rad of pitch(brake_duration).",
+      "all_phase_constraints": "altitude>=7.5m, horizontal distance<=0.6m, speed<=2m/s; original rotor limits,main driver<=20N,model power<=300W",
+      "optimizer_buffers": "0.8 times preparation tube and held angle/rate limits; pitch rate[-0.016,2.04]; altitude7.51,horizontal0.59,speed1.99; power299.5W at both1ms and0.5ms actuator grids",
+      "state_model": "Existing CasADi transcription of full3D original exact-motor midpoint RK4 plant;10ms driver decisions. All path constraints checked at1ms predicted states.",
+      "objective": "Whole task model electrical energy/100J plus1e-5 sum(normalized drivers squared)/control_intervals. Sum, not average over motor count, so zero-tail C has the same objective as B. No tail-use reward.",
+      "solver": {
+        "framework": "CasADi3.8.2/IPOPT",
+        "max_iter": 180,
+        "max_cpu_time_s": 60,
+        "tol": 1e-08,
+        "constr_viol_tol": 1e-09,
+        "hessian_approximation": "exact",
+        "mu_strategy": "adaptive",
+        "starts_per_vehicle": 2
+      },
+      "starts": "A/B use analytical body reference with statically mixed motor targets; seed1 adds2% opposing main speed bias. C seed0 embeds the best independently valid same-window B sequence, or its lowest-objective candidate if B has no valid sequence. C seed1 adds35% maximum tail driver during preparation/braking with static main compensation and actual motor-state propagation; seeds are not claimed feasible.",
+      "selection": "Best declared objective among original-plant validated candidates. Checked B zero-tail reference also retained as a C fallback; no claims of an inferior C capability from local optimizer failure.",
+      "validation": "Independent original Python replay of every final candidate from initial body and rotor state. Dense original task checks, no governor/clipping, prediction/replay position<=0.001m,velocity<=0.001mps,attitude<=0.01deg,rate<=0.001rad/s,motors<=0.001rad/s. Selected candidates replayed at0.5ms with same drivers; task and physical checks pass,position/attitude/rate differences<=0.04m/0.4deg/0.15rad/s.",
+      "bounded_scope": "At most18 solves (3 windows x3 vehicles x2 starts). First A40ms pair is a numerical gate: stop expansion if no independently valid A candidate. At most one half-step replay per selected vehicle/window. No gain tuning, parameter scan or additional windows. If gains are shown, feedback validation is a later explicitly bounded step.",
+      "accounting": "Record preparation/braking/hold energy, all initial/final rotor kinetic energy, tail pre-spin state, actual brake-entry body state and all failures. Initial main rotational energy is inherited and explicitly reported; tail initial energy zero.",
+      "interpretation": "Grid-based feasible windows only, no globally minimum time. Preparation is an actual rotating flight segment, not a body fixed by external support. Finite hold does not imply infinite-time stability or return-to-hover. All new timings/tolerances are research assumptions."
+    },
+    "diagnostic": {
+      "study_id": "braking_feasibility_v1",
+      "date": "2026-11-13",
+      "scope": "Conditional20ms feasibility from four archived, physically validated preparation prefixes; input-update-period diagnostic, not a global vehicle capability bound",
+      "sources": {
+        "A": "runs/smooth_prespin_A30_new_v1",
+        "B": "runs/smooth_prespin_B30_new_v1",
+        "C_zero": "runs/smooth_prespin_C30_new_v2",
+        "C_prespun": "runs/prespin_braking_C30s1_v1"
+      },
+      "vehicles": {
+        "A": "A",
+        "B": "B",
+        "C_zero": "C",
+        "C_prespun": "C"
+      },
+      "fixed_prefix_s": 0.3,
+      "brake_s": 0.02,
+      "hold_s": 0.2,
+      "control_dt_s": [
+        0.01,
+        0.005
+      ],
+      "physics_dt_s": [
+        0.001,
+        0.0005
+      ],
+      "requirements": "Keep the prior20ms task's public acceptance, physical parameters, initial state, power/motor limits and internal suffix buffers. Preparation commands are frozen to each source and their actual body/motor state at0.3s is used, without reset or free pre-spin. These timing/tolerance choices remain research assumptions.",
+      "analytic_diagnostic": "Read actual30ms angular impulse and motor-state histories. From each fixed entry, compute exact midpoint aerodynamic pitch impulse with every negative-pitch actuator at its maximum driver and every positive-pitch actuator at zero. This bounds aerodynamic braking impulse under individual speed limits only; shared power, settling, side-axis compensation and gyroscopic coupling are not included. It is not a net3D feasibility certificate.",
+      "optimization": "Direct single shooting of the0.22s suffix: decision variables are bounded motor drivers, nonnegative electrical epigraph variables at1ms/0.5ms, and one nonnegative task-violation variable rho. Actual model forward integration enforces dynamics. Motor, total main driver, electrical power, altitude, horizontal-distance and speed constraints stay hard. Normalized pitch/side-rate and held attitude/rate constraints have common slack rho. Minimize rho only, with no energy or tail-use reward. rho<=1e-6 plus original replay checks is the feasibility target.",
+      "initial_guess": "Compress each archived30ms brake command segment to20ms by overlap-weighted averaging of held driver speeds, on each test control grid. Preserve preparation and0.2s hold commands exactly (duplicate each10ms hold command for5ms). Epigraph initialized from the same exact motor rollout; rho from the worst predicted task residual. Initial guess is not claimed feasible.",
+      "solver": {
+        "max_iter": 240,
+        "max_cpu_time_s": 90,
+        "tol": 1e-08,
+        "constr_viol_tol": 1e-09,
+        "dual_inf_tol": 1e-08,
+        "compl_inf_tol": 1e-08,
+        "hessian_approximation": "exact",
+        "mu_strategy": "adaptive",
+        "acceptable_iter": 0
+      },
+      "bounded_scope": "Exactly one10ms and one5ms solve per source, at most8 solves. No extra initial states, parameter sweeps or energy optimization. One original1ms replay per bounded final candidate, including nonzero-rho failures. Every original-task-valid and prediction-consistent candidate gets one0.5ms replay, even if rho>1e-6; public task feasibility and the stricter internal-buffer target are reported separately. Invalid final inputs are archived and not repaired to manufacture success.",
+      "preflight": "One original1ms replay of a saved30ms A sequence duplicated onto the5ms control grid must match archived physical states. Verify new interval maps at5ms/10ms match the existing1ms step composition and signed electrical ledger; verify driver averaging preserves frozen prefix/hold and bounds. Preserve all failures.",
+      "acceptance": "Original full20ms preparation/braking/hold checks, no clipping/governor, and prediction comparison<=0.001m,0.001m/s,0.01deg,0.001rad/s,0.001rad/s motor. Half-step task remains valid and position/attitude/rate differences<=0.04m/0.4deg/0.15rad/s. Solver status, slack, physical feasibility and numerical convergence reported separately.",
+      "interpretation": "A5ms success where10ms fails is evidence for that command schedule and frozen entry, not proof that all10ms controls fail. Positive local minimum slack or solver failure is not a global infeasibility certificate. C_prespun has a different but previously valid entry and is not a matched-state causal ablation. No new preparation design, full recovery, variable geometry or hardware verification."
+    }
+  },
+  "vehicle": "B",
+  "brake_window_s": 0.02,
+  "initial_state": [
+    0.0,
+    0.0,
+    8.0,
+    0.0,
+    0.0,
+    0.0,
+    0.955336489125606,
+    0.0,
+    -0.29552020666133955,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    505.71144221457,
+    505.7114422145701,
+    529.7225096342985,
+    529.7225096342985
+  ],
+  "original_cfg": {
+    "protocol_id": "original_quad_closed_loop_v1",
+    "scope": "faster action screening with inherited physical model, controller and acceptance",
+    "provenance": "all maneuver times, tolerances, disturbances and thrust policy below are research assumptions",
+    "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
+    "physics_dt_s": 0.001,
+    "control_dt_s": 0.01,
+    "initial_altitude_m": 8,
+    "prehover_s": 1,
+    "boost_s": 1.5,
+    "boost_velocity_mps": 4,
+    "flip_s": 0.65,
+    "inverted_dwell_s": 0.15,
+    "recovery_s": 12,
+    "maneuver_axis": "world +y; continue another180deg after inverted dwell",
+    "motor_lag_s": 0.03,
+    "collective_policy": "during rotation: mg*max(actual_body_z_world_z,0), projected to torque-feasible interval; position loop during prehover, boost and recovery",
+    "max_collective_N": 20,
+    "nominal_feedback": "ideal state; not sensor-based flight",
+    "acceptance": {
+      "final_window_s": 1,
+      "final_position_error_m": 0.5,
+      "final_speed_mps": 0.25,
+      "final_attitude_error_deg": 3,
+      "final_body_rate_radps": 0.2,
+      "inverted_attitude_error_deg": 8,
+      "inverted_rate_radps": 1.0,
+      "max_altitude_loss_m": 5,
+      "ground_z_m": 0
+    },
+    "id": "focused_pitch_middle_B",
+    "vehicle": "B",
+    "motion": {
+      "kind": "pitch_reversal",
+      "level": "middle",
+      "direction": 1,
+      "segments": [
+        {
+          "phase": "pitch_out",
+          "duration_s": 0.18,
+          "target_deg": 60
+        },
+        {
+          "phase": "brake_hold",
+          "duration_s": 0.12,
+          "target_deg": 60
+        },
+        {
+          "phase": "pitch_reverse",
+          "duration_s": 0.27,
+          "target_deg": -60
+        },
+        {
+          "phase": "brake_hold",
+          "duration_s": 0.12,
+          "target_deg": -60
+        },
+        {
+          "phase": "pitch_return",
+          "duration_s": 0.18,
+          "target_deg": 0
+        }
+      ],
+      "axis_world": [
+        0,
+        1,
+        0
+      ],
+      "require_brake_hold": true,
+      "acceptance": {
+        "tracking_error_deg": 10.0,
+        "rate_error_radps": 1.5,
+        "brake_rate_radps": 1.0
+      }
+    },
+    "duration_s": 0.52,
+    "physical": {
+      "length_m": 0.2,
+      "tilt_deg": 180,
+      "spin": 1,
+      "kappa_m": 0.012,
+      "tail_cap_N": 0.0,
+      "tail_lag_s": 0.09,
+      "tail_kT": 1.2120549154490948e-06,
+      "main_J_kgm2": 5e-06,
+      "tail_J_kgm2": 5e-06,
+      "main_eta": 0.8,
+      "tail_eta": 0.75,
+      "power_cap_W": 300.0,
+      "include_momentum": true,
+      "compensate_response": false,
+      "reference_tau_s": 0.03,
+      "allocator": {
+        "wrench_scales_N_Nm": [
+          1.0,
+          1.0,
+          1.0,
+          0.02,
+          0.02,
+          0.01
+        ],
+        "driver_regularization": 0.0001,
+        "maxiter": 60,
+        "ftol": 1e-09,
+        "integral_torque_tolerance_Nm": 0.005,
+        "horizon_s": 0.01,
+        "multistart": true,
+        "tail_seed_fractions": [],
+        "numerics": {
+          "normalize_objective": true,
+          "scaled_ftol": 1e-11
+        }
+      },
+      "height_m": 0.0,
+      "distribution": "tip_servo",
+      "main_lag_s": 0.03
+    }
+  },
+  "vehicle_metadata": {
+    "kind": "ground_locked",
+    "budget": "nominal",
+    "length_m": 0.2,
+    "added_mass_kg": 0.07269999999999999,
+    "mass_kg": 1.0727,
+    "cg_relative_original_m": [
+      -0.008194276125664212,
+      0.0,
+      0.0
+    ],
+    "inertia_kgm2": [
+      [
+        0.0073367,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.008832872312855414,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.015956172312855416
+      ]
+    ],
+    "parts": [
+      {
+        "name": "motor",
+        "mass_kg": 0.016399999999999998,
+        "x_m": -0.2,
+        "uniform": false
+      },
+      {
+        "name": "prop",
+        "mass_kg": 0.004,
+        "x_m": -0.2,
+        "uniform": false
+      },
+      {
+        "name": "tilt_servo",
+        "mass_kg": 0.006,
+        "x_m": -0.2,
+        "uniform": false
+      },
+      {
+        "name": "tilt_pivot_bracket",
+        "mass_kg": 0.008,
+        "x_m": -0.2,
+        "uniform": false
+      },
+      {
+        "name": "esc",
+        "mass_kg": 0.0068,
+        "x_m": -0.0,
+        "uniform": false
+      },
+      {
+        "name": "servo_supply",
+        "mass_kg": 0.003,
+        "x_m": -0.0,
+        "uniform": false
+      },
+      {
+        "name": "fold_hinge_lock",
+        "mass_kg": 0.008,
+        "x_m": -0.020000000000000004,
+        "uniform": false
+      },
+      {
+        "name": "extension_slide_lock",
+        "mass_kg": 0.01,
+        "x_m": -0.06999999999999999,
+        "uniform": false
+      },
+      {
+        "name": "wire_connectors",
+        "mass_kg": 0.004,
+        "x_m": -0.1,
+        "uniform": true
+      },
+      {
+        "name": "tube_at_0p2m",
+        "mass_kg": 0.0065,
+        "x_m": -0.1,
+        "uniform": true
+      }
+    ],
+    "rotor_positions_about_new_CoM_m": [
+      [
+        0.18497097142230107,
+        -0.17677669529663687,
+        0.0
+      ],
+      [
+        0.18497097142230107,
+        0.17677669529663687,
+        0.0
+      ],
+      [
+        -0.16858241917097266,
+        0.17677669529663687,
+        0.0
+      ],
+      [
+        -0.16858241917097266,
+        -0.17677669529663687,
+        0.0
+      ]
+    ],
+    "modelling": "fixed rigid assembly; tail actuation enabled separately by A/B/C",
+    "parameter_status": "archived research budget; not measured hardware or user dimensional requirements",
+    "tail_position_original_m": [
+      -0.2,
+      0.0,
+      0.0
+    ],
+    "height_m": 0.0,
+    "distribution": "tip_servo"
+  },
+  "control_dt_s": 0.01,
+  "execution": "Explicit saved held drivers with stated control_dt_s. Original task reference/controller fields in inherited cfg are inactive. No feedback, resets, external body support or free tail pre-spin."
+}

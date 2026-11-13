@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "report_sha256": {
+    "docs/braking_feasibility_report.md": "aa929c5901601476f1060551c817219275576acfb062ffe6ffd07b328ccdae3a",
+    "docs/braking_feasibility_method.md": "2eab6cf4c0eb433ed1ceb3843875964ef2edd14871306827a428598f892a1b8c",
+    "docs/algorithm_roadmap_2026-11-13.md": "9ed0c5aa87ef5bd12ca49604d2dc68c4a8d5e756559d2d3b6de255252ed6c4de"
+  },
+  "figure_inspection": "One PNG inspection: readable labels, all nine failed candidates retained, actual1ms curves separate from analytical budget.",
+  "new_replays": 0
+}

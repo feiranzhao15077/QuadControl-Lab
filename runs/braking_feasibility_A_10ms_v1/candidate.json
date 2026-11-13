@@ -1,0 +1,14 @@
+{
+  "key": "A",
+  "vehicle": "A",
+  "control_ms": 10,
+  "return_status": "Maximum_CpuTime_Exceeded",
+  "solver_success": false,
+  "iterations": 38,
+  "elapsed_s": 97.54700000002049,
+  "rho": 31.771550415030077,
+  "buffer_target": false,
+  "max_constraint_violation": 1983.6399974802725,
+  "max_bound_violation": 0.0,
+  "source": "runs\\smooth_prespin_A30_new_v1"
+}
