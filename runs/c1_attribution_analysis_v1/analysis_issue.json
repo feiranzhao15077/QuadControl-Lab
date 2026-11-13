@@ -1,0 +1,7 @@
+{
+  "status": "superseded_reference_parameter_error",
+  "date": "2026-11-14",
+  "issue": "Read-only analysis used reference() default gravity9.81 instead of the original model's9.80665m/s2 when recomputing preparation position/velocity errors. Saved original simulator results, pass/fail decisions, body-rate/attitude values, power, commands and energy were not affected.",
+  "repair": "Read gravity from the archived original parameter file, compare all recomputed preparation maxima to original summary, save corrected analysis in c1_attribution_analysis_v2. Preserve v1 data, figure and source; no physical replay or optimization repeated.",
+  "superseded_by": "runs/c1_attribution_analysis_v2"
+}

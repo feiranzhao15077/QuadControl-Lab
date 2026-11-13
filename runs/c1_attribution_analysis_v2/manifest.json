@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "new_physical_replays": 0,
+  "input_sha256": {
+    "configs/c1_attribution_plan.json": "5fe180fb3655aa385fc062e1bdb2379fbace641be69a9fcf7bb005321f9dc0cf",
+    "runs/c1_attribution_v1/result.json": "f83eb74855f850859d304f3dd0e9bac76a99828913d13c8078f080e87da0903d",
+    "runs/c1_attribution_v1/tail_off/actuator_physics.npz": "f5351f2ab20f02da91d2833e0989b5655863fd1e4c6a77988b83f8929a9c3cdd",
+    "runs/c1_attribution_v1/tail_off/commands.npz": "88a75a6262b669c9b98e6a6b3cddd849f854d1fe3e1d29f51dd2489d7b2a5db1",
+    "runs/c1_attribution_v1/tail_off/conditions.json": "650d5f9702a82ba1fa501e91b9b2b203d90e123a5c84460fecf066476b114a91",
+    "runs/c1_attribution_v1/tail_off/physics.npz": "982a5fd5608a2cb41572270f3fafa9ea36a570d01ef951e10bed90ab5439a312",
+    "runs/c1_attribution_v1/tail_off/summary.json": "5aaf66f0420dc70a14928ff113167acd4ef6fa14b3a3f9aeb2066c7275769e94",
+    "runs/c1_attribution_v1/tail_off/tail_physics.npz": "ab8628002e410b7fd96abcfdd17df8b65aca90d7f5e77afb6d329a2a8ac3ea17",
+    "runs/c1_attribution_v1/tail_on/actuator_physics.npz": "b2b4e57d26ebae18e484c9e1d3907e4457cdec96bab049f01020e8ee5e306896",
+    "runs/c1_attribution_v1/tail_on/commands.npz": "e352b56067c958d5b4aa2ded2334603b2ad99002a92afb07588199b964fb48b2",
+    "runs/c1_attribution_v1/tail_on/conditions.json": "aea102157984d97f342d5ca8b60f1da88d1c192c3ff03a08b98d7a68a3b58de3",
+    "runs/c1_attribution_v1/tail_on/physics.npz": "4338c2cf80b99b2048c19513cbacbe538aa421fa58291dacba5f70d1ca5c2866",
+    "runs/c1_attribution_v1/tail_on/summary.json": "7fea1a0b0b6f0aecb9e4ebd6145d2c3c5af8861fd199252e9247285e07795ccb",
+    "runs/c1_attribution_v1/tail_on/tail_physics.npz": "b03ec04244aa37531f09c63d6fed735a7b2860d165c98c0408e27eaf3a5e0199",
+    "runs/focused_pitch_middle_v1/quad_params.yaml": "8999c46f08e5486e04227fd2f5f31fd72367b62c6ffaa62b1f49b20bc1cf00ce",
+    "runs/joint_preparation_B_half_v1/result.json": "6f0ec28acbb99a886ecc5bf5eb2bc9f89d90eed0d98159c49644694f1dc2675e",
+    "src/analyze_c1_attribution.py": "d356433aecd3e88e7073f0480fcc70067329bc33b09a6108fe68caa414b8093a"
+  },
+  "output_sha256": {
+    "analysis_source.py": "d356433aecd3e88e7073f0480fcc70067329bc33b09a6108fe68caa414b8093a",
+    "c1_attribution.pdf": "6320a327389a71b1425f4de7d676ad005c9cb96334ea92e078147aef9cc921de",
+    "c1_attribution.png": "c0386d9e7018749d8b68ef55b2bc2bc7d8d976389ed7df89f2d797be18d0ba22",
+    "constraint_events.csv": "ff5308613e55d1d5050c1acbb788091ba397ffbcc61e5dd10d0a49ead6d717d7",
+    "phase_accounting.csv": "8eeb214f022a6e858bd3cc488bd833ea906f250a77431215d9d9d7377f1a52e3",
+    "results.json": "bcec189fbec37d0bfdca33fb0ad660601189670d2734d3ec24536d975dcbf6c0"
+  }
+}

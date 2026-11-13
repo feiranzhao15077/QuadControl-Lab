@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "date": "2026-11-14",
+  "documents_sha256": {
+    "docs/c1_attribution_report.md": "5fecc609fc36259748cae9119a18125086b1b410bdb916845a6dda415c997e3c",
+    "docs/algorithm_roadmap_2026-11-13.md": "196f2536d111e1eac4f9ca4de74fc6d0abcd94168131145c24e6e713529af861"
+  },
+  "figure_review": "Corrected v2 figure inspected once after reading original gravity; all curves are actual0.5ms physics. v1 and its parameter issue are retained.",
+  "physical_replays_total": 2,
+  "optimizations_total": 0,
+  "additional_physical_replays_for_analysis": 0
+}

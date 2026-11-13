@@ -1,0 +1,8 @@
+{
+  "initial_body_and_main": true,
+  "initial_tail_zero": true,
+  "mass_equal": true,
+  "inertia_equal": true,
+  "cg_equal": true,
+  "rotor_positions_equal": true
+}

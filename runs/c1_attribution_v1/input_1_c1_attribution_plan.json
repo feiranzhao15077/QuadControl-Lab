@@ -1,0 +1,15 @@
+{
+  "study_id": "c1_attribution_v1",
+  "date": "2026-11-14",
+  "authorization": "User accepted the explicitly proposed C1 half-step validation, followed only on success by whole-sequence fixed-main tail-off attribution. This is a separate follow-up, not a retrospective change to joint_preparation selection or budget.",
+  "source": "runs/joint_preparation_C1_v1",
+  "scope": "At most2 original Python replays and zero optimizations. Preserve original104 held5ms drivers, initial states,0.3s preparation,20ms braking,0.2s finite hold, physical parameters and public acceptance. No new control law, new initial conditions, hardware changes or maneuvers.",
+  "physics_dt_s": 0.0005,
+  "control_dt_s": 0.005,
+  "gate": "First run C1 at0.5ms with all saved commands. Public preparation/braking/hold/path/power/clipping checks must pass. State difference at common5ms control times versus archived1ms must be<=.04m,.4deg,.15rad/s. Also report difference at common1ms physical samples without changing the prior gate. Stop if the gate fails; retain all data.",
+  "tailoff": "Only if the gate passes, use identical four main driver commands and zero tail for the whole0.52s, from initial time, with passive B dynamics (same mass,CG,inertia,main rotors as C). Keep initial tail speed zero; no instantaneous rotor-state reset at brake entry. Both replays use the same0.5ms physics and5ms controls. Verify requested main commands and initial body/main state identity; retain actual motor/power records and checks.",
+  "analysis": "Read saved physical samples. For preparation,braking and hold report maxima and first sampled public-limit violations with their original tolerances, on/off state differences, entry states, requested/actual main speed equality, phase electric energy and nonzero tail thrust. Attribute the full-sequence difference to removing the tail contribution within this model, but if states diverge before braking do not isolate a braking-only effect. No retuning or new simulation in analysis.",
+  "accounting": "All phase energy from original electrical ledger, initial/final rotor kinetic energy preserved. Off/on energy differences describe two fixed sequences and possibly unequal task outcomes, not useful-work efficiency or optimal power savings. B already has its own validated zero-tail20ms sequence, retained as a read-only capability reference.",
+  "interpretation": "C1 remains an archived nonconverged local-optimization candidate with internal-buffer violations; new public-task and step-size validation does not change that status. A failed fixed-main tail-off sequence establishes dependence of that particular coordinated sequence, not superiority over reoptimized B, extra reachable maneuvers, global optimality, feedback robustness or hardware validation.",
+  "next_boundary": "Finish this validation and attribution only. No automatic expansion to full flips,reversal maneuvers,tilt dynamics,structures or new optimizations."
+}
