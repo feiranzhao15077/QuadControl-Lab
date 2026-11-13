@@ -1,0 +1,35 @@
+{
+  "study_id": "braking_authority_v1",
+  "date": "2026-11-13",
+  "scope": "Local actuator-authority screen before new flight optimization; not a full maneuver or a global upper bound",
+  "vehicles": [
+    "A",
+    "B",
+    "C"
+  ],
+  "windows_s": [
+    0.01,
+    0.09,
+    0.18
+  ],
+  "frozen_body_rate_radps": [
+    0.0,
+    2.0,
+    0.0
+  ],
+  "initial_rotors": "Existing mass/CG-specific passive hover trim; tail zero. No free pre-spin.",
+  "mean_constraints": "Mean body Fz equals each vehicle mass*g; mean roll and yaw actuator moments zero. Body rate held fixed in this local calculation, orientation/translation not integrated.",
+  "objective": "Minimize mean pitch actuator torque; report braking angular acceleration proxy including inherited damping and rigid gyroscopic term",
+  "driver": "One constant target-speed vector per window; same existing main/tail speed and20N main-driver limits",
+  "power": "Existing positive shaft-plus-rotor-energy model; enforce300W-1e-5W at both1ms and0.5ms physical steps",
+  "solver": {
+    "method": "SLSQP",
+    "maxiter": 200,
+    "ftol": 1e-10,
+    "starts_per_vehicle": 3
+  },
+  "starts": "A/B: hover plus two opposite2% main-speed pitch biases. C: validated B driver with zero tail, and the same mains with10%/30% tail upper driver. Retain initial/final feasible candidates; C includes B as a checked fallback.",
+  "validation": "Reuse tested MidpointHorizon. Check new equality Jacobian at one nonzero-tail input. Independently accumulate original motor_interval forces/momentum/power at1ms and0.5ms for selected inputs. Force mean difference<=0.001N; torque mean difference<=0.0001Nm; pitch acceleration relative difference<=0.001; both peak powers<=300W. Preserve all solver failures.",
+  "interpretation": "C-B isolates optional tail under identical installed hardware; C-A includes mass/inertia costs. C fallback prevents inferior local solves being mistaken for a physical deficit. Mean-wrench feasibility does not ensure pointwise axis compensation, height recovery, closed-loop feasibility or minimum braking time. Report instantaneous residuals. Finite starts and constant drivers cannot prove global incapability.",
+  "bounded_scope": "Nine local problems, three starts each, and saved-input numerical checks only. No new rigid-body flights, parameter/geometry scan or duration minimization this batch."
+}

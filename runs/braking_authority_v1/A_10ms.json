@@ -1,0 +1,119 @@
+{
+  "vehicle": "A",
+  "window_s": 0.01,
+  "mass_kg": 1.0,
+  "Iyy_kgm2": 0.0073367,
+  "initial_rotor_radps": [
+    499.9999999999999,
+    500.00000000000006,
+    499.99999999999994,
+    500.00000000000006,
+    0.0
+  ],
+  "target_mean_Fz_N": 9.80665,
+  "selected_origin": "final_2",
+  "driver_scaled": [
+    0.9177151964423594,
+    0.9177151964423591,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mean_wrench_N_Nm": [
+    0.0,
+    0.0,
+    9.806650000000001,
+    -1.6722734308416421e-16,
+    -0.46852069761837034,
+    1.6306400674181987e-16
+  ],
+  "braking_acceleration_proxy_radps2": 63.85986855375991,
+  "peak_power_W": 190.9347617428691,
+  "half_peak_power_W": 192.01175335310327,
+  "model_energy_J": 1.7099226445972213,
+  "tail_peak_N": 0.0,
+  "peak_roll_residual_Nm": 6.097553018058477e-16,
+  "peak_yaw_residual_Nm": 8.049116928532385e-16,
+  "peak_Fz_deviation_N": 0.17531526573751854,
+  "prediction_difference": 1.7763568394002505e-15,
+  "refinement": {
+    "force_N": 0.00039983611286587006,
+    "torque_Nm": 0.0001050260385196955,
+    "pitch_relative": 0.00022416520562175055
+  },
+  "numerically_checked": false,
+  "attempts": [
+    {
+      "seed": 0,
+      "initial_driver_scaled": [
+        0.4999999999999999,
+        0.5000000000000001,
+        0.49999999999999994,
+        0.5000000000000001,
+        0.0
+      ],
+      "success": true,
+      "message": "Optimization terminated successfully",
+      "iterations": 6,
+      "feasible": true,
+      "driver_scaled": [
+        0.9177151964423593,
+        0.9177151964423591,
+        2.0372519797288695e-17,
+        4.018480990331995e-16,
+        0.0
+      ],
+      "objective_Nm": -0.46852069761836984,
+      "equality_max_scaled": 8.854961521330791e-16,
+      "inequality_min_scaled": 0.1740827780685022
+    },
+    {
+      "seed": 1,
+      "initial_driver_scaled": [
+        0.5099999999999999,
+        0.5100000000000001,
+        0.48999999999999994,
+        0.4900000000000001,
+        0.0
+      ],
+      "success": true,
+      "message": "Optimization terminated successfully",
+      "iterations": 5,
+      "feasible": true,
+      "driver_scaled": [
+        0.9177151964423591,
+        0.9177151964423588,
+        7.884682191543615e-16,
+        1.1074075072906334e-15,
+        0.0
+      ],
+      "objective_Nm": -0.4685206976183693,
+      "equality_max_scaled": 5.666454565321454e-16,
+      "inequality_min_scaled": 0.17408277806850272
+    },
+    {
+      "seed": 2,
+      "initial_driver_scaled": [
+        0.4899999999999999,
+        0.4900000000000001,
+        0.5099999999999999,
+        0.5100000000000001,
+        0.0
+      ],
+      "success": true,
+      "message": "Optimization terminated successfully",
+      "iterations": 6,
+      "feasible": true,
+      "driver_scaled": [
+        0.9177151964423594,
+        0.9177151964423591,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "objective_Nm": -0.46852069761837,
+      "equality_max_scaled": 7.104370079101348e-16,
+      "inequality_min_scaled": 0.174082778068502
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "src\\analyze_braking_authority.py": "aa7d69b3fd1976f16cb2c312ac32a9459c69ef92ffeb32ced1c5f2774d9785ab",
+  "runs\\braking_authority_v1\\results.json": "89a1e5220899137852521ea814a6e0b96967bfbc2c66979e048c09bf9eb225a0",
+  "runs\\braking_authority_v1\\derived.json": "fa4190acc3f242b69a51b5f1b0d0650012768875892e1786caca37e8f51e8afd",
+  "runs\\braking_authority_v1\\table.md": "c5a9297f46fef9480d84855de7bcd83f488b09575c2e1e21173e45db95eb5326",
+  "docs\\braking_authority_report.md": "cad5fe5b866d6dbc78946e907c879483e374b9918716bb6baee379eec5c8afc0"
+}

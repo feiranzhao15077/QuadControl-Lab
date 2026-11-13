@@ -22,7 +22,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "Roadmap saved in docs/algorithm_roadmap_2026-11-13.md. Stage1 feedback gate completed with finite-horizon quaternion-local TVLQR tracking the same A0/B1/C1 references. All6 nominal 1ms/0.5ms runs pass original task/preparation/physical and refinement criteria; max position differences4.61/4.91/7.45e-6m. Two declared C torque-pulse diagnostics: feedback-off reaches ground, feedback-on passes. No gain tuning or additional optimization; all limits and failures retained. Ideal full-state local feedback only; no tail benefit, global robustness, realtime or hardware claim. Next stage: evaluate same-power dynamic pitch-braking authority and whether advance tail spin-up helps; C starts from B plus zero-tail feasible baseline. Separate C-B actuator contribution from C-A installation net benefit. No duration or geometry scans started this round.",
+  "next_scope": "Feedback stage passed6 nominal runs and one C disturbance pair. Stage2 local actuator-authority screen now complete:9 frozen-body-rate constant-driver problems,27 starts, zero tail initial speed,mean Fz=mg and side-axis balance,300W enforced at1ms/0.5ms.90/180ms: C equals B with zero tail,about6.77% below A in the local angular acceleration proxy.10ms absolute torque refinement fails slightly; preserve it. No new rigid-body flights and no global impossibility conclusion. Next test advance tail spin-up with all preparation time/energy/body effects counted and equal preparation freedom for A/B; full braking-time/closed-loop comparison not yet run. Report docs/braking_authority_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
@@ -30,5 +30,5 @@
     "branch": "research/tail-aux-offline",
     "current_physics_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
   },
-  "research_branch": "research/feedback-tracking"
+  "research_branch": "research/braking-authority"
 }

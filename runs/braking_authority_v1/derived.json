@@ -1,0 +1,53 @@
+{
+  "comparison": [
+    {
+      "window_s": 0.01,
+      "C_vs_B_percent": 0.0,
+      "C_vs_A_percent": -6.770006102941273,
+      "checked": false
+    },
+    {
+      "window_s": 0.09,
+      "C_vs_B_percent": 0.0,
+      "C_vs_A_percent": -6.7700061029419505,
+      "checked": true
+    },
+    {
+      "window_s": 0.18,
+      "C_vs_B_percent": 0.0,
+      "C_vs_A_percent": -6.770006102998838,
+      "checked": true
+    }
+  ],
+  "failed_numerical_checks": [
+    {
+      "vehicle": "A",
+      "window_s": 0.01,
+      "refinement": {
+        "force_N": 0.00039983611286587006,
+        "torque_Nm": 0.0001050260385196955,
+        "pitch_relative": 0.00022416520562175055
+      }
+    },
+    {
+      "vehicle": "B",
+      "window_s": 0.01,
+      "refinement": {
+        "force_N": 0.0004640209292787745,
+        "torque_Nm": 0.0001113881440359954,
+        "pitch_relative": 0.00021181335502946843
+      }
+    },
+    {
+      "vehicle": "C",
+      "window_s": 0.01,
+      "refinement": {
+        "force_N": 0.0004640209292787745,
+        "torque_Nm": 0.0001113881440359954,
+        "pitch_relative": 0.00021181335502946843
+      }
+    }
+  ],
+  "flight_count": 0,
+  "optimization_count": 27
+}
