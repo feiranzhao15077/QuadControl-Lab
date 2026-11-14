@@ -1,0 +1,16 @@
+{
+  "study_id": "single_axis_authority_v1",
+  "date": "2026-11-14",
+  "user_requirement": "Single aft auxiliary rotor with large-angle real-time vectoring; user selected first studying single-axis fore/aft tilt in the body x-z plane. Lower-difficulty controllability tasks should be assessed before further inverted-flight optimization.",
+  "source": "runs/full_inversion_baseline_v1",
+  "angles_deg": [-90, -60, -30, 0, 30, 60, 90],
+  "tail_thrust_N": [0, 1, 2, 4],
+  "reference_body_pitch_deg": [-5, 0, 5],
+  "servo_power_reserve_W": [0, 5, 10],
+  "range_status": "Angles are quasi-static research samples, not a confirmed servo range or motion path.0deg means body+z thrust,+90deg body+x,-90deg body-x. Fore/aft braking needs both horizontal signs; original0..90deg alone does not supply negative body-x.",
+  "conditions": "Body angular velocity=0,rotor speeds and tilt held constant,vertical force balances weight,all three moments zero,no drag. CoM/mass/inertia inherit nominal fixed-axis assembly and are held fixed during these sampled trims. No aerodynamic interference or structural clearance model.",
+  "power": "Inherited steady rotor kQ*omega^3/eta sum plus explicitly hypothetical servo reserves0/5/10W, within common300W. Same20N main limit,individual main-speed bounds,4N tail cap. No electrical/thermal hardware validation; transition acceleration and servo work not computed.",
+  "method": "For each prescribed tail angle/thrust, solve the four main thrusts from vertical-force and three-moment balance using the existing main allocation matrix. Independently reconstruct forces and moments from geometry and reaction torques. Preserve negative-required-main and over-limit points as infeasible, without clipping.",
+  "count": "28 C sampled trims and6 A/B reference trims; no time simulation, trajectory optimization or hardware experiment",
+  "interpretation": "Existence of a force/moment-balanced horizontal-force sample supports a conditional additional control direction, not faster closed-loop response, maneuver success, energy advantage or inverted hover. Tilt actuator speed/acceleration/torque,spin-axis angular-momentum changes,CG motion and power must enter a later dynamic model."
+}
