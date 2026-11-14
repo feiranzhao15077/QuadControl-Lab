@@ -19,7 +19,7 @@ def samples(path):
         return data['samples']
 
 
-def dense_metrics(folder, plan):
+def dense_metrics(folder, plan, recorded_wrench_target=True):
     cfg, summary = read(folder / 'conditions.json'), read(folder / 'summary.json')
     a = samples(folder / 'physics.npz')
     # Physics log records interval starts; include the genuine integrated endpoint.
@@ -120,7 +120,7 @@ def dense_metrics(folder, plan):
                power_governor_steps=summary['power_limited_steps'], driver_clipped_steps=summary['compensation_clipped_steps'],
                abort_reason=summary['abort_reason'])
     inverted_controls = [r for r in control if r['phase'] == 'inverted_dwell']
-    requested_force = [float(r['collective_requested_N']) for r in inverted_controls]
+    requested_force = [float(r['collective_requested_N']) for r in inverted_controls] if recorded_wrench_target else []
     row['dwell_requested_body_Fz_N_range'] = [min(requested_force), max(requested_force)] if requested_force else None
     data = dict(t=t, x=x, phase=phase, ref_deg=np.rad2deg(theta), angle_deg=angle,
                 ref_rate=rate, world_pitch_rate=world_pitch_rate, tracking_deg=tracking,

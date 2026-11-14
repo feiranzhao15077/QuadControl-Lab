@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "archived_checks": [
+    {
+      "vehicle": "A",
+      "prediction": {
+        "position_m": 3.821544554189538e-12,
+        "velocity_mps": 1.0395579138512374e-12,
+        "attitude_deg": 1.7075472925031877e-06,
+        "body_rate_radps": 2.4637455185278667e-15,
+        "motor_radps": 0.0
+      },
+      "energy_error_J": 6.366462912410498e-12,
+      "signed_ledger_error_J": 3.183231456205249e-12,
+      "passed": true
+    },
+    {
+      "vehicle": "B",
+      "prediction": {
+        "position_m": 6.406449771033366e-10,
+        "velocity_mps": 1.6572891584535647e-10,
+        "attitude_deg": 1.7075472925031877e-06,
+        "body_rate_radps": 4.220539772461731e-13,
+        "motor_radps": 0.0
+      },
+      "energy_error_J": 2.7284841053187847e-12,
+      "signed_ledger_error_J": 6.366462912410498e-12,
+      "passed": true
+    },
+    {
+      "vehicle": "C",
+      "prediction": {
+        "position_m": 6.615299251530681e-10,
+        "velocity_mps": 1.7081080074064842e-10,
+        "attitude_deg": 1.7075472925031877e-06,
+        "body_rate_radps": 4.294067369703326e-13,
+        "motor_radps": 0.0
+      },
+      "energy_error_J": 4.547473508864641e-12,
+      "signed_ledger_error_J": 1.3642420526593924e-12,
+      "passed": true
+    }
+  ],
+  "zero_tail_BC_error": 0.0,
+  "directional_derivative_relative_error": 2.4455505356251253e-11,
+  "extended_B_scaled_defect": 3.552713678800501e-16,
+  "extended_B_initial_hard_violation": 1.5466239510751143,
+  "initial_rho": 0.01,
+  "variables": 34768,
+  "constraints": 120424,
+  "windows": {
+    "inverted_samples": 301,
+    "recovery_samples": 1001,
+    "end_s": 16.1,
+    "reference_at_return": [
+      "flip_to_upright",
+      3.141592653589793,
+      -9.51774434779758e-30,
+      -1.143042930617302e-13
+    ],
+    "reference_at_recovery": [
+      "recovery",
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "joint_solves_required": true,
+  "new_physical_replays": 0
+}

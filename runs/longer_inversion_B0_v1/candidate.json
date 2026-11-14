@@ -1,0 +1,16 @@
+{
+  "vehicle": "B",
+  "seed": 0,
+  "return_status": "Maximum_CpuTime_Exceeded",
+  "solver_success": false,
+  "iterations": 22,
+  "elapsed_s": 195.28099999995902,
+  "rho": 0.011586175676314436,
+  "objective": 0.011586175719243426,
+  "max_scaled_defect": 1.4904490095033933,
+  "max_hard_violation": 12.730018265786645,
+  "max_nlp_violation": 12.730018265786645,
+  "max_unrelaxed_task_violation": 0.0,
+  "departure": 0.0004292899002061162,
+  "validated_candidate": false
+}

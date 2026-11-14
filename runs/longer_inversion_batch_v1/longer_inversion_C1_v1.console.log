@@ -1,0 +1,43 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:    38939
+                     variables with only lower bounds:        0
+                variables with lower and upper bounds:        0
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:    25038
+Total number of inequality constraints...............:   114848
+        inequality constraints with only lower bounds:    90351
+   inequality constraints with lower and upper bounds:    13905
+        inequality constraints with only upper bounds:    10592
+
+{"iteration": 0, "rho": 0.01, "elapsed_s": 19.766000000061467}
+{"iteration": 10, "rho": 0.01670783444775559, "elapsed_s": 89.25}
+{"iteration": 20, "rho": 0.014385228046084608, "elapsed_s": 166.75}
+
+Number of Iterations....: 23
+
+                                   (scaled)                 (unscaled)
+Objective...............:   1.5137750358558568e-02    1.5137750358558568e-02
+Dual infeasibility......:   5.0080213540955563e+05    5.0080213540955563e+05
+Constraint violation....:   7.4999624250312547e+02    7.4999624250312547e+02
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   6.5027634185877412e+00    6.5027634185877412e+00
+Overall NLP error.......:   1.5057378586282084e+04    5.0080213540955563e+05
+
+
+Number of objective function evaluations             = 40
+Number of objective gradient evaluations             = 20
+Number of equality constraint evaluations            = 47
+Number of inequality constraint evaluations          = 47
+Number of equality constraint Jacobian evaluations   = 25
+Number of inequality constraint Jacobian evaluations = 25
+Number of Lagrangian Hessian evaluations             = 23
+Total seconds in IPOPT                               = 183.384
+
+EXIT: Maximum CPU time exceeded.
+{"vehicle": "C", "seed": 1, "return_status": "Maximum_CpuTime_Exceeded", "solver_success": false, "iterations": 23, "elapsed_s": 197.60900000017136, "rho": 0.015137750156260515, "objective": 0.015137750358558568, "max_scaled_defect": 1.1090230067483784, "max_hard_violation": 749.9962425031255, "max_nlp_violation": 749.9962425031255, "max_unrelaxed_task_violation": 8.14119532937241, "departure": 0.0020229805342374093, "validated_candidate": false, "replay": {"id": "longer_inversion_C1_v1_replay", "vehicle": "C", "physics_dt_s": 0.001, "raw_passed": false, "dense_passed": false, "dense_checks": {"motion_attitude_deg": false, "motion_rate_error_radps": false, "inverted_attitude_deg": true, "inverted_rate_radps": true, "recovery_position_m": false, "recovery_speed_mps": false, "recovery_attitude_deg": false, "recovery_rate_radps": false, "altitude_loss_m": false, "completed": false, "full_inversion_coverage": true, "full_recovery_window": false, "angular_travel": true, "above_ground": false}, "maxima": {"motion_attitude_deg": 23.560577938243163, "motion_rate_error_radps": 4.732961852970143, "inverted_attitude_deg": 6.44290327209321, "inverted_rate_radps": 0.36193871614418177, "recovery_position_m": null, "recovery_speed_mps": null, "recovery_attitude_deg": null, "recovery_rate_radps": null, "altitude_loss_m": 8.00083483859742}, "actual_axis_travel_deg": 351.96947833930597, "inverted_flight": {"start_height_m": 12.550715774370577, "end_height_m": 11.90328679698119, "delta_height_m": -0.6474289773893869, "start_vz_mps": -0.664679375748374, "end_vz_mps": -3.63217246955439}, "model_energy_J": 755.1279492261019, "tail_energy_J": 0.24556412048775644, "tail_peak_N": 0.06094481607521528, "power_peak_W": 299.9999999999999, "power_governor_steps": 2, "driver_clipped_steps": 30, "abort_reason": "ground_plane_reached", "dwell_requested_body_Fz_N_range": null, "physical_checks": {"finite": true, "command_execution": false, "motor_continuity": true, "exact_motor": true, "midpoint": true, "power_ledger": true, "energy": true, "cap": true, "dense_crosscheck": true, "no_governor": false, "no_clipping": false}, "preparation_guard": {"position_m": 0.0194782246788597, "velocity_mps": 0.18327574730584079, "attitude_deg": 6.914673020691916, "rate_radps": 0.5535671063985897, "passed": false}, "passed": false}, "prediction_difference": null, "prediction_passed": false}

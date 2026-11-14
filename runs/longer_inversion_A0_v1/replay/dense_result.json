@@ -1,0 +1,233 @@
+{
+  "result": {
+    "id": "longer_inversion_A0_v1_replay",
+    "vehicle": "A",
+    "physics_dt_s": 0.001,
+    "raw_passed": false,
+    "dense_passed": false,
+    "dense_checks": {
+      "motion_attitude_deg": false,
+      "motion_rate_error_radps": true,
+      "inverted_attitude_deg": false,
+      "inverted_rate_radps": true,
+      "recovery_position_m": false,
+      "recovery_speed_mps": false,
+      "recovery_attitude_deg": false,
+      "recovery_rate_radps": false,
+      "altitude_loss_m": false,
+      "completed": false,
+      "full_inversion_coverage": true,
+      "full_recovery_window": false,
+      "angular_travel": true,
+      "above_ground": false
+    },
+    "maxima": {
+      "motion_attitude_deg": 31.686157115118544,
+      "motion_rate_error_radps": 1.4093755100525216,
+      "inverted_attitude_deg": 8.492246083945709,
+      "inverted_rate_radps": 0.49898301990621363,
+      "recovery_position_m": null,
+      "recovery_speed_mps": null,
+      "recovery_attitude_deg": null,
+      "recovery_rate_radps": null,
+      "altitude_loss_m": 8.00095275092353
+    },
+    "actual_axis_travel_deg": 348.38235339918344,
+    "inverted_flight": {
+      "start_height_m": 12.647564377716666,
+      "end_height_m": 12.047194978255753,
+      "delta_height_m": -0.600369399460913,
+      "start_vz_mps": -0.4929768771419786,
+      "end_vz_mps": -3.4929900099521123
+    },
+    "model_energy_J": 669.3573140409189,
+    "tail_energy_J": 0.0,
+    "tail_peak_N": 0.0,
+    "power_peak_W": 268.3253149073314,
+    "power_governor_steps": 0,
+    "driver_clipped_steps": 0,
+    "abort_reason": "ground_plane_reached",
+    "dwell_requested_body_Fz_N_range": null,
+    "physical_checks": {
+      "finite": true,
+      "command_execution": false,
+      "motor_continuity": true,
+      "exact_motor": true,
+      "midpoint": true,
+      "power_ledger": true,
+      "energy": true,
+      "cap": true,
+      "dense_crosscheck": true,
+      "no_governor": true,
+      "no_clipping": true
+    },
+    "preparation_guard": {
+      "position_m": 0.004490588883818106,
+      "velocity_mps": 0.03925189543374345,
+      "attitude_deg": 0.8008256420692403,
+      "rate_radps": 0.09912744048292604,
+      "passed": false
+    },
+    "passed": false
+  },
+  "events": [
+    {
+      "id": "longer_inversion_A0_v1_replay",
+      "criterion": "motion_attitude_deg",
+      "limit": 10.0,
+      "passed": false,
+      "maximum": 31.686157115118544,
+      "maximum_time_s": 4.1,
+      "first_violation_s": 3.56,
+      "first_violation_phase": "flip_to_upright"
+    },
+    {
+      "id": "longer_inversion_A0_v1_replay",
+      "criterion": "motion_rate_error_radps",
+      "limit": 1.5,
+      "passed": true,
+      "maximum": 1.4093755100525216,
+      "maximum_time_s": 4.1,
+      "first_violation_s": null,
+      "first_violation_phase": null
+    },
+    {
+      "id": "longer_inversion_A0_v1_replay",
+      "criterion": "inverted_attitude_deg",
+      "limit": 8.0,
+      "passed": false,
+      "maximum": 8.492246083945709,
+      "maximum_time_s": 3.45,
+      "first_violation_s": 3.395,
+      "first_violation_phase": "inverted_dwell"
+    },
+    {
+      "id": "longer_inversion_A0_v1_replay",
+      "criterion": "inverted_rate_radps",
+      "limit": 1.0,
+      "passed": true,
+      "maximum": 0.49898301990621363,
+      "maximum_time_s": 3.15,
+      "first_violation_s": null,
+      "first_violation_phase": null
+    },
+    {
+      "id": "longer_inversion_A0_v1_replay",
+      "criterion": "recovery_position_m",
+      "limit": 0.5,
+      "passed": false,
+      "maximum": null,
+      "maximum_time_s": null,
+      "first_violation_s": null,
+      "first_violation_phase": null
+    },
+    {
+      "id": "longer_inversion_A0_v1_replay",
+      "criterion": "recovery_speed_mps",
+      "limit": 0.25,
+      "passed": false,
+      "maximum": null,
+      "maximum_time_s": null,
+      "first_violation_s": null,
+      "first_violation_phase": null
+    },
+    {
+      "id": "longer_inversion_A0_v1_replay",
+      "criterion": "recovery_attitude_deg",
+      "limit": 3.0,
+      "passed": false,
+      "maximum": null,
+      "maximum_time_s": null,
+      "first_violation_s": null,
+      "first_violation_phase": null
+    },
+    {
+      "id": "longer_inversion_A0_v1_replay",
+      "criterion": "recovery_rate_radps",
+      "limit": 0.2,
+      "passed": false,
+      "maximum": null,
+      "maximum_time_s": null,
+      "first_violation_s": null,
+      "first_violation_phase": null
+    },
+    {
+      "id": "longer_inversion_A0_v1_replay",
+      "criterion": "altitude_loss_m",
+      "limit": 5.0,
+      "passed": false,
+      "maximum": 8.00095275092353,
+      "maximum_time_s": 5.034,
+      "first_violation_s": 4.657,
+      "first_violation_phase": "recovery"
+    }
+  ],
+  "phase_accounting": [
+    {
+      "id": "longer_inversion_A0_v1_replay",
+      "phase": "hover",
+      "start_s": 0.0,
+      "end_s": 1.0,
+      "samples": 1000,
+      "main_energy_J": 122.583125,
+      "tail_energy_J": 0.0,
+      "peak_total_W": 122.58312499999998,
+      "tail_impulse_Ns": 0.0
+    },
+    {
+      "id": "longer_inversion_A0_v1_replay",
+      "phase": "boost",
+      "start_s": 1.0,
+      "end_s": 2.5,
+      "samples": 1500,
+      "main_energy_J": 265.5145781003796,
+      "tail_energy_J": 0.0,
+      "peak_total_W": 225.99846808777255,
+      "tail_impulse_Ns": 0.0
+    },
+    {
+      "id": "longer_inversion_A0_v1_replay",
+      "phase": "flip_to_inverted",
+      "start_s": 2.5,
+      "end_s": 3.15,
+      "samples": 650,
+      "main_energy_J": 30.240211547951578,
+      "tail_energy_J": 0.0,
+      "peak_total_W": 121.65728741260189,
+      "tail_impulse_Ns": 0.0
+    },
+    {
+      "id": "longer_inversion_A0_v1_replay",
+      "phase": "inverted_dwell",
+      "start_s": 3.15,
+      "end_s": 3.4499999999999997,
+      "samples": 300,
+      "main_energy_J": 0.19535405511431211,
+      "tail_energy_J": 0.0,
+      "peak_total_W": 6.119350270154888,
+      "tail_impulse_Ns": 0.0
+    },
+    {
+      "id": "longer_inversion_A0_v1_replay",
+      "phase": "flip_to_upright",
+      "start_s": 3.4499999999999997,
+      "end_s": 4.1,
+      "samples": 650,
+      "main_energy_J": 34.19141173642162,
+      "tail_energy_J": 0.0,
+      "peak_total_W": 132.2535436580755,
+      "tail_impulse_Ns": 0.0
+    },
+    {
+      "id": "longer_inversion_A0_v1_replay",
+      "phase": "recovery",
+      "start_s": 4.1,
+      "end_s": 16.1,
+      "samples": 934,
+      "main_energy_J": 216.63263360104992,
+      "tail_energy_J": 0.0,
+      "peak_total_W": 268.3253149073314,
+      "tail_impulse_Ns": 0.0
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Total number of variables............................:    34768
+                     variables with only lower bounds:        0
+                variables with lower and upper bounds:        0
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:    23647
+Total number of inequality constraints...............:    96777
+        inequality constraints with only lower bounds:    75061
+   inequality constraints with lower and upper bounds:    11124
+        inequality constraints with only upper bounds:    10592
+
+{"iteration": 0, "rho": 0.01, "elapsed_s": 17.45299999997951}
+{"iteration": 10, "rho": 0.01090943605266625, "elapsed_s": 88.45299999997951}
+{"iteration": 20, "rho": 0.011425507289091667, "elapsed_s": 176.09400000004098}
+
+Number of Iterations....: 22
+
+                                   (scaled)                 (unscaled)
+Objective...............:   1.1586175719243426e-02    1.1586175719243426e-02
+Dual infeasibility......:   9.5416110525152117e+07    9.5416110525152117e+07
+Constraint violation....:   1.2730018265786645e+01    1.2730018265786645e+01
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   4.0592692359453849e+01    4.0592692359453849e+01
+Overall NLP error.......:   5.9604890204833682e+03    9.5416110525152117e+07
+
+
+Number of objective function evaluations             = 23
+Number of objective gradient evaluations             = 23
+Number of equality constraint evaluations            = 23
+Number of inequality constraint evaluations          = 23
+Number of equality constraint Jacobian evaluations   = 23
+Number of inequality constraint Jacobian evaluations = 23
+Number of Lagrangian Hessian evaluations             = 22
+Total seconds in IPOPT                               = 183.922
+
+EXIT: Maximum CPU time exceeded.
+{"vehicle": "B", "seed": 0, "return_status": "Maximum_CpuTime_Exceeded", "solver_success": false, "iterations": 22, "elapsed_s": 195.28099999995902, "rho": 0.011586175676314436, "objective": 0.011586175719243426, "max_scaled_defect": 1.4904490095033933, "max_hard_violation": 12.730018265786645, "max_nlp_violation": 12.730018265786645, "max_unrelaxed_task_violation": 0.0, "departure": 0.0004292899002061162, "validated_candidate": false, "replay_skipped": "Invalid requested driver; no silent repair"}

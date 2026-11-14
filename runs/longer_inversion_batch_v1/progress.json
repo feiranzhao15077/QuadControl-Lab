@@ -1,0 +1,50 @@
+[
+  {
+    "run": "longer_inversion_A0_v1",
+    "exit_code": 0,
+    "utc": "2026-11-14T06:04:40.870090+00:00",
+    "return_status": "Maximum_CpuTime_Exceeded",
+    "rho": 0.016047627243188662,
+    "validated_candidate": false
+  },
+  {
+    "run": "longer_inversion_B0_v1",
+    "exit_code": 0,
+    "utc": "2026-11-14T06:07:58.673499+00:00",
+    "return_status": "Maximum_CpuTime_Exceeded",
+    "rho": 0.011586175676314436,
+    "validated_candidate": false
+  },
+  {
+    "run": "longer_inversion_C0_v1",
+    "exit_code": 0,
+    "utc": "2026-11-14T06:11:23.158062+00:00",
+    "return_status": "Maximum_CpuTime_Exceeded",
+    "rho": 0.034088034525801156,
+    "validated_candidate": false
+  },
+  {
+    "run": "longer_inversion_A1_v1",
+    "exit_code": 0,
+    "utc": "2026-11-14T06:14:38.812081+00:00",
+    "return_status": "Maximum_CpuTime_Exceeded",
+    "rho": 1.3672561809479076,
+    "validated_candidate": false
+  },
+  {
+    "run": "longer_inversion_B1_v1",
+    "exit_code": 0,
+    "utc": "2026-11-14T06:17:52.393007+00:00",
+    "return_status": "Maximum_CpuTime_Exceeded",
+    "rho": 0.01725063069327707,
+    "validated_candidate": false
+  },
+  {
+    "run": "longer_inversion_C1_v1",
+    "exit_code": 0,
+    "utc": "2026-11-14T06:21:21.193888+00:00",
+    "return_status": "Maximum_CpuTime_Exceeded",
+    "rho": 0.015137750156260515,
+    "validated_candidate": false
+  }
+]
