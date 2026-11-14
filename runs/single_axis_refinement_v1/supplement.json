@@ -1,0 +1,15 @@
+{
+  "study_id": "single_axis_refinement_v1",
+  "date": "2026-11-14",
+  "declared_after": "runs/single_axis_dynamic_v2/manifest.json completed",
+  "reason": "Original all-four-pass gate was not met because L failed final position. Original batch therefore ended at5 unique flights with no refinement. New evidence: C passed both common task and5deg property while A/B completed common task. Perform a separate bounded numerical check of this A/B/C claim, retaining L and slow failures.",
+  "base": "runs/single_axis_dynamic_v2",
+  "runs": [
+    "A",
+    "B",
+    "C"
+  ],
+  "physics_dt_s": 0.0005,
+  "budget": "Exactly3 additional flights, unchanged controller, dynamics, task, initial state, power and acceptance. No tuning, no rerun of L or slow case, no additional sensitivity cases.",
+  "selection_limit": "This is post-observation numerical validation of successful A/B/C cases, not a new predeclared maneuver comparison or a success-rate estimate. It cannot validate the failed L baseline or show global vectoring superiority."
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "group": "A",
+    "refinement": {
+      "position_m": 1.732252542534845e-12,
+      "attitude_deg": 1.7075472925031877e-06,
+      "rate_radps": 6.867535017528922e-11,
+      "energy_relative": 1.4220637619677394e-14,
+      "passed": true
+    },
+    "task_passed": true,
+    "near_level": false
+  },
+  {
+    "group": "B",
+    "refinement": {
+      "position_m": 1.6952519116492005e-12,
+      "attitude_deg": 1.7075472925031877e-06,
+      "rate_radps": 6.845906489280233e-11,
+      "energy_relative": 1.3309328707015141e-14,
+      "passed": true
+    },
+    "task_passed": true,
+    "near_level": false
+  },
+  {
+    "group": "C",
+    "refinement": {
+      "position_m": 9.972208902708889e-10,
+      "attitude_deg": 2.4148365394514667e-06,
+      "rate_radps": 1.0203302948729935e-07,
+      "energy_relative": 2.231242615026229e-09,
+      "passed": true
+    },
+    "task_passed": true,
+    "near_level": true
+  }
+]

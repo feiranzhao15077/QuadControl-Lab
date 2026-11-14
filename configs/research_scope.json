@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "User refocused on large-angle real-time vectoring and confirmed single fore/aft axis. Completed34 quasi-static algebra samples,0 new time-domain runs: with nominal1.0727kg assembly,20cm tail,4N cap,assumed +/-90deg and common300W,level forward/reverse force4N is feasible with all3 moments balanced,252.60W steady propulsion plus hypothetical10W servo reserve. This supports conditional extra force direction only. Next model bounded servo motion and coupling,then near-level fore/aft acceleration/braking with fair A/B/C and locked-angle comparison. Prior fixed180deg studies and0.30s optimization failures remain archived; do not resume longer-inversion optimization by default. Report docs/single_axis_vectoring_assessment.md.",
+  "next_scope": "Completed centered-module coupled hinge/rotor/body model and8 unique physical flights. A/B/C pass3s2m translation and full8s recovery at1ms/0.5ms. C peak tilt3.294deg vs A/B8.498deg; C energy16.71percent above A and4.96percent above B; tracking error3.58cm vs1.95cm. Fixed+90deg L and slow C fail unchanged task gates. Original batch ended at5 flights; separately declared post-observation numerical supplement added3 A/B/C half-step runs. Preserve all failures and recovered serialization error without repeated physics. Next improve common attitude-priority force allocation for C/L, since current body-frame residual-force heuristic admits nonzero-tilt equilibria; then bounded servo-response comparison. No renewed inversion optimization or morphing yet. Report docs/single_axis_dynamic_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
@@ -33,5 +33,5 @@
     "branch": "research/tail-aux-offline",
     "current_physics_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
   },
-  "research_branch": "research/vectoring-scope"
+  "research_branch": "research/single-axis-dynamics"
 }

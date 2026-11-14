@@ -1,0 +1,78 @@
+{
+  "study_id": "single_axis_dynamic_v1",
+  "date": "2026-11-14",
+  "source": "runs/full_inversion_baseline_v1",
+  "frozen_commit": "948838592fca0b662c86030dfa5d48f460945ab9",
+  "requirements": "User confirmed single aft rotor and single fore/aft real-time vectoring; simulation only. All numerical servo and task settings below are research hypotheses, not measured hardware.",
+  "model": "Centered tilt-module COM, fixed extension/fold state, axisymmetric module inertia rotating about body+y; full body/hinge angular momentum coupling, all five spin momenta, fixed main axes, inherited motor speed lag and aerodynamic coefficients. No airframe drag, wake interference, offset pivot COM, collision, sensor errors or battery identification.",
+  "module": {
+    "transverse_inertia_kgm2": 2e-05,
+    "axial_inertia_kgm2": 1e-05
+  },
+  "servo": {
+    "angle_limit_deg": 90,
+    "command_limit_deg": 80,
+    "rate_command_degps": 240,
+    "no_load_degps": 400,
+    "stall_torque_Nm": 0.08,
+    "angle_gain_per_s": 12,
+    "velocity_gain_per_s": 35,
+    "damping_Nms": 0.0001,
+    "efficiency": 0.6,
+    "idle_W": 1,
+    "stall_holding_W": 4
+  },
+  "power": {
+    "common_cap_W": 300,
+    "main_command_cap_N": 20,
+    "note": "Positive mechanical rotor/servo work divided by efficiency plus assumed servo idle/holding losses, no regeneration. Rotor ledger now also includes body/axis coupling work. Per-RK-stage power governor, not certified continuous battery limit."
+  },
+  "task": {
+    "altitude_m": 3,
+    "start_s": 2,
+    "move_duration_s": 3,
+    "distance_m": 2,
+    "end_s": 8,
+    "control_dt_s": 0.01,
+    "physics_dt_s": 0.001,
+    "tail_bias_N": 2,
+    "spinup_start_s": 0.2,
+    "spinup_end_s": 1.2,
+    "spindown_start_s": 6,
+    "spindown_end_s": 7,
+    "trajectory": "quintic rest-to-rest forward translation, followed by rest; preparation and tail shutdown included"
+  },
+  "controller": {
+    "position_gain": 4,
+    "velocity_gain": 3.2,
+    "attitude_gain": 64,
+    "rate_gain": 16,
+    "reference_rate_filter_s": 0.04,
+    "acceleration_limit_mps2": 3,
+    "allocation_max_nfev": 15,
+    "note": "Common geometric position/attitude feedback and four-main motor predictive least-squares allocation. Tail targets use a declared heuristic; no optimality or novel-algorithm claim."
+  },
+  "acceptance": {
+    "max_position_error_m": 0.2,
+    "max_altitude_error_m": 0.1,
+    "last_window_s": 0.5,
+    "final_position_error_m": 0.05,
+    "final_speed_mps": 0.05,
+    "final_tilt_deg": 2,
+    "final_rate_radps": 0.1,
+    "common_max_tilt_deg": 30,
+    "near_level_max_tilt_deg": 5,
+    "dt_position_m": 0.01,
+    "dt_attitude_deg": 0.1,
+    "dt_rate_radps": 0.05,
+    "dt_energy_relative": 0.005
+  },
+  "budget": "Preflight conservation/energy/fixed-axis checks, then A/B/L/C each one1ms flight and C slow servo60deg/s one flight. If all nominal path tasks pass, repeat only A/B/L/C at0.5ms for the claimed comparison. No gain search or optimizer tuning in this batch. Preserve failures; stop if physical validation fails.",
+  "groups": {
+    "A": "original four rotors, body tilt permitted",
+    "B": "nominal added assembly, tail off, tilt mechanically locked0deg",
+    "L": "same added assembly, powered tail mechanically locked+90deg, body tilt permitted",
+    "C": "same added assembly, active single-axis tail; body tilt permitted for residual force"
+  },
+  "metrics": "Common task success is separate from5deg near-level property. Compare peak body tilt only among same-task completions, all preparation/recovery energy counted; C-L tests real-time direction effect under this heuristic, C-B actuator effect, C-A net platform tradeoff. No global superiority inference."
+}

@@ -1,0 +1,6 @@
+{
+  "phase": "post-run environment metadata only",
+  "error": "importlib.metadata.PackageNotFoundError: No package metadata was found for pydantic",
+  "cause": "Environment recorder requested an optional package not used or installed in this simulation environment.",
+  "resolution": "Enumerate installed distributions instead. No package installation, code/physics change, repeated flight or changed result."
+}

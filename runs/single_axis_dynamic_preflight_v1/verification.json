@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": {
+    "local_momentum": true,
+    "local_energy": true,
+    "integrated_momentum": true,
+    "integrated_energy": true,
+    "fixed_axis": true,
+    "saved_static": true
+  },
+  "local_Hdot_error": 1.0842021724855044e-13,
+  "local_energy_W": 1.1660363165066955e-10,
+  "integrated_H_error": 2.987486126537764e-12,
+  "integrated_energy_J": 1.0037245123592498e-11,
+  "fixed_axis_rhs_error": 0.0,
+  "saved_static_error": 1.3222877571522071e-14,
+  "probe_final_alpha_deg": 40.74192831441557,
+  "probe_initial_alpha_deg": 11.459155902616466
+}
