@@ -1,0 +1,23 @@
+{
+  "L": {
+    "position_m": 2.402297628666002e-10,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 1.044075526934457e-09,
+    "energy_relative": 4.993851645176365e-10,
+    "passed": true,
+    "half_task_passed": true
+  },
+  "C": {
+    "position_m": 5.539888711094502e-11,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 3.470999655634245e-10,
+    "energy_relative": 1.3015418269350056e-09,
+    "passed": true,
+    "half_task_passed": true
+  },
+  "C_slow": {
+    "passed": false,
+    "status": "not_run",
+    "reason": "1ms common task failed"
+  }
+}

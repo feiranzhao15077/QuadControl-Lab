@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "Completed centered-module coupled hinge/rotor/body model and8 unique physical flights. A/B/C pass3s2m translation and full8s recovery at1ms/0.5ms. C peak tilt3.294deg vs A/B8.498deg; C energy16.71percent above A and4.96percent above B; tracking error3.58cm vs1.95cm. Fixed+90deg L and slow C fail unchanged task gates. Original batch ended at5 flights; separately declared post-observation numerical supplement added3 A/B/C half-step runs. Preserve all failures and recovered serialization error without repeated physics. Next improve common attitude-priority force allocation for C/L, since current body-frame residual-force heuristic admits nonzero-tilt equilibria; then bounded servo-response comparison. No renewed inversion optimization or morphing yet. Report docs/single_axis_dynamic_report.md.",
+  "next_scope": "Common attitude-priority geometric split completed with5 new flights; A/B original controller and validated trajectories reused. Fixed+90deg L now passes with7.768deg peak tilt; active C passes with0.166deg total and0.125deg braking tilt; both1ms/0.5ms agree. C energy16.55percent above A and2.68percent above same-mass L; path error3.88cm versus L3.44cm. Slow C fails unchanged path/final recovery gates,peak error0.533m,retained without retries. Physics,gains,task and caps unchanged. Next incorporate finite-time servo response in force allocation so transient force shortfall may use body tilt; compare nominal and slow cases under a bounded common rule. Do not extend inversion or morphing yet. Report docs/attitude_priority_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
@@ -33,5 +33,5 @@
     "branch": "research/tail-aux-offline",
     "current_physics_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
   },
-  "research_branch": "research/single-axis-dynamics"
+  "research_branch": "research/attitude-priority"
 }

@@ -1,0 +1,14 @@
+{
+  "study_id": "attitude_priority_v1",
+  "date": "2026-11-14",
+  "base_plan": "configs/single_axis_dynamic_plan.json",
+  "scope": "Replace current-attitude-dependent tail/pose splitting by a common level-attitude-priority geometric force split for C and L; unchanged physical model, task, gains, actuator dynamics and acceptance. No algorithm novelty or global optimality claim.",
+  "rule": "First remove lateral-force demand by the same roll convention as the legacy attitude builder. Choose the body-x force closest to the zero-pitch request within the tail thrust/angle interval. Solve residual pitch analytically, including the rotation of tail thrust; this reconstructs total requested force at the desired pose. Current body attitude is not an input to this geometric split. Motor/hinge lag and torque/power limits still act in the physical model.",
+  "tail_policy": "Keep C's prior2N spin-up/hold/shutdown schedule and +/-80deg command limit. L keeps variable0..4N forward thrust and locked+90deg. This retains the original different hardware/control possibilities; no energy-optimal tail schedule search.",
+  "budget": "New L,C,C_slow at1ms exactly once. Individually, each case that completes the unchanged common task gets exactly one0.5ms verification. Maximum6 new physical flights; no gain tuning, no retries or new parameter sweep. Existing A/B1ms and0.5ms references are reused because their controller explicitly delegates to the unchanged legacy implementation.",
+  "order": ["L", "C", "C_slow"],
+  "baseline_1ms": "runs/single_axis_dynamic_v2",
+  "baseline_half": "runs/single_axis_refinement_v1",
+  "preflight": "Require unchanged physical and legacy-runner hashes; algebraic desired-pose force reconstruction, tail caps, zero-tail equivalence to old attitude convention, and restoring level attitude from nonzero current pitch at zero horizontal demand. Do not repeat unchanged conservation flights.",
+  "claims": "Compare task success, total and acceleration/braking-phase body tilt, position error, energy, servo response and actuator events. C-L comparison only among same-task numerical passes. Old failures retained. Slow-case outcomes are conditional on this controller and assumed servo model, not a hardware speed threshold."
+}
