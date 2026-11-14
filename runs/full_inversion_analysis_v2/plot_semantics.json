@@ -1,0 +1,10 @@
+{
+  "source": "saved Python physics only",
+  "runs": "all three half-step trajectories",
+  "pitch_projection": "2 atan2(q_y,q_w), unwrapped; diagnostic, not Euler pitch; acceptance uses full quaternions",
+  "shaded_interval_s": [
+    3.15,
+    3.3
+  ],
+  "model_power": "per-step input ledger, not measured battery power"
+}

@@ -1,0 +1,146 @@
+{
+  "passed": true,
+  "checks": {
+    "frozen_commit": true,
+    "frozen_params": true,
+    "durations": true,
+    "endpoints": true,
+    "directions": true,
+    "inverted_dwell": true,
+    "B_C_same_mass": true,
+    "B_C_same_cg": true,
+    "B_C_same_inertia": true,
+    "B_C_same_main_positions": true
+  },
+  "references": [
+    {
+      "time_s": 0.0,
+      "phase": "hover",
+      "angle_deg": 0.0,
+      "rate_radps": 0.0,
+      "accel_radps2": 0.0
+    },
+    {
+      "time_s": 1.0,
+      "phase": "boost",
+      "angle_deg": 0.0,
+      "rate_radps": 0.0,
+      "accel_radps2": 0.0
+    },
+    {
+      "time_s": 2.5,
+      "phase": "flip_to_inverted",
+      "angle_deg": 0.0,
+      "rate_radps": 0.0,
+      "accel_radps2": 0.0
+    },
+    {
+      "time_s": 2.825,
+      "phase": "flip_to_inverted",
+      "angle_deg": 90.0000000000001,
+      "rate_radps": 9.062286500739791,
+      "accel_radps2": -6.604248043566639e-14
+    },
+    {
+      "time_s": 3.15,
+      "phase": "inverted_dwell",
+      "angle_deg": 180.0,
+      "rate_radps": 0.0,
+      "accel_radps2": 0.0
+    },
+    {
+      "time_s": 3.225,
+      "phase": "inverted_dwell",
+      "angle_deg": 180.0,
+      "rate_radps": 0.0,
+      "accel_radps2": -0.0
+    },
+    {
+      "time_s": 3.3,
+      "phase": "flip_to_upright",
+      "angle_deg": 180.0,
+      "rate_radps": -0.0,
+      "accel_radps2": -0.0
+    },
+    {
+      "time_s": 3.625,
+      "phase": "flip_to_upright",
+      "angle_deg": 90.00000000000004,
+      "rate_radps": -9.062286500739788,
+      "accel_radps2": -2.6416992174266557e-14
+    },
+    {
+      "time_s": 3.95,
+      "phase": "recovery",
+      "angle_deg": 0.0,
+      "rate_radps": 0.0,
+      "accel_radps2": 0.0
+    },
+    {
+      "time_s": 15.95,
+      "phase": "recovery",
+      "angle_deg": 0.0,
+      "rate_radps": 0.0,
+      "accel_radps2": 0.0
+    }
+  ],
+  "mass_kg": {
+    "A": 1.0,
+    "B": 1.0727,
+    "C": 1.0727
+  },
+  "inertia_kgm2": {
+    "A": [
+      [
+        0.0073367,
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        0.0073367,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0,
+        0.01446
+      ]
+    ],
+    "B": [
+      [
+        0.0073367,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.008832872312855414,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.015956172312855416
+      ]
+    ],
+    "C": [
+      [
+        0.0073367,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.008832872312855414,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.015956172312855416
+      ]
+    ]
+  },
+  "gravity_mps2": 9.80665
+}

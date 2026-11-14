@@ -1,0 +1,53 @@
+{
+  "protocol_id": "full_inversion_baseline_v1",
+  "date": "2026-11-14",
+  "user_requirement": "Upright -> pitch 180 degrees -> brief inverted dwell -> reverse pitch back to upright. Simulation only, single aft rotor, no selected hardware constraints.",
+  "scope": "Establish the full-maneuver A/B/C reference and failure locations using the existing feedback/predictive allocator. This is not a transfer or optimization of the 20ms joint-preparation solution.",
+  "source_protocol": "runs/focused_pitch_middle_v1/protocol.json",
+  "source_params": "runs/focused_pitch_middle_v1/quad_params.yaml",
+  "physics_commit": "948838592fca0b662c86030dfa5d48f460945ab9",
+  "timing_assumption": {
+    "prehover_s": 1.0,
+    "boost_s": 1.5,
+    "boost_velocity_mps": 4.0,
+    "out_s": 0.65,
+    "inverted_dwell_s": 0.15,
+    "return_s": 0.65,
+    "recovery_s": 12.0,
+    "initial_altitude_m": 8.0,
+    "control_dt_s": 0.01,
+    "origin": "Legacy full-flip baseline times, now with opposite-direction return; not fastest-time or user hardware requirements"
+  },
+  "vehicles": {
+    "A": "Original quadrotor",
+    "B": "Same nominal added mass/CoM/inertia as C; tail command fixed zero",
+    "C": "Single aft rotor, inherited 0.20m, fixed180deg thrust direction,4N cap,72.7g nominal mechanism; no in-flight tilt/fold/extension"
+  },
+  "conditions": "Inherited full3D dynamics, motor and rotor momentum,30/90ms lags,20N main command limit,300W shared propulsion step-average input ceiling,ideal state feedback,no drag/wind/disturbance. Two SLSQP starts,60 iterations each per10ms allocation; weights/gains unchanged. No offline trajectory solves.",
+  "runs": {
+    "order": ["A_base", "B_base", "C_base", "A_half", "B_half", "C_half"],
+    "physics_dt_s": {"base": 0.001, "half": 0.0005},
+    "count": 6,
+    "policy": "Exactly six closed-loop simulations, including half-step versions of failures. No tuning or speed sweep in this stage. Stop and retain partial output for implementation errors; no silent retry. If step convergence fails, report unresolved and defer further experiments."
+  },
+  "acceptance": {
+    "source": "Inherited full recovery and10deg/1.5radps motion tracking criteria, supplemented at every physics sample including terminal state; no excluded settling samples during inversion",
+    "inverted_attitude_error_deg": 8.0,
+    "inverted_rate_radps": 1.0,
+    "tracking_error_deg": 10.0,
+    "rate_error_radps": 1.5,
+    "angular_travel_tolerance_deg": 20.0,
+    "final_window_s": 1.0,
+    "final_position_error_m": 0.5,
+    "final_speed_mps": 0.25,
+    "final_attitude_error_deg": 3.0,
+    "final_body_rate_radps": 0.2,
+    "max_altitude_loss_m": 5.0,
+    "ground_z_m": 0.0,
+    "dt_position_m": 0.04,
+    "dt_attitude_deg": 0.4,
+    "dt_rate_radps": 0.15,
+    "power_slack_W": 0.000001
+  },
+  "interpretation": "Motion success requires all dense and original checks, full dwell/window coverage and physical audit. Step-pair classification and trajectory convergence are separate gates. C-B indicates actuator contribution under this controller, C-A includes added mechanism penalty. Six deterministic conditions are not a success probability. Fixed-direction baseline does not settle vectorable/morphing potential. Dwell is dynamic inverted flight with altitude loss, not inverted hover."
+}

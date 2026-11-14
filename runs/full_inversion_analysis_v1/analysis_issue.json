@@ -1,0 +1,12 @@
+{
+  "status": "failed",
+  "stage": "results.json serialization after read-only analysis",
+  "error": "TypeError: Object of type bool is not JSON serializable",
+  "location": "analyze_full_inversion.py:217 -> full_inversion_baseline.py:30 -> json.dumps",
+  "cause": "Two dense-check expressions retained numpy.bool_ scalar values instead of Python bool. The strict JSON writer rejected them.",
+  "raw_dataset": "runs/full_inversion_baseline_v1",
+  "raw_physics_status": "Six completed simulations, unchanged; no additional simulation required",
+  "result_written": false,
+  "plot_written": false,
+  "correction": "Convert dense checks and crosscheck passed flag explicitly to Python bool; preserve this failed analysis and source; rerun read-only analysis into v2. No thresholds or model changes."
+}

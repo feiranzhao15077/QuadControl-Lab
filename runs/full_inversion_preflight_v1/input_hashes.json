@@ -1,0 +1,7 @@
+{
+  "src\\full_inversion_baseline.py": "d475dcc9844ede3f7030c093374df48caf9c6f23d36f8baae4dbee239854eb4b",
+  "configs\\full_inversion_plan.json": "5e87bb9b86859d8904db88b756f99000785c11182387665d252db569443dc256",
+  "runs\\focused_pitch_middle_v1\\protocol.json": "8db4e02ee2ae67a24d623087aed132324e199b4d8e015fd93ae7a5fbd6edbc3c",
+  "runs\\focused_pitch_middle_v1\\quad_params.yaml": "8999c46f08e5486e04227fd2f5f31fd72367b62c6ffaa62b1f49b20bc1cf00ce",
+  "quadcontrol_worktree\\configs\\quad_params.yaml": "8999c46f08e5486e04227fd2f5f31fd72367b62c6ffaa62b1f49b20bc1cf00ce"
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "inverted_reverse_A_base",
+    "checks": {
+      "finite": true,
+      "clock": true,
+      "motor_continuity": true,
+      "motor_exact": true,
+      "actual_state_logging": true,
+      "power": true,
+      "energy": true,
+      "main_wrench": true,
+      "tail_wrench": true,
+      "momentum": true,
+      "prediction": true,
+      "rigid_replay": true,
+      "strict_feasibility": true,
+      "seed_dominance": true,
+      "dense_control_crosscheck": true,
+      "phase_energy_accounting": true
+    },
+    "max_motor_prediction_radps": 3.410605131648481e-13,
+    "max_rigid_replay": 1.325341864656963e-19,
+    "dense_control_crosscheck": {
+      "angle_difference_deg": 5.851938378320654e-11,
+      "rate_difference_radps": 0.0,
+      "passed": true
+    }
+  },
+  {
+    "id": "inverted_reverse_B_base",
+    "checks": {
+      "finite": true,
+      "clock": true,
+      "motor_continuity": true,
+      "motor_exact": true,
+      "actual_state_logging": true,
+      "power": true,
+      "energy": true,
+      "main_wrench": true,
+      "tail_wrench": true,
+      "momentum": true,
+      "prediction": true,
+      "rigid_replay": true,
+      "strict_feasibility": true,
+      "seed_dominance": true,
+      "dense_control_crosscheck": true,
+      "phase_energy_accounting": true
+    },
+    "max_motor_prediction_radps": 3.410605131648481e-13,
+    "max_rigid_replay": 4.5858893159939854e-20,
+    "dense_control_crosscheck": {
+      "angle_difference_deg": 2.911325434201695e-10,
+      "rate_difference_radps": 0.0,
+      "passed": true
+    }
+  },
+  {
+    "id": "inverted_reverse_C_base",
+    "checks": {
+      "finite": true,
+      "clock": true,
+      "motor_continuity": true,
+      "motor_exact": true,
+      "actual_state_logging": true,
+      "power": true,
+      "energy": true,
+      "main_wrench": true,
+      "tail_wrench": true,
+      "momentum": true,
+      "prediction": true,
+      "rigid_replay": true,
+      "strict_feasibility": true,
+      "seed_dominance": true,
+      "dense_control_crosscheck": true,
+      "phase_energy_accounting": true
+    },
+    "max_motor_prediction_radps": 3.410605131648481e-13,
+    "max_rigid_replay": 2.174227696483382e-19,
+    "dense_control_crosscheck": {
+      "angle_difference_deg": 2.908953780980661e-10,
+      "rate_difference_radps": 0.0,
+      "passed": true
+    }
+  },
+  {
+    "id": "inverted_reverse_A_half",
+    "checks": {
+      "finite": true,
+      "clock": true,
+      "motor_continuity": true,
+      "motor_exact": true,
+      "actual_state_logging": true,
+      "power": true,
+      "energy": true,
+      "main_wrench": true,
+      "tail_wrench": true,
+      "momentum": true,
+      "prediction": true,
+      "rigid_replay": true,
+      "strict_feasibility": true,
+      "seed_dominance": true,
+      "dense_control_crosscheck": true,
+      "phase_energy_accounting": true
+    },
+    "max_motor_prediction_radps": 4.547473508864641e-13,
+    "max_rigid_replay": 2.3994855208938227e-19,
+    "dense_control_crosscheck": {
+      "angle_difference_deg": 5.90182729076627e-11,
+      "rate_difference_radps": 0.0,
+      "passed": true
+    }
+  },
+  {
+    "id": "inverted_reverse_B_half",
+    "checks": {
+      "finite": true,
+      "clock": true,
+      "motor_continuity": true,
+      "motor_exact": true,
+      "actual_state_logging": true,
+      "power": true,
+      "energy": true,
+      "main_wrench": true,
+      "tail_wrench": true,
+      "momentum": true,
+      "prediction": true,
+      "rigid_replay": true,
+      "strict_feasibility": true,
+      "seed_dominance": true,
+      "dense_control_crosscheck": true,
+      "phase_energy_accounting": true
+    },
+    "max_motor_prediction_radps": 5.684341886080801e-13,
+    "max_rigid_replay": 1.0873123715887038e-19,
+    "dense_control_crosscheck": {
+      "angle_difference_deg": 3.037042058812167e-10,
+      "rate_difference_radps": 0.0,
+      "passed": true
+    }
+  },
+  {
+    "id": "inverted_reverse_C_half",
+    "checks": {
+      "finite": true,
+      "clock": true,
+      "motor_continuity": true,
+      "motor_exact": true,
+      "actual_state_logging": true,
+      "power": true,
+      "energy": true,
+      "main_wrench": true,
+      "tail_wrench": true,
+      "momentum": true,
+      "prediction": true,
+      "rigid_replay": true,
+      "strict_feasibility": true,
+      "seed_dominance": true,
+      "dense_control_crosscheck": true,
+      "phase_energy_accounting": true
+    },
+    "max_motor_prediction_radps": 5.684341886080801e-13,
+    "max_rigid_replay": 2.174227696483382e-19,
+    "dense_control_crosscheck": {
+      "angle_difference_deg": 3.032534327818137e-10,
+      "rate_difference_radps": 0.0,
+      "passed": true
+    }
+  }
+]

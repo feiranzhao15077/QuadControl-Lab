@@ -1,0 +1,404 @@
+{
+  "gate": {
+    "physical_runs": 6,
+    "offline_trajectory_solves": 0,
+    "all_audits_passed": true,
+    "all_task_passed": true,
+    "step_convergence_passed": true,
+    "policy": "No extra physics runs or tuning in this stage"
+  },
+  "runs": [
+    {
+      "id": "inverted_reverse_A_base",
+      "vehicle": "A",
+      "physics_dt_s": 0.001,
+      "raw_passed": true,
+      "dense_passed": true,
+      "dense_checks": {
+        "motion_attitude_deg": true,
+        "motion_rate_error_radps": true,
+        "inverted_attitude_deg": true,
+        "inverted_rate_radps": true,
+        "recovery_position_m": true,
+        "recovery_speed_mps": true,
+        "recovery_attitude_deg": true,
+        "recovery_rate_radps": true,
+        "altitude_loss_m": true,
+        "completed": true,
+        "full_inversion_coverage": true,
+        "full_recovery_window": true,
+        "angular_travel": true,
+        "above_ground": true
+      },
+      "maxima": {
+        "motion_attitude_deg": 1.6929895428035673,
+        "motion_rate_error_radps": 0.15954103466991928,
+        "inverted_attitude_deg": 0.9803690048801768,
+        "inverted_rate_radps": 0.06961483037263783,
+        "recovery_position_m": 0.47841232687330665,
+        "recovery_speed_mps": 0.16700150592130772,
+        "recovery_attitude_deg": 0.23750314912413967,
+        "recovery_rate_radps": 0.0026614889773660037,
+        "altitude_loss_m": 2.9179288811936237
+      },
+      "actual_axis_travel_deg": 362.5377758459549,
+      "inverted_flight": {
+        "start_height_m": 12.692127122176178,
+        "end_height_m": 12.517961062350889,
+        "delta_height_m": -0.1741660598252892,
+        "start_vz_mps": -0.40734207246193754,
+        "end_vz_mps": -1.903469029413014
+      },
+      "model_energy_J": 2064.8206624805457,
+      "tail_energy_J": 0.0,
+      "tail_peak_N": 0.0,
+      "power_peak_W": 269.4725387034562,
+      "power_governor_steps": 0,
+      "driver_clipped_steps": 0,
+      "abort_reason": null,
+      "dwell_requested_body_Fz_N_range": [
+        0.0,
+        0.0
+      ],
+      "physical_audit_passed": true,
+      "passed": true,
+      "failed_solver_trials": 0,
+      "selected_nonconverged": 0
+    },
+    {
+      "id": "inverted_reverse_B_base",
+      "vehicle": "B",
+      "physics_dt_s": 0.001,
+      "raw_passed": true,
+      "dense_passed": true,
+      "dense_checks": {
+        "motion_attitude_deg": true,
+        "motion_rate_error_radps": true,
+        "inverted_attitude_deg": true,
+        "inverted_rate_radps": true,
+        "recovery_position_m": true,
+        "recovery_speed_mps": true,
+        "recovery_attitude_deg": true,
+        "recovery_rate_radps": true,
+        "altitude_loss_m": true,
+        "completed": true,
+        "full_inversion_coverage": true,
+        "full_recovery_window": true,
+        "angular_travel": true,
+        "above_ground": true
+      },
+      "maxima": {
+        "motion_attitude_deg": 1.6648207613028967,
+        "motion_rate_error_radps": 0.1588195332182397,
+        "inverted_attitude_deg": 0.957757136401805,
+        "inverted_rate_radps": 0.06989810492801873,
+        "recovery_position_m": 0.48019281694248817,
+        "recovery_speed_mps": 0.1659380888710026,
+        "recovery_attitude_deg": 0.24016931864260624,
+        "recovery_rate_radps": 0.002655252167737297,
+        "altitude_loss_m": 3.0319799575139808
+      },
+      "actual_axis_travel_deg": 362.50710873440335,
+      "inverted_flight": {
+        "start_height_m": 12.688793894144295,
+        "end_height_m": 12.51062438342534,
+        "delta_height_m": -0.1781695107189556,
+        "start_vz_mps": -0.43190105903452936,
+        "end_vz_mps": -1.9309095454675158
+      },
+      "model_energy_J": 2298.3822081635485,
+      "tail_energy_J": 0.0,
+      "tail_peak_N": 0.0,
+      "power_peak_W": 295.7689089360809,
+      "power_governor_steps": 0,
+      "driver_clipped_steps": 0,
+      "abort_reason": null,
+      "dwell_requested_body_Fz_N_range": [
+        0.0,
+        0.0
+      ],
+      "physical_audit_passed": true,
+      "passed": true,
+      "failed_solver_trials": 0,
+      "selected_nonconverged": 0
+    },
+    {
+      "id": "inverted_reverse_C_base",
+      "vehicle": "C",
+      "physics_dt_s": 0.001,
+      "raw_passed": true,
+      "dense_passed": true,
+      "dense_checks": {
+        "motion_attitude_deg": true,
+        "motion_rate_error_radps": true,
+        "inverted_attitude_deg": true,
+        "inverted_rate_radps": true,
+        "recovery_position_m": true,
+        "recovery_speed_mps": true,
+        "recovery_attitude_deg": true,
+        "recovery_rate_radps": true,
+        "altitude_loss_m": true,
+        "completed": true,
+        "full_inversion_coverage": true,
+        "full_recovery_window": true,
+        "angular_travel": true,
+        "above_ground": true
+      },
+      "maxima": {
+        "motion_attitude_deg": 1.6648186928718227,
+        "motion_rate_error_radps": 0.15881596462028813,
+        "inverted_attitude_deg": 0.9577539847581339,
+        "inverted_rate_radps": 0.06989946868032396,
+        "recovery_position_m": 0.48019546474589175,
+        "recovery_speed_mps": 0.16593823782053105,
+        "recovery_attitude_deg": 0.24016542055302526,
+        "recovery_rate_radps": 0.0026551019619018117,
+        "altitude_loss_m": 3.031986715010298
+      },
+      "actual_axis_travel_deg": 362.5071014874178,
+      "inverted_flight": {
+        "start_height_m": 12.6887941967483,
+        "end_height_m": 12.510624338975992,
+        "delta_height_m": -0.17816985777230698,
+        "start_vz_mps": -0.43190059368496125,
+        "end_vz_mps": -1.9309133545227846
+      },
+      "model_energy_J": 2298.382589620158,
+      "tail_energy_J": 6.811220551155568e-05,
+      "tail_peak_N": 2.3610146759041073e-05,
+      "power_peak_W": 295.7690226680766,
+      "power_governor_steps": 0,
+      "driver_clipped_steps": 0,
+      "abort_reason": null,
+      "dwell_requested_body_Fz_N_range": [
+        0.0,
+        0.0
+      ],
+      "physical_audit_passed": true,
+      "passed": true,
+      "failed_solver_trials": 0,
+      "selected_nonconverged": 0
+    },
+    {
+      "id": "inverted_reverse_A_half",
+      "vehicle": "A",
+      "physics_dt_s": 0.0005,
+      "raw_passed": true,
+      "dense_passed": true,
+      "dense_checks": {
+        "motion_attitude_deg": true,
+        "motion_rate_error_radps": true,
+        "inverted_attitude_deg": true,
+        "inverted_rate_radps": true,
+        "recovery_position_m": true,
+        "recovery_speed_mps": true,
+        "recovery_attitude_deg": true,
+        "recovery_rate_radps": true,
+        "altitude_loss_m": true,
+        "completed": true,
+        "full_inversion_coverage": true,
+        "full_recovery_window": true,
+        "angular_travel": true,
+        "above_ground": true
+      },
+      "maxima": {
+        "motion_attitude_deg": 1.6929806083142205,
+        "motion_rate_error_radps": 0.15953581665485533,
+        "inverted_attitude_deg": 0.9803575273250303,
+        "inverted_rate_radps": 0.06962438848915516,
+        "recovery_position_m": 0.4784102230579237,
+        "recovery_speed_mps": 0.1670010498533446,
+        "recovery_attitude_deg": 0.23749749181887525,
+        "recovery_rate_radps": 0.002661075444942465,
+        "altitude_loss_m": 2.9178634901838487
+      },
+      "actual_axis_travel_deg": 362.53796440311004,
+      "inverted_flight": {
+        "start_height_m": 12.692130007234908,
+        "end_height_m": 12.517959630827608,
+        "delta_height_m": -0.17417037640730015,
+        "start_vz_mps": -0.40733681447000675,
+        "end_vz_mps": -1.9035276686850853
+      },
+      "model_energy_J": 2064.816583838936,
+      "tail_energy_J": 0.0,
+      "tail_peak_N": 0.0,
+      "power_peak_W": 270.09505730352856,
+      "power_governor_steps": 0,
+      "driver_clipped_steps": 0,
+      "abort_reason": null,
+      "dwell_requested_body_Fz_N_range": [
+        0.0,
+        0.0
+      ],
+      "physical_audit_passed": true,
+      "passed": true,
+      "failed_solver_trials": 0,
+      "selected_nonconverged": 0
+    },
+    {
+      "id": "inverted_reverse_B_half",
+      "vehicle": "B",
+      "physics_dt_s": 0.0005,
+      "raw_passed": true,
+      "dense_passed": true,
+      "dense_checks": {
+        "motion_attitude_deg": true,
+        "motion_rate_error_radps": true,
+        "inverted_attitude_deg": true,
+        "inverted_rate_radps": true,
+        "recovery_position_m": true,
+        "recovery_speed_mps": true,
+        "recovery_attitude_deg": true,
+        "recovery_rate_radps": true,
+        "altitude_loss_m": true,
+        "completed": true,
+        "full_inversion_coverage": true,
+        "full_recovery_window": true,
+        "angular_travel": true,
+        "above_ground": true
+      },
+      "maxima": {
+        "motion_attitude_deg": 1.6648060518617944,
+        "motion_rate_error_radps": 0.15881303339428035,
+        "inverted_attitude_deg": 0.9577445529997098,
+        "inverted_rate_radps": 0.06990752060809327,
+        "recovery_position_m": 0.4801934728459376,
+        "recovery_speed_mps": 0.16593794721744534,
+        "recovery_attitude_deg": 0.24016357359876703,
+        "recovery_rate_radps": 0.002655110471575235,
+        "altitude_loss_m": 3.031904106848721
+      },
+      "actual_axis_travel_deg": 362.5073236444626,
+      "inverted_flight": {
+        "start_height_m": 12.68879649076273,
+        "end_height_m": 12.510622128156243,
+        "delta_height_m": -0.17817436260648734,
+        "start_vz_mps": -0.43189579170366604,
+        "end_vz_mps": -1.9309747471481178
+      },
+      "model_energy_J": 2298.3781647738024,
+      "tail_energy_J": 0.0,
+      "tail_peak_N": 0.0,
+      "power_peak_W": 296.22332205319543,
+      "power_governor_steps": 0,
+      "driver_clipped_steps": 0,
+      "abort_reason": null,
+      "dwell_requested_body_Fz_N_range": [
+        0.0,
+        0.0
+      ],
+      "physical_audit_passed": true,
+      "passed": true,
+      "failed_solver_trials": 0,
+      "selected_nonconverged": 0
+    },
+    {
+      "id": "inverted_reverse_C_half",
+      "vehicle": "C",
+      "physics_dt_s": 0.0005,
+      "raw_passed": true,
+      "dense_passed": true,
+      "dense_checks": {
+        "motion_attitude_deg": true,
+        "motion_rate_error_radps": true,
+        "inverted_attitude_deg": true,
+        "inverted_rate_radps": true,
+        "recovery_position_m": true,
+        "recovery_speed_mps": true,
+        "recovery_attitude_deg": true,
+        "recovery_rate_radps": true,
+        "altitude_loss_m": true,
+        "completed": true,
+        "full_inversion_coverage": true,
+        "full_recovery_window": true,
+        "angular_travel": true,
+        "above_ground": true
+      },
+      "maxima": {
+        "motion_attitude_deg": 1.6648083131444391,
+        "motion_rate_error_radps": 0.15880926745645815,
+        "inverted_attitude_deg": 0.9577415108035686,
+        "inverted_rate_radps": 0.06990957079974876,
+        "recovery_position_m": 0.48019487267280114,
+        "recovery_speed_mps": 0.16593814888910732,
+        "recovery_attitude_deg": 0.2401654508859752,
+        "recovery_rate_radps": 0.0026550685586479226,
+        "altitude_loss_m": 3.031917029610497
+      },
+      "actual_axis_travel_deg": 362.5073139723677,
+      "inverted_flight": {
+        "start_height_m": 12.688796436917842,
+        "end_height_m": 12.510621390772322,
+        "delta_height_m": -0.1781750461455207,
+        "start_vz_mps": -0.4318961238308001,
+        "end_vz_mps": -1.9309816484297906
+      },
+      "model_energy_J": 2298.378589107333,
+      "tail_energy_J": 6.452795424101983e-05,
+      "tail_peak_N": 2.225569480018269e-05,
+      "power_peak_W": 296.22321459108616,
+      "power_governor_steps": 0,
+      "driver_clipped_steps": 0,
+      "abort_reason": null,
+      "dwell_requested_body_Fz_N_range": [
+        0.0,
+        0.0
+      ],
+      "physical_audit_passed": true,
+      "passed": true,
+      "failed_solver_trials": 0,
+      "selected_nonconverged": 0
+    }
+  ],
+  "step_pairs": [
+    {
+      "position_m": 6.890530261782783e-05,
+      "attitude_deg": 0.0002143567029951346,
+      "body_rate_radps": 0.0001032306961443062,
+      "common_end_s": 15.949,
+      "common_samples": 15950,
+      "within_old_diagnostic_limits": true,
+      "vehicle": "A",
+      "same_classification": true,
+      "endpoint": {
+        "position_m": 3.1635042044998484e-06,
+        "attitude_deg": 1.7075472925031877e-06,
+        "body_rate_radps": 2.4029652202486056e-07
+      },
+      "endpoint_within_limits": true
+    },
+    {
+      "position_m": 7.930184318832895e-05,
+      "attitude_deg": 0.0002121348341225456,
+      "body_rate_radps": 0.00010429776927307574,
+      "common_end_s": 15.949,
+      "common_samples": 15950,
+      "within_old_diagnostic_limits": true,
+      "vehicle": "B",
+      "same_classification": true,
+      "endpoint": {
+        "position_m": 1.0090775277356688e-06,
+        "attitude_deg": 5.915117333884393e-06,
+        "body_rate_radps": 4.477967860600829e-07
+      },
+      "endpoint_within_limits": true
+    },
+    {
+      "position_m": 7.330937673003137e-05,
+      "attitude_deg": 0.0002085096339782421,
+      "body_rate_radps": 0.00010439962823582702,
+      "common_end_s": 15.949,
+      "common_samples": 15950,
+      "within_old_diagnostic_limits": true,
+      "vehicle": "C",
+      "same_classification": true,
+      "endpoint": {
+        "position_m": 1.992893974919063e-06,
+        "attitude_deg": 5.663293681020316e-06,
+        "body_rate_radps": 1.5665450275117935e-07
+      },
+      "endpoint_within_limits": true
+    }
+  ]
+}

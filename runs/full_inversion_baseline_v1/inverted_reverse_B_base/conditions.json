@@ -1,0 +1,108 @@
+{
+  "protocol_id": "full_inversion_baseline_v1",
+  "scope": "Establish the full-maneuver A/B/C reference and failure locations using the existing feedback/predictive allocator. This is not a transfer or optimization of the 20ms joint-preparation solution.",
+  "provenance": "all maneuver times, tolerances, disturbances and thrust policy below are research assumptions",
+  "source_commit": "948838592fca0b662c86030dfa5d48f460945ab9",
+  "physics_dt_s": 0.001,
+  "control_dt_s": 0.01,
+  "initial_altitude_m": 8.0,
+  "prehover_s": 1.0,
+  "boost_s": 1.5,
+  "boost_velocity_mps": 4.0,
+  "flip_s": 0.65,
+  "inverted_dwell_s": 0.15,
+  "recovery_s": 12.0,
+  "maneuver_axis": "world +y to180deg, then -y to0deg; dynamic inverted dwell",
+  "motor_lag_s": 0.03,
+  "collective_policy": "during rotation: mg*max(actual_body_z_world_z,0), projected to torque-feasible interval; position loop during prehover, boost and recovery",
+  "max_collective_N": 20,
+  "nominal_feedback": "ideal state; not sensor-based flight",
+  "acceptance": {
+    "final_window_s": 1.0,
+    "final_position_error_m": 0.5,
+    "final_speed_mps": 0.25,
+    "final_attitude_error_deg": 3.0,
+    "final_body_rate_radps": 0.2,
+    "inverted_attitude_error_deg": 8.0,
+    "inverted_rate_radps": 1.0,
+    "max_altitude_loss_m": 5.0,
+    "ground_z_m": 0.0
+  },
+  "duration_s": 15.95,
+  "id": "inverted_reverse_B_base",
+  "vehicle": "B",
+  "motion": {
+    "kind": "inverted_reverse",
+    "level": "nominal",
+    "direction": 1,
+    "axis_world": [
+      0,
+      1,
+      0
+    ],
+    "require_brake_hold": false,
+    "segments": [
+      {
+        "phase": "flip_to_inverted",
+        "duration_s": 0.65,
+        "target_deg": 180
+      },
+      {
+        "phase": "inverted_dwell",
+        "duration_s": 0.15,
+        "target_deg": 180
+      },
+      {
+        "phase": "flip_to_upright",
+        "duration_s": 0.65,
+        "target_deg": 0
+      }
+    ],
+    "acceptance": {
+      "tracking_error_deg": 10.0,
+      "rate_error_radps": 1.5,
+      "brake_rate_radps": 1.0
+    }
+  },
+  "physical": {
+    "length_m": 0.2,
+    "tilt_deg": 180,
+    "spin": 1,
+    "kappa_m": 0.012,
+    "tail_cap_N": 0.0,
+    "tail_lag_s": 0.09,
+    "tail_kT": 1.2120549154490948e-06,
+    "main_J_kgm2": 5e-06,
+    "tail_J_kgm2": 5e-06,
+    "main_eta": 0.8,
+    "tail_eta": 0.75,
+    "power_cap_W": 300.0,
+    "include_momentum": true,
+    "compensate_response": false,
+    "reference_tau_s": 0.03,
+    "allocator": {
+      "wrench_scales_N_Nm": [
+        1.0,
+        1.0,
+        1.0,
+        0.02,
+        0.02,
+        0.01
+      ],
+      "driver_regularization": 0.0001,
+      "maxiter": 60,
+      "ftol": 1e-09,
+      "integral_torque_tolerance_Nm": 0.005,
+      "horizon_s": 0.01,
+      "multistart": true,
+      "tail_seed_fractions": [],
+      "numerics": {
+        "normalize_objective": true,
+        "scaled_ftol": 1e-11
+      }
+    },
+    "height_m": 0.0,
+    "distribution": "tip_servo",
+    "main_lag_s": 0.03
+  }
+}
