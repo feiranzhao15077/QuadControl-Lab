@@ -1,0 +1,12 @@
+{
+  "source": "runs/stationary_pitch_v1/A_1ms",
+  "new_physical_flight": false,
+  "unchanged_ast": [
+    "PitchController",
+    "pitch_reference",
+    "pose",
+    "residual_tail_x",
+    "load_plan"
+  ],
+  "reason": "Batch angles reshape for SciPy metrics only; raw complete flight copied unchanged"
+}

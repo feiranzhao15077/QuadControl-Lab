@@ -1,0 +1,38 @@
+{
+  "A": {
+    "passed": false,
+    "status": "not_run",
+    "reason": "combined task failed"
+  },
+  "B": {
+    "passed": false,
+    "status": "not_run",
+    "reason": "combined task failed"
+  },
+  "L": {
+    "passed": false,
+    "status": "not_run",
+    "reason": "combined task failed"
+  },
+  "C": {
+    "position_m": 4.7167012221064385e-11,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 3.7965460121565394e-10,
+    "energy_relative": 8.449005784329836e-10,
+    "passed": true,
+    "half_task_passed": true
+  },
+  "C_current": {
+    "position_m": 4.6500057605510304e-11,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 3.6688922031695193e-10,
+    "energy_relative": 8.464972009417427e-10,
+    "passed": true,
+    "half_task_passed": true
+  },
+  "C_slow": {
+    "passed": false,
+    "status": "not_run",
+    "reason": "combined task failed"
+  }
+}

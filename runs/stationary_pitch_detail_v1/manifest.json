@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "new_physical_flights": 0,
+  "data_hashes": {
+    "runs/stationary_pitch_v2/C_1ms/trajectory.npz": "b045d4f826f17ff094eb7849d9fc5d9f8868cb71aff91ea344cf4cc083dbe42c",
+    "runs/stationary_pitch_v2/C_1ms/summary.json": "3a79d148d60278e8633328dfe0a2b255258df4b1c29fff1e5cf707b1f6ff9f1b",
+    "runs/stationary_pitch_v2/C_1ms/case_plan.json": "c53cbe08eb75d4e89910e1a160be233fb3526d1c2b8e9d1ec6d715cf2aa229e4",
+    "runs/stationary_pitch_v2/C_current_1ms/trajectory.npz": "323f2a5958745842930d0604c9065f60753fede5135e583d730e35d331848762",
+    "runs/stationary_pitch_v2/C_current_1ms/summary.json": "e435316aa71e4cc281016eae36765b2912caec853c4cff1bf63655a54b265475",
+    "runs/stationary_pitch_v2/C_current_1ms/case_plan.json": "f8417c3c21045efeb539fc2832af9d523da5c3837779d5c055bd5a67cd0f5a4c"
+  },
+  "figure_hashes": {
+    "stationary_pitch_success.png": "fb27ceef244bcca1f435cf23f45bd6413a943dca3aee322f50b4184f7910b58b",
+    "stationary_pitch_success.pdf": "435962044a6973025e6f02963be51403218540f926bd5dbf5d3d27922f1fa9b4"
+  }
+}

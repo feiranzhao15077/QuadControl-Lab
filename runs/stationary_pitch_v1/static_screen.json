@@ -1,0 +1,902 @@
+[
+  {
+    "variant": "A",
+    "pitch_deg": -20,
+    "required_tail_body_x_N": 3.354071838544668,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.303809159907532,
+      2.303809159907532,
+      2.303809159907532,
+      2.303809159907532
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 111.6630312605142,
+    "force_residual_N": 3.354071838544668,
+    "torque_residual_Nm": 0.0,
+    "static_rhs_error": 3.15179655626625,
+    "feasible": false
+  },
+  {
+    "variant": "A",
+    "pitch_deg": -15,
+    "required_tail_body_x_N": 2.538147788654635,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.3681241260944232,
+      2.3681241260944224,
+      2.3681241260944224,
+      2.3681241260944224
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 116.37142589285568,
+    "force_residual_N": 2.538147788654635,
+    "torque_residual_Nm": 1.6653345369377348e-16,
+    "static_rhs_error": 2.4516625,
+    "feasible": false
+  },
+  {
+    "variant": "A",
+    "pitch_deg": -10,
+    "required_tail_body_x_N": 1.7029069015174023,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.4144162377692924,
+      2.4144162377692924,
+      2.4144162377692924,
+      2.4144162377692924
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 119.80029212157847,
+    "force_residual_N": 1.7029069015174023,
+    "torque_residual_Nm": 0.0,
+    "static_rhs_error": 1.677035919272334,
+    "feasible": false
+  },
+  {
+    "variant": "A",
+    "pitch_deg": -5,
+    "required_tail_body_x_N": 0.854705864616322,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.442333184010354,
+      2.442333184010354,
+      2.442333184010354,
+      2.442333184010354
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 121.88409236473991,
+    "force_residual_N": 0.854705864616322,
+    "torque_residual_Nm": 0.0,
+    "static_rhs_error": 0.8514534507587014,
+    "feasible": false
+  },
+  {
+    "variant": "A",
+    "pitch_deg": 0,
+    "required_tail_body_x_N": 0.0,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.4516625000000007,
+      2.4516625,
+      2.4516625,
+      2.4516625
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 122.58312499999997,
+    "force_residual_N": 1.7763568394002505e-15,
+    "torque_residual_Nm": 1.6653345369377348e-16,
+    "static_rhs_error": 3.026491541497285e-14,
+    "feasible": true
+  },
+  {
+    "variant": "A",
+    "pitch_deg": 5,
+    "required_tail_body_x_N": -0.854705864616322,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.442333184010354,
+      2.442333184010354,
+      2.442333184010354,
+      2.442333184010354
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 121.88409236473991,
+    "force_residual_N": 0.854705864616322,
+    "torque_residual_Nm": 0.0,
+    "static_rhs_error": 0.8514534507587014,
+    "feasible": false
+  },
+  {
+    "variant": "A",
+    "pitch_deg": 10,
+    "required_tail_body_x_N": -1.7029069015174023,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.4144162377692924,
+      2.4144162377692924,
+      2.4144162377692924,
+      2.4144162377692924
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 119.80029212157847,
+    "force_residual_N": 1.7029069015174023,
+    "torque_residual_Nm": 0.0,
+    "static_rhs_error": 1.677035919272334,
+    "feasible": false
+  },
+  {
+    "variant": "A",
+    "pitch_deg": 15,
+    "required_tail_body_x_N": -2.538147788654635,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.3681241260944232,
+      2.3681241260944224,
+      2.3681241260944224,
+      2.3681241260944224
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 116.37142589285568,
+    "force_residual_N": 2.538147788654635,
+    "torque_residual_Nm": 1.6653345369377348e-16,
+    "static_rhs_error": 2.4516625,
+    "feasible": false
+  },
+  {
+    "variant": "A",
+    "pitch_deg": 20,
+    "required_tail_body_x_N": -3.354071838544668,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.303809159907532,
+      2.303809159907532,
+      2.303809159907532,
+      2.303809159907532
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 111.6630312605142,
+    "force_residual_N": 3.354071838544668,
+    "torque_residual_Nm": 0.0,
+    "static_rhs_error": 3.15179655626625,
+    "feasible": false
+  },
+  {
+    "variant": "B",
+    "pitch_deg": -20,
+    "required_tail_body_x_N": 3.5979128612068654,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.356742057760239,
+      2.356742057760239,
+      2.58585011390538,
+      2.58585011390538
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 124.15856222614946,
+    "force_residual_N": 3.5979128612068654,
+    "torque_residual_Nm": 1.1102230246251565e-16,
+    "static_rhs_error": 3.1517965562662495,
+    "feasible": false
+  },
+  {
+    "variant": "B",
+    "pitch_deg": -15,
+    "required_tail_body_x_N": 2.7226711328898268,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.4225347407627478,
+      2.4225347407627478,
+      2.6580387593602257,
+      2.6580387593602257
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 129.393844676802,
+    "force_residual_N": 2.7226711328898268,
+    "torque_residual_Nm": 2.220446049250313e-16,
+    "static_rhs_error": 2.451662499999999,
+    "feasible": false
+  },
+  {
+    "variant": "B",
+    "pitch_deg": -10,
+    "required_tail_body_x_N": 1.8267082332577174,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.469890471621583,
+      2.469890471621583,
+      2.7099981248886573,
+      2.7099981248886573
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 133.20641447916393,
+    "force_residual_N": 1.8267082332577174,
+    "torque_residual_Nm": 1.1102230246251565e-16,
+    "static_rhs_error": 1.6770359192723348,
+    "feasible": false
+  },
+  {
+    "variant": "B",
+    "pitch_deg": -5,
+    "required_tail_body_x_N": 0.9168429809739286,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.4984488446307362,
+      2.4984488446307354,
+      2.7413327683450786,
+      2.741332768345078
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 135.52340013893715,
+    "force_residual_N": 0.9168429809739286,
+    "torque_residual_Nm": 2.7755575615628914e-16,
+    "static_rhs_error": 0.8514534507587014,
+    "feasible": false
+  },
+  {
+    "variant": "B",
+    "pitch_deg": 0,
+    "required_tail_body_x_N": 0.0,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.5079925133275887,
+      2.5079925133275878,
+      2.7518042141724113,
+      2.751804214172411
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 136.30065726659433,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 5.551115123125783e-17,
+    "static_rhs_error": 3.0182636905818006e-14,
+    "feasible": true
+  },
+  {
+    "variant": "B",
+    "pitch_deg": 5,
+    "required_tail_body_x_N": -0.9168429809739286,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.4984488446307362,
+      2.4984488446307354,
+      2.7413327683450786,
+      2.741332768345078
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 135.52340013893715,
+    "force_residual_N": 0.9168429809739286,
+    "torque_residual_Nm": 2.7755575615628914e-16,
+    "static_rhs_error": 0.8514534507587014,
+    "feasible": false
+  },
+  {
+    "variant": "B",
+    "pitch_deg": 10,
+    "required_tail_body_x_N": -1.8267082332577174,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.469890471621583,
+      2.469890471621583,
+      2.7099981248886573,
+      2.7099981248886573
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 133.20641447916393,
+    "force_residual_N": 1.8267082332577174,
+    "torque_residual_Nm": 1.1102230246251565e-16,
+    "static_rhs_error": 1.6770359192723348,
+    "feasible": false
+  },
+  {
+    "variant": "B",
+    "pitch_deg": 15,
+    "required_tail_body_x_N": -2.7226711328898268,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.4225347407627478,
+      2.4225347407627478,
+      2.6580387593602257,
+      2.6580387593602257
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 129.393844676802,
+    "force_residual_N": 2.7226711328898268,
+    "torque_residual_Nm": 2.220446049250313e-16,
+    "static_rhs_error": 2.451662499999999,
+    "feasible": false
+  },
+  {
+    "variant": "B",
+    "pitch_deg": 20,
+    "required_tail_body_x_N": -3.5979128612068654,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.356742057760239,
+      2.356742057760239,
+      2.58585011390538,
+      2.58585011390538
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 124.15856222614946,
+    "force_residual_N": 3.5979128612068654,
+    "torque_residual_Nm": 1.1102230246251565e-16,
+    "static_rhs_error": 3.1517965562662495,
+    "feasible": false
+  },
+  {
+    "variant": "L",
+    "pitch_deg": -20,
+    "required_tail_body_x_N": 3.5979128612068654,
+    "tail_thrust_N": 3.5979128612068654,
+    "tail_angle_deg": 90.0,
+    "main_thrusts_N": [
+      2.295683451785575,
+      2.4178006637349028,
+      2.646908719880044,
+      2.524791507930716
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 223.36942681568365,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 1.249000902703301e-16,
+    "static_rhs_error": 2.4556772632826704e-14,
+    "feasible": true
+  },
+  {
+    "variant": "L",
+    "pitch_deg": -15,
+    "required_tail_body_x_N": 2.7226711328898268,
+    "tail_thrust_N": 2.7226711328898268,
+    "tail_angle_deg": 90.0,
+    "main_thrusts_N": [
+      2.3763294794585734,
+      2.468740002066922,
+      2.7042440206643996,
+      2.611833498056052
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 194.70064176183524,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 1.9006761308616557e-16,
+    "static_rhs_error": 1.888982510217439e-14,
+    "feasible": true
+  },
+  {
+    "variant": "L",
+    "pitch_deg": -10,
+    "required_tail_body_x_N": 1.8267082332577174,
+    "tail_thrust_N": 1.8267082332577174,
+    "tail_angle_deg": 90.0,
+    "main_thrusts_N": [
+      2.438890204925924,
+      2.500890738317243,
+      2.7409983915843172,
+      2.678997858192997
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 169.09441211378345,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 3.1161274292337534e-16,
+    "static_rhs_error": 2.892864401988808e-14,
+    "feasible": true
+  },
+  {
+    "variant": "L",
+    "pitch_deg": -5,
+    "required_tail_body_x_N": 0.9168429809739286,
+    "tail_thrust_N": 0.9168429809739286,
+    "tail_angle_deg": 90.0,
+    "main_thrusts_N": [
+      2.4828895032916165,
+      2.514008185969854,
+      2.7568921096841974,
+      2.7257734270059593
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 148.2837415072357,
+    "force_residual_N": 1.7763568394002505e-15,
+    "torque_residual_Nm": 1.0025424451898913e-16,
+    "static_rhs_error": 2.3865310547256664e-14,
+    "feasible": true
+  },
+  {
+    "variant": "L",
+    "pitch_deg": 0,
+    "required_tail_body_x_N": 0.0,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 90.0,
+    "main_thrusts_N": [
+      2.5079925133275887,
+      2.5079925133275878,
+      2.7518042141724113,
+      2.751804214172411
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 136.30065726659433,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 5.551115123125783e-17,
+    "static_rhs_error": 3.0223720163479024e-14,
+    "feasible": true
+  },
+  {
+    "variant": "L",
+    "pitch_deg": 5,
+    "required_tail_body_x_N": -0.9168429809739286,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 90.0,
+    "main_thrusts_N": [
+      2.4984488446307362,
+      2.4984488446307354,
+      2.7413327683450786,
+      2.741332768345078
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 135.52340013893715,
+    "force_residual_N": 0.9168429809739286,
+    "torque_residual_Nm": 2.7755575615628914e-16,
+    "static_rhs_error": 0.8514534507587014,
+    "feasible": false
+  },
+  {
+    "variant": "L",
+    "pitch_deg": 10,
+    "required_tail_body_x_N": -1.8267082332577174,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 90.0,
+    "main_thrusts_N": [
+      2.469890471621583,
+      2.469890471621583,
+      2.7099981248886573,
+      2.7099981248886573
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 133.20641447916393,
+    "force_residual_N": 1.8267082332577174,
+    "torque_residual_Nm": 1.1102230246251565e-16,
+    "static_rhs_error": 1.6770359192723348,
+    "feasible": false
+  },
+  {
+    "variant": "L",
+    "pitch_deg": 15,
+    "required_tail_body_x_N": -2.7226711328898268,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 90.0,
+    "main_thrusts_N": [
+      2.4225347407627478,
+      2.4225347407627478,
+      2.6580387593602257,
+      2.6580387593602257
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 129.393844676802,
+    "force_residual_N": 2.7226711328898268,
+    "torque_residual_Nm": 2.220446049250313e-16,
+    "static_rhs_error": 2.451662499999999,
+    "feasible": false
+  },
+  {
+    "variant": "L",
+    "pitch_deg": 20,
+    "required_tail_body_x_N": -3.5979128612068654,
+    "tail_thrust_N": 0.0,
+    "tail_angle_deg": 90.0,
+    "main_thrusts_N": [
+      2.356742057760239,
+      2.356742057760239,
+      2.58585011390538,
+      2.58585011390538
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 124.15856222614946,
+    "force_residual_N": 3.5979128612068654,
+    "torque_residual_Nm": 1.1102230246251565e-16,
+    "static_rhs_error": 3.1517965562662495,
+    "feasible": false
+  },
+  {
+    "variant": "C2",
+    "pitch_deg": -20,
+    "required_tail_body_x_N": 3.5979128612068654,
+    "tail_thrust_N": 2.0,
+    "tail_angle_deg": 90.0,
+    "main_thrusts_N": [
+      2.322800932263285,
+      2.3906831832571926,
+      2.6197912394023346,
+      2.5519089884084254
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 166.27436061061385,
+    "force_residual_N": 1.5979128612068654,
+    "torque_residual_Nm": 9.020562075079397e-17,
+    "static_rhs_error": 67.90331780027695,
+    "feasible": false
+  },
+  {
+    "variant": "C2",
+    "pitch_deg": -15,
+    "required_tail_body_x_N": 2.7226711328898268,
+    "tail_thrust_N": 2.0,
+    "tail_angle_deg": 90.0,
+    "main_thrusts_N": [
+      2.388593615265793,
+      2.4564758662597024,
+      2.69197988485718,
+      2.6240976338632716
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 171.5095229750184,
+    "force_residual_N": 0.7226711328898268,
+    "torque_residual_Nm": 1.4304402711368884e-16,
+    "static_rhs_error": 67.90331780027694,
+    "feasible": false
+  },
+  {
+    "variant": "C2",
+    "pitch_deg": -10,
+    "required_tail_body_x_N": 1.8267082332577174,
+    "tail_thrust_N": 2.0,
+    "tail_angle_deg": 65.97306058489472,
+    "main_thrusts_N": [
+      2.587784924297778,
+      2.4054857795285205,
+      2.429237220105409,
+      2.1229370085535115
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 160.04303164655533,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 1.3877787807814457e-16,
+    "static_rhs_error": 1.8884466505880003e-14,
+    "feasible": true
+  },
+  {
+    "variant": "C2",
+    "pitch_deg": -5,
+    "required_tail_body_x_N": 0.9168429809739286,
+    "tail_thrust_N": 2.0,
+    "tail_angle_deg": 27.285295987064167,
+    "main_thrusts_N": [
+      2.8078869058652822,
+      2.3057646436213437,
+      2.0764007438290806,
+      1.5120411162286667
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 146.34849019900588,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 5.204170427930421e-18,
+    "static_rhs_error": 3.8446328655636385e-14,
+    "feasible": true
+  },
+  {
+    "variant": "C2",
+    "pitch_deg": 0,
+    "required_tail_body_x_N": 0.0,
+    "tail_thrust_N": 2.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      2.873677938276827,
+      2.2736779382768266,
+      1.9861187892231724,
+      1.386118789223173
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 143.73910499993877,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 2.220446049250313e-16,
+    "static_rhs_error": 4.904678497195425e-14,
+    "feasible": true
+  },
+  {
+    "variant": "C2",
+    "pitch_deg": 5,
+    "required_tail_body_x_N": -0.9168429809739286,
+    "tail_thrust_N": 2.0,
+    "tail_angle_deg": -27.285295987064167,
+    "main_thrusts_N": [
+      2.83900558854352,
+      2.274645960943106,
+      2.0452820611508433,
+      1.543159798906904
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 146.33632940249032,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 1.717376241217039e-16,
+    "static_rhs_error": 4.599462648342212e-14,
+    "feasible": true
+  },
+  {
+    "variant": "C2",
+    "pitch_deg": 10,
+    "required_tail_body_x_N": -1.8267082332577174,
+    "tail_thrust_N": 2.0,
+    "tail_angle_deg": -65.97306058489472,
+    "main_thrusts_N": [
+      2.6497854576890982,
+      2.3434852461372,
+      2.3672366867140893,
+      2.1849375419448314
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 160.0403103858626,
+    "force_residual_N": 1.7763568394002505e-15,
+    "torque_residual_Nm": 1.3877787807814457e-16,
+    "static_rhs_error": 1.5711523178724822e-14,
+    "feasible": true
+  },
+  {
+    "variant": "C2",
+    "pitch_deg": 15,
+    "required_tail_body_x_N": -2.7226711328898268,
+    "tail_thrust_N": 2.0,
+    "tail_angle_deg": -90.0,
+    "main_thrusts_N": [
+      2.456475866259703,
+      2.3885936152657927,
+      2.624097633863272,
+      2.69197988485718
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 171.5095229750184,
+    "force_residual_N": 0.7226711328898268,
+    "torque_residual_Nm": 8.753287588243101e-17,
+    "static_rhs_error": 67.90331780027698,
+    "feasible": false
+  },
+  {
+    "variant": "C2",
+    "pitch_deg": 20,
+    "required_tail_body_x_N": -3.5979128612068654,
+    "tail_thrust_N": 2.0,
+    "tail_angle_deg": -90.0,
+    "main_thrusts_N": [
+      2.390683183257194,
+      2.3228009322632848,
+      2.5519089884084254,
+      2.619791239402334
+    ],
+    "direction_feasible": false,
+    "motor_bounds": true,
+    "power_W": 166.27436061061383,
+    "force_residual_N": 1.5979128612068654,
+    "torque_residual_Nm": 3.095774808074623e-16,
+    "static_rhs_error": 67.903317800277,
+    "feasible": false
+  },
+  {
+    "variant": "C4",
+    "pitch_deg": -20,
+    "required_tail_body_x_N": 3.5979128612068654,
+    "tail_thrust_N": 4.0,
+    "tail_angle_deg": 64.08956550320676,
+    "main_thrusts_N": [
+      2.615267357895545,
+      2.2130258435089805,
+      1.9777523295461443,
+      1.3312763912609222
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 211.7779138781945,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 2.3592239273284576e-16,
+    "static_rhs_error": 3.5881927763653613e-14,
+    "feasible": true
+  },
+  {
+    "variant": "C4",
+    "pitch_deg": -15,
+    "required_tail_body_x_N": 2.7226711328898268,
+    "tail_thrust_N": 4.0,
+    "tail_angle_deg": 42.89584804350154,
+    "main_thrusts_N": [
+      2.9121260780615,
+      2.1254259300534812,
+      1.5823736416505618,
+      0.6108524484258471
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 201.37713843802362,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 2.220446049250313e-16,
+    "static_rhs_error": 1.2569218542979858e-14,
+    "feasible": true
+  },
+  {
+    "variant": "C4",
+    "pitch_deg": -10,
+    "required_tail_body_x_N": 1.8267082332577174,
+    "tail_thrust_N": 4.0,
+    "tail_angle_deg": 27.172891130667622,
+    "main_thrusts_N": [
+      3.089541515166468,
+      2.0839829950392663,
+      1.3786410456647578,
+      0.24908145875491577
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 198.5504368086432,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 8.326672684688674e-17,
+    "static_rhs_error": 5.66077798722018e-14,
+    "feasible": true
+  },
+  {
+    "variant": "C4",
+    "pitch_deg": -5,
+    "required_tail_body_x_N": 0.9168429809739286,
+    "tail_thrust_N": 4.0,
+    "tail_angle_deg": 13.250609484571171,
+    "main_thrusts_N": [
+      3.1947889356137282,
+      2.0578554339519433,
+      1.2662912211354058,
+      0.06712035411714579
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 197.93360091769057,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 1.1622647289044608e-16,
+    "static_rhs_error": 3.311935936236134e-15,
+    "feasible": true
+  },
+  {
+    "variant": "C4",
+    "pitch_deg": 0,
+    "required_tail_body_x_N": 0.0,
+    "tail_thrust_N": 4.0,
+    "tail_angle_deg": 0.0,
+    "main_thrusts_N": [
+      3.2393633632260648,
+      2.0393633632260646,
+      1.2204333642739347,
+      0.020433364273934797
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 197.8462159060712,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 0.0,
+    "static_rhs_error": 7.545659226454502e-15,
+    "feasible": true
+  },
+  {
+    "variant": "C4",
+    "pitch_deg": 5,
+    "required_tail_body_x_N": -0.9168429809739286,
+    "tail_thrust_N": 4.0,
+    "tail_angle_deg": -13.250609484571171,
+    "main_thrusts_N": [
+      3.2259076182919655,
+      2.026736751273706,
+      1.2351725384571681,
+      0.09823903679538346
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 197.75898689500082,
+    "force_residual_N": 1.7763568394002505e-15,
+    "torque_residual_Nm": 1.1622647289044608e-16,
+    "static_rhs_error": 1.5799325786082384e-14,
+    "feasible": true
+  },
+  {
+    "variant": "C4",
+    "pitch_deg": 10,
+    "required_tail_body_x_N": -1.8267082332577174,
+    "tail_thrust_N": 4.0,
+    "tail_angle_deg": -27.172891130667622,
+    "main_thrusts_N": [
+      3.1515420485577876,
+      2.0219824616479465,
+      1.316640512273438,
+      0.31108199214623566
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 198.3290323701483,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 8.326672684688674e-17,
+    "static_rhs_error": 1.8869980092487614e-14,
+    "feasible": true
+  },
+  {
+    "variant": "C4",
+    "pitch_deg": 15,
+    "required_tail_body_x_N": -2.7226711328898268,
+    "tail_thrust_N": 4.0,
+    "tail_angle_deg": -42.89584804350154,
+    "main_thrusts_N": [
+      3.0045366006698484,
+      2.033015407445133,
+      1.4899631190422138,
+      0.703262971034195
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 201.2101406140475,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 2.220446049250313e-16,
+    "static_rhs_error": 3.397746095023748e-14,
+    "feasible": true
+  },
+  {
+    "variant": "C4",
+    "pitch_deg": 20,
+    "required_tail_body_x_N": -3.5979128612068654,
+    "tail_thrust_N": 4.0,
+    "tail_angle_deg": -64.08956550320676,
+    "main_thrusts_N": [
+      2.737384569844873,
+      2.0909086315596523,
+      1.8556351175968162,
+      1.4533936032102506
+    ],
+    "direction_feasible": true,
+    "motor_bounds": true,
+    "power_W": 211.72599005993504,
+    "force_residual_N": 0.0,
+    "torque_residual_Nm": 1.8041124150158794e-16,
+    "static_rhs_error": 1.699631133502875e-14,
+    "feasible": true
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "semantics": "Saved-data analysis with sampled physical/predictor steps only; no new full flights",
+  "figure_hashes": {
+    "stationary_pitch.png": "984bd84dd4ba6d2785b826a6a6a425945cae02562b19a6037f3251230ae57f91",
+    "stationary_pitch.pdf": "c3c53078f7085d8b73d8476a59d91a422e45e2a9fe977841f7576534190acd01"
+  }
+}

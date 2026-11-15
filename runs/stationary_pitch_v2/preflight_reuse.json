@@ -1,0 +1,4 @@
+{
+  "source": "runs/stationary_pitch_v1",
+  "reason": "Same conditions and controller; metrics array reshape only"
+}

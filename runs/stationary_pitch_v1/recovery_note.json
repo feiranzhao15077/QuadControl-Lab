@@ -1,0 +1,8 @@
+{
+  "status_of_original_manifest": "failed during metrics; count increment was never reached",
+  "actual_completed_physical_flights": 1,
+  "raw_flight": "A_1ms",
+  "recovery": "Copied without reintegration to runs/stationary_pitch_v2/A_1ms. Only batch-angle shape in SciPy metrics was corrected. Controller/reference/load-plan AST compared to original source snapshot before copying.",
+  "physical_conditions_changed": false,
+  "original_failure_preserved": true
+}

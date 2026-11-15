@@ -11,7 +11,7 @@
     "compare_ground_locked_and_inflight_active_versions": true,
     "preserve_all_conditions_successes_and_failures": true,
     "tail_vectoring_axis_first": "single fore/aft tilt axis; thrust direction in body x-z plane",
-    "current_question": "Can large-angle real-time tail vectoring improve control in lower-difficulty maneuvers?",
+    "current_question": "User selected position hold while pitching fore/aft; evaluate simultaneous attitude and position control with the single-axis tail.",
     "vectoring_range_rate_and_hardware": "not yet specified by user; retain as research assumptions or ranges"
   },
   "evidence_policy": {
@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "Reciprocal maneuver and servo mismatch completed:7 cases and14 new1ms/0.5ms flights all pass, no tuning. Nominal C peak tilt2.147deg/path error4.039mm versus A8.614deg/19.545mm, energy17.12percent higher. Slow plant60/100degps with unaware nominal controller240/400 still passes at4.035deg/9.189mm. Current-state unaware control also passes4.138deg/11.000mm. Independent known-slow control reference passes; forecast angle error increases from0.00345 to0.281deg under mismatch. Exact state and one deterministic mismatch do not establish general robustness. Next predeclare a maneuver with explicit pitch attitude demands and common position/recovery constraints; retain simple compensation and energy costs. Do not tune this reciprocal task further or infer inverted/morphing capability. Report docs/reciprocal_mismatch_report.md.",
+  "next_scope": "Stationary +/-10deg pitch completed with45 static samples and8 unique physical flights:6 first1ms and2 successful half-step. Nominal active C and current-state C pass at4.371/4.427cm peak position displacement and0.530/0.545deg full attitude error. A/B/L and known slow C fail position/recovery despite following attitude. Slow C has5.55s tail-direction request saturation and first position failure at3.755s; fixed2N bias leaves only0.143N body-x margin at static10deg. A raw flight reused after output-only SciPy angle-shape correction; all failures retained. Next separate servo lag from fixed2N strategy using a predeclared thrust-reserve allocation within unchanged4N hardware cap, same maneuver/gains, current-state baseline and complete energy ledger. No amplitude expansion yet, no same-task energy ranking against failed baselines, no general robustness/inversion/morphing claims. Report docs/stationary_pitch_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
@@ -33,5 +33,5 @@
     "branch": "research/tail-aux-offline",
     "current_physics_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
   },
-  "research_branch": "research/reciprocal-servo-mismatch"
+  "research_branch": "research/stationary-pitch"
 }

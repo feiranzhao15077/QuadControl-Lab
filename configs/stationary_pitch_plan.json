@@ -1,0 +1,22 @@
+{
+  "study_id": "stationary_pitch_v1",
+  "date": "2026-11-15",
+  "user_choice": "Hold position as closely as possible while pitching fore/aft. Exact amplitude/times/tolerances below are research assumptions, not user hardware requirements.",
+  "task_changes": {"distance_m": 0, "end_s": 12, "spindown_start_s": 10, "spindown_end_s": 11},
+  "pitch_knots_s_deg": [[0,0],[2,0],[3.5,10],[4,10],[7,-10],[7.5,-10],[9,0],[12,0]],
+  "pitch_window_s": [2,9],
+  "max_attitude_tracking_error_deg": 2,
+  "allocation": "During pitch window: prescribed pitch with roll from lateral/vertical feedback; tail commanded to world-x force residual at current attitude with altitude priority. Main allocation tracks world vertical force and3 angular accelerations. After9s and before2s use prior response controller for preparation/recovery. Prediction uses midpoint hinge state only during prescribed pitch; cannot alter requested body pitch to cover missing tail force.",
+  "cases": [
+    {"name":"A","group":"A","slow":false,"horizon_s":0.01},
+    {"name":"B","group":"B","slow":false,"horizon_s":0.01},
+    {"name":"L","group":"L","slow":false,"horizon_s":0.01},
+    {"name":"C","group":"C","slow":false,"horizon_s":0.01},
+    {"name":"C_current","group":"C","slow":false,"horizon_s":0.0},
+    {"name":"C_slow","group":"C","slow":true,"horizon_s":0.01}
+  ],
+  "acceptance": "Prior common position0.20m/height0.10m/tilt30deg and final-window gates, plus full attitude error<=2deg relative to pure prescribed pitch in2..9s. Final recovery3s is counted. The old5deg near-level property is not a gate for deliberate10deg pitch.",
+  "budget": "6 first1ms flights. Each NEW combined-task pass gets one0.5ms check, max12 flights. No gain/rate/timing search, failed cases retained without retries. Algebra screening45 static cases is not a flight count.",
+  "static": {"angles_deg":[-20,-15,-10,-5,0,5,10,15,20],"variants":["A","B","L","C2","C4"]},
+  "limits": "Same physical model, gains, mass,2N C bias and300W. Parameters matched including slow model; mismatch is not retested in this task. Exact state, no airframe drag/wake/noise/delay. A/B/L failure under this declared controller is not a global finite-time impossibility proof."
+}

@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\stationary_pitch.py", line 203, in main
+    s=legacy.flight(case,out/name,spec['group'],.001,spec['slow']); write(out/name/'case_plan.json',case)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\single_axis_dynamic.py", line 265, in flight
+    result = metrics(plan, states, controls, records, reason)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\stationary_pitch.py", line 107, in metrics
+    desired=Rotation.from_euler('y',[pitch_reference(time,plan) for time in t])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\.venv\Lib\site-packages\scipy\spatial\transform\_rotation.py", line 765, in from_euler
+    quat = backend.from_euler(seq, angles, degrees=degrees)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scipy/spatial/transform/_rotation_cy.pyx", line 454, in scipy.spatial.transform._rotation_cy.from_euler
+ValueError: Expected last dimension of `angles` to match number of sequence axes specified, got 12001.
