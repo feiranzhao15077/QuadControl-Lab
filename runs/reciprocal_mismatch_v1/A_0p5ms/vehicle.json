@@ -1,0 +1,23 @@
+{
+  "kind": "baseline",
+  "group": "A",
+  "slow": false,
+  "servo": {
+    "angle_limit_deg": 90,
+    "command_limit_deg": 80,
+    "rate_command_degps": 240,
+    "no_load_degps": 400,
+    "stall_torque_Nm": 0.08,
+    "angle_gain_per_s": 12,
+    "velocity_gain_per_s": 35,
+    "damping_Nms": 0.0001,
+    "efficiency": 0.6,
+    "idle_W": 1,
+    "stall_holding_W": 4
+  },
+  "module_inertia": {
+    "transverse_inertia_kgm2": 2e-05,
+    "axial_inertia_kgm2": 1e-05
+  },
+  "physics_dt_s": 0.0005
+}

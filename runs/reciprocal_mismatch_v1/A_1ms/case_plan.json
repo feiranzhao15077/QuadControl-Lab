@@ -1,0 +1,197 @@
+{
+  "study_id": "reciprocal_mismatch_v1",
+  "date": "2026-11-14",
+  "source": "runs/full_inversion_baseline_v1",
+  "frozen_commit": "948838592fca0b662c86030dfa5d48f460945ab9",
+  "requirements": "User confirmed single aft rotor and single fore/aft real-time vectoring; simulation only. All numerical servo and task settings below are research hypotheses, not measured hardware.",
+  "model": "Centered tilt-module COM, fixed extension/fold state, axisymmetric module inertia rotating about body+y; full body/hinge angular momentum coupling, all five spin momenta, fixed main axes, inherited motor speed lag and aerodynamic coefficients. No airframe drag, wake interference, offset pivot COM, collision, sensor errors or battery identification.",
+  "module": {
+    "transverse_inertia_kgm2": 2e-05,
+    "axial_inertia_kgm2": 1e-05
+  },
+  "servo": {
+    "angle_limit_deg": 90,
+    "command_limit_deg": 80,
+    "rate_command_degps": 240,
+    "no_load_degps": 400,
+    "stall_torque_Nm": 0.08,
+    "angle_gain_per_s": 12,
+    "velocity_gain_per_s": 35,
+    "damping_Nms": 0.0001,
+    "efficiency": 0.6,
+    "idle_W": 1,
+    "stall_holding_W": 4
+  },
+  "power": {
+    "common_cap_W": 300,
+    "main_command_cap_N": 20,
+    "note": "Positive mechanical rotor/servo work divided by efficiency plus assumed servo idle/holding losses, no regeneration. Rotor ledger now also includes body/axis coupling work. Per-RK-stage power governor, not certified continuous battery limit."
+  },
+  "task": {
+    "altitude_m": 3,
+    "start_s": 2,
+    "move_duration_s": 3,
+    "distance_m": 2,
+    "end_s": 11.5,
+    "control_dt_s": 0.01,
+    "physics_dt_s": 0.001,
+    "tail_bias_N": 2,
+    "spinup_start_s": 0.2,
+    "spinup_end_s": 1.2,
+    "spindown_start_s": 9.5,
+    "spindown_end_s": 10.5,
+    "trajectory": "quintic rest-to-rest forward translation, followed by rest; preparation and tail shutdown included",
+    "return_start_s": 5.5,
+    "return_duration_s": 3.0
+  },
+  "controller": {
+    "position_gain": 4,
+    "velocity_gain": 3.2,
+    "attitude_gain": 64,
+    "rate_gain": 16,
+    "reference_rate_filter_s": 0.04,
+    "acceleration_limit_mps2": 3,
+    "allocation_max_nfev": 15,
+    "note": "Common geometric position/attitude feedback and four-main motor predictive least-squares allocation. Tail targets use a declared heuristic; no optimality or novel-algorithm claim."
+  },
+  "acceptance": {
+    "max_position_error_m": 0.2,
+    "max_altitude_error_m": 0.1,
+    "last_window_s": 0.5,
+    "final_position_error_m": 0.05,
+    "final_speed_mps": 0.05,
+    "final_tilt_deg": 2,
+    "final_rate_radps": 0.1,
+    "common_max_tilt_deg": 30,
+    "near_level_max_tilt_deg": 5,
+    "dt_position_m": 0.01,
+    "dt_attitude_deg": 0.1,
+    "dt_rate_radps": 0.05,
+    "dt_energy_relative": 0.005
+  },
+  "budget": "Exactly7 first1ms flights. Each common-task pass gets one0.5ms check, maximum14 new full flights. No tuning, retries, extra parameter levels or extensions. Preserve all failures. All A/B references are newly run because task changed.",
+  "groups": {
+    "A": "original four rotors, body tilt permitted",
+    "B": "nominal added assembly, tail off, tilt mechanically locked0deg",
+    "L": "same added assembly, powered tail mechanically locked+90deg, body tilt permitted",
+    "C": "same added assembly, active single-axis tail; body tilt permitted for residual force"
+  },
+  "metrics": "Common task success is separate from5deg near-level property. Compare peak body tilt only among same-task completions, all preparation/recovery energy counted; C-L tests real-time direction effect under this heuristic, C-B actuator effect, C-A net platform tradeoff. No global superiority inference.",
+  "servo_response": {
+    "study_id": "servo_response_v1",
+    "date": "2026-11-14",
+    "base_plan": "configs/single_axis_dynamic_plan.json",
+    "scope": "Account for finite tail thrust/tilt response in body-force compensation, without changing task, physical parameters, gains, caps,2N tail schedule or acceptance. Keep all preceding failures.",
+    "horizon_s": 0.01,
+    "prediction_dt_s": 0.001,
+    "prediction": "Hold previous main-driver request plus new tail speed/angle request through the unchanged coupled plant for10ms, including actuator/power limiting. Use predicted end tail force for the body attitude target; use predicted midpoint hinge angle/rate for main-motor allocation. Main allocation still freezes current body rate. One prediction pass, no converged joint optimization, no access to future actual states.",
+    "compensation": "Tail command remains the attitude-priority geometric target. Body pose compensates the predicted available tail vector, not the eventual commanded vector. Physical servo states are never overwritten by predicted states.",
+    "ablation": "Slow C with0ms lookahead uses current actual tail speed/angle and current hinge state in main allocation; otherwise identical response-compensation rule. This separates direct body compensation from incremental short-horizon prediction.",
+    "cases": [
+      {
+        "name": "L",
+        "group": "L",
+        "slow": false,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "C",
+        "group": "C",
+        "slow": false,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "C_slow",
+        "group": "C",
+        "slow": true,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "C_slow_current",
+        "group": "C",
+        "slow": true,
+        "horizon_s": 0.0
+      }
+    ],
+    "budget": "Exactly4 first-pass1ms flights. Each common-task pass gets one0.5ms verification, individually, at most8 new physical flights. No gain tuning, horizon search or retries. A/B delegate to the unchanged legacy controller and reuse validated references.",
+    "preflight": "Hash-match old physical and controller modules and parameters. Check known-tail pose force identity and zero-tail limit, commanded steady trim through predictor, finite cold motor response, nominal/slow bounded tilt step, and0ms identity. Do not repeat previous conservation tests.",
+    "interpretation": "Distinguish task recovery, low-tilt property, energy and path tradeoffs. Do not label direct compensation benefit as a proven predictive-control advantage. No real-time onboard computation or hardware validation claim."
+  },
+  "response_horizon_s": 0.01,
+  "reciprocal": {
+    "study_id": "reciprocal_mismatch_v1",
+    "date": "2026-11-15",
+    "base": "configs/servo_response_plan.json",
+    "task_changes": {
+      "return_start_s": 5.5,
+      "return_duration_s": 3.0,
+      "end_s": 11.5,
+      "spindown_start_s": 9.5,
+      "spindown_end_s": 10.5
+    },
+    "task_description": "Same outbound2m quintic from2 to5s, hold0.5s, reverse2m from5.5 to8.5s, recover through11.5s. No reorientation of yaw. Prepare and shut down tail inside complete energy window.",
+    "controller": "Unchanged response compensation, gains and allocation. Independent controller model sees exact current state but never reads unknown plant servo parameters. Physical force, actuator and power model unchanged.",
+    "mismatch": "Only rate_command and no_load change physically from240/400 to60/100deg/s. Unknown cases retain240/400 in controller. Known slow reference uses60/100. Current-state compensation still uses nominal servo torque model in main allocation, so is not model-free.",
+    "cases": [
+      {
+        "name": "A",
+        "group": "A",
+        "slow": false,
+        "known_slow": false,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "B",
+        "group": "B",
+        "slow": false,
+        "known_slow": false,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "L",
+        "group": "L",
+        "slow": false,
+        "known_slow": false,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "C",
+        "group": "C",
+        "slow": false,
+        "known_slow": false,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "C_slow_known",
+        "group": "C",
+        "slow": true,
+        "known_slow": true,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "C_slow_unknown",
+        "group": "C",
+        "slow": true,
+        "known_slow": false,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "C_slow_current",
+        "group": "C",
+        "slow": true,
+        "known_slow": false,
+        "horizon_s": 0.0
+      }
+    ],
+    "budget": "Exactly7 first1ms flights. Each common-task pass gets one0.5ms check, maximum14 new full flights. No tuning, retries, extra parameter levels or extensions. Preserve all failures. All A/B references are newly run because task changed.",
+    "acceptance": "Reuse original common task/final-window and5deg property thresholds, and half-step thresholds. Report outbound and inbound phases separately. No probability or global robustness inference.",
+    "limitations": "Exact state, no noise/delay, fixed mass/inertia, no airframe drag/wake. Slow parameters are a research scenario, not identified hardware. Unknown mismatched predictor is not an independent physics validation."
+  },
+  "case": {
+    "name": "A",
+    "group": "A",
+    "slow": false,
+    "known_slow": false,
+    "horizon_s": 0.01
+  }
+}

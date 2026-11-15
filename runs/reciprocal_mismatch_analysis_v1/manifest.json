@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "semantics": "Saved-data analysis and sampled step probes only; no new full flights",
+  "figure_hashes": {
+    "reciprocal_mismatch.png": "955dee75df147cc085aeba0b6e12658b0f387c6593e0f9d1b0553eae13d9f896",
+    "reciprocal_mismatch.pdf": "d22e1f45edf26ef3bd55f8656e0769f64f723e609665ee8fa90bf230b81bc157"
+  }
+}

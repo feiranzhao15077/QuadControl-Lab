@@ -1,5 +1,5 @@
 {
-  "updated_local_date": "2026-11-14",
+  "updated_local_date": "2026-11-15",
   "source": "explicit user instruction in this chat",
   "user_requirements": {
     "research_environment": "computer simulation only",
@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "Finite-response compensation completed:8 new physical flights, all common-task and half-step checks pass; A/B reused. Nominal C peak tilt2.102deg/path error0.376cm versus A8.498deg/1.950cm, energy16.15percent higher. Slow C recovers from prior0.533m failure to4.091deg/0.664cm. Current-state-only slow compensation also passes at4.066deg/0.714cm;10ms prediction adds only0.507mm peak-error improvement, slightly more tilt/energy. Preserve old nominal geometric C0.166deg result and every failure, including zero-flight preflight serialization error. Next predeclare a bounded reciprocal translation task and limited controller/plant servo-parameter mismatch comparison; keep current-state compensation as simple baseline, do not assume prediction necessary. No further tuning of current task, no inversion or morphing expansion yet. Report docs/servo_response_report.md.",
+  "next_scope": "Reciprocal maneuver and servo mismatch completed:7 cases and14 new1ms/0.5ms flights all pass, no tuning. Nominal C peak tilt2.147deg/path error4.039mm versus A8.614deg/19.545mm, energy17.12percent higher. Slow plant60/100degps with unaware nominal controller240/400 still passes at4.035deg/9.189mm. Current-state unaware control also passes4.138deg/11.000mm. Independent known-slow control reference passes; forecast angle error increases from0.00345 to0.281deg under mismatch. Exact state and one deterministic mismatch do not establish general robustness. Next predeclare a maneuver with explicit pitch attitude demands and common position/recovery constraints; retain simple compensation and energy costs. Do not tune this reciprocal task further or infer inverted/morphing capability. Report docs/reciprocal_mismatch_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
@@ -33,5 +33,5 @@
     "branch": "research/tail-aux-offline",
     "current_physics_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
   },
-  "research_branch": "research/servo-response-allocation"
+  "research_branch": "research/reciprocal-servo-mismatch"
 }

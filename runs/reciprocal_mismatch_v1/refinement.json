@@ -1,0 +1,58 @@
+{
+  "A": {
+    "position_m": 1.734299413542909e-12,
+    "attitude_deg": 1.7075472925031877e-06,
+    "rate_radps": 7.76387248063041e-11,
+    "energy_relative": 2.040626777707666e-14,
+    "passed": true,
+    "half_task_passed": true
+  },
+  "B": {
+    "position_m": 1.7810204865290086e-12,
+    "attitude_deg": 1.7075472925031877e-06,
+    "rate_radps": 7.689355082720945e-11,
+    "energy_relative": 1.2283180294717282e-14,
+    "passed": true,
+    "half_task_passed": true
+  },
+  "L": {
+    "position_m": 1.0852435135929451e-11,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 6.484373297835866e-10,
+    "energy_relative": 1.8760080971291675e-10,
+    "passed": true,
+    "half_task_passed": true
+  },
+  "C": {
+    "position_m": 4.7167012221064385e-11,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 5.910222933532092e-10,
+    "energy_relative": 9.007623870924487e-10,
+    "passed": true,
+    "half_task_passed": true
+  },
+  "C_slow_known": {
+    "position_m": 4.718910033772658e-11,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 3.6459176764099096e-10,
+    "energy_relative": 9.027431887247209e-10,
+    "passed": true,
+    "half_task_passed": true
+  },
+  "C_slow_unknown": {
+    "position_m": 4.71790016337058e-11,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 5.539278488841413e-10,
+    "energy_relative": 9.027861210770781e-10,
+    "passed": true,
+    "half_task_passed": true
+  },
+  "C_slow_current": {
+    "position_m": 4.6489294792098356e-11,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 4.488647004307524e-10,
+    "energy_relative": 9.023534182584248e-10,
+    "passed": true,
+    "half_task_passed": true
+  }
+}

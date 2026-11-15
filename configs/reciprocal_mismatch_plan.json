@@ -1,0 +1,21 @@
+{
+  "study_id": "reciprocal_mismatch_v1",
+  "date": "2026-11-15",
+  "base": "configs/servo_response_plan.json",
+  "task_changes": {"return_start_s": 5.5, "return_duration_s": 3.0, "end_s": 11.5, "spindown_start_s": 9.5, "spindown_end_s": 10.5},
+  "task_description": "Same outbound2m quintic from2 to5s, hold0.5s, reverse2m from5.5 to8.5s, recover through11.5s. No reorientation of yaw. Prepare and shut down tail inside complete energy window.",
+  "controller": "Unchanged response compensation, gains and allocation. Independent controller model sees exact current state but never reads unknown plant servo parameters. Physical force, actuator and power model unchanged.",
+  "mismatch": "Only rate_command and no_load change physically from240/400 to60/100deg/s. Unknown cases retain240/400 in controller. Known slow reference uses60/100. Current-state compensation still uses nominal servo torque model in main allocation, so is not model-free.",
+  "cases": [
+    {"name": "A", "group": "A", "slow": false, "known_slow": false, "horizon_s": 0.01},
+    {"name": "B", "group": "B", "slow": false, "known_slow": false, "horizon_s": 0.01},
+    {"name": "L", "group": "L", "slow": false, "known_slow": false, "horizon_s": 0.01},
+    {"name": "C", "group": "C", "slow": false, "known_slow": false, "horizon_s": 0.01},
+    {"name": "C_slow_known", "group": "C", "slow": true, "known_slow": true, "horizon_s": 0.01},
+    {"name": "C_slow_unknown", "group": "C", "slow": true, "known_slow": false, "horizon_s": 0.01},
+    {"name": "C_slow_current", "group": "C", "slow": true, "known_slow": false, "horizon_s": 0.0}
+  ],
+  "budget": "Exactly7 first1ms flights. Each common-task pass gets one0.5ms check, maximum14 new full flights. No tuning, retries, extra parameter levels or extensions. Preserve all failures. All A/B references are newly run because task changed.",
+  "acceptance": "Reuse original common task/final-window and5deg property thresholds, and half-step thresholds. Report outbound and inbound phases separately. No probability or global robustness inference.",
+  "limitations": "Exact state, no noise/delay, fixed mass/inertia, no airframe drag/wake. Slow parameters are a research scenario, not identified hardware. Unknown mismatched predictor is not an independent physics validation."
+}
