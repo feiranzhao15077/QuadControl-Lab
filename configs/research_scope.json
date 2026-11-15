@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "Common attitude-priority geometric split completed with5 new flights; A/B original controller and validated trajectories reused. Fixed+90deg L now passes with7.768deg peak tilt; active C passes with0.166deg total and0.125deg braking tilt; both1ms/0.5ms agree. C energy16.55percent above A and2.68percent above same-mass L; path error3.88cm versus L3.44cm. Slow C fails unchanged path/final recovery gates,peak error0.533m,retained without retries. Physics,gains,task and caps unchanged. Next incorporate finite-time servo response in force allocation so transient force shortfall may use body tilt; compare nominal and slow cases under a bounded common rule. Do not extend inversion or morphing yet. Report docs/attitude_priority_report.md.",
+  "next_scope": "Finite-response compensation completed:8 new physical flights, all common-task and half-step checks pass; A/B reused. Nominal C peak tilt2.102deg/path error0.376cm versus A8.498deg/1.950cm, energy16.15percent higher. Slow C recovers from prior0.533m failure to4.091deg/0.664cm. Current-state-only slow compensation also passes at4.066deg/0.714cm;10ms prediction adds only0.507mm peak-error improvement, slightly more tilt/energy. Preserve old nominal geometric C0.166deg result and every failure, including zero-flight preflight serialization error. Next predeclare a bounded reciprocal translation task and limited controller/plant servo-parameter mismatch comparison; keep current-state compensation as simple baseline, do not assume prediction necessary. No further tuning of current task, no inversion or morphing expansion yet. Report docs/servo_response_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
@@ -33,5 +33,5 @@
     "branch": "research/tail-aux-offline",
     "current_physics_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
   },
-  "research_branch": "research/attitude-priority"
+  "research_branch": "research/servo-response-allocation"
 }

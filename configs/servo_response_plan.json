@@ -1,0 +1,20 @@
+{
+  "study_id": "servo_response_v1",
+  "date": "2026-11-14",
+  "base_plan": "configs/single_axis_dynamic_plan.json",
+  "scope": "Account for finite tail thrust/tilt response in body-force compensation, without changing task, physical parameters, gains, caps,2N tail schedule or acceptance. Keep all preceding failures.",
+  "horizon_s": 0.01,
+  "prediction_dt_s": 0.001,
+  "prediction": "Hold previous main-driver request plus new tail speed/angle request through the unchanged coupled plant for10ms, including actuator/power limiting. Use predicted end tail force for the body attitude target; use predicted midpoint hinge angle/rate for main-motor allocation. Main allocation still freezes current body rate. One prediction pass, no converged joint optimization, no access to future actual states.",
+  "compensation": "Tail command remains the attitude-priority geometric target. Body pose compensates the predicted available tail vector, not the eventual commanded vector. Physical servo states are never overwritten by predicted states.",
+  "ablation": "Slow C with0ms lookahead uses current actual tail speed/angle and current hinge state in main allocation; otherwise identical response-compensation rule. This separates direct body compensation from incremental short-horizon prediction.",
+  "cases": [
+    {"name": "L", "group": "L", "slow": false, "horizon_s": 0.01},
+    {"name": "C", "group": "C", "slow": false, "horizon_s": 0.01},
+    {"name": "C_slow", "group": "C", "slow": true, "horizon_s": 0.01},
+    {"name": "C_slow_current", "group": "C", "slow": true, "horizon_s": 0.0}
+  ],
+  "budget": "Exactly4 first-pass1ms flights. Each common-task pass gets one0.5ms verification, individually, at most8 new physical flights. No gain tuning, horizon search or retries. A/B delegate to the unchanged legacy controller and reuse validated references.",
+  "preflight": "Hash-match old physical and controller modules and parameters. Check known-tail pose force identity and zero-tail limit, commanded steady trim through predictor, finite cold motor response, nominal/slow bounded tilt step, and0ms identity. Do not repeat previous conservation tests.",
+  "interpretation": "Distinguish task recovery, low-tilt property, energy and path tradeoffs. Do not label direct compensation benefit as a proven predictive-control advantage. No real-time onboard computation or hardware validation claim."
+}

@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "semantics": "Read-only saved-data audit; sampled predictor and single-step replay probes only, no new full flights",
+  "figure_hashes": {
+    "servo_response.png": "07b00827508dfdca1781b4fbf870fdf050f1c6713500740642cbd1a5c2759ebb",
+    "servo_response.pdf": "9dfdd9239a8c9328625bab29e69972b45c233c40e959841979f9e48e57bb2ce3"
+  }
+}
