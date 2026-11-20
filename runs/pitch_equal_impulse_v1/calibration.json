@@ -1,0 +1,10 @@
+{
+  "plateau_N": 2.777133714161266,
+  "target_Ns": 19.115601085857165,
+  "forward_model_Ns": 19.115601085857186,
+  "hardware_max_N": 4.0,
+  "endpoint_errors_Ns": {
+    "base_slow": 1.509903313490213e-13,
+    "high_slow": 1.4210854715202004e-13
+  }
+}

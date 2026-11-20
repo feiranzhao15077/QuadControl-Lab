@@ -1,5 +1,5 @@
 {
-  "updated_local_date": "2026-11-19",
+  "updated_local_date": "2026-11-20",
   "source": "explicit user instruction in this chat",
   "user_requirements": {
     "research_environment": "computer simulation only",
@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "For the same stationary +/-10 degree pitch, compare demand scheduling with an intermediate fixed plateau matched to its delivered tail impulse during the pitch window. Preserve the inherited 300 W shared power cap, task acceptance, preparation and recovery. The slow servo passes with either a 4 N plateau or a 2 to 4 N demand rule, whereas its archived fixed 2 N trajectory fails position and recovery. The nominal servo already passes at 2 N. Report docs/pitch_reserve_report.md.",
+  "next_scope": "Test a faster pitch reversal at fixed +/-10 degrees with the slow servo, frozen 2.777 N plateau and demand controller. Keep criteria and power budget fixed, record physical angle and force tracking at the onset of position failure. The completed equal scalar impulse comparison gives peak displacement 0.0653 m (fixed) versus 0.1336 m (demand), and peak angle 56.53 versus 35.01 degrees for the original maneuver. Report docs/pitch_reserve_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",

@@ -1,0 +1,12 @@
+{
+  "study": "pitch_equal_impulse_v1",
+  "date": "2026-11-20",
+  "reference": "runs/pitch_reserve_v1/demand_slow",
+  "reference_study": "runs/pitch_reserve_v1",
+  "policy": "Use the slow servo with the inherited 10 ms estimator. Keep a single fixed plateau with the same 0.4 s entry and exit envelopes, 2 N floor and 4 N physical maximum. Calibrate the plateau once to the measured integral of delivered tail thrust magnitude in the closed interval [2,9] s of the archived 1 ms demand trajectory.",
+  "calibration": "Solve the held-driver tail motor model before running closed-loop flights. Compare the forward model to archived 2 N and 4 N slow-servo impulses first. No position, attitude, or energy metric enters the calibration.",
+  "impulse_match_absolute_Ns": 0.001,
+  "integration_steps_s": [0.001, 0.0005],
+  "budget": "Two new full flights, even if the first fails task acceptance. Same calibrated plateau for both. Retain all failures. No tuning.",
+  "endpoints": "Whole-flight maximum position error, pitch-window attitude error, final recovery, electrical energy, direction clipping, actual tail angle and fore-aft force tracking. Rank energy as a same-task cost only when both pass. A difference at equal scalar impulse tests the effect of the schedules for this pair only."
+}

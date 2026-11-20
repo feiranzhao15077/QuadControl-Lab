@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "finished_flights": [
+    "fixed_slow_1ms",
+    "fixed_slow_0p5ms"
+  ],
+  "verified": true
+}
