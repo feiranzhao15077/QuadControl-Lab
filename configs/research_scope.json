@@ -1,5 +1,5 @@
 {
-  "updated_local_date": "2026-11-15",
+  "updated_local_date": "2026-11-19",
   "source": "explicit user instruction in this chat",
   "user_requirements": {
     "research_environment": "computer simulation only",
@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "Stationary +/-10deg pitch completed with45 static samples and8 unique physical flights:6 first1ms and2 successful half-step. Nominal active C and current-state C pass at4.371/4.427cm peak position displacement and0.530/0.545deg full attitude error. A/B/L and known slow C fail position/recovery despite following attitude. Slow C has5.55s tail-direction request saturation and first position failure at3.755s; fixed2N bias leaves only0.143N body-x margin at static10deg. A raw flight reused after output-only SciPy angle-shape correction; all failures retained. Next separate servo lag from fixed2N strategy using a predeclared thrust-reserve allocation within unchanged4N hardware cap, same maneuver/gains, current-state baseline and complete energy ledger. No amplitude expansion yet, no same-task energy ranking against failed baselines, no general robustness/inversion/morphing claims. Report docs/stationary_pitch_report.md.",
+  "next_scope": "For the same stationary +/-10 degree pitch, compare demand scheduling with an intermediate fixed plateau matched to its delivered tail impulse during the pitch window. Preserve the inherited 300 W shared power cap, task acceptance, preparation and recovery. The slow servo passes with either a 4 N plateau or a 2 to 4 N demand rule, whereas its archived fixed 2 N trajectory fails position and recovery. The nominal servo already passes at 2 N. Report docs/pitch_reserve_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
@@ -33,5 +33,5 @@
     "branch": "research/tail-aux-offline",
     "current_physics_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
   },
-  "research_branch": "research/stationary-pitch"
+  "research_branch": "research/pitch-thrust-reserve"
 }

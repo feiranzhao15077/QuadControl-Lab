@@ -1,0 +1,16 @@
+{
+  "study": "pitch_reserve_v1", "date": "2026-11-19",
+  "source": "runs/stationary_pitch_v2",
+  "baseline_samples": {"nominal": "C", "slow": "C_slow", "nominal_current": "C_current"},
+  "base_N": 2.0, "cap_N": 4.0, "preferred_angle_deg": 35.0, "transition_s": 0.4,
+  "policy": "During 2..9 s a quintic envelope raises the cap from 2 to 4 N and lowers it before recovery. High commands the entire available cap. Demand commands the smallest allowed magnitude that can deliver requested body-x force at or below 35 degrees, clamped between the floor and instantaneous cap. Actual direction still uses the common 80 degree command limit. Identical 2 N bias in preparation and recovery.",
+  "cases": [
+    {"name":"high_nominal","law":"high","slow":false,"horizon_s":0.01},
+    {"name":"high_slow","law":"high","slow":true,"horizon_s":0.01},
+    {"name":"demand_nominal","law":"demand","slow":false,"horizon_s":0.01},
+    {"name":"demand_slow","law":"demand","slow":true,"horizon_s":0.01},
+    {"name":"demand_slow_current","law":"demand","slow":true,"horizon_s":0.0}
+  ],
+  "budget":"Five first-pass 1 ms simulations, then one 0.5 ms check for each joint-task pass. Maximum ten new trajectories. Archived fixed-2 N comparisons. No tuning based on results.",
+  "endpoints":"Inherited full 12 s position and recovery tests and 2..9 s full attitude tracking. Compare full electrical energy only between joint-task passes. Report delivered tail impulse, demand clipping, servo tracking and physical power interventions."
+}

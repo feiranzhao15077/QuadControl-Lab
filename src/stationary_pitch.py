@@ -52,6 +52,9 @@ def residual_tail_x(R, force):
 
 
 class PitchController(ResponseController):
+    def pitch_tail_thrust(self, t, requested_fx):
+        return self.p.plan['task']['tail_bias_N']
+
     def command(self, t, x):
         p = self.p; plan = p.plan; task, cfg = plan['task'], plan['controller']
         start, stop = plan['pitch_study']['pitch_window_s']
@@ -66,7 +69,7 @@ class PitchController(ResponseController):
         desired_R = pose(np.arctan2(-force[1],force[2]), pitch_reference(t,plan))
         requested_fx = residual_tail_x(R, force)
         if p.group == 'C':
-            tail = task['tail_bias_N']
+            tail = self.pitch_tail_thrust(t, requested_fx)
             limit = tail*np.sin(np.deg2rad(p.servo['command_limit_deg']))
             clipped_fx = float(np.clip(requested_fx,-limit,limit))
             angle = float(np.arcsin(clipped_fx/tail))

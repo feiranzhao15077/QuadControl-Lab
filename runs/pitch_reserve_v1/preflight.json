@@ -1,0 +1,8 @@
+{
+  "inherited_conditions": true,
+  "physical_hashes": true,
+  "unchanged_command_except_magnitude": true,
+  "schedule": true,
+  "symmetric": true,
+  "hardware_cap": true
+}
