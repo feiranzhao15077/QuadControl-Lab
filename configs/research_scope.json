@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "Test a faster pitch reversal at fixed +/-10 degrees with the slow servo, frozen 2.777 N plateau and demand controller. Keep criteria and power budget fixed, record physical angle and force tracking at the onset of position failure. The completed equal scalar impulse comparison gives peak displacement 0.0653 m (fixed) versus 0.1336 m (demand), and peak angle 56.53 versus 35.01 degrees for the original maneuver. Report docs/pitch_reserve_report.md.",
+  "next_scope": "Test the existing fixed 4 N plateau on the 2 s central pitch reversal using the same slow servo and criteria. The frozen 2.777 N plateau passes the 2.5 s reversal and fails position at 2 s. The 2-4 N demand policy fails position already at 2.5 s. Report docs/pitch_reversal_speed_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
@@ -33,5 +33,5 @@
     "branch": "research/tail-aux-offline",
     "current_physics_commit": "948838592fca0b662c86030dfa5d48f460945ab9"
   },
-  "research_branch": "research/pitch-thrust-reserve"
+  "research_branch": "research/pitch-reversal-speed"
 }

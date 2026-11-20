@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\single_axis_dynamic.py", line 242, in flight
+    driver, angle, log = c.command(t, x)
+                         ^^^^^^^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\stationary_pitch.py", line 62, in command
+    driver, angle, log = super().command(t, x)
+                         ^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\servo_response.py", line 92, in command
+    mid, end, prediction = forecast_tail(p, x, held_driver, angle, horizon)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\servo_response.py", line 65, in forecast_tail
+    y, record = plant.step(y, driver, angle, dt)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\single_axis_model.py", line 199, in step
+    raise RuntimeError('hinge exceeds declared speed envelope')
+RuntimeError: hinge exceeds declared speed envelope

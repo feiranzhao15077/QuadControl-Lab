@@ -1,0 +1,15 @@
+{
+  "study_id": "pitch_reversal_speed_v1",
+  "date": "2026-11-20",
+  "baseline": {
+    "fixed": "runs/pitch_equal_impulse_v1/fixed_slow",
+    "demand": "runs/pitch_reserve_v1/demand_slow"
+  },
+  "baseline_duration_s": 3.0,
+  "screen_duration_s": [2.5, 2.0, 1.5, 1.0],
+  "schedule": "Change only the arrival time at -10 degrees from 7 s to 4 s plus the reversal duration. Start reversal at 4 s, hold -10 degrees until 7.5 s, then return by 9 s. Keep 12 s total flight and common preparation/recovery. Faster reversals therefore leave a longer hold after arrival.",
+  "frozen": "Use each policy's archived case plan and the original 10 ms estimator with known slow servo. Keep its tail law, gains, power and acceptance criteria fixed. The 2.77713 N plateau was impulse matched only at the 3 s baseline. Record delivered impulse for each faster flight without recalibration.",
+  "boundary": "Run both policies on the four declared durations at 1 ms. If both have the same adjacent pass/fail bracket and their pass sets are monotone on the grid, add one paired midpoint only. If all pass or results are nonmonotone, report tested outcomes directly.",
+  "refinement": "For each policy confirm its fastest measured pass and the adjacent shorter first failure with 0.5 ms. For an all-pass policy check its fastest case. For nonmonotone outcomes check each transition endpoint. Reuse archived 3 s checks.",
+  "diagnostics": "Report whole-flight displacement, pitch-window SO(3) error, recovery gates, total electrical energy and peak power. At the first 20 cm crossing record world time, actual hinge angle and rate, rotor speed, requested and delivered body-x force. Preserve failures. Publish sampled intervals only."
+}

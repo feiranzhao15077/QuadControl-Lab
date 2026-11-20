@@ -1,0 +1,30 @@
+{
+  "status": "completed",
+  "new_flights": [
+    "demand_2500ms_reversal_1ms",
+    "fixed_2500ms_reversal_1ms",
+    "fixed_2000ms_reversal_1ms",
+    "demand_2000ms_reversal_1ms",
+    "fixed_1000ms_reversal_1ms",
+    "fixed_1500ms_reversal_1ms",
+    "demand_1500ms_reversal_1ms",
+    "demand_1000ms_reversal_1ms",
+    "fixed_2500ms_reversal_0p5ms",
+    "demand_2500ms_reversal_0p5ms",
+    "fixed_2000ms_reversal_0p5ms"
+  ],
+  "transitions_s": {
+    "fixed": [
+      [
+        2.5,
+        2.0
+      ]
+    ],
+    "demand": [
+      [
+        3.0,
+        2.5
+      ]
+    ]
+  }
+}

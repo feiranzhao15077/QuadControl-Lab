@@ -1,0 +1,8 @@
+{
+  "runs/pitch_equal_impulse_v1/fixed_slow_1ms/case_plan.json": "fe0631dc462aa397c5619a38253bfd790cf7ff2c4d67f389370eccbad9108702",
+  "runs/pitch_equal_impulse_v1/fixed_slow_1ms/trajectory.npz": "6aa3999bc274313b64081d3e1128ee0d450612669846901476e4c844ca022e58",
+  "runs/pitch_equal_impulse_v1/fixed_slow_1ms/summary.json": "dcdab450b0e0a1efdb3025b2f9e6c194269c6776f462ab6ee74c77b4b1c1b99b",
+  "runs/pitch_reserve_v1/demand_slow_1ms/case_plan.json": "787d8bec4976ab8bc71db47348f1d91e06a011a87d23e5525dbaadcb5f80b476",
+  "runs/pitch_reserve_v1/demand_slow_1ms/trajectory.npz": "f463731582b4732a86df4a86735618296dc829c21927a6b7b1fb2c95dac94a09",
+  "runs/pitch_reserve_v1/demand_slow_1ms/summary.json": "7c4a14a23d8483a48f2db52dfcb8c18caf57eb2c71ea7b12f074445ffc3074f5"
+}
