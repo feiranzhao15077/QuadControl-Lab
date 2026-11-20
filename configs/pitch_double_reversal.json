@@ -1,0 +1,12 @@
+{
+  "study_id": "pitch_double_reversal_v1",
+  "date": "2026-11-20",
+  "prior_mirror_batch": "runs/pitch_mirror_1p25s_v1",
+  "steps_s": [0.001, 0.0005],
+  "reference_knots_s_deg": [[0,0],[2,0],[3.5,10],[4,10],[5.25,-10],[5.75,-10],[7,10],[7.5,10],[9,0],[12,0]],
+  "reversals_s": [[4,5.25],[5.75,7]],
+  "dwell_s": 0.5,
+  "protocol": "Fly a single closed-loop sequence from hover with all plant and controller states carried forward. Hold each extreme for 0.5 s after each 1.25 s reversal. For the fixed-preview group apply the archived 169.543 ms reference correction to both reversals. The ordinary quad and the zero-preview tail retain their archived control laws. All groups keep the same vehicle, mass, tail thrust schedule, controller gains, update rate and acceptance gates as their single-reversal references.",
+  "endpoints": "Whole-flight and within-turn peak 3D displacement, peak within each turn plus the following 0.5 s dwell, peak times, residual position, velocity, hinge and motor states at turn two entry, and the original final recovery, attitude and power gates. Pair the second turn with the archived down-first single turn on the same relative time window. Record distance from the original station and signed fore/aft coordinates without re-zeroing at the second turn.",
+  "budget": "Three new physical trajectories at each of two integration steps. Retain outcomes of failed tasks and numerical failures. No tuning or dwell sweep."
+}

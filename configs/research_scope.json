@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "Both signs of the 1.25 s pitch maneuver passed with the same fixed 169.543 ms preview (4.33 cm). Both signs failed with current-direction control (~51 cm) or the ordinary quad (6.08 m). Next test two successive 1.25 s reversals separated by a short dwell, applying the existing preview to each reversal and retaining the full plant state across the sequence. Report docs/pitch_mirror_1p25s_report.md.",
+  "next_scope": "Two consecutive 1.25 s reversals with a 0.5 s dwell pass with fixed 169.543 ms tail preview. Peaks within the first and second turns were 4.33 and 4.81 cm. The quad and zero-preview tail failed the path and final recovery. Next test a slower physical hinge than the controller assumes on this frozen sequence, retaining the timing policy and original gates. Report docs/pitch_double_reversal_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",

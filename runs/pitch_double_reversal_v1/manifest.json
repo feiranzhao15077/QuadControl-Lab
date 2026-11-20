@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "flights": {
+    "quad_1ms": {
+      "task_passed": false,
+      "max_displacement_m": 14.2029199627432
+    },
+    "tail_current_1ms": {
+      "task_passed": false,
+      "max_displacement_m": 6.451644442665131
+    },
+    "tail_preview_1ms": {
+      "task_passed": true,
+      "max_displacement_m": 0.04805790706863019
+    },
+    "quad_0p5ms": {
+      "task_passed": false,
+      "max_displacement_m": 14.202920180645982
+    },
+    "tail_preview_0p5ms": {
+      "task_passed": true,
+      "max_displacement_m": 0.04805793892973376
+    },
+    "tail_current_0p5ms": {
+      "task_passed": false,
+      "max_displacement_m": 6.451644439339324
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "quad": {
+    "position_m": 3.35060398859499e-09,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 2.672784218072154e-09,
+    "energy_relative": 1.4590167608599746e-12,
+    "passed": true,
+    "same_gates": true
+  },
+  "tail_current": {
+    "position_m": 5.885877403345688e-09,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 2.9176738351861582e-08,
+    "energy_relative": 7.599804149137674e-10,
+    "passed": true,
+    "same_gates": true
+  },
+  "tail_preview": {
+    "position_m": 4.718910033772658e-11,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 2.5311416566911964e-10,
+    "energy_relative": 9.043167385138559e-10,
+    "passed": true,
+    "same_gates": true
+  }
+}
