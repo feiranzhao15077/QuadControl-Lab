@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "Early, centered and late 1 s boost pulses on the 2 s pitch reversal delivered matched scalar tail impulse over 2-9 s. Peak displacements were 0.14795, 0.09344 and 0.21026 m respectively. The delayed pulse failed only the position gate. Next carry the same 1 s plateau centered on a 1.5 s reversal, and compare with the existing full 4 N plateau policy on that same faster task. Report docs/pitch_boost_window_report.md.",
+  "next_scope": "Both the centered 1 s boost and the long 4 N plateau failed only position on the slow-servo 1.5 s reversal. Peak displacements were 35.24 and 30.40 cm. Next isolate a reference-based tail-angle preview against the frozen long 4 N baseline at this same maneuver, keeping servo, gains and power unchanged. Report docs/pitch_boost_1p5s_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",

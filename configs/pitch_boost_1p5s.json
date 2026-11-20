@@ -1,0 +1,14 @@
+{
+  "study_id": "pitch_boost_1p5s_v1",
+  "date": "2026-11-20",
+  "timing_parents": {
+    "short": "runs/pitch_boost_timing_v1/early",
+    "long": "runs/pitch_4n_reversal_v1/high_slow"
+  },
+  "same_maneuver_reference": "runs/pitch_reversal_speed_v1/fixed_1500ms_reversal_1ms",
+  "central_reversal_s": [4.0, 5.5],
+  "physics_dt_s": [0.001, 0.0005],
+  "protocol": "Move the -10 degree arrival from 6.0 to 5.5 s and hold until 7.5 s, retaining a 12 s flight. Short plateau is centered at 4.75 s (4.25 to 5.25 s), preserving its 1 s duration, two 0.4 s quintic ramps and 2.777 N background. This reproduces the archived early pulse at identical simulation times on the faster maneuver. Long plateau remains 4 N from 2.4 to 8.6 s. Retain the same slow servo, vector-angle allocator, main allocation, 300 W cap and all gates.",
+  "endpoints": "Compare joint pass/fail, whole-flight peak position, maximum pitch-window attitude error, first limit crossing, recovery, full electrical energy and peak power. Compare delivered impulse, fore-aft force RMS error and angular travel over 4.0-5.5 s. Give same-task energy savings only if both pass.",
+  "budget": "Two frozen policies, each once at 1 ms and once at 0.5 ms, including failures. Preserve the archived same-maneuver moderate-thrust control for context. No tuning or extra flight durations."
+}

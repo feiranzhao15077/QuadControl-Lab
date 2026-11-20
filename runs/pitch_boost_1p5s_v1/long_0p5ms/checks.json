@@ -1,0 +1,32 @@
+{
+  "audit": {
+    "passed": true,
+    "checks": {
+      "clock": true,
+      "finite": true,
+      "quaternion": true,
+      "motors": true,
+      "physical_replay": true,
+      "predictor_replay": true,
+      "pitch_command": true,
+      "tail_command": true,
+      "xz_identity": true,
+      "motor_bounds": true,
+      "main_bound": true,
+      "hinge_bounds": true,
+      "power": true,
+      "energy": true,
+      "energy_summary": true,
+      "servo_ledger": true,
+      "position_summary": true,
+      "attitude_summary": true
+    },
+    "motor_error": 0.0,
+    "physical_replay_error": 0.0,
+    "prediction_replay_error": 0.0,
+    "max_tail_command_error_N": 2.220446049250313e-15,
+    "max_xz_identity_error_N": 1.7763568394002505e-15,
+    "max_pitch_command_error_rad": 5.551115123125783e-17
+  },
+  "archived_prefix_max_abs": 0.0
+}

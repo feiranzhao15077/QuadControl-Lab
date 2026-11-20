@@ -1,0 +1,18 @@
+{
+  "short": {
+    "position_m": 1.578745980059572e-09,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 8.482061974991512e-10,
+    "energy_relative": 7.443618856349583e-10,
+    "passed": true,
+    "same_gates": true
+  },
+  "long": {
+    "position_m": 1.0153223618740358e-10,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 4.258293045872359e-10,
+    "energy_relative": 5.755706136005274e-10,
+    "passed": true,
+    "same_gates": true
+  }
+}
