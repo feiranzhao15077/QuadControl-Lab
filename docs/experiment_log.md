@@ -1,5 +1,9 @@
 # 实验与失败记录
 
+## 同一平均提前量下的 1.5 秒原地俯仰换向
+
+2026-11-20。取上轮按尾角差调整组的 1 ms 换向段均值作为常数，固定为 169.54336992059524 ms。新增固定规则的 1 ms 和 0.5 ms 两条 12 秒闭环轨迹，分别配对上一轮相同步长的实时调整轨迹。两组均通过原门槛，最大位置偏移分别为 3.96 cm、7.42 cm。实时调整组在换向中点较贴近原位，换向末端偏移更大。此固定值尚待跨动作检验。[协议](../configs/pitch_preview_matched.json) · [结果报告](pitch_preview_matched_report.md) · [运行记录](../runs/pitch_preview_matched_v1/manifest.json)
+
 ## 利用已知俯仰参考提前转动尾桨
 
 2026-11-20。在研究分支 `research/pitch-tail-angle-preview` 增加独立的尾桨方向分配接口。预先登记零提前量、固定 83.3 ms 和按角度差调整的三种对照，保持慢舵机、1.5 秒换向、4 N 长平台及原验收标准。零提前量的全轨迹复现原位置失败。两种新规则均通过，最大偏移分别为 13.09 cm 和 7.42 cm，复核步长减半后判定一致。新增五条真实积分轨迹。[协议](../configs/pitch_angle_preview.json) · [报告](pitch_angle_preview_report.md) · [原始记录](../runs/pitch_angle_preview_v1/manifest.json)

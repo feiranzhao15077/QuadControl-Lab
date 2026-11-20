@@ -1,0 +1,10 @@
+{
+  "study_id": "pitch_preview_matched_v1",
+  "date": "2026-11-20",
+  "reference": "runs/pitch_angle_preview_v1/gap",
+  "matched_horizon_s": 0.16954336992059524,
+  "matching_rule": "Freeze the arithmetic mean of the 1 ms reference's logged horizon over control ticks 4.0 <= t < 5.5 s. Use this single constant for both physics step sizes wherever the previous rule allows preview. Clamp the reference lookup to the same central reversal as before.",
+  "budget": "Two new closed-loop Python flights with fixed_matched at 1 ms and 0.5 ms. Pair each with the previous gap trajectory at the same step size. No search or refitting.",
+  "endpoints": "Primary: all original task gates and maximum 3D distance from station over the entire flight. Secondary: RMS forward force tracking error over the reversal, attitude error, electrical energy, power, impulse and peak timing. The fixed constant was derived from this same maneuver.",
+  "time_diagnostic": "First sampled time at which the absolute difference in distances from station exceeds 0.01 m (descriptive threshold). Also report both distances at reversal start, midpoint, end and 0.5 s after the end."
+}

@@ -27,6 +27,8 @@ class PreviewController(ReserveController):
         if plan["preview_policy"] == "zero" or t < start-cap or t >= end:
             return requested_fx, 0.
         horizon = 1/plant.servo["angle_gain_per_s"]
+        if plan["preview_policy"] == "fixed_matched":
+            horizon = rule["matched_horizon_s"]
         if plan["preview_policy"] == "gap":
             limit = np.sin(np.deg2rad(plant.servo["command_limit_deg"]))
             unadvanced = np.arcsin(np.clip(requested_fx/tail,-limit,limit))
@@ -82,6 +84,8 @@ def verify_direction(plan, path, states, dt):
     lead = np.zeros_like(t)
     if plan["preview_policy"] != "zero":
         lead[mask] = 1/plant.servo["angle_gain_per_s"]
+    if plan["preview_policy"] == "fixed_matched":
+        lead[mask] = plan["preview"]["matched_horizon_s"]
     if plan["preview_policy"] == "gap":
         lead[mask] += gap[mask]/np.deg2rad(plant.servo["rate_command_degps"])
     lead = np.minimum(lead,cap)
@@ -102,13 +106,13 @@ def verify_direction(plan, path, states, dt):
     return checks,stats
 
 
-def fly(template,policy,dt):
+def fly(template,policy,dt,output=RUN):
     plan = dict(template,preview_policy=policy)
     spec = plan["preview"]
     ref = casepath(ROOT/spec["baseline"],dt)
-    path = casepath(RUN/policy,dt)
-    write(RUN/(path.name+"_conditions.json"),plan)
-    with pitch.installed(), (RUN/(path.name+".log")).open("x",encoding="utf-8") as log, redirect_stdout(log):
+    path = casepath(output/policy,dt)
+    write(output/(path.name+"_conditions.json"),plan)
+    with pitch.installed(), (output/(path.name+".log")).open("x",encoding="utf-8") as log, redirect_stdout(log):
         pitch.legacy.Controller = PreviewController
         pitch.legacy.flight(plan,path,"C",dt,slow=True)
     write(path/"case_plan.json",plan)
