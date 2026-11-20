@@ -1,0 +1,12 @@
+{
+  "study_id": "pitch_angle_preview_v1",
+  "date": "2026-11-20",
+  "baseline": "runs/pitch_boost_1p5s_v1/long",
+  "central_reversal_s": [4.0, 5.5],
+  "policies": ["zero", "fixed", "gap"],
+  "horizon_cap_fraction_of_reversal": 0.25,
+  "rule": "Only the tail direction command receives a change in gravity trim force: -mg [sin(theta_ref(t+h))-sin(theta_ref(t))]. Clamp both reference times to the central reversal so other pitch segments contribute no advance. Add this change to the unadvanced feedback request, then apply the original geometric bounds and allocator. Gravity trim assumes upright pure pitch. The body reference stays at t. Use only prescribed future reference, current state and known model constants.",
+  "horizon_rule": "zero: h=0. fixed: h=1/angle_gain_per_s. gap: add the absolute difference between the current unadvanced, clipped direction command and measured hinge angle, divided by the nominal commanded hinge speed. Cap h at one quarter of the reversal duration. This cap and the gap rule are research assumptions.",
+  "budget": "Three first-pass 1 ms flights, including zero-preview replay against the archived 4 N baseline. Refine both nonzero rules at 0.5 ms regardless of outcome. Reuse archived half-step for the unmodified baseline. No tuning.",
+  "endpoints": "Whole-flight maximum displacement and all existing task gates. Compute reversal force RMS against the raw current force demand (not preview-adjusted demand), impulse, actual hinge travel, first position crossing, attitude error, electrical energy and peak power. Compare two passing policies for same-task energy. Record full states, commands and both requests. Zero replay must reproduce the archived trajectory."
+}

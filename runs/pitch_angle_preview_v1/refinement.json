@@ -1,0 +1,18 @@
+{
+  "fixed": {
+    "position_m": 4.718910033772658e-11,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 4.261172719408175e-10,
+    "energy_relative": 7.146034685454827e-10,
+    "passed": true,
+    "same_gates": true
+  },
+  "gap": {
+    "position_m": 2.896977873269083e-10,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 4.262695140038636e-10,
+    "energy_relative": 7.569535275597571e-10,
+    "passed": true,
+    "same_gates": true
+  }
+}

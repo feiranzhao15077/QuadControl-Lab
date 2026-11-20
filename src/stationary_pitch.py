@@ -55,6 +55,9 @@ class PitchController(ResponseController):
     def pitch_tail_thrust(self, t, requested_fx):
         return self.p.plan['task']['tail_bias_N']
 
+    def pitch_tail_direction_request(self, t, x, requested_fx, tail):
+        return requested_fx, 0.
+
     def command(self, t, x):
         p = self.p; plan = p.plan; task, cfg = plan['task'], plan['controller']
         start, stop = plan['pitch_study']['pitch_window_s']
@@ -68,10 +71,12 @@ class PitchController(ResponseController):
         R = rotation_from_quaternion(x[6:10])
         desired_R = pose(np.arctan2(-force[1],force[2]), pitch_reference(t,plan))
         requested_fx = residual_tail_x(R, force)
+        direction_fx, preview_s = requested_fx, 0.
         if p.group == 'C':
             tail = self.pitch_tail_thrust(t, requested_fx)
+            direction_fx, preview_s = self.pitch_tail_direction_request(t, x, requested_fx, tail)
             limit = tail*np.sin(np.deg2rad(p.servo['command_limit_deg']))
-            clipped_fx = float(np.clip(requested_fx,-limit,limit))
+            clipped_fx = float(np.clip(direction_fx,-limit,limit))
             angle = float(np.arcsin(clipped_fx/tail))
         elif p.group == 'L':
             tail = float(np.clip(requested_fx,0.,4.)); angle=np.pi/2; clipped_fx=tail
@@ -101,7 +106,8 @@ class PitchController(ResponseController):
             allocation_residual=float(np.linalg.norm(result.fun)),nfev=int(result.nfev),
             tail_target_N=tail,desired_angle_rad=angle,reference=np.r_[rp,rv,ra],
             desired_rotation=desired_R,desired_wdot_radps2=wdot,requested_tail_x_N=requested_fx,
-            clipped_tail_x_N=clipped_fx,tail_direction_saturated=bool(abs(requested_fx-clipped_fx)>1e-8),
+            direction_request_x_N=direction_fx,tail_angle_preview_s=preview_s,
+            clipped_tail_x_N=clipped_fx,tail_direction_saturated=bool(abs(direction_fx-clipped_fx)>1e-8),
             desired_force_world_N=force,response_horizon_s=horizon,predicted_mid_state=mid,
             predicted_end_state=end,predictor_driver_request=held_driver,**prediction)
 

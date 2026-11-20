@@ -1,0 +1,40 @@
+{
+  "source": "runs/pitch_angle_preview_v1/fixed_1ms",
+  "physics_dt_s": 0.001,
+  "passed": true,
+  "position_error_m": 0.13093419963306996,
+  "attitude_error_deg": 1.0629728527956455,
+  "energy_J": 2062.999769850856,
+  "peak_power_W": 202.62203122379728,
+  "pitch_window_energy_J": 1364.6019865686858,
+  "tail_impulse_pitch_window_Ns": 27.15916884489706,
+  "mean_tail_N": 3.879881263556723,
+  "peak_tail_N": 3.9999999999999547,
+  "schedule_error_N": 1.7763568394002505e-15,
+  "direction_clipped_s": 0.0,
+  "force_tracking_rms_N": 0.33450211613335473,
+  "max_command_to_actual_angle_gap_deg": 21.889092062009468,
+  "first_position_failure_s": null,
+  "peak_actual_angle_deg": 45.16021694292096,
+  "peak_pitch_window_pos_m": 0.13093419963306996,
+  "allocation_failures": 0,
+  "governed_steps": 0,
+  "driver_clipped_steps": 0,
+  "failed_gates": [],
+  "peak_error_time_s": 5.746,
+  "peak_hinge_rate_deg_s": 59.813603125808775,
+  "crossing": null,
+  "reversal": {
+    "min_angle_deg": -26.777307260602065,
+    "max_angle_deg": 38.401139992679056,
+    "angular_travel_deg": 65.17844725328112,
+    "force_rms_N": 0.6473723521650385,
+    "impulse_Ns": 5.9999999994000826
+  },
+  "preview": {
+    "mean_horizon_s": 0.08333333333333331,
+    "max_horizon_s": 0.08333333333333333,
+    "time_at_cap_s": 0.0,
+    "max_feedforward_force_N": 0.38169209038849683
+  }
+}
