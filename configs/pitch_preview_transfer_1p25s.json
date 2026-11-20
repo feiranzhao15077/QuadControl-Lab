@@ -1,0 +1,11 @@
+{
+  "study_id": "pitch_preview_transfer_1p25s_v1",
+  "date": "2026-11-20",
+  "source_case": "runs/pitch_preview_matched_v1/fixed_matched_1ms",
+  "central_reversal_s": [4.0, 5.25],
+  "policies": ["fixed_matched", "gap"],
+  "steps_s": [0.001, 0.0005],
+  "conditions": "Change only the time at which the central pitch reference reaches -10 degrees (5.5 to 5.25 s) and its preview reference window. All other reference knots stay fixed, so the following -10 degree hold lasts 0.25 s longer. Use the original fixed horizon and the original gap rule including its quarter-duration cap, now 0.3125 s. No matching to the new mean, retuning or change to actuator authority.",
+  "budget": "Four new 12 s Python closed-loop trials, one at each policy and integration step, keeping unsuccessful trajectories and the original abort conditions.",
+  "endpoints": "All original gates, whole-flight peak displacement and its time, position at the reversal midpoint, end and 0.5 s later, first position crossing if any, reversal force RMS, tail impulse, commanded horizon and time at its cap. Record electrical power, energy and attitude. Compare outcomes and peaks with the 1.5 s reference and test step convergence for both policies."
+}

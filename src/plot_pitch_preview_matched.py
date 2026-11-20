@@ -10,6 +10,10 @@ def main():
         raise ValueError("Incomplete flight batch")
     new = casepath(RUN/"fixed_matched", .001)
     old = casepath(ROOT/read(SPEC)["reference"], .001)
+    plot_pair(new, old, "相同平均提前量下的原地俯仰换向（1 ms 仿真）", "pitch_preview_matched")
+
+
+def plot_pair(new, old, title, basename):
     plan = read(new/"case_plan.json")
     start, end = plan["preview"]["central_reversal_s"]
     plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
@@ -36,9 +40,9 @@ def main():
         ax.axvspan(start, end, color="#647C85", alpha=.12, zorder=-1)
         ax.grid(axis="y", alpha=.2)
         ax.spines[["top","right"]].set_visible(False)
-    fig.suptitle("相同平均提前量下的原地俯仰换向（1 ms 仿真）")
+    fig.suptitle(title)
     for ext in ("png", "pdf"):
-        fig.savefig(ROOT/f"figures/pitch_preview_matched.{ext}", dpi=160)
+        fig.savefig(ROOT/f"figures/{basename}.{ext}", dpi=160)
     plt.close(fig)
 
 

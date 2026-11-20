@@ -1,5 +1,9 @@
 # 实验与失败记录
 
+## 尾桨提前转向的 1.25 秒换向试验
+
+2026-11-20。沿用上一轮两条规则，把低头 10° 的到达时刻从 5.50 秒提前到 5.25 秒，其余参考节点和 4 N 平台时序相同。新增四次闭环仿真，均完成 12 秒并通过原门槛。固定提前 169.543 ms 全程最大偏移 4.33 cm，按尾角差调整 9.95 cm，后者在低头指令到达后 0.395 秒出现峰值。1 ms 和 0.5 ms 物理步长的判定一致。[协议](../configs/pitch_preview_transfer_1p25s.json) · [实验报告](pitch_preview_transfer_1p25s_report.md) · [四条飞行记录](../runs/pitch_preview_transfer_1p25s_v1/manifest.json)
+
 ## 同一平均提前量下的 1.5 秒原地俯仰换向
 
 2026-11-20。取上轮按尾角差调整组的 1 ms 换向段均值作为常数，固定为 169.54336992059524 ms。新增固定规则的 1 ms 和 0.5 ms 两条 12 秒闭环轨迹，分别配对上一轮相同步长的实时调整轨迹。两组均通过原门槛，最大位置偏移分别为 3.96 cm、7.42 cm。实时调整组在换向中点较贴近原位，换向末端偏移更大。此固定值尚待跨动作检验。[协议](../configs/pitch_preview_matched.json) · [结果报告](pitch_preview_matched_report.md) · [运行记录](../runs/pitch_preview_matched_v1/manifest.json)
