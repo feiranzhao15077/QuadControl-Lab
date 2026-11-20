@@ -1,5 +1,9 @@
 # 实验与失败记录
 
+## 同一 1.25 秒换向的原机与零提前量对照
+
+2026-11-20。普通四旋翼与慢舵机实时尾桨各新增 1 ms、0.5 ms 两条闭环轨迹；配对复用两条固定提前量轨迹。普通四旋翼在初次抬头时越过 20 cm，最终位置和速度也超限。实时尾桨组在中央换向末段越线，最终恢复合格。两种尾桨算法的实际尾推力大小全程逐点相同，最大位置偏移分别为 50.91 和 4.33 cm。完整时间序列与两组失败保留。[预登记](../configs/pitch_attribution_1p25s.json) · [报告](pitch_attribution_1p25s_report.md) · [运行清单](../runs/pitch_attribution_1p25s_v1/manifest.json)
+
 ## 尾桨提前转向的 1.25 秒换向试验
 
 2026-11-20。沿用上一轮两条规则，把低头 10° 的到达时刻从 5.50 秒提前到 5.25 秒，其余参考节点和 4 N 平台时序相同。新增四次闭环仿真，均完成 12 秒并通过原门槛。固定提前 169.543 ms 全程最大偏移 4.33 cm，按尾角差调整 9.95 cm，后者在低头指令到达后 0.395 秒出现峰值。1 ms 和 0.5 ms 物理步长的判定一致。[协议](../configs/pitch_preview_transfer_1p25s.json) · [实验报告](pitch_preview_transfer_1p25s_report.md) · [四条飞行记录](../runs/pitch_preview_transfer_1p25s_v1/manifest.json)

@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "At 1.25 s the transferred fixed 169.543 ms and gap rules both pass at both steps; their peak displacements are 4.33 and 9.95 cm. Next compare the original quad and the same vector-tail craft with zero direction preview against the archived fixed-preview result on this exact maneuver. Report docs/pitch_preview_transfer_1p25s_report.md.",
+  "next_scope": "The 1.25 s original quad, active tail with zero direction preview and fixed 169.543 ms preview peaked at 6.08 m, 50.91 cm and 4.33 cm. All tracked the commanded pitch; only fixed preview passed the position task. Next mirror the pitch sequence (nose down first), keeping timing, thrust, rules and gates frozen to test direction dependence. Report docs/pitch_attribution_1p25s_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",

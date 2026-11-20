@@ -1,0 +1,10 @@
+{
+  "study_id": "pitch_attribution_1p25s_v1",
+  "date": "2026-11-20",
+  "reference": "runs/pitch_preview_transfer_1p25s_v1/fixed_matched",
+  "new_cases": {"quad": "A", "tail_current": "C"},
+  "steps_s": [0.001, 0.0005],
+  "protocol": "Use the archived 12 s position hold, +10 to -10 degree reversal at 4..5.25 s and all original gates. Use each vehicle's original model mass, CG and inertia. Use the same prescribed pitch, controller gains, update rate, motor dynamics and total power cap. Variant A has neither the module nor its actuator force. Variant C retains the slow single-axis hinge and the 4 N plateau; set only direction preview to zero, keeping the common 10 ms allocation predictor. No gain or condition search.",
+  "budget": "Four new deterministic Python trajectories, one per new case at each step, and two archived fixed-preview references. Preserve all outcomes and any early termination.",
+  "endpoints": "Whole-flight maximum displacement, first crossing above 20 cm, location in the maneuver, all gates including maximum full-attitude error during the prescribed motion and final recovery, reversal tail impulse, electrical energy and peak power. Record plant parameters and compare the actual tail-thrust magnitude over the common timeline of the two active cases. Stagewise changes in peak error are conditional configuration contrasts, not an isolated effect of module mass or a percentage of invention credit."
+}

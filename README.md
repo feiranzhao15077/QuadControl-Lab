@@ -1,5 +1,7 @@
 # 尾部辅助旋翼：独立仿真研究
 
+**2026-11-20 · 原机、实时尾桨与提前转向三组对照**　同一 1.25 秒换向，三组均跟上规定姿态。原机最大位置偏移 6.08 m，按当前指令转向的尾桨机为 50.91 cm，同一尾桨提前 169.543 ms 转向后为 4.33 cm。只有提前组通过全程 20 cm 位置门槛。[报告](docs/pitch_attribution_1p25s_report.md) · [实际轨迹](figures/pitch_attribution_1p25s.png)
+
 **2026-11-20 · 尾桨提前转向迁移到 1.25 秒换向**　固定提前 169.543 ms 的最大偏移为 4.33 cm，按尾角差调整为 9.95 cm。两条规则原样迁移，两个步长均通过 20 cm 位置和 2° 姿态等原门槛。[报告](docs/pitch_preview_transfer_1p25s_report.md) · [实际仿真曲线](figures/pitch_preview_transfer_1p25s.png)
 
 **2026-11-20 · 两种尾桨规则按平均提前量配对**　1.5 秒换向中，固定提前 169.543 ms 的最大位置偏移为 3.96 cm，按尾角差实时调整为 7.42 cm。两组均通过原验收，两种物理步长结果一致。固定值来自同一动作。[对照报告](docs/pitch_preview_matched_report.md) · [实际仿真曲线](figures/pitch_preview_matched.png)

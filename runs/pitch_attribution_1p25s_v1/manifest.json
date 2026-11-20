@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "new_flights": {
+    "quad_1ms": {
+      "task_passed": false
+    },
+    "tail_current_1ms": {
+      "task_passed": false
+    },
+    "quad_0p5ms": {
+      "task_passed": false
+    },
+    "tail_current_0p5ms": {
+      "task_passed": false
+    }
+  },
+  "reused": [
+    "runs/pitch_preview_transfer_1p25s_v1/fixed_matched_1ms",
+    "runs/pitch_preview_transfer_1p25s_v1/fixed_matched_0p5ms"
+  ]
+}
