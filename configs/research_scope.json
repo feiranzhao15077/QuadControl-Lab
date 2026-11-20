@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "The 1.25 s original quad, active tail with zero direction preview and fixed 169.543 ms preview peaked at 6.08 m, 50.91 cm and 4.33 cm. All tracked the commanded pitch; only fixed preview passed the position task. Next mirror the pitch sequence (nose down first), keeping timing, thrust, rules and gates frozen to test direction dependence. Report docs/pitch_attribution_1p25s_report.md.",
+  "next_scope": "Both signs of the 1.25 s pitch maneuver passed with the same fixed 169.543 ms preview (4.33 cm). Both signs failed with current-direction control (~51 cm) or the ordinary quad (6.08 m). Next test two successive 1.25 s reversals separated by a short dwell, applying the existing preview to each reversal and retaining the full plant state across the sequence. Report docs/pitch_mirror_1p25s_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",

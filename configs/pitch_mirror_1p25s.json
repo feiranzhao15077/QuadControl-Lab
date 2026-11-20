@@ -1,0 +1,15 @@
+{
+  "study_id": "pitch_mirror_1p25s_v1",
+  "date": "2026-11-20",
+  "source_batch": "runs/pitch_attribution_1p25s_v1",
+  "sources": {
+    "quad": "runs/pitch_attribution_1p25s_v1/quad",
+    "tail_current": "runs/pitch_attribution_1p25s_v1/tail_current",
+    "tail_preview": "runs/pitch_preview_transfer_1p25s_v1/fixed_matched"
+  },
+  "steps_s": [0.001, 0.0005],
+  "reference_knots_s_deg": [[0,0],[2,0],[3.5,-10],[4,-10],[5.25,10],[7.5,10],[9,0],[12,0]],
+  "protocol": "Negate every angle in the archived prescribed pitch command, retaining every knot time, initial hover, physical tail location and spin, gains, direction rule, mass, thrust schedule, power and acceptance thresholds. Integrate each mirror case from its own physical initial condition. The two original tail policies are current-direction and fixed 0.16954336992059524 s preview. No new tuning.",
+  "budget": "Six new closed-loop flights (three configurations at 1 ms and 0.5 ms), matched to six previously saved nose-up-first trajectories. Preserve both task failure and numerical errors.",
+  "endpoints": "All original joint gates, whole-flight maximum three-dimensional displacement, peak timing, first displacement crossing, full attitude error, final recovery, power and energy. Compare directions within each configuration, including at the end of the reversal. Audit the mirror using the signed pitch references, the signed feedforward force correction, common tail magnitude commands, and physical states before the initial pitch."
+}
