@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "Test the existing fixed 4 N plateau on the 2 s central pitch reversal using the same slow servo and criteria. The frozen 2.777 N plateau passes the 2.5 s reversal and fails position at 2 s. The 2-4 N demand policy fails position already at 2.5 s. Report docs/pitch_reversal_speed_report.md.",
+  "next_scope": "The fixed 4 N plateau now passes the slow-servo 2 s central reversal at both step sizes, with peak displacement 0.09877 m and 2062.05 J per 12 s flight. Next compare a predeclared shorter 4 N window around reversal against this passing baseline, with 2.777 N in the rest of the maneuver, unchanged vectoring and gates. Compare full-flight energy when both policies pass. Report docs/pitch_reversal_speed_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",

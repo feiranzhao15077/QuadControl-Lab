@@ -1,0 +1,15 @@
+{
+  "study_id": "pitch_4n_reversal_v1",
+  "date": "2026-11-20",
+  "high_reference": "runs/pitch_reserve_v1/high_slow",
+  "comparators_1ms": {
+    "fixed_2p777": "runs/pitch_reversal_speed_v1/fixed_2000ms_reversal_1ms",
+    "demand_2_to_4": "runs/pitch_reversal_speed_v1/demand_2000ms_reversal_1ms"
+  },
+  "central_reversal_s": [4, 6],
+  "physics_steps_s": [0.001, 0.0005],
+  "hypothesis": "The existing 4 N plateau can complete the same 2 s reversal and pass all original gates with the slow servo.",
+  "budget": "One high plateau case, two full-flight integrations regardless of pass/fail. No tuning. The saved 2 s policies supply the comparisons.",
+  "conditions": "Use the archived fixed 4 N slow-servo controller, changing only the reference time of arrival at -10 degrees from 7 to 6 s. Keep shared 300 W budget, 12 s total flight, height, 20 cm position, 2 degree attitude tracking and terminal recovery criteria.",
+  "diagnostics": "Compare common 1 ms trajectories. Report full-flight maximum displacement, energy, peak power and failed gates. For the 4 to 6 s reversal compute actual tail angle range, accumulated angular travel, RMS body-x force residual at controller ticks and tail thrust magnitude impulse. Also record whole pitch-window angle peak, whole-window impulse and peak joint rate. Distinguish diagnostic costs of failed attempts from costs of completing the task."
+}
