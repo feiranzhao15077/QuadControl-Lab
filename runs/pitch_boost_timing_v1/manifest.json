@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "new_flights": [
+    "early_1ms",
+    "late_1ms",
+    "early_0p5ms",
+    "late_0p5ms"
+  ],
+  "matched_pitch_window_impulse": true
+}

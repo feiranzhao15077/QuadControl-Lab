@@ -1,0 +1,12 @@
+{
+  "study_id": "pitch_boost_timing_v1",
+  "date": "2026-11-20",
+  "center_reference": "runs/pitch_boost_window_v1/window_1s",
+  "offsets_s": {"early": -0.25, "late": 0.25},
+  "reversal_s": [4.0, 6.0],
+  "physics_dt_s": [0.001, 0.0005],
+  "impulse_match_absolute_Ns": 0.001,
+  "conditions": "Clone the archived centered 1 s plateau flight, including both 0.4 s ramps. Translate only the two plateau endpoint times. Retain the same 2 s maneuver, known slow servo, total power cap, main and tail control allocation and acceptance gates.",
+  "endpoints": "Primary: whole-flight peak displacement and signed margin to 20 cm. Compare actual scalar tail impulse over the 2-9 s pitch window and separately over the 4-6 s reversal. Record reversal body-x force tracking RMS, angle travel, 12 s electrical energy, peak power, complete task gates and first position failure. The full-window scalar impulse equivalence tolerance does not apply to the shorter reversal window.",
+  "budget": "Run early and late at 1 ms and 0.5 ms regardless of outcomes; reuse the archived center flight at each step. No additional tuning or offsets."
+}

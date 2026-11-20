@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "The tested centered 1 s, 2 s and 3 s plateaus all pass the slow-servo 2 s pitch reversal. The 1 s plateau with two 0.4 s ramps also passes at 0.5 ms and uses 8.40% less whole-flight energy than the passing 6.2 s plateau. Next shift the same 1 s pulse earlier or later by 0.25 s and measure impulse, force tracking and gate margins at fixed reference motion. Report docs/pitch_boost_window_report.md.",
+  "next_scope": "Early, centered and late 1 s boost pulses on the 2 s pitch reversal delivered matched scalar tail impulse over 2-9 s. Peak displacements were 0.14795, 0.09344 and 0.21026 m respectively. The delayed pulse failed only the position gate. Next carry the same 1 s plateau centered on a 1.5 s reversal, and compare with the existing full 4 N plateau policy on that same faster task. Report docs/pitch_boost_window_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
