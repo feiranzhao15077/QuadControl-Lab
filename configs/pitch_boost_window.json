@@ -1,0 +1,13 @@
+{
+  "study_id": "pitch_boost_window_v1",
+  "date": "2026-11-20",
+  "passing_reference": "runs/pitch_4n_reversal_v1/high_slow",
+  "low_reference": "runs/pitch_reversal_speed_v1/fixed_2000ms_reversal",
+  "central_reversal_s": [4, 6],
+  "plateau_widths_s": [1.0, 2.0, 3.0],
+  "ramp_s": 0.4,
+  "plateau_N": 4.0,
+  "schedule": "Center each constant 4 N command plateau on 5 s. Quintic transitions from/to the archived 2.777133714161266 N level occupy another 0.4 s on each side. Preserve the old 2 N entry/exit, the outer 0.4 s ramps, start/stop, tail angle allocation, known slow servo, controller gains, 300 W cap, flight duration and all gates.",
+  "budget": "Three 1 ms runs. Confirm the lowest whole-flight energy passing window at 0.5 ms plus the longest failed shorter window if one exists. If all windows fail, confirm the longest one. Reuse archived 6.2 s plateau and no-boost flights. No retuning.",
+  "endpoints": "Report pass/fail for all gates, peak position displacement, attitude tracking, energy, peak power and impulse. Compare whole-flight energy with the passing 6.2 s plateau at matching physics step only for passed windows. Record central reversal actual tail angular travel and fore-aft force RMS error. Findings concern sampled windows at a fixed center."
+}
