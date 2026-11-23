@@ -1,0 +1,434 @@
+{
+  "study_id": "pitch_double_reversal_v1",
+  "date": "2026-11-20",
+  "source": "runs/full_inversion_baseline_v1",
+  "frozen_commit": "948838592fca0b662c86030dfa5d48f460945ab9",
+  "requirements": "User confirmed single aft rotor and single fore/aft real-time vectoring; simulation only. All numerical servo and task settings below are research hypotheses, not measured hardware.",
+  "model": "Centered tilt-module COM, fixed extension/fold state, axisymmetric module inertia rotating about body+y; full body/hinge angular momentum coupling, all five spin momenta, fixed main axes, inherited motor speed lag and aerodynamic coefficients. No airframe drag, wake interference, offset pivot COM, collision, sensor errors or battery identification.",
+  "module": {
+    "transverse_inertia_kgm2": 2e-05,
+    "axial_inertia_kgm2": 1e-05
+  },
+  "servo": {
+    "angle_limit_deg": 90,
+    "command_limit_deg": 80,
+    "rate_command_degps": 48.0,
+    "no_load_degps": 80.0,
+    "stall_torque_Nm": 0.08,
+    "angle_gain_per_s": 12,
+    "velocity_gain_per_s": 35,
+    "damping_Nms": 0.0001,
+    "efficiency": 0.6,
+    "idle_W": 1,
+    "stall_holding_W": 4
+  },
+  "power": {
+    "common_cap_W": 300,
+    "main_command_cap_N": 20,
+    "note": "Positive mechanical rotor/servo work divided by efficiency plus assumed servo idle/holding losses, no regeneration. Rotor ledger now also includes body/axis coupling work. Per-RK-stage power governor, not certified continuous battery limit."
+  },
+  "task": {
+    "altitude_m": 3,
+    "start_s": 2,
+    "move_duration_s": 3,
+    "distance_m": 0,
+    "end_s": 12,
+    "control_dt_s": 0.01,
+    "physics_dt_s": 0.001,
+    "tail_bias_N": 2,
+    "spinup_start_s": 0.2,
+    "spinup_end_s": 1.2,
+    "spindown_start_s": 10,
+    "spindown_end_s": 11,
+    "trajectory": "quintic rest-to-rest forward translation, followed by rest; preparation and tail shutdown included"
+  },
+  "controller": {
+    "position_gain": 4,
+    "velocity_gain": 3.2,
+    "attitude_gain": 64,
+    "rate_gain": 16,
+    "reference_rate_filter_s": 0.04,
+    "acceleration_limit_mps2": 3,
+    "allocation_max_nfev": 15,
+    "note": "Common geometric position/attitude feedback and four-main motor predictive least-squares allocation. Tail targets use a declared heuristic; no optimality or novel-algorithm claim."
+  },
+  "acceptance": {
+    "max_position_error_m": 0.2,
+    "max_altitude_error_m": 0.1,
+    "last_window_s": 0.5,
+    "final_position_error_m": 0.05,
+    "final_speed_mps": 0.05,
+    "final_tilt_deg": 2,
+    "final_rate_radps": 0.1,
+    "common_max_tilt_deg": 30,
+    "near_level_max_tilt_deg": 5,
+    "dt_position_m": 0.01,
+    "dt_attitude_deg": 0.1,
+    "dt_rate_radps": 0.05,
+    "dt_energy_relative": 0.005
+  },
+  "budget": "Three new physical trajectories at each of two integration steps. Retain outcomes of failed tasks and numerical failures. No tuning or dwell sweep.",
+  "groups": {
+    "A": "original four rotors, body tilt permitted",
+    "B": "nominal added assembly, tail off, tilt mechanically locked0deg",
+    "L": "same added assembly, powered tail mechanically locked+90deg, body tilt permitted",
+    "C": "same added assembly, active single-axis tail; body tilt permitted for residual force"
+  },
+  "metrics": "Common task success is separate from5deg near-level property. Compare peak body tilt only among same-task completions, all preparation/recovery energy counted; C-L tests real-time direction effect under this heuristic, C-B actuator effect, C-A net platform tradeoff. No global superiority inference.",
+  "servo_response": {
+    "study_id": "servo_response_v1",
+    "date": "2026-11-14",
+    "base_plan": "configs/single_axis_dynamic_plan.json",
+    "scope": "Account for finite tail thrust/tilt response in body-force compensation, without changing task, physical parameters, gains, caps,2N tail schedule or acceptance. Keep all preceding failures.",
+    "horizon_s": 0.01,
+    "prediction_dt_s": 0.001,
+    "prediction": "Hold previous main-driver request plus new tail speed/angle request through the unchanged coupled plant for10ms, including actuator/power limiting. Use predicted end tail force for the body attitude target; use predicted midpoint hinge angle/rate for main-motor allocation. Main allocation still freezes current body rate. One prediction pass, no converged joint optimization, no access to future actual states.",
+    "compensation": "Tail command remains the attitude-priority geometric target. Body pose compensates the predicted available tail vector, not the eventual commanded vector. Physical servo states are never overwritten by predicted states.",
+    "ablation": "Slow C with0ms lookahead uses current actual tail speed/angle and current hinge state in main allocation; otherwise identical response-compensation rule. This separates direct body compensation from incremental short-horizon prediction.",
+    "cases": [
+      {
+        "name": "L",
+        "group": "L",
+        "slow": false,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "C",
+        "group": "C",
+        "slow": false,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "C_slow",
+        "group": "C",
+        "slow": true,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "C_slow_current",
+        "group": "C",
+        "slow": true,
+        "horizon_s": 0.0
+      }
+    ],
+    "budget": "Exactly4 first-pass1ms flights. Each common-task pass gets one0.5ms verification, individually, at most8 new physical flights. No gain tuning, horizon search or retries. A/B delegate to the unchanged legacy controller and reuse validated references.",
+    "preflight": "Hash-match old physical and controller modules and parameters. Check known-tail pose force identity and zero-tail limit, commanded steady trim through predictor, finite cold motor response, nominal/slow bounded tilt step, and0ms identity. Do not repeat previous conservation tests.",
+    "interpretation": "Distinguish task recovery, low-tilt property, energy and path tradeoffs. Do not label direct compensation benefit as a proven predictive-control advantage. No real-time onboard computation or hardware validation claim."
+  },
+  "response_horizon_s": 0.01,
+  "pitch_study": {
+    "study_id": "stationary_pitch_v1",
+    "date": "2026-11-15",
+    "user_choice": "Hold position as closely as possible while pitching fore/aft. Exact amplitude/times/tolerances below are research assumptions, not user hardware requirements.",
+    "task_changes": {
+      "distance_m": 0,
+      "end_s": 12,
+      "spindown_start_s": 10,
+      "spindown_end_s": 11
+    },
+    "pitch_knots_s_deg": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3.5,
+        10
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        5.25,
+        -10
+      ],
+      [
+        5.75,
+        -10
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        7.5,
+        10
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        12,
+        0
+      ]
+    ],
+    "pitch_window_s": [
+      2,
+      9
+    ],
+    "max_attitude_tracking_error_deg": 2,
+    "allocation": "During pitch window: prescribed pitch with roll from lateral/vertical feedback; tail commanded to world-x force residual at current attitude with altitude priority. Main allocation tracks world vertical force and3 angular accelerations. After9s and before2s use prior response controller for preparation/recovery. Prediction uses midpoint hinge state only during prescribed pitch; cannot alter requested body pitch to cover missing tail force.",
+    "cases": [
+      {
+        "name": "A",
+        "group": "A",
+        "slow": false,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "B",
+        "group": "B",
+        "slow": false,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "L",
+        "group": "L",
+        "slow": false,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "C",
+        "group": "C",
+        "slow": false,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "C_current",
+        "group": "C",
+        "slow": false,
+        "horizon_s": 0.0
+      },
+      {
+        "name": "C_slow",
+        "group": "C",
+        "slow": true,
+        "horizon_s": 0.01
+      }
+    ],
+    "acceptance": "Prior common position0.20m/height0.10m/tilt30deg and final-window gates, plus full attitude error<=2deg relative to pure prescribed pitch in2..9s. Final recovery3s is counted. The old5deg near-level property is not a gate for deliberate10deg pitch.",
+    "budget": "6 first1ms flights. Each NEW combined-task pass gets one0.5ms check, max12 flights. No gain/rate/timing search, failed cases retained without retries. Algebra screening45 static cases is not a flight count.",
+    "static": {
+      "angles_deg": [
+        -20,
+        -15,
+        -10,
+        -5,
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "variants": [
+        "A",
+        "B",
+        "L",
+        "C2",
+        "C4"
+      ]
+    },
+    "limits": "Same physical model, gains, mass,2N C bias and300W. Parameters matched including slow model; mismatch is not retested in this task. Exact state, no airframe drag/wake/noise/delay. A/B/L failure under this declared controller is not a global finite-time impossibility proof."
+  },
+  "reserve": {
+    "study": "pitch_reserve_v1",
+    "date": "2026-11-19",
+    "source": "runs/stationary_pitch_v2",
+    "baseline_samples": {
+      "nominal": "C",
+      "slow": "C_slow",
+      "nominal_current": "C_current"
+    },
+    "base_N": 2.0,
+    "cap_N": 4.0,
+    "preferred_angle_deg": 35.0,
+    "transition_s": 0.4,
+    "policy": "During 2..9 s a quintic envelope raises the cap from 2 to 4 N and lowers it before recovery. High commands the entire available cap. Demand commands the smallest allowed magnitude that can deliver requested body-x force at or below 35 degrees, clamped between the floor and instantaneous cap. Actual direction still uses the common 80 degree command limit. Identical 2 N bias in preparation and recovery.",
+    "cases": [
+      {
+        "name": "high_nominal",
+        "law": "high",
+        "slow": false,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "high_slow",
+        "law": "high",
+        "slow": true,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "demand_nominal",
+        "law": "demand",
+        "slow": false,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "demand_slow",
+        "law": "demand",
+        "slow": true,
+        "horizon_s": 0.01
+      },
+      {
+        "name": "demand_slow_current",
+        "law": "demand",
+        "slow": true,
+        "horizon_s": 0.0
+      }
+    ],
+    "budget": "Five first-pass 1 ms simulations, then one 0.5 ms check for each joint-task pass. Maximum ten new trajectories. Archived fixed-2 N comparisons. No tuning based on results.",
+    "endpoints": "Inherited full 12 s position and recovery tests and 2..9 s full attitude tracking. Compare full electrical energy only between joint-task passes. Report delivered tail impulse, demand clipping, servo tracking and physical power interventions."
+  },
+  "case": {
+    "name": "high_slow",
+    "law": "high",
+    "slow": false,
+    "horizon_s": 0.01
+  },
+  "experiment": {
+    "study_id": "pitch_boost_1p5s_v1",
+    "date": "2026-11-20",
+    "timing_parents": {
+      "short": "runs/pitch_boost_timing_v1/early",
+      "long": "runs/pitch_4n_reversal_v1/high_slow"
+    },
+    "same_maneuver_reference": "runs/pitch_reversal_speed_v1/fixed_1500ms_reversal_1ms",
+    "central_reversal_s": [
+      4.0,
+      5.5
+    ],
+    "physics_dt_s": [
+      0.001,
+      0.0005
+    ],
+    "protocol": "Move the -10 degree arrival from 6.0 to 5.5 s and hold until 7.5 s, retaining a 12 s flight. Short plateau is centered at 4.75 s (4.25 to 5.25 s), preserving its 1 s duration, two 0.4 s quintic ramps and 2.777 N background. This reproduces the archived early pulse at identical simulation times on the faster maneuver. Long plateau remains 4 N from 2.4 to 8.6 s. Retain the same slow servo, vector-angle allocator, main allocation, 300 W cap and all gates.",
+    "endpoints": "Compare joint pass/fail, whole-flight peak position, maximum pitch-window attitude error, first limit crossing, recovery, full electrical energy and peak power. Compare delivered impulse, fore-aft force RMS error and angular travel over 4.0-5.5 s. Give same-task energy savings only if both pass.",
+    "budget": "Two frozen policies, each once at 1 ms and once at 0.5 ms, including failures. Preserve the archived same-maneuver moderate-thrust control for context. No tuning or extra flight durations."
+  },
+  "speed_test": {
+    "policy": "long",
+    "duration_s": 1.5
+  },
+  "preview": {
+    "study_id": "pitch_angle_preview_v1",
+    "date": "2026-11-20",
+    "baseline": "runs/pitch_boost_1p5s_v1/long",
+    "central_reversal_s": [
+      4.0,
+      5.25
+    ],
+    "policies": [
+      "zero",
+      "fixed",
+      "gap"
+    ],
+    "horizon_cap_fraction_of_reversal": 0.25,
+    "rule": "Only the tail direction command receives a change in gravity trim force: -mg [sin(theta_ref(t+h))-sin(theta_ref(t))]. Clamp both reference times to the central reversal so other pitch segments contribute no advance. Add this change to the unadvanced feedback request, then apply the original geometric bounds and allocator. Gravity trim assumes upright pure pitch. The body reference stays at t. Use only prescribed future reference, current state and known model constants.",
+    "horizon_rule": "zero: h=0. fixed: h=1/angle_gain_per_s. gap: add the absolute difference between the current unadvanced, clipped direction command and measured hinge angle, divided by the nominal commanded hinge speed. Cap h at one quarter of the reversal duration. This cap and the gap rule are research assumptions.",
+    "budget": "Three first-pass 1 ms flights, including zero-preview replay against the archived 4 N baseline. Refine both nonzero rules at 0.5 ms regardless of outcome. Reuse archived half-step for the unmodified baseline. No tuning.",
+    "endpoints": "Whole-flight maximum displacement and all existing task gates. Compute reversal force RMS against the raw current force demand (not preview-adjusted demand), impulse, actual hinge travel, first position crossing, attitude error, electrical energy and peak power. Compare two passing policies for same-task energy. Record full states, commands and both requests. Zero replay must reproduce the archived trajectory.",
+    "matched_horizon_s": 0.16954336992059524
+  },
+  "preview_policy": "fixed_matched",
+  "paired_experiment": {
+    "study_id": "pitch_preview_matched_v1",
+    "date": "2026-11-20",
+    "reference": "runs/pitch_angle_preview_v1/gap",
+    "matched_horizon_s": 0.16954336992059524,
+    "matching_rule": "Freeze the arithmetic mean of the 1 ms reference's logged horizon over control ticks 4.0 <= t < 5.5 s. Use this single constant for both physics step sizes wherever the previous rule allows preview. Clamp the reference lookup to the same central reversal as before.",
+    "budget": "Two new closed-loop Python flights with fixed_matched at 1 ms and 0.5 ms. Pair each with the previous gap trajectory at the same step size. No search or refitting.",
+    "endpoints": "Primary: all original task gates and maximum 3D distance from station over the entire flight. Secondary: RMS forward force tracking error over the reversal, attitude error, electrical energy, power, impulse and peak timing. The fixed constant was derived from this same maneuver.",
+    "time_diagnostic": "First sampled time at which the absolute difference in distances from station exceeds 0.01 m (descriptive threshold). Also report both distances at reversal start, midpoint, end and 0.5 s after the end."
+  },
+  "transfer": {
+    "study_id": "pitch_preview_transfer_1p25s_v1",
+    "date": "2026-11-20",
+    "source_case": "runs/pitch_preview_matched_v1/fixed_matched_1ms",
+    "central_reversal_s": [
+      4.0,
+      5.25
+    ],
+    "policies": [
+      "fixed_matched",
+      "gap"
+    ],
+    "steps_s": [
+      0.001,
+      0.0005
+    ],
+    "conditions": "Change only the time at which the central pitch reference reaches -10 degrees (5.5 to 5.25 s) and its preview reference window. All other reference knots stay fixed, so the following -10 degree hold lasts 0.25 s longer. Use the original fixed horizon and the original gap rule including its quarter-duration cap, now 0.3125 s. No matching to the new mean, retuning or change to actuator authority.",
+    "budget": "Four new 12 s Python closed-loop trials, one at each policy and integration step, keeping unsuccessful trajectories and the original abort conditions.",
+    "endpoints": "All original gates, whole-flight peak displacement and its time, position at the reversal midpoint, end and 0.5 s later, first position crossing if any, reversal force RMS, tail impulse, commanded horizon and time at its cap. Record electrical power, energy and attitude. Compare outcomes and peaks with the 1.5 s reference and test step convergence for both policies."
+  },
+  "sequence": {
+    "study_id": "pitch_double_reversal_v1",
+    "date": "2026-11-20",
+    "prior_mirror_batch": "runs/pitch_mirror_1p25s_v1",
+    "steps_s": [
+      0.001,
+      0.0005
+    ],
+    "reference_knots_s_deg": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3.5,
+        10
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        5.25,
+        -10
+      ],
+      [
+        5.75,
+        -10
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        7.5,
+        10
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        12,
+        0
+      ]
+    ],
+    "reversals_s": [
+      [
+        4,
+        5.25
+      ],
+      [
+        5.75,
+        7
+      ]
+    ],
+    "dwell_s": 0.5,
+    "protocol": "Fly a single closed-loop sequence from hover with all plant and controller states carried forward. Hold each extreme for 0.5 s after each 1.25 s reversal. For the fixed-preview group apply the archived 169.543 ms reference correction to both reversals. The ordinary quad and the zero-preview tail retain their archived control laws. All groups keep the same vehicle, mass, tail thrust schedule, controller gains, update rate and acceptance gates as their single-reversal references.",
+    "endpoints": "Whole-flight and within-turn peak 3D displacement, peak within each turn plus the following 0.5 s dwell, peak times, residual position, velocity, hinge and motor states at turn two entry, and the original final recovery, attitude and power gates. Pair the second turn with the archived down-first single turn on the same relative time window. Record distance from the original station and signed fore/aft coordinates without re-zeroing at the second turn.",
+    "budget": "Three new physical trajectories at each of two integration steps. Retain outcomes of failed tasks and numerical failures. No tuning or dwell sweep."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "study_id": "pitch_servo_mismatch_v1",
+  "date": "2026-11-23",
+  "reference": "runs/pitch_double_reversal_v1/tail_preview",
+  "steps_s": [0.001, 0.0005],
+  "cases": {
+    "slow10": {"physical_scale": 0.9, "controller_scale": 1.0},
+    "slow20": {"physical_scale": 0.8, "controller_scale": 1.0},
+    "slow30": {"physical_scale": 0.7, "controller_scale": 1.0},
+    "slow20_known": {"physical_scale": 0.8, "controller_scale": 0.8}
+  },
+  "protocol": "Scale only the hinge commanded-rate parameter and no-load speed (reference 60 and 100 deg/s). Freeze the angle and velocity gains, stall torque, power, mass, thrust schedule, reference, 169.543 ms preview and all gates. Build independent physical and controller models. Feedback still uses the actual simulated current state. The paired known-20% case changes only the controller model of the same plant, with no retuning of the timing policy.",
+  "endpoints": "Whole-flight 3D peak displacement and gates, peak during each reversal and next 0.5 s hold, velocity and position at the second reversal entry, first crossing, actual hinge peak speed, electrical energy and peak power. Compare nominal plus three physical speed losses without assuming monotonicity or estimating a continuous cutoff. At 20% loss compare unknown and known rates for this fixed policy.",
+  "budget": "Eight new deterministic Python flights: four conditions at each step. Retain the two previously archived matched reference flights. Record late recovery, failures, physical and forecast parameters, states and controls."
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\single_axis_dynamic.py", line 244, in flight
+    x, record = p.step(x, driver, angle, dt)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Quadcontrol\research\tail_auxiliary_rotor\src\single_axis_model.py", line 199, in step
+    raise RuntimeError('hinge exceeds declared speed envelope')
+RuntimeError: hinge exceeds declared speed envelope

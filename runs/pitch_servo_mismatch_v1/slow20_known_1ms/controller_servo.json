@@ -1,0 +1,13 @@
+{
+  "angle_limit_deg": 90,
+  "command_limit_deg": 80,
+  "rate_command_degps": 48.0,
+  "no_load_degps": 80.0,
+  "stall_torque_Nm": 0.08,
+  "angle_gain_per_s": 12,
+  "velocity_gain_per_s": 35,
+  "damping_Nms": 0.0001,
+  "efficiency": 0.6,
+  "idle_W": 1,
+  "stall_holding_W": 4
+}
