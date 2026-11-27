@@ -1,0 +1,15 @@
+{
+  "prefix_max_abs": 0.0,
+  "thrust_schedule_max_N": 0.0,
+  "preview_max_s": 0.0,
+  "force_identity_max_N": 0.0,
+  "common_end_s": 12.0,
+  "common_peak_m": {
+    "fixed": 0.05686832601438764,
+    "brake": 0.05686832601438764
+  },
+  "active_ticks": 0,
+  "active_time_s": 0.0,
+  "max_extra_backward_request_N": 0.0,
+  "first_correction": null
+}

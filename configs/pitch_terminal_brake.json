@@ -1,0 +1,20 @@
+{
+  "study_id": "pitch_terminal_brake_v1",
+  "date": "2026-11-27",
+  "baselines": {
+    "nominal": "runs/pitch_rate_scaled_preview_v1/nominal",
+    "slow15": "runs/pitch_heldout_slow15_v1/candidate"
+  },
+  "earlier_fixed": {
+    "nominal": "runs/pitch_double_reversal_v1/tail_preview",
+    "slow15": "runs/pitch_heldout_slow15_v1/original"
+  },
+  "steps_s": [0.001, 0.0005],
+  "active_window_s": [5.75, 7.5],
+  "target_angle_deg": -60,
+  "ramp_from_limit_fraction": 0.8,
+  "assumptions": "For the forward boundary only, estimate waiting time by measured positive angular travel to -60 deg divided by the controller's nominal rate, coasting at current forward speed. Estimate subsequent braking at the positive hold pitch, constant height, current scheduled tail magnitude and target hinge angle. Neglect drag, angle acceleration, and the transient change in forward speed in this trigger estimate only. Simulated plant still evolves all dynamics. -60 degrees and the 80% onset are one uncalibrated research choice.",
+  "protocol": "For positive forward velocity within the second reversal and its following hold, blend the old body-x request down toward the target-angle force as predicted stop x moves from 80% to 100% of the path limit. Never weaken an existing stronger backward request. Use the original 188.382 ms preview, thrust schedule, control allocation, simulated servo power/torque limits and acceptance gates. Both simulated plants use the same controller model; only physical hinge speed differs between nominal and slow15. Use prior 169.543 ms flights for context.",
+  "endpoints": "All original gates over 12 s, first 3D boundary crossing, peak distance and time, longitudinal state at t=7 s, commanded and actual hinge response, and step convergence. Compare partial flights only on common time support. Credit a rescue only if both steps pass all gates.",
+  "budget": "Four new deterministic closed-loop flight attempts, two speeds at two physics steps. Preserve failures. Freeze before running, no fit or sweep."
+}

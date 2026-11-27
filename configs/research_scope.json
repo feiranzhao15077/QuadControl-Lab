@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "At 15% lower physical servo speed both frozen horizons fail. At turn-two exit the longer horizon leaves 3.76 cm of forward room and 0.614 m/s forward speed; even an ideal 4 N rearward force requires 5.06 cm to stop in the subsequent pitch hold. Next examine earlier terminal braking within the original thrust, pose and timing limits, with the two archived fixed rules as comparators. Report docs/pitch_heldout_slow15_report.md.",
+  "next_scope": "At 15% lower physical servo speed the stop-position guard changes the angle request by up to 27.78 degrees after 6.51 s. The old negative rate target was already near its limit from 6.05 s; actual angle differences during intervention stay below 0.000008 degrees. Next test whether prepositioning the hinge during the inter-turn dwell can improve the second turn while preserving first-turn and whole-task gates, at the same physical rates, tail thrust and maneuver timing. Report docs/pitch_terminal_brake_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",

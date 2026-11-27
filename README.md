@@ -1,5 +1,7 @@
 # 尾部辅助旋翼：独立仿真研究
 
+**2026-11-27 · 第二次换向的提前制动**　慢 15% 时，旧控制器自 6.05 s 已接近向后转速指令上限。新规则从 6.51 s 介入，最多改变角度指令 27.78°，期间实际尾桨角度差小于 0.000008°，两组仍在 7.060 s 越过 20 cm。名义速度组均通过。[试验报告](docs/pitch_terminal_brake_report.md) · [仿真轨迹](figures/pitch_terminal_brake.png)
+
 **2026-11-27 · 固定提前量迁移到慢 15% 的舵机**　169.543 和 188.382 ms 均位置失败。较长提前量将第 7 秒偏移降到 16.24 cm，但余下前向距离只有 3.76 cm，按模型乐观上界刹停至少需要 5.06 cm。仿真在第 7.060 秒越线。[报告](docs/pitch_heldout_slow15_report.md) · [仿真位置和速度](figures/pitch_heldout_slow15.png)
 
 **2026-11-27 · 延长提前量通过慢 10% 的连续换向**　两次 1.25 秒换向都改用 188.382 ms 提前量，慢 10% 组的最大偏移从 54.84 cm 降至 10.59 cm；原速度组从 4.81 cm 增至 5.69 cm，仍通过全部门槛。两种步长结果一致。[实验报告](docs/pitch_rate_scaled_preview_report.md) · [配对曲线](figures/pitch_rate_scaled_preview.png)

@@ -1,0 +1,28 @@
+{
+  "status": "completed",
+  "new_flights": {
+    "slow15_1ms": {
+      "task_passed": false
+    },
+    "nominal_1ms": {
+      "task_passed": true
+    },
+    "nominal_0p5ms": {
+      "task_passed": true
+    },
+    "slow15_0p5ms": {
+      "task_passed": false
+    }
+  },
+  "reused": [
+    "runs/pitch_double_reversal_v1/tail_preview_1ms",
+    "runs/pitch_rate_scaled_preview_v1/nominal_1ms",
+    "runs/pitch_double_reversal_v1/tail_preview_0p5ms",
+    "runs/pitch_rate_scaled_preview_v1/nominal_0p5ms",
+    "runs/pitch_heldout_slow15_v1/original_1ms",
+    "runs/pitch_heldout_slow15_v1/candidate_1ms",
+    "runs/pitch_heldout_slow15_v1/original_0p5ms",
+    "runs/pitch_heldout_slow15_v1/candidate_0p5ms"
+  ],
+  "refinement_consistent": true
+}

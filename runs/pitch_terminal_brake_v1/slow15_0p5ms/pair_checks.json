@@ -1,0 +1,23 @@
+{
+  "prefix_max_abs": 0.0,
+  "thrust_schedule_max_N": 0.0,
+  "preview_max_s": 0.0,
+  "force_identity_max_N": 4.440892098500626e-16,
+  "common_end_s": 12.0,
+  "common_peak_m": {
+    "fixed": 1.572557554888554,
+    "brake": 1.5725571924302677
+  },
+  "active_ticks": 25,
+  "active_time_s": 0.25,
+  "max_extra_backward_request_N": 1.3316417006007888,
+  "first_correction": {
+    "time_s": 6.51,
+    "x_m": -0.03596510448743482,
+    "vx_mps": 0.18607307045422475,
+    "measured_deg": 1.857954508110531,
+    "requested_deg": -32.252147074830006,
+    "predicted_stop_x_m": 0.16703887401872441,
+    "estimate_decel_mps2": 1.5499699954195838
+  }
+}
