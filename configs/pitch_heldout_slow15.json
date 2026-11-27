@@ -1,0 +1,13 @@
+{
+  "study_id": "pitch_heldout_slow15_v1",
+  "date": "2026-11-27",
+  "sources": {
+    "original": "runs/pitch_servo_mismatch_v1/slow10",
+    "candidate": "runs/pitch_rate_scaled_preview_v1/slow10"
+  },
+  "steps_s": [0.001, 0.0005],
+  "physical_rate_fraction": 0.85,
+  "protocol": "Use the two previously archived controller plans without changes, including their original 169.543 ms and 188.382 ms fixed horizons. Forecast rates remain 60/100 deg/s. Scale only the actual commanded and no-load hinge speed parameters to 51/85 deg/s. Replay the same two 1.25 s turns with 0.5 s dwell and common 4 N tail schedule. No selection or recalculation of the horizons on this condition.",
+  "endpoints": "All original gates, maximum distance from the station, time of first crossing, terminal recovery, position and signed forward speed at 7 s, maximum after 7 s. Compare the slow-15% pair and reuse the slow-10% reference pair for context. A positive transfer requires all original gates on the held-out condition.",
+  "budget": "Four new Python flights, two fixed horizons at two physics steps. Preserve unsuccessful and aborted trajectories. No retries for a task failure and no additional rate or horizon search."
+}

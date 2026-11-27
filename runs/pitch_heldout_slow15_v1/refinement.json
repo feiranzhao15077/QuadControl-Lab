@@ -1,0 +1,18 @@
+{
+  "original": {
+    "position_m": 3.4615517823225284e-10,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 9.312968557143134e-09,
+    "energy_relative": 1.6731315930728406e-10,
+    "passed": true,
+    "same_gates": true
+  },
+  "candidate": {
+    "position_m": 1.0436048062298395e-09,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 7.796093486153027e-09,
+    "energy_relative": 5.992343721911058e-10,
+    "passed": true,
+    "same_gates": true
+  }
+}

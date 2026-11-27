@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "The fixed 188.382 ms horizon passes the double reversal with 10.59 cm peak at 10% slower hinge speed and 5.69 cm at nominal speed. The original horizon gives 54.84 cm (fail) and 4.81 cm (pass), respectively. Next compare both frozen horizons at 15% lower physical speed, retaining the nominal controller model and task. Report docs/pitch_rate_scaled_preview_report.md.",
+  "next_scope": "At 15% lower physical servo speed both frozen horizons fail. At turn-two exit the longer horizon leaves 3.76 cm of forward room and 0.614 m/s forward speed; even an ideal 4 N rearward force requires 5.06 cm to stop in the subsequent pitch hold. Next examine earlier terminal braking within the original thrust, pose and timing limits, with the two archived fixed rules as comparators. Report docs/pitch_heldout_slow15_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
