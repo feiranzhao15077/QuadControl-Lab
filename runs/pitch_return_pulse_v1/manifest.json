@@ -1,0 +1,61 @@
+{
+  "status": "completed",
+  "reference_run": "runs/pitch_two_knot_a030_a035_v1",
+  "new_flights": {
+    "slow15_1ms": {
+      "speed": "slow15",
+      "dt_s": 0.001,
+      "reference": "runs/pitch_two_knot_a030_a035_v1/a035_slow15_1ms",
+      "complete": true,
+      "passed": false,
+      "failed_gates": [
+        "path"
+      ],
+      "peak_m": 0.3603760311654941,
+      "abort_reason": null
+    },
+    "nominal_1ms": {
+      "speed": "nominal",
+      "dt_s": 0.001,
+      "reference": "runs/pitch_two_knot_a030_a035_v1/a035_nominal_1ms",
+      "complete": true,
+      "passed": true,
+      "failed_gates": [],
+      "peak_m": 0.11257293672023816,
+      "abort_reason": null
+    },
+    "nominal_0p5ms": {
+      "speed": "nominal",
+      "dt_s": 0.0005,
+      "reference": "runs/pitch_two_knot_a030_a035_v1/a035_nominal_0p5ms",
+      "complete": true,
+      "passed": true,
+      "failed_gates": [],
+      "peak_m": 0.11257293671292984,
+      "abort_reason": null
+    },
+    "slow15_0p5ms": {
+      "speed": "slow15",
+      "dt_s": 0.0005,
+      "reference": "runs/pitch_two_knot_a030_a035_v1/a035_slow15_0p5ms",
+      "complete": true,
+      "passed": false,
+      "failed_gates": [
+        "path"
+      ],
+      "peak_m": 0.3603762839143887,
+      "abort_reason": null
+    }
+  },
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "reference_commit": "3e087fb9e24559aa0b410de7a43dcc09076cef18",
+  "physics_commit": "948838592fca0b662c86030dfa5d48f460945ab9",
+  "analysis_script_sha256": "66cb98d21f4fba5c02cd9ad94b54a6e67bab621220ee9e2788964ae0db6e3bbd",
+  "refinement_consistent": true,
+  "slow15_directional_criterion_met": false
+}

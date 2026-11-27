@@ -1,0 +1,6 @@
+{
+  "prefix_max": 0.0,
+  "schedule_N": 0.0,
+  "horizon_s": 0.0,
+  "command_error_N": 2.220446049250313e-16
+}

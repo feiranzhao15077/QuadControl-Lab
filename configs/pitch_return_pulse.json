@@ -1,0 +1,16 @@
+{
+  "study_id": "pitch_return_pulse_v1",
+  "date": "2026-11-28",
+  "reference_run": "runs/pitch_two_knot_a030_a035_v1",
+  "reference_prefix": "a035",
+  "speeds": ["nominal", "slow15"],
+  "steps_s": [0.001, 0.0005],
+  "user_requirement": "Use the recorded -0.35 N early correction. Test one small smooth forward correction near 7.50-7.75 s in a stationary double pitch reversal. Pair each speed and physics step with its archived trajectory. Retain every outcome and the original gates.",
+  "inherited_early_law": {"knots_s": [5.25, 5.50, 5.90, 6.45, 7.00], "correction_N": [0, -0.35, -0.35, 0, 0]},
+  "inherited_conditions": "The archived plant, body reference, flight-controller model, control clock (10 ms), tail thrust schedule (4 N plateau), fixed preview during both reversals (188.382 ms), original limits and recovery window are paired by speed and physics step. Both controllers assume the nominal servo. The slow plant scales the command and no-load speeds to 85%.",
+  "pulse": {"knots_s": [7.50, 7.62, 7.75], "correction_N": [0, 0.10, 0]},
+  "hypothesis": "Increasing the body-x direction request can make the physical hinge turn forward sooner, reducing the later backward excursion without increasing the preceding forward peak. Use one peak of +0.10 N, the scale of a previous local probe (2.5% of 4 N). It is applied to the direction request before clipping. The 7.62 s peak is a controller tick near the middle of the chosen interval. Join the knots with the existing half-cosine interpolation.",
+  "directional_endpoints_from_s": 7.0,
+  "decision": "For the slow plant at BOTH physics steps, require a smaller magnitude of the subsequent negative x peak and no increase of the preceding positive x peak using unrounded paired results. Report the same endpoints for the nominal plant. A task pass separately requires every original gate, including the whole-flight 3D distance limit of 0.20 m. An incomplete flight cannot support the hypothesis.",
+  "budget": "Four new deterministic Python flights, one per speed and step. Reuse all four baseline trajectories. No amplitude or timing search."
+}
