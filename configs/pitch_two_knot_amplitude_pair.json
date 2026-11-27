@@ -1,0 +1,13 @@
+{
+  "study_id": "pitch_two_knot_amplitude_pair_v1",
+  "date": "2026-11-27",
+  "reference_run": "runs/pitch_two_knot_amplitude_v1",
+  "reference_spec": "configs/pitch_two_knot_amplitude.json",
+  "reference_amplitude_N": -0.15,
+  "candidate_amplitudes_N": {"a020": -0.20, "a025": -0.25},
+  "steps_s": [0.001, 0.0005],
+  "early_window_s": [5.25, 7.0],
+  "protocol": "Keep both old cosine knot times, the 4 N tail schedule, physical versus assumed hinge models, 188.382 ms preview, feedback, allocation and complete maneuver. Only change the common body-x correction plateau from -0.15 N to either specified amplitude. Use the same candidate on both speeds.",
+  "endpoints": "Use all original gates. Compare 3D peak displacement, early minimum signed fore-aft position (5.25-7 s), signed position and forward speed at 7 s, maximum forward position from 7 s, and minimum signed position after that forward maximum. Record crossing direction/time and final-window speed. Summarize which gates still fail independently from changes in peak. Compare shared time if an attempt stops early.",
+  "budget": "Two amplitudes, two existing physical speeds, both physics steps: eight new Python flights. No additional tuning. Retain all raw trajectories, controls, success and failure outcomes, archived references and pairing checks."
+}

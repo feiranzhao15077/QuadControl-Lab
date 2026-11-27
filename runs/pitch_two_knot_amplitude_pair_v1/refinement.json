@@ -1,0 +1,34 @@
+{
+  "a020_nominal": {
+    "position_m": 4.718910033772658e-11,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 2.532049794877408e-10,
+    "energy_relative": 7.172761173632757e-10,
+    "passed": true,
+    "same_gates": true
+  },
+  "a025_nominal": {
+    "position_m": 4.718910033772658e-11,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 2.525774554412769e-10,
+    "energy_relative": 6.916212920643372e-10,
+    "passed": true,
+    "same_gates": true
+  },
+  "a020_slow15": {
+    "position_m": 1.1262545141670461e-09,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 1.0348781580679142e-08,
+    "energy_relative": 4.064594100309393e-10,
+    "passed": true,
+    "same_gates": true
+  },
+  "a025_slow15": {
+    "position_m": 1.126127164439505e-09,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 1.1231722079577286e-08,
+    "energy_relative": 6.491412519276809e-10,
+    "passed": true,
+    "same_gates": true
+  }
+}

@@ -1,5 +1,9 @@
 # 实验与失败记录
 
+## −0.20 N 与 −0.25 N 的配对验证
+
+2026-11-27。相同两个早期控制节点、两个舵机速度和两种步长共新增八条闭环仿真，均完成 12 s。两档在名义速度下全通过，慢 15% 时均只剩路径位置失败。−0.25 N 慢速组的前冲为 +24.67 cm、随后后摆为 −52.02 cm，最终速度为 0.0206 m/s。保留同速、同步长的 −0.15 N 参考，以及全部原始轨迹、状态和控制记录。[协议](../configs/pitch_two_knot_amplitude_pair.json) · [报告](pitch_two_knot_amplitude_pair_report.md) · [清单](../runs/pitch_two_knot_amplitude_pair_v1/manifest.json)
+
 ## 两处早期修正的单档幅度验证
 
 2026-11-27。固定 5.50 和 5.90 s 两个时刻，将 −0.10 N 改为 −0.15 N，新增两种物理速度、两个积分步长的四条闭环轨迹。四条都飞完 12 s。名义组均通过，慢速组均因全程位置及最终速度失败。慢速组第 7 秒前向速度从 0.521 降到 0.484 m/s，早期后边界余量 9.90 cm，恢复段最大后摆由 1.120 降至 0.873 m。[试验条件](../configs/pitch_two_knot_amplitude.json) · [报告](pitch_two_knot_amplitude_report.md) · [运行记录](../runs/pitch_two_knot_amplitude_v1/manifest.json)

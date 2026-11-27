@@ -1,5 +1,7 @@
 # 尾部辅助旋翼：独立仿真研究
 
+**2026-11-27 · 两档较强早期修正**　慢 15% 组的全程最大偏移从 −0.15 N 对照的 87.32 cm 降至 −0.20 N 的 66.48 cm 和 −0.25 N 的 52.02 cm。两档均通过最终恢复，仅动作中的位置越线。名义速度组分别为 8.91 cm 和 9.70 cm，均通过。[试验报告](docs/pitch_two_knot_amplitude_pair_report.md) · [全程轨迹](figures/pitch_two_knot_amplitude_pair.png)
+
 **2026-11-27 · 两处早期修正增至 −0.15 N**　慢 15% 时，全程最大偏移从 1.120 m 降到 0.873 m，前半程最远后移 10.10 cm，首次越线发生在 7.267 s，方向向前。最大后摆发生在 9.416 s。名义组最大偏移 8.12 cm，仍通过。[试验报告](docs/pitch_two_knot_amplitude_report.md) · [前后位置曲线](figures/pitch_two_knot_amplitude.png)
 
 **2026-11-27 · 两处早期尾桨微调合用**　两处 −0.10 N 合用将慢 15% 组的全程偏移峰值降至 1.120 m，优于最佳单点的 1.369 m，仍在 7.193 s 越线。名义速度组为 7.31 cm，通过。冻结的单点相加预测为 7.25 cm 和 1.235 m，慢速恢复段出现明显偏差。[报告](docs/pitch_two_knot_additivity_report.md) · [预测与仿真曲线](figures/pitch_two_knot_additivity.png)

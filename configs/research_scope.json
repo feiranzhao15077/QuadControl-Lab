@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "At the same two early knots, -0.15 N preserves the nominal pass (8.12 cm). Slow15 peak falls from 1.120 m to 0.873 m with 9.90 cm of early rear clearance and a 0.484 m/s forward speed at 7 s, but path and terminal speed still fail. Next compare two preselected nearby amplitudes (-0.20 and -0.25 N) with -0.15 N, preserving both speeds, early backward drift, recovery-stage overshoot and all gates. Report docs/pitch_two_knot_amplitude_report.md.",
+  "next_scope": "Both -0.20 N and -0.25 N preserve nominal success and pass final recovery on slow15. Only the slow15 path gate fails. At -0.25 N, early aft drift is 10.80 cm, post-turn forward excursion 24.67 cm and subsequent aft excursion 52.02 cm. Next bracket -0.30 and -0.35 N against -0.25 N with fixed timing, both speeds and all full-flight gates. If added amplitude stops reducing the backswing, examine return-phase hinge reversal timing. Report docs/pitch_two_knot_amplitude_pair_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
