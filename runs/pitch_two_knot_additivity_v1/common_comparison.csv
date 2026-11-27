@@ -1,0 +1,3 @@
+speed,common_end_s,common_zero_peak_m,common_first_peak_m,common_best_single_peak_m,common_forecast_peak_m,common_combo_peak_m,common_combo_peak_time_s,common_forecast_peak_time_s,first_x_error_over_threshold_s,max_time_aligned_x_error_m
+nominal,12.0,0.05686832601438764,0.05991028515698427,0.06949861041234001,0.07253336989938947,0.07313524889661334,6.631,6.628,,0.00185364834317691
+slow15,12.0,1.5725575553252198,1.4183739139047968,1.369325535363955,1.2352258097984292,1.11969925562321,9.517,9.553,7.593,0.14693783170423536

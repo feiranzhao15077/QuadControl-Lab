@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "The 5.90 s negative 0.10 N single knot retains nominal success and reduces slow15 peak from 1.573 m to 1.369 m, still failing the 20 cm path and final recovery. At 7.5 s positive/negative fore-aft responses relative to zero are +6.75/-6.03 cm. Next freeze the additive prediction from the measured 5.50 and 5.90 s negative single-knot traces and test their combination at the same amplitudes in full physics. Compare with zero and the best single, preserve both speeds and all acceptance gates. Report docs/pitch_symmetric_probes_report.md.",
+  "next_scope": "The combined -0.10 N knots at 5.50 and 5.90 s preserve nominal success (7.31 cm). Slow15 improves from 1.369 m (best single) to 1.120 m but crosses 20 cm at 7.193 s and fails terminal speed. The rearward command was already at its limit from 6.930 s through the crossing. Next vary only the magnitude of this early two-knot correction by one small step, comparing to the frozen -0.10 N pair and zero, with both speed settings, complete path/recovery gates and backward drift checks. Report docs/pitch_two_knot_additivity_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",

@@ -1,0 +1,18 @@
+{
+  "nominal": {
+    "position_m": 4.718910033772658e-11,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 2.5393633727114686e-10,
+    "energy_relative": 6.367988594531234e-10,
+    "passed": true,
+    "same_gates": true
+  },
+  "slow15": {
+    "position_m": 9.054511045463786e-10,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 5.946003134497288e-09,
+    "energy_relative": 6.657483977657793e-10,
+    "passed": true,
+    "same_gates": true
+  }
+}

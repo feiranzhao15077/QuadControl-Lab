@@ -1,0 +1,16 @@
+{
+  "study_id": "pitch_two_knot_additivity_v1",
+  "date": "2026-11-27",
+  "source_run": "runs/pitch_symmetric_probes_v1",
+  "source_spec": "configs/pitch_symmetric_probes.json",
+  "knots_s": [5.25,5.50,5.90,6.45,7.00],
+  "interior_corrections_N": [-0.10,-0.10,0.0],
+  "steps_s": [0.001,0.0005],
+  "windows_s": [[5.25,6.45],[6.45,8.25],[8.25,12.0]],
+  "checkpoints_s": [5.75,6.45,7.0,7.5,8.25],
+  "diagnostic_x_error_m": 0.01,
+  "protocol": "For both prior plant speeds use the same three interior coefficients with the existing cosine interpolation and 188.382 ms feedback controller. The correction smoothly ramps to -0.10 N, stays at -0.10 N between the first two interior knots, and ramps off. Keep the tail thrust schedule, main allocation, maneuver, acceptance gates, and independent nominal controller servo model. No refitting.",
+  "prediction": "Before dispatching any new flight, freeze separate 1 ms forecasts on common time support from the recorded zero, first-negative-only and second-negative-only trajectories for each speed: p_hat=p0+(p1-p0)+(p2-p0), analogously for v and hinge angle. Predict the magnitude of position error only after combining position vectors. Archive arrays, peak and crossing predictions and hashes. These are superposition forecasts, not simulated joint flights.",
+  "endpoints": "Keep the 12 s gate checks and compare peak, first crossing and final recovery against zero and best single with matched speeds, steps and time support. On the 1 ms grid compare forecast and actual peak, pointwise position and velocity errors, hinge discrepancy, and the first |fore-aft prediction error| above 1 cm. This last value is descriptive (5% of 20 cm). Improvement in peak and full-task success are separate outcomes.",
+  "budget": "Four joint Python closed-loop attempts (two speeds, both steps). Reuse available zero and single runs. Fine-step replay checks physical convergence only; the first single has no recorded half-step trace. Preserve failures. No additional command amplitudes or optimization."
+}

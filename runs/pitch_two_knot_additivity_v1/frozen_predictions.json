@@ -1,0 +1,18 @@
+{
+  "nominal": {
+    "file": "frozen_forecast_nominal.npz",
+    "sha256": "a88ed266b05bffbe648519d250ea103852548201f5307030c198c52130614782",
+    "duration_s": 12.0,
+    "peak_m": 0.07253336989938947,
+    "peak_time_s": 6.628,
+    "first_crossing_s": null
+  },
+  "slow15": {
+    "file": "frozen_forecast_slow15.npz",
+    "sha256": "562f846ab877a4b46ff62a1c1b8715cfb58c9f3f7101b88a206d0cd58155fd86",
+    "duration_s": 12.0,
+    "peak_m": 1.2352258097984292,
+    "peak_time_s": 9.553,
+    "first_crossing_s": 7.181
+  }
+}
