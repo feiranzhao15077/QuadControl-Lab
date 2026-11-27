@@ -1,5 +1,9 @@
 # 实验与失败记录
 
+## 两处早期修正的单档幅度验证
+
+2026-11-27。固定 5.50 和 5.90 s 两个时刻，将 −0.10 N 改为 −0.15 N，新增两种物理速度、两个积分步长的四条闭环轨迹。四条都飞完 12 s。名义组均通过，慢速组均因全程位置及最终速度失败。慢速组第 7 秒前向速度从 0.521 降到 0.484 m/s，早期后边界余量 9.90 cm，恢复段最大后摆由 1.120 降至 0.873 m。[试验条件](../configs/pitch_two_knot_amplitude.json) · [报告](pitch_two_knot_amplitude_report.md) · [运行记录](../runs/pitch_two_knot_amplitude_v1/manifest.json)
+
 ## 两个负微调的相加预测与闭环验证
 
 2026-11-27。用已保存的 5.50 s 和 5.90 s 负微调单点轨迹在运行前冻结预测，随后运行两档舵机速度及两个积分步长的四条组合轨迹。名义速度通过；慢速组全程峰值由最佳单点的 1.369 m 降至 1.120 m，位置及最终速度失败。慢速组合前后坐标与预测首次相差超过 1 cm 的时刻为 7.593 s。[试验协议](../configs/pitch_two_knot_additivity.json) · [报告](pitch_two_knot_additivity_report.md) · [完整运行清单](../runs/pitch_two_knot_additivity_v1/manifest.json)

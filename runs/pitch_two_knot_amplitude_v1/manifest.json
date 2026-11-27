@@ -1,0 +1,45 @@
+{
+  "status": "completed",
+  "new_flights": {
+    "slow15_1ms": {
+      "complete": true,
+      "passed": false,
+      "peak_m": 0.8731621230389247,
+      "failed": [
+        "path",
+        "final_speed_mps"
+      ],
+      "abort_reason": null
+    },
+    "nominal_1ms": {
+      "complete": true,
+      "passed": true,
+      "peak_m": 0.08118008854616529,
+      "failed": [],
+      "abort_reason": null
+    },
+    "nominal_0p5ms": {
+      "complete": true,
+      "passed": true,
+      "peak_m": 0.08118008854016479,
+      "failed": [],
+      "abort_reason": null
+    },
+    "slow15_0p5ms": {
+      "complete": true,
+      "passed": false,
+      "peak_m": 0.8731621238444073,
+      "failed": [
+        "path",
+        "final_speed_mps"
+      ],
+      "abort_reason": null
+    }
+  },
+  "parent": "runs/pitch_two_knot_additivity_v1",
+  "baselines": {
+    "nominal": "runs/pitch_rate_scaled_preview_v1/nominal",
+    "slow15": "runs/pitch_heldout_slow15_v1/candidate"
+  },
+  "refinement_consistent": true
+}

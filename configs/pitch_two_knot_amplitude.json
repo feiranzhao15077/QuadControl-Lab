@@ -1,0 +1,13 @@
+{
+  "study_id": "pitch_two_knot_amplitude_v1",
+  "date": "2026-11-27",
+  "parent": "runs/pitch_two_knot_additivity_v1",
+  "parent_spec": "configs/pitch_two_knot_additivity.json",
+  "old_N": -0.10,
+  "new_N": -0.15,
+  "steps_s": [0.001, 0.0005],
+  "early_window_s": [5.25, 7.0],
+  "protocol": "Change only the two equal nonzero body-x request corrections from -0.10 N to -0.15 N on the existing cosine knots. Both are active as a single flat -0.15 N plateau between 5.50 and 5.90 s, ramping on from 5.25 s and off by 6.45 s. Keep the same 4 N tail magnitude, baseline controller, physical servo models, maneuver and all path/recovery gates.",
+  "endpoints": "Compare to step-matched archived zero and -0.10 N flights. Primary: original full-flight gates and 3D peak distance. Track signed minimum x and rear-boundary clearance from 5.25 to 7 s, full early 3D peak, x/vx/actual and commanded hinge at 7 s, first 3D crossing and signed axis crossings, worst final-window speed, and peak power. Report the common-support peak if a trajectory stops early.",
+  "budget": "One preselected amplitude, two known model speeds at two integration steps, four full closed-loop Python attempts. Preserve passes, failures, aborts and pairing audits. No tuning on results."
+}

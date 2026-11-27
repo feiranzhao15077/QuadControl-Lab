@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "The combined -0.10 N knots at 5.50 and 5.90 s preserve nominal success (7.31 cm). Slow15 improves from 1.369 m (best single) to 1.120 m but crosses 20 cm at 7.193 s and fails terminal speed. The rearward command was already at its limit from 6.930 s through the crossing. Next vary only the magnitude of this early two-knot correction by one small step, comparing to the frozen -0.10 N pair and zero, with both speed settings, complete path/recovery gates and backward drift checks. Report docs/pitch_two_knot_additivity_report.md.",
+  "next_scope": "At the same two early knots, -0.15 N preserves the nominal pass (8.12 cm). Slow15 peak falls from 1.120 m to 0.873 m with 9.90 cm of early rear clearance and a 0.484 m/s forward speed at 7 s, but path and terminal speed still fail. Next compare two preselected nearby amplitudes (-0.20 and -0.25 N) with -0.15 N, preserving both speeds, early backward drift, recovery-stage overshoot and all gates. Report docs/pitch_two_knot_amplitude_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
