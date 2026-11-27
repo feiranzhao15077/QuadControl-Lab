@@ -1,0 +1,229 @@
+{
+  "status": "completed",
+  "flights": {
+    "probe1_nominal_1ms": {
+      "variant": "probe1",
+      "plant": "nominal",
+      "dt_s": 0.001,
+      "coeff_N": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "passed": true,
+      "complete": true,
+      "reason": null,
+      "peak_m": 0.05686832601438764,
+      "failed": []
+    },
+    "probe2_nominal_1ms": {
+      "variant": "probe2",
+      "plant": "nominal",
+      "dt_s": 0.001,
+      "coeff_N": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "passed": true,
+      "complete": true,
+      "reason": null,
+      "peak_m": 0.05686832601438764,
+      "failed": []
+    },
+    "probe2_slow15_1ms": {
+      "variant": "probe2",
+      "plant": "slow15",
+      "dt_s": 0.001,
+      "coeff_N": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "passed": false,
+      "complete": true,
+      "reason": null,
+      "peak_m": 1.7156737344899489,
+      "failed": [
+        "path",
+        "final_position_error_m",
+        "final_speed_mps",
+        "final_tilt_deg",
+        "final_rate_radps"
+      ]
+    },
+    "probe1_slow15_1ms": {
+      "variant": "probe1",
+      "plant": "slow15",
+      "dt_s": 0.001,
+      "coeff_N": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "passed": false,
+      "complete": true,
+      "reason": null,
+      "peak_m": 1.7314793733586387,
+      "failed": [
+        "path",
+        "final_position_error_m",
+        "final_speed_mps",
+        "final_tilt_deg",
+        "final_rate_radps"
+      ]
+    },
+    "probe3_nominal_1ms": {
+      "variant": "probe3",
+      "plant": "nominal",
+      "dt_s": 0.001,
+      "coeff_N": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "passed": true,
+      "complete": true,
+      "reason": null,
+      "peak_m": 0.05686832601438764,
+      "failed": []
+    },
+    "probe3_slow15_1ms": {
+      "variant": "probe3",
+      "plant": "slow15",
+      "dt_s": 0.001,
+      "coeff_N": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "passed": false,
+      "complete": true,
+      "reason": null,
+      "peak_m": 1.5756083607766824,
+      "failed": [
+        "path",
+        "final_position_error_m",
+        "final_speed_mps",
+        "final_tilt_deg"
+      ]
+    },
+    "full_slow15_1ms": {
+      "variant": "full",
+      "plant": "slow15",
+      "dt_s": 0.001,
+      "coeff_N": [
+        -0.5,
+        0.18243000132205198,
+        0.5
+      ],
+      "passed": false,
+      "complete": false,
+      "reason": "hinge exceeds declared speed envelope",
+      "peak_m": 0.8733861205083661,
+      "failed": [
+        "complete",
+        "path",
+        "final_position_error_m",
+        "final_speed_mps",
+        "final_tilt_deg",
+        "final_rate_radps"
+      ]
+    },
+    "half_slow15_1ms": {
+      "variant": "half",
+      "plant": "slow15",
+      "dt_s": 0.001,
+      "coeff_N": [
+        -0.25,
+        0.09121500066102599,
+        0.25
+      ],
+      "passed": false,
+      "complete": true,
+      "reason": null,
+      "peak_m": 1.630861011313713,
+      "failed": [
+        "path",
+        "final_position_error_m",
+        "final_speed_mps",
+        "final_tilt_deg",
+        "final_rate_radps"
+      ]
+    },
+    "half_nominal_1ms": {
+      "variant": "half",
+      "plant": "nominal",
+      "dt_s": 0.001,
+      "coeff_N": [
+        -0.25,
+        0.09121500066102599,
+        0.25
+      ],
+      "passed": true,
+      "complete": true,
+      "reason": null,
+      "peak_m": 0.11207166125264992,
+      "failed": []
+    },
+    "full_nominal_1ms": {
+      "variant": "full",
+      "plant": "nominal",
+      "dt_s": 0.001,
+      "coeff_N": [
+        -0.5,
+        0.18243000132205198,
+        0.5
+      ],
+      "passed": false,
+      "complete": true,
+      "reason": null,
+      "peak_m": 0.24996269607297064,
+      "failed": [
+        "path"
+      ]
+    },
+    "half_slow15_0p5ms": {
+      "variant": "half",
+      "plant": "slow15",
+      "dt_s": 0.0005,
+      "coeff_N": [
+        -0.25,
+        0.09121500066102599,
+        0.25
+      ],
+      "passed": false,
+      "complete": true,
+      "reason": null,
+      "peak_m": 1.6308610101780325,
+      "failed": [
+        "path",
+        "final_position_error_m",
+        "final_speed_mps",
+        "final_tilt_deg",
+        "final_rate_radps"
+      ]
+    },
+    "half_nominal_0p5ms": {
+      "variant": "half",
+      "plant": "nominal",
+      "dt_s": 0.0005,
+      "coeff_N": [
+        -0.25,
+        0.09121500066102599,
+        0.25
+      ],
+      "passed": true,
+      "complete": true,
+      "reason": null,
+      "peak_m": 0.11207166129661547,
+      "failed": []
+    }
+  },
+  "baselines": {
+    "nominal": "runs/pitch_rate_scaled_preview_v1/nominal",
+    "slow15": "runs/pitch_heldout_slow15_v1/candidate"
+  },
+  "selected": "half",
+  "refinement_consistent": true
+}

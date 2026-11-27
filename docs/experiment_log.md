@@ -1,5 +1,9 @@
 # 实验与失败记录
 
+## 联合规划保持段与第二次换向
+
+2026-11-27。两套仿真舵机速度共用原 188.382 ms 飞控预测和一组三节点尾桨修正。6 次 1 ms 单点试探、4 次 1 ms 组合评估、2 次 0.5 ms 确认均已保存。两种组合均未同时通过两种速度。慢 15% 时，完整修正在 9.150 s 触及仿真舵机转速边界，半幅修正飞完 12 s，最大偏移 1.631 m。对比了预测与实际误差，并记录完整修正与旧飞控前 9.150 s 的共同区间。[试验条件](../configs/pitch_joint_dwell_turn.json) · [报告](pitch_joint_dwell_turn_report.md) · [逐次运行记录](../runs/pitch_joint_dwell_turn_v1/manifest.json)
+
 ## 两次换向之间的尾桨预摆
 
 2026-11-27。在 5.25–5.75 s 保持段插入一次平滑的尾桨回中请求，随后沿用原有 188.382 ms 控制律。四条新轨迹均飞完 12 s。名义与慢 15% 在两种步长下都因中途位置越线失败，慢 15% 组的最终恢复门槛通过。第二次换向起始角虽更靠近竖直，随之积累的后退速度却使飞控重新要求明显向前的尾推力。[协议](../configs/pitch_dwell_preposition.json) · [报告](pitch_dwell_preposition_report.md) · [运行清单](../runs/pitch_dwell_preposition_v1/manifest.json)

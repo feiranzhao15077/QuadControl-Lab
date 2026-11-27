@@ -1,0 +1,14 @@
+{
+  "correction_N": [
+    -0.5,
+    0.18243000132205198,
+    0.5
+  ],
+  "trim_deg": -27.172891130667622,
+  "fit_end_used_s": 8.25,
+  "handover_included": true,
+  "baseline_objective": 2.944912805492602,
+  "predicted_full_objective": 1.3129688112508198,
+  "predicted_half_objective": 2.1045539575112415,
+  "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+}

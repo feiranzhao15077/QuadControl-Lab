@@ -1,0 +1,17 @@
+{
+  "selected": "half",
+  "coefficients": {
+    "full": [
+      -0.5,
+      0.18243000132205198,
+      0.5
+    ],
+    "half": [
+      -0.25,
+      0.09121500066102599,
+      0.25
+    ]
+  },
+  "ranking_policy": "Rank the two combined plans by number of speed conditions passing all full-flight gates, then by retaining the nominal pass, then worst normalized 3D peak across complete flights, then smaller coefficient norm. An incomplete flight is assigned infinite peak for selection. Select before fine-step validation. Compare to baseline separately and only call a rescue if both speeds and both integrator steps pass. Report any passes among the diagnostic probes separately. No extra fitting.",
+  "chosen_before_half_step": true
+}

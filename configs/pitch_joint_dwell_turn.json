@@ -1,0 +1,21 @@
+{
+  "study_id": "pitch_joint_dwell_turn_v1",
+  "date": "2026-11-27",
+  "baselines": {"nominal":"runs/pitch_rate_scaled_preview_v1/nominal","slow15":"runs/pitch_heldout_slow15_v1/candidate"},
+  "window_s": [5.25,5.75],
+  "knots_s": [5.25,5.5,5.9,6.45,7.0],
+  "probe_N": 0.10,
+  "trust_N": 0.50,
+  "line_fractions": [1.0,0.5],
+  "fit_end_s": 8.25,
+  "sample_s": 0.02,
+  "position_lookahead_s": 0.25,
+  "handover_s": 7.5,
+  "angle_scale_deg": 20,
+  "handover_speed_scale_mps": 0.35,
+  "steps_s": [0.001,0.0005],
+  "protocol": "Keep the archived 188.382 ms preview and full feedback. Add one common piecewise cosine-interpolated correction (body-x request in newtons) before geometric clipping. Start and end coefficients are zero. Use 3 positive one-at-a-time 0.10 N probes at 1 ms on both physical plants to linearize their full nonlinear closed-loop response. Compute one bounded minimax step across both speeds; run its full and half lengths on both without refitting. Controls use only time, fixed parameters and original state feedback.",
+  "fit": "At 20 ms intervals from 5.25 s through 8.25 s minimize the predicted worst absolute normalized x and x+0.25*vx over both plants. At 7.5 s also fit forward speed and the actual hinge angle relative to the constant-height zero-acceleration trim for +10 deg and 4 N. Penalize coefficient L1 norm with 0.0001 per N to break ties. Use common time support of all probes; omit an unavailable handover term explicitly. Secondary objective terms are planning scales and do not replace gate thresholds.",
+  "selection": "Rank the two combined plans by number of speed conditions passing all full-flight gates, then by retaining the nominal pass, then worst normalized 3D peak across complete flights, then smaller coefficient norm. An incomplete flight is assigned infinite peak for selection. Select before fine-step validation. Compare to baseline separately and only call a rescue if both speeds and both integrator steps pass. Report any passes among the diagnostic probes separately. No extra fitting.",
+  "budget": "Six training probes, four combined 1 ms flights, two half-step confirmations. Preserve all traces and original aborts. Historical baseline pairs at both steps. All choices above are research assumptions."
+}

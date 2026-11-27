@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "A dwell-only vertical pulse changes the physical entry angle by 16.17 degrees on slow15, but increases backward entry speed to 0.351 m/s, causes the first 20 cm crossing at 5.911 s, and raises full-flight peak to 2.452 m. Nominal also loses its pass. Next test a joint plan across the dwell and second reversal using position, velocity and attainable hinge states, with unchanged actuator and maneuver limits and full-flight acceptance. Report docs/pitch_dwell_preposition_report.md.",
+  "next_scope": "The common three-knot joint correction derived from one-sided probes failed to rescue slow15. The half step preserved nominal success but worsened slow15 peak to 1.631 m; the full step lost nominal success and stopped at 9.150 s on slow15. Check symmetric small negative probes against the existing positive and zero trials before extending the fit. Retain the baseline as an eligible incumbent and require full-flight gates. Report docs/pitch_joint_dwell_turn_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
