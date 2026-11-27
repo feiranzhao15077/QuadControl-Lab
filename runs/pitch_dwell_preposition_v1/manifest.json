@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "new_flights": {
+    "slow15_1ms": {
+      "task_passed": false
+    },
+    "nominal_1ms": {
+      "task_passed": false
+    },
+    "nominal_0p5ms": {
+      "task_passed": false
+    },
+    "slow15_0p5ms": {
+      "task_passed": false
+    }
+  },
+  "baselines": {
+    "nominal": "runs/pitch_rate_scaled_preview_v1/nominal",
+    "slow15": "runs/pitch_heldout_slow15_v1/candidate"
+  },
+  "refinement_consistent": true
+}

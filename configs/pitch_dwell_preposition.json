@@ -1,0 +1,14 @@
+{
+  "study_id": "pitch_dwell_preposition_v1",
+  "date": "2026-11-27",
+  "baselines": {
+    "nominal": "runs/pitch_rate_scaled_preview_v1/nominal",
+    "slow15": "runs/pitch_heldout_slow15_v1/candidate"
+  },
+  "steps_s": [0.001, 0.0005],
+  "window_s": [5.25, 5.75],
+  "target_deg": 0,
+  "rule": "For the single dwell between the reversals, blend the original body-x direction request towards a vertical tail (zero body-x thrust) with weight sin(pi*u)^2, where u is elapsed dwell fraction. Start/end corrections and their weighting slopes are zero. Use the unmodified fixed 188.382 ms control before and after the dwell; no extra terminal brake. This isolates the consequences of changing only the dwell command.",
+  "budget": "One unoptimized reference pulse on both physical speeds, at both integration steps. Four new closed-loop attempts. Preserve failures and any early termination.",
+  "endpoints": "Assess all existing whole-task gates. In the dwell record peak 3D distance, attitude error, signed position, forward speed and actual hinge angle at the next turn entry. Record 6.05 s, 7 s, first crossing, global peak, power, recovery and time-step consistency. Compare all complete or incomplete trajectories on shared time. Preserve the previous late-braking experiment for context. Target angle, pulse shape and onset are simulation assumptions."
+}

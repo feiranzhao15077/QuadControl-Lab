@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "At 15% lower physical servo speed the stop-position guard changes the angle request by up to 27.78 degrees after 6.51 s. The old negative rate target was already near its limit from 6.05 s; actual angle differences during intervention stay below 0.000008 degrees. Next test whether prepositioning the hinge during the inter-turn dwell can improve the second turn while preserving first-turn and whole-task gates, at the same physical rates, tail thrust and maneuver timing. Report docs/pitch_terminal_brake_report.md.",
+  "next_scope": "A dwell-only vertical pulse changes the physical entry angle by 16.17 degrees on slow15, but increases backward entry speed to 0.351 m/s, causes the first 20 cm crossing at 5.911 s, and raises full-flight peak to 2.452 m. Nominal also loses its pass. Next test a joint plan across the dwell and second reversal using position, velocity and attainable hinge states, with unchanged actuator and maneuver limits and full-flight acceptance. Report docs/pitch_dwell_preposition_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
