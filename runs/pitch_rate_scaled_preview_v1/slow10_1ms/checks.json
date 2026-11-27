@@ -1,0 +1,14 @@
+{
+  "physical_replay": 0.0,
+  "controller_prediction_replay": 0.0,
+  "preview_s": 0.0,
+  "preview_force_N": 2.220446049250313e-16,
+  "magnitude_command_N": 0.0,
+  "reference_pitch_rad": 2.7755575615628914e-17,
+  "peak_position_m": 0.0,
+  "peak_attitude_deg": 0.0,
+  "clock_error_s": 1.2221126888256606e-15,
+  "energy_J": 0.0,
+  "finite": true,
+  "passed": true
+}

@@ -1,5 +1,7 @@
 # 尾部辅助旋翼：独立仿真研究
 
+**2026-11-27 · 延长提前量通过慢 10% 的连续换向**　两次 1.25 秒换向都改用 188.382 ms 提前量，慢 10% 组的最大偏移从 54.84 cm 降至 10.59 cm；原速度组从 4.81 cm 增至 5.69 cm，仍通过全部门槛。两种步长结果一致。[实验报告](docs/pitch_rate_scaled_preview_report.md) · [配对曲线](figures/pitch_rate_scaled_preview.png)
+
 **2026-11-23 · 连续换向中的舵机速度估计误差**　固定提前 169.543 ms 时，原速度下全程最大偏移 4.81 cm，实际速度参数慢 10% 时为 54.84 cm。该组在第二次换向结束后 0.21 秒越线。慢 20% 时把真实转速告诉飞控也未恢复通过，慢 30% 的恢复轨迹在第 11.455 秒停止。[报告](docs/pitch_servo_mismatch_report.md) · [真实仿真曲线](figures/pitch_servo_mismatch.png)
 
 **2026-11-20 · 首次连续两次原地俯仰换向**　两次 ±10° 换向各用 1.25 秒，中间保持 0.5 秒。固定提前 169.543 ms 的尾桨组全程最大偏移 4.81 cm，全部通过。按当前指令转向组为 6.45 m，普通四旋翼为 14.20 m，两组位置和最终恢复失败。[报告](docs/pitch_double_reversal_report.md) · [仿真轨迹](figures/pitch_double_reversal.png)

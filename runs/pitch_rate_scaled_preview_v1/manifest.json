@@ -1,0 +1,27 @@
+{
+  "status": "completed",
+  "new_flights": {
+    "slow10_1ms": {
+      "passed": true,
+      "peak_m": 0.10589196642747349
+    },
+    "nominal_1ms": {
+      "passed": true,
+      "peak_m": 0.05686832601438764
+    },
+    "slow10_0p5ms": {
+      "passed": true,
+      "peak_m": 0.10589196645721546
+    },
+    "nominal_0p5ms": {
+      "passed": true,
+      "peak_m": 0.05686835651396585
+    }
+  },
+  "reused": [
+    "runs/pitch_double_reversal_v1/tail_preview_1ms",
+    "runs/pitch_double_reversal_v1/tail_preview_0p5ms",
+    "runs/pitch_servo_mismatch_v1/slow10_1ms",
+    "runs/pitch_servo_mismatch_v1/slow10_0p5ms"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "study_id": "pitch_rate_scaled_preview_v1",
+  "date": "2026-11-27",
+  "baselines": {
+    "nominal": "runs/pitch_double_reversal_v1/tail_preview",
+    "slow10": "runs/pitch_servo_mismatch_v1/slow10"
+  },
+  "steps_s": [0.001, 0.0005],
+  "original_horizon_s": 0.16954336992059524,
+  "rate_fraction": 0.9,
+  "protocol": "Use one fixed candidate horizon = original_horizon_s / rate_fraction for both 1.25 s turns and for both physical servos. Only the tail-direction horizon changes within each pair. Freeze the 60/100 deg/s controller servo model, the physical 60/100 or 54/90 deg/s rates, the 0.5 s inter-turn dwell, the 4 N thrust schedule and all original gates.",
+  "endpoints": "All original gates and full-flight peak 3D displacement are primary. At exactly t=7 s record signed forward velocity, total speed and station error; also record the post-turn peak, its time, first crossing and final recovery. Smaller peak error alone is insufficient to count a rescue. Assess effect on the passing nominal case and on the failed slow case separately.",
+  "budget": "Four new deterministic 12 s Python flight attempts across two physics steps and two physical speeds. Reuse four step-matched original-horizon trajectories. No horizon search or retuning after results."
+}
