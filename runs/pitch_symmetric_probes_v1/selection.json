@@ -1,0 +1,6 @@
+{
+  "node": 2,
+  "sign": -1,
+  "rule": "Across the seven policies including zero, rank by more speed conditions passing all gates, nominal pass, more completed flights, then smaller worst common-policy full-task peak among complete pairs. Prefer zero on exact ties. Do not promote an incomplete pair over the baseline. Only call a rescue if both speeds pass at both integration steps.",
+  "before_fine": true
+}

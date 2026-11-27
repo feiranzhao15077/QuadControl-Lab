@@ -1,0 +1,93 @@
+{
+  "status": "completed",
+  "new_flights": {
+    "minus1_nominal_1ms": {
+      "speed": "nominal",
+      "node": 1,
+      "amplitude_N": -0.1,
+      "dt_s": 0.001,
+      "passed": true,
+      "completed": true,
+      "peak_m": 0.05991028515698427,
+      "abort_reason": null
+    },
+    "minus2_nominal_1ms": {
+      "speed": "nominal",
+      "node": 2,
+      "amplitude_N": -0.1,
+      "dt_s": 0.001,
+      "passed": true,
+      "completed": true,
+      "peak_m": 0.06949861041234001,
+      "abort_reason": null
+    },
+    "minus1_slow15_1ms": {
+      "speed": "slow15",
+      "node": 1,
+      "amplitude_N": -0.1,
+      "dt_s": 0.001,
+      "passed": false,
+      "completed": true,
+      "peak_m": 1.4183739139047968,
+      "abort_reason": null
+    },
+    "minus2_slow15_1ms": {
+      "speed": "slow15",
+      "node": 2,
+      "amplitude_N": -0.1,
+      "dt_s": 0.001,
+      "passed": false,
+      "completed": true,
+      "peak_m": 1.369325535363955,
+      "abort_reason": null
+    },
+    "minus3_nominal_1ms": {
+      "speed": "nominal",
+      "node": 3,
+      "amplitude_N": -0.1,
+      "dt_s": 0.001,
+      "passed": true,
+      "completed": true,
+      "peak_m": 0.06112677941988311,
+      "abort_reason": null
+    },
+    "minus3_slow15_1ms": {
+      "speed": "slow15",
+      "node": 3,
+      "amplitude_N": -0.1,
+      "dt_s": 0.001,
+      "passed": false,
+      "completed": true,
+      "peak_m": 1.5700676862859482,
+      "abort_reason": null
+    },
+    "minus2_nominal_0p5ms": {
+      "speed": "nominal",
+      "node": 2,
+      "amplitude_N": -0.1,
+      "dt_s": 0.0005,
+      "passed": true,
+      "completed": true,
+      "peak_m": 0.06949865944103843,
+      "abort_reason": null
+    },
+    "minus2_slow15_0p5ms": {
+      "speed": "slow15",
+      "node": 2,
+      "amplitude_N": -0.1,
+      "dt_s": 0.0005,
+      "passed": false,
+      "completed": true,
+      "peak_m": 1.3693255356677272,
+      "abort_reason": null
+    }
+  },
+  "reused_parent": "runs/pitch_joint_dwell_turn_v1",
+  "baselines": {
+    "nominal": "runs/pitch_rate_scaled_preview_v1/nominal",
+    "slow15": "runs/pitch_heldout_slow15_v1/candidate"
+  },
+  "selected_node": 2,
+  "selected_sign": -1,
+  "refinement_consistent": true
+}
