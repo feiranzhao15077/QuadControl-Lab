@@ -1,0 +1,14 @@
+{
+  "study_id": "pitch_two_knot_a030_a035_v1",
+  "date": "2026-11-27",
+  "reference_run": "runs/pitch_two_knot_amplitude_pair_v1",
+  "reference_case_prefix": "a025",
+  "reference_amplitude_N": -0.25,
+  "candidate_amplitudes_N": {"a030": -0.30, "a035": -0.35},
+  "steps_s": [0.001, 0.0005],
+  "early_window_s": [5.25, 7.0],
+  "expected_knots_s": [5.25, 5.50, 5.90, 6.45, 7.00],
+  "protocol": "Use the archived -0.25 N controller and both archived physical vehicles. Change only the common correction coefficient of the first two interior cosine knots. The body-x request correction reaches the chosen amplitude at 5.50 s, holds through 5.90 s and finishes at 6.45 s. Tail magnitude stays at the same 4 N plateau; body reference, controller preview, allocation, actuator limits, power and original gates are identical to the paired references.",
+  "endpoints": "Full-task 3D peak and all original gates. Preserve signed early minimum x, early rear clearance, position/speed at 7 s, post-turn maximum x and later minimum x, times and direction of crossings, and terminal speed. Compare both amplitudes with -0.25 N in both models at both time steps. An amplitude is feasible here only if all original gates pass in all four flights for that amplitude (two speeds x two steps).",
+  "budget": "Two specified amplitudes x two model speeds x two time steps = eight new deterministic Python flights. Retain successful and failed trajectories, aborts and complete paired conditions. No retuning."
+}

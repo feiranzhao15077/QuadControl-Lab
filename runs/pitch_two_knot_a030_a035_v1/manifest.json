@@ -1,0 +1,99 @@
+{
+  "status": "completed",
+  "reference_run": "runs/pitch_two_knot_amplitude_pair_v1",
+  "new_flights": {
+    "a030_nominal_1ms": {
+      "speed": "nominal",
+      "amplitude_N": -0.3,
+      "dt_s": 0.001,
+      "passed": true,
+      "complete": true,
+      "peak_m": 0.10483132388086924,
+      "abort_reason": null,
+      "failed_gates": []
+    },
+    "a035_nominal_1ms": {
+      "speed": "nominal",
+      "amplitude_N": -0.35,
+      "dt_s": 0.001,
+      "passed": true,
+      "complete": true,
+      "peak_m": 0.11257293672023816,
+      "abort_reason": null,
+      "failed_gates": []
+    },
+    "a035_slow15_1ms": {
+      "speed": "slow15",
+      "amplitude_N": -0.35,
+      "dt_s": 0.001,
+      "passed": false,
+      "complete": true,
+      "peak_m": 0.4301204175256999,
+      "abort_reason": null,
+      "failed_gates": [
+        "path"
+      ]
+    },
+    "a030_slow15_1ms": {
+      "speed": "slow15",
+      "amplitude_N": -0.3,
+      "dt_s": 0.001,
+      "passed": false,
+      "complete": true,
+      "peak_m": 0.44522438213733834,
+      "abort_reason": null,
+      "failed_gates": [
+        "path"
+      ]
+    },
+    "a030_nominal_0p5ms": {
+      "speed": "nominal",
+      "amplitude_N": -0.3,
+      "dt_s": 0.0005,
+      "passed": true,
+      "complete": true,
+      "peak_m": 0.10483139770861143,
+      "abort_reason": null,
+      "failed_gates": []
+    },
+    "a030_slow15_0p5ms": {
+      "speed": "slow15",
+      "amplitude_N": -0.3,
+      "dt_s": 0.0005,
+      "passed": false,
+      "complete": true,
+      "peak_m": 0.4452245586900732,
+      "abort_reason": null,
+      "failed_gates": [
+        "path"
+      ]
+    },
+    "a035_nominal_0p5ms": {
+      "speed": "nominal",
+      "amplitude_N": -0.35,
+      "dt_s": 0.0005,
+      "passed": true,
+      "complete": true,
+      "peak_m": 0.11257293671292984,
+      "abort_reason": null,
+      "failed_gates": []
+    },
+    "a035_slow15_0p5ms": {
+      "speed": "slow15",
+      "amplitude_N": -0.35,
+      "dt_s": 0.0005,
+      "passed": false,
+      "complete": true,
+      "peak_m": 0.4301204186715484,
+      "abort_reason": null,
+      "failed_gates": [
+        "path"
+      ]
+    }
+  },
+  "baselines": {
+    "nominal": "runs/pitch_rate_scaled_preview_v1/nominal",
+    "slow15": "runs/pitch_heldout_slow15_v1/candidate"
+  },
+  "refinement_consistent": true
+}

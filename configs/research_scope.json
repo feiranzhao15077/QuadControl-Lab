@@ -25,7 +25,7 @@
     "claims_supported": "conditional model feasibility and simulated performance within stated assumptions",
     "hardware_performance_verified": false
   },
-  "next_scope": "Both -0.20 N and -0.25 N preserve nominal success and pass final recovery on slow15. Only the slow15 path gate fails. At -0.25 N, early aft drift is 10.80 cm, post-turn forward excursion 24.67 cm and subsequent aft excursion 52.02 cm. Next bracket -0.30 and -0.35 N against -0.25 N with fixed timing, both speeds and all full-flight gates. If added amplitude stops reducing the backswing, examine return-phase hinge reversal timing. Report docs/pitch_two_knot_amplitude_pair_report.md.",
+  "next_scope": "At -0.30 and -0.35 N the full slow15 peaks are 44.52 and 43.01 cm, both failing only path while nominal remains feasible. The second increment improves the backswing by only 1.51 cm and does not reduce forward speed at 7 s. With -0.35 N the positive hinge rate target first exceeds 99 percent at 7.80 s. Next isolate one small smooth forward-direction correction around 7.50-7.75 s, keeping -0.35 N as the early baseline and assessing the effect on both forward and backward excursion plus all nominal/slow15 full-flight gates. Report docs/pitch_two_knot_a030_a035_report.md.",
   "maneuver_details_status": "user authorized starting with existing workspace; baseline_maneuver.json declares experimental defaults (0.15s dwell,5m altitude budget) as research assumptions, not user hardware requirements",
   "code_reuse": {
     "source_commit": "77bd8a32babe648561d2d92be6fe3990ae521d0d",
