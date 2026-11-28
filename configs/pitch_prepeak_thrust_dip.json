@@ -1,0 +1,14 @@
+{
+  "study_id": "pitch_prepeak_thrust_dip_v1",
+  "date": "2026-11-29",
+  "reference_run": "runs/pitch_return_throttle_v1",
+  "reference_commit": "cba4e09a320a06e0401527cfe68a2c82d3fcd03c",
+  "speeds": ["nominal", "slow15"],
+  "steps_s": [0.001, 0.0005],
+  "law": {"window_s": [6.10, 6.40], "peak_reduction_N": 1.5},
+  "hypothesis": "The slow baseline runs at its 4 N tail cap throughout the braking deficit and is missing 1.90 N of aft force at 7 s. Voluntarily shed some positive tail impulse while the tail is still pointing forward, before braking becomes angle-limited. Motor lag and closed-loop compensation may reduce or reverse the expected gain. Also measure early rear excursion and subsequent rear swing.",
+  "design": "Subtract a single raised-cosine magnitude pulse, zero at 6.10 and 6.40 s and 1.50 N at 6.25 s. This gives a 2.50 N minimum request on the 4 N plateau. Use the same simulation-clock policy for both servos. Carry forward the direction algorithm, return-throttle feedback, plant, constraints and original reference.",
+  "diagnosis": "Tabulate actual body-x tail force minus current force request plus actual world-x speed change by interval. Calculate a conditional, frozen-trajectory estimate at the archived forward peak by replaying the tail motor's held-command speed lag using the saved angle and attitude and ideal instantaneous height trim. This estimate omits closed-loop changes in attitude, angle, force requests and recovery timing.",
+  "decision": "For full acceptance require all original gates at both steps in both groups. Partial benefit means both slow forward peak and 3D peak fall, nominal full gates and slow non-path gates hold, and neither pre-7-s rear excursion nor subsequent rear swing exceeds 20 cm. Report actual changes to both rear excursions even if within limits.",
+  "budget": "Four new physical flights from hover, pair with four existing returns, retain all outcomes. No amplitude or timing sweep."
+}
