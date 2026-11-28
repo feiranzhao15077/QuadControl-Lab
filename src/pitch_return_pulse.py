@@ -1,7 +1,10 @@
-"""Run one late direction pulse against four archived early-correction flights."""
+"""Run one configured return pulse against four archived early-correction flights."""
+import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import redirect_stdout
 from importlib.metadata import version
+from math import isclose
+from pathlib import Path
 import subprocess
 import sys
 import traceback
@@ -12,6 +15,8 @@ from pitch_two_knot_additivity import digest
 
 
 SPEC = ROOT / "configs/pitch_return_pulse.json"
+FLIGHT_FILES = ("case_plan.json", "controller_plan.json", "vehicle.json",
+                "trajectory.npz", "actuators.npz", "controls.json", "summary.json")
 
 
 def reference(spec, speed, dt):
@@ -19,7 +24,40 @@ def reference(spec, speed, dt):
     return casepath(stem, dt)
 
 
-def prepare(spec, out):
+def timing_reference_inputs(spec, controller):
+    """Verify the paired earlier pulse before starting a timing-only comparison."""
+    parent = ROOT / spec["timing_reference_run"]
+    record = read(parent / "manifest.json")
+    prior = read(parent / "plan.json")["experiment"]
+    if record["status"] != "completed" or not record["refinement_consistent"]:
+        raise ValueError("Earlier pulse batch is incomplete")
+    for key in ("reference_run", "reference_prefix", "speeds", "steps_s", "inherited_early_law"):
+        if prior[key] != spec[key]:
+            raise ValueError(f"Earlier pulse pairing differs: {key}")
+    current, earlier = spec["pulse"], prior["pulse"]
+    if current["correction_N"] != earlier["correction_N"] or not all(
+        isclose(new - old, spec["pulse_delay_s"], rel_tol=0., abs_tol=1e-12)
+        for new, old in zip(current["knots_s"], earlier["knots_s"], strict=True)
+    ):
+        raise ValueError("Pulse shape or time shift differs")
+    expected = dict(controller, joint_dwell_turn={
+        k: spec["inherited_early_law"][k] + earlier[k] for k in ("knots_s", "correction_N")
+    })
+    files = {parent / f for f in ("plan.json", "manifest.json", "refinement.json", "input_hashes.json")}
+    for speed in spec["speeds"]:
+        for dt in spec["steps_s"]:
+            path = casepath(parent / speed, dt)
+            base = reference(spec, speed, dt)
+            if (not record["new_flights"][path.name]["complete"]
+                    or read(path / "controller_plan.json") != expected
+                    or read(path / "case_plan.json") != read(base / "case_plan.json")
+                    or read(path / "vehicle.json") != read(base / "vehicle.json")):
+                raise ValueError(f"Unmatched earlier pulse: {path}")
+            files.update(path / f for f in FLIGHT_FILES)
+    return files
+
+
+def prepare(spec, out, spec_path=SPEC):
     parent = ROOT / spec["reference_run"]
     record = read(parent / "manifest.json")
     if record["status"] != "completed" or not record["refinement_consistent"]:
@@ -36,8 +74,10 @@ def prepare(spec, out):
     controller = dict(old, joint_dwell_turn={
         key: early[key] + pulse[key] for key in ("knots_s", "correction_N")
     })
-    inputs = {SPEC, parent / "manifest.json", parent / "refinement.json",
+    inputs = {spec_path, parent / "manifest.json", parent / "refinement.json",
               parent / "input_hashes.json", ROOT / "requirements.lock.txt"}
+    if "timing_reference_run" in spec:
+        inputs.update(timing_reference_inputs(spec, old))
     for speed in spec["speeds"]:
         for dt in spec["steps_s"]:
             ref = reference(spec, speed, dt)
@@ -45,12 +85,11 @@ def prepare(spec, out):
             if (not previous["complete"] or previous["speed"] != speed
                     or previous["dt_s"] != dt or read(ref / "controller_plan.json") != old):
                 raise ValueError(f"Baseline conditions differ: {ref}")
-            inputs.update(ref / f for f in ("case_plan.json", "controller_plan.json", "vehicle.json",
-                                            "trajectory.npz", "actuators.npz", "controls.json", "summary.json"))
+            inputs.update(ref / f for f in FLIGHT_FILES)
     pitch.archive(out, dict(controller, study_id=spec["study_id"], date=spec["date"],
                             experiment=spec, budget=spec["budget"]))
     with ZipFile(out / "source_snapshot.zip", "a", ZIP_DEFLATED) as archive:
-        archive.write(SPEC, SPEC.relative_to(ROOT).as_posix())
+        archive.write(spec_path, spec_path.relative_to(ROOT).as_posix())
     hashes = read(out / "input_hashes.json")
     hashes.update({p.relative_to(ROOT).as_posix(): digest(p) for p in sorted(inputs)})
     write(out / "input_hashes.json", hashes)
@@ -87,17 +126,20 @@ def fly(spec, out, controller, speed, dt):
                 peak_m=result["max_position_error_m"], abort_reason=result["abort_reason"])
 
 
-def main():
-    spec = read(SPEC)
+def main(spec_path=SPEC):
+    spec_path = spec_path.resolve()
+    spec = read(spec_path)
     out = ROOT / "runs" / spec["study_id"]
     out.mkdir(exist_ok=False)
     status = dict(status="preparing", reference_run=spec["reference_run"], new_flights={},
                   python=sys.version, packages={k: version(k) for k in ("numpy", "scipy", "matplotlib")})
+    if "timing_reference_run" in spec:
+        status["timing_reference_run"] = spec["timing_reference_run"]
     for key, folder in (("reference_commit", ROOT), ("physics_commit", ROOT / "quadcontrol_worktree")):
         status[key] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=folder, text=True).strip()
     write(out / "manifest.json", status)
     try:
-        controller = prepare(spec, out)
+        controller = prepare(spec, out, spec_path)
         status["status"] = "running"
         write(out / "manifest.json", status)
         with ProcessPoolExecutor(max_workers=4) as pool:
@@ -125,4 +167,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("config", type=Path, nargs="?", default=SPEC)
+    main(parser.parse_args().config)

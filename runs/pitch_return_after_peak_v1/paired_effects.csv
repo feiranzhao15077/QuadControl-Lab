@@ -1,0 +1,13 @@
+source_timing,target_timing,speed,dt_s,baseline,pulse,forward_increase_m,rear_magnitude_reduction_m,full_peak_reduction_m,change_peak_power_W,change_energy_J,directional_criterion_met
+none,earlier,nominal,0.001,runs/pitch_two_knot_a030_a035_v1/a035_nominal_1ms,runs/pitch_return_pulse_v1/nominal_1ms,8.446387558681823e-06,0.000391638661172658,0.0,0.0,-0.006177661580750282,False
+none,delayed,nominal,0.001,runs/pitch_two_knot_a030_a035_v1/a035_nominal_1ms,runs/pitch_return_after_peak_v1/nominal_1ms,0.0,0.0011510647987878764,0.0,0.0,-0.007878651610553788,True
+earlier,delayed,nominal,0.001,runs/pitch_return_pulse_v1/nominal_1ms,runs/pitch_return_after_peak_v1/nominal_1ms,-8.446387558681823e-06,0.0007594261376152184,0.0,0.0,-0.0017009900298035063,True
+none,earlier,nominal,0.0005,runs/pitch_two_knot_a030_a035_v1/a035_nominal_0p5ms,runs/pitch_return_pulse_v1/nominal_0p5ms,8.436500633070276e-06,0.000391656192389192,0.0,0.0,-0.006178068284953042,False
+none,delayed,nominal,0.0005,runs/pitch_two_knot_a030_a035_v1/a035_nominal_0p5ms,runs/pitch_return_after_peak_v1/nominal_0p5ms,0.0,0.0011510818244433382,0.0,0.0,-0.007878860885284666,True
+earlier,delayed,nominal,0.0005,runs/pitch_return_pulse_v1/nominal_0p5ms,runs/pitch_return_after_peak_v1/nominal_0p5ms,-8.436500633070276e-06,0.0007594256320541462,0.0,0.0,-0.0017007926003316243,True
+none,earlier,slow15,0.001,runs/pitch_two_knot_a030_a035_v1/a035_slow15_1ms,runs/pitch_return_pulse_v1/slow15_1ms,0.00017434826207141096,0.06974429284386335,0.0697443863602058,0.21956238191080502,-0.6856171468789398,False
+none,delayed,slow15,0.001,runs/pitch_two_knot_a030_a035_v1/a035_slow15_1ms,runs/pitch_return_after_peak_v1/slow15_1ms,0.0,0.001696324329740151,0.001696334412503886,0.006318294994684948,-0.02190130118970046,True
+earlier,delayed,slow15,0.001,runs/pitch_return_pulse_v1/slow15_1ms,runs/pitch_return_after_peak_v1/slow15_1ms,-0.00017434826207141096,-0.0680479685141232,-0.06804805194770192,-0.21324408691612007,0.6637158456892394,False
+none,earlier,slow15,0.0005,runs/pitch_two_knot_a030_a035_v1/a035_slow15_0p5ms,runs/pitch_return_pulse_v1/slow15_0p5ms,0.00017434826226933597,0.06974404200434842,0.06974413475715968,0.21956238345708812,-0.6856181130065124,False
+none,delayed,slow15,0.0005,runs/pitch_two_knot_a030_a035_v1/a035_slow15_0p5ms,runs/pitch_return_after_peak_v1/slow15_0p5ms,0.0,0.0016963243209610068,0.001696333402103345,0.006318294946652259,-0.021901305077790312,True
+earlier,delayed,slow15,0.0005,runs/pitch_return_pulse_v1/slow15_0p5ms,runs/pitch_return_after_peak_v1/slow15_0p5ms,-0.00017434826226933597,-0.06804771768338741,-0.06804780135505634,-0.21324408851043586,0.6637168079287221,False

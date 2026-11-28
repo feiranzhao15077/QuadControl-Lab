@@ -1,0 +1,50 @@
+[
+  {
+    "speed": "nominal",
+    "dt_s": 0.001,
+    "earlier_rear_benefit_retained_fraction": 2.939099003508281,
+    "shifted_waveform_max_error_N": 1.1102230246251565e-15,
+    "earlier_request_area_Ns": 0.012500000000000011,
+    "delayed_request_area_Ns": 0.012499999999999987,
+    "base_forward_rate_target_fraction_at_earlier_peak": 0.4314555630202367,
+    "earlier_hinge_gain_at_own_end_deg": 0.7145221628267023,
+    "base_forward_rate_target_fraction_at_delayed_peak": 0.3350771005672239,
+    "delayed_hinge_gain_at_own_end_deg": 0.7254356559508502
+  },
+  {
+    "speed": "nominal",
+    "dt_s": 0.0005,
+    "earlier_rear_benefit_retained_fraction": 2.9390109152148898,
+    "shifted_waveform_max_error_N": 1.1102230246251565e-15,
+    "earlier_request_area_Ns": 0.012500000000000011,
+    "delayed_request_area_Ns": 0.01249999999999998,
+    "base_forward_rate_target_fraction_at_earlier_peak": 0.43145556363729864,
+    "earlier_hinge_gain_at_own_end_deg": 0.714522163992611,
+    "base_forward_rate_target_fraction_at_delayed_peak": 0.33507710078303565,
+    "delayed_hinge_gain_at_own_end_deg": 0.7254356573130596
+  },
+  {
+    "speed": "slow15",
+    "dt_s": 0.001,
+    "earlier_rear_benefit_retained_fraction": 0.02432205217906094,
+    "shifted_waveform_max_error_N": 1.1102230246251565e-15,
+    "earlier_request_area_Ns": 0.012500000000000018,
+    "delayed_request_area_Ns": 0.012499999999999997,
+    "base_forward_rate_target_fraction_at_earlier_peak": 0.5590697263127011,
+    "earlier_hinge_gain_at_own_end_deg": 1.1869000221787802,
+    "base_forward_rate_target_fraction_at_delayed_peak": 0.9941635656603599,
+    "delayed_hinge_gain_at_own_end_deg": 0.03349533146797006
+  },
+  {
+    "speed": "slow15",
+    "dt_s": 0.0005,
+    "earlier_rear_benefit_retained_fraction": 0.024322139529212316,
+    "shifted_waveform_max_error_N": 1.1102230246251565e-15,
+    "earlier_request_area_Ns": 0.012500000000000018,
+    "delayed_request_area_Ns": 0.012499999999999995,
+    "base_forward_rate_target_fraction_at_earlier_peak": 0.5590697232704595,
+    "earlier_hinge_gain_at_own_end_deg": 1.1869000242642191,
+    "base_forward_rate_target_fraction_at_delayed_peak": 0.9941635656917576,
+    "delayed_hinge_gain_at_own_end_deg": 0.03349533132918338
+  }
+]

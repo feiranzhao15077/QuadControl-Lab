@@ -1,0 +1,18 @@
+{
+  "study_id": "pitch_return_after_peak_v1",
+  "date": "2026-11-28",
+  "reference_run": "runs/pitch_two_knot_a030_a035_v1",
+  "reference_prefix": "a035",
+  "timing_reference_run": "runs/pitch_return_pulse_v1",
+  "pulse_delay_s": 0.21,
+  "speeds": ["nominal", "slow15"],
+  "steps_s": [0.001, 0.0005],
+  "user_requirement": "Continue the stationary fore-aft pitch study with the existing Python plant and simulation clock. The user delegated the choice of the next experiment. Preserve paired conditions, all outcomes and the original task gates.",
+  "inherited_early_law": {"knots_s": [5.25, 5.50, 5.90, 6.45, 7.00], "correction_N": [0, -0.35, -0.35, 0, 0]},
+  "inherited_conditions": "A 12 s trajectory contains two 1.25 s reversals between +10 and -10 degrees. The forecast is nominal at both physical servo speeds. The 10 ms control period, 188.382 ms reversal preview, 4 N tail thrust plateau, 20 cm position gate, attitude, power and recovery gates all come from the archived pairs.",
+  "pulse": {"knots_s": [7.71, 7.83, 7.96], "correction_N": [0, 0.10, 0]},
+  "hypothesis": "The slow baseline reaches its forward peak at 7.702 s. Start at the next controller tick and shift the entire previous half-cosine pulse by +0.21 s. The later pulse may still reduce the rear excursion while preserving the forward maximum over the whole remaining trajectory. Its rear benefit may be smaller because the servo is already turning forward.",
+  "directional_endpoints_from_s": 7.0,
+  "decision": "At BOTH physics steps of the slow plant require strictly less backward excursion and no increase in the maximum forward coordinate from 7 s through the end, comparing unrounded results with the no-return-pulse case. Compare the delayed pulse separately with the equal-amplitude earlier pulse. Report the fraction of the earlier rear reduction retained when that reduction was positive. Require completion to evaluate the full-window hypothesis. Assess original task acceptance independently, including the whole-flight 3D distance from the original station.",
+  "budget": "Four new flights, one per physical speed and integration step. Pair each with the two archived flights at the same speed and step. No additional timing, amplitude or controller variants."
+}
