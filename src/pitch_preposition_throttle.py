@@ -59,15 +59,15 @@ class PrepositionController(JointController):
         return float(tail * np.sin(angle)), preview
 
 
-def fly(ref, out, law, dt):
+def fly(ref, out, law, dt, controller_class=PrepositionController, law_key="preposition_throttle"):
     physical = read(ref / "case_plan.json")
-    controller = dict(read(ref / "controller_plan.json"), preposition_throttle=law)
+    controller = {**read(ref / "controller_plan.json"), law_key: law}
     forecast = pitch.VectorPlant(controller, "C", False)
 
     def make_controller(plant):
         if plant.servo != read(ref / "vehicle.json")["servo"] or plant.servo is forecast.servo:
             raise ValueError("Physical/forecast servo pairing differs")
-        return PrepositionController(forecast)
+        return controller_class(forecast)
 
     with pitch.installed(), (out.parent / (out.name + ".log")).open("x", encoding="utf-8") as log, redirect_stdout(log):
         pitch.legacy.Controller = make_controller
@@ -81,8 +81,9 @@ def fly(ref, out, law, dt):
                 abort_reason=result["abort_reason"])
 
 
-def main():
-    spec = read(SPEC)
+def main(spec_path=SPEC, controller_class=PrepositionController, law_key="preposition_throttle",
+         extra_inputs=("runs/pitch_length_wrench_v1/summary.csv",)):
+    spec = read(spec_path)
     ref = ROOT / spec["reference_run"]
     if read(ref / "manifest.json")["status"] != "completed":
         raise ValueError("Incomplete paired reference")
@@ -96,11 +97,11 @@ def main():
     if any(read(p / "controller_plan.json") != ctrl for p, dt in pairs):
         raise ValueError("Different forecast controllers in paired references")
     out.mkdir(exist_ok=False)
-    pitch.archive(out, dict(ctrl, experiment=spec, preposition_throttle=spec["law"]))
+    pitch.archive(out, {**ctrl, "experiment": spec, law_key: spec["law"]})
     with ZipFile(out / "source_snapshot.zip", "a", ZIP_DEFLATED) as archive:
-        archive.write(SPEC, SPEC.relative_to(ROOT).as_posix())
-    inputs = [SPEC, ref / "manifest.json", ROOT / "requirements.lock.txt",
-              ROOT / "runs/pitch_length_wrench_v1/summary.csv", Path(__file__).resolve()]
+        archive.write(spec_path, spec_path.relative_to(ROOT).as_posix())
+    inputs = [spec_path, ref / "manifest.json", ROOT / "requirements.lock.txt", Path(__file__).resolve()]
+    inputs.extend(ROOT / path for path in extra_inputs)
     inputs.extend(p / file for p, dt in pairs for file in FLIGHT_FILES)
     hashes = read(out / "input_hashes.json")
     hashes.update({p.relative_to(ROOT).as_posix(): digest(p) for p in inputs})
@@ -112,7 +113,8 @@ def main():
                                                            cwd=ROOT / "quadcontrol_worktree", text=True).strip())
     write(out / "manifest.json", manifest)
     with ProcessPoolExecutor(max_workers=len(pairs)) as pool:
-        jobs = {pool.submit(fly, p, out / p.name, spec["law"], dt): p.name for p, dt in pairs}
+        jobs = {pool.submit(fly, p, out / p.name, spec["law"], dt, controller_class, law_key): p.name
+                for p, dt in pairs}
         for job in as_completed(jobs):
             name = jobs[job]
             try:

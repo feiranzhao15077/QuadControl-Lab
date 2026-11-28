@@ -1,0 +1,5 @@
+speed,dt_s,baseline,forward_increase_m,rear_magnitude_reduction_m,full_peak_reduction_m,change_peak_power_W,change_energy_J,directional_criterion_met,candidate,identical_prefix_through_s
+nominal,0.001,runs/pitch_pre_crossing_relief_v1/nominal_1ms,0.0,0.01913275963986054,0.0,0.0,-21.10779476501466,True,runs/pitch_return_throttle_v1/nominal_1ms,7.640000000000001
+nominal,0.0005,runs/pitch_pre_crossing_relief_v1/nominal_0p5ms,0.0,0.019132759656708968,0.0,0.0,-21.107794754871065,True,runs/pitch_return_throttle_v1/nominal_0p5ms,7.640000000000001
+slow15,0.001,runs/pitch_pre_crossing_relief_v1/slow15_1ms,0.0,0.29702714483963244,0.11425996631282606,-28.864297495105205,-43.82465132345487,True,runs/pitch_return_throttle_v1/slow15_1ms,7.7
+slow15,0.0005,runs/pitch_pre_crossing_relief_v1/slow15_0p5ms,0.0,0.29702713280410653,0.11425994612492757,-28.864297533728063,-43.82465159759249,True,runs/pitch_return_throttle_v1/slow15_0p5ms,7.7

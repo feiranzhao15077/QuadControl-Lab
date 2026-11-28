@@ -1,0 +1,19 @@
+{
+  "study_id": "pitch_return_throttle_v1",
+  "date": "2026-11-29",
+  "reference_run": "runs/pitch_pre_crossing_relief_v1",
+  "reference_commit": "aef327b396479e2af09c5bc850d7bce4dc3d6b38",
+  "speeds": ["nominal", "slow15"],
+  "steps_s": [0.001, 0.0005],
+  "law": {
+    "eligible_s": [7.0, 9.0],
+    "transition_s": 0.10,
+    "regularization": 0.01,
+    "floor_N": 2.0
+  },
+  "hypothesis": "After the forward peak the slow baseline delivers excessive aft force. Reduce only tail magnitude when that would improve current body-x force tracking. Expect a smaller subsequent rear excursion. A pre-existing earlier position crossing cannot be repaired by this intervention.",
+  "trigger": "Latch on the first eligible 10 ms tick after the second reversal when x>0, vx<=0, the measured tail angle points aft, and actual body-x tail force is more negative than the current raw request. Use only the current simulation state and time. The same rule applies at both speeds.",
+  "allocation": "For negative measured sine s, minimize (s*T-F_requested)^2 + 0.01*(T-T_base)^2 within [2 N,T_base]. Otherwise keep T_base. Blend the change with a 0.10 s half-cosine ramp at each edge, ending at the inherited position-recovery handover at 9 s. The direction is always calculated by the inherited rule with the original magnitude schedule on the current state.",
+  "decision": "At both steps, require no increase in the slow post-turn forward peak, a smaller subsequent rear magnitude and a smaller full-flight 3D peak. Require nominal original gates and slow attitude, power and recovery gates to remain passed. Record full original task pass/fail separately.",
+  "budget": "Four new trajectories from original hover, four archived paired baselines. Retain failures and stop without tuning."
+}
