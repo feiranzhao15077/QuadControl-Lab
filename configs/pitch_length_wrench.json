@@ -1,0 +1,13 @@
+{
+  "study_id": "pitch_length_wrench_v1",
+  "source_run": "runs/pitch_pre_crossing_relief_v1",
+  "cases": ["nominal_1ms", "nominal_0p5ms", "slow15_1ms", "slow15_0p5ms"],
+  "window_s": [6.60, 7.40],
+  "lengths_m": [0.14, 0.20, 0.30],
+  "hinge_allowance_W": 10,
+  "geometry": "Locked coplanar stations measured aft from the original frame origin. Retain all individual masses of the 0.20 m assembly, distribute parts using the archived fractions, and redistribute the uniform tube and wire over the selected length. This is a same-mass sensitivity, not a telescoping hardware design.",
+  "loads": "Replay world-x and world-z force requirements at the logged attitude with all main rotor axes fixed to body z. Reconstruct the required external torque at the recorded state from the physical baseline's coupled angular equation and the logged target angular acceleration. Hold this torque vector about each candidate CG. Also retain the preview-adjusted direction request separately.",
+  "power": "Require each main thrust within its rotor limit, all main rotors together <=20 N, tail <=4 N, and sampled electrical power <=300 W. Compute both steady propulsion power and a sampled estimate including speed changes and body/spin coupling, each with the inherited 10 W hinge allowance. A locked station consumes no extension power in this screen.",
+  "variable_thrust_check": "As a geometric upper-bound example, hold the angle at the smallest constant magnitude compatible with all raw body-x requests in this window and vary tail magnitude within 4 N. Test trim at every tick. Record the gap to the actual initial hinge angle. An unprepared initial state cannot jump to this angle.",
+  "decision": "Proceed to moving-boom simulations only if changing length itself provides a reduction in required angular travel or rate under comparable allocations and admissible trim/power. Otherwise report the main-rotor tradeoff and stop after this screen."
+}
