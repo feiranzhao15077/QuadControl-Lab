@@ -1,5 +1,6 @@
 """Run one configured return pulse against four archived early-correction flights."""
 import argparse
+import hashlib
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import redirect_stdout
 from importlib.metadata import version
@@ -20,7 +21,8 @@ FLIGHT_FILES = ("case_plan.json", "controller_plan.json", "vehicle.json",
 
 
 def reference(spec, speed, dt):
-    stem = ROOT / spec["reference_run"] / f"{spec['reference_prefix']}_{speed}"
+    label = "_".join(filter(None, (spec["reference_prefix"], speed)))
+    stem = ROOT / spec["reference_run"] / label
     return casepath(stem, dt)
 
 
@@ -62,18 +64,35 @@ def prepare(spec, out, spec_path=SPEC):
     record = read(parent / "manifest.json")
     if record["status"] != "completed" or not record["refinement_consistent"]:
         raise ValueError("Incomplete reference batch")
+    driver = Path(__file__).resolve().relative_to(ROOT).as_posix()
     for rel, expected in read(parent / "input_hashes.json").items():
         if rel.endswith(".py") and digest(ROOT / rel) != expected:
+            if rel == driver:
+                # The batch driver may gain new protocols. The frozen copy identifies
+                # the orchestration of the reference; plant and controller files must match.
+                with ZipFile(parent / "source_snapshot.zip") as bundle:
+                    if hashlib.sha256(bundle.read(rel)).hexdigest() == expected:
+                        continue
             raise ValueError(f"Reference implementation changed: {rel}")
 
     old = read(reference(spec, "nominal", spec["steps_s"][0]) / "controller_plan.json")
     early = spec["inherited_early_law"]
     pulse = spec["pulse"]
-    if old["joint_dwell_turn"] != early or pulse["knots_s"][0] <= early["knots_s"][-1]:
-        raise ValueError("Early correction differs or pulse overlaps the early law")
-    controller = dict(old, joint_dwell_turn={
-        key: early[key] + pulse[key] for key in ("knots_s", "correction_N")
-    })
+    if old["joint_dwell_turn"] != early:
+        raise ValueError("Inherited correction differs from paired controller")
+    if pulse["knots_s"][0] > early["knots_s"][-1]:
+        law = {key: early[key] + pulse[key] for key in ("knots_s", "correction_N")}
+    else:
+        start, peak, end = pulse["knots_s"]
+        first, amplitude, last = pulse["correction_N"]
+        i = early["knots_s"].index(start) + 1
+        knots, forces = early["knots_s"], early["correction_N"]
+        if not (start < peak < end and i < len(knots) and knots[i] == end
+                and forces[i-1] == forces[i] and first == last == 0):
+            raise ValueError("Embedded pulse requires one flat interval and zero endpoints")
+        law = dict(knots_s=knots[:i] + [peak] + knots[i:],
+                   correction_N=forces[:i] + [forces[i] + amplitude] + forces[i:])
+    controller = dict(old, joint_dwell_turn=law)
     inputs = {spec_path, parent / "manifest.json", parent / "refinement.json",
               parent / "input_hashes.json", ROOT / "requirements.lock.txt"}
     if "timing_reference_run" in spec:

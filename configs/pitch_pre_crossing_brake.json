@@ -1,0 +1,16 @@
+{
+  "study_id": "pitch_pre_crossing_brake_v1",
+  "date": "2026-11-28",
+  "reference_run": "runs/pitch_return_pulse_v1",
+  "reference_prefix": "",
+  "speeds": ["nominal", "slow15"],
+  "steps_s": [0.001, 0.0005],
+  "user_requirement": "Continue the stationary fore-aft pitch study. Keep the original trajectory, model clock, gates, paired speeds and steps, and retain every outcome.",
+  "inherited_early_law": {"knots_s": [5.25, 5.50, 5.90, 6.45, 7.00, 7.50, 7.62, 7.75], "correction_N": [0, -0.35, -0.35, 0, 0, 0, 0.10, 0]},
+  "inherited_conditions": "Use the archived 7.50 s return pulse that reduced rear swing in the slow plant. Both flight controllers use the nominal servo model and the same 188.382 ms reversal preview. Keep the 4 N plateau and the existing 10 ms control period and 12 s reference.",
+  "pulse": {"knots_s": [5.50, 5.70, 5.90], "correction_N": [0, -0.10, 0]},
+  "hypothesis": "Add one negative half-cosine lobe to the flat -0.35 N segment before the second reversal. In the slow reference the backward rate target at 5.70 s is about 66% of its limit, whereas from 6.60 to 7.40 s it is almost saturated. The local peak total correction is -0.45 N. A smaller forward peak may come from more early rearward travel, less incoming velocity, or both.",
+  "directional_endpoints_from_s": 7.0,
+  "decision": "Compared with the same early-return reference at both slow-plant steps, require a strictly smaller forward peak after 7 s and no increase in the subsequent rear magnitude. Track the earlier minimum x (5.25-7 s), position and velocity at 7 s, distance travelled from 7 s to the forward peak, first whole-task 3D limit crossing, and all original gates. Judge full task success independently in every case.",
+  "budget": "One fixed change, four new deterministic integrations, four archived reference trajectories. No gain or timing search."
+}
