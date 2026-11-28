@@ -1,0 +1,87 @@
+{
+  "study_id": "pitch_pre_crossing_relief_v1",
+  "date": "2026-11-28",
+  "reference_run": "runs/pitch_return_pulse_v1",
+  "reference_prefix": "",
+  "speeds": [
+    "nominal",
+    "slow15"
+  ],
+  "steps_s": [
+    0.001,
+    0.0005
+  ],
+  "user_requirement": "Continue the stationary fore-aft pitch study. Keep the original trajectory, model clock, gates, paired speeds and steps, and retain every outcome.",
+  "inherited_early_law": {
+    "knots_s": [
+      5.25,
+      5.5,
+      5.9,
+      6.45,
+      7.0,
+      7.5,
+      7.62,
+      7.75
+    ],
+    "correction_N": [
+      0,
+      -0.35,
+      -0.35,
+      0,
+      0,
+      0,
+      0.1,
+      0
+    ]
+  },
+  "inherited_conditions": "Use the archived 7.50 s return pulse that reduced rear swing in the slow plant. Both flight controllers use the nominal servo model and the same 188.382 ms reversal preview. Keep the 4 N plateau and the existing 10 ms control period and 12 s reference.",
+  "pulse": {
+    "knots_s": [
+      5.5,
+      5.7,
+      5.9
+    ],
+    "correction_N": [
+      0,
+      0.1,
+      0
+    ]
+  },
+  "hypothesis": "Change only the sign of the local 5.70 s lobe. The baseline correction is -0.35 N throughout this plateau, so +0.10 N temporarily softens it to -0.25 N. The original 7.50 s return intervention stays on. The negative lobe increased slow-plant speed at 7 s and worsened both later excursions. The positive lobe may reverse those effects.",
+  "directional_endpoints_from_s": 7.0,
+  "decision": "For the slow plant at both physics steps, require a strictly smaller forward maximum from 7 s and no increase in the magnitude of the subsequent rear minimum relative to the zero-added-lobe baseline. Report nominal behavior and all original gates independently. Compare actual secondary endpoints with frozen local linear predictions; do not derive task acceptance from predictions.",
+  "budget": "Four new positive-lobe trajectories. Use four archived zero-lobe and four archived negative-lobe trajectories at the matching speed and step. No sweep.",
+  "negative_run": "runs/pitch_pre_crossing_brake_v1",
+  "forecast_method": "Predict each scalar endpoint separately as twice the archived baseline endpoint minus the archived negative-lobe endpoint at the same speed and time step. Use signed rear x. These are endpoint predictions, not integrated trajectories.",
+  "forecast_source_sha256": "2ed8b7921dd012dbff26630109f6f594329d5ce5fe1d674094395c683385b28a",
+  "endpoint_predictions": {
+    "nominal_1ms": {
+      "post_turn_max_x_m": 0.03820130045019195,
+      "subsequent_min_x_m": -0.03613674589935496,
+      "x_at_turn_end_m": -0.05223512679615045,
+      "vx_at_turn_end_mps": 0.25710198504835785,
+      "full_peak_m": 0.10924014998104807
+    },
+    "nominal_0p5ms": {
+      "post_turn_max_x_m": 0.03820131077710193,
+      "subsequent_min_x_m": -0.03613674590196929,
+      "x_at_turn_end_m": -0.052235126803600866,
+      "vx_at_turn_end_mps": 0.25710198504264414,
+      "full_peak_m": 0.10924014997532346
+    },
+    "slow15_1ms": {
+      "post_turn_max_x_m": 0.19943344783244044,
+      "subsequent_min_x_m": -0.2473931923769488,
+      "x_at_turn_end_m": -0.008359987404190021,
+      "vx_at_turn_end_mps": 0.41206452512417535,
+      "full_peak_m": 0.2473944439777443
+    },
+    "slow15_0p5ms": {
+      "post_turn_max_x_m": 0.19943344790542683,
+      "subsequent_min_x_m": -0.24739355621375764,
+      "x_at_turn_end_m": -0.00835998741919129,
+      "vx_at_turn_end_mps": 0.4120645251491415,
+      "full_peak_m": 0.24739480101452754
+    }
+  }
+}
