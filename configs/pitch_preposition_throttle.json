@@ -1,0 +1,21 @@
+{
+  "study_id": "pitch_preposition_throttle_v1",
+  "date": "2026-11-29",
+  "reference_run": "runs/pitch_pre_crossing_relief_v1",
+  "reference_commit": "929d15f8c4c49ca2e68a5872cd25d081f082b75c",
+  "speeds": ["nominal", "slow15"],
+  "steps_s": [0.001, 0.0005],
+  "law": {
+    "transition_times_s": [4.75, 4.85, 7.40, 7.60],
+    "target_deg": -72.76,
+    "minimum_thrust_N": 0.04,
+    "regularization": 0.01
+  },
+  "assessment_window_s": [6.60, 7.40],
+  "entry_tolerance_deg": 2,
+  "endpoints_from_s": 7.0,
+  "hypothesis": "In the archived slow flight the hinge is near neutral at 4.75 s. Starting here gives 1.85 s to reach the previous geometric target by 6.60 s. Rearward force may become available earlier, at the expense of forward force needed during the first reversal. Test the same rule in both speed groups from the original hover state.",
+  "allocation": "Use half-cosine blending in angle and thrust at the transition edges. In the intervention solve min (T*sin(measured hinge)-current raw body-x force request)^2 + 0.01*(T-previous requested thrust)^2 subject to 0.04 N <= T <= inherited cap. The small positive floor maintains a defined direction command in the existing controller. Commanded angle and motor speed are subject to all inherited physical dynamics. The inherited direction/preview corrections apply in proportion to the baseline weight.",
+  "decision": "Record whether the actual slow hinge is within 2 degrees of target at 6.60 s. For an actionable benefit require slow forward peak and subsequent rear magnitude no worse, full-flight 3D peak strictly smaller at both steps, nominal original gates retained. Report the original task gates separately, plus whole-flight signed extrema and any incomplete recovery.",
+  "budget": "Four new closed-loop simulations, reuse four archived references. No tuning or repeat flights."
+}

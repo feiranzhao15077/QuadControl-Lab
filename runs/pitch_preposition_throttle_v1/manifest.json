@@ -1,0 +1,73 @@
+{
+  "status": "completed",
+  "new_flights": {
+    "slow15_1ms": {
+      "reference": "runs/pitch_pre_crossing_relief_v1/slow15_1ms",
+      "dt_s": 0.001,
+      "completed": true,
+      "passed": false,
+      "failed_gates": [
+        "path",
+        "final_position_error_m",
+        "final_speed_mps",
+        "final_tilt_deg",
+        "final_rate_radps"
+      ],
+      "abort_reason": null
+    },
+    "nominal_1ms": {
+      "reference": "runs/pitch_pre_crossing_relief_v1/nominal_1ms",
+      "dt_s": 0.001,
+      "completed": true,
+      "passed": false,
+      "failed_gates": [
+        "path",
+        "final_position_error_m",
+        "final_speed_mps",
+        "final_tilt_deg",
+        "final_rate_radps"
+      ],
+      "abort_reason": null
+    },
+    "slow15_0p5ms": {
+      "reference": "runs/pitch_pre_crossing_relief_v1/slow15_0p5ms",
+      "dt_s": 0.0005,
+      "completed": true,
+      "passed": false,
+      "failed_gates": [
+        "path",
+        "final_position_error_m",
+        "final_speed_mps",
+        "final_tilt_deg",
+        "final_rate_radps"
+      ],
+      "abort_reason": null
+    },
+    "nominal_0p5ms": {
+      "reference": "runs/pitch_pre_crossing_relief_v1/nominal_0p5ms",
+      "dt_s": 0.0005,
+      "completed": true,
+      "passed": false,
+      "failed_gates": [
+        "path",
+        "final_position_error_m",
+        "final_speed_mps",
+        "final_tilt_deg",
+        "final_rate_radps"
+      ],
+      "abort_reason": null
+    }
+  },
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "reference_commit": "929d15f8c4c49ca2e68a5872cd25d081f082b75c",
+  "physics_commit": "948838592fca0b662c86030dfa5d48f460945ab9",
+  "analysis_sha256": "1be9919f2cf04e5ef60390a47c74f1f5d197647a67eb85628ac1c638cc93feed",
+  "refinement_consistent": true,
+  "slow_entry_within_tolerance": true,
+  "benefit_with_nominal_gates_retained": false
+}
