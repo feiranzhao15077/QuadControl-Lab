@@ -25,7 +25,7 @@
 | 慢 15% | 仅回程降推力 | 11.70 | 21.83 | 3.55 | 21.83 | 位置越线 |
 | 慢 15% | 加一次前段降推力 | 12.25 | 18.44 | 2.29 | 18.44 | 通过 |
 
-慢速组在 7.00 s 的位置由起点前方 0.12 cm 变成后方 1.95 cm，向前速度由 42.36 降到 39.95 cm/s。到前冲峰时，最高前后坐标减少 3.39 cm。慢速组在前段多退 0.54 cm，名义组多退 0.94 cm。名义组的全程最远点就出现在这段后移中，因此这一改动在名义组增大了全程偏移。[全部指标及验收](../runs/pitch_prepeak_thrust_dip_v1/comparison.csv) · [四对差值](../runs/pitch_prepeak_thrust_dip_v1/paired_effects.csv)
+慢速组在 7.00 s 的位置由起点前方 0.12 cm 变成后方 1.95 cm，向前速度由 42.36 降到 39.94 cm/s。到前冲峰时，最高前后坐标减少 3.39 cm。慢速组在前段多退 0.54 cm，名义组多退 0.94 cm。名义组的全程最远点就出现在这段后移中，因此这一改动在名义组增大了全程偏移。[全部指标及验收](../runs/pitch_prepeak_thrust_dip_v1/comparison.csv) · [四对差值](../runs/pitch_prepeak_thrust_dip_v1/paired_effects.csv)
 
 ![两种速度组的全程前后位置，以及慢速组在脉冲附近的尾推力与前后速度](../figures/pitch_prepeak_thrust_dip_v1.png)
 

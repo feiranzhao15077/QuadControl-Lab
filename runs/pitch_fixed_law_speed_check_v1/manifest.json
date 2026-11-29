@@ -1,0 +1,63 @@
+{
+  "status": "completed",
+  "reference_commit": "07e7ed25411c013a716e01490a22aed273ba2806",
+  "physics_commit": "948838592fca0b662c86030dfa5d48f460945ab9",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "reused": [
+    "runs/pitch_prepeak_thrust_dip_v1/nominal_1ms",
+    "runs/pitch_prepeak_thrust_dip_v1/nominal_0p5ms",
+    "runs/pitch_prepeak_thrust_dip_v1/slow15_1ms",
+    "runs/pitch_prepeak_thrust_dip_v1/slow15_0p5ms"
+  ],
+  "new_flights": {
+    "slow12p5_1ms": {
+      "physical_rate_fraction": 0.875,
+      "physics_dt_s": 0.001,
+      "completed": true,
+      "passed": true,
+      "failed_gates": [],
+      "abort_reason": null
+    },
+    "slow17p5_1ms": {
+      "physical_rate_fraction": 0.825,
+      "physics_dt_s": 0.001,
+      "completed": true,
+      "passed": false,
+      "failed_gates": [
+        "path"
+      ],
+      "abort_reason": null
+    },
+    "slow17p5_0p5ms": {
+      "physical_rate_fraction": 0.825,
+      "physics_dt_s": 0.0005,
+      "completed": true,
+      "passed": false,
+      "failed_gates": [
+        "path"
+      ],
+      "abort_reason": null
+    },
+    "slow12p5_0p5ms": {
+      "physical_rate_fraction": 0.875,
+      "physics_dt_s": 0.0005,
+      "completed": true,
+      "passed": true,
+      "failed_gates": [],
+      "abort_reason": null
+    }
+  },
+  "passed_by_speed": {
+    "nominal": true,
+    "slow12p5": true,
+    "slow15": true,
+    "slow17p5": false
+  },
+  "refinement_consistent": true,
+  "analysis_sha256": "b34ed5c27bfd39ed3ead1cd44acaf07282d3f84df636dfe7827bb46558d71a60"
+}

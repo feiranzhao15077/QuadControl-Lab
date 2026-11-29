@@ -1,0 +1,13 @@
+{
+  "study_id": "pitch_fixed_law_speed_check_v1",
+  "date": "2026-11-29",
+  "reference_run": "runs/pitch_prepeak_thrust_dip_v1",
+  "reference_commit": "07e7ed25411c013a716e01490a22aed273ba2806",
+  "new_scales": {"slow12p5": 0.875, "slow17p5": 0.825},
+  "archived_scales": {"nominal": 1.0, "slow15": 0.85},
+  "steps_s": [0.001, 0.0005],
+  "intervention": "Scale only the plant servo rate command and no-load speed from 60/100 deg/s. Keep the controller file and controller implementation from the passing run identical, including its nominal predictor, pulse at 6.10-6.40 s and return-thrust law.",
+  "hypothesis": "The 12.5% slowdown may retain the 20 cm gate. A 17.5% slowdown may use up the 1.56 cm remaining at 15%. These are sampled test points, with no assumption that every intermediate speed behaves monotonically.",
+  "decision": "A tested rate passes if both steps finish, pass every original gate and meet the inherited refinement tolerances. Report signed excursions, earliest 3D crossing, motion phase and individual failure gates even when only some pass.",
+  "budget": "Two fixed new physical speed settings at each of two steps. Reuse the four archived nominal and 15% trajectories. No further integrations, tuning, or boundary search."
+}
