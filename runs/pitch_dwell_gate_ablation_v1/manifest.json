@@ -1,0 +1,91 @@
+{
+  "status": "completed",
+  "reference_commit": "d02d04183d9871dea895c32225f94d06b3a126f8",
+  "physics_commit": "948838592fca0b662c86030dfa5d48f460945ab9",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "new_flights": {
+    "continuous_nominal_1ms": {
+      "policy": "continuous",
+      "speed": "nominal",
+      "step_s": 0.001,
+      "completed": true,
+      "passed": true,
+      "failed_gates": [],
+      "abort_reason": null
+    },
+    "gated_slow15_1ms": {
+      "policy": "gated",
+      "speed": "slow15",
+      "step_s": 0.001,
+      "completed": true,
+      "passed": true,
+      "failed_gates": [],
+      "abort_reason": null
+    },
+    "continuous_slow15_1ms": {
+      "policy": "continuous",
+      "speed": "slow15",
+      "step_s": 0.001,
+      "completed": true,
+      "passed": true,
+      "failed_gates": [],
+      "abort_reason": null
+    },
+    "gated_nominal_1ms": {
+      "policy": "gated",
+      "speed": "nominal",
+      "step_s": 0.001,
+      "completed": true,
+      "passed": true,
+      "failed_gates": [],
+      "abort_reason": null
+    },
+    "gated_nominal_0p5ms": {
+      "policy": "gated",
+      "speed": "nominal",
+      "step_s": 0.0005,
+      "completed": true,
+      "passed": true,
+      "failed_gates": [],
+      "abort_reason": null
+    },
+    "continuous_slow15_0p5ms": {
+      "policy": "continuous",
+      "speed": "slow15",
+      "step_s": 0.0005,
+      "completed": true,
+      "passed": true,
+      "failed_gates": [],
+      "abort_reason": null
+    },
+    "continuous_nominal_0p5ms": {
+      "policy": "continuous",
+      "speed": "nominal",
+      "step_s": 0.0005,
+      "completed": true,
+      "passed": true,
+      "failed_gates": [],
+      "abort_reason": null
+    },
+    "gated_slow15_0p5ms": {
+      "policy": "gated",
+      "speed": "slow15",
+      "step_s": 0.0005,
+      "completed": true,
+      "passed": true,
+      "failed_gates": [],
+      "abort_reason": null
+    }
+  },
+  "verdict_by_speed": {
+    "nominal": "no_gate_advantage_by_criterion",
+    "slow15": "no_gate_advantage_by_criterion"
+  },
+  "refinement_consistent": true,
+  "analysis_sha256": "eb93184d279d9e53152feb4eece5bbd632cc5373d4f5f8799e89a735d149f332"
+}

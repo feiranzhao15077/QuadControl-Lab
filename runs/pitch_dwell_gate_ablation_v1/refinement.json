@@ -1,0 +1,34 @@
+{
+  "continuous_nominal": {
+    "position_m": 2.9716783761442297e-10,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 2.8271668396915734e-10,
+    "energy_relative": 6.967338644372001e-10,
+    "passed": true,
+    "same_gates": true
+  },
+  "gated_nominal": {
+    "position_m": 3.0611842802442134e-10,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 2.815525188572367e-10,
+    "energy_relative": 6.948394243197246e-10,
+    "passed": true,
+    "same_gates": true
+  },
+  "continuous_slow15": {
+    "position_m": 3.4913807184275495e-10,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 2.497779064718628e-10,
+    "energy_relative": 6.46781350008131e-10,
+    "passed": true,
+    "same_gates": true
+  },
+  "gated_slow15": {
+    "position_m": 3.6378860122603714e-10,
+    "attitude_deg": 2.4148365394514667e-06,
+    "rate_radps": 2.5106782020244294e-10,
+    "energy_relative": 6.497021549683242e-10,
+    "passed": true,
+    "same_gates": true
+  }
+}

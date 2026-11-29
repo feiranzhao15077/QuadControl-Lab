@@ -1,0 +1,17 @@
+{
+  "study_id": "pitch_dwell_gate_ablation_v1",
+  "date": "2026-11-29",
+  "source_run": "runs/pitch_prepeak_thrust_dip_v1",
+  "reference_commit": "d02d04183d9871dea895c32225f94d06b3a126f8",
+  "old_dwell_s": 0.50,
+  "new_dwell_s": 0.80,
+  "speeds": ["nominal", "slow15"],
+  "policies": ["continuous", "gated"],
+  "steps_s": [0.001, 0.0005],
+  "practical_margin_m": 0.001,
+  "phase_mapping": "Keep times through the end of reversal 1. Linearly stretch only the 0.50 s dwell to 0.80 s, preserving the fractional phase of knots inside it. Translate every subsequent maneuver, correction, return-eligibility and recovery time by +0.30 s. The full run is 12.30 s with the original recovery duration.",
+  "contrast": "Continuous arms the inherited return controller at the start of the common eligibility window. Gated keeps the original state-dependent arming rule. Both share the same 0.10 s blend from their respective arming time, the same rear-facing condition, thrust formula, 2 N floor, time-dependent cap, angle law, prepeak dip and main allocation. Neither uses future simulated states.",
+  "hypothesis": "Waiting for measured return may avoid weakening the forward-excursion brake. Test whether waiting also reduces the subsequent rear excursion on the changed dwell. Report tradeoffs and absolute flight pass/fail regardless of direction.",
+  "decision": "For EACH speed and step, support for a useful gate requires completed trajectories, positive forward peaks followed by a negative rear excursion, rear magnitude smaller by more than 1 mm, forward and full 3D peaks no more than 1 mm worse, and no previously passing original gate lost. Differences up to 1 mm in all three spatial endpoints are practically similar for this experiment. Require agreement at both steps and numerical refinement. Report the two speeds separately; claim support across these speeds only if both support it.",
+  "budget": "Eight new flights for two policies, two physical rates and two steps. No retuning or extra trajectories."
+}
